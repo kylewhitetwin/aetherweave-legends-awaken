@@ -44,7 +44,9 @@ namespace Aetherweave.EditorTools
         public const string LodgeMapRoot = "Assets/Aetherweave/Resources/LodgeMap";   // the 3D Lodge's baked city map (25 Dec)
         public const string TacticsRoot = "Assets/Aetherweave/Resources/Tactics";     // Tactics battle scene backgrounds (25 Dec)
         public const string LodgeWeatherRoot = "Assets/Aetherweave/Resources/LodgeWeather";   // 3D Lodge weather icons and effects (25 Dec)
-        static bool IsExtraRoot(string p) { return p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
+        /// <summary>Pictures of a fighter who is only ever lent (Balam: &lt;id&gt;_portrait.png, &lt;id&gt;_full.png), in the PC-only Private folder; GameDatabase.Lent finds them.</summary>
+        public const string PrivateLentRoot = "Assets/Aetherweave/Private/Resources/Lent";
+        static bool IsExtraRoot(string p) { return p.StartsWith(PrivateLentRoot) || p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
@@ -317,7 +319,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot, LodgeMapRoot, TacticsRoot, LodgeWeatherRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, PrivateLentRoot, BannerRoot, BackdropRoot, TitleRoot, LodgeMapRoot, TacticsRoot, LodgeWeatherRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)

@@ -197,7 +197,28 @@ namespace Aetherweave
         public int WaveRound { get { return round - waveStartRound; } }
         public BattleUnit current;
         public bool over, won;
+        /// <summary>The boss was brought down to the stage's mark (StageData.winAt): the fight is won there and then, with him still
+        /// standing, and the story takes over. The screens skip the victory cheer.</summary>
+        public bool Yielded { get; private set; }
         int uidCounter;
+
+        /// <summary>Whether damage just taken by t brings him to the stage's mark. From then on nobody can be hurt and the next
+        /// Advance ends the fight; he keeps at least 1 HP, however hard the last blow was.</summary>
+        bool Yields(BattleUnit t)
+        {
+            if (stage == null || stage.winAt <= 0f || t == null || t.isHero || !t.isBoss || HasNextWave || t.hp > t.maxHp * stage.winAt) return false;
+            t.hp = Mathf.Max(1f, t.hp);
+            return Yielded = true;
+        }
+
+        /// <summary>The words over the end of a fight.</summary>
+        public string EndText(bool victory)
+        {
+            if (!victory) return "Defeat";
+            if (!Yielded) return "Victory";
+            var b = enemies.Find(e => e.isBoss);
+            return (b != null ? b.name : "The enemy") + " gives ground";
+        }
 
         /// <summary>The team's formation: which slots stand in front, and its row bonus.</summary>
         public readonly Formation formation;
@@ -482,6 +503,7 @@ namespace Aetherweave
         public BattleStep Advance()
         {
             turnStart.Clear();
+            if (Yielded) { over = true; won = true; return BattleStep.Victory; }
             if (Alive(heroes).Count == 0) { over = true; won = false; return BattleStep.Defeat; }
             if (Alive(enemies).Count == 0)
             {
@@ -1086,6 +1108,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Burn" });
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.burner, target = u, amount = bd, element = Element.Ember });
                 if (u.burnTurns == 0) { u.burnStacks = 0; u.burnDmg = 0; }
+                if (Yields(u)) return ev;
                 if (u.hp <= 0)
                 {
                     u.dead = true; u.shield = 0;
@@ -1103,6 +1126,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Poison" });
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.poisoner, target = u, amount = dmg, element = u.poisoner != null ? u.poisoner.element : u.element });
                 if (u.poisonTurns == 0) u.poison = 0;
+                if (Yields(u)) return ev;
                 if (u.hp <= 0)
                 {
                     u.dead = true; u.shield = 0;
@@ -1426,7 +1450,7 @@ namespace Aetherweave
 
         int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
-            if (t == null || t.dead || a.dead) return 0;   // a counterattack can kill an attacker partway through its move
+            if (t == null || t.dead || a.dead || Yielded) return 0;   // a counterattack can kill an attacker partway through its move
             if (logging && a.isHero && !t.isHero) { if (!hitLog.Contains(t)) hitLog.Add(t); hitAll.Add(t); }
             if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage * Pure(a);
             if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed * Pure(a);
@@ -1452,6 +1476,7 @@ namespace Aetherweave
             if (crit && a.isHero && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);
             if (crit && a.isHero) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
+            if (Yields(t)) return dmg;
             if (t.hp <= 0 && !RegrowSave(t, ev) && !MsCheatDeath(t, ev))
             {
                 t.dead = true; t.shield = 0; t.defending = false; t.regrowth.Clear();

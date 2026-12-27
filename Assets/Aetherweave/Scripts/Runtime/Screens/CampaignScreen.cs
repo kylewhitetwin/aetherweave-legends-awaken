@@ -136,6 +136,8 @@ namespace Aetherweave
                 var du = UI.Text(m, story, 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Size(du, -1, 40);
             }
+            string goal = StageRules.GoalLine(s);   // a fight that is won before the boss falls says so
+            if (goal != null) UI.Size(UI.Text(m, goal, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 36);
             if (solo == null)
             {
                 System.Action again = () => { GameRoot.I.CloseModal(); Prepare(s); };

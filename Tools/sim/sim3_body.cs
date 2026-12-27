@@ -126,7 +126,7 @@ if(mode=="classes"){
  var st=starlit[18]; st.level=lv; // a mixed late floor
  var st2=prism[20]; st2.level=lv;
  var res=new List<string>();
- foreach(var c in CH.Values){
+ foreach(var c in CH.Values){ if(c.lendOnly) continue;
    var ids=new[]{"hector","rowan","pip","bram",c.id};
    if(Array.IndexOf(new[]{"hector","rowan","pip","bram"},c.id)>=0) ids=new[]{"hector","rowan","pip","bram","reyn"};
    int w=0,n=60; double share=0;

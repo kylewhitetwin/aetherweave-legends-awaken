@@ -36,6 +36,34 @@ namespace Aetherweave
         }
         public string gameSubtitle = "Threads of Dawn";
         public List<CharacterData> characters = new List<CharacterData>();
+        /// <summary>Fighters who are only ever lent for a fight (Balam at 11-27). They are kept out of characters on purpose: every
+        /// hero list, pool, count, bond, farm and Hearth table walks characters or asks Character(id), so none of them can meet one.
+        /// Only StageRules asks for them, by Lent(id).</summary>
+        public List<CharacterData> lent = new List<CharacterData>();
+        [System.NonSerialized] Dictionary<string, CharacterData> lentReady;
+
+        /// <summary>A lend-only fighter by id (null: none), with his art: files in a Resources folder first (Lent/&lt;id&gt;_portrait and
+        /// Lent/&lt;id&gt;_full, which may be in the PC-only Private folder), else the story picture the content update gave him.
+        /// A copy, so the asset itself never points at a private file.</summary>
+        public CharacterData Lent(string id)
+        {
+            if (string.IsNullOrEmpty(id) || lent == null) return null;
+            CharacterData r;
+            if (lentReady != null && lentReady.TryGetValue(id, out r) && r != null) return r;
+            var src = lent.Find(x => x != null && x.id == id);
+            if (src == null) return null;
+            r = Instantiate(src);
+            r.hideFlags = HideFlags.DontSave;
+            var face = Resources.Load<Sprite>("Lent/" + id + "_portrait");
+            var full = Resources.Load<Sprite>("Lent/" + id + "_full");
+            if (face != null) r.portrait = face;
+            if (full != null) { r.battleSprite = full; r.fullBody = new[] { full }; }
+            // with a chibi set he doesn't need the full body to stand as his figure: the turn order and party card get his face instead
+            if (ChibiSet.Load(id + "_chibi") != null) r.battleSprite = null;
+            if (lentReady == null) lentReady = new Dictionary<string, CharacterData>();
+            lentReady[id] = r;
+            return r;
+        }
         public List<EnemyData> enemies = new List<EnemyData>();
         public List<StageData> stages = new List<StageData>();
         public List<string> chapterNames = new List<string>();

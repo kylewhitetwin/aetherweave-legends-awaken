@@ -115,6 +115,7 @@ namespace Aetherweave
 
         static HeroEntry OwnOrLoan(CharacterData c, StageData st, int level)
         {
+            if (c.lendOnly) return LoanEntry(c, st, level);   // nobody has a copy of his own
             return Better(Game.Owned(c.id) != null ? Game.Entry(c) : null, LoanEntry(c, st, level));
         }
 
@@ -124,8 +125,11 @@ namespace Aetherweave
         public static CharacterData SoloHero(StageData st)
         {
             if (st == null || string.IsNullOrEmpty(st.soloHero) || Game.DB == null) return null;
-            return Game.DB.Character(st.soloHero);
+            return Fighter(st.soloHero);
         }
+
+        /// <summary>A stage's own fighter: a hero, or one who is only ever lent (Balam). The one place that asks for the latter.</summary>
+        static CharacterData Fighter(string id) { return Game.DB.Character(id) ?? Game.DB.Lent(id); }
 
         public static bool IsSolo(StageData st) { return SoloHero(st) != null; }
 
@@ -159,7 +163,7 @@ namespace Aetherweave
         {
             var c = SoloHero(st);
             if (c != null || st == null || string.IsNullOrEmpty(st.requiredHero) || Game.DB == null) return c;
-            return Game.DB.Character(st.requiredHero);
+            return Fighter(st.requiredHero);
         }
 
         /// <summary>The trial fighters the player may borrow here: the stage's list, without anyone resting (split teams) and anyone
@@ -255,6 +259,15 @@ namespace Aetherweave
             int p = 0;
             foreach (var e in Game.StageEntries(st)) p += EntryPower(e);
             return p;
+        }
+
+        /// <summary>What wins a fight that ends early (StageData.winAt), for the stage card. Null: an ordinary fight.</summary>
+        public static string GoalLine(StageData st)
+        {
+            if (st == null || st.winAt <= 0f) return null;
+            EnemyData boss = null;
+            foreach (var w in st.waves) if (w != null) foreach (var e in w.enemies) if (e != null && e.isBoss) boss = e;
+            return "Bring " + (boss != null ? boss.displayName : "the boss") + " down to " + (Mathf.Approximately(st.winAt, 0.5f) ? "half" : Mathf.RoundToInt(st.winAt * 100) + "%") + " health to win.";
         }
 
         /// <summary>One line for the stage card: which copy of the story's hero fights, and why. Null: no such rule.</summary>

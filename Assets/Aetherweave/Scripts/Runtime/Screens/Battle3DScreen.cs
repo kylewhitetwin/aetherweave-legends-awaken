@@ -1260,7 +1260,7 @@ namespace Aetherweave
             ended = true;
             actionsRow.gameObject.SetActive(false);
             whoText.text = "";
-            Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 140, 130, 255));
+            Banner(eng.EndText(won), won ? UI.Gold : (Color)new Color32(255, 140, 130, 255));
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             if (won)
             {

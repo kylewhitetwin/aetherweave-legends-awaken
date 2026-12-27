@@ -26,6 +26,8 @@ namespace Aetherweave
         public bool AtHome { get { return place == "home"; } }
         [Tooltip("A duel (Chapter XI): only this hero fights (a hero id). The team is not used; he fights as the player's own copy or a loan, whichever is stronger. Empty = the team.")]
         public string soloHero = "";
+        [Tooltip("The fight is won when the boss's HP falls to this share of his full bar (0.5 = half): he doesn't die, and the story takes over from there. 0 = an ordinary fight.")]
+        [Range(0, 1)] public float winAt;
         [Tooltip("This hero must fight here, with the team (a hero id): the player's own copy or a loan, whichever is stronger. Empty = no rule.")]
         public string requiredHero = "";
         [Tooltip("Trial fighters on offer here (hero ids): the player may borrow one of them for this fight.")]

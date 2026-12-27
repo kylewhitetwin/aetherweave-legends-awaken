@@ -1,5 +1,5 @@
 var db=new GameDatabase(); db.battle=cfg; db.gacha=new GachaConfig(); db.shop=new ShopConfig();
-foreach(var c in CH.Values) db.characters.Add(c);
+foreach(var c in CH.Values) if(c.lendOnly) db.lent.Add(c); else db.characters.Add(c);
 foreach(var e in EN.Values) db.enemies.Add(e);
 foreach(var w in WP.Values) db.weapons.Add(w);
 db.gacha.weaponFeatured5=WP["sig_tezca"]; db.gacha.weaponFeatured4.Add(WP["g_wolfsteel"]);
@@ -392,7 +392,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
   int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo","tzayul","lin"}; // art not made yet (Lin: Muse is drawing all of his art, 26 Dec)
-  foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
+  foreach(var id in CH.Keys) if(!CH[id].unreleased && !CH[id].lendOnly && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
 Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.sealStamp=-1; };
@@ -1306,7 +1306,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<SaveData,string> Json=sv=>string.Join(",",sv.team.ToArray())+"|"+string.Join(",",sv.heroes.ConvertAll(h=>h.id+h.level+"/"+h.xp+"/"+h.bond+"/"+h.bondPoints).ToArray())+"|"+string.Join(",",sv.presets.ConvertAll(q=>string.Join("+",q.members.ToArray())).ToArray());
   Func<List<HeroEntry>,string> Ids=l=>string.Join(",",l.ConvertAll(e=>e.character.id+(e.loan?"*":"")).ToArray());
   StageData s419=db.Stage("4-19"), s617=db.Stage("6-17"), s1011=db.Stage("10-11"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-4"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
-  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==6,"loans: the story picks the fighter in Kyle's six fights and no others");
+  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==7,"loans: the story picks the fighter in Kyle's six fights and Balam's, and no others");
 
   // 1. the stronger of the two
   var f5=new[]{"pip","hector","reyn","rowan","renzo"};
@@ -1379,8 +1379,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   string bad8=""; int offers=0, fights=0; foreach(var st in db.stages) { if(st.chapter<0) continue; var ids=new List<string>(st.loans); if(st.requiredHero!="") ids.Add(st.requiredHero); if(st.soloHero!="") ids.Add(st.soloHero);
     if(st.waves.Count==0){ if(ids.Count>0) bad8+=" story:"+st.id; continue; } fights++; if(st.loans.Count>0) offers++; if(st.loans.Count>3||(st.loans.Count>0&&StageRules.Required(st)!=null)) bad8+=" list:"+st.id;
     if(new HashSet<string>(ids).Count!=ids.Count) bad8+=" twice:"+st.id;
-    foreach(var id in ids){ if(!CH.ContainsKey(id)){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
-  Check(bad8==""&&fights==146&&offers==138,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's six"+bad8);
+    foreach(var id in ids){ if(id=="balam"&&st.id=="11-27") continue; if(!CH.ContainsKey(id)||CH[id].lendOnly){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
+  Check(bad8==""&&fights==147&&offers==138,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's seven"+bad8);
 
   // 9. what stays as it was
   Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));
@@ -1391,7 +1391,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<string,int,StageData> St=(id,ch)=>new StageData{id=id,chapter=ch}; Func<BattleRequest,StageChoice> Pl=r=>BattleStagePlaces.For(BattleStagePlaces.ModeOf(new BattleOutcome(r)),r.stage);
   var tw=new TowerData(); var dn=new DungeonData(); var ev=new EventData(); var ms=new EventMission(); var bn=new BannerData();
   int named=0, fights=0; string lost=""; for(int i=0;i<CAMP.Count;i++){ int ch; var pt=CAMPN[i].Split('-'); if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; fights++; var q=St(CAMPN[i],ch-1); if(BattleStagePlaces.Named(q.id)) named++; else lost+=" "+q.id; Pl(new BattleRequest{stage=q}); }
-  Check(fights==146&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
+  Check(fights==147&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
   Check(Pl(new BattleRequest{stage=St("2-4",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-12",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-13",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-4",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
   // events, towers and the Depths all carry chapter 9, Chapter X's number: what the fight is for comes first
   var smoky=Pl(new BattleRequest{stage=St("10-11",9)}); bool trap=smoky.mood==StageMood.Smoke; foreach(var t in new[]{"starlit","prism"}){ int n=t=="starlit"?starlit.Count:prism.Count; for(int i=1;i<=n;i++){ var c=Pl(new BattleRequest{stage=St(t+"-"+i,9),tower=tw,floor=i-1}); if(c.kind!=StageKind.Courtyard||c.mood!=StageMood.Clear||c.hour!=(t=="starlit"?StageHour.Night:StageHour.Day)) trap=false; } }
@@ -1429,4 +1429,35 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   string bad=""; int n=0, torch=0; foreach(bool dk in new[]{true,false}) foreach(bool tc in new[]{true,false}) for(int dt=0;dt<3;dt++) foreach(var pr in WaterStage.Props(dk,tc,dt)){ n++; if(pr.what=="Torch"){ torch++; if(!dk||!tc) bad+=" torch"; } if(!StagePlace.Fits(pr)) bad+=" "+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
   Check(n>400&&torch>0&&bad=="","Water: "+n+" props stand clear of the fighters, torches only on the dark causeway"+bad);
 }
+{ // Balam's duel at 11-27 (Kyle, 27 Dec): won when Aldent is at half health, with a fighter who is only ever lent
+  var save0=Game.Save; var oldStages=new List<StageData>(db.stages); db.stages.Clear(); for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]==CAMP[i].id) db.stages.Add(CAMP[i]);
+  Action<SaveData> Use=sv=>typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{sv}); StageData sw=db.Stage("11-27"), last=db.Stage("11-28"); var bal=db.Lent("balam");
+  var nsv=new SaveData(); nsv.heroes.Add(new HeroSave{id="pip",level=20}); nsv.team=new List<string>{"pip","","","",""}; Use(nsv); StageRules.Focus(null);
+  Check(sw.soloHero=="balam"&&sw.winAt==0.5f&&sw.waves.Count==1&&sw.waves[0].enemies[0].id=="boss_aldent_final"&&last.winAt==0f&&last.soloHero=="tezca_prince","Balam: 11-27 is his duel with Aldent, won at half health; 11-28 is as it was");
+  // the fighter
+  var en=Game.StageEntries(sw); Check(en.Count==1&&en[0].character==bal&&en[0].loan&&en[0].level==56&&en[0].atkLv==6&&en[0].stats.hp==StageRules.LoanEntry(bal,sw,56).stats.hp&&bal.rarity==5&&bal.Class==Role.Tank&&bal.element==Element.Solar&&bal.personality==Personality.Honorable,"Balam: he fights alone, on loan, as Chapter XI's loans are built");
+  string sk=cfg.DescribeSkill(bal.skill), ut=cfg.DescribeUltimate(bal.ultimate); Check(sk.Contains("200%")&&sk.Contains("SPD +20%")&&sk.Contains("90%")&&ut.Contains("220%")&&ut.Contains("30%"),"Balam: the move text gives his numbers ("+sk+" / "+ut+")");
+  { var ordinary=new StageData{id="x",chapter=10,level=55}; ordinary.waves.Add(sw.waves[0]); var bt=new BattleEngine(ordinary,Game.StageEntries(sw),cfg,3,Formation.ShieldWall); bt.NextWave(); var u=bt.heroes[0]; var foe=bt.enemies[0]; foe.maxHp=foe.hp=1e7f;
+    bt.HeroAct(u,ActionKind.Skill,foe); bool stance=u.counter&&!u.counterAll; float mid=foe.hp; u.energy=u.ultCost; bt.HeroAct(u,ActionKind.Ultimate,foe); Check(stance&&foe.hp<mid&&Math.Abs(u.shield-u.maxHp*0.3f*u.ultMul)<=1f&&Math.Abs(u.ultMul-1.4f)<1e-4f,"Balam: the Jade Answer takes a counter stance; his Ultimate strikes, then shields 30% of his HP, both raised by his move level"); }
+  // the end at the mark
+  bool ends=true; int wins=0; for(int k=0;k<60;k++){ BattleEngine be; var r=BattleEngine.Simulate(sw,Game.StageEntries(sw),cfg,k,out be); var al=be.enemies[0]; if(r.won){ wins++; if(!be.over||!be.Yielded||al.dead||al.hp<1f||al.hp>al.maxHp*0.5f||be.heroes[0].dead||be.EndText(true)!="Lord Aldent gives ground") ends=false; } else if(be.Yielded||!be.heroes[0].dead||be.EndText(false)!="Defeat") ends=false; }
+  Check(ends&&wins>0,"Balam: every win ends with Aldent alive at or under half ("+wins+" of 60 won)");
+  { int lost=0; bool plain=true; for(int k=0;k<20;k++){ var weak=Game.StageEntries(sw); weak[0].stats.hp=500; weak[0].stats.atk=20; BattleEngine be; var r=BattleEngine.Simulate(sw,weak,cfg,k,out be); if(r.won||be.Yielded||!be.heroes[0].dead||be.EndText(false)!="Defeat") plain=false; else lost++; } Check(plain&&lost==20,"Balam: if he falls first it is an ordinary defeat"); }
+  Func<float,BattleEngine> At=hp=>{ var b=new BattleEngine(sw,Game.StageEntries(sw),cfg,5,Formation.ShieldWall); b.NextWave(); b.enemies[0].hp=b.enemies[0].maxHp*hp; return b; };
+  { var b=At(0.501f); var al=b.enemies[0]; b.heroes[0].atk=1e6f; var ev=b.HeroAct(b.heroes[0],ActionKind.Attack,al); bool one=b.Yielded&&al.hp==1f&&!al.dead&&!ev.Exists(e=>e.type==BattleEventType.Death); float hb=b.heroes[0].hp; b.EnemyAct(al); Check(one&&b.heroes[0].hp==hb&&b.Advance()==BattleStep.Victory&&b.won,"Balam: a blow far past the mark leaves Aldent standing, nobody is hurt after it, and the next step is the end"); }
+  { var b=At(0.501f); var al=b.enemies[0]; al.poison=1e6f; al.poisonTurns=2; al.poisoner=b.heroes[0]; var ev=b.EnemyAct(al); Check(b.Yielded&&!al.dead&&al.hp==1f&&!ev.Exists(e=>e.target==b.heroes[0]&&e.type==BattleEventType.Damage),"Balam: poison can bring him to the mark too, before he strikes"); }
+  { var b=At(0.9f); b.HeroAct(b.heroes[0],ActionKind.Attack,b.enemies[0]); Check(!b.Yielded&&b.Advance()!=BattleStep.Victory,"Balam: above the mark the fight goes on"); }
+  { var b=new BattleEngine(last,Game.StageEntries(last),cfg,5,Formation.ShieldWall); b.NextWave(); b.heroes[0].atk=1e6f; b.HeroAct(b.heroes[0],ActionKind.Attack,b.enemies[0]); Check(!b.Yielded&&b.enemies[0].dead&&b.EndText(true)=="Victory","Balam: in every other fight a boss still falls"); }
+  Check(StageRules.GoalLine(sw)=="Bring Lord Aldent down to half health to win."&&StageRules.GoalLine(last)==null&&StageRules.RequiredLine(sw)=="A duel: Balam fights alone. On loan at Lv 56."&&StageRules.SoloPower(sw)>=StageRules.SoloRecommended(sw),"Balam: the card says how it is won, and that he's lent");
+  // lend-only
+  bool pooled=false; foreach(var c in db.characters) if(c.id=="balam"||c.lendOnly) pooled=true; for(int r=3;r<=5;r++) if(Gacha.Pool(db,r).Contains(bal)) pooled=true; if(Shop.SelectorPool().Contains(bal)||db.gacha.InStandard(bal)) pooled=true;
+  Check(!pooled&&db.Character("balam")==null&&db.lent.Count==1&&db.Lent("pip")==null,"Balam: no hero list, pool or selector has him");
+  Check(Game.AddHero("balam")==null&&Game.Owned("balam")==null&&nsv.heroes.Count==1,"Balam: he can't join");
+  bool offered=false; foreach(var st in db.stages) if(st.loans.Contains("balam")||(st!=sw&&StageRules.Required(st)==bal)) offered=true; Check(!offered,"Balam: no other fight lends him");
+  { var b=new BattleEngine(sw,Game.StageEntries(sw),cfg,5,Formation.ShieldWall); var lu=new List<string>(); BattleOutcome.HeroesEarn(b.heroes,5000,25,lu,lu); Check(nsv.heroes.Count==1&&lu.Count==0&&StageRules.Fought(b.heroes).Count==0,"Balam: he earns nothing and isn't kept"); }
+  bool young=nsv.team[0]=="pip"&&Game.TeamEntries().Count==1; Check(young,"Balam: the team is left alone");
+  // the split scene
+  var js=System.IO.File.ReadAllText("Assets/Aetherweave/Content/default_content.json"); int i1=js.IndexOf("\"id\": \"stage_11-27\""), i2=js.IndexOf("\"id\": \"stage_11-27_after\""), i3=js.IndexOf("\"id\": \"stage_11-28\"",i2); string s1=i1>0&&i2>i1?js.Substring(i1,i2-i1):"", s2=i2>0&&i3>i2?js.Substring(i2,i3-i2):"";
+  Check(s1.Contains("Tezca. Stay back.")&&!s1.Contains("Balam falls")&&!s1.Contains("FATHER!")&&s2.Contains("broad sword goes past the jade one")&&s2.Contains("picks up the jade sword.")&&!s2.Contains("Stay back"),"Balam: the scene breaks at \"Stay back\" and picks up at the fall");
+  StageRules.Focus(null); db.stages.Clear(); db.stages.AddRange(oldStages); Use(save0); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
