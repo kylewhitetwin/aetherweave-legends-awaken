@@ -5,10 +5,11 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple }
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple, BlackRiver, TwoTruths }
 
-    /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the temple's.)</summary>
-    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64 }   // saved looks keep the number: add new ones at the end
+    /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the
+    /// temple's, Marigold the black river's, Below the Hall of Two Truths'.)</summary>
+    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, the siege (smoke and ash), or a storm
     /// (rain, gusts, far lightning: BattleStageStorm).</summary>
@@ -189,6 +190,18 @@ namespace Aetherweave
             public void Shrink(Vector3 to, float size)
             {
                 foreach (var b in near.Values) for (int i = 0; i < b.v.Count; i++) b.v[i] = to + (b.v[i] - to) * size;
+            }
+
+            /// <summary>Gives everything gathered so far its reflection: the same again, upside down under a floor at height y. It
+            /// goes into the same meshes, so it costs no draw calls; the floor over it must let a little through.</summary>
+            public void Reflect(float y)
+            {
+                foreach (var b in near.Values)
+                {
+                    int n = b.v.Count, m = b.t.Count;
+                    for (int i = 0; i < n; i++) { var p = b.v[i]; p.y = 2f * y - p.y; var q = b.n[i]; q.y = -q.y; b.v.Add(p); b.n.Add(q); b.uv.Add(b.uv[i]); b.col.Add(b.col[i]); }
+                    for (int i = 0; i + 2 < m; i += 3) { b.t.Add(b.t[i] + n); b.t.Add(b.t[i + 2] + n); b.t.Add(b.t[i + 1] + n); }
+                }
             }
 
             /// <summary>Turns every builder into one mesh object.</summary>

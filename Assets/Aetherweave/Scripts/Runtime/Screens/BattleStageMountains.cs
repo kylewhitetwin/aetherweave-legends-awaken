@@ -23,6 +23,8 @@ namespace Aetherweave
         StageChoice look;
         bool Bridge { get { return look.kind == StageKind.RopeBridge; } }
         bool High { get { return look.kind == StageKind.HighPass; } }
+        /// <summary>The Wind of Knives (Kemmet's Night of the Weighing): the high pass in a storm at night.</summary>
+        bool Knives { get { return High && look.hour == StageHour.Night && look.mood == StageMood.Storm; } }
         bool Dark { get { return look.hour == StageHour.Night || look.hour == StageHour.Dusk; } }
         int detail;            // 0 low or Battery Saver, 1 medium, 2 high
         System.Random dice;
@@ -36,6 +38,7 @@ namespace Aetherweave
         {
             var s = new MountainStage { look = look, detail = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
             s.dice = new System.Random(210 + (int)look.kind);
+            if (s.Knives) s.stormSlant = 3.4f;
             s.Air(root, quality);
             s.TakeSavedLight(look);
             s.Tint();
@@ -509,7 +512,8 @@ namespace Aetherweave
         // ================================================================ what moves
 
         Drift[] banks, wisps, flakes, gusts, smoke;
-        StageMesh.QuadBatch bankB, wispB, flakeB, gustB, smokeB;
+        Drift[] knives;
+        StageMesh.QuadBatch knifeB, bankB, wispB, flakeB, gustB, smokeB;
 
         Drift[] Scatter(int n, float s0, float s1, float y0, float y1, float d0, float d1, float v0, float v1, float z0, float z1)
         {
@@ -537,6 +541,14 @@ namespace Aetherweave
             {
                 flakes = Scatter(detail == 0 ? 26 : 70, -16f, 19f, 0f, 7f, -4f, 13f, 0.5f, 1.0f, 0.05f, 0.12f);
                 flakeB = Batch("Snow", flakes.Length, Unlit(soft, Color.white, 2996), root);     // under the fighters, so no face is speckled
+            }
+            if (Knives)
+            {
+                // black glass in the wind: a few slivers, turning, a cold gleam on each as it comes round
+                knives = Scatter(detail == 0 ? 7 : 16, -20f, 22f, 0.8f, 5.6f, 5.8f, 13f, 6f, 11f, 0.7f, 1.35f);
+                knifeB = Batch("Knives", knives.Length, Unlit(NetherArt.Shard(), Color.white, 2995), root);
+                var turn = new Vector2[knives.Length * 4]; for (int i = 0; i < knives.Length; i++) { turn[i * 4] = new Vector2(0f, 0f); turn[i * 4 + 1] = new Vector2(1f, 0f); turn[i * 4 + 2] = new Vector2(1f, 1f); turn[i * 4 + 3] = new Vector2(0f, 1f); }
+                knifeB.Mesh.uv = turn;       // the picture lies along the wind
             }
             if (look.mood == StageMood.Smoke || look.mood == StageMood.War)
             {
@@ -587,6 +599,19 @@ namespace Aetherweave
                 }
                 gustB.Apply();
             }
+            if (knifeB != null)
+            {
+                for (int i = 0; i < knives.Length; i++)
+                {
+                    var f = knives[i]; float s = -24f + Mathf.Repeat(f.p.x + 24f + time * f.speed, 50f), a = -0.35f + 0.5f * Mathf.Sin(time * 1.7f + f.phase), spin = Mathf.Sin(time * (3f + f.phase * 0.4f) + f.phase);
+                    var at = At(s, f.p.y - 0.06f * s + 0.2f * Mathf.Sin(time * 1.3f + f.phase), f.p.z);
+                    Vector3 along = StageDraw.Right * Mathf.Cos(a) + new Vector3(0f, Mathf.Sin(a), 0f), across = new Vector3(0f, Mathf.Cos(a), 0f) - StageDraw.Right * Mathf.Sin(a);
+                    float fade = Mathf.Clamp01((s + 24f) / 5f) * Mathf.Clamp01((26f - s) / 5f), gleam = Mathf.Clamp01(spin * 1.6f - 0.7f);
+                    float l = 0.42f + 0.75f * gleam, w = f.size * (0.16f + 0.22f * Mathf.Abs(spin));
+                    knifeB.SetLean(i, at - along * (f.size * 0.5f), w, 0f, across, along * f.size, new Color(l * 0.80f, l * 0.92f, l * 1.05f, fade));
+                }
+                knifeB.Apply();
+            }
             if (flakeB != null)
             {
                 for (int i = 0; i < flakes.Length; i++)
@@ -616,6 +641,6 @@ namespace Aetherweave
                 flags[i].localRotation = Quaternion.Euler(0f, (9f * Mathf.Sin(time * 2.3f + i * 1.9f) + 5f * Mathf.Sin(time * 5.1f + i)) * Mathf.Min(2f, Gust), 0f) * Quaternion.AngleAxis(-6f + 5f * Mathf.Sin(time * 1.7f + i * 2.4f), StageDraw.Away);
         }
 
-        protected override void Disposed() { bankB = wispB = flakeB = gustB = smokeB = null; flags.Clear(); }
+        protected override void Disposed() { knifeB = bankB = wispB = flakeB = gustB = smokeB = null; flags.Clear(); }
     }
 }

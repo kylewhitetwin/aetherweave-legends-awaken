@@ -605,16 +605,16 @@ namespace Aetherweave
     {
         [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] static Texture2D hangings, raft;
 
-        static Texture2D Make(int w, int h, System.Func<float, float, Color> at)
+        public static Texture2D Make(int w, int h, System.Func<float, float, Color> at, bool mips = false)
         {
-            var t = new Texture2D(w, h, TextureFormat.RGBA32, false); var px = new Color32[w * h];
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, mips); var px = new Color32[w * h];
             for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) px[y * w + x] = at((x + 0.5f) / h, (y + 0.5f) / h);
-            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.filterMode = FilterMode.Bilinear; t.Apply(false, true);
+            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.filterMode = FilterMode.Bilinear; t.Apply(mips, true);      // mips for what lies flat or is seen small, or it would glitter
             return t;
         }
 
         /// <summary>Lays a colour over what is there, a shape's coverage deciding how much.</summary>
-        static void Over(ref Color c, Color top, float cover)
+        public static void Over(ref Color c, Color top, float cover)
         {
             cover = Mathf.Clamp01(cover) * top.a; if (cover <= 0f) return;
             float a = cover + c.a * (1f - cover), k = cover / a;
@@ -641,7 +641,7 @@ namespace Aetherweave
         }
 
         /// <summary>One marigold: ruffled rings of petals, darker in the folds, gold or deep orange.</summary>
-        static void Flower(ref Color c, float x, float y, float cx, float cy, float r, bool gold, float bright)
+        public static void Flower(ref Color c, float x, float y, float cx, float cy, float r, bool gold, float bright)
         {
             float dx = x - cx, dy = y - cy, d = Mathf.Sqrt(dx * dx + dy * dy) / r; if (d > 1.1f) return;
             float a = Mathf.Atan2(dy, dx), edge = 0.93f + 0.07f * Mathf.Sin(a * 11f), ring = d * 3.4f + 0.16f * Mathf.Sin(a * 9f + Mathf.Floor(d * 3.4f) * 1.7f), fold = ring - Mathf.Floor(ring);
