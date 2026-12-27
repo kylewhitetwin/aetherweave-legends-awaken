@@ -180,7 +180,7 @@ stage("6-11", "Aurelian in the Corridor", 46, 1.2, [[IB, IR], [IB, IR, IG]], "",
           ("S", "xico", "angry", "Through them!"),
       ]),
       ("Aurelian in the Corridor", "palace", [
-          ("N", "Afterwards, the corridor goes quiet. Then the lamps along the wall flicker, one by one."),
+          ("N", "Afterwards, the corridor goes quiet. Then the torches along the wall flicker, one by one."),
           ("N", "A young lion in a sea-blue coat walks out of the shadows, a slim sword in his hand and a thin crown of coral in his mane. His eyes are empty. A chain of light runs from his chest back down the corridor, to a scarred war-hound in steel who holds a glowing stone on a cord wrapped round his fist."),
           ("S", "Chain-Keeper", None, "Champion. Nobody leaves."),
           ("N", "The lion bows to them, beautifully, the way a prince bows. Then he moves. Xico's spear goes flying. Bram hits the wall. Tezca's blow cuts nothing but air."),

@@ -191,7 +191,7 @@ stage("5-11", "Gonzalo", 36, 1.0, [], "",
 
 stage("5-12", "Neli's Teacher", 37, 1.0, [], "",
       ("Neli's Teacher", "night", [
-          ("N", "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile."),
+          ("N", "The scribes' house, after dark: bark-paper books, pots of red and black ink, one torch. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile."),
           ("S", "Ix Kanul", None, "Gonzalo. You've brought me northerners."),
           ("S", "Gonzalo", None, "They know Neli."),
           ("N", "The brush stops."),
@@ -218,7 +218,7 @@ stage("5-13", "Into the Tombs", 37, 1.15, [[GM, GM], [GM, HG]], "",
       card("Into the Tombs", "night", "Behind a painted king, a door no wider than a gecko. Down into the dark, where the old kings sleep, and the things that live in the dark don't."))
 
 stage("5-14", "The Painted Halls", 38, 1.15, [[SS, GM], [SS, GM, SS]], "",
-      card("The Painted Halls", "night", "Nilo leads by lamplight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading."))
+      card("The Painted Halls", "night", "Nilo leads by torchlight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading."))
 
 stage("5-15", "The Upper Tombs", 38, 1.2, [[NM, NM], [NM, HG]], "",
       card("The Upper Tombs", "night", "The stairs climb through the pyramid's heart. Far above, faint through the stone, comes the sound of a chain."))

@@ -73,7 +73,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - **No Old World things in native contexts:**
   - Animals: goats, sheep, pigs, chickens, cows, horses, oxen, cats, pigeons (use doves).
   - Food and drink: wool, oranges, bread, wheat, cinnamon, tea, coffee, lemons, limes, mangoes, bananas, rice, sugar, wine, beer (use octli).
-  - **Loosened by the owner (26 Dec, v173)** so that the text stays easy for an English reader: door, minute, lamp and letter are fine. Breno's sun-disc can be called a coin.
+  - **Loosened by the owner (26 Dec, v173)** so that the text stays easy for an English reader: door, minute and letter are fine. **Lamps (owner, 27 Dec, v189): natives use torches; lamps are for Old World people and places only** (the Spanish camp, Hildergrant, Ming's lanterns). Breno's sun-disc can be called a coin.
   - Buildings and fittings: locks, hinges, latches and keys (use bars, pins and curtains), chimneys, bellows (use blowpipes), clocks, candles, lanterns (use torches or lamps), big bells (small copper bells and conches are fine).
   - Objects and transport: coins (money is cacao beans), steel, iron and brass (copper is native), carts and wheels, barrels and crates (use baskets and bales), forks, buckets, compasses, ships, sails, masts and decks (use canoes), cannonballs, miles, spectacles.
   - Names: English or Spanish names for natives.

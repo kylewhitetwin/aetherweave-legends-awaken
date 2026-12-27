@@ -180,8 +180,8 @@
    "greetings": [
     "Good morning, Weaver. The house of books is quiet, the cacao is not. Come.",
     "Good afternoon. Mind the stacks — knowledge topples.",
-    "Evening, Weaver. The lamps are lit and the old books are gossiping.",
-    "Still reading, Weaver? Then I'll keep the lamp trimmed."
+    "Evening, Weaver. The torches are lit and the old books are gossiping.",
+    "Still reading, Weaver? Then I'll keep the torch going."
    ],
    "outfit": "#1f4a34",
    "outfit2": "#e9e1cc",
@@ -1448,7 +1448,7 @@
    "greetings": [
     "Morning! Early bird gets the best deals. And the unguarded ones.",
     "Market's busy. Perfect. Nobody notices a weasel in a crowd.",
-    "Evening's my favourite. Everything looks better by lamplight. Especially gold.",
+    "Evening's my favourite. Everything looks better by torchlight. Especially gold.",
     "Night, Weaver. Bar your door. ...Not because of me. Probably."
    ],
    "outfit": "#ece6dc",
@@ -1554,8 +1554,8 @@
    "greetings": [
     "Good morning, Weaver! Breakfast is warm, the floor is swept, and nothing is on fire yet.",
     "Midday. Have you had water? Have some water.",
-    "The lamps are lit. I counted everyone back through the palace doors.",
-    "Bed. Now. I'll leave the lamp low and the door open a crack."
+    "The torches are lit. I counted everyone back through the palace doors.",
+    "Bed. Now. I'll leave a torch burning and the door open a crack."
    ],
    "outfit": "#e8dcc0",
    "outfit2": "#2f7a55",
@@ -8999,7 +8999,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "By lamplight Elden is painting tiny glyphs in the margins of a battered folding book."
+     "text": "By torchlight Elden is painting tiny glyphs in the margins of a battered folding book."
     },
     {
      "kind": "Say",
@@ -11464,7 +11464,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn at the market. Renzo's lamp is the only one lit. He's wrapping a tamale in a leaf before you've reached the counter."
+     "text": "Dawn at the market. Renzo's torch is the only one lit. He's wrapping a tamale in a leaf before you've reached the counter."
     },
     {
      "kind": "Say",
@@ -11562,7 +11562,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. The clinic is quiet. Renzo sits alone under the last lamp, running a knotted cord through his fingers."
+     "text": "Night. The clinic is quiet. Renzo sits alone under the last torch, running a knotted cord through his fingers."
     },
     {
      "kind": "Say",
@@ -25252,7 +25252,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.",
+     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one torch. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.",
      "choices": []
     },
     {
@@ -25431,7 +25431,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nilo leads by lamplight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
+     "text": "Nilo leads by torchlight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
      "choices": []
     }
    ]
@@ -26954,7 +26954,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the corridor goes quiet. Then the lamps along the wall flicker, one by one.",
+     "text": "Afterwards, the corridor goes quiet. Then the torches along the wall flicker, one by one.",
      "choices": []
     },
     {
@@ -28091,7 +28091,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, lamp held high. Tzayul copies each wall onto bark paper as fast as he can.",
+     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, torch held high. Tzayul copies each wall onto bark paper as fast as he can.",
      "choices": []
     },
     {
@@ -28166,7 +28166,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca stops. The lamp shakes.",
+     "text": "Tezca stops. The torch shakes.",
      "choices": []
     },
     {
