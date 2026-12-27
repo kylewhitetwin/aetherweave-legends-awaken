@@ -238,6 +238,9 @@ namespace Aetherweave
 
         /// <summary>The first fight of a new game (1-1 with the tutorial on; owner, 27 Dec): no hero falls below 1 HP.</summary>
         public bool heroesHold;
+        /// <summary>While the battle lesson runs, the last enemy standing doesn't fall below 1 HP, so every step gets its turn.</summary>
+        public bool lastFoeHolds;
+        bool LastFoe(BattleUnit t) { if (t.isHero || wave < WaveCount - 1) return false; foreach (var e in enemies) if (e != t && !e.dead) return false; return true; }
 
         public BattleEngine(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed) : this(stage, team, cfg, seed, Formation.ShieldWall) { }
 
@@ -1508,7 +1511,7 @@ namespace Aetherweave
             float rem = dmg;
             float hpBefore = t.hp;
             if (t.shield > 0) { float ab = Mathf.Min(t.shield, rem); t.shield -= ab; rem -= ab; }
-            t.hp = Mathf.Max(heroesHold && t.isHero ? 1 : 0, t.hp - rem);
+            t.hp = Mathf.Max((heroesHold && t.isHero) || (lastFoeHolds && LastFoe(t)) ? 1 : 0, t.hp - rem);
             a.damageDealt += dmg;
             if (t.isHero) t.energy = Mathf.Min(t.ultCost, t.energy + cfg.energyWhenHit);
             if (crit && a.isHero && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);

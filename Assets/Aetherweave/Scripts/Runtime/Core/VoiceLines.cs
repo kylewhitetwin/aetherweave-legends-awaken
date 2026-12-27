@@ -24,11 +24,16 @@ namespace Aetherweave
         public static string Path(string heroId, string kind) { return "Voice/Lines/" + heroId + "/" + heroId + "_" + kind; }
 
         /// <summary>Townsfolk voices (Citizens.Voice) have no recordings and keep the babble voice.</summary>
+        /// <summary>Heroes whose old recordings no longer play (Kyle, 27 Dec: Tezca, Tochin and Mazatl; the voices don't fit them
+        /// now). Their other forms are silent too. Take an id out once he has new recordings.</summary>
+        static readonly HashSet<string> Silenced = new HashSet<string> { "tezca", "pip", "rowan" };
+        static bool IsSilenced(CharacterData c) { return Silenced.Contains(c.id) || (!string.IsNullOrEmpty(c.formOf) && Silenced.Contains(c.formOf)); }
+
         public static bool IsCitizen(CharacterData c) { return c != null && c.id != null && c.id.StartsWith("citizen_"); }
 
         public static AudioClip Clip(CharacterData c, string kind)
         {
-            if (c == null || string.IsNullOrEmpty(c.id) || string.IsNullOrEmpty(kind) || IsCitizen(c)) return null;
+            if (c == null || string.IsNullOrEmpty(c.id) || string.IsNullOrEmpty(kind) || IsCitizen(c) || IsSilenced(c)) return null;
             string key = c.id + "_" + kind;
             AudioClip clip;
             if (!clips.TryGetValue(key, out clip))

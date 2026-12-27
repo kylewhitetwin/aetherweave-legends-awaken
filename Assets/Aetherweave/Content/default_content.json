@@ -3312,8 +3312,8 @@
    "boss": false,
    "intro": "stage_1-2",
    "outro": "stage_1-2_after",
-   "power": 1.0,
-   "attack": 1.314,
+   "power": 0.85,
+   "attack": 0.75,
    "waves": [
     {
      "enemies": [
@@ -19604,7 +19604,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The council sits. You will stay inside these walls, Prince, both of you, until it is decided what this stranger is.",
+     "text": "The council sits. You will stay inside the palace, Prince, both of you, until it is decided what this stranger is.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -19619,13 +19619,13 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "home",
+     "bg": "palace_day",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, in the guest loft. A pebble clicks against the shutter. Below the window, Reyn crouches on the canal wall.",
+     "text": "Later that morning, in the guest loft. A pebble skips across the floor. Reyn is crouched on the ledge outside the open window.",
      "choices": []
     },
     {

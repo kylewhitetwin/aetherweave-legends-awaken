@@ -60,6 +60,8 @@ namespace Aetherweave
         public const float TopLeftWidth = TopSide / TopZoom;
         /// <summary>The scales in use this frame, and how high the bottom row reaches (canvas units).</summary>
         public float TopScale { get; private set; }
+        /// <summary>How far down the turn order reaches (canvas units).</summary>
+        public float TopInset { get { return 14f + (NowSize + 40f) * TopScale; } }
         public float BottomScale { get; private set; }
         public float BottomHeight { get; private set; }
 

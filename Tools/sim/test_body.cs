@@ -157,14 +157,20 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Func<List<HeroEntry>> five=()=>{ var l=new List<HeroEntry>(); int k=0; foreach(var id in new[]{"hector","bram","pip","tezca_prince","rowan"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1,slot=k++}); return l; };
   int kos=0, wins=0, shortest=99; for(int k=0;k<400;k++){ var r=BattleEngine.Simulate(f1,five(),cfg,k,600); if(r.won) wins++; kos+=r.heroDeaths; shortest=Math.Min(shortest,r.rounds); }
   Check(f1!=null && f1.waves.Count==1 && wins==400 && kos==0 && shortest>=2,"1-1: one wave, 400 of 400 won with nobody knocked out, never under "+shortest+" rounds");
-  // the lesson as it is played: Attack, Skill, a lent Ultimate, Guard, then two free turns with the tips on elements and Auto
-  int cut=0, spare=99; for(int k=0;k<400;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=true; e.NextWave(); int step=0, turns=0;
+  // the lesson as it is played: Attack, aim and Attack, Skill, a lent Ultimate, Guard, then the word on Auto (Kyle, 27 Dec)
+  int cut=0, spare=99; for(int k=0;k<400;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=true; e.lastFoeHolds=true; e.NextWave(); int step=0, turns=0;
     while(!e.over && turns<400){ var s1=e.Advance(); if(s1==BattleStep.Victory||s1==BattleStep.Defeat) break; if(s1==BattleStep.WaveCleared){ e.NextWave(); continue; } var u=e.current; turns++;
-      if(s1==BattleStep.HeroTurn){ BattleUnit t; var act=e.AutoAction(u,out t); if(step==2) u.energy=u.ultCost;
-        if(step<4){ act=step==0?ActionKind.Attack:step==1?ActionKind.Skill:step==2?ActionKind.Ultimate:ActionKind.Defend; if(!e.CanUse(u,act)) act=ActionKind.Attack; t=e.DefaultTarget(u,act); }
-        e.HeroAct(u,act,t); step++; } else e.EnemyAct(u); e.EndTurn(u); }
+      if(s1==BattleStep.HeroTurn){ BattleUnit t; var act=e.AutoAction(u,out t); if(step==3) u.energy=u.ultCost;
+        if(step<5){ act=step<2?ActionKind.Attack:step==2?ActionKind.Skill:step==3?ActionKind.Ultimate:ActionKind.Defend; if(!e.CanUse(u,act)) act=ActionKind.Attack; t=e.DefaultTarget(u,act); }
+        e.HeroAct(u,act,t); step++; if(step>=5) e.lastFoeHolds=false; } else e.EnemyAct(u); e.EndTurn(u); }
     if(step<6) cut++; spare=Math.Min(spare,step); }
   Check(cut==0,"1-1's lesson has time for all six steps before the last beast runs (fewest hero turns: "+spare+", cut short in "+cut+" of 400)");
+  // 1-2 before the levelling lesson (Kyle, 27 Dec: "we need to be able to beat the stages before the leveling tutorial"): a brand-new
+  // team at level 1, with Tlachi and Reyn beside it as in the scene
+  StageData f2=null; for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]=="1-2") f2=CAMP[i];
+  int w2=0, ko2=0; for(int k=0;k<400;k++){ var l=new List<HeroEntry>(); foreach(var id in new[]{"tezca_prince","pip","rowan","hector","reyn"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1}); var r=BattleEngine.Simulate(f2,l,cfg,k,3000); if(r.won) w2++; ko2+=r.heroDeaths; }
+  Check(w2>=396,"1-2: a new level 1 team wins "+w2+" of 400 ("+(ko2/400f).ToString("0.00")+" knocked out a fight)");
+  Check(System.IO.File.ReadAllText("Assets/Aetherweave/Resources/Render/AW_LitCut.mat").Contains("- _ALPHATEST_ON"),"a sample material keeps leaf cut-outs in phone builds");
   float keepAtk=f1.enemyAttack; f1.enemyAttack=60f; int fell=0, low=99; bool plainFalls=false;
   for(int pass=0;pass<2;pass++) for(int k=0;k<20;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=pass==0; e.NextWave(); for(int t=0;t<40;t++) foreach(var en in e.enemies.ToArray()) if(!en.dead) e.EnemyAct(en);
     foreach(var h in e.heroes){ if(pass==0){ if(h.dead) fell++; low=Math.Min(low,Mathf.RoundToInt(h.hp)); } else if(h.dead) plainFalls=true; } }
@@ -663,7 +669,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Game.Card("tezca_prince")=="tezca" && Game.Card("pip")=="pip" && Game.ActiveForm("tezca")==CH["tezca_prince"],"the prince is Tezca's card, shown as the prince");
   var s11=new StageData{id="1-1",level=1}; var g=Game.StageGuests(s11);
   Check(g.Count==2 && g[0].id=="hector" && g[1].id=="bram","Hector and Bram are guests in 1-1");
-  Check(Game.StageGuests(new StageData{id="1-2",level=2}).Count==0,"no guests after 1-1");
+  { var g2=Game.StageGuests(new StageData{id="1-2",level=2}); Check(g2.Count==2 && g2[0].id=="hector" && g2[1].id=="reyn" && Game.StageGuests(new StageData{id="1-4",level=2}).Count==0,"Tlachi and Reyn come along in 1-2, as the scene says; no guests after it"); }
   Game.Owned("pip").level=4; var en=Game.StageEntries(s11);
   Check(en.Count==5 && en.TrueForAll(x=>x.slot>=0) && en.Exists(x=>x.character.id=="hector" && Game.Owned("hector")==null),"1-1 fights with five: your three and the two guests, rows set by class");
   Check(Game.GuestLevel()==4 && en.Find(x=>x.character.id=="bram").stats.hp==Game.BaseStats(CH["bram"],cfg,4,0,0).hp,"guests fight at the team's highest level");

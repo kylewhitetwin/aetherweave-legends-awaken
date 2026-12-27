@@ -267,6 +267,7 @@ namespace Aetherweave
 
         [NoAutoStaticsCleanup] static readonly Dictionary<string, string[]> Guests = new Dictionary<string, string[]>
         {
+            { "1-2", new[] { "hector", "reyn" } },   // the scene before it has them come along (Kyle, 27 Dec: 1-2 must be winnable before the levelling lesson)
             { "1-1", new[] { "hector", "bram" } },   // they join the fight in the market (Reyn only in the story)
         };
 
