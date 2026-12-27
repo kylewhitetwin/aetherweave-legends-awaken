@@ -86,7 +86,7 @@ namespace Aetherweave
         readonly List<Fig> figs = new List<Fig>();
         [AutoStaticsCleanup] static int[] chibiTris;
 
-        GameObject world;
+        GameObject world, stageRoot;   // stageRoot: the place's own scenery, under world
         Camera cam;
         StagePlace stage;
         BattleEngine eng;
@@ -222,7 +222,18 @@ namespace Aetherweave
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
 
             int q = ProtoSettings.Quality;
-            stage = BattleStagePlaces.Build(outcome, stageData, world.transform, q);   // the fight's own place and light
+            stageRoot = new GameObject("Place"); stageRoot.transform.SetParent(world.transform, false);
+            stage = BattleStagePlaces.Build(outcome, stageData, stageRoot.transform, q);   // the fight's own place and light
+            ReadStage(q);
+            scam = new StageCam(cam);
+            ApplyMotion();
+            PlaceCamera(0f);
+            scam.Tick(0f, 0f, 0f);
+        }
+
+        /// <summary>Takes the background, ambient, fog and colour grade from the stage.</summary>
+        void ReadStage(int q)
+        {
             cam.backgroundColor = stage.ClearColor;
             RenderKit.CameraFX(cam, Settings.BatterySaver ? 0 : q, false);
             if (RenderKit.Urp) RenderKit.SetAmbient(stage.AmbientSky, stage.AmbientEquator, stage.AmbientGround);
@@ -231,10 +242,6 @@ namespace Aetherweave
             RenderSettings.fogColor = stage.FogColor; RenderSettings.fogStartDistance = stage.FogStart; RenderSettings.fogEndDistance = stage.FogEnd;
             post = RenderKit.PostFX(world.transform, stage.Grade, Settings.BatterySaver ? 0 : q);
             AddDepthBlur(post, q);
-            scam = new StageCam(cam);
-            ApplyMotion();
-            PlaceCamera(0f);
-            scam.Tick(0f, 0f, 0f);
             if (stage.Sun != null) sunBase = stage.Sun.intensity;
             ambBase = RenderSettings.ambientLight;
         }

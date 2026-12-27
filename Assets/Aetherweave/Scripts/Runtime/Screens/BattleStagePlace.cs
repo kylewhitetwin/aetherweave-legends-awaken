@@ -11,6 +11,7 @@ namespace Aetherweave
     public enum StageMood { Clear, Mist, Smoke, War }
 
     /// <summary>Where a fight happens and in what light.</summary>
+    [System.Serializable]
     public struct StageChoice
     {
         public StageKind kind; public StageHour hour; public StageMood mood;
@@ -63,6 +64,9 @@ namespace Aetherweave
         /// <summary>How tall something in front of the fighters may be, so it stays below the nearest one's feet.</summary>
         public static float FrontHeight(float depth) { return Mathf.Max(0f, (-3.6f - depth) * 0.5f); }
 
+        /// <summary>How high the picture reaches at a depth (metres): anything above it is out of the frame.</summary>
+        public static float PictureTop(float depth) { return 7.749f - (depth + 18.351f) * 0.069927f; }
+
         /// <summary>A thing a place stands somewhere (kept for the tests).</summary>
         public struct Prop { public string what; public float side, depth, half, height; }
 
@@ -109,12 +113,19 @@ namespace Aetherweave
         protected Material Lit(Texture tex, Color c, float smooth = 0.12f, float metal = 0f) { return Own(RenderKit.Lit(tex, c, smooth, metal)); }
         protected Material Unlit(Texture tex, Color c, int queue) { return Own(RenderKit.Unlit(tex, c, queue)); }
 
+        readonly Dictionary<string, Material> surfaces = new Dictionary<string, Material>();
+
         /// <summary>A lit material from the artist's texture (tinted), or a plain colour when the texture is missing.</summary>
         protected Material Mat(string tex, Color fallback, Color tint, float smooth, float metal, float bump)
         {
+            // the same surface asked for twice is one material, so its pieces stay one mesh
+            string key = tex + tint.r + "," + tint.g + "," + tint.b + "," + smooth + "," + metal + "," + bump;
+            Material m;
+            if (surfaces.TryGetValue(key, out m)) return m;
             var t = CityTex.Load(tex);
-            var m = Lit(t, t != null ? tint : fallback, smooth, metal);
+            m = Lit(t, t != null ? tint : fallback, smooth, metal);
             if (t != null) RenderKit.Bump(m, CityTex.LoadNormal(tex), bump);
+            surfaces[key] = m;
             return m;
         }
 
@@ -186,8 +197,117 @@ namespace Aetherweave
             Sun.type = LightType.Directional;
             Sun.color = color;
             Sun.intensity = intensity;
+            sunTilt = tilt; sunTurn = turn;
             RenderKit.SunShadows(Sun, quality, Settings.BatterySaver, shadow);
         }
+
+        // ---------------------------------------------------------------- tuned by hand (Battle Stage Lab)
+
+        float sunTilt, sunTurn;
+        /// <summary>The light the code gave this place, before anything saved was put over it.</summary>
+        public StageLight CodeLight { get; private set; }
+
+        /// <summary>Right after a place has set its light: a look saved for exactly this place, hour and air replaces it.</summary>
+        protected void TakeSavedLight(StageChoice c)
+        {
+            CodeLight = ReadLight();
+            var looks = BattleStageLooks.Current;
+            var saved = looks != null ? looks.LightFor(c) : null;
+            if (saved != null) Use(saved);
+        }
+
+        StageLight ReadLight()
+        {
+            var g = Grade;
+            return new StageLight
+            {
+                sun = Sun != null ? Sun.color : Color.white, sunStrength = Sun != null ? Sun.intensity : 0f, sunTilt = sunTilt, sunTurn = sunTurn,
+                ambientSky = AmbientSky, ambientSides = AmbientEquator, ambientGround = AmbientGround,
+                fog = FogColor, fogStart = FogStart, fogEnd = FogEnd, background = ClearColor,
+                exposure = g.exposure, contrast = g.contrast, saturation = g.saturation, temperature = g.temperature, tint = g.tint,
+                bloom = g.bloom, bloomThreshold = g.bloomThreshold, vignette = g.vignette, splitBalance = g.splitBalance,
+                filter = g.filter, shadowTone = g.splitShadows, highlightTone = g.splitHighlights
+            };
+        }
+
+        /// <summary>Puts a light on this place (the screen then reads fog, ambient and grade from it again).</summary>
+        public void Use(StageLight l)
+        {
+            if (l == null) return;
+            if (Sun != null) { Sun.color = l.sun; Sun.intensity = l.sunStrength; Sun.transform.rotation = Quaternion.Euler(l.sunTilt, l.sunTurn, 0f); }
+            AmbientSky = l.ambientSky; AmbientEquator = l.ambientSides; AmbientGround = l.ambientGround;
+            FogColor = l.fog; FogStart = l.fogStart; FogEnd = Mathf.Max(l.fogStart + 1f, l.fogEnd); ClearColor = l.background;
+            Grade = new RenderKit.Grade
+            {
+                exposure = l.exposure, contrast = l.contrast, saturation = l.saturation, temperature = l.temperature, tint = l.tint,
+                bloom = l.bloom, bloomThreshold = l.bloomThreshold, vignette = l.vignette, splitBalance = l.splitBalance,
+                filter = l.filter, splitShadows = l.shadowTone, splitHighlights = l.highlightTone
+            };
+        }
+
+        /// <summary>A prop placed by hand, as it came out: its size, whether its model exists, whether it's out of the way.</summary>
+        public struct Placed { public Prop box; public bool found, fits; }
+        /// <summary>The props placed by hand, in the asset's order.</summary>
+        public readonly List<Placed> Extras = new List<Placed>();
+
+        /// <summary>The size of a prop placed by hand. False (and nothing is built) when there is no such model.</summary>
+        public static bool Box(StageProp p, out Prop box) { return Box(p, p != null && !Shared(p.model) ? ReadModel(p.model) : null, out box); }
+
+        static bool Shared(string model) { return model == "Brazier" || model == "Banner" || model == "Leaves"; }
+
+        static bool Box(StageProp p, List<ModelPart> parts, out Prop box)
+        {
+            box = new Prop { what = p != null ? p.model : "" };
+            if (p == null) return false;
+            box.side = p.side; box.depth = p.depth; box.height = p.height;
+            if (p.height <= 0f) return false;
+            if (p.model == "Brazier") { box.half = 0.6f * p.height / BrazierTall; return true; }
+            if (p.model == "Banner") { box.height = Mathf.Max(BannerLeast, p.height); box.half = 2f; return true; }
+            if (p.model == "Leaves") { box.half = p.height * 0.6f; return true; }
+            float top, wide; Measure(parts, out top, out wide);
+            if (top < 0.0001f) return false;
+            box.half = wide * 0.5f * p.height / top;
+            return true;
+        }
+
+        const float BrazierTall = 2.2f, BannerLeast = 4f;   // a brazier's own height; a banner's cloth is 3.2 m long
+        Material bed;
+
+        /// <summary>Merges the props placed by hand in with the place's own scenery, before it becomes meshes.</summary>
+        protected void AddSavedProps(Near k, Transform root, StageKind place, int quality)
+        {
+            var looks = BattleStageLooks.Current;
+            var list = looks != null ? looks.PropsFor(place) : null;
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var p = list[i];
+                Prop box;
+                bool found = Box(p, p != null && !Shared(p.model) ? Model(p.model) : null, out box);
+                Extras.Add(new Placed { box = box, found = found, fits = found && Fits(box) });
+                if (!found) continue;
+                var at = At(p.side, 0f, p.depth);
+                if (p.model == "Brazier" || p.model == "Banner")
+                {
+                    var stone = Mat("temple_stone_dark", new Color(0.40f, 0.36f, 0.33f), Color.white, 0.1f, 0f, 1f);
+                    var gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), Color.white, 0.55f, 0.8f, 0.6f);
+                    if (p.model == "Brazier")
+                    {
+                        if (bed == null) { bed = Lit(null, new Color(1f, 0.55f, 0.18f), 0f, 0f); RenderKit.Emit(bed, new Color(3.2f, 1.45f, 0.35f)); }
+                        Brazier(k, root, at, p.height / BrazierTall, stone, gold, bed, 1f, quality >= 2, i * 1.7f);
+                    }
+                    else Banner(k, root, at, box.height, p.turn > 180f ? -1f : 1f, stone, gold,
+                        Mat("wood_planks", new Color(0.45f, 0.30f, 0.20f), Color.white, 0.1f, 0f, 0.6f), Mat("banner_fabric_red", new Color(0.70f, 0.13f, 0.10f), Color.white, 0.05f, 0f, 0.6f), i * 1.3f);
+                }
+                else if (p.model == "Leaves")
+                {
+                    if (clump == null) { var t = CityTex.Load("foliage_frond"); clump = Lit(t != null ? t : CityTex.Frond(), new Color(0.80f, 0.92f, 0.74f), 0.05f); AlphaCut(clump, 0.45f); k.flat.Add(clump); }
+                    k[clump].Card(at, p.height * 1.2f, p.height, StageMesh.YawRight(at, RestCamera), Vector2.zero, Vector2.one);
+                }
+                else Nature(k, p.model, at, p.turn, p.height, 0f, !p.model.StartsWith("Fern") && !p.model.StartsWith("Bush") && !p.model.StartsWith("Plant"));
+            }
+        }
+        Material clump;
 
         // ---------------------------------------------------------------- nature models
 
@@ -203,9 +323,14 @@ namespace Aetherweave
         List<ModelPart> Model(string name)
         {
             List<ModelPart> parts;
-            if (models.TryGetValue(name, out parts)) return parts;
-            parts = new List<ModelPart>();
-            models[name] = parts;
+            if (!models.TryGetValue(name, out parts)) models[name] = parts = ReadModel(name);
+            return parts;
+        }
+
+        static List<ModelPart> ReadModel(string name)
+        {
+            var parts = new List<ModelPart>();
+            if (string.IsNullOrEmpty(name)) return parts;
             var prefab = Resources.Load<GameObject>("Models/Nature/" + name);
             if (prefab == null) return parts;
             var top = prefab.transform;
@@ -246,12 +371,19 @@ namespace Aetherweave
             return m;
         }
 
+        /// <summary>A model's height above its foot and its width, in its own units.</summary>
+        static void Measure(List<ModelPart> parts, out float top, out float wide)
+        {
+            top = 0f; wide = 0f;
+            if (parts == null) return;
+            foreach (var p in parts) foreach (var v in p.v) { top = Mathf.Max(top, v.y); wide = Mathf.Max(wide, Mathf.Max(Mathf.Abs(v.x), Mathf.Abs(v.z)) * 2f); }
+        }
+
         /// <summary>Merges a nature model in, scaled to a height (and no wider than maxWidth). False if it isn't there.</summary>
         protected bool Nature(Near k, string name, Vector3 at, float yaw, float height, float maxWidth = 0f, bool shadows = true)
         {
             var parts = Model(name);
-            float top = 0f, wide = 0f;
-            foreach (var p in parts) foreach (var v in p.v) { top = Mathf.Max(top, v.y); wide = Mathf.Max(wide, Mathf.Max(Mathf.Abs(v.x), Mathf.Abs(v.z)) * 2f); }
+            float top, wide; Measure(parts, out top, out wide);
             if (top < 0.0001f) return false;
             float s = height / top;
             if (maxWidth > 0f && wide * s > maxWidth) s = maxWidth / wide;
