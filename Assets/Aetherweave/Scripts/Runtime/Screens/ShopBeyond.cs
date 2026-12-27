@@ -21,68 +21,72 @@ namespace Aetherweave
             foreach (var it in BeyondShop.Items) BeyondCard(grid, it);
         }
 
-        /// <summary>A stylised world (placeholder shapes, no map art) with the three heroes' homelands.</summary>
+        const float MapW = 1370f, MapH = 380f;
+
+        /// <summary>The world as Tonatitlan's painters see it (Muse's map, 27 Dec 2026: Resources/Backdrops/origins_map) with the
+        /// three heroes' homelands. Every hero you own lights his pin, and a gold thread ties his home to the Sunwheel.</summary>
         void OriginsMap(RectTransform content)
         {
-            var panel = UI.Image(content, new Color32(16, 30, 44, 255), UI.Rounded, "OriginsMap");
+            var art = Resources.Load<Sprite>("Backdrops/origins_map");
+            var panel = UI.Image(content, art != null ? Color.white : (Color)new Color32(16, 30, 44, 255), art != null ? art : UI.Rounded, "OriginsMap");
             UI.Outline(panel, UI.SandstoneDark, 2);
-            UI.Size(panel, 1370, 380);
+            UI.Size(panel, MapW, MapH);
             var sea = panel.rectTransform;
-            // rough land masses: soft ovals in parchment brown
-            var land = new Color(0.42f, 0.34f, 0.22f, 0.85f);
-            float[,] blobs =
-            {
-                // x, y, w, h (fractions of the panel)
-                { 0.17f, 0.70f, 0.16f, 0.30f },  // North America
-                { 0.27f, 0.30f, 0.09f, 0.36f },  // South America
-                { 0.49f, 0.74f, 0.08f, 0.16f },  // Europe
-                { 0.45f, 0.77f, 0.02f, 0.07f },  // Britain
-                { 0.53f, 0.42f, 0.11f, 0.40f },  // Africa
-                { 0.60f, 0.30f, 0.018f, 0.08f }, // Madagascar
-                { 0.70f, 0.70f, 0.24f, 0.30f },  // Asia
-                { 0.84f, 0.26f, 0.09f, 0.16f },  // Australia
-            };
-            for (int i = 0; i < blobs.GetLength(0); i++)
-            {
-                var b = UI.Image(sea, land, UI.Circle, "Land");
-                b.raycastTarget = false;
-                Vector2 at = new Vector2(blobs[i, 0], blobs[i, 1]);
-                b.rectTransform.anchorMin = b.rectTransform.anchorMax = at;
-                b.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-                b.rectTransform.sizeDelta = new Vector2(blobs[i, 2] * 1370f, blobs[i, 3] * 380f);
-                b.rectTransform.anchoredPosition = Vector2.zero;
-            }
+            foreach (var it in BeyondShop.Items) if (it.hero && BeyondShop.Lit(it)) Thread(sea, it);
             foreach (var it in BeyondShop.Items)
             {
                 if (!it.hero) continue;
                 bool lit = BeyondShop.Lit(it);
-                var pin = UI.Image(sea, lit ? UI.GoldBright : UI.Disabled, UI.Circle, "Pin_" + it.id);
-                pin.raycastTarget = false;
-                pin.rectTransform.anchorMin = pin.rectTransform.anchorMax = new Vector2(it.x, it.y);
-                pin.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-                pin.rectTransform.sizeDelta = new Vector2(30, 30);
-                pin.rectTransform.anchoredPosition = Vector2.zero;
-                UI.Outline(pin, UI.Obsidian, 2);
+                var spot = UI.Node("Pin_" + it.id, sea);
+                spot.anchorMin = spot.anchorMax = new Vector2(it.x, it.y); spot.pivot = new Vector2(0.5f, 0.5f);
+                spot.sizeDelta = new Vector2(30, 30); spot.anchoredPosition = Vector2.zero;
                 if (lit)
                 {
-                    var glow = UI.Image(pin.transform, new Color(1f, 0.85f, 0.4f, 0.45f), UI.Soft, "Glow");
-                    glow.raycastTarget = false;
+                    var glow = UI.Image(spot, new Color(1f, 0.85f, 0.4f, 0.55f), UI.Soft, "Glow"); glow.raycastTarget = false;
                     UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(90, 90));
-                    glow.transform.SetAsFirstSibling();
                 }
+                var rim = UI.Image(spot, UI.Obsidian, UI.Circle, "Rim"); rim.raycastTarget = false; UI.Fill(rim.rectTransform);
+                var pin = UI.Image(spot, lit ? UI.GoldBright : UI.Disabled, UI.Circle, "Pin"); pin.raycastTarget = false; UI.Fill(pin.rectTransform, 4, 4, 4, 4);
+                // the name on a dark plate: the painting under it is too lively to read on
                 var c = Game.DB.Character(it.id);
-                var label = UI.Text(sea, it.place + (c != null ? "\n<size=18>" + c.ShortName + "</size>" : ""), 20, lit ? UI.GoldBright : UI.Mute, TextAnchor.UpperCenter, true);
-                label.raycastTarget = false;
-                label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(it.x, it.y);
-                label.rectTransform.pivot = new Vector2(0.5f, 1f);
-                label.rectTransform.sizeDelta = new Vector2(260, 56);
-                label.rectTransform.anchoredPosition = new Vector2(0, -20);
-                UI.Shadow(label, 2);
+                var plate = UI.Image(sea, new Color(0.07f, 0.055f, 0.045f, 0.84f), UI.RoundedSmall, "Name_" + it.id); plate.raycastTarget = false;
+                var label = UI.Text(plate.transform, it.place + (c != null ? "\n<size=18><color=#e9dfc8>" + c.ShortName + "</color></size>" : ""), 20, lit ? UI.GoldBright : UI.Mute, TextAnchor.MiddleCenter, true);
+                label.raycastTarget = false; UI.Fill(label.rectTransform, 8, 2, 8, 2);
+                var pr = plate.rectTransform;
+                pr.anchorMin = pr.anchorMax = new Vector2(it.x, it.y);
+                pr.pivot = it.beside ? new Vector2(0f, 0.5f) : new Vector2(0.5f, 1f);
+                pr.sizeDelta = new Vector2(Mathf.Max(130f, label.preferredWidth + 26f), 56);
+                pr.anchoredPosition = it.beside ? new Vector2(22, 0) : new Vector2(0, -20);
             }
             bool done = Game.Save.beyondTitle;
-            var cap = UI.Text(sea, done ? "Title unlocked: " + BeyondShop.Title : "Own all three heroes to light every pin: title \"" + BeyondShop.Title + "\"", 20, done ? UI.GoldBright : UI.Mute, TextAnchor.LowerLeft);
-            cap.raycastTarget = false;
-            UI.Fill(cap.rectTransform, 20, 10, 20, 12);
+            var strip = UI.Image(sea, new Color(0.07f, 0.055f, 0.045f, 0.84f), UI.RoundedSmall, "Caption"); strip.raycastTarget = false;
+            var cap = UI.Text(strip.transform, done ? "Title unlocked: " + BeyondShop.Title : "Own all three heroes for the title \"" + BeyondShop.Title + "\"", 20, done ? UI.GoldBright : UI.Parchment, TextAnchor.MiddleCenter, true);
+            cap.raycastTarget = false; UI.Fill(cap.rectTransform, 8, 2, 8, 2);
+            UI.Place(strip.rectTransform, Vector2.zero, Vector2.zero, new Vector2(26, 24), new Vector2(Mathf.Min(560f, cap.preferredWidth + 28f), 38));
+        }
+
+        /// <summary>A gold thread from the Sunwheel to a hero's home, in short straight pieces along a curve.</summary>
+        static void Thread(RectTransform sea, BeyondShop.Item it)
+        {
+            var from = new Vector2(BeyondShop.SunX, BeyondShop.SunY); var to = new Vector2(it.x, it.y);
+            var mid = (from + to) * 0.5f + new Vector2(0f, it.bend);
+            const int n = 28;
+            for (int pass = 0; pass < 2; pass++)   // a dark edge under it, then the gold
+            {
+                var last = from;
+                for (int i = 1; i <= n; i++)
+                {
+                    float t = i / (float)n, u = 1f - t;
+                    var p = u * u * from + 2f * u * t * mid + t * t * to;
+                    var a = new Vector2(last.x * MapW, last.y * MapH); var d = new Vector2(p.x * MapW, p.y * MapH) - a;
+                    var s = UI.Image(sea, pass == 0 ? new Color(0.42f, 0.2f, 0.04f, 0.75f) : UI.GoldBright, UI.White, "Thread"); s.raycastTarget = false;
+                    var r = s.rectTransform;
+                    r.anchorMin = r.anchorMax = Vector2.zero; r.pivot = new Vector2(0f, 0.5f);
+                    r.anchoredPosition = a; r.sizeDelta = new Vector2(d.magnitude + 1f, pass == 0 ? 8f : 3.5f);
+                    r.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+                    last = p;
+                }
+            }
         }
 
         void BeyondCard(Transform parent, BeyondShop.Item it)

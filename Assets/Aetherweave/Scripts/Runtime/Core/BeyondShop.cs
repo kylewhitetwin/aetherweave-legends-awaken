@@ -27,18 +27,23 @@ namespace Aetherweave
             public bool hero;
             public string owner;     // the hero (for a weapon, whose signature it is)
             public string place;     // the origins map pin (heroes only)
-            public float x, y;       // the pin on the map (0-1)
+            public float x, y;       // the pin on the map (0-1), just under his home's little picture
+            public float bend;       // how far his thread bows up (or down) on its way from the Sunwheel
+            public bool beside;      // his name stands right of the pin, not under it
         }
 
         public static readonly Item[] Items =
         {
-            new Item { id = "corin", hero = true, owner = "corin", place = "Imperial palace, China", x = 0.76f, y = 0.62f },
-            new Item { id = "lucien", hero = true, owner = "lucien", place = "England", x = 0.47f, y = 0.76f },
-            new Item { id = "lumen", hero = true, owner = "lumen", place = "Madagascar", x = 0.6f, y = 0.3f },
+            new Item { id = "corin", hero = true, owner = "corin", place = "Imperial palace, China", x = 0.757f, y = 0.565f, bend = -0.10f },
+            new Item { id = "lucien", hero = true, owner = "lucien", place = "England", x = 0.4457f, y = 0.728f, bend = 0.16f },
+            new Item { id = "lumen", hero = true, owner = "lumen", place = "Madagascar", x = 0.603f, y = 0.13f, bend = -0.14f, beside = true },
             new Item { id = "sig_corin", owner = "corin" },
             new Item { id = "sig_lucien", owner = "lucien" },
             new Item { id = "sig_lumen", owner = "lumen" },
         };
+
+        /// <summary>The Sunwheel on the map, where every thread starts.</summary>
+        public const float SunX = 0.165f, SunY = 0.571f;
 
         public static Item Find(string id)
         {
