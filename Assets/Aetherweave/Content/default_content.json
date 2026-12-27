@@ -16119,7 +16119,8 @@
     },
     {
      "kind": "Picture",
-     "label": "cg_02_father_kneels"
+     "label": "cg_02_father_kneels",
+     "at": "nudge"
     },
     {
      "kind": "Say",
@@ -31965,7 +31966,8 @@
     },
     {
      "kind": "Picture",
-     "label": "cg_05_ring_of_spears"
+     "label": "cg_05_ring_of_spears",
+     "at": "nudge"
     },
     {
      "kind": "Narrate",

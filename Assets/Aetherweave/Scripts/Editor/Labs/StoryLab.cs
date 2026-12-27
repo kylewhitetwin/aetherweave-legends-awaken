@@ -193,7 +193,7 @@ namespace Aetherweave.EditorTools
                         break;
                     case StoryLineKind.Background: bg = (Sprite)EditorGUILayout.ObjectField("Background", bg, typeof(Sprite), false); break;
                     case StoryLineKind.Sfx: sfx = (AudioClip)EditorGUILayout.ObjectField("Sound", sfx, typeof(AudioClip), false); break;
-                    case StoryLineKind.Picture: label = EditorGUILayout.TextField(new GUIContent("Picture", "A file name in Resources/Story/Pictures, without .png. Empty puts the picture away."), label); l.at = EditorGUILayout.TextField(new GUIContent("At", "up: the faces are low, so it slides up while the text box is open."), l.at); break;
+                    case StoryLineKind.Picture: label = EditorGUILayout.TextField(new GUIContent("Picture", "A file name in Resources/Story/Pictures, without .png. Empty puts the picture away."), label); l.at = EditorGUILayout.TextField(new GUIContent("At", "up: the faces are low, so it slides up while the text box is open. nudge: only a little."), l.at); break;
                     case StoryLineKind.Label: label = EditorGUILayout.TextField("Label name", label); break;
                     case StoryLineKind.Jump:
                         int li = Mathf.Max(0, labels.IndexOf(label));
