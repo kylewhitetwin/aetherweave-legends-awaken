@@ -405,6 +405,7 @@ namespace Aetherweave
                         break;
                 }
             }
+            if (Deck) CityBehind(k, post, turf, wood);
             AddSavedProps(k, root, look.kind, quality);
             k.Emit(this, "WaterNear", root);
             for (int i = 0; i < swaying.Length; i++)
@@ -412,7 +413,6 @@ namespace Aetherweave
             if (boats.Count > 0) afloat = Piece("Canoes", boats.ToMesh("Canoes"), wood, root, false).transform;
 
             LilyPads(root);
-            if (Deck) CityBehind(root);
         }
 
         /// <summary>A cut-out plant picture as a lit, two-sided material that keeps the picture's edges.</summary>
@@ -430,7 +430,7 @@ namespace Aetherweave
         }
 
         /// <summary>A dugout canoe: a hull drawn from nine cross-sections, open on top, with two thwarts. half is half its length.</summary>
-        static void Canoe(StageMesh.Builder b, Vector3 at, float yaw, float half, float high, float heel)
+        public static void Canoe(StageMesh.Builder b, Vector3 at, float yaw, float half, float high, float heel)
         {
             const int N = 10;
             var turn = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(heel, 0f, 0f);
@@ -484,14 +484,16 @@ namespace Aetherweave
         }
 
         /// <summary>The island city across the water, a few isles with open lake between them.</summary>
-        void CityBehind(Transform root)
+        void CityBehind(Near k, Material stone, Material green, Material wood)
         {
             float[,] put = { { -30f, 44f, 24f, 13f }, { -4f, 58f, 24f, 14f }, { 24f, 41f, 22f, 13f }, { 50f, 50f, 26f, 15f }, { -58f, 52f, 26f, 15f } };   // side, depth, width, depth of the isle
             int n = put.GetLength(0);
             var isles = new float[n, 4];
             for (int i = 0; i < n; i++) { var p = At(put[i, 0], 0f, put[i, 1]); isles[i, 0] = p.x; isles[i, 1] = p.z; isles[i, 2] = put[i, 2]; isles[i, 3] = put[i, 3]; }
             Vector3 a = At(-19f, 0f, 45f), b = At(-13f, 0f, 58f), c = At(8f, 0f, 58f), d = At(14f, 0f, 43f);
-            IslandCity(root, isles, new[,] { { a.x, a.z, b.x, b.z, 3f }, { c.x, c.z, d.x, d.z, 3f } }, 78, 0.55f);
+            float lit = look.hour == StageHour.Night ? 0.6f : look.hour == StageHour.Dusk ? 0.4f : 0f;
+            var paint = TownPaint(new Color(0.84f, 0.84f, 0.82f), new Color(0.82f, 0.66f, 0.48f), new Color(0.90f, 0.88f, 0.86f), lit); paint.door = paint.wood = wood;
+            TownOnIsles(k, stone, green, isles, new[,] { { a.x, a.z, b.x, b.z, 3f }, { c.x, c.z, d.x, d.z, 3f } }, 78, 1.9f, 3.1f, paint);
         }
 
         // ================================================================ haze behind

@@ -5,7 +5,10 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass }   // saved looks keep the number: add new ones at the end
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens }
+
+    /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's.)</summary>
+    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
     public enum StageMood { Clear, Mist, Smoke, War }
@@ -17,7 +20,9 @@ namespace Aetherweave
         public StageKind kind; public StageHour hour; public StageMood mood;
         /// <summary>A colour laid lightly over the place's light (Prism Spire: the floor's element); clear is none.</summary>
         public Color tint;
-        public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; tint = new Color(0f, 0f, 0f, 0f); }
+        /// <summary>The city's extras (festival lanterns, an enemy's banners, overturned stalls...); other places ignore it.</summary>
+        public StageDress dress;
+        public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; tint = new Color(0f, 0f, 0f, 0f); dress = StageDress.None; }
         public override string ToString() { return kind + " " + hour + " " + mood; }
     }
 
@@ -27,7 +32,7 @@ namespace Aetherweave
     /// nature models. Everything a place makes goes through Own, so Dispose can destroy it; textures, models and other
     /// things from Resources, and the code-made textures kept between fights, are never owned.
     /// </summary>
-    public abstract class StagePlace
+    public abstract partial class StagePlace
     {
         /// <summary>The directional key light (its own GameObject under root).</summary>
         public Light Sun;
@@ -585,6 +590,9 @@ namespace Aetherweave
             }
             flames.Add(f);
         }
+
+        /// <summary>A bare fire with nothing under it (something burning).</summary>
+        protected void Blaze(Vector3 at, float scale, float phase) { flames.Add(new Flame { foot = at, scale = scale, bright = 1f, phase = phase }); }
 
         /// <summary>The batches for the braziers' fires, once they all stand.</summary>
         protected void FireEffects(Transform root, int quality)
