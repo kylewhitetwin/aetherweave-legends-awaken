@@ -9,7 +9,7 @@ Tlachi (game id `hector`) still carries a pole with a **European axe head and sp
 Copy the head in `reference/new_spear_icon.png`:
 
 - **One broad, leaf-shaped flat blade**, all of pale carved wood, straight on the end of the pole.
-- **Short wooden teeth along both edges**, pale like the blade. It is a practice spear, so the teeth are **blunt wood, never black obsidian**.
+- **Black obsidian teeth along both edges** (Kyle, 27 Dec).
 - Tied to the pole with brown cord. His **red and green feathers** hang just below it, as now.
 - A little scuffed from use.
 - **No axe blade, no hook, no spike, no metal.**
