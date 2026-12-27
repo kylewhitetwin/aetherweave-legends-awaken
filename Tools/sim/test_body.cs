@@ -1108,6 +1108,13 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(!LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final1"||e.outing=="ozric_final2"),"Lodge: Acoatl's final scene is hidden before his room scene");
   LodgeCityScreen.SaveSceneChoice("ozric","room",1,2); LodgeCityScreen.MarkSceneSeen("ozric","room");
   Check(LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final2") && !LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final1"),"Lodge: keeping Acoatl's curse opens the matching final scene");
+  // Lucien, Noct and Ishan: each final scene waits for his room and follows your answer there
+  foreach (var hid in new[]{"lucien","noct","ishan"})
+  {
+    Check(!LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing!=null && e.outing.Contains("_final")),"Lodge: "+hid+"'s final scene is hidden before his room scene");
+    LodgeCityScreen.SaveSceneChoice(hid,"room",1,1); LodgeCityScreen.MarkSceneSeen(hid,"room");
+    Check(LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing==hid+"_final1") && !LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing==hid+"_final2"),"Lodge: "+hid+"'s final scene follows your answer in the room");
+  }
   Check(LodgeCityScreen.GuestName("","Bram's Ma")=="Bram's Ma" && LodgeCityScreen.GuestFace("","Bram's Ma",Emotion.Happy)==null,"Lodge: Bram's Ma has her name and no face until Muse's art");
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

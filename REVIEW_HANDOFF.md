@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **165**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **166**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -63,7 +63,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
   - Objects and transport: coins (money is cacao beans), steel, iron and brass (copper is native), carts and wheels, barrels and crates (use baskets and bales), forks, buckets, compasses, ships, sails, masts and decks (use canoes), cannonballs, miles, spectacles.
   - Names: English or Spanish names for natives.
 - **Exceptions:**
-  - Old World heroes keep their own things: Hildergrant, Bartholomew, Durgan, Mateo (kael), Aldent's people.
+  - Old World heroes keep their own things: Hildergrant, Bartholomew, Durgan, Mateo (kael), Aldent's people, and Lucien, Noct and Ishan, who each left Aldent's company (bond stories never mention it; scenes that do wait for 2-11, or 8-6 where Aldent is named).
   - Andean Kusi: llamas, wool, potatoes and knot cords are fine.
 - **Only priests and scribes read glyphs.**
   - Tzayul is a copyist, which is fine.
@@ -77,26 +77,23 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 ## Done (review finished)
 
-Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), and the tutorial pass.
+Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), Lucien, Noct, Ishan, and the tutorial pass.
 
-## Left: 16 heroes (all summoned-only; most need a new origin)
+## Left: 13 heroes (all summoned-only; most need a new origin)
 
-1. Suamo (id `brannoc`)
-2. Lucien
-3. Noct
-4. Ishan
-5. Nsaku (id `griff`)
-6. Thane
-7. Lumen
-8. Toma
-9. Corin
-10. Kesh
-11. Vesper (5-star)
-12. Ari (5-star)
-13. Aurelian (5-star)
-14. Caelum (5-star)
-15. Kemmet (5-star)
-16. Lin (5-star)
+1. Suamo (id `brannoc`): canon settled (owner, 26 Dec). The invaders' scouts asked what his shield was worth; he left the lake in his sister's care and walked north to stand in their way. Final scene: the lake rite at Tonatitlan's shore, you as witness. Needs the full set (bond stories, lodge scenes, all lines, final scene) and a new 3D home (it's still Brannoc's bakery)
+2. Nsaku (id `griff`)
+3. Thane
+4. Lumen
+5. Toma
+6. Corin
+7. Kesh
+8. Vesper (5-star)
+9. Ari (5-star)
+10. Aurelian (5-star)
+11. Caelum (5-star)
+12. Kemmet (5-star)
+13. Lin (5-star)
 
 The owner asked to save the 5-star summoned heroes for last.
 
@@ -113,7 +110,8 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
-- **Acoatl (ozric), v165:** check in Unity where he and you stand in "The Other Half" (it uses the mossling scene's spot at the Lakeshore Reeds; Huitzil's canoe isn't modelled and she has no portrait). Ishan's locked room still names "Ozric" among heroes "pulled through": fix it in Ishan's review.
+- **Batch 1, v166:** check in Unity Noct's hanging stone (beside the window, it replaces the bell) and its new sound, and the final scenes' spots (Lucien at the West Gate and Noct on the Temple Steps reuse Kusi's and Mateo's; Ishan's star chart isn't modelled). Lumen's review should settle his plaza hangout with Noct.
+- **Acoatl (ozric), v165:** check in Unity where he and you stand in "The Other Half" (it uses the mossling scene's spot at the Lakeshore Reeds; Huitzil's canoe isn't modelled and she has no portrait).
 - **Nsaku and Ishan in finished heroes: done (v164).** Tezca, Bram, Reyn, Tochin and Mazātl now say "the tavern keeper" (Bram's "Hanging the belts" too), Reyn's dog is the potter's, and Tezca's stargazing names Elden. Tezca's bond story 3 gives the feather because his mother made it.
 - **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.
 - **Mapach's 3D home:** quills, ink, letters and a door. The courier post itself is now knot cords and painted bundles.

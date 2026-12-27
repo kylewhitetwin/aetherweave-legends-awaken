@@ -611,7 +611,13 @@
     }
    ],
    "skillSeal": 1,
-   "skillSealOnly": true
+   "skillSealOnly": true,
+   "greetings": [
+    "It's morning. I'm told that's a good thing.",
+    "Still so bright. Wake me when the sky has some manners.",
+    "Ah. There's the dusk. Now we can hear each other.",
+    "You're awake. Good. This bit needs an audience."
+   ]
   },
   {
    "id": "ishan",
@@ -9132,7 +9138,7 @@
     {
      "kind": "Say",
      "speaker": "lucien",
-     "text": "There. A knight's token. You are now under my protection, officially."
+     "text": "There. Cut this morning. There is another kind, which a knight gives only once. This is not that kind. This is a Tuesday kind."
     }
    ]
   },
@@ -9146,7 +9152,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Lucien is practising charges with his lance against a hay dummy."
+     "text": "Lucien is practising charges with his lance against a straw dummy."
     },
     {
      "kind": "Say",
@@ -9189,23 +9195,28 @@
    "id": "lucien_ep3",
    "owner": "lucien",
    "episode": 2,
-   "title": "A Knight's Vow",
+   "title": "Half an Oath",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At dusk Lucien removes his circlet and kneels again, serious this time."
+     "text": "At dusk Lucien kneels in front of you, serious this time."
     },
     {
      "kind": "Say",
      "speaker": "lucien",
-     "text": "I was knighted to serve a kingdom. That kingdom no longer needs me."
+     "text": "I was knighted to serve a lord. That lord no longer needs me. I would choose a new one."
     },
     {
      "kind": "Say",
      "speaker": "lucien",
-     "text": "I would choose a new liege. One I believe in."
+     "text": "I, Lucien of the White Rose, do swear... do swear..."
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops. He frowns, as though he has reached for a stair that isn't there."
     },
     {
      "kind": "Choice",
@@ -9213,24 +9224,24 @@
      "text": "",
      "choices": [
       {
-       "text": "I'd be honoured.",
-       "reply": "Then I swear it. My lance, my shield, my honour. Yours."
+       "text": "Take your time.",
+       "reply": "How odd. I have said it so often. It has always simply come out."
       },
       {
-       "text": "You don't have to serve anyone.",
-       "reply": "I know. That is why I choose to. Freely given loyalty is the only kind worth having."
+       "text": "You don't have to.",
+       "reply": "No. I don't, do I? What a peculiar thing to be told."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He rises and offers his arm with a smile."
+     "text": "He gets up, dusts off his knees, and offers you his arm instead."
     },
     {
      "kind": "Say",
      "speaker": "lucien",
-     "text": "Come, Weaver. A knight escorts his liege to supper. It is tradition."
+     "text": "Another evening, perhaps. Come, Weaver. Supper. I am quite sure how to do supper."
     }
    ]
   },
@@ -9267,19 +9278,19 @@
       },
       {
        "text": "Can you play something happy?",
-       "reply": "Happy. Hm. I know one happy song. It's about a funeral, but a cheerful one."
+       "reply": "Happy. Hm. I know one about a funeral that went well."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He plays. It is, oddly, quite cheerful."
+     "text": "He plays. It is, oddly, quite brisk."
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "You should come back. The dead like you. So do I, a little."
+     "text": "You should come back. The dead like you. They're hard to please."
     }
    ]
   },
@@ -9303,7 +9314,7 @@
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "It was made from the bones of a whale that sang until it died. I didn't kill it. I just listened."
+     "text": "It was made from somebody who asked nicely. That's all you're getting today."
     },
     {
      "kind": "Choice",
@@ -9316,7 +9327,7 @@
       },
       {
        "text": "Does it still sing?",
-       "reply": "Every time I play. I just help it remember the notes."
+       "reply": "Every time I play. I just help with the fingers."
       }
      ]
     },
@@ -9336,23 +9347,23 @@
    "id": "noct_ep3",
    "owner": "noct",
    "episode": 2,
-   "title": "Requiem for No One",
+   "title": "No Ending",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Noct plays a new song, slow and warm, unlike his usual dirges."
+     "text": "Noct is playing something slow. He stops in the middle, tries the same three notes again, and stops again."
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "I've written requiems for everyone I've met. It helps me let them go."
+     "text": "You've found me at a bad moment. I told you I'd written your requiem. That was true. I may have left something out."
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "I tried to write one for you. I couldn't finish it."
+     "text": "It hasn't got an ending."
     },
     {
      "kind": "Choice",
@@ -9361,23 +9372,23 @@
      "choices": [
       {
        "text": "Why not?",
-       "reply": "Because I don't want to let you go. So I wrote this instead. It's a song for staying."
+       "reply": "I've never had the trouble before. Endings are what I do. Yours simply won't."
       },
       {
-       "text": "Good. I'm not going anywhere.",
-       "reply": "...Then I'll keep playing it. Every night, if you like."
+       "text": "Good.",
+       "reply": "...Good, you say. It's a professional disaster, and you say good."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last note fades into the dusk."
+     "text": "He tries the three notes once more. They go up at the end, like a question."
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "That's the first song I've ever written for the living. Don't tell the dead."
+     "text": "Hm. Don't tell the dead."
     }
    ]
   },
@@ -9508,7 +9519,7 @@
      "choices": [
       {
        "text": "That's a beautiful map.",
-       "reply": "It's the only one I've ever drawn that I know is correct."
+       "reply": "It's the only one I've ever drawn that I'm proud of."
       },
       {
        "text": "Where does it lead?",
@@ -15141,66 +15152,6 @@
    ]
   },
   {
-   "id": "bonus_lucien",
-   "owner": "",
-   "episode": -1,
-   "title": "An Oath Remade",
-   "background": "camp",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Lucien kneels at the edge of camp, his sword laid flat across his palms. He has been there since dawn.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "Weaver. I swore an oath to a voice in the dark, and it made me a gatekeeper for a thief. A knight must not be without an oath for long.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "So I would swear a new one. To you.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "lucien",
-     "text": "",
-     "choices": [
-      {
-       "text": "Swear it to the team, not to me.",
-       "reply": "...To all of them? Then I shall need a great deal more bowing. I accept."
-      },
-      {
-       "text": "I don't need a knight. I need a friend.",
-       "reply": "A friend. That is a harder oath than any I have taken. I shall do my best."
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "Is he going to bow to ME? He's going to bow to me. Sir Lucien, bow to me!",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "Master Tochin. A good day to you.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He bows. Tochin squeaks with delight, and for the first time since the gate, Lucien laughs.",
-     "choices": []
-    }
-   ]
-  },
-  {
    "id": "bonus_griff",
    "owner": "",
    "episode": -1,
@@ -15250,60 +15201,6 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "He leaves the purse anyway. Inside, under the coins, is a crooked little drawing of the whole team, Nsaku in the middle, laughing.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "bonus_ishan",
-   "owner": "",
-   "episode": -1,
-   "title": "The Map of Us",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Ishan has covered the lodge floor in charts. He is lying among them, staring at the ceiling.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "For months I drew maps of every thread in the world. Where to cut. Where to pull. I was very thorough.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "I would like to draw something else now. Something that is not for him.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "ishan",
-     "text": "",
-     "choices": [
-      {
-       "text": "Draw us a map of the lodge.",
-       "reply": "The lodge? It has four rooms and Tochin in all of them. ...Yes. That is exactly what I need."
-      },
-      {
-       "text": "Draw the stars instead.",
-       "reply": "The stars. Yes. They never asked me to cut anything."
-      }
-     ]
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "By nightfall, a new map hangs above the fireplace. Every hero has a little star. At the centre, one word in careful ink: Home.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "Lost? Never. Not anymore.",
      "choices": []
     }
    ]
@@ -34080,7 +33977,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A kingdom's last field, under a black banner with a crown on it. A white wolf in silver armour kneels where his lord commanded him to kneel, and waits for the end.",
+     "text": "The company's camp, before dawn. Behind the tents, a village on the coast is still smoking. Nobody has put it out, because nobody has been told to.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A white wolf in gold armour stands where his lord told him to kneel.",
      "choices": []
     },
     {
@@ -34092,19 +33995,25 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then a voice speaks in the dark behind his eyes. It offers him a new lord, a new oath, a place to serve. A door of light opens among the white roses.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "...One more oath, then.",
+     "text": "He looks at the smoke for a long time. Then he picks up his lance, turns round, and walks out of the camp.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He kneels once more and steps through, hoping this lord will be kinder.",
+     "text": "A sentry straightens up and waits for the bow. Sir Lucien has bowed to every sentry, every morning, for eleven years.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "...No. I don't believe I shall.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He goes on into the trees, standing very straight. It's a full mile before he notices he's crying.",
      "choices": []
     }
    ]
@@ -38658,19 +38567,9 @@
  },
  "bonusStories": [
   {
-   "hero": "lucien",
-   "stage": "",
-   "story": "bonus_lucien"
-  },
-  {
    "hero": "griff",
    "stage": "",
    "story": "bonus_griff"
-  },
-  {
-   "hero": "ishan",
-   "stage": "",
-   "story": "bonus_ishan"
   },
   {
    "hero": "marrek",

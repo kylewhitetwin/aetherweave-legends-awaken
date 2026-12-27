@@ -69,7 +69,7 @@ namespace Aetherweave
             new Outing { id = "linden_garden", name = "The night garden with Mazātl", place = "Mazātl's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f + WestCut, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f + WestCut, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: a brew at Acoatl's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
             new Outing { id = "kael_drills", name = "Drills with Mateo", place = "Mateo's Salle", bondNeeded = 3, dayOnly = true, you = new Vector3(163f - EastCut, 0f, -67.2f), youFace = 0f, him = new Vector3(163f - EastCut, 0f, -64.8f), hisFace = 180f },
-            new Outing { id = "noct_bells", name = "Evening bells with Noct", place = "Noct's Bell Tower", bondNeeded = 3, dayOnly = true, you = new Vector3(-66.8f, CityWallH, WallZS + 1.4f), youFace = 0f, him = new Vector3(-65.2f, CityWallH, WallZS + 1.4f), hisFace = 0f },
+            new Outing { id = "noct_bells", name = "Evening at the tower with Noct", place = "Noct's Tower", bondNeeded = 3, dayOnly = true, you = new Vector3(-66.8f, CityWallH, WallZS + 1.4f), youFace = 0f, him = new Vector3(-65.2f, CityWallH, WallZS + 1.4f), hisFace = 0f },
             new Outing { id = "hild_cards", name = "A hand of cards with Hildergrant", place = "Hildergrant's Parlour", bondNeeded = 3, dayOnly = true, you = new Vector3(163.5f - EastCut, 0f, 3.1f), youFace = 0f, him = new Vector3(163.5f - EastCut, 0f, 5.4f), hisFace = 180f },
             new Outing { id = "vesper_nook", name = "Under the bridge with Vesper", place = "Vesper's Nook", bondNeeded = 3, dayOnly = true, you = new Vector3(72.2f, -0.5f, WallZS + 8.45f), youFace = 0f, him = new Vector3(74.2f, -0.5f, WallZS + 8.45f), hisFace = 0f },
             new Outing { id = "lumen_stage", name = "An audience of one with Lumen", place = "Lumen's Stage", bondNeeded = 3, dayOnly = true, you = new Vector3(-77f, 0f, 162.6f - NorthCut), youFace = 0f, him = new Vector3(-77f, 0.6f, 165.5f - NorthCut), hisFace = 180f },
@@ -113,6 +113,12 @@ namespace Aetherweave
             new Outing { id = "nilo_final1", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             new Outing { id = "nilo_final2", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             // owner, 26 Dec: Xook's final scene, at dawn at the end of the Fishers' Dock, after your room (it follows how the pendant went back)
+            new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
+            new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
+            new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
+            new Outing { id = "noct_final2", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
+            new Outing { id = "ishan_final1", name = "One Sky", place = "The Star Platform", bondNeeded = 5, nightOnly = true, you = new Vector3(77.2f, 2.4f, 164.6f - NorthCut), youFace = 0f, him = new Vector3(78.8f, 2.4f, 164.6f - NorthCut), hisFace = 0f },
+            new Outing { id = "ishan_final2", name = "One Sky", place = "The Star Platform", bondNeeded = 5, nightOnly = true, you = new Vector3(77.2f, 2.4f, 164.6f - NorthCut), youFace = 0f, him = new Vector3(78.8f, 2.4f, 164.6f - NorthCut), hisFace = 0f },
             new Outing { id = "ozric_final1", name = "The Other Half", place = "The Lakeshore Reeds", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             new Outing { id = "ozric_final2", name = "The Other Half", place = "The Lakeshore Reeds", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             new Outing { id = "finn_final1", name = "She comes to the dock", place = "The Fishers' Dock", bondNeeded = 5, dawnOnly = true, you = new Vector3(100.5f, 0f, 163.2f - NorthCut), youFace = 60f, him = new Vector3(102.3f, 0f, 163.4f - NorthCut), hisFace = 300f },
@@ -228,6 +234,13 @@ namespace Aetherweave
                 // owner, 26 Dec: Kusi's final scene opens after your room; one line follows your answer there
                 // owner, 26 Dec: Xook's final scene opens after your room; its opening follows how the pendant went back
                 // owner, 26 Dec: Acoatl's (id ozric) final scene opens after your room; it follows what you did with the curse
+                // owner, 26 Dec: the final scenes of Lucien, Noct and Ishan open after your room; each follows your answer there
+                case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
+                case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
+                case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);
+                case "noct_final2": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 2);
+                case "ishan_final1": return !(SceneSeen("ishan", "room") && SceneChoice("ishan", "room") == 1);
+                case "ishan_final2": return !(SceneSeen("ishan", "room") && SceneChoice("ishan", "room") == 2);
                 case "ozric_final1": return !(SceneSeen("ozric", "room") && SceneChoice("ozric", "room") == 1);
                 case "ozric_final2": return !(SceneSeen("ozric", "room") && SceneChoice("ozric", "room") == 2);
                 case "finn_final1": return !(SceneSeen("finn", "room") && SceneChoice("finn", "room") == 1);
@@ -491,7 +504,7 @@ namespace Aetherweave
             if (inviteActive && inviteHero != null) RememberChoice(inviteHero, inviteOuting, ++choiceCount, pick);
             if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
             AudioManager.I.Sfx("click");
-            if (inviteActive && inviteOuting == "noct_bells") RingBell(pick == 1 ? 0.45f : 1f);   // the rope in Noct's tower
+            if (inviteActive && inviteOuting == "noct_bells") RingBell(pick == 1 ? 0.45f : 1f);   // the stone in Noct's tower
             sceneIdx++;
             ShowSceneLine();
         }

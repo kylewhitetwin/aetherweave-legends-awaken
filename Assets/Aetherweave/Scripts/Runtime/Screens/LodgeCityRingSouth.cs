@@ -201,8 +201,8 @@ namespace Aetherweave
             LookAt("Look at the arch", sd.P(6.5f, a0 - 1.5f), "A tall stone arch over the canal. Underneath, the light goes soft and green, and the city sounds far away.");
         }
 
-        // Noct's bell tower (approved 20 Dec, "Mateo and Noct: personal areas"): a stone room on top of the south wall at
-        // x -71..-61, reaching in over the garden strip, with a belfry and bell on its roof and its own stair just east
+        // Noct's tower (approved 20 Dec, "Mateo and Noct: personal areas"): a stone room on top of the south wall at
+        // x -71..-61, reaching in over the garden strip, with an open sound-tower on its roof and a hanging stone inside (owner, 26 Dec: no big bells in Tonatitlan) and its own stair just east
         const float NTx0 = -71f, NTx1 = -61f, NSx0 = -58f;
         static bool InNoctTower(Vector3 p) { return p.x > NTx0 && p.x < NTx1 && p.z > WallZS - WallThick && p.z < WallZS + 4f && p.y > CityWallH - 0.8f; }
         static readonly Vector3 NoctBell = new Vector3((NTx0 + NTx1) * 0.5f, 12f, WallZS);
@@ -228,14 +228,16 @@ namespace Aetherweave
             }
             Block("TowerRoof", mStoneDark, st, x0 - 0.2f, x1 + 0.2f, top, top + 0.3f, zo - 0.5f, zi + 0.2f, 2f);
             Block("TowerBand", mRed, st, x0 - 0.03f, x1 + 0.03f, top - 0.6f, top - 0.1f, zo - 0.33f, zi + 0.03f, 1f, false);
-            // the belfry: four posts and a small roof over the bronze bell, a rope down through the ceiling
+            // the sound-tower: four posts and a small roof, open to the city
             float bz = (zo + zi) * 0.5f;
             foreach (float dx in new[] { -1.3f, 1.3f }) foreach (float dz in new[] { -1.3f, 1.3f })
                 Block("BelfryPost", mStone, st, mx + dx - 0.15f, mx + dx + 0.15f, top + 0.3f, top + 2.8f, bz + dz - 0.15f, bz + dz + 0.15f, 1f, false);
             Block("BelfryRoof", mStoneDark, st, mx - 1.7f, mx + 1.7f, top + 2.8f, top + 3.1f, bz - 1.7f, bz + 1.7f, 1f, false);
             Block("BelfryCap", mRed, st, mx - 0.8f, mx + 0.8f, top + 3.1f, top + 3.6f, bz - 0.8f, bz + 0.8f, 1f, false);
-            Round("Bell", Lit(null, C(150, 120, 60)), st, new Vector3(mx, top + 1.0f, bz), 0.55f, 0.9f, 18, 1f, false);
-            Block("BellRope", Lit(CityTex.Cloth(), C(180, 160, 120)), st, mx - 0.03f, mx + 0.03f, y + 0.9f, top, WallZS + 1.2f, WallZS + 1.26f, 1f, false);
+            // the evening stone: a long dark slab on two ropes beside the window, and its mallet on the sill
+            Block("EveningStone", mStoneDark, st, mx + 1.15f, mx + 1.95f, y + 0.7f, y + 2.3f, zi - 0.72f, zi - 0.58f, 1f, false);
+            foreach (float rx in new[] { 1.3f, 1.8f }) Block("StoneRope", Lit(CityTex.Cloth(), C(180, 160, 120)), st, mx + rx - 0.03f, mx + rx + 0.03f, y + 2.3f, top, zi - 0.68f, zi - 0.62f, 1f, false);
+            Block("Mallet", mWood, st, mx + 0.3f, mx + 0.75f, y + 1.0f, y + 1.1f, zi - 0.25f, zi - 0.1f, 1f, false);
             // inside: a desk of manuscript, a candle, a cold stone bench
             Block("Desk", mWood, st, x0 + 1.2f, x0 + 2.8f, y, y + 0.78f, WallZS + 1.8f, WallZS + 2.8f, 1f);
             var page = Piece("Manuscript", Meshes.FlatQuad(0.5f, 0.35f), Lit(PersonalTex.LedgerPage(6), Color.white), st); page.transform.position = new Vector3(x0 + 2f, y + 0.79f, WallZS + 2.3f);
@@ -243,15 +245,15 @@ namespace Aetherweave
             Block("StoneBench", mStoneDark, st, x1 - 2.8f, x1 - 1.0f, y, y + 0.45f, WallZS + 1.8f, WallZS + 2.6f, 1f);
             // its stair up the inside of the wall, just east of the tower
             WallStair(st, false, WallZS, NSx0, 1);
-            NameRoom("Noct's Bell Tower", x0, x1, zo, zi, y - 1f, top);
+            NameRoom("Noct's Tower", x0, x1, zo, zi, y - 1f, top);
             // approved 20 Dec ("Mateo and Noct: personal areas")
-            LookAt("Look at the desk", new Vector3(x0 + 2f, y, WallZS + 1.2f), "Manuscript pages weighed down with stones, every margin full of tiny notes. Most are crossed out.");
+            LookAt("Look at the desk", new Vector3(x0 + 2f, y, WallZS + 1.2f), "Sheets of bark paper weighed down with stones, covered in marks only he can read. Most are crossed out.");
             LookAt("Look at the window", new Vector3(mx, y, zi - 0.9f), "A narrow window over the whole city. At dusk the canals turn the colour of old copper.");
-            LookAt("Look at the bell", new Vector3(mx + 0.6f, y, WallZS + 0.6f), "A bronze bell, green at the edges. A rope hangs down through the ceiling, within easy reach.");
+            LookAt("Look at the stone", new Vector3(mx + 1.55f, y, zi - 1.4f), "A long slab of dark stone, hung on ropes. Tap it and it hums. The city has started setting its supper by it.");
             LookAt("Look at the stone bench", new Vector3(x1 - 1.9f, y, WallZS + 1.2f), "A cold stone bench. He says it's the only seat in the city that's honest.");
         }
 
-        // the evening bell: rung at 18:00 each day, and when you pull the rope in Noct's scene
+        // the evening stone: struck at 18:00 each day, and when you strike it in Noct's scene (a ringing stone: a clear note, quick to fade)
         [AutoStaticsCleanup] static AudioClip bellClip;
         [AutoStaticsCleanup] static int bellDay = -1;
 
@@ -260,14 +262,14 @@ namespace Aetherweave
             if (bellClip != null) return bellClip;
             const int rate = 22050; int n = rate * 4;
             var data = new float[n];
-            float[] part = { 1f, 2.0f, 2.42f, 3.0f, 4.16f }, amp = { 1f, 0.55f, 0.4f, 0.25f, 0.18f }, decay = { 3.2f, 2.2f, 1.6f, 1.2f, 0.8f };
+            float[] part = { 1f, 2.76f, 5.4f }, amp = { 1f, 0.35f, 0.12f }, decay = { 1.4f, 0.5f, 0.22f };
             for (int i = 0; i < n; i++)
             {
                 float t = i / (float)rate, v = 0f;
-                for (int k = 0; k < part.Length; k++) v += amp[k] * Mathf.Exp(-t / decay[k]) * Mathf.Sin(2f * Mathf.PI * 196f * part[k] * t);
+                for (int k = 0; k < part.Length; k++) v += amp[k] * Mathf.Exp(-t / decay[k]) * Mathf.Sin(2f * Mathf.PI * 294f * part[k] * t);
                 data[i] = v * 0.3f * Mathf.Min(1f, t * 400f);
             }
-            bellClip = AudioClip.Create("EveningBell", n, 1, rate, false);
+            bellClip = AudioClip.Create("EveningStone", n, 1, rate, false);
             if (bellClip != null) bellClip.SetData(data, 0);
             return bellClip;
         }

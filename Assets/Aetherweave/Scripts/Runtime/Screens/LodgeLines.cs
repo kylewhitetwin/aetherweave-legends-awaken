@@ -192,7 +192,7 @@ namespace Aetherweave
             { "marrek", new[] { "Mine. Mark it in the tally book.", "Hm. A loss. For now.", "Profit. Good game.", "Fair trade. I'll win it back." } },
             { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
             { "noct", new[] { "Tempo. You lost the tempo.", "Hm. A nice phrase, that one.", "A quiet victory. Like a closing chord.", "You played well. I'll write you a piece about it." } },
-            { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "Physics wins again!", "Well played. I need better maths." } },
+            { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "The sums win again!", "Well played. I need better maths." } },
             { "griff", new[] { "HA! Drinks are on you!", "Ow, my pride! Nice hit.", "Victory! The tavern's open, everyone's invited!", "Beaten fair! Next round's on me anyway!" } },
             { "thane", new[] { "Slow and steady.", "Good. You moved like water.", "Hm. The old badger still has it.", "Well played. My hips aren't what they were." } },
             { "lumen", new[] { "And the bard scores! Write that down!", "Ooh, a key change! Lovely hit!", "Victory! I feel a ballad coming on.", "Defeated! Tragic! Inspiring! Verse three!" } },
@@ -225,7 +225,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] NoctTower =
         {
             L(Emotion.Neutral, "Ah. Company. Mind the stairs, they're older than they look."),
-            L(Emotion.Neutral, "At home there were a hundred bells. Here there's one. I'm learning to make it enough."),
+            L(Emotion.Neutral, "At home there were a hundred bells. Here there's one stone. I'm learning to make it enough."),
             L(Emotion.Neutral, "Listen. The city has a rhythm at dusk. Slower. Kinder. I'm trying to write it down."),
         };
 
@@ -267,7 +267,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] LucienTerrace =
         {
             L(Emotion.Happy, "Good evening, Weaver. And good evening to the moon, too."),
-            L(Emotion.Happy, "A cat climbed up here last night. It ignored me completely. I've never felt more welcome."),
+            L(Emotion.Happy, "An owl landed up here last night. It ignored me completely. I've never felt more welcome."),
             L(Emotion.Neutral, "Every bow I make here, I make because I want to. That's new. I'm still getting used to it."),
         };
 
@@ -289,7 +289,7 @@ namespace Aetherweave
             { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean tally book. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
             { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
-            { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling dome is almost like a sky. Almost.") } },
+            { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling is almost like a sky. Almost.") } },
             { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
             { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
             { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
@@ -480,7 +480,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
                 new[] { L(Emotion.Surprised, "There, the bright one low in the south. It wasn't there last week."), L(Emotion.Happy, "Lie back and look up. Getting lost is much harder when you know the sky.") } } },
             { "noct", new[] {
-                new[] { L(Emotion.Neutral, "The chapel has the best echo in the city. Listen…"), L(Emotion.Serious, "A requiem is only sad if you play it too slowly.") },
+                new[] { L(Emotion.Neutral, "The temple stair has the best echo in the city. Listen…"), L(Emotion.Serious, "A requiem is only sad if you play it too slowly.") },
                 new[] { L(Emotion.Neutral, "The steps are cold and the stars are listening. Perfect audience."), L(Emotion.Sad, "Sit, if you like. This one's for no one in particular.") } } },
 
             // ---------- the palace ----------
@@ -491,7 +491,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Three diplomats, two dancers and one very confused guard. Good morning so far."), L(Emotion.Happy, "Smile, Weaver. The court notices who smiles.") },
                 new[] { L(Emotion.Happy, "Moonlight flatters everyone. Even you. Especially you."), L(Emotion.Happy, "Shall we pretend we're plotting something? It keeps the guards alert.") } } },
             { "lucien", new[] {
-                new[] { L(Emotion.Happy, "Good day! *bows* And good day to you as well, sir pigeon."), L(Emotion.Serious, "A knight greets everyone who passes. Even the ones who don't greet back.") },
+                new[] { L(Emotion.Happy, "Good day! *bows* And good day to you as well, sir dove."), L(Emotion.Serious, "A knight greets everyone who passes. Even the ones who don't greet back.") },
                 new[] { L(Emotion.Serious, "The White Rose keeps the gate till dawn. You may rest easy."), L(Emotion.Confused, "I've bowed to the moon twice now. It hasn't bowed back. Rude.") } } },
             { "hector", new[] {
                 new[] { L(Emotion.Serious, "Name and reason. …Right, it's you. Go on, then."), L(Emotion.Neutral, "Nobody gets through this gate unless I know them. I know a lot of people now.") },

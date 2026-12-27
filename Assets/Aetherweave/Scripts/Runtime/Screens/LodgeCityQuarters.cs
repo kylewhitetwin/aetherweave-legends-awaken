@@ -1374,21 +1374,21 @@ namespace Aetherweave
 
             public static void Ishan(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // stick charts and star charts on the walls, a cup of cold tea, a pastry half eaten, a coil of rope and a paddle
+                // stick charts and star charts on the walls, a cup of cold cacao, a honey tamale half eaten, a coil of rope and a paddle
                 for (int k = 0; k < 2; k++)
                 {
                     var chart = s.Piece("StarChart", Meshes.Quad(0.7f, 0.5f, 0f), Lit(null, C(30, 40, 70)), hs);
                     chart.transform.localPosition = new Vector3(-0.9f + k * 1.4f, 1.7f, d - t - 0.02f); chart.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                 }
                 for (int k = 0; k < 4; k++) s.LBlock("ChartStick", s.mWood, hs, -hw + t + 0.02f, -hw + t + 0.06f, 1.2f + k * 0.15f, 1.23f + k * 0.15f, 1.0f, 2.2f, 1f, false);
-                s.Round("TeaCup", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx + 0.3f, 0.8f, d - t - 0.9f)), 0.06f, 0.09f, 8, 1f, false);
-                var pastry = s.Piece("Pastry", Meshes.Rock(0.08f, 1970, 0.2f), Lit(null, C(210, 160, 90)), hs);
+                s.Round("CacaoCup", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx + 0.3f, 0.8f, d - t - 0.9f)), 0.06f, 0.09f, 8, 1f, false);
+                var pastry = s.Piece("Tamale", Meshes.Rock(0.08f, 1970, 0.2f), Lit(null, C(210, 160, 90)), hs);
                 pastry.transform.position = hs.TransformPoint(new Vector3(tx - 0.2f, 0.82f, d - t - 0.9f));
                 s.LBlock("Paddle", s.mWood, hs, hw - t - 0.3f, hw - t - 0.22f, 0f, 1.7f, 0.5f, 0.66f, 1f);
                 // approved 20 Dec ("The north ring: lines for approval")
                 s.LookAt("Look at the star charts", hs.TransformPoint(new Vector3(-0.2f, 0f, d - t - 1.0f)), "Charts of the night sky, in his own hand. Every one has a little fox drawn in the corner, pointing the right way.");
                 s.LookAt("Look at the stick chart", hs.TransformPoint(new Vector3(-hw + t + 0.9f, 0f, 1.6f)), "Sticks and shells lashed into a grid: a sea map from his people. The shells are islands. The curves are waves.");
-                s.LookAt("Look at the tea", hs.TransformPoint(new Vector3(tx + 0.6f, 0f, d - t - 1.7f)), "A cup of tea, long cold. He forgot it while counting stars, as usual.");
+                s.LookAt("Look at the cup", hs.TransformPoint(new Vector3(tx + 0.6f, 0f, d - t - 1.7f)), "A cup of cacao, long cold. He forgot it while counting stars, as usual.");
             }
 
             public static void Thane(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
