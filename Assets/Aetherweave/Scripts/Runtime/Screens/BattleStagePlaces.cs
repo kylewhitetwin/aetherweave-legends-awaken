@@ -67,7 +67,7 @@ namespace Aetherweave
             "Throne Dusk Clear 4-16 8-14",
             "Roots Night Clear 4-10 4-11 4-12 4-18",
             // the wheel chamber, where Act 1 ends (11-27 has no fight yet)
-            "Sunwheel Dusk War 11-27 11-27 11-28",
+            "Sunwheel Dusk War 11-27 11-28",
 
             "City Day Clear 1-1 1-2 1-4 1-13 6-16",
             "City Dawn Clear 1-5 1-6 1-10 1-11 1-12",
