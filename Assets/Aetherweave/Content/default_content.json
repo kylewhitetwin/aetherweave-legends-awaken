@@ -1670,7 +1670,7 @@
   {
    "id": "xico",
    "name": "Xico Ocelotl",
-   "title": "War Captain of the Maizecrown",
+   "title": "War Captain of Tlaxcatlan",
    "rarity": 4,
    "element": "verdant",
    "role": "Vanguard",
@@ -2714,7 +2714,7 @@
    "trait": "Sunder",
    "traitChance": 0.35,
    "traitPower": 0.25,
-   "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+   "desc": "A spearman of Tlaxcatlan in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
    "cutout": true
   },
   {
@@ -43226,7 +43226,7 @@
   },
   {
    "id": "g_wolfsteel",
-   "name": "Wolfsteel Saber",
+   "name": "Wolf-Tooth Blade",
    "rarity": 4,
    "type": "Blade",
    "atk": 42,

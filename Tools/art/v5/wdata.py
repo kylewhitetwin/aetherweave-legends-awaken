@@ -54,7 +54,7 @@ GEN=[
  ('g_bonecharm',"Bone Rattle",3,'Staff','totem','arcane','Support',[('StartEnergy',8)],"Support weapon: an energy head start."),
  ('g_moonwell',"Moonwell Staff",4,'Staff','staff','tide','Healer',[('Healing',0.18),('HPPct',0.08)],"Healer weapon: stronger heals."),
  ('g_reedstaff',"Reed Staff",3,'Staff','staff','verdant','Healer',[('Healing',0.12)],"Healer weapon: a small boost to heals."),
- ('g_wolfsteel',"Wolfsteel Saber",4,'Blade','blade','none','Vanguard',[('CritRate',0.08),('SPD',4)],"Duelist weapon: sharper crits and quicker feet."),
+ ('g_wolfsteel',"Wolf-Tooth Blade",4,'Blade','blade','none','Vanguard',[('CritRate',0.08),('SPD',4)],"Duelist weapon: sharper crits and quicker feet."),
  ('g_ashspear',"Ash Rapier",3,'Blade','rapier','ember','Vanguard',[('CritRate',0.06)],"Duelist weapon: a little crit."),
  ('g_trickster',"Trickster's Deck",4,'Cards','cards','solar','Specialist',[('ATKPct',0.06),('CritRate',0.05),('Healing',0.08)],"Specialist weapon: a bit of everything. Specialists can also use any class weapon."),
  ('g_hatchet',"Tinker's Hatchet",3,'Axe','halberd','none','Specialist',[('ATKPct',0.05),('HPPct',0.05)],"Specialist weapon: balanced. Specialists can also use any class weapon."),

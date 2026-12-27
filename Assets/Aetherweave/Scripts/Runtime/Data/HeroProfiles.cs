@@ -911,7 +911,7 @@ namespace Aetherweave
                 "5'9\" (175 cm)",
                 "150 lb (68 kg)",
                 "B",
-                "Tlaxcatlan, the Maizecrown Republic",
+                "Tlaxcatlan",
                 "Native; Maxixcatl's war captain and heir, until he laid his feathers on his lord's table",
                 "Roast maize with chili and salt",
                 "Hot atole on a cold morning",

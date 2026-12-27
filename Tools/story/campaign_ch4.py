@@ -21,7 +21,7 @@ VB, VF, DU, XI, KA = "boss_vesper", "boss_vesper_free", "boss_durgan_free", "bos
 
 ENEMIES = [
     {"id": TW, "name": "Tlaxcatlan Warrior", "element": "ember", "hpMul": 1.45, "atkMul": 1.3, "defMul": 1.2, "speed": 106, "boss": False, "tier": 7,
-     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A spearman of Tlaxcatlan in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
      "art": "direwolf", "tint": [0.98, 0.76, 0.5]},
     {"id": VF, "name": "Vesper, Unchained", "element": "arcane", "hpMul": 5.5, "atkMul": 1.85, "defMul": 1.1, "speed": 132, "boss": True, "tier": 10,
      "hero": "vesper", "trait": "TwinStrike", "traitChance": 0.5, "traitPower": 0.6,
