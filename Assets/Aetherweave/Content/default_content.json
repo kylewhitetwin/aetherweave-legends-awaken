@@ -8246,12 +8246,21 @@
    "name": "The Sunwheel",
    "chapter": 10,
    "level": 55,
-   "boss": false,
+   "boss": true,
    "intro": "stage_11-27",
-   "outro": "",
-   "power": 1.0,
+   "outro": "stage_11-27_after",
+   "power": 0.134,
    "place": "home",
-   "waves": []
+   "waves": [
+    {
+     "enemies": [
+      "boss_aldent_final"
+     ]
+    }
+   ],
+   "attack": 0.496,
+   "soloHero": "balam",
+   "winAt": 0.5
   },
   {
    "id": "11-28",
@@ -34893,11 +34902,20 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
-    },
+    }
+   ]
+  },
+  {
+   "id": "stage_11-27_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Sunwheel",
+   "background": "sanctum",
+   "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam fights. He fights the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the wheel, and the jade sword rings on the floor.",
+     "text": "Balam has fought the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the wheel, and the jade sword rings on the floor.",
      "choices": []
     },
     {
@@ -34905,7 +34923,9 @@
      "speaker": "tezca_prince",
      "text": "FATHER!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Narrate",
@@ -34918,7 +34938,9 @@
      "speaker": "",
      "text": "The wheel brought you here. The wheel can take you home.",
      "choices": [],
-     "name": "Aldent"
+     "name": "Aldent",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -40228,6 +40250,30 @@
    "endDate": "",
    "featured5": "",
    "featured4": []
+  }
+ ],
+ "lent": [
+  {
+   "id": "balam",
+   "name": "Balam",
+   "title": "Great Chief",
+   "rarity": 5,
+   "element": "solar",
+   "role": "Tank",
+   "weapon": "Jade Macuahuitl",
+   "personality": "Honorable",
+   "quote": "",
+   "skillName": "The Jade Answer",
+   "skillType": "riposte",
+   "ultName": "He Comes Through Me",
+   "ultType": "bulwark",
+   "ultStrike": 2.2,
+   "ultPower": 0.3,
+   "limited": false,
+   "voicePitch": 0.72,
+   "tapLines": [],
+   "reach": "Melee",
+   "costumes": []
   }
  ]
 }
