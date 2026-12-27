@@ -7,6 +7,9 @@ def rows(name):
     p = os.path.join(O, 'score_%s.tsv' % name)
     return [l.rstrip('\n').split('\t') for l in open(p)] if os.path.exists(p) else []
 def res(cells): return {c.split('=')[0]: [float(x) for x in c.split('=')[1].split(',')] for c in cells}
+def mean(v):
+    v = [x for x in v if x == x]                                             # a duel has no team numbers
+    return st.mean(v) if v else float('nan')
 def key(i):
     try: return tuple(int(x) for x in i.split('-'))
     except ValueError: return (99, 0)
@@ -19,11 +22,11 @@ def fights(name, title):
         ev = [t[k] for k in EVERY if k in t] or list(t.values())
         win = st.mean(x[0] for x in ev); rd = st.mean(x[1] for x in ev); low = min(x[0] for x in ev)
         g, a, b = GOAL[kind]; good = abs(win - g) <= 7 and a <= rd <= b; ok += good
-        by[key(i)[0]].append((win, rd, low, t.get('five-star', [0])[0], t.get('best', [float('nan')])[0], good))
+        by[key(i)[0]].append((win, rd, low, t.get('five-star', [float('nan')])[0], t.get('best', [float('nan')])[0], good))
         if not good: notes.append('%-6s %-6s lv%-3d won %3.0f%% (goal %d)  %5.1f rounds (goal %d-%d)  weakest team %3.0f%%' % (i, kind, lv, win, g, rd, a, b, low))
     print('chapter  fights  on goal  everyday  weakest  five-star  best  rounds')
     for c in sorted(by):
-        l = by[c]; print('%7s  %6d  %7d  %7.0f%%  %6.0f%%  %8.0f%%  %3.0f%%  %6.1f' % (c, len(l), sum(x[5] for x in l), *(st.mean(x[k] for x in l) for k in (0, 2, 3, 4, 1))))
+        l = by[c]; print('%7s  %6d  %7d  %7.0f%%  %6.0f%%  %8.0f%%  %3.0f%%  %6.1f' % (c, len(l), sum(x[5] for x in l), *(mean(x[k] for x in l) for k in (0, 2, 3, 4, 1))))
     print('On goal: %d of %d' % (ok, len(R)))
     with open(os.path.join(O, '%s_off_goal.txt' % name), 'w') as f: f.write('\n'.join(notes) + '\n')
 def heroes():
