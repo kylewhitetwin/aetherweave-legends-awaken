@@ -787,6 +787,7 @@ namespace Aetherweave
             Sprite s = null;
             if (stageArt) s = Resources.Load<Sprite>("Story/Cast/" + key + "_full");
             if (s == null) s = Resources.Load<Sprite>("Story/Cast/" + key + "_" + e.ToString().ToLowerInvariant());
+            if (s == null && Emotions.Near(e) != e) s = Resources.Load<Sprite>("Story/Cast/" + key + "_" + Emotions.Near(e).ToString().ToLowerInvariant());
             if (s == null && e != Emotion.Neutral) s = Resources.Load<Sprite>("Story/Cast/" + key + "_neutral");
             // a generic townsperson ("Puma Soldier", "Rabbit Servant Girl"...): their full body on the stage, their portrait in the box
             if (s == null)
@@ -854,7 +855,7 @@ namespace Aetherweave
         /// <summary>Puts a picture on an actor: the upper half of a full body, a cut-out bust, or card art with faded edges.</summary>
         void ShowArt(Actor a, Sprite art, bool full, bool cut)
         {
-            var tr = art.textureRect;
+            var tr = art.packed ? art.textureRect : art.rect;   // the whole picture: a hero's poses share one window, so he keeps his size
             float shownH = tr.height;
             if (full)
             {
@@ -965,8 +966,9 @@ namespace Aetherweave
             switch (e)
             {
                 case Emotion.Surprised: return "hop";
-                case Emotion.Angry: return "lunge";
-                case Emotion.Sad: return "slump";
+                case Emotion.Frightened: return "recoil";
+                case Emotion.Angry: case Emotion.Yelling: return "lunge";
+                case Emotion.Sad: case Emotion.Teary: case Emotion.Grieving: return "slump";
                 case Emotion.Embarrassed: return "recoil";
                 case Emotion.Happy: return "bounce";
             }

@@ -143,7 +143,9 @@ namespace Aetherweave
             UI.HLayout(exprRow, 12, 0, TextAnchor.MiddleCenter);
             Text exprLabel = null;
             System.Action applyPicture = null;
-            var emotions = (Emotion[])System.Enum.GetValues(typeof(Emotion));
+            // the first eight feelings, and any of the later ones he has a picture of
+            var emotions = System.Array.FindAll((Emotion[])System.Enum.GetValues(typeof(Emotion)),
+                e => (int)e < 8 || (c.expressions != null && (int)e < c.expressions.Length && c.expressions[(int)e] != null));
             // the same arrows step through the side profiles when those are shown
             string[] sideNames = { "Full body · facing left", "Full body · facing right", "Bust · facing left", "Bust · facing right" };
             int si = 0;

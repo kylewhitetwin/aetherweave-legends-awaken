@@ -12,7 +12,26 @@ namespace Aetherweave
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
     public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name, Stage }
     /// <summary>A hero's face in a story line (expression sheets, one sprite each). Append only.</summary>
-    public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused }
+    public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused,
+        // Tezca's campaign poses (27 Dec). Append only: assets keep the number. A hero without one uses Emotions.Near.
+        Teary, Yelling, Determined, Grieving, Awe, Frightened }
+
+    public static class Emotions
+    {
+        /// <summary>The closest of the first eight feelings, for a hero (or townsperson) with no picture of this one.</summary>
+        public static Emotion Near(Emotion e)
+        {
+            switch (e)
+            {
+                case Emotion.Teary: case Emotion.Grieving: return Emotion.Sad;
+                case Emotion.Yelling: return Emotion.Angry;
+                case Emotion.Determined: return Emotion.Serious;
+                case Emotion.Awe: case Emotion.Frightened: return Emotion.Surprised;
+            }
+            return e;
+        }
+    }
+
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage, Seal,

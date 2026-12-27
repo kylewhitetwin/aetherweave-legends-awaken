@@ -50,7 +50,7 @@ namespace Aetherweave
         [Tooltip("His own time-of-day greetings (morning, afternoon, evening, night). Empty: his personality's shared set.")]
         public List<string> greetings = new List<string>();
         public List<StoryScene> episodes = new List<StoryScene>();
-        [Tooltip("Story busts by emotion: Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused (Art/Expressions/<id>_<emotion>.png).")]
+        [Tooltip("Story busts by emotion: Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused, then Teary, Yelling, Determined, Grieving, Awe, Frightened (Art/Expressions/<id>_<emotion>.png).")]
         public Sprite[] expressions = new Sprite[0];
 
         /// <summary>The story bust for an emotion, else the neutral one, else null (the portrait is used).</summary>
@@ -58,6 +58,8 @@ namespace Aetherweave
         {
             if (expressions == null || expressions.Length == 0) return null;
             int i = (int)e;
+            if (i < expressions.Length && expressions[i] != null) return expressions[i];
+            i = (int)Emotions.Near(e);
             if (i < expressions.Length && expressions[i] != null) return expressions[i];
             return expressions[0];
         }
@@ -73,6 +75,8 @@ namespace Aetherweave
         {
             if (fullBody == null || fullBody.Length == 0) return null;
             int i = (int)e;
+            if (i < fullBody.Length && fullBody[i] != null) return fullBody[i];
+            i = (int)Emotions.Near(e);
             if (i < fullBody.Length && fullBody[i] != null) return fullBody[i];
             return fullBody[0];
         }
