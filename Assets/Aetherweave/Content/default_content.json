@@ -1648,8 +1648,7 @@
    "ultType": "storm",
    "ultHits": 3,
    "ultPower": 0.9,
-   "limited": false,
-   "act2Pool": true,
+   "limited": true,
    "voicePitch": 0.82,
    "tapLines": [
     "I don't take orders. I take watches. ...I'll take yours.",
@@ -38207,6 +38206,21 @@
    "endDate": "2027-03-17"
   },
   {
+   "id": "gate",
+   "name": "The Gate That Knocks",
+   "subtitle": "Limited · Lin rate-up",
+   "image": "banner_lin",
+   "featured5": "lin",
+   "featured4": [
+    "kael",
+    "garrick",
+    "tavi"
+   ],
+   "limited": true,
+   "startDate": "2027-03-18",
+   "endDate": "2027-04-14"
+  },
+  {
    "id": "std",
    "name": "Sun Codex: Dawn Breaks",
    "subtitle": "Standard · Permanent",
@@ -43478,6 +43492,20 @@
     "sig_ishan",
     "sig_pizo",
     "sig_marrek"
+   ]
+  },
+  {
+   "id": "forge_lin",
+   "name": "Forge of the Cloudpine",
+   "subtitle": "Limited · Lin's signature",
+   "limited": true,
+   "startDate": "2027-03-18",
+   "endDate": "2027-04-14",
+   "featured5": "sig_lin",
+   "featured4": [
+    "sig_kael",
+    "sig_garrick",
+    "sig_tavi"
    ]
   },
   {

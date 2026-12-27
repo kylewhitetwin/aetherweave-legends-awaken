@@ -1293,7 +1293,7 @@ namespace Aetherweave
             }, () => { if (hold != null) Object.Destroy(hold.gameObject); });
         }
 
-        /// <summary>A hero given as a gift (Lin, the Act 1 gift, 26 Dec): the 5-star splash with the gift's words in place of
+        /// <summary>A hero given as a gift (Ari, the Act 1 gift): the 5-star splash with the gift's words in place of
         /// his quote, held until tapped. Plays over everything, then calls done.</summary>
         public static void Gift(CharacterData c, string note, System.Action done)
         {

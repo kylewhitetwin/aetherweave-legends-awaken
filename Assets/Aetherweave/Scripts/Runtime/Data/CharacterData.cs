@@ -108,7 +108,7 @@ namespace Aetherweave
         public bool inGachaPool = true;
         [Tooltip("Limited heroes only appear as the featured hero of a limited banner.")]
         public bool limited;
-        [Tooltip("A standard-banner hero who joins the summon pools only once Act 2 has started (Game.Act2Started): Lin Yunshan, the Act 1 gift.")]
+        [Tooltip("A standard-banner hero who joins the summon pools only once Act 2 has started (Game.Act2Started). Nobody at the moment (it was Lin Yunshan).")]
         public bool act2Pool;
 
         public int CostumeCount { get { return 1 + costumes.Count; } }

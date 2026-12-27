@@ -258,7 +258,7 @@ namespace Aetherweave
         public string farmBondDay = "", farmJasperDay = "", staminaDay = "";
         public int staminaUses;
         public bool farmSeen;
-        /// <summary>Lin Yunshan, the gift for finishing Act 1, has been given (Act1Gift; once per save).</summary>
+        /// <summary>Ari, the gift for finishing Act 1 (Lin until 27 Dec), has been given (Act1Gift; once per save).</summary>
         public bool act1Gift;
         /// <summary>Bound from Beyond (BeyondShop, 26 Dec): Beyond Threads, the Act 1 chapters (indices) that have paid theirs,
         /// whether the one-time back pay ran, the shop items bought (ids, once each) and whether the title was given.</summary>

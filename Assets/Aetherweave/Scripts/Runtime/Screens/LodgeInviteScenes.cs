@@ -5402,7 +5402,7 @@ namespace Aetherweave
                     "H:Feet wide. Weight low. Same time tomorrow, Weaver.") },
             };
 
-            // owner-approved 26 Dec: Lin Yunshan's full set. Nobody can have him before 11-30, so nothing here is locked
+            // owner-approved 26 Dec: Lin Yunshan's full set. He can be summoned in Act 1 (since 27 Dec), so his stars, room and final scenes wait for 11-30 (StoryNeed)
             d["lin"] = new Dictionary<string, HangLine[]>
             {
                 { "lin_dawn", Sc("lin",
@@ -6198,6 +6198,8 @@ namespace Aetherweave
                 // owner, 26 Dec: you first meet Ari at 5-2; his room and final scene come after he finds his crew (9-14) and brings them to the lake
                 case "ari/ari_reach": case "ari/tavern": case "ari/canoe": case "ari/ball": case "ari/stars": case "ari/bath": return "5-2";
                 case "ari/room": case "ari/ari_final1": case "ari/ari_final2": return "9-16";
+                // 27 Dec: Lin can be summoned before the city burns now, so the scenes that speak of the fire wait for it
+                case "lin/stars": case "lin/room": case "lin/lin_final1": case "lin/lin_final2": return "11-30";
                 // owner, 25 Dec: Aurelian's coronation scene (Tezca crowned) waits for the end of Act 2
                 case "aurelian/aurelian_crown": return Game.DB != null ? Game.DB.act2EndsAfter : null;
             }

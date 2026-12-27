@@ -803,8 +803,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(V(qar,"durgan").energy>=du0+15f-0.01f,"Ari r2: every ally starts with 15 more energy");
   ar.energy=cfg.ultimateCost; qar.HeroAct(ar,ActionKind.Ultimate,null);
   var dub=V(qar,"durgan").buffs.Find(b=>b.stat==StatKind.DEF); Check(dub!=null && dub.turns==cfg.buffTurns+2,"Ari r3: All Hands, Full Stroke! lasts 1 turn longer");
-  // Lin Yunshan (26 Dec): 5-star Verdant Striker, the Act 1 gift; Canopy Strike (pounce), Thousand-Leaf Storm (storm, 3 hits of 90% on every enemy)
-  Check(CH["lin"].rarity==5 && CH["lin"].element==Element.Verdant && CH["lin"].Class==Role.DPS && CH["lin"].act2Pool && !CH["lin"].limited && CH["lin"].skill.type==SkillType.Pounce && CH["lin"].ultimate.type==UltimateType.Storm && CH["lin"].ultimate.hits==3 && MilestoneBook.Of("lin")!=null && HeroProfiles.Get("lin").age=="28" && SIG.ContainsKey("lin") && SIG["lin"].id=="sig_lin","Lin: 5-star Verdant Striker with his Storm, milestones, profile and Cloudpine Jian");
+  // Lin Yunshan (26 Dec): 5-star Verdant Striker, limited; Canopy Strike (pounce), Thousand-Leaf Storm (storm, 3 hits of 90% on every enemy)
+  Check(CH["lin"].rarity==5 && CH["lin"].element==Element.Verdant && CH["lin"].Class==Role.DPS && !CH["lin"].act2Pool && CH["lin"].limited && CH["lin"].skill.type==SkillType.Pounce && CH["lin"].ultimate.type==UltimateType.Storm && CH["lin"].ultimate.hits==3 && MilestoneBook.Of("lin")!=null && HeroProfiles.Get("lin").age=="28" && SIG.ContainsKey("lin") && SIG["lin"].id=="sig_lin","Lin: 5-star Verdant Striker with his Storm, milestones, profile and Cloudpine Jian");
   { var q0=Q(new[]{"lin","durgan"},0,47); var q1=Q(new[]{"lin","durgan"},1,47); var l0=V(q0,"lin"); var l1=V(q1,"lin"); var t0=q0.enemies[0]; var t1=q1.enemies[0];
     int d0=q0.Preview(l0,ActionKind.Skill,t0).damage[t0], d1=q1.Preview(l1,ActionKind.Skill,t1).damage[t1];
     Check(Math.Abs(d1/(float)d0-1.3f)<0.02f,"Lin r1: Canopy Strike hits an enemy above 70% HP 30% harder ("+d1+" vs "+d0+")");
@@ -1015,23 +1015,21 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   StageRules.RecordWin(sa,new[]{ownedTeam[1]}); Check(StageRules.LastTeam("11-15").Count==1 && StageRules.Allowed(sb,CH[ownedTeam[0]]) && !StageRules.Allowed(sb,CH[ownedTeam[1]]),"split: the last clear is the one that counts");
   Check(StageRules.Rested(sa).Count==0 && StageRules.TeamProblem(sa)==null,"split: 11-15 itself has no rule");
   SX.stageTeams.RemoveAll(x=>x.id=="11-15"); db.stages.Remove(sa); db.stages.Remove(sb); db.stages.Remove(sc); }
-// Lin Yunshan, the Act 1 gift (owner, 26 Dec): no summon pool holds him in Act 1; clearing 11-30 gives him once, level 1 with his Cloudpine Jian
+// Ari, the Act 1 gift (owner, 27 Dec; Lin before): clearing 11-30 gives him once with his oar; someone who has him gets a duplicate. Lin is limited now
 { var SL=Game.Save; bool tm=TestMode.On; TestMode.Set(false); bool had=SL.cleared.Contains(db.act2StartsAfter); SL.cleared.Remove(db.act2StartsAfter);
-  var linS=SL.heroes.Find(x=>x.id=="lin"); if(linS!=null) SL.heroes.Remove(linS); bool gift0=SL.act1Gift; SL.act1Gift=false; int w0=SL.weapons.Count;
+  var was=SL.heroes.Find(x=>x.id=="ari"); if(was!=null) SL.heroes.Remove(was); bool gift0=SL.act1Gift; SL.act1Gift=false; var ws0=new List<WeaponItem>(SL.weapons); SL.weapons.RemoveAll(x=>x.id=="sig_ari"); int w0=SL.weapons.Count;
   Check(db.act2StartsAfter=="11-30" && !Game.Act2Started,"Act 2 opens after 11-30");
-  Check(!db.gacha.InStandard(CH["lin"]) && !Gacha.Pool(db,5).Contains(CH["lin"]) && !Shop.SelectorPool().Contains(CH["lin"]) && Gacha.Pool(db,5).Count>0,"Lin: no 5-star pool (standard, off-banner, selector) has him in Act 1");
-  var stdB=new BannerData{id="lin_std",name="Standard"}; var linRng=new System.Random(5); bool pulled=false; var lp=new PitySave{bannerId="lin_test"};
-  int lin5=0; for(int k=0;k<4000&&!pulled;k++){ var r=Gacha.Roll(db,stdB,lp,linRng); if(r.hero!=null&&r.hero.rarity==5) lin5++; if(r.hero!=null&&r.hero.id=="lin") pulled=true; }
-  Check(!pulled && lin5>20,"Lin: 4,000 Act 1 pulls on a standard banner never give him ("+lin5+" other 5-stars)");
-  Check(!Act1Gift.Due && !Act1Gift.Grant() && Game.Owned("lin")==null,"Lin: no gift before 11-30 is cleared");
+  Check(!db.gacha.InStandard(CH["lin"]) && !Gacha.Pool(db,5).Contains(CH["lin"]) && !Shop.SelectorPool().Contains(CH["lin"]) && Gacha.Pool(db,5).Count>0,"Lin: limited, so no 5-star pool (standard, off-banner, selector) has him");
+  Check(!Act1Gift.Due && !Act1Gift.Grant() && Game.Owned("ari")==null,"Ari: no gift before 11-30 is cleared");
   SL.cleared.Add(db.act2StartsAfter);
-  Check(Game.Act2Started && db.gacha.InStandard(CH["lin"]) && Gacha.Pool(db,5).Contains(CH["lin"]),"Lin: in the standard 5-star pool once Act 2 starts");
-  Check(Act1Gift.Due && Act1Gift.Grant() && SL.act1Gift,"Lin: clearing 11-30 gives the gift and sets its save flag");
-  var lh=Game.Owned("lin"); var lw=lh!=null?Weapons.Item(lh.weapon):null;
-  Check(lh!=null && lh.level==1 && lw!=null && lw.id=="sig_lin" && SL.weapons.Count==w0+1,"Lin: he joins at level 1 with his Cloudpine Jian equipped");
-  Check(!Act1Gift.Due && !Act1Gift.Grant() && SL.heroes.FindAll(x=>x.id=="lin").Count==1 && SL.weapons.Count==w0+1,"Lin: the gift comes once per save");
-  Check(Act1Gift.Text=="Lin Yunshan has joined you. A gift for finishing Act 1.","Lin: the reward screen's words");
-  SL.heroes.RemoveAll(x=>x.id=="lin"); SL.weapons.RemoveAll(x=>x.id=="sig_lin"); SL.act1Gift=gift0; if(!had) SL.cleared.Remove(db.act2StartsAfter); if(linS!=null) SL.heroes.Add(linS); TestMode.Set(tm); }
+  Check(!db.gacha.InStandard(CH["lin"]),"Lin: Act 2 doesn't put him in the standard pool");
+  Check(Act1Gift.Due && Act1Gift.Grant() && SL.act1Gift,"Ari: clearing 11-30 gives the gift and sets its save flag");
+  var lh=Game.Owned("ari"); var lw=lh!=null?Weapons.Item(lh.weapon):null;
+  Check(lh!=null && lh.level==1 && lw!=null && lw.id=="sig_ari" && SL.weapons.Count==w0+1,"Ari: he joins at level 1 with his Steering Oar equipped");
+  Check(!Act1Gift.Due && !Act1Gift.Grant() && SL.heroes.FindAll(x=>x.id=="ari").Count==1 && SL.weapons.Count==w0+1,"Ari: the gift comes once per save");
+  Check(Act1Gift.Text=="Ari Riverdrum has joined you. A gift for finishing Act 1.","Ari: the reward screen's words");
+  SL.act1Gift=false; lh.level=30; int tot0=Ascension.Totems("ari"); Check(Act1Gift.Grant() && lh.level==30 && SL.heroes.FindAll(x=>x.id=="ari").Count==1 && SL.weapons.Count==w0+2 && Ascension.Totems("ari")>tot0,"Ari: someone who already has him keeps him as he is and gets a duplicate");
+  SL.heroes.RemoveAll(x=>x.id=="ari"); SL.weapons.Clear(); SL.weapons.AddRange(ws0); SL.act1Gift=gift0; if(!had) SL.cleared.Remove(db.act2StartsAfter); if(was!=null) SL.heroes.Add(was); TestMode.Set(tm); }
 // Bound from Beyond (owner-approved 26 Dec): Beyond Threads from the campaign (12 per Act 1 chapter, once each, back pay once on load),
 // a reward shop (6 items, 22 Threads each, each once) and the title for owning Corin, Lucien and Lumen
 { var SB=Game.Save; var stKeep=new List<StageData>(db.stages); db.stages.Clear();

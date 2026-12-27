@@ -946,7 +946,7 @@ namespace Aetherweave
                 "He picked me up with one arm to see over the crowd. I hadn't asked. I didn't mind.",
                 "He knows every hero's favourite food already. He says a captain has to.",
                 "He sings his crew's names every night. All twenty. He says it keeps the river from forgetting them.") },
-            // Lin Yunshan (owner-approved, 26 Dec): the Act 1 gift
+            // Lin Yunshan (owner-approved, 26 Dec): limited, his banner is The Gate That Knocks
             { "lin", P("Clouded leopard",
                 "28",
                 "5 April, Qingming, the day of sweeping the graves",

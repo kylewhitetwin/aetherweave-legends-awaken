@@ -129,7 +129,7 @@ namespace Aetherweave
         public bool InStandard(CharacterData c)
         {
             if (c == null || !c.inGachaPool || c.unreleased) return false;
-            if (c.act2Pool && !Game.Act2Started) return false;   // Lin Yunshan: the Act 1 gift, summonable from Act 2 (owner, 26 Dec)
+            if (c.act2Pool && !Game.Act2Started) return false;   // nobody uses it now (it was Lin's while he was the Act 1 gift)
             if (!c.limited) return true;
             foreach (var b in banners) if (b != null && b.featured5 == c && Ended(b)) return true;
             return false;
