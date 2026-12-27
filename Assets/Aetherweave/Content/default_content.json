@@ -15264,7 +15264,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "The Pit is where you get hit in the face for money, Bram.",
+     "text": "The Pit is where you get hit in the face for beans, Bram.",
      "choices": [],
      "emotion": "serious"
     },
@@ -18059,7 +18059,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Gods of the dawn.",
+     "text": "First Animals, guard us.",
      "choices": []
     },
     {
@@ -18094,7 +18094,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Worth it. You speak as if this were a wager you placed with your own coin.",
+     "text": "Worth it. You speak as if this were a wager, and only your own beans were on the mat.",
      "choices": []
     },
     {
@@ -18315,7 +18315,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Yaotl",
-     "text": "And we know where some of them lie. One on the Coast. One in the Maizecrown Republic. In the hands of lords who already resent the tribute we take from them.",
+     "text": "And we do not know where they lie. Any one of them could be in the hands of a lord who already hates us.",
      "choices": []
     },
     {
@@ -18329,14 +18329,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Yaotl",
-     "text": "Our neighbours are restless. A foreign army waits on our border. And today every one of them can summon.",
+     "text": "Our neighbours are restless. A foreign army waits on our border. And today any one of them might summon.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake.",
+     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake, and someone would step out of it.",
      "choices": []
     },
     {
@@ -19311,7 +19311,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Evening falls over Tonatitlan. Lanterns flicker along the palace terraces as Tezca leads you through halls of painted stone.",
+     "text": "Evening falls over Tonatitlan. Torches flicker along the palace terraces as Tezca leads you through halls of painted stone.",
      "choices": []
     },
     {
