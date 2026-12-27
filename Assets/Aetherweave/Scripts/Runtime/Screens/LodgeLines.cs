@@ -82,7 +82,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] BrenoMarket =
         {
             L(Emotion.Happy, "The tavern roof's the best seat in the city. Nobody looks up. That's the whole trick."),
-            L(Emotion.Neutral, "Lamps on in the potters' quarter. That's my cue to stop working. I never started."),
+            L(Emotion.Neutral, "Torches on in the potters' quarter. That's my cue to stop working. I never started."),
             L(Emotion.Embarrassed, "See the cloth seller? Third discount this week. I'm keeping count."),
             L(Emotion.Happy, "Heads, I stay out till dark. Tails, I stay anyway."),
         };
@@ -470,7 +470,7 @@ namespace Aetherweave
             // ---------- the market (owner, 26 Dec): Breno ----------
             { "breno", new[] {
                 new[] { L(Emotion.Happy, "Market's busy. Watch your purse. ...Not because of me."), L(Emotion.Happy, "Need anything found? A lost sandal? A lost turkey? I'm good at lost.") },
-                new[] { L(Emotion.Happy, "Everything looks better by lamplight. Me especially."), L(Emotion.Neutral, "Doors open, lamps lit. This city is ruining my career.") } } },
+                new[] { L(Emotion.Happy, "Everything looks better by torchlight. Me especially."), L(Emotion.Neutral, "Doors open, torches lit. This city is ruining my career.") } } },
             // ---------- the festival steps (owner, 26 Dec): Cuica ----------
             { "cuica", new[] {
                 new[] { L(Emotion.Neutral, "Too bright for fire. I'm saving myself."), L(Emotion.Happy, "If you hear drums tonight, that's me. Come.") },
@@ -482,11 +482,11 @@ namespace Aetherweave
             // ---------- the market (owner, 26 Dec): Renzo ----------
             { "renzo", new[] {
                 new[] { L(Emotion.Serious, "Have you eaten? Don't answer. I can see you haven't."), L(Emotion.Happy, "Market's loud today. Good. Loud means full.") },
-                new[] { L(Emotion.Happy, "Still out? Here. Last tamale. I always keep one."), L(Emotion.Neutral, "The clinic lamp's still lit. Somebody's always sick at night.") } } },
+                new[] { L(Emotion.Happy, "Still out? Here. Last tamale. I always keep one."), L(Emotion.Neutral, "The clinic torch is still lit. Somebody's always sick at night.") } } },
             // ---------- the palace (owner, 26 Dec): Ollin ----------
             { "ollin", new[] {
                 new[] { L(Emotion.Serious, "Have you eaten? You look like you haven't eaten."), L(Emotion.Confused, "Tezca's on a roof again, isn't he. I can feel it.") },
-                new[] { L(Emotion.Neutral, "I'm counting the lamps. There should be sixty."), L(Emotion.Serious, "If it rains, come inside. Please.") } } },
+                new[] { L(Emotion.Neutral, "I'm counting the torches. There should be sixty."), L(Emotion.Serious, "If it rains, come inside. Please.") } } },
             // ---------- the temple ----------
             { "tezca", new[] {
                 new[] { L(Emotion.Happy, "Race you to the top! …Okay, maybe walk. These steps are taller than me."), L(Emotion.Happy, "Every sunrise, I'm the first one up here. The sun and me, we have a deal.") },
@@ -496,7 +496,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Serious, "No one passes this doorway after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
             { "elden", new[] {
                 new[] { L(Emotion.Happy, "Third shelf, second fold: the founding of Tonatitlan. I've corrected it. Twice."), L(Emotion.Serious, "Mind the books on the left. They're older than the city walls.") },
-                new[] { L(Emotion.Happy, "The lamp's nearly out and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
+                new[] { L(Emotion.Happy, "The torch is nearly out and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
             { "ishan", new[] {
                 new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
                 new[] { L(Emotion.Surprised, "There, the bright one low in the south. It wasn't there last week."), L(Emotion.Happy, "Lie back and look up. Getting lost is much harder when you know the sky.") } } },

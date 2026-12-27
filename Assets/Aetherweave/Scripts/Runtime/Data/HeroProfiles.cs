@@ -148,7 +148,7 @@ namespace Aetherweave
                 "The guest loft, swept",
                 "Folding linens, counting the stores, story hour",
                 "Full storerooms, early nights, story hour, everyone home",
-                "Empty lamps, roofs (because of Tezca), letters that never come, being thanked too much",
+                "Burnt-out torches, roofs (because of Tezca), letters that never come, being thanked too much",
                 "Anxious, warm, steady underneath",
                 "Being the one who forgot something",
                 "He keeps a tally of every night Tezca has come home safe, scratched under the guest-loft bench. It's past five thousand.",

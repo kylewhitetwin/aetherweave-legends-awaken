@@ -180,8 +180,8 @@
    "greetings": [
     "Good morning, Weaver. The house of books is quiet, the cacao is not. Come.",
     "Good afternoon. Mind the stacks — knowledge topples.",
-    "Evening, Weaver. The lamps are lit and the old books are gossiping.",
-    "Still reading, Weaver? Then I'll keep the lamp trimmed."
+    "Evening, Weaver. The torches are lit and the old books are gossiping.",
+    "Still reading, Weaver? Then I'll keep the torch going."
    ],
    "outfit": "#1f4a34",
    "outfit2": "#e9e1cc",
@@ -1448,7 +1448,7 @@
    "greetings": [
     "Morning! Early bird gets the best deals. And the unguarded ones.",
     "Market's busy. Perfect. Nobody notices a weasel in a crowd.",
-    "Evening's my favourite. Everything looks better by lamplight. Especially gold.",
+    "Evening's my favourite. Everything looks better by torchlight. Especially gold.",
     "Night, Weaver. Bar your door. ...Not because of me. Probably."
    ],
    "outfit": "#ece6dc",
@@ -1554,8 +1554,8 @@
    "greetings": [
     "Good morning, Weaver! Breakfast is warm, the floor is swept, and nothing is on fire yet.",
     "Midday. Have you had water? Have some water.",
-    "The lamps are lit. I counted everyone back through the palace doors.",
-    "Bed. Now. I'll leave the lamp low and the door open a crack."
+    "The torches are lit. I counted everyone back through the palace doors.",
+    "Bed. Now. I'll leave a torch burning and the door open a crack."
    ],
    "outfit": "#e8dcc0",
    "outfit2": "#2f7a55",
@@ -8999,7 +8999,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "By lamplight Elden is painting tiny glyphs in the margins of a battered folding book."
+     "text": "By torchlight Elden is painting tiny glyphs in the margins of a battered folding book."
     },
     {
      "kind": "Say",
@@ -11464,7 +11464,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn at the market. Renzo's lamp is the only one lit. He's wrapping a tamale in a leaf before you've reached the counter."
+     "text": "Dawn at the market. Renzo's torch is the only one lit. He's wrapping a tamale in a leaf before you've reached the counter."
     },
     {
      "kind": "Say",
@@ -11562,7 +11562,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. The clinic is quiet. Renzo sits alone under the last lamp, running a knotted cord through his fingers."
+     "text": "Night. The clinic is quiet. Renzo sits alone under the last torch, running a knotted cord through his fingers."
     },
     {
      "kind": "Say",
@@ -21019,7 +21019,7 @@
      "speaker": "tzayul",
      "text": "Because your father's tribute is heavy, but nobody in Tetzcatlan agreed to sell a prince to strangers in iron. And because someone has to say it out loud.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -22031,7 +22031,7 @@
      "speaker": "reyn",
      "text": "I'm staying.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "center"
     },
@@ -22936,7 +22936,7 @@
      "speaker": "xico",
      "text": "Someone told my lord I came to your rooms!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -23036,7 +23036,7 @@
      "speaker": "xico",
      "text": "I'm still under oath. Until he says it to my face, I'm still under oath. ...Go. The tunnel's there. I'm going to the feast, to stand behind his chair where he can see me.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     }
    ]
   },
@@ -23082,7 +23082,7 @@
      "speaker": "bram",
      "text": "I am breathing out! I've never breathed out this much in my life!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "yelling"
     },
     {
      "kind": "Say",
@@ -23392,7 +23392,7 @@
      "speaker": "tzayul",
      "text": "Hear me, people of Tlaxcatlan! Tezca, son of Balam, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -23488,7 +23488,7 @@
      "speaker": "xico",
      "text": "Then I'm no captain. My oath was to a lord. Not to a knife in the dark.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -25252,7 +25252,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.",
+     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one torch. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.",
      "choices": []
     },
     {
@@ -25431,7 +25431,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nilo leads by lamplight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
+     "text": "Nilo leads by torchlight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
      "choices": []
     }
    ]
@@ -26152,7 +26152,7 @@
      "speaker": "xico",
      "text": "I'm coming. It's my old lord's steel. I want to see the hand that sells it.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -26938,7 +26938,7 @@
      "speaker": "xico",
      "text": "Through them!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     }
@@ -26954,7 +26954,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the corridor goes quiet. Then the lamps along the wall flicker, one by one.",
+     "text": "Afterwards, the corridor goes quiet. Then the torches along the wall flicker, one by one.",
      "choices": []
     },
     {
@@ -27021,7 +27021,7 @@
      "speaker": "marrek",
      "text": "I said on the way out! Everyone down!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerright"
     },
@@ -27410,7 +27410,7 @@
      "speaker": "tzayul",
      "text": "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and take back your harbour!",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "yelling"
     },
     {
      "kind": "Narrate",
@@ -27599,7 +27599,7 @@
      "speaker": "bram",
      "text": "Alligator!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -27785,7 +27785,7 @@
      "speaker": "xico",
      "text": "Next time, I get him.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -28002,7 +28002,8 @@
      "text": "Who were they?",
      "choices": [],
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "emotion": "awe"
     },
     {
      "kind": "Say",
@@ -28091,7 +28092,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, lamp held high. Tzayul copies each wall onto bark paper as fast as he can.",
+     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, torch held high. Tzayul copies each wall onto bark paper as fast as he can.",
      "choices": []
     },
     {
@@ -28166,7 +28167,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca stops. The lamp shakes.",
+     "text": "Tezca stops. The torch shakes.",
      "choices": []
     },
     {
@@ -28578,7 +28579,7 @@
      "speaker": "marrek",
      "text": "He's been standing there since noon! He didn't touch the boat. He just waited. He must have followed us down the coast. It's very unsettling.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -30345,7 +30346,7 @@
      "speaker": "reyn",
      "text": "The bridge won't hold all of them!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -30862,7 +30863,7 @@
      "speaker": "kael",
      "text": "Now I don't go back.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -31216,7 +31217,7 @@
      "speaker": "kael",
      "text": "I ate your people's fish and brought them fire. I won't ask your pardon. Let me stand in front of your lagoon.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -31965,7 +31966,7 @@
      "speaker": "marrek",
      "text": "That's how. I stopped marking this the day I met you. I couldn't put you in it.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -32042,7 +32043,7 @@
      "speaker": "bram",
      "text": "Then I'm going.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     },
@@ -32237,7 +32238,7 @@
      "speaker": "kael",
      "text": "And then this.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "grieving"
     },
     {
      "kind": "Picture",
@@ -32454,7 +32455,7 @@
      "speaker": "bram",
      "text": "I will.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     }
@@ -32593,7 +32594,7 @@
      "speaker": "bram",
      "text": "Then I'll go and get it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -32917,7 +32918,7 @@
      "speaker": "bram",
      "text": "He said no. That's the bit I'm keeping.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "grieving",
      "enter": "fade",
      "at": "center"
     },
@@ -33563,7 +33564,7 @@
      "speaker": "marrek",
      "text": "Because I drew him the way in. Let me draw you the way to drown him.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -34206,7 +34207,7 @@
      "speaker": "bram",
      "text": "He's mine.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -34850,7 +34851,7 @@
      "speaker": "bram",
      "text": "Everybody, on the cat!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -35388,7 +35389,7 @@
      "speaker": "bram",
      "text": "Boar. Just you and me.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "left"
     },
@@ -35489,7 +35490,7 @@
      "speaker": "bram",
      "text": "...Xico. You wanted him since Tlaxcatlan.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -35756,7 +35757,7 @@
      "speaker": "kael",
      "text": "For the village.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "left"
     },

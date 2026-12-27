@@ -2,6 +2,8 @@
 
 Same job as the Tezca, Tlachi, Tochin and Mazātl sets: 14 full-body feelings per hero, for the campaign's story stage.
 
+**Status: all six delivered and imported (27 Dec, content v190).** Xico, Mateo, Bram, Reyn, Kanek and Tzayul each have 14 poses in `Art/FullBody/<id>_<feeling>.png` and busts for the six new feelings in `Art/Expressions`. They came on one foot line and mostly one size; the import scaled six poses (Xico's frightened and yelling, Mateo's grieving, Bram's frightened, Tzayul's frightened and surprised, 3 to 7%) and cleared the white gaps (many between Tzayul's tail feathers and in Reyn's quiver) and Tzayul's floor shadows.
+
 ## The six heroes
 
 Several heroes were renamed during the 26 Dec story review. **Name the files by the game id (left column)**, which never changes, whatever the hero is called now.

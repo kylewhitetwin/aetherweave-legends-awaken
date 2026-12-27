@@ -629,7 +629,7 @@ namespace Aetherweave
             // the tally board of the palace stores, and a low lamp
             var board = Piece("OSTally", Meshes.Quad(1.2f, 0.8f, 0f), Lit(null, C(120, 92, 62)), s);
             board.transform.position = new Vector3(10f, y + 1.6f, OSz0 + 0.02f);
-            LookAt("Look at the tally board", new Vector3(10f, y, 24.2f), "Grain, beans, squash, cacao, oil, wicks: rows of neat marks. Next to \"lamp oil\" someone has pressed the mark so hard it went through.");
+            LookAt("Look at the tally board", new Vector3(10f, y, 24.2f), "Grain, beans, squash, cacao, pitch, torches: rows of neat marks. Next to \"torches\" someone has pressed the mark so hard it went through.");
             Block("OSLampStand", mWood, s, 8.2f, 8.7f, y, y + 0.7f, 30.9f, 31.4f, 1f);
             Torch(s, new Vector3(8.45f, y + 0.9f, 31.15f), 6f, 0.3f);
             Round("OSJar", Lit(null, C(176, 112, 76)), s, new Vector3(9.4f, y, 31.4f), 0.2f, 0.42f, 12, 1f, false);
