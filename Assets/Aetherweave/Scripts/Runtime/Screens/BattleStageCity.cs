@@ -7,7 +7,7 @@ namespace Aetherweave
     /// The lake cities, in two looks (Kyle, 27 Dec: a stage per region). The market street: cobbles along a canal, stalls with
     /// striped awnings on our side, plaster houses on the other, a bridge, a street leading up to a temple. The canal gardens:
     /// the herb and maize plots on the water at the city's edge, its houses in the haze. What a fight's story adds comes as
-    /// StageDress: festival lanterns and paper flags; a harbour city's white and blue with masts; the drums and torches of
+    /// StageDress: the festival's paper flags, marigolds and clay lamps; a harbour city's white and blue with masts; the drums and torches of
     /// Tetzcatlan; an army's iron-grey cloth on the walls; overturned stalls. In war the houses burn.
     /// Layout decides where everything stands (tests check it), then Build puts it up, like the other places.
     /// </summary>
@@ -499,12 +499,15 @@ namespace Aetherweave
             {
                 papers = new Drift[detail == 0 ? 36 : 66]; for (int i = 0; i < papers.Length; i++) papers[i] = new Drift { p = OnString((i + 0.5f) / papers.Length), phase = Roll(0f, 6.28f), speed = Roll(1.6f, 2.6f), size = 0.34f };
                 paperB = Batch("PaperFlags", papers.Length, Unlit(null, Color.white, 2991), root);
-                var lamp = Resources.Load<Texture2D>("LodgeWeather/festival_lantern"); var raft = Resources.Load<Texture2D>("LodgeWeather/floating_lantern");
+                // hung from the strings: bunches of marigolds, and clay oil lamps between them (the native cities have no lanterns)
                 lamps = new Drift[detail == 0 ? 9 : 14]; for (int i = 0; i < lamps.Length; i++) lamps[i] = new Drift { p = OnString((i + 0.5f) / lamps.Length), phase = Roll(0f, 6.28f), size = Roll(0.72f, 0.9f) };
-                lampB = Batch("Lanterns", lamps.Length, Unlit(lamp != null ? lamp : soft, Color.white, 2993), root);
+                lampB = Batch("MarigoldsAndLamps", lamps.Length, Unlit(FestivalArt.Hangings(), Color.white, 2993), root);
+                var half = new Vector2[lamps.Length * 4];      // the picture's left half is the flowers, its right half the lamp
+                for (int i = 0; i < lamps.Length; i++) { float u = i % 2 == 0 ? 0f : 0.5f; half[i * 4] = new Vector2(u, 0f); half[i * 4 + 1] = new Vector2(u, 1f); half[i * 4 + 2] = new Vector2(u + 0.5f, 1f); half[i * 4 + 3] = new Vector2(u + 0.5f, 0f); }
+                lampB.Mesh.uv = half;
                 afloat = new Drift[detail == 0 ? 6 : 12]; for (int i = 0; i < afloat.Length; i++) afloat[i] = new Drift { p = new Vector3(Roll(-17f, 19f), Level, Roll(Quay + 1f, Bank - 0.8f)), phase = Roll(0f, 6.28f), speed = Roll(0.10f, 0.2f), size = Roll(0.5f, 0.7f) };
                 System.Array.Sort(afloat, (a, b) => b.p.z.CompareTo(a.p.z));
-                floatB = Batch("FloatingLanterns", afloat.Length, Unlit(raft != null ? raft : soft, Color.white, 2989), root);
+                floatB = Batch("LampsOnLeaves", afloat.Length, Unlit(FestivalArt.Raft(), Color.white, 2989), root);
             }
             Tick(0f, 0f, null);
         }
@@ -577,7 +580,9 @@ namespace Aetherweave
                 {
                     var f = lamps[i]; float swing = 0.07f * Mathf.Sin(time * 1.1f + f.phase) * Gust - 0.10f * GustLean, beat = 0.92f + 0.08f * Mathf.Sin(time * 3.1f + f.phase * 2f);
                     var foot = At(f.p.x, f.p.y - f.size - 0.08f, f.p.z - 0.06f); var lean = StageDraw.Right * swing;
-                    lampB.SetLean(i, foot - lean, f.size * 0.8f, f.size, StageDraw.Right, lean, new Color(beat, beat, beat, 1f));
+                    // flowers take most of the hour's light and keep some of their own colour; the lamps bring their own, and flicker
+                    var c = i % 2 == 0 ? Color.Lerp(Standing(Color.white), Color.white, 0.55f) : new Color(beat, beat, beat, 1f);
+                    lampB.SetLean(i, foot - lean, f.size, f.size, StageDraw.Right, lean, c);
                 }
                 lampB.Apply();
             }
@@ -593,5 +598,94 @@ namespace Aetherweave
         }
 
         protected override void Disposed() { ringB = glintB = puffB = hemB = paperB = lampB = floatB = null; water = null; }
+    }
+
+    /// <summary>The festival's small pictures, painted by code once and kept between fights, like the soft dot and the flame.</summary>
+    public static class FestivalArt
+    {
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] static Texture2D hangings, raft;
+
+        static Texture2D Make(int w, int h, System.Func<float, float, Color> at)
+        {
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false); var px = new Color32[w * h];
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) px[y * w + x] = at((x + 0.5f) / h, (y + 0.5f) / h);
+            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.filterMode = FilterMode.Bilinear; t.Apply(false, true);
+            return t;
+        }
+
+        /// <summary>Lays a colour over what is there, a shape's coverage deciding how much.</summary>
+        static void Over(ref Color c, Color top, float cover)
+        {
+            cover = Mathf.Clamp01(cover) * top.a; if (cover <= 0f) return;
+            float a = cover + c.a * (1f - cover), k = cover / a;
+            c = new Color(c.r + (top.r - c.r) * k, c.g + (top.g - c.g) * k, c.b + (top.b - c.b) * k, a);
+        }
+        const float Soft = 70f;       // how fast an edge goes from full to none, for a picture 128 high
+
+        /// <summary>Left half: a round bunch of marigolds on its cord. Right half: a clay oil lamp hanging from three cords, lit.</summary>
+        public static Texture2D Hangings() { return hangings != null ? hangings : (hangings = Make(256, 128, (x, y) => x < 1f ? Bunch(x, y) : HungLamp(x - 1f, y))); }
+
+        /// <summary>A little clay lamp on a broad leaf, afloat, with a small flame.</summary>
+        public static Texture2D Raft() { return raft != null ? raft : (raft = Make(128, 128, OnLeaf)); }
+
+        static Color Bunch(float x, float y)
+        {
+            var c = new Color(0.90f, 0.45f, 0.08f, 0f);
+            Over(ref c, new Color(0.42f, 0.32f, 0.18f, 1f), (0.012f - Mathf.Abs(x - 0.5f)) * Soft * (y > 0.75f ? 1f : 0f));
+            // a few leaves at the top, then the flowers: an outer ring, an inner ring, one in the middle, nearer ones over farther
+            for (int i = 0; i < 5; i++) { float a = (-60f + i * 30f) * Mathf.Deg2Rad, lx = 0.5f + Mathf.Sin(a) * 0.24f, ly = 0.66f + Mathf.Cos(a) * 0.17f; float dx = x - lx, dy = y - ly, u = dx * Mathf.Sin(a) + dy * Mathf.Cos(a), v = dx * Mathf.Cos(a) - dy * Mathf.Sin(a); Over(ref c, new Color(0.20f, 0.42f, 0.16f, 1f), (1f - Mathf.Sqrt(u * u / 0.0121f + v * v / 0.0022f)) * 6f); }
+            for (int i = 0; i < 9; i++) { float a = i * 40f * Mathf.Deg2Rad; Flower(ref c, x, y, 0.5f + 0.27f * Mathf.Sin(a), 0.44f + 0.27f * Mathf.Cos(a), 0.135f, i % 2 == 0, 0.80f); }
+            for (int i = 0; i < 5; i++) { float a = (i * 72f + 20f) * Mathf.Deg2Rad; Flower(ref c, x, y, 0.5f + 0.15f * Mathf.Sin(a), 0.44f + 0.15f * Mathf.Cos(a), 0.135f, i % 2 == 1, 0.92f); }
+            Flower(ref c, x, y, 0.49f, 0.45f, 0.14f, true, 1f);
+            return c;
+        }
+
+        /// <summary>One marigold: ruffled rings of petals, darker in the folds, gold or deep orange.</summary>
+        static void Flower(ref Color c, float x, float y, float cx, float cy, float r, bool gold, float bright)
+        {
+            float dx = x - cx, dy = y - cy, d = Mathf.Sqrt(dx * dx + dy * dy) / r; if (d > 1.1f) return;
+            float a = Mathf.Atan2(dy, dx), edge = 0.93f + 0.07f * Mathf.Sin(a * 11f), ring = d * 3.4f + 0.16f * Mathf.Sin(a * 9f + Mathf.Floor(d * 3.4f) * 1.7f), fold = ring - Mathf.Floor(ring);
+            float shade = bright * (0.66f + 0.34f * fold) * (0.90f + 0.12f * dy / r); var body = gold ? new Color(1f, 0.74f, 0.14f) : new Color(1f, 0.47f, 0.07f);
+            Over(ref c, new Color(body.r * shade, body.g * shade, body.b * shade, 1f), (edge - d) * r * Soft);
+        }
+
+        static Color HungLamp(float x, float y)
+        {
+            var c = new Color(1f, 0.55f, 0.20f, 0f); float s = x - 0.5f;
+            // three cords from one knot down to the rim
+            for (int i = -1; i <= 1; i++) { float t = Mathf.Clamp01((1f - y) / 0.68f), at = i * 0.23f * t; if (y > 0.32f) Over(ref c, new Color(0.40f, 0.29f, 0.17f, 1f), (0.011f - Mathf.Abs(s - at)) * Soft); }
+            Fire(ref c, s, y - 0.33f, 1f);
+            Bowl(ref c, s, y - 0.12f, 1f);
+            return c;
+        }
+
+        static Color OnLeaf(float x, float y)
+        {
+            var c = new Color(0.30f, 0.45f, 0.18f, 0f); float s = x - 0.5f;
+            // the leaf lies on the water, so it is seen flat: a wide oval with a notch, a pale rib and veins
+            float ly = (y - 0.17f) / 0.36f, d = Mathf.Sqrt(s * s / 0.2209f + ly * ly / 0.16f); bool notch = s > 0.30f && Mathf.Abs(ly) < (s - 0.30f) * 0.55f;
+            float vein = Mathf.Min(Mathf.Abs(ly), Mathf.Abs(Mathf.Repeat(s * 7f + Mathf.Abs(ly) * 2.2f, 1f) - 0.5f) * 0.5f); float g = vein < 0.035f ? 1.25f : 1f - 0.25f * d;
+            if (!notch) Over(ref c, new Color(0.24f * g, 0.44f * g, 0.18f * g, 1f), (1f - d) * 14f);
+            Fire(ref c, s, y - 0.40f, 0.8f);
+            Bowl(ref c, s, y - 0.18f, 0.82f);
+            return c;
+        }
+
+        /// <summary>A shallow clay bowl, its foot at y 0, with a lit rim.</summary>
+        static void Bowl(ref Color c, float s, float y, float size)
+        {
+            s /= size; y /= size; float w = 0.13f + 0.15f * Mathf.Sqrt(Mathf.Clamp01(y / 0.20f)), light = 0.62f + 0.38f * Mathf.Clamp01(y / 0.20f) - 0.5f * Mathf.Abs(s);
+            if (y > 0f && y < 0.20f) Over(ref c, new Color(0.80f * light, 0.44f * light, 0.27f * light, 1f), (w - Mathf.Abs(s)) * Soft);
+            float ry = (y - 0.20f) / 0.028f, rx = s / 0.29f; Over(ref c, new Color(0.96f, 0.62f, 0.36f, 1f), (1f - Mathf.Sqrt(rx * rx + ry * ry)) * 5f);
+        }
+
+        /// <summary>A small steady flame, its foot at y 0, with a faint warmth close round it.</summary>
+        static void Fire(ref Color c, float s, float y, float size)
+        {
+            s /= size; y /= size; float gx = s / 0.20f, gy = (y - 0.10f) / 0.22f, g = Mathf.Clamp01(1f - Mathf.Sqrt(gx * gx + gy * gy)); Over(ref c, new Color(1f, 0.55f, 0.18f, 0.45f), g * g);
+            if (y < -0.02f || y > 0.30f) return;
+            float t = Mathf.Clamp01((y + 0.02f) / 0.32f), w = 0.068f * Mathf.Sin(Mathf.Pow(t, 0.6f) * Mathf.PI), inner = w * 0.5f;
+            Over(ref c, new Color(1f, 0.58f, 0.14f, 1f), (w - Mathf.Abs(s)) * Soft); if (t < 0.7f) Over(ref c, new Color(1f, 0.94f, 0.66f, 1f), (inner - Mathf.Abs(s)) * Soft);
+        }
     }
 }
