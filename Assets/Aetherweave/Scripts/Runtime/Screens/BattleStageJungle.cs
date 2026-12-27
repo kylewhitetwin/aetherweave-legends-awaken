@@ -68,6 +68,11 @@ namespace Aetherweave
                     AmbientSky = new Color(0.22f, 0.30f, 0.44f); AmbientEquator = new Color(0.20f, 0.27f, 0.36f); AmbientGround = new Color(0.12f, 0.15f, 0.18f);
                     FogColor = new Color(0.10f, 0.17f, 0.24f); Grade.temperature = -6f; Grade.vignette = 0.34f; Grade.filter = new Color(0.94f, 0.98f, 1f);
                     moteTint = new Color(0.62f, 0.80f, 1f);
+                    if (!Fields)
+                    {
+                        // under the trees that is nearly black: more moon through the leaves (the open fields keep theirs)
+                        power = 0.85f; AmbientSky = new Color(0.30f, 0.41f, 0.58f); AmbientEquator = new Color(0.27f, 0.37f, 0.47f); AmbientGround = new Color(0.17f, 0.21f, 0.24f); FogColor = new Color(0.13f, 0.23f, 0.31f);
+                    }
                     break;
                 default:
                     sun = new Color(1f, 0.94f, 0.74f); power = 1.25f; tilt = 42f;
@@ -513,7 +518,7 @@ namespace Aetherweave
             var eye = cam != null ? cam.transform.position : RestCamera;
             TickShared(time, dt, eye);
             for (int i = 0; i < sway.Count; i++)   // the leaves lean about the ground line, a few centimetres at the tips
-                sway[i].localRotation = Quaternion.Euler(0f, 30f, 0f) * Quaternion.Euler(0f, 0f, Mathf.Sin(time * (0.7f + i * 0.13f) + i * 2.1f) * 0.18f) * Quaternion.Euler(0f, -30f, 0f);
+                sway[i].localRotation = Quaternion.Euler(0f, 30f, 0f) * Quaternion.Euler(0f, 0f, Mathf.Sin(time * (0.7f + i * 0.13f) + i * 2.1f) * 0.18f * Gust) * Quaternion.Euler(0f, -30f, 0f);
             if (fallB != null)
             {
                 for (int i = 0; i < falling.Length; i++)

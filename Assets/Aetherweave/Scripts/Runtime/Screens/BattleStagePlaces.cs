@@ -184,7 +184,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k) || k == StageKind.Ruins || CityStage.Mine(k); }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k) || k == StageKind.Ruins || CityStage.Mine(k) || k == StageKind.Temple; }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -198,9 +198,17 @@ namespace Aetherweave
         public static StagePlace Build(StageChoice c, Transform root, int quality)
         {
             c = Shown(c);
+            var place = BuildPlace(c, root, quality);
+            if (c.mood == StageMood.Storm) place.StartStorm(root, quality, c);     // rain, gusts and far lightning go over any place
+            return place;
+        }
+
+        static StagePlace BuildPlace(StageChoice c, Transform root, int quality)
+        {
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);
+            if (c.kind == StageKind.Temple) return TempleStage.Build(root, quality, c);
             if (CityStage.Mine(c.kind)) return CityStage.Build(root, quality, c);
             if (c.kind == StageKind.Ruins) return RuinsStage.Build(root, quality, c);
             if (MountainStage.Mine(c.kind)) return MountainStage.Build(root, quality, c);

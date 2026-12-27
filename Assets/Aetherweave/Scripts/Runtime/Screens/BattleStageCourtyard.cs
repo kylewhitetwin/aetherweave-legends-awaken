@@ -104,6 +104,7 @@ namespace Aetherweave
                 Grade.saturation -= war ? 2f : 8f; Grade.contrast += 3f;
                 moteTint = war ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f); moteFall = true;
             }
+            else if (look.mood == StageMood.Storm) skyTint = StormCloud(skyTint, look.hour);
             else if (look.hour == StageHour.Night) moteTint = new Color(0.62f, 0.78f, 1f);
             if (look.hour != StageHour.Day || look.mood != StageMood.Clear) ClearColor = FogColor;
             MakeSun(root, quality, sun, power, tilt, turn);

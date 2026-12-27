@@ -544,7 +544,7 @@ namespace Aetherweave
                     for (int j = 0; j < 4; j++)
                     {
                         // hung from the top edge, so the foot of each piece is what moves
-                        float w = 0.78f, s = hems[i].x + (j - 1.5f) * w, blow = 0.07f * Mathf.Sin(time * 2.4f + i * 1.7f + j * 0.8f) + 0.03f * Mathf.Sin(time * 5.3f + j * 2f);
+                        float w = 0.78f, s = hems[i].x + (j - 1.5f) * w, blow = 0.07f * Mathf.Sin(time * 2.4f + i * 1.7f + j * 0.8f) + 0.03f * Mathf.Sin(time * 5.3f + j * 2f); blow *= Gust;
                         var lean = StageDraw.Away * -blow; hemB.SetLean(i * 4 + j, At(s, hems[i].y - 0.30f, hems[i].z - 0.02f) - lean, w, 0.31f, StageDraw.Right, lean, hemTint);
                     }
                 hemB.Apply();
@@ -566,8 +566,7 @@ namespace Aetherweave
             {
                 for (int i = 0; i < papers.Length; i++)
                 {
-                    var f = papers[i]; var c = Standing(PaperTint[i % PaperTint.Length]); float blow = 0.16f * Mathf.Sin(time * f.speed + f.phase);
-
+                    var f = papers[i]; var c = Standing(PaperTint[i % PaperTint.Length]); float blow = 0.16f * Mathf.Sin(time * f.speed + f.phase) * Mathf.Min(1.7f, Gust) - 0.12f * GustLean;
                     var lean = StageDraw.Right * blow; paperB.SetLean(i, At(f.p.x, f.p.y - f.size, f.p.z) - lean, f.size, f.size, StageDraw.Right, lean, c);
                 }
                 paperB.Apply();
@@ -576,7 +575,7 @@ namespace Aetherweave
             {
                 for (int i = 0; i < lamps.Length; i++)
                 {
-                    var f = lamps[i]; float swing = 0.07f * Mathf.Sin(time * 1.1f + f.phase), beat = 0.92f + 0.08f * Mathf.Sin(time * 3.1f + f.phase * 2f);
+                    var f = lamps[i]; float swing = 0.07f * Mathf.Sin(time * 1.1f + f.phase) * Gust - 0.10f * GustLean, beat = 0.92f + 0.08f * Mathf.Sin(time * 3.1f + f.phase * 2f);
                     var foot = At(f.p.x, f.p.y - f.size - 0.08f, f.p.z - 0.06f); var lean = StageDraw.Right * swing;
                     lampB.SetLean(i, foot - lean, f.size * 0.8f, f.size, StageDraw.Right, lean, new Color(beat, beat, beat, 1f));
                 }
