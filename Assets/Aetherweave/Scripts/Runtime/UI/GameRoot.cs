@@ -577,9 +577,9 @@ namespace Aetherweave
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
             if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
             else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
-            // the 3D lodge city is switched off (Hearth.Lodge3DEnabled, owner 26 Dec): every way into it opens the Hearth instead,
+            // the 3D lodge city and the 2D city prototype are switched off (Hearth.Lodge3DEnabled, City2DEnabled, owner 26 Dec): every way into them opens the Hearth instead,
             // the hero's room when a hero is given (the hero page, an invitation), else the hero list
-            if (id == ScreenId.Lodge3D && !Hearth.Lodge3DEnabled)
+            if ((id == ScreenId.Lodge3D && !Hearth.Lodge3DEnabled) || (id == ScreenId.Lodge2D && !Hearth.City2DEnabled))
             {
                 var hc = arg as CharacterData;
                 if (hc != null && Game.Save != null && Game.Owned(hc.id) != null) { id = ScreenId.InteractRoom; arg = hc; }

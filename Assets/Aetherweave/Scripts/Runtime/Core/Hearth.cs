@@ -13,5 +13,8 @@ namespace Aetherweave
         /// <summary>The 3D lodge city's switch. A readonly field rather than a const, so the code behind it stays compiled
         /// without "unreachable code" warnings.</summary>
         public static readonly bool Lodge3DEnabled = false;
+        /// <summary>The 2D city prototype's switch (top-down palace courtyard, owner 24 Dec): hidden with the 3D city for 1.0
+        /// (owner, 26 Dec), since the Hearth screen replaces it; its code and screen stay.</summary>
+        public static readonly bool City2DEnabled = false;
     }
 }

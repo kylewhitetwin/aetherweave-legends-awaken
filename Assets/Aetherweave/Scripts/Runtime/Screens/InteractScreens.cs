@@ -178,9 +178,12 @@ namespace Aetherweave
                 var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Dark, 22);
                 UI.Size(city, -1, 52);
             }
-            // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down
-            var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
-            UI.Size(city2, -1, 52);
+            // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down; hidden for 1.0 (Hearth.City2DEnabled, owner 26 Dec)
+            if (Hearth.City2DEnabled)
+            {
+                var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
+                UI.Size(city2, -1, 52);
+            }
         }
 
         HearthScene player;

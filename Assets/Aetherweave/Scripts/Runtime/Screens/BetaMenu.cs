@@ -23,7 +23,7 @@ namespace Aetherweave
             };
             // the 3D Lodge only while its switch is on (Hearth.Lodge3DEnabled; retired for 1.0, owner 26 Dec)
             if (Hearth.Lodge3DEnabled) list.Add(new Entry { name = "3D Lodge", line = "Walk the palace of Tonatitlan.", open = () => GameRoot.I.Navigate(ScreenId.Lodge3D) });
-            list.Add(new Entry { name = "2D City (prototype)", line = "The palace courtyard, top-down: walk it and talk to the heroes there now.", open = () => GameRoot.I.Navigate(ScreenId.Lodge2D) });
+            if (Hearth.City2DEnabled) list.Add(new Entry { name = "2D City (prototype)", line = "The palace courtyard, top-down: walk it and talk to the heroes there now.", open = () => GameRoot.I.Navigate(ScreenId.Lodge2D) });
             list.Add(new Entry { name = "Story Menu 3D", line = "The 3D campaign map.", open = () => GameRoot.I.Navigate(ScreenId.CampaignMap3D) });
             list.Add(new Entry { name = "Tactics", line = "The Fire Emblem-style test map.", open = () => GameRoot.I.Navigate(ScreenId.Tactics) });
             return list.ToArray();
