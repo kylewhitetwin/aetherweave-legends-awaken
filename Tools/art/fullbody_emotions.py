@@ -1,4 +1,5 @@
-"""Full-body story poses by feeling (Tezca, 27 Dec; Tochin, Mazatl and Tlachi the same day): clears white gaps and floor
+"""Full-body story poses by feeling (Tezca, 27 Dec; Tochin, Mazatl and Tlachi the same day; Xico, Mateo, Bram, Reyn,
+Kanek and Tzayul after them): clears white gaps and floor
 patches, then puts every pose of a hero in the same window, so he keeps his size and place on the story stage when his
 feeling changes.
   <src>/<id>_<emotion>.png (1136x2032, transparent) -> Art/FullBody/<id>_<emotion>.png
@@ -64,7 +65,18 @@ HOLES = {
     "rowan_surprised": [(576,274)],
     "rowan_teary": [(475,219)],
     "rowan_yelling": [(371,355)],
+    # Mateo and Kanek (27 Dec): listed one by one, because their white shirt, beads, belt rings and eyes must stay
+    "kael_confused": [(339,332)], "kael_embarrassed": [(708,1018)], "kael_grieving": [(833,1053)], "kael_happy": [(877,144)],
+    "marrek_angry": [(497,418),(459,817)], "marrek_awe": [(434,465),(245,613),(263,969)],
+    "marrek_confused": [(560,282),(489,504),(821,595),(270,821)], "marrek_determined": [(881,1073),(354,1347)],
+    "marrek_embarrassed": [(531,395)], "marrek_frightened": [(434,418),(238,964)], "marrek_grieving": [(249,950)],
+    "marrek_happy": [(253,965),(254,1399)], "marrek_neutral": [(308,955)], "marrek_sad": [(512,388),(267,974)],
+    "marrek_serious": [(511,412)], "marrek_surprised": [(239,967)], "marrek_teary": [(359,958)], "marrek_yelling": [(230,961)],
 }
+# Xico, Bram, Reyn and Tzayul (27 Dec): every pure-white pocket of at least this many pixels that does not touch the
+# clear background is a gap the keyer missed (between fingers, arrows, tail feathers, arm and body); none of them has
+# white of his own that size (their eye highlights are smaller). Checked by eye on a contact sheet.
+AUTO_HOLES = {"xico": 40, "bram": 40, "reyn": 40, "tzayul": 40}
 FLOOR = {"tezca_prince_determined": 1690, "tezca_prince_yelling": 1690, "tezca_prince_surprised": 1690}   # floor patches lie below this row
 # warm off-white gaps the near-white fill above misses (between Mazatl's antler and his hair...): a looser fill from each point
 PALE_GAPS = {
@@ -75,7 +87,9 @@ PALE_GAPS = {
 # rims along the edge. Tochin's feet are cream-white, as pale as the shadows: there the pale area must sit below his
 # outline (r: the dark outline is widened by r pixels, so a gap in it doesn't let the fill into his toes) and below
 # the lowest bit of him in its column.
-FLOOR_ALL = {"pip": dict(r=3, below=True), "rowan": dict(r=0, below=False), "hector": dict(r=0, below=False)}
+FLOOR_ALL = {"pip": dict(r=3, below=True), "rowan": dict(r=0, below=False), "hector": dict(r=0, below=False),
+             "xico": dict(r=0, below=False), "kael": dict(r=0, below=False), "bram": dict(r=0, below=False),
+             "reyn": dict(r=0, below=False), "marrek": dict(r=0, below=False), "tzayul": dict(r=0, below=False)}
 # Muse drew a few poses smaller or higher than the rest: scale, then dx, dy, so he stands the size of his neutral pose
 # with his feet on its line (the scale from matching the clothes to the neutral pose, by SIFT)
 FIT = {"pip_grieving": (1.071, -40, -54), "pip_surprised": (1.056, -16, -81),
@@ -83,10 +97,15 @@ FIT = {"pip_grieving": (1.071, -40, -54), "pip_surprised": (1.056, -16, -81),
        "rowan_sad": (1.062, -96, -96), "rowan_serious": (1.039, -24, -92), "rowan_surprised": (1.06, -79, -66),
        "rowan_yelling": (1, 0, 52),
        "hector_determined": (1, 0, 22), "hector_grieving": (1, 0, 48), "hector_sad": (1, 0, 18),
-       "hector_serious": (1.042, 49, 24), "hector_surprised": (1.165, -118, -153), "hector_yelling": (1, 0, 221)}
+       "hector_serious": (1.042, 49, 24), "hector_surprised": (1.165, -118, -153), "hector_yelling": (1, 0, 221),
+       # 27 Dec: scaled about the feet (bottom row and the feet's middle stay)
+       "xico_frightened": (0.95, 29, 100), "xico_yelling": (1.035, -19, -70), "kael_grieving": (0.965, 19, 70),
+       "bram_frightened": (1.07, -43, -140), "tzayul_frightened": (0.95, 26, 100), "tzayul_surprised": (1.03, -11, -60)}
 # the shared window in the source picture: left, top, right, bottom (padding on the left puts his middle near the middle)
 WINDOW = {"tezca": (-60, 86, 1136, 2004), "tezca_prince": (-100, 126, 1136, 1890),
-          "pip": (17, -18, 1053, 2000), "rowan": (-39, -3, 1139, 1968), "hector": (-109, 139, 1139, 2008)}
+          "pip": (17, -18, 1053, 2000), "rowan": (-39, -3, 1139, 1968), "hector": (-109, 139, 1139, 2008),
+          "xico": (-12, 9, 1148, 2016), "kael": (-3, 41, 1138, 2015), "bram": (-8, 229, 1143, 2003),
+          "reyn": (48, 124, 1087, 1997), "marrek": (41, 250, 1095, 1999), "tzayul": (-12, 228, 1147, 2007)}
 HEIGHT = 1500
 # head and shoulders for the text box: the window's width, then the centre x of the head in each pose
 HEAD = {
@@ -95,6 +114,13 @@ HEAD = {
     "pip": dict(w=700, awe=550, determined=524, frightened=531, grieving=501, teary=539, yelling=524),
     "rowan": dict(w=680, awe=621, determined=493, frightened=502, grieving=513, teary=564, yelling=522),
     "hector": dict(w=560, awe=535, determined=525, frightened=630, grieving=490, teary=510, yelling=479),
+    # (x, top): the bust starts at this row, not at the top of the column (Bram's raised hands are higher than his head)
+    "xico": dict(w=700, awe=600, determined=560, frightened=630, grieving=540, teary=530, yelling=570),
+    "kael": dict(w=520, awe=513, determined=510, frightened=527, grieving=527, teary=510, yelling=568),
+    "bram": dict(w=620, awe=591, determined=585, frightened=(600, 405), grieving=631, teary=623, yelling=616),
+    "reyn": dict(w=520, awe=485, determined=455, frightened=535, grieving=470, teary=445, yelling=560),
+    "marrek": dict(w=480, awe=562, determined=625, frightened=580, grieving=625, teary=640, yelling=578),
+    "tzayul": dict(w=560, awe=502, determined=538, frightened=495, grieving=558, teary=492, yelling=534),
 }
 
 def floor(a, y0):
@@ -183,6 +209,19 @@ def cut_pale(a, points):
     out[kill] = 0; out[edge, 3] = (out[edge, 3] * 0.55).astype(np.uint8)
     return out
 
+def auto_holes(a, mina):
+    """AUTO_HOLES: the near-white pockets (as in cut_holes) of mina pixels or more that don't touch the clear background."""
+    c = a[..., :3].astype(np.int16); mn, mx = c.min(-1), c.max(-1)
+    pale = ((mn > 228) & (mx - mn < 18) & (a[..., 3] > 8)).astype(np.uint8)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(pale, connectivity=8)
+    clear = cv2.dilate((a[..., 3] <= 8).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    touch = np.bincount(lab[clear], minlength=n)
+    pts = []
+    for k in range(1, n):
+        if st[k, cv2.CC_STAT_AREA] < mina or touch[k]: continue
+        ys, xs = np.nonzero(lab == k); pts.append((xs[0], ys[0]))
+    return cut_holes(a, pts)
+
 def fit(im, f):
     s, dx, dy = f
     if s != 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
@@ -197,6 +236,7 @@ def clean(f):
     name = os.path.splitext(os.path.basename(f))[0]; hid, emo = name.rsplit("_", 1)
     hid = ALIAS.get(hid, hid); name = hid + "_" + emo
     a = cut_holes(np.array(Image.open(f).convert("RGBA")), HOLES.get(name, []))
+    if hid in AUTO_HOLES: a = auto_holes(a, AUTO_HOLES[hid])
     a = cut_pale(a, PALE_GAPS.get(name, []))
     if name in FLOOR: a = floor(a, FLOOR[name])
     if hid in FLOOR_ALL: a = floor_all(a, **FLOOR_ALL[hid])
@@ -213,7 +253,8 @@ def main(src):
         w.resize((round(w.width * HEIGHT / w.height), HEIGHT), Image.LANCZOS).save(ART + "/FullBody/" + name + ".png")
         h = HEAD[hid]
         if emo in h:
-            x = h[emo]; b = im.crop((x - h["w"] // 2, 0, x + h["w"] // 2, im.height)); t = b.getbbox()[1]
+            x, t = h[emo] if isinstance(h[emo], tuple) else (h[emo], None)
+            b = im.crop((x - h["w"] // 2, 0, x + h["w"] // 2, im.height)); t = b.getbbox()[1] if t is None else t
             b = b.crop((0, t, b.width, t + round(h["w"] * 1.12)))   # taller than wide: the text box shows its top square
             b.save(ART + "/Expressions/" + name + ".png")
         print(name)
