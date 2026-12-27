@@ -83,76 +83,81 @@ namespace Aetherweave
             return sb.ToString();
         }
 
-        /// <summary>The filter panel. ownedToggle shows the "Owned only" chip (the Heroes list); Build Team lists owned heroes only.</summary>
-        public static void Panel(Transform content, Action rebuild, bool ownedToggle, Func<CharacterData, bool> counted)
+        // ---- the filters on a phone (Kyle, 27 Dec): two thumb-sized buttons on the screen, everything else in a window with
+        // big named chips. They were two rows of 4 mm chips, and the pictures had to be held to learn what they were.
+
+        /// <summary>How many filters are on (the number on the button).</summary>
+        static int On(bool useOwned) { return (rarityF > 0 ? 1 : 0) + (elementF >= 0 ? 1 : 0) + (persF >= 0 ? 1 : 0) + (useOwned && ownedOnly ? 1 : 0) + (ShowShift ? 1 : 0); }
+
+        /// <summary>The Filter and Sort buttons. useOwned offers "Owned only" (the Heroes list); Build Team lists owned heroes only.</summary>
+        public static void Bar(Transform row, Action rebuild, bool useOwned, Func<CharacterData, bool> counted, float height)
         {
-            // two compact rows: rarity, sort and owned; then element and class as icon-only chips (hold one for its name)
-            bool phone = UI.Phone;
-            float rowH = phone ? 72 : 60;
-            var panel = UI.Panel(content, new Color(0.07f, 0.058f, 0.049f, 0.8f));
-            UI.Size(panel, -1, rowH * 2 + 8 + 20);
-            UI.VLayout(panel, 8, 10);
+            int on = On(useOwned);
+            var f = UI.Button(row, on > 0 ? "Filter (" + on + ")" : "Filter", () => Window(rebuild, useOwned, counted), on > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            UI.Size(f, 210, height);
+            var so = UI.Button(row, "Sort: " + Sorts[sortMode], () => { sortMode = (sortMode + 1) % Sorts.Length; rebuild(); }, BtnStyle.Dark, 28);
+            UI.Size(so, 280, height);
+        }
 
-            var r1 = FilterRow(panel.transform, "Rarity", rowH);
-            UI.IconChip(r1, null, Color.white, "All", rarityF == 0, () => { rarityF = 0; rebuild(); }, 84);
-            for (int r = 5; r >= 3; r--)
+        /// <summary>The filter window: rarity, element and class as named chips. Each tap shows at once on the list behind.</summary>
+        static void Window(Action rebuild, bool useOwned, Func<CharacterData, bool> counted)
+        {
+            var m = GameRoot.I.Modal(1640);
+            GameRoot.ModalTitle(m, "Filter heroes");
+            var body = UI.Node("Filters", m); UI.VLayout(body, 14);
+            Action fill = null;
+            Action<Action> pick = set => { set(); rebuild(); fill(); };
+            fill = () =>
             {
-                int rr = r;
-                UI.IconChip(r1, UI.StarFilled != null ? UI.StarFilled : UI.Star, UI.StarFilled != null ? (r == 5 ? Color.white : Color.Lerp(Color.white, UI.RarityColor(r), 0.7f)) : UI.RarityColor(r), r.ToString(), rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; rebuild(); }, 92);
-            }
-            Gap(r1);
-            var sl = UI.Text(r1, "Sort", 20, UI.GoldLight, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(sl, 56, 50);
-            for (int i = 0; i < Sorts.Length; i++)
-            {
-                int k = i;
-                UI.IconChip(r1, null, Color.white, Sorts[i], sortMode == i, () => { sortMode = k; rebuild(); }, 110);
-            }
-            if (ownedToggle) { Gap(r1); UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; rebuild(); }, 170); }
-            // hidden until Act 2: before then the chip isn't drawn at all
-            // the Heroes list and Build Team share the setting (owner, 23 Dec: Build Team gets it too)
-            if (Game.Act2Started) { bool on = ShowShift; UI.IconChip(r1, null, Color.white, "Show shift", on, () => { ShowShift = !on; rebuild(); }, 170); }
-
-            float sq = phone ? 72 : 60;   // the icon chips are square
-            var r2 = FilterRow(panel.transform, "Element", rowH);
-            UI.IconChip(r2, null, Color.white, "All", elementF < 0, () => { elementF = -1; rebuild(); }, 84);
-            foreach (Element e in Enum.GetValues(typeof(Element)))
-            {
-                int ei = (int)e;
-                var ee = e;
-                var b = UI.IconChip(r2, Game.DB.ElementIcon(e), Color.white, null, elementF == ei, () => { elementF = elementF == ei ? -1 : ei; rebuild(); }, sq);
-                NameOnHold(b, ElementInfo.Name(ee) + " · " + Count(c => c.element == ee && counted(c)) + " heroes");
-            }
-            Gap(r2);
-            var cl = UI.Text(r2, "Class", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(cl, 76, 50);
-            UI.IconChip(r2, null, Color.white, "All", persF < 0, () => { persF = -1; rebuild(); }, 84);
-            foreach (Personality pe in Enum.GetValues(typeof(Personality)))
-            {
-                int pi = (int)pe;
-                var pp = pe;
+                UI.Clear(body);
+                var r = FilterRow(body, "Rarity");
+                Chip(r, null, "All", rarityF == 0, () => pick(() => rarityF = 0), 0);
+                for (int i = 5; i >= 3; i--) { int k = i; Chip(r, UI.StarFilled != null ? UI.StarFilled : UI.Star, k + "-star", rarityF == k, () => pick(() => rarityF = rarityF == k ? 0 : k), Count(c => c.rarity == k && counted(c))); }
+                if (useOwned) { UI.Size(UI.Node("Gap", r), 24, 10); Chip(r, null, "Owned only", ownedOnly, () => pick(() => ownedOnly = !ownedOnly), 0, 200); }
+                // hidden until Act 2; the Heroes list and Build Team share the setting (owner, 23 Dec)
+                if (Game.Act2Started) { bool on = ShowShift; Chip(r, null, "Show shift", on, () => pick(() => ShowShift = !on), 0, 200); }
+                r = FilterRow(body, "Element");
+                Chip(r, null, "All", elementF < 0, () => pick(() => elementF = -1), 0);
+                foreach (Element e in Enum.GetValues(typeof(Element))) { int k = (int)e; var ee = e; Chip(r, Game.DB.ElementIcon(e), ElementInfo.Name(e), elementF == k, () => pick(() => elementF = elementF == k ? -1 : k), Count(c => c.element == ee && counted(c))); }
+                r = FilterRow(body, "Class");
+                Chip(r, null, "All", persF < 0, () => pick(() => persF = -1), 0);
                 var icons = Game.DB.personalityIcons;
-                var icon = icons != null && pi < icons.Length ? icons[pi] : null;
-                string name = ClassInfo.Name(ClassInfo.Of(pe));
-                // a class without a picture keeps its name on the chip
-                var b = UI.IconChip(r2, icon, Color.white, icon != null ? null : name, persF == pi, () => { persF = persF == pi ? -1 : pi; rebuild(); }, icon != null ? sq : 150);
-                NameOnHold(b, name + " · " + Count(c => ClassInfo.Archetype(c.Class) == pp && counted(c)) + " heroes");
-            }
+                foreach (Personality pe in Enum.GetValues(typeof(Personality)))
+                {
+                    int k = (int)pe; var pp = pe;
+                    Chip(r, icons != null && k < icons.Length ? icons[k] : null, ClassInfo.Name(ClassInfo.Of(pe)), persF == k, () => pick(() => persF = persF == k ? -1 : k), Count(c => ClassInfo.Archetype(c.Class) == pp && counted(c)));
+                }
+            };
+            fill();
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Clear all", () => pick(() => { rarityF = 0; elementF = persF = -1; ownedOnly = false; if (ShowShift) ShowShift = false; }), BtnStyle.Dark, 28), 260, 100);
+            UI.Size(UI.Button(row, "Done", GameRoot.I.CloseModal, BtnStyle.Gold, 28), 260, 100);
         }
 
-        static void Gap(Transform row) { var g = UI.Node("Gap", row); UI.Size(g, 24, 10); }
+        const float ChipH = 124f, ChipW = 150f;
 
-        /// <summary>Holding an icon-only chip shows what it is.</summary>
-        static void NameOnHold(Button b, string text)
+        static RectTransform FilterRow(Transform parent, string label)
         {
-            var g = b != null ? b.GetComponent<Image>() : null;
-            if (g != null) UI.Hold(g, () => GameRoot.I.Toast(text));
-        }
-
-        static RectTransform FilterRow(Transform parent, string label, float height)
-        {
-            var row = Widgets.Row(parent, height, 8);
-            var l = UI.Text(row, label, 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(l, 100, 50);
+            var row = Widgets.Row(parent, ChipH, 10);
+            var l = UI.Text(row, label, 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Size(l, 110, ChipH);
             return row;
+        }
+
+        /// <summary>One chip of the window: its picture over its name, and how many heroes it finds.</summary>
+        static void Chip(Transform row, Sprite icon, string name, bool on, Action onClick, int count, float width = ChipW)
+        {
+            var b = UI.Button(row, null, onClick, on ? BtnStyle.ChipOn : BtnStyle.Chip);
+            UI.Size(b, width, ChipH);
+            if (icon != null)
+            {
+                var ic = UI.Image(b.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(60, 60));
+            }
+            var t = UI.Text(b.transform, name + (count > 0 ? "  <size=20>" + count + "</size>" : ""), 24, on ? UI.DarkText : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            if (icon != null) { t.rectTransform.anchorMin = Vector2.zero; t.rectTransform.anchorMax = new Vector2(1, 0); t.rectTransform.pivot = new Vector2(0.5f, 0); t.rectTransform.offsetMin = new Vector2(8, 10); t.rectTransform.offsetMax = new Vector2(-8, 50); }
+            else UI.Fill(t.rectTransform, 8, 6, 8, 6);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 26; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         static int Count(Func<CharacterData, bool> f)
@@ -226,10 +231,13 @@ namespace Aetherweave
             var header = UI.Node("Pinned", root);
             header.anchorMin = new Vector2(0, 1); header.anchorMax = new Vector2(1, 1); header.pivot = new Vector2(0.5f, 1);
             header.offsetMin = header.offsetMax = Vector2.zero;
-            var hl = UI.VLayout(header, 14, 36); hl.padding.bottom = 6;
+            var hl = UI.VLayout(header, 12, 36); hl.padding.top = 16; hl.padding.bottom = 6;
             UI.FitHeight(header);
-            Widgets.HeroTabs(header, 0);
-            HeroFilter.Panel(header, Rebuild, true, c => true);
+            // one line where the screen is long enough (the tabs, then Filter and Sort, clear of the currencies); two on a 16:9 one
+            bool oneLine = GameRoot.Room(72) >= 1860f;
+            var line = Widgets.HeroTabs(header, 0);
+            if (oneLine) UI.Size(UI.Node("Gap", line), 20, 10); else line = Widgets.Row(header, 100, 12);
+            HeroFilter.Bar(line, Rebuild, true, c => true, 100);
             var content = UI.Scroll(root, 14, 36);
             content.GetComponent<VerticalLayoutGroup>().padding.top = 8;
             var view = content.GetComponentInParent<ScrollRect>().GetComponent<RectTransform>();
@@ -240,8 +248,6 @@ namespace Aetherweave
             list.Sort(HeroFilter.Compare);
             HeroDetailScreen.Browse = new List<string>();
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
-            var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
-            UI.Size(info, -1, 30);
             // big cards, as many across as the screen is wide (wide phones fit more)
             var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, GameRoot.Room(100));
             FastScroll.Add(content, HeroFilter.ScrollLabel(grid, list));   // the carved scrollbar (owner, 23 Dec)
@@ -345,7 +351,7 @@ namespace Aetherweave
             var bubble = UI.Image(root, cream, UI.ParchmentTablet, "Bubble");
             // fills the space under the portrait, down to the foot of the screen
             bubble.rectTransform.anchorMin = new Vector2(0, 0); bubble.rectTransform.anchorMax = new Vector2(0, 1);
-            bubble.rectTransform.offsetMin = new Vector2(40, 20); bubble.rectTransform.offsetMax = new Vector2(660, -748);
+            bubble.rectTransform.offsetMin = new Vector2(40, 20); bubble.rectTransform.offsetMax = new Vector2(660, -772);
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, true);   // points up at the hero
             UI.Trim(bubble, UI.Sandstone, true);   // owner, 23 Dec: the thin trim, not a second carved frame
@@ -395,8 +401,8 @@ namespace Aetherweave
             var forms = new List<CharacterData>(owned);
             if (TestMode.On) foreach (var f in Game.FormsOf(c.FormGroup)) if (!forms.Contains(f)) forms.Add(f);
             if (forms.Count < 2) return;
-            float w = Mathf.Min(150f, 600f / forms.Count);
-            float x0 = 350f - w * forms.Count / 2f;
+            // beside the back button, up to the currencies (27 Dec: they lay across the top of the picture, 3 mm tall)
+            float x0 = 292f, w = Mathf.Min(230f, (GameRoot.Room(x0 + 620f)) / forms.Count);
             for (int i = 0; i < forms.Count; i++)
             {
                 var f = forms[i];
@@ -409,14 +415,14 @@ namespace Aetherweave
                     Game.SetForm(f);
                     AudioManager.I.Sfx("click");
                     Open(f);
-                }, on ? BtnStyle.Gold : have ? BtnStyle.Dark : BtnStyle.Ghost, 20);
-                UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w + 2, -104), new Vector2(w - 4, 44));
+                }, on ? BtnStyle.Gold : have ? BtnStyle.Dark : BtnStyle.Ghost, 28);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w, -12), new Vector2(w - 8, 96));
                 // one line per tab: a long label ("+ Sunfeather") shrinks until it fits (owner screenshot, 22 Dec)
                 var bt = b.GetComponentInChildren<Text>(true);
                 if (bt != null)
                 {
                     bt.horizontalOverflow = HorizontalWrapMode.Overflow;
-                    while (bt.fontSize > 13 && bt.preferredWidth > w - 18) bt.fontSize--;
+                    while (bt.fontSize > 13 && bt.preferredWidth > w - 36) bt.fontSize--;
                 }
             }
         }
@@ -432,8 +438,8 @@ namespace Aetherweave
             {
                 if (backTo == ScreenId.Team || backTo == ScreenId.Summon || backTo == ScreenId.Account) HeroDetailScreen.BackTo = ScreenId.Heroes;
                 GameRoot.I.Navigate(backTo);
-            }, BtnStyle.Dark, 22);
-            UI.Place(backBtn.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(220, 52));
+            }, BtnStyle.Dark, 28);
+            UI.Place(backBtn.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -12), new Vector2(250, 96));
 
             // every hero shows his painted card frame (3:4, centred in the same slot; owner, 20 Dec): bronze, silver or gold
             // by birth rarity (gold with a soft shine), the max-ascension frame with its shine and glints once fully
@@ -442,8 +448,8 @@ namespace Aetherweave
             var painted = fullyMaxed ? UI.CardFrameMax : UI.CardFrame(c.rarity);
             bool framed = painted != null;
             var frame = UI.Image(root, framed ? new Color(0, 0, 0, 0) : (Color)new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
-            if (framed) UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40 + 77.5f, -96), new Vector2(465, 620));
-            else UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
+            if (framed) UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40 + 77.5f, -120), new Vector2(465, 620));
+            else UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -120), new Vector2(620, 620));
             if (!framed) { AscensionUI.Border(frame, c, 4); Widgets.RarityFrame(frame, c.rarity, !own); }
             var art = Widgets.PortraitBox(frame.transform, c.GetPortrait(own ? h.costume : 0), c.GetTint(own ? h.costume : 0));
             if (framed)
@@ -485,9 +491,9 @@ namespace Aetherweave
                 var at = art != null ? art.transform : null;
                 UI.Tween(0.28f, k => { if (at != null) { float b = 1f + 0.05f * Mathf.Sin(k * Mathf.PI); at.localScale = new Vector3(b, b, 1); } });
             }, false);
-            var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
-            if (framed) UI.Place(view.GetComponent<RectTransform>(), new Vector2(Widgets.FrameWindow.z, Widgets.FrameWindow.y), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(150, 48));   // inside the window, clear of the nameplate
-            else UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
+            var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 26);
+            if (framed) UI.Place(view.GetComponent<RectTransform>(), new Vector2(Widgets.FrameWindow.z, Widgets.FrameWindow.y), new Vector2(1, 0), new Vector2(-6, 6), new Vector2(180, 84));   // inside the window, clear of the nameplate
+            else UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(180, 84));
             // shifts: a hero with several owned forms switches between them here (one card, one bond); the chosen
             // form is the one on teams, in the hero list and walking the Lodge
             if (own) FormSwitch();
@@ -503,26 +509,26 @@ namespace Aetherweave
                 var swipe = art.gameObject.AddComponent<SwipeNav>();
                 swipe.onNext = () => Open(next); swipe.onPrev = () => Open(prev);
                 var pb = UI.Button(root, "‹", () => Open(prev), BtnStyle.Dark, 44);
-                UI.Place(pb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(50, -406), new Vector2(64, 120));
+                UI.Place(pb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(14, -440), new Vector2(96, 170));
                 var nb = UI.Button(root, "›", () => Open(next), BtnStyle.Dark, 44);
-                UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(650, -406), new Vector2(64, 120));
+                UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(676, -440), new Vector2(90, 170));
             }
             SpeechBubble();
             if (Game.Owned(c.id) != null)
             {
                 // favourite and lock stacked in the gap right of the portrait, above the next arrow (owner, 23 Dec)
-                float top = 14f + GameRoot.PillClear;
+                const float top = 124f;
                 bool fav = HeroExtras.IsFavorite(c.id);
                 var fb = UI.Button(root, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
-                UI.Place(fb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(650, -top), new Vector2(64, 60));
+                UI.Place(fb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(676, -top), new Vector2(90, 96));
                 var hi = UI.HeartImage(fb.transform, fav);
-                UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+                UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52, 52));
                 bool lk = HeroExtras.IsLocked(c.id);
                 var lb = UI.Button(root, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
-                UI.Place(lb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(650, -top - 72f), new Vector2(64, 60));
+                UI.Place(lb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(676, -top - 106f), new Vector2(90, 96));
                 var li = UI.Image(lb.transform, lk ? Color.white : new Color(1, 1, 1, 0.45f), UI.LockIcon != null ? UI.LockIcon : UI.Diamond, "Lock");   // dim when unlocked
                 li.preserveAspect = true; li.raycastTarget = false;
-                UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
+                UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(52, 52));
             }
 
             // the info side sits on an obsidian tablet
@@ -578,7 +584,7 @@ namespace Aetherweave
             var q = UI.Text(head, "“" + c.quote + "”", 32, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 52);
             q.resizeTextForBestFit = true; q.resizeTextMinSize = 20; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
-            tabsRow = Widgets.Row(right, 68, 8);   // full width, under the corner
+            tabsRow = Widgets.Row(right, 100, 8);   // full width, under the corner
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
             {
@@ -596,6 +602,14 @@ namespace Aetherweave
         }
 
         RectTransform tabsRow, body;
+
+        /// <summary>How wide the longest tab name is at this text's size, so every tab uses one size.</summary>
+        static float Widest(Text t)
+        {
+            string own = t.text; float w = 0f;
+            foreach (var n in TabNames) { t.text = n; w = Mathf.Max(w, t.preferredWidth); }
+            t.text = own; return w;
+        }
 
         /// <summary>Puts a freshly built list back at its top for its first frames, while the layout settles.</summary>
         static System.Collections.IEnumerator TopOnceLaidOut(ScrollRect sr)
@@ -652,7 +666,12 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 27), 186, 64);   // owner, 23 Dec: 186 wide, so "Costumes" fits on one line inside the carved border
+                // as wide as the row allows beside the Hearth button, so all six fit on a 16:9 screen too (27 Dec)
+                float tw = Mathf.Min(200f, (infoW - 176f - 40f) / TabNames.Length);
+                var tb = UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                var tl = tb.GetComponentInChildren<Text>(true);
+                tl.fontSize = 28; while (tl.fontSize > 16 && Widest(tl) > tw - 28f) tl.fontSize--;
+                UI.Size(tb, tw, 100);   // owner, 23 Dec: 186 wide, so "Costumes" fits on one line inside the carved border
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
@@ -682,7 +701,7 @@ namespace Aetherweave
             var b = UI.Button(tabsRow, null, () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark);
             // bigger, on its own at the right end of the row (owner, 20 Dec); out of the row's layout so the tabs don't move
             b.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-124, 0), new Vector2(130, 110));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-84, 0), new Vector2(136, 110));
             var house = UI.Image(b.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
             UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-4, -2), new Vector2(76, 76));
@@ -742,23 +761,23 @@ namespace Aetherweave
             else if (h != null)
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
-                var row = Widgets.Row(p, 64, 16);
+                var row = Widgets.Row(p, 100, 16);
                 var b = UI.Button(row, "Train · " + cost.ToString("N0") + " beans", () =>
                 {
                     Game.Save.gold -= cost; h.level++; h.xp = 0; Game.Commit();
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.Toast(c.displayName + " reached level " + h.level);
                     Rebuild();
-                }, BtnStyle.Banner, 24); // the screen's one main action: red banner
-                UI.Size(b, 320, 60);
+                }, BtnStyle.Banner, 28); // the screen's one main action: red banner
+                UI.Size(b, 370, 100);
                 b.interactable = h.level < Game.LevelCap && Game.Save.gold >= cost;
                 var note = UI.Text(row, h.level < Game.LevelCap ? "Next level: " + HeroExtras.NextLevelGain(c, h) : (Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level reached."), 22, UI.Ink);
-                UI.Size(note, 700, 60);
-                var items = Widgets.Row(p, 64, 16);
+                UI.Size(note, Mathf.Min(700f, infoW - 440f), 80);
+                var items = Widgets.Row(p, 100, 16);
                 bool atMax = h.level >= Game.LevelCap;
                 int dishes = FarmUI.DishCount();
                 var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 22);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
-                UI.Size(tonic, 300, 60);
+                UI.Size(tonic, 370, 100);
                 tonic.interactable = dishes > 0;
                 TutorialCoach.Mark("hero_tonic", tonic);
                 if (atMax)
@@ -766,18 +785,18 @@ namespace Aetherweave
                     // locked like Train at max level, and dimmed so it reads as locked
                     var tcg = tonic.gameObject.AddComponent<CanvasGroup>(); tcg.alpha = 0.45f;
                     var tn = UI.Text(items, "Max level reached.", 22, UI.Mute);
-                    UI.Size(tn, 560, 60);
+                    UI.Size(tn, Mathf.Min(560f, infoW - (dishes == 0 ? 616f : 440f)), 80);
                 }
                 else if (Game.DB.shop != null)
                 {
                     var tn = UI.Text(items, "Atole +400 EXP, bigger dishes more · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
-                    UI.Size(tn, 560, 60);
+                    UI.Size(tn, Mathf.Min(560f, infoW - (dishes == 0 ? 616f : 440f)), 80);
                 }
                 if (dishes == 0)
                 {
                     var sh = UI.Button(items, "Market", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
                     if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);
-                    UI.Size(sh, 120, 60);
+                    UI.Size(sh, 160, 100);
                 }
             }
         }
@@ -880,7 +899,7 @@ namespace Aetherweave
             float mul = cfg.MoveMultiplier(k, lv);
             var card = UI.Panel(p, null, false);
             UI.Trim(card, UI.Sandstone, true);
-            const float cardH = 170f, rightW = 320f;
+            const float cardH = 176f, rightW = 300f;
             UI.Size(card, -1, cardH);
             var row = k == MoveKind.Attack ? c.attackRow : k == MoveKind.Skill ? c.skillRow : c.ultRow;
             var statuses = HeroInfoPopups.StatusesIn(desc);
@@ -936,7 +955,7 @@ namespace Aetherweave
 
             // the right column: the Level up button, its cost just under it
             var col = UI.Node("Right", card.transform);
-            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, 90));
+            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, 140));
             if (h == null) return;
             if (lv >= cfg.moveMaxLevel)
             {
@@ -953,8 +972,8 @@ namespace Aetherweave
             var b = UI.Button(col, ok ? "Level up" : why, () =>
             {
                 if (Game.LevelMove(h, k)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(name + " reached level " + h.MoveLevel(k) + "!"); Rebuild(); }
-            }, ok ? BtnStyle.Gold : BtnStyle.Dark, 22);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(290, 58));
+            }, ok ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(290, 102));
             b.interactable = ok;
             var ct = UI.Text(col, "Next: " + cost, 18, UI.Mute, TextAnchor.MiddleCenter);
             UI.Place(ct.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(rightW, 26));
@@ -967,16 +986,16 @@ namespace Aetherweave
             if (b == null || b.story == null) return;
             bool open = Game.BonusOpen(c), read = Game.BonusRead(c);
             var card = UI.Panel(p, new Color32(53, 44, 37, 235));
-            UI.Size(card, -1, 100);
+            UI.Size(card, -1, 124);
             UI.Outline(card, UI.Gold, 2);
             var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.6f;
             var star = UI.StarImage(card.transform, UI.Gold);
             UI.Place(star.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(48, 48));
-            var t = UI.Text(card.transform, "Bonus story · " + b.story.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
+            var t = UI.Text(card.transform, "Bonus story · " + b.story.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 14, 260, 64);
             var stg = Game.DB.Stage(b.stage);
             string status = open ? (read ? "<color=#ffd36a>✓ Read</color> · free, no bond needed" : "<color=#ff8a9a><b>New</b></color> · free · first read gives " + Game.DB.storyFirstReadGems + " gems" + (Game.Owned(c.id) != null ? " and bond" : ""))
                 : "Free. Unlocks when you clear stage " + b.stage + (stg != null ? " (" + stg.displayName + ")" : "") + " and free " + c.ShortName + ".";
-            var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 54, 260, 8);
+            var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 64, 260, 12);
             if (open)
             {
                 var btn = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(b.story, () =>
@@ -984,8 +1003,8 @@ namespace Aetherweave
                     bool up;
                     if (Game.FinishBonus(c, out up)) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + Game.DB.storyFirstReadGems + " Aether Gems" + (up ? " · bond rose to " + Game.Owned(c.id).bond : "")); }
                     GameRoot.I.RefreshScreen();
-                }, -1, null, "Bonus story · " + c.ShortName), read ? BtnStyle.Dark : BtnStyle.Gold, 24);
-                UI.Place(btn.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
+                }, -1, null, "Bonus story · " + c.ShortName), read ? BtnStyle.Dark : BtnStyle.Gold, 28);
+                UI.Place(btn.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(214, 100));
             }
         }
 
@@ -1010,17 +1029,17 @@ namespace Aetherweave
                 bool open = Game.EpisodeUnlocked(c, i);
                 bool read = Game.Save.readStories.Contains(Game.EpisodeKey(c, i));
                 var card = UI.Panel(p);
-                UI.Size(card, -1, 100);
+                UI.Size(card, -1, 124);
                 var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.5f;
                 // owner, 25 Dec: a story you've read shows a gold tick in place of its number
                 var num = UI.Text(card.transform, open && read ? "✓" : (i + 1).ToString(), open && read ? 44 : 40, open && read ? UI.GoldBright : UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(num.rectTransform, 10, 0, 0, 0); num.rectTransform.sizeDelta = new Vector2(70, 0); num.rectTransform.anchorMax = new Vector2(0, 1);
-                var t = UI.Text(card.transform, ep.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
+                var t = UI.Text(card.transform, ep.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 14, 260, 64);
                 string status = open ? (read ? "<color=#ffd36a>✓ Read</color>" : "<color=#ff8a9a><b>New</b></color> · first read gives " + Game.DB.storyFirstReadGems + " gems and bond") : h != null ? "Unlocks at Bond " + Game.EpisodeRequirement(i) : "Recruit to unlock";
-                var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 54, 260, 8);
+                var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 64, 260, 12);
                 if (open)
                 {
-                    var b = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(ep, () => GameRoot.I.RefreshScreen(), idx, c), read ? BtnStyle.Dark : BtnStyle.Gold, 24);
-                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
+                    var b = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(ep, () => GameRoot.I.RefreshScreen(), idx, c), read ? BtnStyle.Dark : BtnStyle.Gold, 28);
+                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(214, 100));
                 }
             }
             // the stories still to be written: their slots show where they will open (a child's stop at Bond 5)
@@ -1198,11 +1217,11 @@ namespace Aetherweave
                 if (i % 2 == 0) { row = UI.Node("VoiceRow", vc); UI.HLayout(row, 10).childForceExpandHeight = true; }
                 string l = c.tapLines[i];
                 var b = UI.Button(row, "\u25B6  \u201C" + l + "\u201D", () => { Voice.Speak(c, l); AudioManager.I.Sfx("click"); }, BtnStyle.Dark, 21);
-                UI.Size(b, 0, 64, 1);
+                UI.Size(b, 0, 100, 1);
                 var bt = b.GetComponentInChildren<Text>();
                 if (bt != null) { bt.alignment = TextAnchor.MiddleLeft; bt.fontStyle = FontStyle.Italic; bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 14; bt.resizeTextMaxSize = bt.fontSize; }
             }
-            if (c.tapLines.Count % 2 == 1) UI.Size(UI.Node("Spacer", row), 0, 64, 1);   // an odd last line keeps half the width
+            if (c.tapLines.Count % 2 == 1) UI.Size(UI.Node("Spacer", row), 0, 100, 1);   // an odd last line keeps half the width
         }
 
         /// <summary>A row holding two profile cards of equal width and equal height.</summary>
@@ -1302,9 +1321,9 @@ namespace Aetherweave
 
             var cols = UI.Node("Columns", p);
             UI.HLayout(cols, 28, 0, TextAnchor.UpperLeft);
-            UI.Size(cols, -1, 470);
-            var left = UI.Node("Left", cols); UI.VLayout(left, 14); UI.Size(left, leftW, 470);
-            var right = UI.Node("Right", cols); UI.VLayout(right, 12); UI.Size(right, rightW, 470);
+            UI.Size(cols, -1, 500);
+            var left = UI.Node("Left", cols); UI.VLayout(left, 14); UI.Size(left, leftW, 500);
+            var right = UI.Node("Right", cols); UI.VLayout(right, 12); UI.Size(right, rightW, 500);
 
             // stars and rank
             var head = Widgets.Row(left, 58, 16);
@@ -1376,7 +1395,7 @@ namespace Aetherweave
                 int cost; string why;
                 bool ok = Ascension.CanAscend(c, out cost, out why);
                 bool starUp = tier < 5 && asc == max - 1;   // the last rank of a 3- or 4-star tier makes the next star
-                var row = Widgets.Row(left, 72, 12);
+                var row = Widgets.Row(left, 100, 12);
                 var b = UI.Button(row, cost < 0 ? "Max rank reached" : (starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1)) + "  ·  " + cost + " Totems", () =>
                 {
                     if (!Ascension.Ascend(c)) return;
@@ -1384,11 +1403,11 @@ namespace Aetherweave
                     if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
                     else GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
                     Rebuild();
-                }, BtnStyle.Free, 24);   // jade: the kit's growth action
-                UI.Size(b, leftW - 212f, 72);
+                }, BtnStyle.Free, 28);   // jade: the kit's growth action
+                UI.Size(b, leftW - 232f, 100);
                 b.interactable = ok;
-                var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 22);
-                UI.Size(sh, 200, 72);
+                var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 26);
+                UI.Size(sh, 220, 100);
                 // one line on cost (the 15 identical cost tiles are gone, owner 23 Dec)
                 if (cost > 0)
                 {
@@ -1686,7 +1705,7 @@ namespace Aetherweave
             var note = UI.Text(p, TestMode.On ? "Test mode: every costume is open to try. Costumes change his look only."
                 : "New costumes come from events. Costumes change his look only.", 22, UI.Mute);
             UI.Size(note, -1, 40);
-            var grid = Widgets.GridOf(p, new Vector2(250, 476), c.CostumeCount, 1100);
+            var grid = Widgets.GridOf(p, new Vector2(250, 520), c.CostumeCount, infoW - 40f);
             int wearing = Game.Wearing(c, h);
             for (int i = 0; i < c.CostumeCount; i++)
             {
@@ -1711,7 +1730,7 @@ namespace Aetherweave
                 }
                 string status = !open ? "<color=#9a8f86>Locked · future event</color>" : on ? "<color=#e3b341>Wearing</color>" : "Tap to wear";
                 var t = UI.Text(card.transform, "<b>" + c.CostumeName(i) + "</b>\n<size=19>" + status + "</size>", 21, open ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter, true);
-                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 66), new Vector2(240, 66));
+                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 114), new Vector2(240, 66));
                 var ck = c.Costume(i);
                 if (ck != null && ck.hasSheet)
                 {
@@ -1720,8 +1739,8 @@ namespace Aetherweave
                     {
                         if (open) ArtViewer.ShowSheet(c, k);
                         else GameRoot.I.Toast("The sheet opens with the costume");
-                    }, BtnStyle.Dark, 20);
-                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(210, 52));
+                    }, BtnStyle.Dark, 26);
+                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(226, 100));
                     if (!open)
                     {
                         var vt = vs.GetComponentsInChildren<Text>(true)[0];
@@ -1746,7 +1765,6 @@ namespace Aetherweave
     {
         [AutoStaticsCleanup] public static int Tab;
 
-        [AutoStaticsCleanup] static bool filtersOpen;
         readonly List<RectTransform> slotRts = new List<RectTransform>();
         readonly List<Image> slotGlow = new List<Image>();
 
@@ -1889,12 +1907,11 @@ namespace Aetherweave
             var cl = UI.Text(sum, parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "Hold a hero below and drop him on a slot.", 22, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(cl, 560, 30);
 
-            // ---- the filter strip: one line; Filters opens the full panel
-            var strip = Widgets.Row(header, 48, 12);
-            UI.Size(UI.Button(strip, filtersOpen ? "Filters ▴" : "Filters ▾", () => { filtersOpen = !filtersOpen; Rebuild(); }, BtnStyle.Dark, 20), 150, 46);
+            // ---- the filter strip: one line; Filter opens the window
+            var strip = Widgets.Row(header, 84, 12);
+            HeroFilter.Bar(strip, Rebuild, false, c => Game.Owned(c.id) != null, 84);
             var info = UI.Text(strip, HeroFilter.Summary(), 20, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(info, 900, 46);
-            if (filtersOpen) HeroFilter.Panel(header, Rebuild, false, c => Game.Owned(c.id) != null);
+            UI.Size(info, 700, 46);
 
             // ---- the roster: mini cards
             var content = UI.Scroll(root, 10, 30);

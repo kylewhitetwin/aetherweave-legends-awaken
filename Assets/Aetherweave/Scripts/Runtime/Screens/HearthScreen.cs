@@ -314,23 +314,23 @@ namespace Aetherweave
         void Bars()
         {
             var tabs = UI.Node("Tabs", root);
-            UI.Place(tabs, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -20), new Vector2(740, 74));
+            UI.Place(tabs, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(760, 100));
             UI.VLayout(tabs, 0);
             Widgets.HeroTabs(tabs, 2);
             var all = UI.Button(root, "All heroes", Drawer, BtnStyle.Gold, 28);
-            UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 68));
+            UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 92));
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
-            UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 68));
+            UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 92));
             // the favour board (step 5): how many are left today on a red badge
             if (Favours.Today().Count > 0)
             {
                 var fav = UI.Button(root, "Favours", () => { int f = views.IndexOf(HearthPlaces.View.Favours); if (f >= 0 && at != f) Look(f); else if (player == null || !player.Playing) FavoursUI.Board(Send); }, BtnStyle.Dark, 28);
-                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 20), new Vector2(230, 68));
+                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 20), new Vector2(230, 92));
                 int left = Favours.Left();
                 if (left > 0) Badge(fav.transform, left);
             }
             var places = UI.Button(root, "Places", ShowPlaces, BtnStyle.Dark, 28);
-            UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 20), new Vector2(230, 68));
+            UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 20), new Vector2(230, 92));
         }
 
         public override void Update()

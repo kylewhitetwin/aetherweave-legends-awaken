@@ -448,9 +448,9 @@ namespace Aetherweave
         /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
         /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.
         /// </summary>
-        public static void HeroTabs(Transform parent, int active)
+        public static RectTransform HeroTabs(Transform parent, int active)
         {
-            var row = Row(parent, 74, 12);
+            var row = Row(parent, 100, 12);
             string[] names = { "Heroes", "Build Team", "Hearth" };   // the Hearth, once "Interact" (owner, 26 Dec: Lodge is renamed the Hearth)
             string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
@@ -463,7 +463,7 @@ namespace Aetherweave
                     else if (k == 1) { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }
                     else GameRoot.I.Navigate(ScreenId.Interact);
                 }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Size(b, i == 1 ? 260 : 220, 66);
+                UI.Size(b, i == 1 ? 270 : 224, 100);
                 // owner, 23 Dec: Muse's painted tab family (Resources/Rail/nav_heroes, nav_team, nav_interact), else the old icons
                 string[] painted = { "nav_heroes", "nav_team", "nav_interact" };
                 var tabArt = Resources.Load<Sprite>("Rail/" + painted[i]);
@@ -487,6 +487,7 @@ namespace Aetherweave
                     UI.Badge(dot, true);
                 }
             }
+            return row;
         }
 
         /// <summary>
