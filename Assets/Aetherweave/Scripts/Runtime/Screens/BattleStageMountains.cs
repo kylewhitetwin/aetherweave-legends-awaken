@@ -55,7 +55,7 @@ namespace Aetherweave
         // ================================================================ light
 
         float veil;            // how far mist or smoke hides the peaks
-        Color cloud;           // the cloud sea, lit by this hour
+        Color cloud, sky;      // the cloud sea, lit by this hour; and what lies past the last peaks
 
         void Air(Transform root, int quality)
         {
@@ -90,11 +90,12 @@ namespace Aetherweave
                 default:
                     sun = new Color(1f, 0.96f, 0.86f); power = 1.25f; tilt = 40f;
                     AmbientSky = new Color(0.60f, 0.68f, 0.82f); AmbientEquator = new Color(0.60f, 0.63f, 0.68f); AmbientGround = new Color(0.38f, 0.38f, 0.40f);
-                    FogColor = new Color(0.78f, 0.86f, 0.94f); cloud = new Color(0.93f, 0.96f, 1f);
+                    FogColor = new Color(0.66f, 0.75f, 0.86f); cloud = new Color(0.79f, 0.84f, 0.90f); sky = new Color(0.60f, 0.74f, 0.90f);   // held down, with some blue, so white hair and white Ultimates stand out
                     moteTint = new Color(1f, 1f, 0.96f);
                     break;
             }
             FogStart = 38f; FogEnd = 150f;
+            if (look.hour != StageHour.Day) sky = cloud;
             if (look.mood == StageMood.Mist)
             {
                 FogColor = Color.Lerp(FogColor, new Color(0.76f, 0.81f, 0.86f), look.hour == StageHour.Night ? 0.3f : 0.7f); cloud = Color.Lerp(cloud, FogColor, 0.85f); FogStart = 20f; FogEnd = 84f;
@@ -107,7 +108,8 @@ namespace Aetherweave
                 FogColor = Color.Lerp(FogColor, smoke, night ? 0.4f : 0.6f); cloud = Color.Lerp(cloud, smoke, night ? 0.3f : 0.4f); FogStart = 30f; FogEnd = 115f;
                 power *= 0.88f; Grade.contrast += 3f; moteFall = true; moteTint = war ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f);
             }
-            ClearColor = cloud;
+            if (look.mood != StageMood.Clear) sky = cloud;
+            ClearColor = sky;
             MakeSun(root, quality, sun, power, tilt, turn, 0.6f);
         }
 
@@ -119,7 +121,7 @@ namespace Aetherweave
             t = new Color(t.r / top, t.g / top, t.b / top);   // as bright as white, so the place doesn't darken
             Sun.color = Color.Lerp(Sun.color, t, 0.22f);
             AmbientSky = Color.Lerp(AmbientSky, AmbientSky * t, 0.28f); AmbientEquator = Color.Lerp(AmbientEquator, AmbientEquator * t, 0.28f);
-            cloud = Color.Lerp(cloud, cloud * t, 0.24f); FogColor = Color.Lerp(FogColor, FogColor * t, 0.24f); ClearColor = Color.Lerp(ClearColor, ClearColor * t, 0.24f);
+            cloud = Color.Lerp(cloud, cloud * t, 0.24f); sky = Color.Lerp(sky, sky * t, 0.24f); FogColor = Color.Lerp(FogColor, FogColor * t, 0.24f); ClearColor = Color.Lerp(ClearColor, ClearColor * t, 0.24f);
             moteTint = t;
         }
 
@@ -135,7 +137,7 @@ namespace Aetherweave
             wood = Mat("wood_planks", new Color(0.45f, 0.32f, 0.22f), new Color(0.86f, 0.80f, 0.74f), 0.06f, 0f, 1f);
             rope = Lit(ProtoTextures.Sand(), new Color(0.74f, 0.62f, 0.42f), 0.03f);
             turf = Mat("grass_chinampa", new Color(0.36f, 0.44f, 0.24f), new Color(0.74f, 0.72f, 0.48f), 0.04f, 0f, 0.6f);
-            snow = Lit(ProtoTextures.Sand(), new Color(0.80f, 0.85f, 0.94f), 0.16f);
+            snow = Lit(ProtoTextures.Sand(), look.hour == StageHour.Day ? new Color(0.68f, 0.73f, 0.83f) : new Color(0.80f, 0.85f, 0.94f), 0.16f);
             k.flat.Add(turf);
         }
         Material Bed() { if (bed == null) { bed = Lit(null, new Color(1f, 0.55f, 0.18f), 0f, 0f); RenderKit.Emit(bed, new Color(3.2f, 1.45f, 0.35f)); } return bed; }
@@ -146,9 +148,10 @@ namespace Aetherweave
         {
             // the cloud sea and the peaks standing in it: one unlit mesh, painted far to near
             var b = new StageMesh.Builder(); var solid = new Vector2(0.5f, 0.5f);
-            var deep = Color.Lerp(cloud, new Color(cloud.r * 0.36f, cloud.g * 0.45f, cloud.b * 0.60f), 0.85f); deep.a = 1f; cloud.a = 1f;
+            var deep = Color.Lerp(cloud, new Color(cloud.r * 0.36f, cloud.g * 0.45f, cloud.b * 0.60f), 0.85f); deep.a = 1f; cloud.a = 1f; sky.a = 1f;
             // looking straight down it is darker (the valley shows through); far off it is all light
-            b.ColoredQuad(StagePlace.At(-900f, CloudY - 6f, 130f), StagePlace.At(-900f, CloudY - 6f, 1500f), StagePlace.At(900f, CloudY - 6f, 1500f), StagePlace.At(900f, CloudY - 6f, 130f), cloud, cloud, cloud, cloud, solid);
+            b.ColoredQuad(At(-900f, CloudY - 6f, 420f), At(-900f, CloudY - 6f, 1500f), At(900f, CloudY - 6f, 1500f), At(900f, CloudY - 6f, 420f), sky, sky, sky, sky, solid);
+            b.ColoredQuad(StagePlace.At(-900f, CloudY - 6f, 130f), StagePlace.At(-900f, CloudY - 6f, 420f), StagePlace.At(900f, CloudY - 6f, 420f), StagePlace.At(900f, CloudY - 6f, 130f), cloud, sky, sky, cloud, solid);
             var dn = Color.Lerp(deep, cloud, 0.7f);
             float y = CloudY - 6f; float[] at = { -60f, 14f, 46f, 130f }; Color[] shade = { deep, deep, dn, cloud };
             for (int i = 0; i < 3; i++) b.ColoredQuad(At(-300f, y, at[i]), At(-300f, y, at[i + 1]), At(300f, y, at[i + 1]), At(300f, y, at[i]), shade[i], shade[i + 1], shade[i + 1], shade[i], solid);
@@ -181,7 +184,7 @@ namespace Aetherweave
         {
             float half = depth * 0.95f + 40f, foot = CloudY - 5f;
             bool night = look.hour == StageHour.Night;
-            var white = Color.Lerp(cloud, Color.white, night ? 0.12f : 0.6f); var blue = Color.Lerp(white, rockCol, 0.38f); white.a = blue.a = 1f;
+            var white = Color.Lerp(cloud, Color.white, night ? 0.12f : look.hour == StageHour.Day ? 0.35f : 0.6f); var blue = Color.Lerp(white, rockCol, 0.38f); white.a = blue.a = 1f;
             var lit = Color.Lerp(rockCol, Sun.color, night ? 0.05f : 0.17f); lit.a = 1f;
             float hide = Mathf.Clamp01(veil * depth / 98f);       // the further, the paler: these are unlit, so the fog can't do it
             white = Color.Lerp(white, cloud, hide); blue = Color.Lerp(blue, cloud, hide); lit = Color.Lerp(lit, cloud, hide); rockCol = Color.Lerp(rockCol, cloud, hide);
