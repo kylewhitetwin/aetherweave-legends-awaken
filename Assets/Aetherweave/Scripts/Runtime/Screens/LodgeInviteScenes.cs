@@ -6140,6 +6140,8 @@ namespace Aetherweave
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
+        /// REMINDER (owner, 26 Dec): the Weaver is taken at 11-27 and the city opens again after Act 2's prologue, where the Weaver
+        /// reunites with Tezca. When that stage exists, set this and BartholomewFreed to it.
         public const string DurganFreed = "11-30";   // owner, 26 Dec: Durgan is Aldent's until 11-23 and then fades, so his lodge, Bram's scenes that name him and the "F>" lines wait for Act 2 (after 11-30)
         public const string TlaxcatlanFeast = "4-16";   // the new campaign (25 Dec): 4-16, Durgan at the feast
 
@@ -6184,10 +6186,12 @@ namespace Aetherweave
                 case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
                 case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
-                // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29, so their lodge waits for Act 2, like Bartholomew's and Durgan's
-                case "vesper/vesper_nook": case "vesper/tavern": case "vesper/canoe": case "vesper/ball": case "vesper/stars": case "vesper/bath": case "vesper/room": case "vesper/vesper_final1": case "vesper/vesper_final2":
-                case "aurelian/aurelian_steps": case "aurelian/tavern": case "aurelian/canoe": case "aurelian/ball": case "aurelian/stars": case "aurelian/bath": case "aurelian/room": case "aurelian/aurelian_final1": case "aurelian/aurelian_final2":
-                case "caelum/caelum_pavilion": case "caelum/tavern": case "caelum/canoe": case "caelum/ball": case "caelum/stars": case "caelum/bath": case "caelum/room": case "caelum/caelum_final1": case "caelum/caelum_final2": return DurganFreed;
+                // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29. The city is a hub, a little apart from the
+                // campaign, so their everyday scenes open as soon as you own them; only the ones that speak of the siege, the chain,
+                // Tezca's leaving or a hero who is still locked (Bartholomew, Durgan) wait for Act 2
+                case "vesper/vesper_nook": case "vesper/tavern": case "vesper/room": case "vesper/vesper_final1": case "vesper/vesper_final2":
+                case "aurelian/aurelian_steps": case "aurelian/stars": case "aurelian/bath": case "aurelian/room": case "aurelian/aurelian_final1": case "aurelian/aurelian_final2":
+                case "caelum/room": case "caelum/caelum_final1": case "caelum/caelum_final2": return DurganFreed;
                 // owner, 26 Dec: you first meet Ari at 5-2; his room and final scene come after he finds his crew (9-14) and brings them to the lake
                 case "ari/ari_reach": case "ari/tavern": case "ari/canoe": case "ari/ball": case "ari/stars": case "ari/bath": return "5-2";
                 case "ari/room": case "ari/ari_final1": case "ari/ari_final2": return "9-16";
