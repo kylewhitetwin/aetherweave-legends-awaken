@@ -29449,7 +29449,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Flat bottom, shallow keel and a smuggler's memory. Two days down the coast.",
+     "text": "Flat bottom, shallow draft and a smuggler's memory. Two days down the coast.",
      "choices": [],
      "emotion": "happy"
     },
@@ -29843,7 +29843,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Locked. Of course it's locked.",
+     "text": "Sealed. Of course it's sealed.",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
@@ -35191,7 +35191,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Twelve. Two hounds by the far stack. They change the watch at the third bell.",
+     "text": "Twelve. Two hounds by the far stack. They change the watch at the third drum.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
