@@ -29,7 +29,7 @@ def offenders(path):
             if re.search(r'UI\.Place\((\(RectTransform\)\s*)?' + v + r'\b', l):
                 h = re.search(r'new Vector2\([^()]*,\s*' + NUM + r'\)\s*\)\s*;', l)
             elif re.search(r'UI\.Size\(' + v + r'\b', l):
-                h = re.search(r',\s*' + NUM + r'\)\s*;', l)
+                h = re.search(r'UI\.Size\(' + v + r'\b[^;]*?,\s*' + NUM + r'\)\s*;', l)
             if h:
                 if 0 < float(h[1]) < MIN_BTN: out.append((i, 'button', h[1]))
                 del made[v]
