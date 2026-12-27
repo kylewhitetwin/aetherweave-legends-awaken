@@ -415,9 +415,9 @@ namespace Aetherweave
         }
 
         [Header("Stage stars")]
-        [Tooltip("3rd star: win within this many turns per wave (1st star: win; 2nd: no hero knocked out).")]
+        [Tooltip("Not used by the campaign, which no longer grades fights (27 Dec): kept for event scores. Turns per wave for a quick win.")]
         public int starTurnsPerWave = 5;
-        [Tooltip("Aether Gems the first time a campaign stage earns 3 stars.")]
+        [Tooltip("Extra Aether Gems for the first win of a campaign fight, on top of the first-clear gems.")]
         public int threeStarGems = 20;
 
         [Header("Daily missions")]

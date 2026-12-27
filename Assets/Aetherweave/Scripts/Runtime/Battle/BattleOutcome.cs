@@ -93,15 +93,11 @@ namespace Aetherweave
                 int threads = first ? BeyondShop.OnStageCleared(stage) : 0;   // Bound from Beyond: a chapter's last stage pays once
                 StageRules.RecordWin(stage, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
-                // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
-                bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
-                int turnLimit = Mathf.Max(1, cfg.starTurnsPerWave) * Mathf.Max(1, eng.WaveCount);
-                bool quick = eng.round <= turnLimit;
-                int stars = 1 + (noFalls ? 1 : 0) + (quick ? 1 : 0);
-                bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer or grade; three stars, as a story stage gets
-                if (quiet) stars = 3;
-                int bestBefore = Game.SetStars(stage.id, stars);
-                int starGems = stars >= 3 && bestBefore < 3 ? cfg.threeStarGems : 0;
+                // the campaign doesn't grade its fights (Kyle, 27 Dec): every win counts as three stars, so the first one always pays
+                // the three-star gems too. A win from before the change that had fewer pays the rest the next time. Stars are kept
+                // for events (ResultsUI still draws them when it is given some).
+                bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer
+                int starGems = Game.SetStars(stage.id, 3) < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
@@ -123,9 +119,7 @@ namespace Aetherweave
                 var rewards = new List<ResultsUI.Reward>();
                 if (gems > 0)
                 {
-                    var gr = new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems");
-                    if (starGems > 0) gr.tag = "+" + starGems + " first 3★";   // owner, 20 Dec: was a line of small print
-                    rewards.Add(gr);
+                    rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
                 }
                 rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
@@ -137,10 +131,7 @@ namespace Aetherweave
                 rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
-                // owner, 20 Dec: the star conditions sit under the stars, "First clear!" is a tag on the stage plaque, the
-                // first-3-stars gems a tag on the gems, Account EXP a reward; only what's left stays as a (bigger) note
-                var starLabels = new[] { "Win", "No KO", "In " + turnLimit + " turns" };
-                if (stars > bestBefore && bestBefore > 0) notes.Add("<color=#35c48d>New best!</color>");
+                // owner, 20 Dec: "First clear!" is a tag on the stage plaque, Account EXP a reward; only what's left stays as a (bigger) note
                 if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
                 var seedNote = Farm.StageSeeds(stage.isBoss, first);   // the Chinampa Fields' seeds
                 if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
@@ -167,13 +158,13 @@ namespace Aetherweave
                 else nextBtn = new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 if (quiet)
                 {
-                    // the muted page, without the fighter's card, the stars or "First clear!"
+                    // the muted page, without the fighter's card or "First clear!"
                     ShowResults(false, stage.id + "  ·  " + stage.displayName, null, rewards, notes,
                         new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, "The story goes on");
                     yield break;
                 }
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
-                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
+                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, -1, null, first ? "First clear!" : null);
             }
             else
             {

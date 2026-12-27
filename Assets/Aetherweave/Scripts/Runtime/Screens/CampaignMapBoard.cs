@@ -102,7 +102,7 @@ namespace Aetherweave
             public Transform t;
             public Material inlay;
             public bool open, cleared, next;
-            public int stars, chapter;
+            public int chapter;
             public RectTransform label;
             public CanvasGroup labelGroup;
         }
@@ -142,7 +142,7 @@ namespace Aetherweave
                 Place place;
                 if (!places.TryGetValue(i, out place)) continue;
                 var uv = place.uv;
-                var h = new Hex { index = i, s = s, chapter = s.chapter, open = StoneOpen(i), cleared = !IsPreviewStone(i) && Game.Save.cleared.Contains(s.id), stars = IsPreviewStone(i) ? 0 : Game.Stars(s.id) };
+                var h = new Hex { index = i, s = s, chapter = s.chapter, open = StoneOpen(i), cleared = !IsPreviewStone(i) && Game.Save.cleared.Contains(s.id) };
                 if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
                 var parent = ChapterGroup(s.chapter);
                 // stand level on the highest ground under the hex; a skirt below hides into any slope
@@ -299,22 +299,15 @@ namespace Aetherweave
             return m;
         }
 
-        /// <summary>A small plaque over the hex: the stage number, and its stars once cleared.</summary>
+        /// <summary>A small plaque over the hex: the stage number, and "Boss" where one waits. A cleared hex shows its gold inlay.</summary>
         RectTransform MakeLabel(Hex h)
         {
             var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + h.s.id);
             plate.raycastTarget = false;
-            var rt = plate.rectTransform; rt.sizeDelta = new Vector2(h.s.isBoss ? 150 : h.cleared ? 120 : 92, h.cleared ? 62 : 40);
+            var rt = plate.rectTransform; rt.sizeDelta = new Vector2(h.s.isBoss ? 150 : 92, 40);
             if (city == null && CityOf(h.s) != null) return CityGateLabel(h, plate);   // the capital's gate stone: its name and how much is done
             var txt = UI.Text(plate.transform, h.s.id + (h.s.isBoss ? "  Boss" : ""), 24, h.open ? (h.next ? (Color)new Color32(120, 236, 190, 255) : UI.Gold) : UI.Mute, TextAnchor.UpperCenter, true, FontStyle.Bold);
             UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
-            if (h.cleared)
-            {
-                string stars = "";
-                for (int i = 0; i < 3; i++) stars += i < h.stars ? "<color=#ffc54a>★</color>" : "<color=#5a4a3a>★</color>";
-                var st = UI.Text(plate.transform, stars, 22, UI.Gold, TextAnchor.LowerCenter);
-                UI.Fill(st.rectTransform, 2, 0, 2, 4); st.raycastTarget = false;
-            }
             h.labelGroup = plate.gameObject.AddComponent<CanvasGroup>();
             h.labelGroup.blocksRaycasts = false;
             return rt;

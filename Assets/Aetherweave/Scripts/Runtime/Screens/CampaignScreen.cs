@@ -28,7 +28,7 @@ namespace Aetherweave
             UI.Size(UI.Button(betas, "Story menu 3D beta", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Gold, 26), 420, 70);
             // owner, 21 Dec: the Fire Emblem-style tactics prototype (one map)
             UI.Size(UI.Button(betas, "Tactics (Beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Gold, 26), 300, 70);
-            Widgets.Header(content, "Story", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems and double hero EXP, and can unlock new features.");
+            Widgets.Header(content, "Story", "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems and double hero EXP, and can unlock new features.");
             var stages = Game.DB.stages;
             int chapters = 0;
             foreach (var s in stages) if (s != null) chapters = Mathf.Max(chapters, s.chapter + 1);
@@ -223,7 +223,7 @@ namespace Aetherweave
         }
 
         /// <summary>Plays a story stage's scene (and its closing scene, the first time), clears it and goes back to the campaign.
-        /// The first clear pays the usual first-clear gems; a story stage always rates three stars (no fight to grade).</summary>
+        /// The first clear pays the usual first-clear gems; like every campaign stage it counts as three stars.</summary>
         public static void PlayStory(StageData s)
         {
             GameRoot.I.CloseAllModals();

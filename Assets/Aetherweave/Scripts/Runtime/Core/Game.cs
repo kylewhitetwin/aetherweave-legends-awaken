@@ -722,7 +722,7 @@ namespace Aetherweave
             WeeklyQuests.Count("herolv", h.level - before);
         }
 
-        /// <summary>The best star rating (0-3) for a campaign stage.</summary>
+        /// <summary>3 for a won campaign stage (the campaign doesn't grade its fights since 27 Dec; older saves may hold 1 or 2), else 0.</summary>
         public static int Stars(string stageId)
         {
             foreach (var p in Save.stageStars) if (p.id == stageId) return p.count;

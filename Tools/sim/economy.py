@@ -44,8 +44,8 @@ for a in sys.argv[1:]:
     CFG[k] = type(CFG[k])(float(v)) if not isinstance(CFG[k], list) else CFG[k]
 
 PROFILES = {
-    "Casual (10 min/day)":  dict(battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, towerDays=30, threeStar=0.5, weeklyChests=3),
-    "Regular (30 min/day)": dict(battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True,  towerDays=20, threeStar=0.8, weeklyChests=5),
+    "Casual (10 min/day)":  dict(battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, towerDays=30, threeStar=1.0, weeklyChests=3),
+    "Regular (30 min/day)": dict(battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True,  towerDays=20, threeStar=1.0, weeklyChests=5),
     "Grinder (2 h/day)":    dict(battles=60, campaignDays=6,  exchange=5, chest=True,  deal=True, goldTix=True,  towerDays=10, threeStar=1.0, weeklyChests=5),
 }
 
