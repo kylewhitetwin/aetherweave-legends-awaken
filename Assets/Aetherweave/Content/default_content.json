@@ -2065,7 +2065,7 @@
   },
   {
    "id": "ev_quetzal",
-   "name": "Quetzal, the Plumed Storm",
+   "name": "Quetzal, the Canopy King",
    "element": "solar",
    "hpMul": 7.5,
    "atkMul": 1.7,
@@ -2076,7 +2076,7 @@
    "trait": "TwinStrike",
    "traitChance": 0.35,
    "traitPower": 0.6,
-   "desc": "A feathered serpent of sunlight and storm. It tests speed."
+   "desc": "The great green bird of the high forest, with a tail like a waterfall. He tests speed."
   },
   {
    "id": "ev_shadowtezca",

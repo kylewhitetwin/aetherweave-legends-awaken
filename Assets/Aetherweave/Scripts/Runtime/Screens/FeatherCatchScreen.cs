@@ -9,7 +9,7 @@ namespace Aetherweave
     /// Feather Catch, full screen (Kyle, 27 Dec 2026: "very basic and could use some styleizing"). The rules are in
     /// FeatherGame. The temple steps in the storm; as the round goes on the clouds thin and the sun comes up. The featured hero
     /// runs along the bottom with a basket. Pictures for the wasp, the basket, Ehe and the Snatcher are taken from
-    /// Resources/EventGame (wasp, basket, ehe, snatcher) once they are there; until then they're drawn from simple shapes.
+    /// Resources/EventGame (wasp, basket, ehe, snatcher, feather_golden, feather_long, terrace_storm, terrace_dawn) once they are there; until then they're drawn from simple shapes.
     /// </summary>
     public class FeatherCatchScreen : GameScreen
     {
@@ -25,7 +25,7 @@ namespace Aetherweave
         readonly List<RectTransform> rain = new List<RectTransform>(), tail = new List<RectTransform>();
         RectTransform start;
         float count, flashNow, noteLeft, lean, heroScale = 1f, half, drumBeat;
-        bool finished;
+        bool finished, painted;
 
         public FeatherCatchScreen(EventData e) { this.e = e; }
         public override bool ShowTopBar { get { return false; } }
@@ -38,8 +38,10 @@ namespace Aetherweave
             if (e == null) { GameRoot.I.Navigate(ScreenId.Events); return; }
             game = null; finished = false; shown.Clear(); rain.Clear(); tail.Clear(); count = 0f; noteLeft = 0f;
             var db = Game.DB;
-            UI.Cover(root, db.Background("steps") ?? e.background, new Color(0.62f, 0.66f, 0.8f, 1f));
-            var dawn = db.Background("dawn");
+            var wet = Art("terrace_storm"); var steps = db.Background("steps");
+            UI.Cover(root, wet != null ? wet : steps != null ? steps : e.background, wet != null ? Color.white : new Color(0.62f, 0.66f, 0.8f, 1f));
+            painted = wet != null;
+            var dawn = Art("terrace_dawn"); if (dawn == null) dawn = db.Background("dawn");
             dawnSky = UI.Cover(root, dawn != null ? dawn : e.background, new Color(1f, 1f, 1f, 0f));
             storm = UI.Image(root, new Color(0.07f, 0.09f, 0.17f, 0.55f), UI.White, "Storm");
             UI.Fill(storm.rectTransform);
@@ -221,7 +223,7 @@ namespace Aetherweave
         void Sky(float dt)
         {
             float k = game != null ? game.Share : 0f;
-            storm.color = new Color(0.07f, 0.09f, 0.17f, Mathf.Lerp(0.55f, 0f, k));
+            storm.color = new Color(0.07f, 0.09f, 0.17f, Mathf.Lerp(painted ? 0.12f : 0.55f, 0f, k));
             dawnSky.color = new Color(1f, 1f, 1f, Mathf.Clamp01((k - 0.25f) / 0.7f));
             float wind = game != null ? game.wind : 0f, wet = Mathf.Clamp01(1f - k * 1.6f);
             float w = field.rect.width / 2f + 60f, h = field.rect.height + 80f;
@@ -300,7 +302,8 @@ namespace Aetherweave
                     var glow = UI.Image(rt, d.kind == FeatherGame.Kind.Golden ? new Color(1f, 0.85f, 0.35f, 0.7f) : new Color(0.45f, 0.95f, 0.85f, 0.5f), UI.Soft, "Glow");
                     glow.raycastTarget = false; UI.Fill(glow.rectTransform, -34, -34, -34, -34);
                 }
-                var img = UI.Image(rt, d.kind == FeatherGame.Kind.Long ? new Color(0.6f, 1f, 0.92f) : Color.white, e.currencyIcon, "Art");
+                var own = d.kind == FeatherGame.Kind.Golden ? Art("feather_golden") : d.kind == FeatherGame.Kind.Long ? Art("feather_long") : null;
+                var img = UI.Image(rt, own == null && d.kind == FeatherGame.Kind.Long ? new Color(0.6f, 1f, 0.92f) : Color.white, own != null ? own : e.currencyIcon, "Art");
                 img.preserveAspect = true; img.raycastTarget = false; UI.Fill(img.rectTransform);
             }
             hero.SetAsLastSibling();
