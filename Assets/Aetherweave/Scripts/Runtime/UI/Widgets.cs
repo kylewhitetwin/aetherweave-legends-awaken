@@ -405,6 +405,10 @@ namespace Aetherweave
             return r;
         }
 
+        /// <summary>How many columns of cells fit a menu screen, given the margins the screen keeps (27 Dec: more on long phones,
+        /// one fewer where the side menu leaves less room).</summary>
+        public static int Across(float cell, float gap, float margins) { return Mathf.Max(1, Mathf.FloorToInt((GameRoot.Room(margins) + gap) / (cell + gap))); }
+
         /// <summary>A grid with a fixed number of columns.</summary>
         public static RectTransform GridCols(Transform parent, Vector2 cell, int count, int cols, float spacing = 16)
         {

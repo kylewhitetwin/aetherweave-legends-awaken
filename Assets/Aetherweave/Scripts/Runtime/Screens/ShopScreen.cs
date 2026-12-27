@@ -192,7 +192,7 @@ namespace Aetherweave
         {
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // the tabs start under the currency pill (Layout Beta)
+            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // the tabs start under the currency pill
             var tabs = Widgets.Row(right, 62, 10);
             tabs.anchorMin = new Vector2(0, 1); tabs.anchorMax = new Vector2(1, 1); tabs.pivot = new Vector2(0.5f, 1);
             tabs.sizeDelta = new Vector2(0, 62); tabs.anchoredPosition = Vector2.zero;
@@ -200,8 +200,10 @@ namespace Aetherweave
             {
                 var sec = sec0;
                 var b = UI.Button(tabs, SectionNames[(int)sec], () => { if (section == sec) return; section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                UI.Size(b, 186, 60);   // seven tabs since Bound from Beyond joined (was 220 for six)
+                UI.Size(b, Mathf.Min(200f, (GameRoot.Room(530) - 60f) / Order.Length), 60);   // seven tabs since Bound from Beyond joined (was 220 for six)
                 UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
+                var tl = b.GetComponentInChildren<Text>(true);
+                if (tl != null) { tl.resizeTextForBestFit = true; tl.resizeTextMinSize = 16; tl.resizeTextMaxSize = tl.fontSize; tl.verticalOverflow = VerticalWrapMode.Truncate; }
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
                     Relic.GemDot(b.transform); // a free deal is waiting
@@ -235,7 +237,7 @@ namespace Aetherweave
                 UI.Size(e, -1, 60);
                 return;
             }
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, GameRoot.Room(530 + 24));
             foreach (var item in list) Card(grid, item);
         }
 
@@ -243,7 +245,7 @@ namespace Aetherweave
         {
             if (list.Count > 0)
             {
-                var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+                var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, GameRoot.Room(530 + 24));
                 grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;   // lines up with the heading and the hero totems
                 foreach (var item in list) Card(grid, item);
             }

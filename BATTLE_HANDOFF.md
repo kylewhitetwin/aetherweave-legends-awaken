@@ -20,6 +20,8 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 
 - Phone format, step 1 (27 Dec, Kyle: PC looks the same as the phone): `UI/PhoneFit.cs`. GrowText (small text starts up to 7 points bigger and steps back where it doesn't fit), TapAssist (a near miss within 40 units presses the nearest button), FitPanel (tall popups shrink to the screen). `Tools/phone_check.py` runs in test.sh: a file may not gain buttons under 100 units; `-l FILE` lists them, `-u` after improving one. Battle: corners at 1.4x (109 units), Retreat on the Pause card. Not seen in Unity yet.
 
+- The side menu is the only menu (Kyle, 27 Dec): old top bar and the Layout Beta switch removed (last in 60769731). Tiles 118, gear 104, names measured against the tile's known width. Screens beside it: `GameRoot.Room(margins)` for their width, `GameRoot.PillClear` for anything in the top-right corner, `Widgets.Across` for grid columns.
+
 ## Left to do
 - Phone format, step 2, one screen at a time, each shown to Kyle: ~~home~~ (done 27 Dec, with every popup's button row at 100 units through `GameRoot.ButtonRow` + `UI.Size`), heroes, events, summon, shop, the rest (about 250 small buttons, see the phone check).
 1. **Overlapping enemies: fixed and seen in Unity 27 Dec** (2-4, and three small / three large in the lab). `StageSpacing` slides enemies toward the heroes when figures or bars would cover each other, or a bar would lie across another enemy; `SeparateBars` does the same for bars mid-move. It starts from the Battle Stage Layout asset, which Kyle tunes by hand on his PC: **compare the PC's `BattleStageLayout.asset` before using or writing it.**

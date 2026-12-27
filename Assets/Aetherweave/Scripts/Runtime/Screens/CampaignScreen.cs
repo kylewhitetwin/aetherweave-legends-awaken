@@ -39,7 +39,7 @@ namespace Aetherweave
                 if (list.Count == 0) continue;
                 var ht = UI.Text(content, Game.DB.ChapterName(ch), 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(ht, -1, 50);
-                var grid = Widgets.GridCols(content, new Vector2(344, 214), list.Count, 5, 18);
+                var grid = Widgets.GridCols(content, new Vector2(344, 214), list.Count, Widgets.Across(344, 18, 96), 18);
                 foreach (int i in list) StageCard(grid, i, power);
             }
         }

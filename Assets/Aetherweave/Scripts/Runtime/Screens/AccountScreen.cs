@@ -19,7 +19,7 @@ namespace Aetherweave
         {
             var bg = UI.Cover(root, HomeScreen.HomeBackground(), new Color(0.34f, 0.281f, 0.237f, 1f));   // owner screenshot: the key art's printed names read as broken UI behind the tabs; now your Home backdrop, dimmed
             var tabsCol = UI.Node("Tabs", root);
-            UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(300, 600));
+            UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -30), new Vector2(260, 600));
             UI.VLayout(tabsCol, 12);
             var title = UI.Text(tabsCol, "Account", 48, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(title, -1, 66);
@@ -31,7 +31,7 @@ namespace Aetherweave
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
-            area.offsetMin = new Vector2(370, 20); area.offsetMax = new Vector2(-30, -20);
+            area.offsetMin = new Vector2(300, 20); area.offsetMax = new Vector2(-24, -GameRoot.PillClear);
             var content = UI.Scroll(area, 16, 10);
             switch (tab)
             {
@@ -44,12 +44,18 @@ namespace Aetherweave
 
         // ---------- profile ----------
 
+        /// <summary>The page's width inside its margins (1500 at most), half of it for two columns, and the player card's.</summary>
+        static float Inner { get { return Mathf.Min(1500f, GameRoot.Room(300 + 24 + 20 + 4)); } }
+        static float Half { get { return Mathf.Floor((Inner - 16f) / 2f); } }
+        static float CardW { get { return Mathf.Min(960f, Inner - 20f - 520f); } }
+
         void Profile(RectTransform content)
         {
             var row = Widgets.Row(content, 920, 20);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
             var left = UI.Node("Card", row);
-            UI.Size(left, 960, 920);
+            float cw = CardW;
+            UI.Size(left, cw, 920);
             UI.VLayout(left, 14);
             BuildCard(left);
             var quick = Widgets.Row(left, 62, 12);
@@ -75,7 +81,7 @@ namespace Aetherweave
             var th = UI.Text(content, "Titles", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(th, -1, 50);
             var titles = Account.Titles();
-            var grid = Widgets.GridCols(content, new Vector2(486, 104), titles.Count, 3, 14);
+            var grid = Widgets.GridCols(content, new Vector2(Mathf.Min(486f, (Inner - 28f) / 3f), 104), titles.Count, 3, 14);
             foreach (var t in titles)
             {
                 var ti = t;
@@ -95,8 +101,12 @@ namespace Aetherweave
         {
             var s = Game.Save;
             Color accent = Account.AccentColors[Mathf.Clamp(s.accent, 0, Account.AccentColors.Length - 1)];
-            var card = UI.Image(parent, new Color32(20, 17, 14, 255), UI.Rounded, "PlayerCard");
-            UI.Size(card, 960, 600);
+            // drawn at 960 x 600, and smaller where the screen has less room beside the side menu (27 Dec)
+            float k = CardW / 960f;
+            var holder = UI.Node("CardHolder", parent); UI.Size(holder, CardW, 600f * k);
+            var card = UI.Image(holder, new Color32(20, 17, 14, 255), UI.Rounded, "PlayerCard");
+            UI.Place(card.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(960, 600));
+            card.rectTransform.localScale = new Vector3(k, k, 1f);
             UI.Outline(card, accent, 4);
             card.gameObject.AddComponent<Mask>();
             var bg = UI.Image(card.transform, Color.white, Account.CardBackground(), "Bg");
@@ -410,7 +420,7 @@ namespace Aetherweave
 
             var h2 = UI.Text(content, "Items", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h2, -1, 50);
-            var grid = Widgets.GridCols(content, new Vector2(240, 330), 10, 6, 10);
+            var grid = Widgets.GridCols(content, new Vector2(240, 330), 10, Mathf.Min(6, Mathf.FloorToInt((Inner + 10f) / 250f)), 10);
             Item(grid, ShopItemKind.Selector, "5-Star Selector", s.selectors, "Choose any 5-star hero from the standard banner.", "Choose", ShowSelector);
             if (s.selectors4 > 0) Item(grid, ShopItemKind.Selector4, "4-Star Selector", s.selectors4, "Choose any 4-star hero from the standard banner.", "Choose", ShowSelector4);
             Item(grid, ShopItemKind.SummonTicket, "Summon Ticket", s.tickets, "Pays for one summon on any banner.", "Summon", () => GameRoot.I.Navigate(ScreenId.Summon));
@@ -436,7 +446,7 @@ namespace Aetherweave
                 UI.Size(h3, -1, 50);
                 var list = new List<PurchaseCount>();
                 foreach (var t in s.totems) if (t.count > 0 && Game.DB.Character(t.id) != null) list.Add(t);
-                var tg = Widgets.GridOf(content, new Vector2(300, 90), list.Count, 1500);
+                var tg = Widgets.GridOf(content, new Vector2(300, 90), list.Count, Inner);
                 foreach (var t in list)
                 {
                     var c = Game.DB.Character(t.id);
@@ -476,7 +486,7 @@ namespace Aetherweave
                 int ra = da != null ? da.rarity : 0, rb = db != null ? db.rarity : 0;
                 return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
             });
-            var grid = Widgets.GridOf(content, new Vector2(740, 170), list.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 170), list.Count, Inner);
             foreach (var w in list)
             {
                 var d = Weapons.Data(w);
@@ -510,7 +520,7 @@ namespace Aetherweave
             if (s.relics.Count == 0) return;
             var list = new List<RelicItem>(s.relics);
             list.Sort((a, b) => b.rarity.CompareTo(a.rarity));
-            var grid = Widgets.GridOf(content, new Vector2(740, 150), list.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 150), list.Count, Inner);
             foreach (var r in list)
             {
                 var x = r;
@@ -697,7 +707,7 @@ namespace Aetherweave
             }
             var h1 = UI.Text(content, "Records", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
-            var grid = Widgets.GridOf(content, new Vector2(740, 78), rows.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 78), rows.Count, Inner);
             foreach (var r in rows)
             {
                 var p = UI.Panel(grid, new Color32(33, 27, 23, 230));

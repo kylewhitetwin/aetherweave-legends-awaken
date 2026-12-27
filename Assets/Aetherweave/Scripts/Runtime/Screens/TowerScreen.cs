@@ -36,12 +36,12 @@ namespace Aetherweave
             // header
             var title = UI.Text(root, t.displayName, 54, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
-            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -16), new Vector2(1100, 66));
+            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(276, -16), new Vector2(Mathf.Min(1100f, GameRoot.Room(276 + 620)), 66));
             int cleared = TowerSys.Cleared(t);
             var sub = UI.Text(root, t.subtitle + "   ·   <b>" + cleared + " / " + t.floors.Count + "</b> floors cleared   ·   No stamina needed", 24, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
-            UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -84), new Vector2(1300, 34));
-            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 22);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-40, -24), new Vector2(170, 54));
+            UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(276, -90), new Vector2(1300, 34));
+            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 28);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -20), new Vector2(210, 100));   // top left (27 Dec): the currencies cover the right corner
 
             BuildColumn(cleared);
             BuildDetail(cleared);

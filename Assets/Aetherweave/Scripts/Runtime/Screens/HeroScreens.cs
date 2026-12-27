@@ -243,7 +243,7 @@ namespace Aetherweave
             var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
             UI.Size(info, -1, 30);
             // big cards, as many across as the screen is wide (wide phones fit more)
-            var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, Mathf.Max(1800f, ScreenFit.Width - 100f));
+            var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, GameRoot.Room(100));
             FastScroll.Add(content, HeroFilter.ScrollLabel(grid, list));   // the carved scrollbar (owner, 23 Dec)
             foreach (var c in list)
             {
@@ -529,14 +529,14 @@ namespace Aetherweave
             var tablet = UI.Panel(root, UI.PanelColor);
             tablet.raycastTarget = false;
             tablet.rectTransform.anchorMin = new Vector2(0, 0); tablet.rectTransform.anchorMax = new Vector2(1, 1);
-            tablet.rectTransform.offsetMin = new Vector2(680, 6); tablet.rectTransform.offsetMax = new Vector2(-30, -14 - GameRoot.PillClear);   // under the currency pill (Layout Beta)
+            tablet.rectTransform.offsetMin = new Vector2(680, 6); tablet.rectTransform.offsetMax = new Vector2(-30, -14 - GameRoot.PillClear);   // under the currency pill
             var right = UI.Node("Info", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30 - GameRoot.PillClear);
             UI.VLayout(right, 12);
             // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
             // the corner narrows on 16:9 screens; a long name shrinks to keep the element and class boxes on its row
-            float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side rail (Layout Beta) takes its width from the screen
+            float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side menu takes its width from the screen
             infoW = rightW;
             cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
             float headW = rightW - cornerW - 24f;
@@ -1911,7 +1911,7 @@ namespace Aetherweave
             owned.Sort(HeroFilter.Compare);
             float mw = phone ? 132 : 116, mh = phone ? 158 : 140;
             // as wide as the space really is (the left rail and the sun bar take their share), so no column runs off the edge
-            float avail = root.rect.width > 100f ? root.rect.width - 60f - 40f : ScreenFit.Width - 320f;
+            float avail = root.rect.width > 100f ? root.rect.width - 60f - 40f : GameRoot.Room(100);
             var grid = Widgets.GridOf(content, new Vector2(mw, mh), owned.Count, avail);
             FastScroll.Add(content, HeroFilter.ScrollLabel(grid, owned));
             foreach (var c in owned)

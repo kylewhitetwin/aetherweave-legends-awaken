@@ -1549,6 +1549,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     double x0=Math.Min(X[0],X[2]), x1=Math.Max(X[1],X[3]), y0=Math.Min(Y[2],Y[3]), y1=Math.Max(Y[0],Y[1]); Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,438,120)||over(W-612,0,W,120)||over(W/2-201,0,W/2+201,238)||over(W/2+217,125,W,253)||y0<0||y1>480) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
   Check(spots.Count==3&&clear,"Ruins: the three heads keep clear of the buttons, the turn order and the boss bar, at 1920 x 1080:"+where);
 }
+{ // the side menu (27 Dec: the only menu): every tile a thumb's size, and all of them on a 1080 screen
+  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+GameRoot.GearH+(GameRoot.Tiles+2)*GameRoot.TileGap;
+  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.GearH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" and the gear take "+tall+" of 1080");
+}
 { // the cities, the canal gardens, the flooded storerooms; and no fight left without its place (27 Dec)
   Func<string,int,StageChoice> C=(id,ch)=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=ch});
   // the fights that are meant to be in the temple courtyard; any other that lands there fell back by accident

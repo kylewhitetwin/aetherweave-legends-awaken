@@ -72,7 +72,7 @@ namespace Aetherweave
 
             var left = UI.Node("Left", root);
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
-            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -20 - GameRoot.PillClear);
             UI.VLayout(left, 14);
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
             UI.Size(art, -1, 800); // 16:9 at the usual width; the banner takes the height the buttons leave
@@ -229,7 +229,7 @@ namespace Aetherweave
         {
             var right = UI.Node("Banners", root);
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
-            right.sizeDelta = new Vector2(400, -60); right.anchoredPosition = new Vector2(-30, 0);
+            right.offsetMin = new Vector2(-430, 30); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // under the currencies
             UI.VLayout(right, 14);
             var title = UI.Text(right, "Summon", 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(title, -1, 60);
             if (Tutorial.BeginnerAvailable)
@@ -313,7 +313,7 @@ namespace Aetherweave
             if (wb == null) { var none = UI.Text(root, "No weapon banner is open. Add one in Aetherweave > Labs > Gacha Lab.", 30, UI.Mute, TextAnchor.MiddleCenter); UI.Fill(none.rectTransform); return; }
             var left = UI.Node("Left", root);
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
-            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -20 - GameRoot.PillClear);
             UI.VLayout(left, 14);
             var art = UI.Image(left, new Color32(24, 12, 10, 255), UI.Rounded, "Banner");
             UI.Size(art, -1, 800);
@@ -422,7 +422,7 @@ namespace Aetherweave
             var pick = Tutorial.Pick;
             var left = UI.Node("Left", root);
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
-            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -20 - GameRoot.PillClear);
             UI.VLayout(left, 14);
             // owner, 23 Dec: the First Light's own key art (Resources/Banners/first_light), else the picked hero / the game's key art
             var bannerArt = Resources.Load<Sprite>("Banners/first_light");

@@ -31,7 +31,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            var page = UI.Fill(UI.Node("Page", root), 36, 20, 36, 22);
+            var page = UI.Fill(UI.Node("Page", root), 36, 8 + GameRoot.PillClear, 36, 22);
             var events = Listed();
             var row = UI.Node("Events", page);
             UI.Fill(row, 0, 0, 0, RowH + HeadH + Gap);
@@ -247,7 +247,8 @@ namespace Aetherweave
         void BuildHeader()
         {
             var head = UI.Node("Header", root);
-            UI.Place(head, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -14), new Vector2(1860, 160));
+            head.anchorMin = new Vector2(0, 1); head.anchorMax = Vector2.one; head.pivot = new Vector2(0.5f, 1);
+            head.offsetMin = new Vector2(30, -250); head.offsetMax = new Vector2(-30, -14);
             var t = UI.Text(head, e.displayName, 58, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3);
             UI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(1100, 72));
@@ -257,15 +258,14 @@ namespace Aetherweave
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(-10, -112), new Vector2(160, 46));
             var chip = UI.Image(head, new Color(0, 0, 0, 0.55f), UI.Pill, "Currency");
             UI.Outline(chip, UI.Gold, 2);
-            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -6), new Vector2(360, 70));
+            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -GameRoot.PillClear), new Vector2(420, 84));
             var ic = UI.Image(chip.transform, Color.white, e.currencyIcon, "Icon");
             ic.preserveAspect = true;
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(58, 58));
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(70, 70));
             var ct = UI.Text(chip.transform, EventSys.Currency(e).ToString("N0") + " <size=20>" + e.currencyName + "s</size>", 32, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(ct.rectTransform, 74, 0, 22, 0);
+            UI.Fill(ct.rectTransform, 92, 0, 26, 0);
             UI.Hold(chip, () => ItemInfo.Show(ShopItemKind.EventCurrency, EventSys.Currency(e))); // hold: what it buys, where it comes from
-            var stam = UI.Button(head, "Stamina " + Account.Stamina + " / " + Account.MaxStamina + "  +", () => StaminaUI.ShowRefill(), BtnStyle.Dark, 22);
-            UI.Place(stam.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -86), new Vector2(360, 54));
+            // (27 Dec: no Stamina button here; the currencies above it show it, and tapping them refills it)
         }
 
         // ---------- story ----------
@@ -296,14 +296,14 @@ namespace Aetherweave
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);
             var hd = UI.Text(content, e.HasFights ? "Story missions  ·  battles give " + e.currencyName + "s every time you win" : "The story  ·  no stamina needed", 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(hd, -1, 34);
-            var grid = Widgets.GridCols(content, new Vector2(262, 200), normal.Count, 5, 10);
+            var grid = Widgets.GridCols(content, new Vector2(262, 200), normal.Count, Widgets.Across(262, 10, 480 + 60 + 24), 10);
             int battleNo = 0;
             for (int i = 0; i < normal.Count; i++) { if (normal[i].kind == EventMissionKind.Battle) battleNo++; MissionCard(grid, normal[i], battleNo); }
             if (trials.Count > 0)
             {
                 var th = UI.Text(content, "Trials  ·  hard bosses with one-time summon rewards", 24, new Color32(255, 150, 130, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Size(th, -1, 40);
-                var tg = Widgets.GridCols(content, new Vector2(446, 230), trials.Count, 3, 10);
+                var tg = Widgets.GridCols(content, new Vector2(446, 230), trials.Count, Widgets.Across(446, 10, 480 + 60 + 24), 10);
                 foreach (var m in trials) TrialCard(tg, m);
             }
         }
@@ -545,7 +545,7 @@ namespace Aetherweave
             UI.Size(hd, -1, 40);
             var list = new List<ShopItem>();
             foreach (var i in e.store) if (i != null && i.enabled) list.Add(i);
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1840);
+            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, GameRoot.Room(60 + 24));
             int have = EventSys.Currency(e);
             foreach (var item in list)
             {

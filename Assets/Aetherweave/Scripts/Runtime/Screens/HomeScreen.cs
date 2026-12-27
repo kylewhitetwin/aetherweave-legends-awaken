@@ -283,7 +283,7 @@ namespace Aetherweave
             var area = UI.Node("Companion", root);
             // everything left of the banner card (620 wide + margins), clear of the icon column on the left
             area.anchorMin = new Vector2(0, 0); area.anchorMax = new Vector2(1, 1);
-            area.offsetMin = new Vector2(150, 0); area.offsetMax = new Vector2(-690, 0);
+            area.offsetMin = new Vector2(HomeBanner.HasArt ? 30 : 150, 0);   // the icon column on the left is only there without the banner art area.offsetMax = new Vector2(-690, 0);
 
             var glow = UI.Image(area, ElementInfo.Color(c.element) * new Color(1, 1, 1, 0.45f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(900, 900));
@@ -416,7 +416,7 @@ namespace Aetherweave
         static GameDatabase db() { return Game.DB; }
 
         /// <summary>
-        /// The right side of Home: one large card for the featured banner (the rest of the game is in the top bar,
+        /// The right side of Home: one large card for the featured banner (the rest of the game is in the side menu,
         /// and the daily supply now comes with the login reward).
         /// </summary>
         const float CardH = 614f;   // a thumb-tall Summon button, clear of the knob on the bottom edge (Kyle, 27 Dec)
@@ -1237,6 +1237,8 @@ namespace Aetherweave
                 b.anchoredPosition = new Vector2(0, -topPad);
                 b.localScale = Vector3.one;
                 HomeBanner.Charm(b, charm, labelH);
+                // left of the middle the waiting dot sits on the charm's left shoulder: on the right one the knob covered Mail's (Kyle, 27 Dec)
+                if (x < 0f) foreach (Transform ch in b) if (ch.name == "GemDot") { var dr = (RectTransform)ch; dr.anchoredPosition = new Vector2(-dr.anchoredPosition.x, dr.anchoredPosition.y); }
                 st.item = b;
                 st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
                 st.seed = i * 1.9f + UnityEngine.Random.value * 0.6f;   // each banner on its own timing

@@ -16,7 +16,7 @@ namespace Aetherweave
             var bal = UI.Text(content, "Beyond Threads: <b>" + BeyondShop.Threads + "</b>", 30, ThreadColor, TextAnchor.MiddleLeft, true);
             UI.Size(bal, -1, 46);
             OriginsMap(content);
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), BeyondShop.Items.Length, 1370);
+            var grid = Widgets.GridOf(content, new Vector2(330, 430), BeyondShop.Items.Length, GameRoot.Room(530 + 24));
             grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
             foreach (var it in BeyondShop.Items) BeyondCard(grid, it);
         }
