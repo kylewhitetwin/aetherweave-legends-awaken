@@ -2,7 +2,7 @@
 
 Native weapons only: these icons show Old World steel, iron, books or playing cards, and the people of Tonatitlan have none of those. Heroes from elsewhere keep their Old World weapons. So do Xook, Kanek and Pizo: they work with ships and trade, and have steel and iron from it. Only the icons below change.
 
-**Status:** 1 to 8 are delivered and in the game (27 Dec), thank you! 9, 10 and 11 (Elden, Mapach, Tlachi) are in too. **Still to do:** 12 (Tavi) and 13 (Tzayul).
+**Status:** 1 to 8 are delivered and in the game (27 Dec), thank you! 9 to 13 are in too. **All done.**
 
 ## Rules for every icon
 
