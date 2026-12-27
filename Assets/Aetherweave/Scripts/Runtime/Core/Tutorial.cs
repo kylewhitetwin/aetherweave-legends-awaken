@@ -32,7 +32,7 @@ namespace Aetherweave
             new Rule { feature = Feature.Farm, stage = "1-3", name = "Chinampa Fields", scene = "tut_farm", icon = "ui_farm", desc = "Grow crops with your heroes and cook dishes that level them." },   // the Home button (owner, 22 Dec)
             new Rule { feature = Feature.Login, stage = "1-2", name = "Daily login", icon = "login", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Hearth", icon = "nav_heroes", scene = "tut_camp", desc = "Visit your heroes at the Hearth (Heroes > Hearth) to raise their bond." },
-            new Rule { feature = Feature.Events, stage = "1-9", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: stories with missions, a store and a mini-game." },
+            new Rule { feature = Feature.Events, stage = "1-9", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The dawn feast is coming. Under Events: its own story, fights with goals to reach, a store and a game." },
             new Rule { feature = Feature.Ascend, stage = "1-5", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
             new Rule { feature = Feature.Towers, stage = "1-16", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower under Events. Every fifth floor pays well." },
             new Rule { feature = Feature.Prism, stage = "3-3", name = "Prism Spire", icon = "nav_events", scene = "tut_prism", desc = "A tower where each floor allows only one element." },

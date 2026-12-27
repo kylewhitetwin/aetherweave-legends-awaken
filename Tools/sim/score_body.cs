@@ -65,6 +65,18 @@ if(mode=="events"){
  int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; int ch; if(st.waves.Count==0 || int.TryParse(CAMPN[i].Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue; int L=Math.Min(cfg.maxLevel,st.level+1); var line="E\t"+CAMPN[i]+"\t"+(HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;
   for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,0.2f,2,1,3,4),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); }
 }
+// goals: for each event fight, per everyday team that fits the goal's rule about who comes: wins, wins with nobody knocked out, and the special goal among wins (EventGoals)
+if(mode=="goals"){ // a player who goes for the Snatchers first whenever he can reach one
+ Func<StageData,List<HeroEntry>,int,BattleEngine> Hunt=(st,tm,seed)=>{ var or=new List<int>(); for(int q=0;q<tm.Count;q++) or.Add(q); or.Sort((x,y)=>{ int dd=Game.RowPreference(tm[x].character.Class).CompareTo(Game.RowPreference(tm[y].character.Class)); return dd!=0?dd:x.CompareTo(y); }); for(int q=0;q<or.Count;q++) tm[or[q]].slot=q;
+  var b=new BattleEngine(st,tm,cfg,seed,BattleEngine.SimFormation); b.NextWave(); while(!b.over&&b.totalTurns<LONG){ var sp=b.Advance(); if(sp==BattleStep.WaveCleared){ b.NextWave(); continue; } if(sp==BattleStep.Victory||sp==BattleStep.Defeat) break; var u=b.current;
+   if(sp==BattleStep.HeroTurn){ BattleUnit t; var kk=b.AutoAction(u,out t); if(BattleEngine.SingleTarget(u,kk)){ var s1=b.LegalTargets(u,kk).Find(x=>x.enemy.trait==MonsterTrait.Snatch); if(s1!=null) t=s1; } b.HeroAct(u,kk,t); } else b.EnemyAct(u); b.EndTurn(u); } return b; };
+ for(int i=0;i<CAMP.Count;i++){ var id=CAMPN[i]; if(!GOALS.ContainsKey(id)||i%parts!=part) continue; var st=CAMP[i]; var g=GOALS[id]; int L=Math.Min(cfg.maxLevel,st.level+1); var line="G\t"+id+"\t"+g;
+  for(int t=0;t<5;t++){ var ids=new List<string>(TEAMS[t]); if(g=="heroes:4") ids.RemoveAt(4); if(g=="hero:tezca"){ int at=ids.FindIndex(x=>CH[x].Class==Role.Support||CH[x].Class==Role.Healer); ids[at<0?4:at]="tezca"; }
+   var tm=ids.ConvertAll(x=>CH[x]); if(EventGoals.TeamFits(g,tm)==false&&g.StartsWith("without:")){ var ro=E<Role>(g.Substring(8)); for(int q=0;q<5;q++) if(CH[ids[q]].Class==ro){ foreach(var sp in new[]{"griff","kesh","bram","tavi","corin","renzo"}) if(!ids.Contains(sp)&&CH[sp].Class!=ro){ ids[q]=sp; break; } } }
+   int won=0,clean=0,met=0; for(int k=0;k<RUNS;k++){ var b=Hunt(st,Squad(ids.ToArray(),L,0.2f,2,1,3,4),700+k); if(!b.won) continue; won++; if(b.heroes.TrueForAll(h=>!h.dead)) clean++; if(EventGoals.Met(g,b)) met++; }
+   line+="\t"+TEAMN[t]+"="+(100*won/RUNS)+","+(100*clean/RUNS)+","+(100*met/RUNS); }
+  Console.WriteLine(line); }
+}
 // stars: for the boss fights and duels, how many of the won fights ended by round 6, 7 ... 20 (the third star's limit), and how many had nobody knocked out.
 // everyday = the five everyday teams at the path's build; ahead = the same teams 5 levels up. One row each.
 if(mode=="stars"){

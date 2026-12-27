@@ -68,11 +68,48 @@ namespace Aetherweave.EditorTools
             p.background = Pick("Background", p.background, bgs, bgs);
             p.trialBackground = Pick("Last trial and ending background", p.trialBackground, bgs, bgs);
 
+            p.small = EditorGUILayout.ToggleLeft("A small event: two scenes and a mini-game, no fights and no store", p.small);
+            if (!p.small) BattlesGUI(db, p, bgs, heroes);
+            else EditorGUILayout.LabelField("Only the opening and the ending scene are used.", LabUtil.Wrap);
+
+            showScenes = EditorGUILayout.ToggleLeft("Story: what happens in each scene", showScenes);
+            if (showScenes)
+            {
+                string[] when = { "Opening", "After battle 4", "After battle 8", "Before the trials", "Ending" };
+                for (int i = 0; i < 5; i++)
+                {
+                    p.sceneTitles[i] = EditorGUILayout.TextField(when[i] + ": title", p.sceneTitles[i]);
+                    if (p.scripts[i] != null) { EditorGUILayout.LabelField("     dialogue", "Written and approved, " + p.scripts[i].Length + " lines. Change it in the Story Lab once the event is made.", LabUtil.Wrap); continue; }
+                    p.sceneBeats[i] = EditorGUILayout.TextField("     what happens", p.sceneBeats[i]);
+                }
+                EditorGUILayout.LabelField("The scenes are made as drafts that play your notes, so you can test the event before the dialogue is written.", LabUtil.Wrap);
+            }
+            if (!p.small) showNames = EditorGUILayout.ToggleLeft("Names of the battles and trials", showNames);
+            if (showNames && !p.small)
+            {
+                for (int i = 0; i < 12; i++) p.battles[i] = EditorGUILayout.TextField("Battle " + (i + 1), p.battles[i]);
+                for (int i = 0; i < 3; i++) p.trials[i] = EditorGUILayout.TextField("Trial " + (i + 1), p.trials[i]);
+            }
+
+            GUILayout.Space(8);
+            string why = EventPlan.Problem(p, id => db.events.Exists(e => e != null && e.id == id), id => db.enemies.Exists(e => e != null && e.id == id));
+            if (why != null) EditorGUILayout.HelpBox(why, MessageType.Warning);
+            EditorGUI.BeginDisabledGroup(why != null || Application.isPlaying);
+            bool make = GUILayout.Button(Application.isPlaying ? "Stop the game first" : "Make the event", GUILayout.Height(34));
+            EditorGUI.EndDisabledGroup();
+            if (!make) return null;
+            var made = Create(db, p);
+            if (made != null) { plan = null; idea = 0; idTyped = false; view = 1; }
+            return null;
+        }
+
+        static void BattlesGUI(GameDatabase db, EventPlan.Plan p, List<string> bgs, List<CharacterData> heroes)
+        {
             LabUtil.Header("Battles");
             p.firstLevel = EditorGUILayout.IntSlider("First battle's level", p.firstLevel, 1, 60);
             p.lastLevel = EditorGUILayout.IntSlider("Last battle's level", p.lastLevel, 1, 80);
             p.finalTrial = EditorGUILayout.IntSlider("Last trial's level", p.finalTrial, 12, 99);
-            EditorGUILayout.LabelField("Dawnfeather is 5, 27 and 47. A second event can start a little higher.", LabUtil.Wrap);
+            EditorGUILayout.LabelField("Dawnfeather is 5, 20 and 45. A second event can start a little higher.", LabUtil.Wrap);
             EditorGUILayout.LabelField("Monsters (weaker ones come first)");
             var mon = db.enemies.FindAll(x => x != null && !x.isBoss); mon.Sort((a, b) => a.tier.CompareTo(b.tier));
             for (int i = 0; i < mon.Count; i += 3)
@@ -109,36 +146,6 @@ namespace Aetherweave.EditorTools
                 EditorGUILayout.EndHorizontal();
             }
             if (drop != null) p.moreCostumes.Remove(drop);
-
-            showScenes = EditorGUILayout.ToggleLeft("Story: what happens in each scene", showScenes);
-            if (showScenes)
-            {
-                string[] when = { "Opening", "After battle 4", "After battle 8", "Before the trials", "Ending" };
-                for (int i = 0; i < 5; i++)
-                {
-                    p.sceneTitles[i] = EditorGUILayout.TextField(when[i] + ": title", p.sceneTitles[i]);
-                    if (p.scripts[i] != null) { EditorGUILayout.LabelField("     dialogue", "Written and approved, " + p.scripts[i].Length + " lines. Change it in the Story Lab once the event is made.", LabUtil.Wrap); continue; }
-                    p.sceneBeats[i] = EditorGUILayout.TextField("     what happens", p.sceneBeats[i]);
-                }
-                EditorGUILayout.LabelField("The scenes are made as drafts that play your notes, so you can test the event before the dialogue is written.", LabUtil.Wrap);
-            }
-            showNames = EditorGUILayout.ToggleLeft("Names of the battles and trials", showNames);
-            if (showNames)
-            {
-                for (int i = 0; i < 12; i++) p.battles[i] = EditorGUILayout.TextField("Battle " + (i + 1), p.battles[i]);
-                for (int i = 0; i < 3; i++) p.trials[i] = EditorGUILayout.TextField("Trial " + (i + 1), p.trials[i]);
-            }
-
-            GUILayout.Space(8);
-            string why = EventPlan.Problem(p, id => db.events.Exists(e => e != null && e.id == id), id => db.enemies.Exists(e => e != null && e.id == id));
-            if (why != null) EditorGUILayout.HelpBox(why, MessageType.Warning);
-            EditorGUI.BeginDisabledGroup(why != null || Application.isPlaying);
-            bool make = GUILayout.Button(Application.isPlaying ? "Stop the game first" : "Make the event", GUILayout.Height(34));
-            EditorGUI.EndDisabledGroup();
-            if (!make) return null;
-            var made = Create(db, p);
-            if (made != null) { plan = null; idea = 0; idTyped = false; view = 1; }
-            return null;
         }
 
         static string Pick(string label, string value, List<string> keys, List<string> names)
@@ -207,6 +214,7 @@ namespace Aetherweave.EditorTools
             LabUtil.Header("Rewards and stamina");
             var r = EventPlan.Add(x); string cur = x.currencyName + "s";
             Line("Clearing everything once", r.clearStamina + " stamina, " + r.clearCurrency.ToString("N0") + " " + cur + ", " + r.clearTickets + " tickets" + (r.clearGems > 0 ? ", " + r.clearGems + " gems" : ""));
+            if (r.goalCurrency > 0) Line("All the goals, once", r.goalCurrency.ToString("N0") + " " + cur);
             Line("Everything limited in the store", r.storeCost.ToString("N0") + " " + cur);
             Line("Best mission to repeat", r.bestMission + " (" + r.bestRate.ToString("0.0") + " per stamina)");
             float perDay = db.staminaRegenMinutes > 0 ? 1440f / db.staminaRegenMinutes : 0;
@@ -251,6 +259,8 @@ namespace Aetherweave.EditorTools
                         EditorUtility.DisplayProgressBar("Testing " + x.displayName, a[i].displayName, i / (float)a.Count);
                         int n = EventPlan.LevelNeeded(a[i].stage, db.Character, db.battle), d = i < b.Count ? EventPlan.LevelNeeded(b[i].stage, db.Character, db.battle) : 0;
                         string note = n == 0 ? "can't be tested" : n > db.battle.maxLevel + 5 ? "TOO HARD: lower its level or swap enemies" : d > 0 && n > d + 8 ? "much harder than Dawnfeather's" : "";
+                        var tr = EventPlan.Try(a[i], db.Character, db.battle);
+                        if (tr != null) note = "at level " + Mathf.Min(db.battle.maxLevel, a[i].stage.level + 1) + ": wins " + tr[0] + "% in " + tr[3] + " rounds, nobody down " + tr[1] + "%" + (EventGoals.Has(a[i]) ? ", \"" + EventGoals.Text(a[i].goal) + "\" " + tr[2] + "%" : "") + (note != "" ? "   " + note : "");
                         levels.Add(new[] { a[i].displayName, n > 60 ? "over 60" : n.ToString(), d == 0 ? "" : d > 60 ? "over 60" : d.ToString(), note });
                     }
                 }

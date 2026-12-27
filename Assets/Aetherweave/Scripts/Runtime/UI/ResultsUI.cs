@@ -36,7 +36,7 @@ namespace Aetherweave
         }
 
         public static RectTransform Show(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
-            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1, string[] starLabels = null, string stageTag = null)
+            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1, string[] starLabels = null, string stageTag = null, bool[] lit = null)
         {
             var screen = UI.Node("Results", parent);
             UI.Fill(screen);
@@ -119,13 +119,13 @@ namespace Aetherweave
                 // owner, 20 Dec: each star has its condition under it, at a size you can read on a phone; a missed one is dimmed
                 bool labelled = starLabels != null && starLabels.Length >= 3;
                 var row = UI.Node("Stars", layer);
-                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -282), new Vector2(labelled ? 660 : 300, labelled ? 104 : 70));
+                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -282), new Vector2(labelled ? 960 : 300, labelled ? 104 : 70));
                 UI.HLayout(row, labelled ? 0 : 10, 0, TextAnchor.UpperCenter);
                 for (int i = 0; i < 3; i++)
                 {
-                    bool on = i < stars;
+                    bool on = lit != null ? i < lit.Length && lit[i] : i < stars;   // an event's goals: each star is its own goal
                     var col = UI.Node("Star" + i, row);
-                    UI.Size(col, labelled ? 220 : (i == 1 ? 70 : 58), labelled ? 104 : 70);
+                    UI.Size(col, labelled ? 320 : (i == 1 ? 70 : 58), labelled ? 104 : 70);
                     var spr = on ? (UI.ResultStarOn != null ? UI.ResultStarOn : UI.StarFilled) : (UI.ResultStarOff != null ? UI.ResultStarOff : UI.StarEmpty);
                     var st2 = UI.Image(col, spr != null ? Color.white : (on ? UI.Gold : new Color(1, 1, 1, 0.25f)), spr != null ? spr : UI.Star, "Star");
                     st2.preserveAspect = true;
@@ -134,7 +134,7 @@ namespace Aetherweave
                     if (labelled)
                     {
                         var lab = UI.Text(col, starLabels[i], 26, on ? UI.Parchment : new Color(0.55f, 0.48f, 0.42f, 1f), TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                        UI.Place(lab.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(220, 32));
+                        UI.Place(lab.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(310, 32));
                         lab.resizeTextForBestFit = true; lab.resizeTextMinSize = 20; lab.resizeTextMaxSize = 26;
                         UI.Shadow(lab, 2);
                     }

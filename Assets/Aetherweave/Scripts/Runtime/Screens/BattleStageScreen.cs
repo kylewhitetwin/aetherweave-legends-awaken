@@ -452,6 +452,7 @@ namespace Aetherweave
             { "moth_acolyte", EnemyKind.Caster },
             { "glassfang_viper", EnemyKind.Beast }, { "ahuizotl", EnemyKind.Beast }, { "cragroller", EnemyKind.Heavy },
             { "stone_guardian", EnemyKind.Heavy }, { "weeping_mask", EnemyKind.Flyer },
+            { "ev_plume_snatcher", EnemyKind.Beast }, { "ev_plume_king", EnemyKind.Heavy }, { "ev_ehe_big", EnemyKind.Flyer }, { "ev_plumed_storm", EnemyKind.Flyer },
         };
 
         /// <summary>Size on the stage (bosses are 1.45 regardless): small creatures a bit smaller, big ones bigger.</summary>
@@ -460,6 +461,7 @@ namespace Aetherweave
             { "mossling", 0.85f }, { "cinderbat", 0.85f }, { "gloommoth", 0.9f },
             { "thornboar", 1.15f }, { "sungolem", 1.2f }, { "silk_sentinel", 1.2f }, { "stormdrake", 1.2f }, { "ev_golem", 1.25f },
             { "cragroller", 1.2f }, { "stone_guardian", 1.25f }, { "ahuizotl", 1.1f }, { "weeping_mask", 0.85f },
+            { "ev_plume_snatcher", 0.72f },
         };
 
         static string BaseId(EnemyData e) { return e == null ? "" : e.portrait != null && !Kinds.ContainsKey(e.id) && !Sizes.ContainsKey(e.id) ? e.portrait.name : e.id; }
@@ -534,11 +536,15 @@ namespace Aetherweave
             { "thornboar", "raider_boar" }, { "direwolf", "raider_warhound" }, { "gloommoth", "moth_acolyte" },
             { "sungolem", "silk_sentinel" }, { "ev_golem", "silk_sentinel" }, { "ev_quetzal", "stormdrake" },
             { "ev_shadowtezca", "tezca" }, { "ev_ghostcaptain", "raider_captain" },
+            // the festival's, until their own pictures are in
+            { "ev_plume_snatcher", "raider_badger" }, { "ev_plume_king", "raider_badger" }, { "ev_ehe_big", "stormdrake" }, { "ev_plumed_storm", "stormdrake" },
         };
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Color> BorrowTint = new Dictionary<string, Color>
         {
             { "ev_golem", new Color(0.62f, 1f, 0.72f) }, { "ev_quetzal", new Color(1f, 0.9f, 0.55f) },
             { "ev_shadowtezca", new Color(0.42f, 0.32f, 0.6f) }, { "ev_ghostcaptain", new Color(0.72f, 0.9f, 1f, 1f) },
+            { "ev_plume_snatcher", new Color(1f, 0.8f, 0.55f) }, { "ev_plume_king", new Color(1f, 0.86f, 0.4f) },
+            { "ev_ehe_big", new Color(0.6f, 1f, 0.95f) }, { "ev_plumed_storm", new Color(0.62f, 1f, 0.6f) },
         };
 
         static ChibiSet Borrowed(EnemyData e, out bool mirror, out Color tint)
@@ -1117,6 +1123,15 @@ namespace Aetherweave
 
                     case BattleEventType.Death:
                         if (tf == null) break;
+                        if (tf.u.fled)
+                        {
+                            // a Snatcher runs for it, off his own side of the stage, bundle and all
+                            Banner("Got away!", new Color32(255, 190, 120, 255));
+                            Go(tf, tf.pos + Right * 9f, LeapKind.Dash, false);
+                            GameRoot.I.StartCoroutine(FadeOut(tf));
+                            yield return Travel(tf);
+                            break;
+                        }
                         if (tf.actor != null) tf.actor.Play("downed");
                         if (tf.u.isHero) VoiceLines.KO(tf.u.hero);
                         if (!tf.u.isHero)
@@ -1133,8 +1148,10 @@ namespace Aetherweave
                     case BattleEventType.Revive:
                         if (tf == null) break;
                         tf.fade = 1f;
+                        if (tf.shadow != null) tf.shadow.gameObject.SetActive(true);
+                        if (!tf.u.isHero) { tf.pos = tf.home; tf.away = false; }
                         if (tf.actor != null) tf.actor.Play("revive");
-                        fx.Number(Head(tf), "Revived", UI.Green, false);
+                        fx.Number(Head(tf), tf.u.isHero ? "Revived" : "Back again", UI.Green, false);
                         yield return Wait(0.4f);
                         break;
                 }
@@ -1154,6 +1171,27 @@ namespace Aetherweave
             {
                 foreach (var f in figs) if (f.move != null && f != last) GameRoot.I.StartCoroutine(Travel(f));
                 yield return Travel(last);
+            }
+            // a Snatcher hid: he scampers to his new place behind the others, and the rows close up
+            if (events.Exists(x => x.type == BattleEventType.Trait && x.text == "Hides") || events.Exists(x => x.type == BattleEventType.Revive && x.target != null && !x.target.isHero))
+            {
+                var was = new Dictionary<Fig, Vector3>();
+                foreach (var f in figs) if (!f.u.isHero && !f.u.dead) was[f] = f.pos;
+                Relayout();
+                Fig moved = null;
+                foreach (var f in figs)
+                {
+                    Vector3 p;
+                    if (!was.TryGetValue(f, out p) || (f.home - p).sqrMagnitude < 0.01f) continue;
+                    f.pos = p;
+                    Go(f, f.home, LeapKind.Hop, true);
+                    moved = f;
+                }
+                if (moved != null)
+                {
+                    foreach (var f in figs) if (f.move != null && f != moved) GameRoot.I.StartCoroutine(Travel(f));
+                    yield return Travel(moved);
+                }
             }
         }
 

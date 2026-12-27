@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -208,7 +209,7 @@ namespace Aetherweave.EditorTools
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.HelpBox("The first active event is shown in the Events tab and in the Shop's Event Store button.", MessageType.None);
-            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "needStage", "featuredHero", "background", "music", "currencyName", "currencyIcon" })
+            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "needStage", "featuredHero", "talk", "background", "music", "currencyName", "currencyIcon" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             LabUtil.Preview(ev.background, 200, Color.white);
             GUILayout.Space(6);
@@ -267,7 +268,7 @@ namespace Aetherweave.EditorTools
                 while (!SerializedProperty.EqualContents(it, end))
                 {
                     bool story = m.kind == EventMissionKind.Story;
-                    bool skip = (story && (it.name == "stage" || it.name == "staminaCost" || it.name == "currencyReward" || it.name == "firstClearTickets" || it.name == "firstClearGems")) || (!story && it.name == "scene");
+                    bool skip = (story && (it.name == "stage" || it.name == "staminaCost" || it.name == "currencyReward" || it.name == "firstClearTickets" || it.name == "firstClearGems" || it.name == "canSkip" || it.name == "goalReward")) || it.name == "goal" || (!story && it.name == "scene");
                     if (!skip) EditorGUILayout.PropertyField(it, true);
                     if (!it.NextVisible(false)) break;
                 }
@@ -277,7 +278,8 @@ namespace Aetherweave.EditorTools
                     {
                         if (GUILayout.Button("Create a battle stage for this mission", GUILayout.Height(28))) { so.ApplyModifiedProperties(); CreateStage(m); }
                     }
-                    else StageGUI(m);
+                    GoalGUI(el, m);
+                    if (m.stage != null) StageGUI(m);
                 }
                 else if (m.scene != null && GUILayout.Button("Open in Story Lab", GUILayout.Width(180))) StoryLab.Open(m.scene);
                 if (GUILayout.Button("Play this mission (test, no stamina)", GUILayout.Height(26))) { so.ApplyModifiedProperties(); LabUtil.PlayMission(ev, m); }
@@ -313,12 +315,59 @@ namespace Aetherweave.EditorTools
             so.Update();
         }
 
+        [NoAutoStaticsCleanup] static readonly string[] GoalNames = { "No goals", "Bring an element", "Bring a hero", "Win without a class", "This many heroes or fewer", "This many elements", "Catch Snatchers", "Use Skills", "Ultimates in one round", "Win within rounds", "Everyone above % health" };
+
+        /// <summary>The fight's special goal, picked from menus and written as the short rule EventGoals reads.</summary>
+        void GoalGUI(SerializedProperty mission, EventMission m)
+        {
+            LabUtil.Header("Goals");
+            EditorGUILayout.LabelField("Three for each fight: win, nobody knocked out, and this one.", LabUtil.Wrap);
+            var p = mission.FindPropertyRelative("goal");
+            string now = p.stringValue ?? ""; int cut = now.IndexOf(':');
+            string kind = cut > 0 ? now.Substring(0, cut) : "", arg = cut > 0 ? now.Substring(cut + 1) : "";
+            int was = System.Array.IndexOf(EventGoals.Kinds, kind) + 1, at = EditorGUILayout.Popup("Special goal", was, GoalNames);
+            if (at != was) { kind = at == 0 ? "" : EventGoals.Kinds[at - 1]; arg = kind == "element" ? Element.Ember.ToString().ToLowerInvariant() : kind == "hero" ? (ev.featuredHero != null ? ev.featuredHero.id : "tezca") : kind == "without" ? Role.Healer.ToString() : kind == "catch" ? "1" : kind == "health" ? "50" : kind == "rounds" ? "10" : kind == "heroes" ? "4" : "3"; }
+            if (kind == "element") { Element e; System.Enum.TryParse(arg, true, out e); arg = ((Element)EditorGUILayout.EnumPopup("Element", e)).ToString().ToLowerInvariant(); }
+            else if (kind == "without") { Role r; System.Enum.TryParse(arg, true, out r); arg = ((Role)EditorGUILayout.EnumPopup("Class", r)).ToString(); }
+            else if (kind != "") arg = EditorGUILayout.TextField(kind == "hero" ? "Hero (id)" : kind == "catch" ? "How many (or: all)" : "Number", arg);
+            string next = kind == "" ? "" : kind + ":" + arg;
+            if (next != now) p.stringValue = next;
+            if (next == "") return;
+            string wrong = EventGoals.Problem(next, id => db.Character(id) != null);
+            if (wrong != null) EditorGUILayout.HelpBox(wrong, MessageType.Warning);
+            else EditorGUILayout.LabelField("Players read", EventGoals.Text(next, id => db.Character(id).ShortName));
+            EditorGUILayout.PropertyField(mission.FindPropertyRelative("goalReward"));
+        }
+
+        /// <summary>Where the fight happens on the battle stage: menus instead of a typed rule.</summary>
+        void PlaceGUI(SerializedObject stage)
+        {
+            var p = stage.FindProperty("battlePlace");
+            StageChoice c; bool ok = BattleStagePlaces.Parse(p.stringValue, out c);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("Battle place", GUILayout.Width(120));
+            c.kind = (StageKind)EditorGUILayout.EnumPopup(c.kind); c.hour = (StageHour)EditorGUILayout.EnumPopup(c.hour); c.mood = (StageMood)EditorGUILayout.EnumPopup(c.mood);
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("Dressing", GUILayout.Width(120));
+            foreach (StageDress d in System.Enum.GetValues(typeof(StageDress)))
+            {
+                if (d == StageDress.None) continue;
+                bool on = (c.dress & d) != 0;
+                if (EditorGUILayout.ToggleLeft(d.ToString(), on, GUILayout.Width(80)) != on) c.dress ^= d;
+            }
+            EditorGUILayout.EndHorizontal();
+            string next = BattleStagePlaces.Words(c);
+            if (next != p.stringValue && (ok || next != BattleStagePlaces.Words(new StageChoice(StageKind.Courtyard, StageHour.Day)))) p.stringValue = next;
+        }
+
         void StageGUI(EventMission m)
         {
             LabUtil.Header("Battle");
             var sso = new SerializedObject(m.stage);
             sso.Update();
-            foreach (var n in new[] { "level", "isBoss", "background", "waves", "introScene", "outroScene" })
+            PlaceGUI(sso);
+            foreach (var n in new[] { "level", "enemyPower", "enemyAttack", "isBoss", "background", "waves", "introScene", "outroScene" })
             {
                 var p = sso.FindProperty(n);
                 if (p != null) EditorGUILayout.PropertyField(p, true);
@@ -394,8 +443,8 @@ namespace Aetherweave.EditorTools
         void MiniGUI()
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            EditorGUILayout.HelpBox("Feather Catch: the featured hero catches falling currency feathers (+1) and rainbow feathers (+3) and dodges thorn seeds (−3). Reaching each score gives its reward once.", MessageType.None);
-            foreach (var n in new[] { "miniGameName", "miniGameSeconds", "spawnRate", "fallSpeed", "thornChance", "rainbowChance", "miniGameRewards" })
+            EditorGUILayout.HelpBox("Feather Catch, full screen: feathers +1, long feathers +3, wasps -3, a caught Snatcher +5, the golden feather +10. Six in a row bring the drums (every 4th feather counts double), twelve bring Ehe. Reaching each score gives its reward once. A small event can have no mini-game: pick None.", MessageType.Info);
+            foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "spawnRate", "fallSpeed", "thornChance", "rainbowChance", "miniGameRewards" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             float avg = (ev.spawnRate.x + ev.spawnRate.y) / 2f * ev.miniGameSeconds;
             float good = avg * (1 - ev.thornChance - ev.rainbowChance) + avg * ev.rainbowChance * 3;

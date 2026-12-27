@@ -50,6 +50,9 @@ def scene(sid, title, bg, script):
                 lines.append({"kind": "Narrate", "speaker": "", "text": it[1], "choices": []})
             elif k == "S":
                 say(it[1], it[2], it[3])
+            elif k == "X":   # somebody leaves the stage
+                hero, name = who(it[1]); on.pop(it[1], None)
+                lines.append(dict({"kind": "Stage", "speaker": hero, "text": "", "exit": "fade", "choices": []}, **({"name": name} if name else {})))
             elif k == "BG":
                 lines.append({"kind": "Background", "speaker": "", "text": "", "bg": it[1], "choices": []}); on.clear()
             elif k == "C":

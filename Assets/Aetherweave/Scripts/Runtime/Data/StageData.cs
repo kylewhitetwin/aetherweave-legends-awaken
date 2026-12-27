@@ -17,6 +17,8 @@ namespace Aetherweave
         [Tooltip("Scales every enemy's ATK in this stage: how dangerous it is.")]
         public float enemyAttack = 1f;
         public bool isBoss;
+        [Tooltip("An event fight's battle stage: place, hour, air and dressing, like City Dusk Clear+Festival (the Event Lab has menus for it). Empty: the temple courtyard by day. Campaign fights use the table in BattleStagePlaces.")]
+        public string battlePlace = "";
         [Tooltip("Where the stage happens on the war room map (25 Dec): empty or \"city\" = its chapter's own city; \"road\" = on the road into its chapter; \"sea\" = on the voyage into its chapter; \"home\" = back in Tonatitlan.")]
         public string place = "";
         /// <summary>A boss stands in one of its waves.</summary>

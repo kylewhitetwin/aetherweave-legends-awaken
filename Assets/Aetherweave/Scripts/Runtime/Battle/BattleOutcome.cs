@@ -206,7 +206,7 @@ namespace Aetherweave
         IEnumerator EndEvent()
         {
             Game.Save.battlesWon++;
-            var lines = EventSys.Win(ev, mission);
+            var lines = EventSys.Win(ev, mission, eng);
             int gold, xp;
             var levelled = new List<string>();
             var bonds = new List<string>();
@@ -231,7 +231,15 @@ namespace Aetherweave
                 : new ResultsUI.Btn("Event", Leave);
             ShowResults(true, StageLabel, Party(levelled, bonds), rewards, notes,
                 new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Again  (" + EventSys.Cost(mission) + ")", Retry), nextBtn,
-                mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
+                mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory",
+                EventGoals.Has(mission) ? 0 : -1, EventGoals.Has(mission) ? GoalLabels() : null, null, EventGoals.Has(mission) ? EventGoals.Check(mission, eng) : null);
+        }
+
+        string[] GoalLabels()
+        {
+            var l = new string[EventGoals.Count];
+            for (int i = 0; i < l.Length; i++) l[i] = EventGoals.Label(mission, i);
+            return l;
         }
 
         void EndTrial(bool won)
@@ -332,9 +340,9 @@ namespace Aetherweave
         }
 
         void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
-            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null)
+            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null, bool[] lit = null)
         {
-            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag);
+            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag, lit);
         }
     }
 }

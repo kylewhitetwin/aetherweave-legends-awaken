@@ -93,7 +93,7 @@ namespace Aetherweave
             // arm IV, the festival grounds: the store and the mini-game; the shrine on the pyramid's top
             // (three squares apart, so their labels have room)
             if (Event.store != null && Event.store.Count > 0) AddSpot(Spot.Store, "Store", 33, ref order);
-            AddSpot(Spot.Game, string.IsNullOrEmpty(Event.miniGameName) ? "Mini-game" : Event.miniGameName, 36, ref order);
+            if (Event.HasGame) AddSpot(Spot.Game, string.IsNullOrEmpty(Event.miniGameName) ? "Mini-game" : Event.miniGameName, 36, ref order);
             AddSpot(Spot.Shrine, "Festival Shrine", track.Count - 1, ref order);
             foreach (var t in tiles) { BuildTile(t); t.label = MakeLabel(t); }
             BuildChapterLabels(acts);

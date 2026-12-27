@@ -101,19 +101,7 @@ namespace Aetherweave
             StageKind.Ruins, StageKind.Mountains, StageKind.Jungle, StageKind.Courtyard, StageKind.Causeway,
         };
 
-        /// <summary>The festival's fights, by mission id.</summary>
-        [NoAutoStaticsCleanup] static readonly string[] EventTable =
-        {
-            "City Dusk Clear+Festival b01 b02 b03 b04",
-            "Courtyard Night Clear b05",
-            "Jungle Day Clear b06 b07",
-            "Jungle Dusk Clear b08",
-            "Courtyard Day Clear b09 b10 b11 b12",
-            "Courtyard Dusk Clear t1 t2",
-            "Courtyard Dawn Clear t3",
-        };
-
-        [AutoStaticsCleanup] static Dictionary<string, StageChoice> campaign, events;
+        [AutoStaticsCleanup] static Dictionary<string, StageChoice> campaign;
 
         static Dictionary<string, StageChoice> Read(string[] lines)
         {
@@ -128,6 +116,29 @@ namespace Aetherweave
             }
             return d;
         }
+        /// <summary>Reads "City Dusk Clear+Festival": place, hour, then the air and any dressing. False when a word isn't known.</summary>
+        public static bool Parse(string s, out StageChoice c)
+        {
+            c = new StageChoice(StageKind.Courtyard, StageHour.Day);
+            var w = (s ?? "").Trim().Split(' ');
+            if (w.Length != 3) return false;
+            StageKind k; StageHour h; StageMood m; StageDress d;
+            var air = w[2].Split('+');
+            if (!System.Enum.TryParse(w[0], out k) || !System.Enum.TryParse(w[1], out h) || !System.Enum.TryParse(air[0], out m)) return false;
+            var got = new StageChoice(k, h, m);
+            for (int i = 1; i < air.Length; i++) { if (!System.Enum.TryParse(air[i], out d)) return false; got.dress |= d; }
+            c = got;
+            return true;
+        }
+
+        /// <summary>The words Parse reads.</summary>
+        public static string Words(StageChoice c)
+        {
+            string s = c.kind + " " + c.hour + " " + c.mood;
+            foreach (StageDress d in System.Enum.GetValues(typeof(StageDress))) if (d != StageDress.None && (c.dress & d) != 0) s += "+" + d;
+            return s;
+        }
+
         static T Word<T>(string s) { return (T)System.Enum.Parse(typeof(T), s); }
 
         /// <summary>Whether the table names this campaign fight itself.</summary>
@@ -149,8 +160,7 @@ namespace Aetherweave
                     c.tint = FloorTint(stage);
                     return c;
                 case Mode.Event:
-                    if (events == null) events = Read(EventTable);
-                    return id.StartsWith("dawnfeather-") && events.TryGetValue(id.Substring("dawnfeather-".Length), out c) ? c : yard;
+                    return stage != null && Parse(stage.battlePlace, out c) ? c : yard;   // each event fight names its own (StageData.battlePlace)
             }
             if (stage == null) return yard;
             if (Named(id)) return campaign[id];

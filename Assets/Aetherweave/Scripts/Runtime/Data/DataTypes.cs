@@ -37,7 +37,9 @@ namespace Aetherweave
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage, Seal,
         // the campaign's eight new enemies (balance plan, step 4). Append only.
-        Marksman, Banner, Cover, Mend, Snare, Undertow, Rockslide, Vengeance }
+        Marksman, Banner, Cover, Mend, Snare, Undertow, Rockslide, Vengeance,
+        // the festival's (27 Dec): see BattleFestival.cs. Append only.
+        Snatch, Plumage, Sneeze }
     /// <summary>Battle rows. Melee single-target moves can only reach the enemy front row while it stands; ranged and magic reach anyone.</summary>
     public enum AttackReach { Melee, Ranged }
     /// <summary>How a move uses the enemy rows. Sweep: every enemy it picks comes from the front row. Pierce: the hit also

@@ -36,6 +36,14 @@ namespace Aetherweave
         public bool dead, isBoss, defending, enraged;
         /// <summary>A fallen Vengeance enemy whose comrades have already roared.</summary>
         public bool avenged;
+        /// <summary>The festival's enemies (BattleFestival.cs): feathers left on the Plume King, how often he has whistled;
+        /// a Snatcher with a feather in its paws, and one that got away (it counts as dead, but nobody beat it).</summary>
+        public int feathers, whistles;
+        /// <summary>The round it joined the fight (a Snatcher runs away some rounds later).</summary>
+        public int cameAt;
+        public bool hasFeather, fled;
+        /// <summary>He lost his last turn to a stun, so he can't be stunned again until he has had one.</summary>
+        public bool stunRest;
         /// <summary>Round-based enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
         public int furyStacks;
         /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
@@ -478,6 +486,7 @@ namespace Aetherweave
 
         public List<BattleEvent> NextWave()
         {
+            caughtBefore += CaughtHere();
             wave++;
             waveStartRound = round;
             enemies.Clear();
@@ -494,7 +503,8 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = false, enemy = e, name = e.displayName, element = e.element,
                     maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * cfg.EnemyAtk(lv) * pa),
-                    def = cfg.EnemyDef(lv) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss, backRow = e.backRow
+                    def = cfg.EnemyDef(lv) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss, backRow = e.backRow,
+                    cameAt = round, feathers = e.trait == MonsterTrait.Plumage ? PlumeCount : 0
                 });
             }
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
@@ -503,6 +513,11 @@ namespace Aetherweave
         public BattleStep Advance()
         {
             turnStart.Clear();
+            return Next();
+        }
+
+        BattleStep Next()
+        {
             if (Yielded) { over = true; won = true; return BattleStep.Victory; }
             if (Alive(heroes).Count == 0) { over = true; won = false; return BattleStep.Defeat; }
             if (Alive(enemies).Count == 0)
@@ -527,6 +542,7 @@ namespace Aetherweave
             current.defending = false; // a guard lasts until the defender's next turn
             current.counter = false; current.counterAll = false;
             if (current.regrowth.Count > 0) TickRegrowth(current, turnStart);
+            if (Stunned(current, turnStart)) { EndTurn(current); return Next(); }   // a sneeze cost him the turn
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -643,6 +659,7 @@ namespace Aetherweave
                 case ActionKind.Skill:
                     hitLog.Clear(); hitAll.Clear(); logging = true;
                     skillCaster = u;
+                    Tally(kind);
                     DoSkill(u, c.skill, target, ev);
                     logging = false;
                     if (c.skill.seal > 0f)
@@ -661,6 +678,7 @@ namespace Aetherweave
                     float dealtBefore = u.damageDealt;
                     PxBeforeUltimate(u, ev);
                     ultCaster = u;
+                    Tally(kind);
                     DoUltimate(u, c.ultimate, target, ev);
                     ultCaster = null;
                     u.ultDamage = u.damageDealt - dealtBefore;
@@ -1172,6 +1190,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
                 AddShield(u, u, u.maxHp * e.traitPower, ev, null);
             }
+            if (!quiet && FestivalTurn(u, ev)) return ev;
             if (!quiet && u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
             {
                 BossSpecial(u, hs, ev);
@@ -1276,6 +1295,8 @@ namespace Aetherweave
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
+            if (e.trait == MonsterTrait.Snatch) Snatch(u, t, ev);
+            if (e.trait == MonsterTrait.Sneeze && rng.NextDouble() < e.traitChance) Stun(u, t, ev);
             if (e.trait == MonsterTrait.Snare && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.SPD, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Weaken && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.ATK, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Seal && rng.NextDouble() < e.traitChance) Seal(u, t, cfg.sealTurns, ev);
@@ -1299,7 +1320,7 @@ namespace Aetherweave
             if (e.bossHero == null)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                foreach (var h in hs) Hit(u, h, p, ev, fx);
+                foreach (var h in hs) { Hit(u, h, p, ev, fx); if (e.trait == MonsterTrait.Sneeze) AfterEnemyHit(u, h, 0, ev); }
                 return;
             }
             switch (e.bossHero.ultimate.type)
@@ -1464,6 +1485,7 @@ namespace Aetherweave
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
             float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
+            if (t.feathers > 0 && a.isHero && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -1477,6 +1499,7 @@ namespace Aetherweave
             if (crit && a.isHero) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (Yields(t)) return dmg;
+            if (t.feathers > 0 && a.isHero && t.hp > 0) LoseFeather(t, ev);
             if (t.hp <= 0 && !RegrowSave(t, ev) && !MsCheatDeath(t, ev))
             {
                 t.dead = true; t.shield = 0; t.defending = false; t.regrowth.Clear();

@@ -77,6 +77,9 @@ namespace Aetherweave
                 case MonsterTrait.Undertow: return "Undertow: " + c + "% chance to reach past the front row, hit someone in the back and take " + p + " energy.";
                 case MonsterTrait.Rockslide: return "Rockslide: " + c + "% chance to hit the whole front row for " + p + "% power each.";
                 case MonsterTrait.Vengeance: return "Vengeance: when it falls, the enemies still standing deal " + p + "% more damage.";
+                case MonsterTrait.Snatch: return "Snatch: its first hit steals a feather and " + p + " energy, then it hides behind its friends. After " + BattleEngine.SnatchRounds + " rounds it runs away.";
+                case MonsterTrait.Plumage: return "Plumage: each of his " + BattleEngine.PlumeCount + " feathers softens hits by " + p + "%, and every hit knocks one off. When he is badly hurt, he whistles for the Snatchers.";
+                case MonsterTrait.Sneeze: return "Sneeze: " + c + "% chance per hit to stun the target for a turn.";
             }
             return "No trait.";
         }

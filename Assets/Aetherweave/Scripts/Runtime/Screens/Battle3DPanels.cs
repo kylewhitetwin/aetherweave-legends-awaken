@@ -161,6 +161,9 @@ namespace Aetherweave
                 case MonsterTrait.Undertow: return "Reaches past your front row and steals energy.";
                 case MonsterTrait.Rockslide: return "Can roll through your whole front row.";
                 case MonsterTrait.Vengeance: return "The others hit harder once it falls. Leave it for last.";
+                case MonsterTrait.Snatch: return "Steals a feather and hides, then runs away. Catch it early.";
+                case MonsterTrait.Plumage: return "His feathers soften hits, and every hit knocks one off.";
+                case MonsterTrait.Sneeze: return "His sneeze can stun you for a turn.";
                 default: return "";
             }
         }

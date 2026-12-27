@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -555,7 +555,7 @@ namespace Aetherweave
             switch (id)
             {
                 case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
-                case ScreenId.Events: case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Campaign;   // Events live under Story now
+                case ScreenId.Events: case ScreenId.Event: case ScreenId.EventGame: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Campaign;   // Events live under Story now
                 default: return id;
             }
         }
@@ -616,6 +616,7 @@ namespace Aetherweave
                 }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
+                case ScreenId.EventGame: current = new FeatherCatchScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new HearthScreen(); break;
@@ -1199,6 +1200,7 @@ namespace Aetherweave
                 case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
                 case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : null); return true; }
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;

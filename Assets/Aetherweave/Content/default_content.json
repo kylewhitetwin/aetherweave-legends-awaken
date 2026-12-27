@@ -1962,6 +1962,93 @@
    "ultSeal": true
   },
   {
+   "id": "ev_plume_snatcher",
+   "name": "Plume Snatcher",
+   "element": "ember",
+   "hpMul": 0.85,
+   "atkMul": 0.8,
+   "defMul": 1.0,
+   "speed": 128,
+   "tier": 3,
+   "boss": false,
+   "trait": "Snatch",
+   "traitChance": 1,
+   "traitPower": 0.12,
+   "art": "raider_badger",
+   "tint": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "desc": "Small paws, a painted mask and a bundle bigger than itself. It takes one feather, hides, and runs for home."
+  },
+  {
+   "id": "ev_plume_king",
+   "name": "The Plume King",
+   "element": "ember",
+   "hpMul": 5.2,
+   "atkMul": 1.4,
+   "defMul": 1.1,
+   "speed": 88,
+   "tier": 8,
+   "boss": true,
+   "trait": "Plumage",
+   "traitChance": 1,
+   "traitPower": 0.1,
+   "art": "raider_badger",
+   "tint": [
+    1.0,
+    0.86,
+    0.4
+   ],
+   "special": "Hat Avalanche",
+   "desc": "The oldest Snatcher of them all, under every hat in the city. He isn't angry. He is very, very busy."
+  },
+  {
+   "id": "ev_ehe_big",
+   "name": "Ehe, Grown",
+   "element": "tide",
+   "hpMul": 6.5,
+   "atkMul": 1.55,
+   "defMul": 1.15,
+   "speed": 116,
+   "tier": 9,
+   "boss": true,
+   "trait": "Sneeze",
+   "traitChance": 0.3,
+   "traitPower": 0,
+   "art": "stormdrake",
+   "tint": [
+    0.6,
+    1.0,
+    0.95
+   ],
+   "special": "The Big Sneeze",
+   "desc": "Eh-eh! He has grown. He has not noticed. He would like to play the game where you fall over."
+  },
+  {
+   "id": "ev_plumed_storm",
+   "name": "The Plumed Storm",
+   "element": "verdant",
+   "hpMul": 7.5,
+   "atkMul": 1.6,
+   "defMul": 1.2,
+   "speed": 112,
+   "tier": 9,
+   "boss": true,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.6,
+   "art": "stormdrake",
+   "tint": [
+    0.62,
+    1.0,
+    0.6
+   ],
+   "special": "Thunder on the Steps",
+   "desc": "A sky serpent as long as the causeway, feathered in green and gold. She has been looking for something for a week."
+  },
+  {
    "id": "ev_golem",
    "name": "Jadeheart Golem",
    "element": "verdant",
@@ -15263,26 +15350,247 @@
    "id": "ev_dawn_prologue",
    "owner": "",
    "episode": -1,
-   "title": "Festival Eve",
+   "title": "The Night of No Feathers",
    "background": "festival",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Lanterns sway over the Jade Canopy. Tomorrow is the Dawnfeather Festival, and the whole jungle smells of honey and woodsmoke.",
+     "text": "The eve of the dawn feast. Every street in Tonatitlan wears its best: garlands, paper flags, and feathers, feathers everywhere.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Weaver! Prince! I have forty dancers, ten drums and no Dawn Herald.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The old potter always does it.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "The old potter slipped on the practice steps. His knee says no. The whole city says you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Me? In front of everyone?",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody answers. Ollin has come in with a long cedar box, and he is carrying it as if it might wake up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "The palace has kept it dry for fifteen years, master. I've only had it for the last four. I checked it every week.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Inside lies a headdress of red and orange and gold, and a cape the color of morning.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's my mother's work.",
+     "choices": [],
+     "emotion": "awe"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "She sewed it before you were born. For the year you'd be old enough.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The dawn feast is my birthday, Weaver. It's the day she died, too. Father never comes to it.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "You don't have to wear it.",
+       "reply": "I know. ...I want to."
+      },
+      {
+       "text": "She made it for today.",
+       "reply": "Then she's been waiting longer than I have."
+      }
+     ]
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He puts it on. It fits.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Weaver! Weaver! Guess who the elders picked to carry the Sunrise Plume up the temple at dawn?",
+     "text": "...Well? Say something.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Well. There's my Herald.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He practises the steps until the braziers burn low, and falls asleep sitting up, still wearing every feather.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Near midnight, somebody screams about a hat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord! Weaver! Every feather in the city is gone. The garlands. The dancers' fans. The council's hats.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "And the turkeys! They're all bald! They're so embarrassed!",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I have counted mine. Twice. I shall be sleeping with my back to a wall.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the roof across the canal, something small in a painted mask hugs a bundle as big as itself. It has a long, ringed tail. It looks at Tezca's headdress. It licks its lips.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "ME! The Dawn Herald! Me! I practised my serious face all night. Look. ...Okay, I can't hold it.",
+     "text": "Oh no you DON'T!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerright"
+    }
+   ]
+  },
+  {
+   "id": "ev_dawn_road",
+   "owner": "",
+   "episode": -1,
+   "title": "Out the East Gate",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The east gate, long after midnight. A line of feathers runs out over the causeway, one every few steps, all the way into the dark.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Paw prints. Small. A great many, and all of them in a hurry.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "This one's carrying a hat. See? It keeps tripping on it.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Tell me it isn't my good fan I just stepped on. ...It's my good fan.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca holds a blue feather up to the moon. It is as long as his arm, and no bird he knows ever dropped it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Who'd need this many feathers in one night?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Choice",
@@ -15290,20 +15598,27 @@
      "text": "",
      "choices": [
       {
-       "text": "Congratulations, Herald.",
-       "reply": "Herald Tezca. Herald. Tezca. It sounds so good, I might faint."
+       "text": "Someone cold?",
+       "reply": "It's a warm night. ...Isn't it?"
       },
       {
-       "text": "What does a Herald do?",
-       "reply": "Carry the Plume to the top and greet the sun before anyone else. It's basically my job already!"
+       "text": "Someone with a lot of hats.",
+       "reply": "Then he's got the council's, and they'll want them by dawn."
       }
      ]
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Very far off, over the sea, there is one long roll of thunder. There isn't a cloud in the sky.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "But the lights are drawing monsters out of the canopy. Help me keep the festival safe? Please please please?",
-     "choices": []
+     "text": "Come on. The trail's still warm.",
+     "choices": [],
+     "emotion": "determined"
     }
    ]
   },
@@ -15311,32 +15626,109 @@
    "id": "ev_dawn_story1",
    "owner": "",
    "episode": -1,
-   "title": "The Stolen Plume",
+   "title": "The Nest",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Midnight. A scream from the shrine. The Sunrise Plume is gone from its pedestal.",
+     "text": "The Plume King sits down, very suddenly, on top of a hill of feathers. Small masked faces peer out all over it.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "elden",
-     "text": "The elders found pawprints in the ash. Small ones. With a tail mark.",
+     "speaker": "pip",
+     "text": "Um. Is he crying?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He isn't guarding the feathers. He's sitting on something. He shuffles aside, pats it, looks at Tezca, and pats it again.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Those look like... mine. But I was with you! I was with the Weaver all night!",
+     "text": "It's an egg.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's cold.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It is as big as a melon, and blue as the sky just before sunrise. The old thief blows on it. Nothing happens. He looks at them with his paws held out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He wasn't stealing treasure. He was making a nest.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "So you took every feather in my city. Even my fans. ...I respect it. Give them back.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Wait. Let me try.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes the egg in both arms and wraps his mother's cape around it. For a while there is only the sound of everyone not breathing.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A shape darts across the shrine roof: small, quick, tongue out, tail high. It grins back with violet eyes, then vanishes.",
+     "text": "Tap.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shell cracks. A damp little head pushes out, with a piece of eggshell still on top. Two enormous eyes look up, past Tezca's chin, at the red and orange and gold.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Ma-ma!",
+     "choices": [],
+     "name": "Hatchling",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "No. No, no, no. I'm not... Weaver, tell him!",
+     "choices": [],
+     "emotion": "frightened"
     },
     {
      "kind": "Choice",
@@ -15344,14 +15736,47 @@
      "text": "",
      "choices": [
       {
-       "text": "That wasn't you.",
-       "reply": "...Thank you. I needed someone to say it out loud."
+       "text": "Congratulations.",
+       "reply": "That is NOT helpful!"
       },
       {
-       "text": "We'll catch it.",
-       "reply": "Then I'm leading the chase. Nobody steals my face AND my Plume!"
+       "text": "He likes your feathers.",
+       "reply": "They're not mine! I mean, they are mine. I mean..."
       }
      ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The hatchling sneezes. A spark jumps, and the nearest Snatcher's mask falls off.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord. That is a sky serpent.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "...He's so warm.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The hatchling burrows under the red cape and laughs. It is a tiny sound, like wind through reeds. \"Eh-eh. Eh-eh.\"",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Ehe. All right. Hello, Ehe.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -15359,25 +15784,133 @@
    "id": "ev_dawn_story2",
    "owner": "",
    "episode": -1,
-   "title": "Tezca's Doubt",
-   "background": "dusk",
+   "title": "Everything Is Food",
+   "background": "palace",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Halfway up the canopy road, Tezca stops and sits on a root, very quiet for once.",
+     "text": "Morning. The honey stall is empty. The rest of the stall is gone, too.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
-     "text": "Weaver... what if the shadow is the real Herald? It's faster than me. It didn't trip on the lantern path.",
-     "choices": []
+     "speaker": "cuica",
+     "text": "He ate a DRUM, Prince! The big one! And then he burped in time!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Maybe I'm just the loud one who greets the sun because nobody else bothered to.",
+     "text": "Did you hear that, Ehe? You burped in time!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Master, he was this long at dawn. Now he's this long. And he's eaten the Great Chief's breakfast.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He has.",
+     "choices": [],
+     "name": "Balam",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam is standing in the doorway. He looks at his son: red feathers, honey to the elbows, a small serpent asleep around his neck.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You haven't slept.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "He wakes up when I put him down.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Yes. You did that.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a moment he almost comes in. Then he looks at the headdress, properly, and his face closes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The council is waiting.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He goes. Elden, at the window, has not turned round.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Prince. Those clouds have gone around the city three times. Clouds don't search.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "What does?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "The old books agree on very little about sky serpents. They all agree on this. She never stops looking.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca pulls the cape a little tighter.",
      "choices": []
     },
     {
@@ -15386,19 +15919,33 @@
      "text": "",
      "choices": [
       {
-       "text": "Loud is a kind of brave.",
-       "reply": "...Huh. Loud is a kind of brave. I'm writing that on the temple wall."
+       "text": "She must be so frightened.",
+       "reply": "I know. ...I know she is."
       },
       {
-       "text": "I chose you, not the shadow.",
-       "reply": "You did, didn't you. You keep choosing me. Okay. Okay! Up we go!"
+       "text": "You want to keep him.",
+       "reply": "I only wanted one more day."
       }
      ]
     },
     {
      "kind": "Say",
+     "speaker": "tezca",
+     "text": "He's happy here, Elden.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Say",
      "speaker": "elden",
-     "text": "The threads feed on doubt. Every step you take anyway, the shadow grows thinner.",
+     "text": "He is. I never said he wasn't.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Far away, the thunder calls, one long note. Under the cape, Ehe lifts his head.",
      "choices": []
     }
    ]
@@ -15407,32 +15954,82 @@
    "id": "ev_dawn_story3",
    "owner": "",
    "episode": -1,
-   "title": "Herald of Dawn",
-   "background": "festival",
+   "title": "The Sky Comes Looking",
+   "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The temple rises above the canopy. Three gates of carved jade stand between you and the summit.",
+     "text": "The storm breaks. Wind strips the paper flags from every street. Above the temple, something vast and green turns over in the clouds.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "elden",
-     "text": "The Trials of the Herald. Stone, Wing and Sun. No one has walked all three in a hundred years.",
+     "speaker": "hector",
+     "text": "Everyone inside! Young lord, that means you!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She isn't attacking. Look. She's looking in all the windows.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A golden eye as tall as a door slides past, and is gone. Ehe has never seen her. He only sees the lightning. He hides his face in the red feathers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "The steps are soaked and the feast is finished, Prince. Nobody would blame you for staying in.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca doesn't answer for a moment.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Stone tests strength. Wing tests speed. And Sun...",
+     "text": "When I was little, I got up before the sun every day. I thought if I was early enough, one morning she'd be there. My mother.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "She can't come. It isn't her fault. She'd come if she could.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The thunder calls again. It sounds much closer, and much more tired.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "enemy:ev_shadowtezca",
-     "text": "Sun tests whether you deserve to be seen, little Herald.",
-     "choices": []
+     "speaker": "tezca",
+     "text": "But his can. She's right there.",
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -15440,14 +16037,34 @@
      "text": "",
      "choices": [
       {
-       "text": "Ignore it. Climb.",
-       "reply": "Climbing! Watch me climb! Very bravely! With my mouth closed!"
+       "text": "We're coming with you.",
+       "reply": "Good. I was about to say please."
       },
       {
-       "text": "You deserve it, Tezca.",
-       "reply": "Then let's go prove it. Together, Weaver. To the top."
+       "text": "Are you sure?",
+       "reply": "No. Hold his tail."
       }
      ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then we clear the way. And young lord? Those steps are wet. Don't slip.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "No promises.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tucks Ehe under his cape, against his heart, and starts to climb.",
+     "choices": []
     }
    ]
   },
@@ -15455,31 +16072,208 @@
    "id": "ev_dawn_finale",
    "owner": "",
    "episode": -1,
-   "title": "First Light",
-   "background": "dawn",
+   "title": "Good Morning, Sun",
+   "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The shadow comes apart like smoke in sunlight. In its place, the Sunrise Plume floats down into Tezca's paws.",
+     "text": "The storm lowers her head. Rain runs off every plume. At last she is close enough to see what he is carrying.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "It's warm. It was never stolen from me, Weaver. It was stolen from my courage.",
+     "text": "He's all right! Look! He's all right. He ate a drum.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He holds Ehe out to her. Ehe looks at the enormous face. Then he turns around, climbs back up Tezca's arm, and pushes his nose into the red feathers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Mama.",
+     "choices": [],
+     "name": "Ehe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody on the steps moves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "...No. Ehe. Listen.",
+     "choices": [],
+     "emotion": "grieving"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The sun breaks over the canopy. Tezca lifts the Plume and lets out the loudest, happiest yowl in the history of the jungle.",
+     "text": "Very carefully, he lifts off his mother's headdress and lays it down on the top step. Without it, he is only a wet boy with flat hair.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "See? It's just me. I only borrowed the feathers. My mother made them, so I'd have something of hers.",
+     "choices": [],
+     "emotion": "teary",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "But that's her. She's got your eyes. That's yours.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ehe looks at the boy. He looks at the storm. And she makes a sound far too small for something her size.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Eh-eh.",
+     "choices": [],
+     "name": "The Plumed Storm",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ehe laughs. Then he flies. Badly, and then not badly.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "dawn",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Her wings close around him, and the clouds open.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Good morning, sun.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And the feathers come down. The storm has carried every one of them home: garlands, fans and hats, turning over and over in the light.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "MY FANS! Drums! Somebody! Anybody! DRUMS!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind Tezca, someone picks up the headdress. Balam is soaked to the skin. He must have climbed the whole way in the storm.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Father? You never come.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No. She made me promise to see you wear it. I have been afraid of this day for fifteen years.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets it on his son's head, and straightens one feather with his thumb.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It fits. She said it would. Happy birthday, rising sun.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
      "speaker": "tezca",
-     "text": "GOOD MORNING, SUN! Good morning, Weaver! I'm the Herald! We're the Heralds! Now... festival breakfast?",
+     "text": "...Father.",
+     "choices": [],
+     "emotion": "teary",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca throws himself at his father. The top step is still wet. The Great Chief and the Dawn Herald go down together, in front of the entire city.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There is one terrible second of silence. Then Tezca starts to laugh, and then Balam does, and then everyone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the foot of the steps sits the Plume King with his hats in his paws. He looks very small, for someone that size.",
      "choices": []
     },
     {
@@ -15488,14 +16282,29 @@
      "text": "",
      "choices": [
       {
-       "text": "Festival breakfast.",
-       "reply": "Honey cakes for the Herald and the Weaver. And second honey cakes. It's tradition. I just made it tradition."
+       "text": "He was only trying to help.",
+       "reply": "I know. Hey! You! Do you like breakfast?"
       },
       {
-       "text": "You were amazing.",
-       "reply": "I was, wasn't I? But only because you were right there."
+       "text": "What about him?",
+       "reply": "He's coming too. He sat on that egg for a week. He must be starving."
       }
      ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Master, there isn't any breakfast. He ate it.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "One last feather drifts down, small and gold, and lands on Tezca's nose. High above the city, something laughs.",
+     "choices": []
     }
    ]
   },
@@ -16701,19 +17510,25 @@
     {
      "kind": "Say",
      "speaker": "cuica",
-     "text": "WEAVER! The festival's open! There are garlands and missions and a store and a game!",
-     "choices": []
+     "text": "WEAVER! The city's dressing up for the dawn feast! There are garlands, and honey, and a game, and I need everybody!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Events come and go. They have their own story, missions that cost stamina, a store that takes the event's currency, and a game.",
-     "choices": []
+     "text": "An event has its own story and its own fights. They use stamina, and they pay in something you can spend at its store. Here it's Sunfeathers.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Stamina refills over time. Tap the stamina counter at the top for a drink or a refill.",
+     "text": "Every fight has three goals, and each one pays once. Stamina fills up again by itself. Tap it at the top if you can't wait.",
      "choices": []
     }
    ]
@@ -36130,8 +36945,8 @@
   {
    "id": "dawnfeather",
    "name": "Dawnfeather Festival",
-   "subtitle": "Tezca's Trial of the Rising Sun",
-   "desc": "The Sunrise Plume has been stolen on the eve of the festival, and the thief wears Tezca's face. Clear the festival missions, earn Sunfeathers, and climb the three Trials of the Herald.",
+   "subtitle": "The Night of No Feathers",
+   "desc": "On the eve of the dawn feast, every feather in Tonatitlan is stolen. Tezca has one headdress left, and it was his mother's. Catch the thieves, find the nest, and look up. Something is searching the sky.",
    "endDate": "",
    "hero": "tezca",
    "background": "festival",
@@ -36140,458 +36955,504 @@
    "missions": [
     {
      "id": "s1",
-     "name": "Festival Eve",
+     "name": "The Night of No Feathers",
      "kind": "Story",
-     "desc": "The night before the Dawnfeather Festival.",
+     "desc": "The eve of the dawn feast. Tezca opens an old cedar box.",
      "scene": "ev_dawn_prologue",
      "stamina": 0,
-     "currency": 0
+     "currency": 0,
+     "waves": []
     },
     {
      "id": "b01",
-     "name": "Festival Eve",
+     "name": "Garland Street",
      "kind": "Battle",
-     "desc": "Mosslings have wandered in after the lantern light.",
+     "desc": "The braziers are out and the garlands are bare. Small things with teeth have moved in.",
      "level": 5,
-     "power": 1.88,
-     "attack": 1.467,
-     "waves": [
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "cinderbat",
-        "mossling"
-       ]
-      }
-     ],
-     "stamina": 10,
-     "currency": 30,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b02",
-     "name": "Lantern Path",
-     "kind": "Battle",
-     "desc": "Cinder Bats are snatching festival lanterns.",
-     "level": 7,
-     "power": 1.92,
-     "attack": 1.156,
-     "waves": [
-      {
-       "enemies": [
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "mossling",
-        "cinderbat"
-       ]
-      }
-     ],
-     "stamina": 10,
-     "currency": 30,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b03",
-     "name": "Honey Market",
-     "kind": "Battle",
-     "desc": "Something big is rooting through the honey stalls.",
-     "level": 9,
-     "power": 1.51,
-     "attack": 1.362,
-     "waves": [
-      {
-       "enemies": [
-        "reefjaw",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "cinderbat"
-       ]
-      }
-     ],
-     "stamina": 10,
-     "currency": 35,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b04",
-     "name": "Drum Circle",
-     "kind": "Battle",
-     "desc": "Keep the drummers safe until the music ends.",
-     "level": 11,
-     "power": 1.0,
+     "power": 1.74,
      "attack": 1.227,
      "waves": [
       {
        "enemies": [
-        "thornboar",
-        "reefjaw"
+        "mossling",
+        "cinderbat"
        ]
       },
       {
        "enemies": [
-        "gloommoth",
-        "thornboar",
+        "cinderbat",
+        "mossling",
+        "mossling"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "festival",
+     "intro": "",
+     "goal": "element:ember",
+     "goalReward": 20,
+     "place": "City Dusk Clear+Festival"
+    },
+    {
+     "id": "b02",
+     "name": "Honey Stalls",
+     "kind": "Battle",
+     "desc": "Something in a painted mask is licking the honey pots. Don't let it run.",
+     "level": 6,
+     "power": 1.96,
+     "attack": 1.627,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "reefjaw"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "festival",
+     "intro": "",
+     "goal": "catch:1",
+     "goalReward": 20,
+     "place": "City Dusk Clear+Festival"
+    },
+    {
+     "id": "b03",
+     "name": "The Turkey Yard",
+     "kind": "Battle",
+     "desc": "The turkeys want their feathers back. They are being very loud about it.",
+     "level": 7,
+     "power": 1.74,
+     "attack": 1.342,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "mossling",
         "cinderbat"
        ]
       }
      ],
      "stamina": 10,
      "currency": 35,
-     "bg": "festival",
-     "intro": ""
+     "bg": "night",
+     "intro": "",
+     "goal": "skills:3",
+     "goalReward": 20,
+     "place": "City Night Clear+Festival"
+    },
+    {
+     "id": "b04",
+     "name": "Rooftop Chase",
+     "kind": "Battle",
+     "desc": "Two of them, over the rooftops, with the council's hats.",
+     "level": 8,
+     "power": 1.59,
+     "attack": 1.156,
+     "waves": [
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "ev_plume_snatcher",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "night",
+     "intro": "",
+     "goal": "catch:2",
+     "goalReward": 20,
+     "place": "City Night Clear+Festival"
     },
     {
      "id": "s2",
-     "name": "The Stolen Plume",
+     "name": "Out the East Gate",
      "kind": "Story",
-     "desc": "A thief with Tezca's face.",
-     "scene": "ev_dawn_story1",
+     "desc": "A trail of feathers, and too many paw prints.",
+     "scene": "ev_dawn_road",
      "stamina": 0,
-     "currency": 0
+     "currency": 0,
+     "waves": []
     },
     {
      "id": "b05",
-     "name": "Shrine Roof",
+     "name": "The Night Causeway",
      "kind": "Battle",
-     "desc": "Chase the shadow across the shrine rooftops.",
-     "level": 13,
+     "desc": "The trail runs over the water, and the water has company. Be quick.",
+     "level": 10,
      "power": 1.0,
+     "attack": 0.968,
+     "waves": [
+      {
+       "enemies": [
+        "reefjaw",
+        "ahuizotl"
+       ]
+      },
+      {
+       "enemies": [
+        "ahuizotl",
+        "reefjaw",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "night",
+     "intro": "",
+     "goal": "rounds:10",
+     "goalReward": 20,
+     "place": "Causeway Night Clear"
+    },
+    {
+     "id": "b06",
+     "name": "A Trail of Feathers",
+     "kind": "Battle",
+     "desc": "Feathers on every branch. Go quietly, and go with few.",
+     "level": 11,
+     "power": 1.43,
      "attack": 1.027,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
+        "glassfang_viper",
         "gloommoth"
        ]
       },
       {
        "enemies": [
-        "thornboar",
-        "gloommoth",
+        "glassfang_viper",
+        "ev_plume_snatcher",
+        "mossling"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "night",
+     "intro": "",
+     "goal": "heroes:4",
+     "goalReward": 20,
+     "place": "Jungle Night Clear"
+    },
+    {
+     "id": "b07",
+     "name": "The Snatchers' Den",
+     "kind": "Battle",
+     "desc": "So many masks. Catch all you can before they scatter.",
+     "level": 12,
+     "power": 1.16,
+     "attack": 1.191,
+     "waves": [
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "mossling",
+        "ev_plume_snatcher"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "glassfang_viper",
+        "ev_plume_snatcher"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "night",
+     "intro": "",
+     "goal": "catch:3",
+     "goalReward": 20,
+     "place": "Jungle Night Mist"
+    },
+    {
+     "id": "b08",
+     "name": "The Plume King",
+     "kind": "Battle",
+     "desc": "He wears every hat in the city, and he won't get up. His feathers soften your hits: knock them off.",
+     "level": 14,
+     "power": 1.06,
+     "attack": 1.174,
+     "waves": [
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "glassfang_viper"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "ev_plume_king",
+        "ev_plume_snatcher"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "night",
+     "intro": "",
+     "goal": "without:Healer",
+     "goalReward": 20,
+     "place": "Jungle Dawn Mist"
+    },
+    {
+     "id": "s3",
+     "name": "The Nest",
+     "kind": "Story",
+     "desc": "What the Plume King was sitting on.",
+     "scene": "ev_dawn_story1",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b09",
+     "name": "Breakfast for a Serpent",
+     "kind": "Battle",
+     "desc": "He has eaten the honey stall. The garden plots are next, and other mouths had the same idea.",
+     "level": 15,
+     "power": 0.92,
+     "attack": 0.997,
+     "waves": [
+      {
+       "enemies": [
+        "ahuizotl",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "ahuizotl",
         "reefjaw"
        ]
       }
      ],
-     "stamina": 12,
-     "currency": 40,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b06",
-     "name": "Canopy Road",
-     "kind": "Battle",
-     "desc": "The road up the canopy is crawling with moths.",
-     "level": 15,
-     "power": 0.87,
-     "attack": 0.798,
-     "waves": [
-      {
-       "enemies": [
-        "gloommoth",
-        "reefjaw",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "gloommoth"
-       ]
-      }
-     ],
-     "stamina": 12,
-     "currency": 40,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b07",
-     "name": "Vine Bridge",
-     "kind": "Battle",
-     "desc": "A golem blocks the vine bridge.",
-     "level": 17,
-     "power": 0.74,
-     "attack": 0.899,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "gloommoth",
-        "sungolem"
-       ]
-      }
-     ],
-     "stamina": 12,
-     "currency": 45,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b08",
-     "name": "Hollow Tree",
-     "kind": "Battle",
-     "desc": "Direwolves have made a den in the hollow tree.",
-     "level": 19,
-     "power": 0.88,
-     "attack": 0.496,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "sungolem",
-        "direwolf"
-       ]
-      }
-     ],
-     "stamina": 12,
-     "currency": 45,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "s3",
-     "name": "Tezca's Doubt",
-     "kind": "Story",
-     "desc": "Halfway up the canopy road.",
-     "scene": "ev_dawn_story2",
-     "stamina": 0,
-     "currency": 0
-    },
-    {
-     "id": "b09",
-     "name": "Jade Steps",
-     "kind": "Battle",
-     "desc": "The first temple steps. The guardians are awake.",
-     "level": 21,
-     "power": 0.41,
-     "attack": 0.798,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "sungolem",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "sungolem"
-       ]
-      }
-     ],
      "stamina": 15,
      "currency": 50,
-     "bg": "festival",
-     "intro": ""
+     "bg": "dawn",
+     "intro": "",
+     "goal": "elements:3",
+     "goalReward": 20,
+     "place": "Gardens Day Clear",
+     "outro": "ev_dawn_story2"
     },
     {
      "id": "b10",
-     "name": "Feather Rain",
+     "name": "Thunder on the Causeway",
      "kind": "Battle",
-     "desc": "Storm clouds gather over the temple.",
-     "level": 23,
-     "power": 0.79,
-     "attack": 0.698,
+     "desc": "The storm has come down to the lake, and the lake is coming up to meet it.",
+     "level": 17,
+     "power": 1.14,
+     "attack": 0.885,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "gloommoth"
+        "ahuizotl",
+        "cinderbat"
        ]
       },
       {
        "enemies": [
-        "direwolf",
-        "stormdrake"
+        "ahuizotl",
+        "reefjaw",
+        "gloommoth"
        ]
       }
      ],
      "stamina": 15,
      "currency": 50,
-     "bg": "festival",
-     "intro": ""
+     "bg": "dusk",
+     "intro": "",
+     "goal": "ults:2",
+     "goalReward": 20,
+     "place": "Causeway Dusk Storm"
     },
     {
      "id": "b11",
-     "name": "Thread Wind",
+     "name": "The Long Stair",
      "kind": "Battle",
-     "desc": "Loose threads whip through the air.",
-     "level": 25,
-     "power": 0.59,
-     "attack": 0.639,
+     "desc": "Wet steps, loose stones, and the whole sky leaning on your back.",
+     "level": 18,
+     "power": 0.84,
+     "attack": 0.834,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "stormdrake",
-        "direwolf"
-       ]
-      }
-     ],
-     "stamina": 15,
-     "currency": 55,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "b12",
-     "name": "Gate of Three",
-     "kind": "Battle",
-     "desc": "The last fight before the Trials.",
-     "level": 27,
-     "power": 0.41,
-     "attack": 0.629,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "stormdrake",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "sungolem",
-        "stormdrake"
-       ]
-      }
-     ],
-     "stamina": 15,
-     "currency": 55,
-     "bg": "festival",
-     "intro": ""
-    },
-    {
-     "id": "t1",
-     "name": "Trial of Stone",
-     "kind": "Trial",
-     "desc": "Strength. The Jadeheart Golem hardens its shell every few turns; burst it down.",
-     "level": 36,
-     "power": 0.97,
-     "attack": 0.698,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
+        "cragroller",
         "gloommoth"
        ]
       },
       {
        "enemies": [
+        "cragroller",
+        "sungolem",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "steps",
+     "intro": "",
+     "goal": "health:50",
+     "goalReward": 20,
+     "place": "Temple Dusk Storm"
+    },
+    {
+     "id": "b12",
+     "name": "The Plumed Storm",
+     "kind": "Battle",
+     "desc": "She isn't here to fight. She doesn't know that you aren't, either. Hold on until she can see him.",
+     "level": 20,
+     "power": 0.78,
+     "attack": 0.752,
+     "waves": [
+      {
+       "enemies": [
         "gloommoth",
-        "ev_golem",
-        "direwolf"
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_plumed_storm",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "steps",
+     "intro": "ev_dawn_story3",
+     "goal": "hero:tezca",
+     "goalReward": 20,
+     "place": "Temple Dusk Storm+Summit",
+     "outro": "ev_dawn_finale"
+    },
+    {
+     "id": "t1",
+     "name": "Trial of Paws",
+     "kind": "Trial",
+     "desc": "The Plume King would like his hats back. He has brought everybody.",
+     "level": 25,
+     "power": 0.84,
+     "attack": 1.149,
+     "waves": [
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "glassfang_viper",
+        "ev_plume_snatcher"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_plume_snatcher",
+        "ev_plume_king",
+        "ev_plume_snatcher"
        ]
       }
      ],
      "stamina": 20,
      "currency": 100,
-     "tickets": 3,
-     "bg": "festival",
-     "intro": "ev_dawn_story3"
+     "bg": "night",
+     "intro": "",
+     "goal": "catch:all",
+     "goalReward": 20,
+     "place": "Jungle Night Clear",
+     "tickets": 3
     },
     {
      "id": "t2",
-     "name": "Trial of Wings",
+     "name": "Trial of Play",
      "kind": "Trial",
-     "desc": "Speed. Quetzal strikes twice; keep shields and heals ready.",
-     "level": 41,
-     "power": 0.73,
-     "attack": 0.482,
+     "desc": "Ehe came back to visit. He is bigger now, and he still thinks it's funny when you fall over.",
+     "level": 35,
+     "power": 0.79,
+     "attack": 0.606,
      "waves": [
       {
        "enemies": [
-        "direwolf",
-        "stormdrake"
+        "ahuizotl",
+        "glassfang_viper"
        ]
       },
       {
        "enemies": [
-        "stormdrake",
-        "ev_quetzal",
-        "direwolf"
+        "gloommoth",
+        "ev_ehe_big",
+        "gloommoth"
        ]
       }
      ],
      "stamina": 25,
      "currency": 120,
-     "tickets": 3,
-     "bg": "festival"
+     "bg": "sky",
+     "intro": "",
+     "goal": "without:Tank",
+     "goalReward": 20,
+     "place": "HighPass Day Clear",
+     "tickets": 3
     },
     {
      "id": "t3",
-     "name": "Trial of the Sun",
+     "name": "Trial of the Sky",
      "kind": "Trial",
-     "desc": "Heart. Shadow Tezca grows stronger when hurt. Defend, then strike together.",
-     "level": 47,
-     "power": 0.55,
-     "attack": 0.519,
+     "desc": "The Plumed Storm asks the Dawn Herald to dance. This time she isn't holding back.",
+     "level": 45,
+     "power": 0.72,
+     "attack": 0.618,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "direwolf",
-        "stormdrake"
+        "cragroller",
+        "sungolem"
        ]
       },
       {
        "enemies": [
-        "direwolf",
-        "ev_shadowtezca",
-        "stormdrake"
+        "gloommoth",
+        "ev_plumed_storm",
+        "gloommoth"
        ]
       }
      ],
      "stamina": 30,
      "currency": 150,
-     "tickets": 4,
      "bg": "dawn",
-     "outro": "ev_dawn_finale"
+     "intro": "",
+     "goal": "rounds:14",
+     "goalReward": 20,
+     "place": "Temple Dawn Clear+Summit",
+     "tickets": 4
     }
    ],
    "store": [
@@ -36740,7 +37601,13 @@
      }
     ]
    },
-   "music": "music_dawnfeather"
+   "music": "music_dawnfeather",
+   "talk": [
+    "The city looks so good tonight, Weaver. Come and see!",
+    "Keep up, keep up! That trail won't wait for us.",
+    "They came back to play! Ready? I'm ready. Are you ready?",
+    "Best birthday I've ever had. Same time next year?"
+   ]
   }
  ],
  "redeemCodes": [

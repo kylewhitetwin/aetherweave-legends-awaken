@@ -21,10 +21,17 @@ namespace Aetherweave
         public int currencyReward = 30;
         [Tooltip("Once cleared, the mission can be skipped: stamina is spent and the repeatable rewards are given at once.")]
         public bool canSkip = true;
+        [Tooltip("The third goal of this fight, like rounds:10, catch:2 or element:ember (see EventGoals). The first two are always: win, and nobody knocked out. Empty: no goals.")]
+        public string goal = "";
+        [Tooltip("Event currency for each of the three goals, once.")]
+        public int goalReward = 20;
         [Header("First clear only")]
         public int firstClearTickets;
         public int firstClearGems;
     }
+
+    /// <summary>Which game an event has. None: the event has no mini-game tab. Append only.</summary>
+    public enum MiniGameKind { FeatherCatch, None }
 
     [Serializable]
     public class MiniGameReward
@@ -48,6 +55,8 @@ namespace Aetherweave
         [Tooltip("Campaign stage that opens this event, like 4-3 (win it once). Empty opens it with the Events tab. Use it when the story needs something to have happened.")]
         public string needStage = "";
         public CharacterData featuredHero;
+        [Tooltip("What the featured hero says beside the missions: at the start, on the way, once only the trials are left, and when everything is cleared.")]
+        public List<string> talk = new List<string>();
         public Sprite background;
         [Tooltip("Music for the event screen and its battles.")]
         public AudioClip music;
@@ -63,7 +72,8 @@ namespace Aetherweave
         [Tooltip("Price is in event currency. Lifetime Limit is the limit for the whole event.")]
         public List<ShopItem> store = new List<ShopItem>();
 
-        [Header("Mini-game: Feather Catch")]
+        [Header("Mini-game")]
+        public MiniGameKind miniGame = MiniGameKind.FeatherCatch;
         public string miniGameName = "Feather Catch";
         [Range(10, 120)] public float miniGameSeconds = 30f;
         [Tooltip("Items falling per second at the start and at the end of a round.")]
@@ -74,6 +84,10 @@ namespace Aetherweave
         [Range(0, 1)] public float rainbowChance = 0.08f;
         [Tooltip("One-time rewards for reaching each score.")]
         public List<MiniGameReward> miniGameRewards = new List<MiniGameReward>();
+
+        public bool HasStore { get { return store != null && store.Count > 0; } }
+        public bool HasGame { get { return miniGame != MiniGameKind.None; } }
+        public bool HasFights { get { return missions.Exists(m => m != null && m.kind != EventMissionKind.Story); } }
 
         public EventMission Mission(string mid)
         {

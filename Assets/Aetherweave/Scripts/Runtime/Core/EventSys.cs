@@ -71,11 +71,20 @@ namespace Aetherweave
             Game.Commit();
         }
 
+        /// <summary>Event currency for every Plume Snatcher caught, every win.</summary>
+        public const int SnatcherReward = 3;
+
         /// <summary>Grants mission rewards after a win and returns lines describing them.</summary>
-        public static List<string> Win(EventData e, EventMission m)
+        public static List<string> Win(EventData e, EventMission m, BattleEngine fight = null)
         {
             var lines = new List<string>();
             var s = Save(e);
+            if (fight != null)
+            {
+                int goals = EventGoals.Claim(e, m, EventGoals.Check(m, fight));
+                if (goals > 0 && m.goalReward > 0) lines.Add("<color=#ffc54a>" + goals + (goals == 1 ? " new goal" : " new goals") + "</color>  " + e.currencyName + "s  <b>+" + goals * m.goalReward + "</b>");
+                if (fight.Caught > 0) { int back = fight.Caught * SnatcherReward; s.currency += back; lines.Add((fight.Caught == 1 ? "A Snatcher" : fight.Caught + " Snatchers") + " caught: " + e.currencyName + "s  <b>+" + back + "</b>"); }
+            }
             if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.currencyName + "s  <b>+" + m.currencyReward + "</b>"); }
             if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
             if (!s.firstClaimed.Contains(m.id))

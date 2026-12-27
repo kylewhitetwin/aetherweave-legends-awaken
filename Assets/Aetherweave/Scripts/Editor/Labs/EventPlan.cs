@@ -17,6 +17,8 @@ namespace Aetherweave.EditorTools
         public class Plan
         {
             public string id = "", name = "", subtitle = "", desc = "", hero = "tezca", currency = "", miniGame = "", costume = "", needStage = "";
+            /// <summary>A small event: two scenes and a mini-game, no fights and no store (Ari's regatta).</summary>
+            public bool small;
             public string background = "festival", trialBackground = "dawn", music = "";
             /// <summary>First battle's level, last battle's level, and the last trial's level.</summary>
             public int firstLevel = 5, lastLevel = 27, finalTrial = 47;
@@ -179,6 +181,33 @@ namespace Aetherweave.EditorTools
 
         static string Or(string s, string fallback) { return string.IsNullOrEmpty(s) ? fallback : s; }
 
+        /// <summary>A goal for each battle and trial, to start from: change them in the Event Lab once the enemies are settled.</summary>
+        static readonly string[] StartGoals = { "skills:3", "elements:3", "rounds:10", "health:50", "heroes:4", "ults:2", "without:Healer", "elements:4", "rounds:10", "health:50", "ults:2", "heroes:4", "without:Healer", "rounds:14", "rounds:14" };
+        static readonly string[] StartPlaces = { "City Dusk Clear+Festival", "Jungle Day Clear", "Courtyard Day Clear" };
+
+        // ---------- what a fight is like ----------
+
+        /// <summary>How the test team does in one fight at the level it's meant for: wins, wins with nobody knocked out, and wins that meet the special goal, in percent, and the average rounds.</summary>
+        public static int[] Try(EventMission m, Func<string, CharacterData> hero, BattleConfig cfg)
+        {
+            var team = new List<CharacterData>();
+            foreach (var id in TestTeam) { var c = hero(id); if (c != null) team.Add(c); }
+            if (m.stage == null || team.Count == 0 || m.stage.waves.Count == 0 || m.stage.waves.Exists(w => w.enemies.Count == 0 || w.enemies.Contains(null))) return null;
+            int won = 0, clean = 0, met = 0, rounds = 0, lv = Mathf.Min(cfg.maxLevel, m.stage.level + 1), mv = 1 + lv / 10;
+            for (int k = 0; k < TestBattles; k++)
+            {
+                var l = new List<HeroEntry>();
+                foreach (var c in team) l.Add(new HeroEntry { character = c, stats = Game.BaseStats(c, cfg, lv, 0, 0), atkLv = mv, skillLv = mv, ultLv = mv });
+                BattleEngine b;
+                BattleEngine.Simulate(m.stage, l, cfg, 300 + k, out b);
+                rounds += b.round;
+                if (!b.won) continue;
+                var g = EventGoals.Check(m, b);
+                won++; if (g[1]) clean++; if (g[2]) met++;
+            }
+            return new[] { won * 100 / TestBattles, clean * 100 / TestBattles, met * 100 / TestBattles, rounds / TestBattles };
+        }
+
         /// <summary>The whole event. tier gives a monster's difficulty (1 to 10), so early battles use the weakest of the chosen monsters.</summary>
         public static ContentGenerator.JEvent Make(Plan p, Func<string, int> tier, List<ContentGenerator.JShopItem> storeTemplate)
         {
@@ -191,7 +220,17 @@ namespace Aetherweave.EditorTools
             pool.Sort((a, b) => { int d = tier(a).CompareTo(tier(b)); return d != 0 ? d : string.CompareOrdinal(a, b); });
             var titles = p.sceneTitles; var beats = p.sceneBeats;
             Action<string, int> story = (id, s) => e.missions.Add(new ContentGenerator.JMission { id = id, name = Or(titles[s], "Story"), kind = "Story", desc = Or(beats[s], ""), scene = SceneId(p.id, s) });
+            e.talk.AddRange(new[] { "Ready when you are, Weaver.", "We're getting there. Keep going!", "Only the trials are left now.", "We did it, Weaver. All of it!" });
             story("s1", 0);
+            if (p.small)
+            {
+                story("s2", 4);
+                e.minigame = new ContentGenerator.JMini { name = Or(p.miniGame, "Catch"), seconds = 30 };
+                e.minigame.rewards.Add(new ContentGenerator.JReward { score = 15, kind = "Gems", amount = 100 });
+                e.minigame.rewards.Add(new ContentGenerator.JReward { score = 30, kind = "Gems", amount = 200 });
+                e.minigame.rewards.Add(new ContentGenerator.JReward { score = 45, kind = "SummonTicket", amount = 2 });
+                return e;
+            }
             for (int i = 0; i < 12; i++)
             {
                 if (i == 4) story("s2", 1);
@@ -200,7 +239,7 @@ namespace Aetherweave.EditorTools
                 var m = new ContentGenerator.JMission
                 {
                     id = "b" + (i + 1).ToString("00"), name = Or(p.battles[i], "Battle " + (i + 1)), kind = "Battle", desc = p.lines[i] ?? "", bg = p.background,
-                    level = Mathf.RoundToInt(Mathf.Lerp(p.firstLevel, p.lastLevel, k)), stamina = Stamina[i], currency = Reward[i]
+                    level = Mathf.RoundToInt(Mathf.Lerp(p.firstLevel, p.lastLevel, k)), stamina = Stamina[i], currency = Reward[i], goal = StartGoals[i], goalReward = 20, place = StartPlaces[i / 4]
                 };
                 // two waves (three on the ninth), like Dawnfeather: two enemies first, then up to three
                 m.waves.Add(Wave(pool, k, i, 2));
@@ -216,7 +255,7 @@ namespace Aetherweave.EditorTools
                 var m = new ContentGenerator.JMission
                 {
                     id = "t" + (i + 1), name = Or(p.trials[i], "Trial " + (i + 1)), kind = "Trial", desc = p.lines[12 + i] ?? "", bg = i == 2 ? p.trialBackground : p.background,
-                    level = Mathf.Max(1, lv), stamina = stam[i], currency = cur[i], tickets = tix[i],
+                    level = Mathf.Max(1, lv), stamina = stam[i], currency = cur[i], tickets = tix[i], goal = StartGoals[12 + i], goalReward = 20, place = StartPlaces[2],
                     intro = i == 0 ? SceneId(p.id, 3) : "", outro = i == 2 ? SceneId(p.id, 4) : ""
                 };
                 m.waves.Add(Wave(pool, 0.7f, i, i == 2 ? 3 : 2));   // not the very strongest: the boss is the fight
@@ -309,6 +348,7 @@ namespace Aetherweave.EditorTools
             if (string.IsNullOrEmpty(p.id) || p.id != Slug(p.id)) return "The id can only have small letters and numbers.";
             if (eventExists(p.id)) return "There is already an event with the id " + p.id + ".";
             if (string.IsNullOrEmpty(Slug(p.currency))) return "Name the event's currency (one of them, like Moon Pearl).";
+            if (p.small) return null;
             if (p.monsters.Count == 0) return "Pick at least one monster.";
             foreach (var b in p.bosses) if (string.IsNullOrEmpty(b) || !enemyExists(b)) return "Pick a boss for each trial.";
             if (p.firstLevel < 1 || p.lastLevel < p.firstLevel) return "The last battle's level can't be under the first's.";
@@ -352,15 +392,19 @@ namespace Aetherweave.EditorTools
                 if (m.kind == EventMissionKind.Trial && !boss) l.Add(n + ": a trial without a boss.");
                 if (m.stage.level < last) l.Add(n + ": level " + m.stage.level + " is easier than the mission before it (" + last + ").");
                 last = m.stage.level;
+                if (string.IsNullOrEmpty(m.goal)) l.Add(n + ": no special goal, so its three goals aren't shown."); else if (EventGoals.Problem(m.goal) != null) l.Add(n + ": its goal doesn't work: " + EventGoals.Problem(m.goal) + ".");
+                StageChoice place; if (!BattleStagePlaces.Parse(m.stage.battlePlace, out place)) l.Add(n + ": no battle place picked, so it plays in the courtyard.");
                 if (m.staminaCost <= 0) l.Add(n + ": costs no stamina, so it can be farmed for free.");
                 if (m.currencyReward <= 0) l.Add(n + ": gives no " + e.currencyName + "s.");
                 if (m.stage.introScene != null) CheckScene(m.stage.introScene, n + " (before)", l);
                 if (m.stage.outroScene != null) CheckScene(m.stage.outroScene, n + " (after)", l);
             }
-            if (battles == 0) l.Add("No battles.");
-            if (trials == 0) l.Add("No trials.");
+            bool small = battles == 0 && trials == 0;   // a small event: scenes and a game, like Ari's regatta
+            if (small && !e.HasGame) l.Add("No fights and no mini-game: there is nothing to do in it.");
+            if (battles == 0 && !small) l.Add("No battles.");
+            if (trials == 0 && !small) l.Add("No trials.");
             if (stories == 0) l.Add("No story missions.");
-            if (e.store.Count == 0) l.Add("The event store is empty.");
+            if (e.store.Count == 0 && !small) l.Add("The event store is empty.");
             var sid = new HashSet<string>();
             foreach (var s in e.store)
             {
@@ -375,7 +419,8 @@ namespace Aetherweave.EditorTools
                 else if (s.icon == null) l.Add(s.displayName + ": no picture.");
                 if (s.kind == ShopItemKind.EventCurrency) l.Add(s.displayName + ": sells the event's own currency.");
             }
-            if (e.miniGameRewards.Count == 0) l.Add("The mini-game has no rewards.");
+            if (e.talk == null || e.talk.Count < 4) l.Add("The featured hero has no lines beside the missions (4: at the start, on the way, trials left, all done).");
+            if (e.HasGame && e.miniGameRewards.Count == 0) l.Add("The mini-game has no rewards.");
             return l;
         }
 
@@ -389,7 +434,7 @@ namespace Aetherweave.EditorTools
 
         public class Economy
         {
-            public int clearStamina, clearCurrency, clearTickets, clearGems, storeCost, miniCurrency, leftToEarn, staminaToEmpty;
+            public int clearStamina, clearCurrency, clearTickets, clearGems, storeCost, miniCurrency, goalCurrency, leftToEarn, staminaToEmpty;
             public string bestMission = "";
             public float bestRate;
         }
@@ -402,12 +447,13 @@ namespace Aetherweave.EditorTools
             {
                 if (m == null || m.kind == EventMissionKind.Story) continue;
                 r.clearStamina += m.staminaCost; r.clearCurrency += m.currencyReward; r.clearTickets += m.firstClearTickets; r.clearGems += m.firstClearGems;
+                if (EventGoals.Has(m)) r.goalCurrency += m.goalReward * EventGoals.Count;
                 float rate = m.staminaCost > 0 ? m.currencyReward / (float)m.staminaCost : 0f;
                 if (rate > r.bestRate) { r.bestRate = rate; r.bestMission = m.displayName; }
             }
             foreach (var s in e.store) if (s != null && s.enabled) r.storeCost += s.price * Mathf.Max(0, s.lifetimeLimit);
             foreach (var x in e.miniGameRewards) if (x != null && x.kind == ShopItemKind.EventCurrency) r.miniCurrency += x.amount;
-            r.leftToEarn = Mathf.Max(0, r.storeCost - r.clearCurrency - r.miniCurrency);
+            r.leftToEarn = Mathf.Max(0, r.storeCost - r.clearCurrency - r.goalCurrency - r.miniCurrency);
             r.staminaToEmpty = r.clearStamina + (r.bestRate > 0 ? Mathf.CeilToInt(r.leftToEarn / r.bestRate) : 0);
             return r;
         }
@@ -453,6 +499,7 @@ namespace Aetherweave.EditorTools
                 background = Or(backgroundKey(e.background), old != null ? old.background : ""), currencyName = e.currencyName,
                 currencyIcon = Or(ItemKey(e.currencyIcon, fileName), old != null ? old.currencyIcon : ""), music = Or(e.music != null ? fileName(e.music) : "", old != null ? old.music : "")
             };
+            if (e.talk != null) j.talk.AddRange(e.talk);
             foreach (var m in e.missions)
             {
                 if (m == null) continue;
@@ -460,10 +507,10 @@ namespace Aetherweave.EditorTools
                 var jm = new ContentGenerator.JMission { id = m.id, name = m.displayName, kind = m.kind.ToString(), desc = m.description, scene = m.scene != null ? m.scene.id : "" };
                 if (m.kind != EventMissionKind.Story)
                 {
-                    jm.stamina = m.staminaCost; jm.currency = m.currencyReward; jm.tickets = m.firstClearTickets; jm.gems = m.firstClearGems;
+                    jm.stamina = m.staminaCost; jm.currency = m.currencyReward; jm.tickets = m.firstClearTickets; jm.gems = m.firstClearGems; jm.goal = m.goal ?? ""; jm.goalReward = m.goalReward;
                     if (m.stage != null)
                     {
-                        jm.level = m.stage.level;
+                        jm.level = m.stage.level; jm.power = m.stage.enemyPower; jm.attack = m.stage.enemyAttack; jm.place = m.stage.battlePlace ?? "";
                         jm.bg = Or(backgroundKey(m.stage.background), om != null ? om.bg : "");
                         jm.intro = m.stage.introScene != null ? m.stage.introScene.id : ""; jm.outro = m.stage.outroScene != null ? m.stage.outroScene.id : "";
                         foreach (var w in m.stage.waves) { var jw = new ContentGenerator.JWave(); foreach (var x in w.enemies) if (x != null) jw.enemies.Add(x.id); jm.waves.Add(jw); }
@@ -477,7 +524,7 @@ namespace Aetherweave.EditorTools
                 var os = old == null ? null : old.store.Find(x => x.id == s.id);
                 j.store.Add(new ContentGenerator.JShopItem { id = s.id, name = s.displayName, desc = s.description, kind = s.kind.ToString(), costume = s.costume, price = s.price, amount = s.amount, lifetimeLimit = s.lifetimeLimit, icon = Or(ItemKey(s.icon, fileName), os != null ? os.icon : "") });
             }
-            j.minigame = new ContentGenerator.JMini { name = e.miniGameName, seconds = e.miniGameSeconds };
+            j.minigame = new ContentGenerator.JMini { name = e.miniGameName, kind = e.miniGame.ToString(), seconds = e.miniGameSeconds };
             foreach (var r in e.miniGameRewards) if (r != null) j.minigame.rewards.Add(new ContentGenerator.JReward { score = r.score, kind = r.kind.ToString(), amount = r.amount });
             return j;
         }
@@ -555,20 +602,21 @@ namespace Aetherweave.EditorTools
                 {
                     var ws = new List<string>();
                     foreach (var w in m.waves) { var es = new List<string>(); foreach (var x in w.enemies) es.Add("        " + Q(x)); ws.Add(new Obj(6).Raw("enemies", List(es, 7)).ToString()); }
-                    o.N("level", m.level).Raw("waves", List(ws, 5)).N("stamina", m.stamina).N("currency", m.currency).N("tickets", m.tickets, false).N("gems", m.gems, false).S("bg", m.bg).S("intro", m.intro).S("outro", m.outro);
+                    o.N("level", m.level).F("power", m.power > 0 ? m.power : 1f).F("attack", m.attack > 0 ? m.attack : 1f).Raw("waves", List(ws, 5)).N("stamina", m.stamina).N("currency", m.currency).N("tickets", m.tickets, false).N("gems", m.gems, false).S("bg", m.bg).S("intro", m.intro).S("outro", m.outro).S("goal", m.goal).N("goalReward", m.goalReward, false).S("place", m.place);
                 }
                 ms.Add(o.ToString());
             }
             var st = new List<string>();
             foreach (var s in e.store)
                 st.Add(new Obj(4).S("id", s.id, true).S("name", s.name, true).S("desc", s.desc, true).S("kind", s.kind, true).S("costume", s.costume).N("price", s.price).N("amount", s.amount).N("lifetimeLimit", s.lifetimeLimit).S("icon", s.icon).ToString());
+            var tk = new List<string>(); foreach (var t in e.talk) tk.Add("    " + Q(t));
             var o2 = new Obj(2).S("id", e.id, true).S("name", e.name, true).S("subtitle", e.subtitle, true).S("desc", e.desc, true).S("endDate", e.endDate, true).S("needStage", e.needStage).S("hero", e.hero, true).S("background", e.background, true)
-                .S("currencyName", e.currencyName, true).S("currencyIcon", e.currencyIcon, true).Raw("missions", List(ms, 3)).Raw("store", List(st, 3));
+                .S("currencyName", e.currencyName, true).S("currencyIcon", e.currencyIcon, true).Raw("talk", List(tk, 3)).Raw("missions", List(ms, 3)).Raw("store", List(st, 3));
             if (e.minigame != null)
             {
                 var rs = new List<string>();
                 foreach (var r in e.minigame.rewards) rs.Add(new Obj(5).N("score", r.score).S("kind", r.kind, true).N("amount", r.amount).ToString());
-                o2.Raw("minigame", new Obj(3).S("name", e.minigame.name, true).F("seconds", e.minigame.seconds).Raw("rewards", List(rs, 4)).ToString().TrimStart());
+                o2.Raw("minigame", new Obj(3).S("name", e.minigame.name, true).S("kind", e.minigame.kind).F("seconds", e.minigame.seconds).Raw("rewards", List(rs, 4)).ToString().TrimStart());
             }
             return o2.S("music", e.music).ToString();
         }

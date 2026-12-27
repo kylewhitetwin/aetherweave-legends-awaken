@@ -101,6 +101,8 @@ namespace Aetherweave
         public List<string> firstClaimed = new List<string>();
         public List<PurchaseCount> bought = new List<PurchaseCount>();
         public List<int> miniClaimed = new List<int>();
+        /// <summary>Goals reached, "mission:0" to "mission:2" (EventGoals).</summary>
+        public List<string> goals = new List<string>();
     }
 
     [Serializable]

@@ -9,7 +9,7 @@ namespace Aetherweave
     /// <summary>
     /// The event map (beta), first built as Campaign menu 3D beta 2 (owner, 21 Dec 2026): the patolli board. Owner,
     /// later that day: it fits an event better, so it moved to the event's Story tab as "Event map beta" (beside the
-    /// mission list), dressed for the festival (papel picado, lanterns, feathers, festival colours in the paint). A woven reed mat on a stone floor, lit by two
+    /// mission list), dressed for the festival (papel picado, marigolds, feathers, festival colours in the paint). A woven reed mat on a stone floor, lit by two
     /// braziers, with the cross-shaped board of patolli painted on it in red ochre and black. Owner's choices: the
     /// painted reed mat; chapters I-IV each own an arm of the cross (five squares out along one lane, the boss on the
     /// rounded tip, the other lane the way back) and the last chapter is the stepped pyramid in the centre; the same
@@ -308,12 +308,12 @@ namespace Aetherweave
         }
 
         // =====================================================================
-        // the festival dressing: papel picado on strings round three sides, paper lanterns, feathers on the mat
+        // the festival dressing: papel picado on strings round three sides, marigolds, feathers on the mat
         // =====================================================================
 
         class Flag { public Transform t; public float seed; }
         readonly List<Flag> flags = new List<Flag>();
-        readonly List<Transform> lanterns = new List<Transform>();
+        readonly List<Transform> bunches = new List<Transform>();
         [AutoStaticsCleanup] static Texture2D picadoTex;
 
         void BuildFestival()
@@ -360,20 +360,18 @@ namespace Aetherweave
                     flags.Add(new Flag { t = holder.transform, seed = n * 1.37f });
                 }
             }
-            // paper lanterns hanging at the far corners and over the sides
-            var paper = RenderKit.Lit(null, new Color32(250, 150, 60, 255), 0.2f);
-            RenderKit.Emit(paper, new Color(0.9f, 0.42f, 0.12f));
-            var paper2 = RenderKit.Lit(null, new Color32(230, 60, 110, 255), 0.2f);
-            RenderKit.Emit(paper2, new Color(0.8f, 0.16f, 0.32f));
+            // bunches of marigolds hanging at the far corners and over the sides (27 Dec: they were paper lanterns, which nobody here has)
+            var paper = RenderKit.Lit(null, new Color32(244, 132, 24, 255), 0.1f);
+            var paper2 = RenderKit.Lit(null, new Color32(250, 186, 44, 255), 0.1f);
             var spots = new[] { new Vector3(-px, 1.6f, pzN), new Vector3(px, 1.6f, pzN), new Vector3(-px, 1.6f, 0.2f), new Vector3(px, 1.6f, 0.2f), new Vector3(0f, 1.45f, pzN) };
             for (int i = 0; i < spots.Length; i++)
             {
-                var holder = new GameObject("Lantern"); holder.transform.SetParent(t, false); holder.transform.position = spots[i] + Vector3.up * 0.9f;
-                var body = Piece("Paper", Meshes.Blob(0.32f, 16, 50 + i), i % 2 == 0 ? paper : paper2, holder.transform);
+                var holder = new GameObject("Marigolds"); holder.transform.SetParent(t, false); holder.transform.position = spots[i] + Vector3.up * 0.9f;
+                var body = Piece("Flowers", Meshes.Blob(0.32f, 16, 50 + i), i % 2 == 0 ? paper : paper2, holder.transform);
                 body.transform.localPosition = Vector3.down * 0.9f; body.transform.localScale = new Vector3(1f, 1.25f, 1f);
                 var capTop = Piece("Cap", Meshes.Cylinder(0.14f, 0.06f, 12, 1f), cord, holder.transform); capTop.transform.localPosition = Vector3.down * 0.55f;
                 var hang = Piece("Cord", Meshes.Cylinder(0.01f, 0.5f, 5, 1f), cord, holder.transform); hang.transform.localPosition = Vector3.down * 0.5f;
-                lanterns.Add(holder.transform);
+                bunches.Add(holder.transform);
             }
             // quetzal feathers dropped on the mat's empty corners
             var rng = new System.Random(17);
@@ -435,8 +433,8 @@ namespace Aetherweave
                 float sway = Mathf.Sin(time * 1.7f + f.seed) * 9f + Mathf.Sin(time * 3.9f + f.seed * 2f) * 3f;
                 if (f.t.childCount > 0) f.t.GetChild(0).localRotation = Quaternion.Euler(sway, 0f, 0f);
             }
-            for (int i = 0; i < lanterns.Count; i++)
-                lanterns[i].localRotation = Quaternion.Euler(Mathf.Sin(time * 1.1f + i) * 3f, 0f, Mathf.Cos(time * 0.9f + i * 1.7f) * 3f);
+            for (int i = 0; i < bunches.Count; i++)
+                bunches[i].localRotation = Quaternion.Euler(Mathf.Sin(time * 1.1f + i) * 3f, 0f, Mathf.Cos(time * 0.9f + i * 1.7f) * 3f);
         }
 
         /// <summary>The fires flicker and face the camera; their light and coals breathe with them.</summary>
