@@ -15,7 +15,7 @@ namespace Aetherweave
     /// </summary>
     public class HallStage : StagePlace
     {
-        enum Kind { Pillar, Fire, Bowl, Crate, Jar, Sack, Timber, Coffin, Step, Seat, Frame, Banner, Root, Rubble, Rock }
+        enum Kind { Pillar, Fire, Bowl, Crate, Jar, Sack, Timber, Coffin, Step, Seat, Frame, Banner, Root, Fallen, Rock }
 
         /// <summary>One thing in the layout: r is its half width, h its height, y where it starts.</summary>
         struct Item { public Kind kind; public float side, depth, r, h, y, turn; public int seed; }
@@ -117,9 +117,6 @@ namespace Aetherweave
         // ================================================================ surfaces and simple pieces
 
         Material floor, wall, dark, fret, gold, wood, bed;
-        static Quaternion Facing { get { return Quaternion.Euler(0f, 30f, 0f); } }   // square to the camera's own left-right
-        static Vector3 Right { get { return new Vector3(0.8660254f, 0f, -0.5f); } }
-        static Vector3 Away { get { return new Vector3(0.5f, 0f, 0.8660254f); } }
 
         void Surfaces()
         {
@@ -134,96 +131,22 @@ namespace Aetherweave
             wood = Mat("wood_planks", new Color(0.45f, 0.30f, 0.20f), new Color(1.12f, 0.96f, 0.80f), 0.08f, 0f, 1f);
         }
 
-        /// <summary>A box standing square to the camera: its middle, its foot, and its size.</summary>
-        static void Block(StageMesh.Builder b, float side, float foot, float depth, float w, float h, float d, float tile, bool band = false)
-        {
-            b.Box(At(side, foot + h * 0.5f, depth), new Vector3(w, h, d), Facing, tile, false, band);
-        }
-
-        /// <summary>An upright picture facing the camera's way, flat to the back wall.</summary>
-        static void Panel(StageMesh.Builder b, float side, float foot, float depth, float w, float h, Vector2 uv0, Vector2 uv1, Color c)
-        {
-            int i = b.Count;
-            b.Card(At(side, foot, depth), w, h, Right, uv0, uv1);
-            for (int k = 0; k < 4; k++) b.col[i + k] = c;
-        }
-
-        /// <summary>A flat picture on the floor.</summary>
-        static void Lie(StageMesh.Builder b, float side, float y, float depth, float w, float d, Color c)
-        {
-            int i = b.Count;
-            b.Quad(At(side - w * 0.5f, y, depth - d * 0.5f), At(side - w * 0.5f, y, depth + d * 0.5f), At(side + w * 0.5f, y, depth + d * 0.5f), At(side + w * 0.5f, y, depth - d * 0.5f),
-                new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
-            for (int k = 0; k < 4; k++) b.col[i + k] = c;
-        }
-
-        /// <summary>An upright disc (or ring, when inner isn't 0) facing the fight; uv is the picture's middle and half size.</summary>
-        static void Disc(StageMesh.Builder b, Vector3 mid, float inner, float outer, int sides, Vector2 uvMid, Vector2 uvHalf, Color c)
-        {
-            for (int i = 0; i < sides; i++)
-            {
-                float a0 = i * 2f * Mathf.PI / sides, a1 = (i + 1) * 2f * Mathf.PI / sides;
-                Vector2 u0 = new Vector2(Mathf.Sin(a0), Mathf.Cos(a0)), u1 = new Vector2(Mathf.Sin(a1), Mathf.Cos(a1));
-                System.Func<Vector2, float, Vector3> p = (u, r) => mid + Right * (u.x * r) + new Vector3(0f, u.y * r, 0f);
-                System.Func<Vector2, float, Vector2> t = (u, r) => new Vector2(uvMid.x + u.x * uvHalf.x * r / outer, uvMid.y + u.y * uvHalf.y * r / outer);
-                int k = b.Count;
-                var n = -Away;
-                b.QuadN(p(u0, inner), p(u0, outer), p(u1, outer), p(u1, inner), t(u0, inner), t(u0, outer), t(u1, outer), t(u1, inner), n, n, n, n);
-                for (int q = 0; q < 4; q++) b.col[k + q] = c;
-            }
-        }
-
-        static void Floor(StageMesh.Builder b, float s0, float s1, float d0, float d1, float y, float tile)
-        {
-            b.QuadN(At(s0, y, d0), At(s0, y, d1), At(s1, y, d1), At(s1, y, d0),
-                new Vector2(s0 / tile, d0 / tile), new Vector2(s0 / tile, d1 / tile), new Vector2(s1 / tile, d1 / tile), new Vector2(s1 / tile, d0 / tile),
-                Vector3.up, Vector3.up, Vector3.up, Vector3.up);
-        }
-
-        /// <summary>A bending tube through these points (roots): thick at the start, thin at the end.</summary>
-        static void Tube(StageMesh.Builder b, Vector3[] path, float r0, float r1, int sides, float tile)
-        {
-            int n = path.Length;
-            var ring = new Vector3[n, sides]; var nrm = new Vector3[n, sides];
-            float run = 0f; var along = new float[n];
-            for (int i = 0; i < n; i++)
-            {
-                var dir = (path[Mathf.Min(n - 1, i + 1)] - path[Mathf.Max(0, i - 1)]).normalized;
-                var u = Vector3.Cross(dir, Away).normalized; var v = Vector3.Cross(dir, u);
-                float r = Mathf.Lerp(r0, r1, i / (float)(n - 1));
-                if (i > 0) run += (path[i] - path[i - 1]).magnitude;
-                along[i] = run / tile;
-                for (int k = 0; k < sides; k++)
-                {
-                    float a = k * 2f * Mathf.PI / sides;
-                    nrm[i, k] = u * Mathf.Cos(a) + v * Mathf.Sin(a); ring[i, k] = path[i] + nrm[i, k] * r;
-                }
-            }
-            for (int i = 0; i < n - 1; i++)
-                for (int k = 0; k < sides; k++)
-                {
-                    int q = (k + 1) % sides; float u0 = k * 1.6f / sides, u1 = (k + 1) * 1.6f / sides;
-                    b.QuadN(ring[i, k], ring[i, q], ring[i + 1, q], ring[i + 1, k], new Vector2(u0, along[i]), new Vector2(u1, along[i]), new Vector2(u1, along[i + 1]), new Vector2(u0, along[i + 1]),
-                        nrm[i, k], nrm[i, q], nrm[i + 1, q], nrm[i + 1, k]);
-                }
-        }
-
         // ================================================================ the rooms
 
         void Room(Near k)
         {
             float back = WallAt(look.kind);
-            Floor(k[floor], -60f, 70f, -14f, back, 0f, Is(StageKind.Storeroom) ? 3.2f : 1.9f);
-            Block(k[wall], 5f, 0f, back + 0.5f, 130f, 9f, 1f, Is(StageKind.Storeroom) ? 3f : 2.2f);
+            StageDraw.Floor(k[floor], -60f, 70f, -14f, back, 0f, Is(StageKind.Storeroom) ? 3.2f : 1.9f);
+            StageDraw.Block(k[wall], 5f, 0f, back + 0.5f, 130f, 9f, 1f, Is(StageKind.Storeroom) ? 3f : 2.2f);
             if (Is(StageKind.Storeroom))
             {
-                Block(k[wood], 5f, 3.9f, back - 0.12f, 130f, 0.34f, 0.3f, 1.4f);   // a beam along the wall, and a plank skirting
-                Block(k[wood], 5f, 0f, back - 0.05f, 130f, 0.5f, 0.12f, 1.4f);
+                StageDraw.Block(k[wood], 5f, 3.9f, back - 0.12f, 130f, 0.34f, 0.3f, 1.4f);   // a beam along the wall, and a plank skirting
+                StageDraw.Block(k[wood], 5f, 0f, back - 0.05f, 130f, 0.5f, 0.12f, 1.4f);
                 return;
             }
-            Block(k[dark], 5f, 0f, back - 0.12f, 130f, 0.7f, 0.3f, 1.6f);
-            Block(k[fret], 5f, Is(StageKind.Tomb) ? 0.72f : 3.55f, back - 0.06f, 130f, 0.5f, 0.16f, 1f, true);
-            Block(k[fret], 5f, 4.55f, back - 0.06f, 130f, 0.5f, 0.16f, 1f, true);
+            StageDraw.Block(k[dark], 5f, 0f, back - 0.12f, 130f, 0.7f, 0.3f, 1.6f);
+            StageDraw.Block(k[fret], 5f, Is(StageKind.Tomb) ? 0.72f : 3.55f, back - 0.06f, 130f, 0.5f, 0.16f, 1f, true);
+            StageDraw.Block(k[fret], 5f, 4.55f, back - 0.06f, 130f, 0.5f, 0.16f, 1f, true);
 
             if (Is(StageKind.Halls))
             {
@@ -231,12 +154,12 @@ namespace Aetherweave
                 for (int i = 0; i < 3; i++)
                 {
                     float w = 1.55f + i * 0.42f, h = 3.3f + i * 0.34f, d = back - 0.12f - (2 - i) * 0.2f;
-                    for (int s = -1; s <= 1; s += 2) Block(k[dark], 0.4f + s * (w + 0.21f), 0f, d, 0.42f, h, 0.5f, 1.5f);
-                    Block(k[dark], 0.4f, h - 0.34f, d, w * 2f + 0.84f, 0.42f, 0.5f, 1.5f);
+                    for (int s = -1; s <= 1; s += 2) StageDraw.Block(k[dark], 0.4f + s * (w + 0.21f), 0f, d, 0.42f, h, 0.5f, 1.5f);
+                    StageDraw.Block(k[dark], 0.4f, h - 0.34f, d, w * 2f + 0.84f, 0.42f, 0.5f, 1.5f);
                 }
-                Block(k[gold], 0.4f, 4.06f, back - 0.6f, 1.1f, 0.22f, 0.1f, 1f);
+                StageDraw.Block(k[gold], 0.4f, 4.06f, back - 0.6f, 1.1f, 0.22f, 0.1f, 1f);
             }
-            else if (Is(StageKind.Throne)) Block(k[Runner()], 0.6f, 0.005f, 0.6f, 3.1f, 0.02f, 13.6f, 1.6f);
+            else if (Is(StageKind.Throne)) StageDraw.Block(k[Runner()], 0.6f, 0.005f, 0.6f, 3.1f, 0.02f, 13.6f, 1.6f);
         }
 
         Material Runner() { return Mat("banner_fabric_red", new Color(0.70f, 0.13f, 0.10f), new Color(0.74f, 0.66f, 0.62f), 0.05f, 0f, 0.6f); }
@@ -245,7 +168,7 @@ namespace Aetherweave
         void Cave(Near k, Transform root)
         {
             const float Edge = 8.4f;
-            Floor(k[floor], -60f, 70f, -14f, Edge, 0f, 3.4f);
+            StageDraw.Floor(k[floor], -60f, 70f, -14f, Edge, 0f, 3.4f);
             var bank = k[Bark()];
             // the shelf's edge is bound with roots lying along it
             for (int i = 0; i < 11; i++)
@@ -253,7 +176,7 @@ namespace Aetherweave
                 float s = -26f + i * 5.6f;
                 var path = new Vector3[6];
                 for (int q = 0; q < 6; q++) path[q] = At(s + q * 1.45f, 0.02f + 0.2f * Mathf.Sin(q * 1.3f + i), Edge + 0.25f * Mathf.Sin(q * 1.9f + i * 2f));
-                Tube(bank, path, 0.3f + 0.08f * (i % 3), 0.16f, 6, 1.6f);
+                StageDraw.Tube(bank, path, 0.3f + 0.08f * (i % 3), 0.16f, 6, 1.6f);
             }
             // thin ones hanging down over the water
             float[,] hang = { { -8f, 12f, 3.4f }, { -2.6f, 10.5f, 4.2f }, { 0.4f, 14f, 3.2f }, { 3.6f, 10.8f, 3.9f }, { 7.8f, 14f, 2.8f }, { -11.6f, 14f, 3f }, { 12f, 11f, 3.8f }, { 17f, 13f, 3f }, { -17f, 11f, 3.6f } };
@@ -261,16 +184,16 @@ namespace Aetherweave
             {
                 var path = new Vector3[6];
                 for (int q = 0; q < 6; q++) path[q] = At(hang[i, 0] + 0.35f * Mathf.Sin(q * 1.1f + i * 2f), Mathf.Lerp(9f, hang[i, 2], q / 5f), hang[i, 1]);
-                Tube(bank, path, 0.15f, 0.03f, 5, 1.4f);
+                StageDraw.Tube(bank, path, 0.15f, 0.03f, 5, 1.4f);
             }
             var t = CityTex.Load("water_lake");
             water = Lit(t != null ? t : ProtoTextures.Rock(), t != null ? new Color(0.20f, 0.26f, 0.24f) : new Color(0.05f, 0.14f, 0.16f), 0.85f, 0f);
             var w = new StageMesh.Builder();
-            Floor(w, -80f, 90f, Edge - 0.3f, 60f, -0.55f, 7f);
+            StageDraw.Floor(w, -80f, 90f, Edge - 0.3f, 60f, -0.55f, 7f);
             Piece("BlackWater", w.ToMesh("BlackWater"), water, root, false);
             // old steps and blocks standing in the water
-            Block(k[wall], 11.5f, -0.6f, 16f, 6.4f, 1f, 4f, 1.6f); Block(k[wall], 12f, 0.4f, 16.6f, 4.4f, 0.8f, 2.8f, 1.6f); Block(k[wall], 12.4f, 1.2f, 17f, 2.6f, 2.6f, 1.6f, 1.6f);
-            Block(k[wall], -13.6f, -0.6f, 19f, 5f, 1.5f, 3f, 1.6f); Block(k[wall], -14f, 0.9f, 19.4f, 3f, 1.2f, 2f, 1.6f);
+            StageDraw.Block(k[wall], 11.5f, -0.6f, 16f, 6.4f, 1f, 4f, 1.6f); StageDraw.Block(k[wall], 12f, 0.4f, 16.6f, 4.4f, 0.8f, 2.8f, 1.6f); StageDraw.Block(k[wall], 12.4f, 1.2f, 17f, 2.6f, 2.6f, 1.6f, 1.6f);
+            StageDraw.Block(k[wall], -13.6f, -0.6f, 19f, 5f, 1.5f, 3f, 1.6f); StageDraw.Block(k[wall], -14f, 0.9f, 19.4f, 3f, 1.2f, 2f, 1.6f);
         }
         Material water, barkMat;
         Material Bark()
@@ -300,9 +223,15 @@ namespace Aetherweave
             System.Action<Kind, float, float, float, float, float> put = (what, side, depth, r, h, y) =>
                 l.Add(new Item { kind = what, side = side, depth = depth, r = r, h = h, y = y, turn = roll(0f, 360f), seed = l.Count });
 
-            // broken stone in the near corners, below the feet
+            // the near corners, below the feet: sacks, cave rocks, a fallen block of the wall; the great rooms are kept clear
             float[,] near = { { -9.4f, -5.9f }, { -8.1f, -6.5f }, { 7.3f, -6.5f }, { 8.7f, -6.1f } };
-            for (int i = 0; i < near.GetLength(0); i++) put(kind == StageKind.Storeroom ? Kind.Sack : Kind.Rubble, near[i, 0], near[i, 1], 0.55f, FrontHeight(near[i, 1]) * roll(0.55f, 0.8f), 0f);
+            for (int i = 0; i < near.GetLength(0); i++)
+            {
+                float h = FrontHeight(near[i, 1]) * roll(0.55f, 0.8f);
+                if (kind == StageKind.Storeroom) put(Kind.Sack, near[i, 0], near[i, 1], 0.55f, h, 0f);
+                else if (kind == StageKind.Roots) put(Kind.Rock, near[i, 0], near[i, 1], 0.55f, h, 0f);
+                else if ((kind == StageKind.Halls || kind == StageKind.Tomb) && i % 3 == 0) put(Kind.Fallen, near[i, 0], near[i, 1], 0.6f, 0.5f, 0f);
+            }
 
             switch (kind)
             {
@@ -340,14 +269,15 @@ namespace Aetherweave
                     put(Kind.Bowl, -3.6f, 7.2f, 0.45f, 1.3f, 0f); put(Kind.Bowl, 7.4f, 7f, 0.45f, 1.3f, 0f);
                     break;
                 case StageKind.Sunwheel:
-                    // the painting's room: a stair up to the wheel between two painted piers, low walls with fires, columns down both sides
-                    for (int i = 0; i < 5; i++) put(Kind.Step, 0.8f, back - 4.1f + i * 0.5f, 4.6f - i * 0.28f, 0.2f, i * 0.2f);
-                    put(Kind.Frame, -2.35f, back - 0.75f, 0.42f, 6.4f, 0f); put(Kind.Frame, 3.95f, back - 0.75f, 0.42f, 6.4f, 0f);
-                    float[,] aisle = { { -7.4f, 11.6f }, { 9f, 11.6f }, { -10.6f, 8.6f }, { 12.2f, 8.6f }, { -13.4f, 11.6f }, { 15f, 11.6f }, { -19.5f, 11.6f }, { 21f, 11.6f } };
+                    // the painting's room: a stair up to the wheel between two painted piers (left of the middle, see WheelSide), low walls with fires, columns down both sides
+                    const float W = WheelSide;
+                    for (int i = 0; i < 3; i++) put(Kind.Step, W, back - 3.2f + i * 0.55f, 3.9f - i * 0.3f, 0.1f, i * 0.1f);
+                    put(Kind.Frame, W - 2.7f, back - 0.75f, 0.42f, 6.4f, 0f); put(Kind.Frame, W + 2.7f, back - 0.75f, 0.42f, 6.4f, 0f);
+                    float[,] aisle = { { W - 7.4f, 11.6f }, { W + 7.4f, 11.6f }, { 8f, 11.6f }, { 14.2f, 11.6f }, { 20.4f, 11.6f }, { -19.6f, 11.6f }, { 11.4f, 8.6f }, { -14.2f, 8.6f } };
                     for (int i = 0; i < aisle.GetLength(0); i++) put(Kind.Pillar, aisle[i, 0], aisle[i, 1], 0.55f, 7f, 0f);
-                    put(Kind.Fire, -6.3f, 8f, 0.6f, 1.9f, 0f); put(Kind.Fire, 7.9f, 8f, 0.6f, 1.9f, 0f); put(Kind.Fire, -12.4f, 7f, 0.7f, 2.1f, 0f); put(Kind.Fire, 14f, 7f, 0.7f, 2.1f, 0f);
-                    put(Kind.Banner, -9.2f, back - 0.5f, 0.8f, 5f, 0f); put(Kind.Banner, 10.8f, back - 0.5f, 0.8f, 5f, 0f);
-                    put(Kind.Bowl, -4.55f, 9.7f, 0.4f, 0.95f, 0.95f); put(Kind.Bowl, 6.15f, 9.7f, 0.4f, 0.95f, 0.95f);       // on the low walls
+                    put(Kind.Fire, W + 6.6f, 8f, 0.6f, 1.9f, 0f); put(Kind.Fire, 7.4f, 8f, 0.6f, 1.9f, 0f); put(Kind.Fire, W - 6.4f, 8f, 0.6f, 1.9f, 0f); put(Kind.Fire, 14.4f, 7f, 0.7f, 2.1f, 0f);
+                    put(Kind.Banner, 4.8f, back - 0.5f, 0.8f, 5f, 0f); put(Kind.Banner, 17.3f, back - 0.5f, 0.8f, 5f, 0f); put(Kind.Banner, -16.4f, back - 0.5f, 0.8f, 5f, 0f);
+                    put(Kind.Bowl, W - 4.65f, 9.7f, 0.4f, 0.95f, 0.8f); put(Kind.Bowl, W + 4.65f, 9.7f, 0.4f, 0.95f, 0.8f);       // on the low walls
                     break;
                 default:
                     float[] line = { -21f, -15f, -9.2f, -4f, 4.8f, 10f, 15.8f, 22f };
@@ -377,10 +307,10 @@ namespace Aetherweave
                     case Kind.Pillar:
                     {
                         var m = Is(StageKind.Throne) || Is(StageKind.Sunwheel) ? dark : wall;
-                        Block(k[m], i.side, 0f, i.depth, i.r * 2f, i.h, i.r * 2f, 1.7f);
-                        Block(k[dark], i.side, 0f, i.depth, i.r * 2.6f, 0.45f, i.r * 2.6f, 1.4f);
-                        Block(k[fret], i.side, 3.1f, i.depth, i.r * 2.12f, 0.5f, i.r * 2.12f, 1f, true);
-                        if (m == dark) Block(k[gold], i.side, 2.92f, i.depth, i.r * 2.2f, 0.1f, i.r * 2.2f, 1f);
+                        StageDraw.Block(k[m], i.side, 0f, i.depth, i.r * 2f, i.h, i.r * 2f, 1.7f);
+                        StageDraw.Block(k[dark], i.side, 0f, i.depth, i.r * 2.6f, 0.45f, i.r * 2.6f, 1.4f);
+                        StageDraw.Block(k[fret], i.side, 3.1f, i.depth, i.r * 2.12f, 0.5f, i.r * 2.12f, 1f, true);
+                        if (m == dark) StageDraw.Block(k[gold], i.side, 2.92f, i.depth, i.r * 2.2f, 0.1f, i.r * 2.2f, 1f);
                         break;
                     }
                     case Kind.Fire: case Kind.Bowl:
@@ -412,44 +342,48 @@ namespace Aetherweave
                         if (sack == null) sack = Lit(ProtoTextures.Sand(), new Color(0.66f, 0.55f, 0.40f), 0.03f);
                         Stone(k[sack], at, i.r, i.h, i.seed);
                         break;
-                    case Kind.Rubble: case Kind.Rock:
+                    case Kind.Fallen:
+                        // a squared block out of the wall, lying askew
+                        k[wall].Box(at + new Vector3(0f, 0.2f, 0f), new Vector3(1.1f, 0.5f, 0.62f), Quaternion.Euler(0f, 30f + (i.side < 0f ? 24f : -31f), 0f) * Quaternion.Euler(0f, 0f, 7f), 1.6f);
+                        break;
+                    case Kind.Rock:
                         if (rock == null) rock = Lit(ProtoTextures.Rock(), Is(StageKind.Roots) ? new Color(0.44f, 0.54f, 0.50f) : new Color(0.46f, 0.43f, 0.41f), 0.08f);
                         Stone(k[rock], at, i.r, i.h, i.seed);
                         break;
-                    case Kind.Timber: Block(k[wood], i.side, 0f, i.depth, 0.36f, i.h, 0.36f, 1.4f); break;
+                    case Kind.Timber: StageDraw.Block(k[wood], i.side, 0f, i.depth, 0.36f, i.h, 0.36f, 1.4f); break;
                     case Kind.Coffin:
-                        Block(k[wall], i.side, 0f, i.depth, i.r * 2f, 0.72f, 1.3f, 1.4f);
-                        Block(k[fret], i.side, 0.16f, i.depth, i.r * 2.03f, 0.4f, 1.34f, 1f, true);
-                        Block(k[wall], i.side, 0.72f, i.depth, i.r * 2.14f, 0.2f, 1.5f, 1.4f); Block(k[gold], i.side, 0.92f, i.depth, i.r * 1.5f, 0.06f, 0.16f, 1f); Block(k[wall], i.side, 0.92f, i.depth + 0.12f, i.r * 1.7f, 0.12f, 0.7f, 1.4f);
+                        StageDraw.Block(k[wall], i.side, 0f, i.depth, i.r * 2f, 0.72f, 1.3f, 1.4f);
+                        StageDraw.Block(k[fret], i.side, 0.16f, i.depth, i.r * 2.03f, 0.4f, 1.34f, 1f, true);
+                        StageDraw.Block(k[wall], i.side, 0.72f, i.depth, i.r * 2.14f, 0.2f, 1.5f, 1.4f); StageDraw.Block(k[gold], i.side, 0.92f, i.depth, i.r * 1.5f, 0.06f, 0.16f, 1f); StageDraw.Block(k[wall], i.side, 0.92f, i.depth + 0.12f, i.r * 1.7f, 0.12f, 0.7f, 1.4f);
                         break;
                     case Kind.Step:
-                        Block(k[i.seed % 2 == 0 ? dark : wall], i.side, i.y, (i.depth + WallAt(look.kind)) * 0.5f, i.r * 2f, i.h, WallAt(look.kind) - i.depth, 1.5f);
-                        Block(k[gold], i.side, i.y + i.h - 0.05f, i.depth - 0.01f, i.r * 2f, 0.05f, 0.04f, 1f);   // a gold nosing, so the stair reads in the dark
+                        StageDraw.Block(k[i.seed % 2 == 0 ? dark : wall], i.side, i.y, (i.depth + WallAt(look.kind)) * 0.5f, i.r * 2f, i.h, WallAt(look.kind) - i.depth, 1.5f);
+                        StageDraw.Block(k[gold], i.side, i.y + i.h - 0.05f, i.depth - 0.01f, i.r * 2f, 0.05f, 0.04f, 1f);   // a gold nosing, so the stair reads in the dark
                         break;
                     case Kind.Seat:
                     {
                         // a high-backed stone seat, gold edges, a jaguar skin over it
                         var skin = Mat("jaguar_pelt", new Color(0.80f, 0.58f, 0.28f), new Color(0.90f, 0.84f, 0.76f), 0.05f, 0f, 0f);
-                        Block(k[dark], i.side, i.y, i.depth, i.r * 2f, 0.62f, 0.9f, 1.2f); Block(k[dark], i.side, i.y, i.depth + 0.38f, i.r * 1.7f, i.h, 0.24f, 1.2f);
-                        Block(k[skin], i.side, i.y + 0.62f, i.depth - 0.06f, i.r * 1.36f, 0.06f, 0.84f, 0.9f); Block(k[skin], i.side, i.y + 0.3f, i.depth - 0.48f, i.r * 1.0f, 0.38f, 0.05f, 0.9f);
-                        for (int s = -1; s <= 1; s += 2) { Block(k[gold], i.side + s * i.r * 0.9f, i.y + 0.62f, i.depth - 0.02f, 0.2f, 0.36f, 0.86f, 1f); Block(k[gold], i.side + s * i.r * 0.86f, i.y, i.depth + 0.36f, 0.1f, i.h + 0.12f, 0.3f, 1f); }
-                        Block(k[gold], i.side, i.y + i.h, i.depth + 0.36f, i.r * 1.8f, 0.14f, 0.3f, 1f);
+                        StageDraw.Block(k[dark], i.side, i.y, i.depth, i.r * 2f, 0.62f, 0.9f, 1.2f); StageDraw.Block(k[dark], i.side, i.y, i.depth + 0.38f, i.r * 1.7f, i.h, 0.24f, 1.2f);
+                        StageDraw.Block(k[skin], i.side, i.y + 0.62f, i.depth - 0.06f, i.r * 1.36f, 0.06f, 0.84f, 0.9f); StageDraw.Block(k[skin], i.side, i.y + 0.3f, i.depth - 0.48f, i.r * 1.0f, 0.38f, 0.05f, 0.9f);
+                        for (int s = -1; s <= 1; s += 2) { StageDraw.Block(k[gold], i.side + s * i.r * 0.9f, i.y + 0.62f, i.depth - 0.02f, 0.2f, 0.36f, 0.86f, 1f); StageDraw.Block(k[gold], i.side + s * i.r * 0.86f, i.y, i.depth + 0.36f, 0.1f, i.h + 0.12f, 0.3f, 1f); }
+                        StageDraw.Block(k[gold], i.side, i.y + i.h, i.depth + 0.36f, i.r * 1.8f, 0.14f, 0.3f, 1f);
                         break;
                     }
                     case Kind.Frame:
                     {
                         var paint = Mat("beam_painted", new Color(0.50f, 0.20f, 0.14f), new Color(1.15f, 1.05f, 1f), 0.1f, 0f, 0f);
-                        Block(k[dark], i.side, 0f, i.depth, i.r * 2.5f, i.h, 0.9f, 1.5f);
-                        Panel(k[paint], i.side, 1f, i.depth - 0.47f, i.r * 1.9f, 4.9f, new Vector2(0.10f, 0f), new Vector2(0.90f, 2.6f), Color.white);
-                        for (int s = -1; s <= 1; s += 2) Block(k[gold], i.side + s * i.r * 1.02f, 1f, i.depth - 0.46f, 0.07f, 4.9f, 0.06f, 1f);
+                        StageDraw.Block(k[dark], i.side, 0f, i.depth, i.r * 2.5f, i.h, 0.9f, 1.5f);
+                        StageDraw.Panel(k[paint], i.side, 1f, i.depth - 0.47f, i.r * 1.9f, 4.9f, new Vector2(0.10f, 0f), new Vector2(0.90f, 2.6f), Color.white);
+                        for (int s = -1; s <= 1; s += 2) StageDraw.Block(k[gold], i.side + s * i.r * 1.02f, 1f, i.depth - 0.46f, 0.07f, 4.9f, 0.06f, 1f);
                         break;
                     }
                     case Kind.Banner:
                         // a long cloth flat to the wall
                         if (cloth == null) cloth = Runner();
-                        Block(k[cloth], i.side, 1.5f, i.depth, i.r * 1.7f, i.h - 1.5f, 0.05f, 1.6f);
-                        Block(k[gold], i.side, 1.42f, i.depth, i.r * 1.9f, 0.1f, 0.1f, 1f);
-                        Disc(k[gold], At(i.side, 3.1f, i.depth - 0.05f), 0.26f, 0.44f, 16, new Vector2(0.5f, 0.5f), new Vector2(0.3f, 0.3f), Color.white);
+                        StageDraw.Block(k[cloth], i.side, 1.5f, i.depth, i.r * 1.7f, i.h - 1.5f, 0.05f, 1.6f);
+                        StageDraw.Block(k[gold], i.side, 1.42f, i.depth, i.r * 1.9f, 0.1f, 0.1f, 1f);
+                        StageDraw.Disc(k[gold], At(i.side, 3.1f, i.depth - 0.05f), 0.26f, 0.44f, 16, new Vector2(0.5f, 0.5f), new Vector2(0.3f, 0.3f), Color.white);
                         break;
                     case Kind.Root:
                     {
@@ -461,14 +395,14 @@ namespace Aetherweave
                             float t = q / 7f;
                             path[q] = At(i.side - way * (1f - t) * (1.8f + seed % 3) + 0.5f * Mathf.Sin(t * 5f + seed), Mathf.Lerp(9f, foot + 0.5f, Mathf.Pow(t, 0.85f)), i.depth + 0.4f * Mathf.Sin(t * 4f + seed * 2f));
                         }
-                        Tube(k[Bark()], path, r, r * 0.72f, i.depth < 16f ? 9 : 6, 2.4f);
+                        StageDraw.Tube(k[Bark()], path, r, r * 0.72f, i.depth < 16f ? 9 : 6, 2.4f);
                         if (i.depth > 16f) break;
                         for (int j = 0; j < 4; j++)
                         {
                             float a = -1.9f + j * 1.1f + 0.2f * (seed % 3);
                             var toe = new Vector3[5];
-                            for (int q = 0; q < 5; q++) { float t = q / 4f; toe[q] = path[7] + (Right * Mathf.Cos(a) - Away * (0.4f * Mathf.Sin(a) + 0.1f)) * (t * r * 3f) + new Vector3(0f, 0.35f * Mathf.Sin(t * 2.6f) - t * 0.55f, 0f); }
-                            Tube(k[Bark()], toe, r * 0.46f, r * 0.10f, 6, 1.6f);
+                            for (int q = 0; q < 5; q++) { float t = q / 4f; toe[q] = path[7] + (StageDraw.Right * Mathf.Cos(a) - StageDraw.Away * (0.4f * Mathf.Sin(a) + 0.1f)) * (t * r * 3f) + new Vector3(0f, 0.35f * Mathf.Sin(t * 2.6f) - t * 0.55f, 0f); }
+                            StageDraw.Tube(k[Bark()], toe, r * 0.46f, r * 0.10f, 6, 1.6f);
                         }
                         break;
                     }
@@ -480,21 +414,25 @@ namespace Aetherweave
 
         static readonly Vector2 WheelInPicture = new Vector2(0.4934f, 0.5903f);        // the wheel's middle in bg_sanctum, and its half size
         static readonly Vector2 WheelHalf = new Vector2(0.1047f, 0.1861f);
-        const float WheelSide = 0.8f, WheelR = 2.3f;
-        static Vector3 WheelMid { get { return At(WheelSide, 3.12f, WallAt(StageKind.Sunwheel) - 0.62f); } }
+        // Left of the middle and low, so a duel's screen leaves it whole: clear of the turn order (middle, down to 22%), the
+        // boss bar (right) and the buttons (left, down to 9%), at 16:9 and wider. Seen covered in Unity, 27 Dec.
+        const float WheelSide = -5.36f, WheelR = 1.9f, WheelHigh = 2.42f;
+        /// <summary>The wheel's middle (side, height, depth) and its gold rim's radius, for the test that no part of a duel's screen covers it.</summary>
+        public static float[] WheelSpot { get { return new[] { WheelSide, WheelHigh, WallAt(StageKind.Sunwheel) - 0.62f, WheelR * 1.09f }; } }
+        static Vector3 WheelMid { get { return At(WheelSide, WheelHigh, WallAt(StageKind.Sunwheel) - 0.62f); } }
         Transform turning;
 
         void Wheel(Near k, Transform root)
         {
             float back = WallAt(StageKind.Sunwheel);
             // the carved panel it stands against, and its gold rim
-            Block(k[dark], WheelSide, 0.6f, back - 0.2f, 5.6f, 5.8f, 0.4f, 1.8f);
-            Disc(k[gold], WheelMid - Away * 0.02f, WheelR * 0.985f, WheelR * 1.09f, 48, new Vector2(0.5f, 0.5f), new Vector2(1.4f, 1.4f), Color.white);
+            StageDraw.Block(k[dark], WheelSide, 0.3f, back - 0.2f, 5f, 6f, 0.4f, 1.8f);
+            StageDraw.Disc(k[gold], WheelMid - StageDraw.Away * 0.02f, WheelR * 0.985f, WheelR * 1.09f, 48, new Vector2(0.5f, 0.5f), new Vector2(1.4f, 1.4f), Color.white);
             // low walls either side of the stair, faced with the fret, a small fire on each
             for (int s = -1; s <= 1; s += 2)
             {
-                Block(k[dark], WheelSide + s * 5.35f, 0f, back - 2.2f, 1.5f, 0.95f, 3.6f, 1.5f);
-                Block(k[fret], WheelSide + s * 5.35f, 0.2f, back - 2.2f, 1.54f, 0.5f, 3.64f, 1f, true);
+                StageDraw.Block(k[dark], WheelSide + s * 4.65f, 0f, back - 2.2f, 1.5f, 0.8f, 3.6f, 1.5f);
+                StageDraw.Block(k[fret], WheelSide + s * 4.65f, 0.15f, back - 2.2f, 1.54f, 0.45f, 3.64f, 1f, true);
             }
             // animals painted along the walls, as in the chamber's own painting: the lower half of the garden mural
             var beasts = CityTex.Load("mural_4");
@@ -502,8 +440,8 @@ namespace Aetherweave
             {
                 var m = Mat("mural_4", Color.white, new Color(1.0f, 0.84f, 0.70f), 0.06f, 0f, 0f);
                 k.flat.Add(m);
-                float[] sides = { -17.2f, -11.2f, 12.8f, 18.8f };
-                for (int i = 0; i < sides.Length; i++) Panel(k[m], sides[i], 0.8f, back - 0.1f, 5.6f, 2.5f, new Vector2(i % 2, 0.02f), new Vector2(1 - i % 2, 0.62f), Color.white);
+                float[] sides = { -16.4f, 4.8f, 11.1f, 17.3f };
+                for (int i = 0; i < sides.Length; i++) StageDraw.Panel(k[m], sides[i], 0.8f, back - 0.1f, 5.6f, 2.5f, new Vector2(i % 2, 0.02f), new Vector2(1 - i % 2, 0.62f), Color.white);
             }
 
             // the wheel's face: the painted one; without the picture, the city's
@@ -512,10 +450,10 @@ namespace Aetherweave
             if (picture != null && picture.texture != null && picture.name.Contains("sanctum")) face = picture.texture;
             else { face = CityTex.Sunwheel(); mid = half = new Vector2(0.5f, 0.5f); }
             var b = new StageMesh.Builder();
-            Disc(b, Vector3.zero, 0f, WheelR, 48, mid, half, Color.white);
+            StageDraw.Disc(b, Vector3.zero, 0f, WheelR, 48, mid, half, Color.white);
             // unlit: it is the light here
             var go = Piece("Sunwheel", b.ToMesh("Sunwheel"), Unlit(face, new Color(1f, 0.97f, 0.90f), 2001), root, false);
-            go.transform.localPosition = WheelMid - Away * 0.04f;
+            go.transform.localPosition = WheelMid - StageDraw.Away * 0.04f;
             turning = go.transform;
         }
 
@@ -539,8 +477,8 @@ namespace Aetherweave
                 float[,] pools = { { -3.5f, 28f, 13f }, { 8f, 30f, 10f }, { -19f, 29f, 10f }, { 25f, 29f, 11f } };
                 for (int i = 0; i < pools.GetLength(0); i++)
                 {
-                    Panel(g, pools[i, 0], -0.55f - pools[i, 2] * 0.3f, pools[i, 1], pools[i, 2] * 1.4f, pools[i, 2], Vector2.zero, Vector2.one, new Color(0.18f, 0.86f, 0.80f, 0.42f));
-                    Lie(g, pools[i, 0] * 0.8f, -0.52f, 17f, pools[i, 2] * 0.6f, 15f, new Color(0.22f, 0.92f, 0.84f, 0.26f));
+                    StageDraw.Panel(g, pools[i, 0], -0.55f - pools[i, 2] * 0.3f, pools[i, 1], pools[i, 2] * 1.4f, pools[i, 2], Vector2.zero, Vector2.one, new Color(0.18f, 0.86f, 0.80f, 0.42f));
+                    StageDraw.Lie(g, pools[i, 0] * 0.8f, -0.52f, 17f, pools[i, 2] * 0.6f, 15f, new Color(0.22f, 0.92f, 0.84f, 0.26f));
                 }
                 Piece("CaveLight", g.ToMesh("CaveLight"), Unlit(soft, Color.white, 2001), root, false);
             }
@@ -556,8 +494,8 @@ namespace Aetherweave
                     // inside the doorway: dark, with a far light and its glow on the threshold
                     Color hole = new Color(0.03f, 0.022f, 0.025f, 1f);
                     shade.ColoredQuad(At(-1.15f, 0f, back - 0.3f), At(-1.15f, 3.1f, back - 0.3f), At(1.95f, 3.1f, back - 0.3f), At(1.95f, 0f, back - 0.3f), hole, hole, hole, hole, solid);
-                    Panel(shade, 0.4f, -0.9f, back - 0.31f, 2.5f, 3.9f, Vector2.zero, Vector2.one, Daylit ? new Color(1f, 0.92f, 0.74f, 0.75f) : new Color(1f, 0.58f, 0.24f, 0.62f));
-                    Lie(shade, 0.4f, 0.01f, back - 1.6f, 3.2f, 3.4f, Daylit ? new Color(1f, 0.92f, 0.74f, 0.4f) : new Color(1f, 0.58f, 0.24f, 0.34f));
+                    StageDraw.Panel(shade, 0.4f, -0.9f, back - 0.31f, 2.5f, 3.9f, Vector2.zero, Vector2.one, Daylit ? new Color(1f, 0.92f, 0.74f, 0.75f) : new Color(1f, 0.58f, 0.24f, 0.62f));
+                    StageDraw.Lie(shade, 0.4f, 0.01f, back - 1.6f, 3.2f, 3.4f, Daylit ? new Color(1f, 0.92f, 0.74f, 0.4f) : new Color(1f, 0.58f, 0.24f, 0.34f));
                 }
                 Piece("Shade", shade.ToMesh("HallShade"), Unlit(soft, Color.white, 2001), root, false);
             }
@@ -565,16 +503,16 @@ namespace Aetherweave
             // worn, lighter ground where they fight: keeps the floor shadows and the rings easy to see
             var worn = new StageMesh.Builder();
             var pale = Is(StageKind.Roots) ? new Color(0.40f, 0.80f, 0.72f) : Is(StageKind.Sunwheel) || Is(StageKind.Throne) ? new Color(1f, 0.74f, 0.42f) : new Color(0.96f, 0.82f, 0.66f);
-            Lie(worn, 1f, 0.012f, 0.4f, 34f, 15f, new Color(pale.r, pale.g, pale.b, 0.17f));
+            StageDraw.Lie(worn, 1f, 0.012f, 0.4f, 34f, 15f, new Color(pale.r, pale.g, pale.b, 0.17f));
             for (int i = 0; i < (detail == 0 ? 8 : 16); i++)
             {
                 float w = Roll(1.6f, 4.4f);
-                Lie(worn, Roll(-14f, 17f), 0.014f, Roll(-5.6f, 5.6f), w, w * Roll(0.3f, 0.5f), i % 2 == 0 ? new Color(0.03f, 0.02f, 0.02f, 0.26f) : new Color(pale.r, pale.g, pale.b, 0.10f));
+                StageDraw.Lie(worn, Roll(-14f, 17f), 0.014f, Roll(-5.6f, 5.6f), w, w * Roll(0.3f, 0.5f), i % 2 == 0 ? new Color(0.03f, 0.02f, 0.02f, 0.26f) : new Color(pale.r, pale.g, pale.b, 0.10f));
             }
             // light from the roof (by day; the moon through the granary's hole at any hour)
             bool shaft = Daylit || Is(StageKind.Storeroom);
             var beam = Daylit ? Color.Lerp(Sun.color, Color.white, 0.3f) : new Color(0.62f, 0.76f, 1f);
-            if (shaft) Lie(worn, Is(StageKind.Storeroom) ? -0.6f : 1.2f, 0.016f, 3.6f, 7.5f, 4.2f, new Color(beam.r, beam.g, beam.b, 0.34f));
+            if (shaft) StageDraw.Lie(worn, Is(StageKind.Storeroom) ? -0.6f : 1.2f, 0.016f, 3.6f, 7.5f, 4.2f, new Color(beam.r, beam.g, beam.b, 0.34f));
             Piece("Worn", worn.ToMesh("WornFloor"), Unlit(soft, Color.white, 2001), root, false);
             if (shaft)
             {
@@ -599,7 +537,7 @@ namespace Aetherweave
                 if (medal != null)
                 {
                     var m = Lit(medal, new Color(1.5f, 1.35f, 1.2f), 0.3f, 0.15f); AlphaCut(m, 0.4f); m.renderQueue = 2001;   // under the shadows and rings
-                    var f = new StageMesh.Builder(); Lie(f, 1f, 0.02f, 0.6f, 6.4f, 6.4f, Color.white);
+                    var f = new StageMesh.Builder(); StageDraw.Lie(f, 1f, 0.02f, 0.6f, 6.4f, 6.4f, Color.white);
                     Piece("FloorSun", f.ToMesh("FloorSun"), m, root, false);
                 }
                 var red = new StageMesh.Builder(); var c = new Color(0.62f, 0.16f, 0.09f, 0.75f);
@@ -621,7 +559,7 @@ namespace Aetherweave
             {
                 if (CityTex.Load(names[i]) == null) continue;
                 var b = new StageMesh.Builder();
-                for (int j = i; j < 7; j += 3) Panel(b, -17.3f + j * 6.2f, 1.32f, back - 0.05f, 5.1f, 3.1f, Vector2.zero, Vector2.one, Color.white);
+                for (int j = i; j < 7; j += 3) StageDraw.Panel(b, -17.3f + j * 6.2f, 1.32f, back - 0.05f, 5.1f, 3.1f, Vector2.zero, Vector2.one, Color.white);
                 Piece("Mural", b.ToMesh("Mural" + i), Mat(names[i], Color.white, new Color(1.15f, 1.06f, 0.96f), 0.06f, 0f, 0f), root, false);
             }
         }
@@ -633,10 +571,10 @@ namespace Aetherweave
             if (medal == null) return;
             var m = Lit(medal, new Color(1.5f, 1.3f, 1.15f), 0.3f, 0.2f); AlphaCut(m, 0.4f);
             var b = new StageMesh.Builder();
-            Disc(b, mid, 0f, r, 40, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Color.white);
+            StageDraw.Disc(b, mid, 0f, r, 40, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Color.white);
             Piece("CarvedSun", b.ToMesh("CarvedSun"), m, root, false);
             var g = new StageMesh.Builder();
-            Disc(g, mid - Away * 0.02f, r * 0.99f, r * 1.07f, 40, new Vector2(0.5f, 0.5f), new Vector2(1.2f, 1.2f), Color.white);
+            StageDraw.Disc(g, mid - StageDraw.Away * 0.02f, r * 0.99f, r * 1.07f, 40, new Vector2(0.5f, 0.5f), new Vector2(1.2f, 1.2f), Color.white);
             Piece("SunRim", g.ToMesh("SunRim"), gold, root, false);
         }
 
@@ -700,10 +638,10 @@ namespace Aetherweave
                     float beat = 1f + 0.16f * (Mathf.PerlinNoise(time * 2.6f, g.phase * 3f) - 0.5f) + 0.05f * Mathf.Sin(time * 7f + g.phase), w = 5.4f * g.size * beat, d = 3.6f * g.size * beat;
                     var c = new Color(1f, 0.52f, 0.20f, most * beat);
                     var fl = c; if (g.raised) fl.a = 0f;
-                    Set(poolB, i * 2, At(g.side, 0.024f, g.depth - d * 0.62f), Away * d, Right, w, fl);
+                    Set(poolB, i * 2, At(g.side, 0.024f, g.depth - d * 0.62f), StageDraw.Away * d, StageDraw.Right, w, fl);
                     float h = 4.6f * g.size * beat; c.a = most * 0.85f * beat;
                     if (Is(StageKind.Roots)) c.a = 0f;   // nothing behind it to light
-                    Set(poolB, i * 2 + 1, At(g.side, g.y + 0.5f - h * 0.5f, back - 0.18f), new Vector3(0f, h, 0f), Right, 4.4f * g.size * beat, c);
+                    Set(poolB, i * 2 + 1, At(g.side, g.y + 0.5f - h * 0.5f, back - 0.18f), new Vector3(0f, h, 0f), StageDraw.Right, 4.4f * g.size * beat, c);
                 }
                 poolB.Apply();
             }
@@ -724,7 +662,7 @@ namespace Aetherweave
                 {
                     var f = drips[i];
                     float life = Mathf.Repeat(time * f.speed + f.phase, 1f), open = Mathf.Clamp01((life - 0.7f) / 0.3f), w = f.size * (0.2f + open);
-                    Set(dripB, i, At(f.p.x, Is(StageKind.Roots) ? -0.5f : 0.03f, f.p.z) - Away * (w * 0.5f), Away * w, Right, w, new Color(0.80f, 0.92f, 0.96f, open > 0f ? 0.5f * (1f - open) : 0f));
+                    Set(dripB, i, At(f.p.x, Is(StageKind.Roots) ? -0.5f : 0.03f, f.p.z) - StageDraw.Away * (w * 0.5f), StageDraw.Away * w, StageDraw.Right, w, new Color(0.80f, 0.92f, 0.96f, open > 0f ? 0.5f * (1f - open) : 0f));
                 }
                 dripB.Apply();
             }
@@ -737,26 +675,26 @@ namespace Aetherweave
         {
             var mid = WheelMid;
             float angle = time * 4f, breath = 0.5f + 0.5f * Mathf.Sin(time * 0.8f);
-            if (turning != null) turning.localRotation = Quaternion.AngleAxis(-angle, Away);
+            if (turning != null) turning.localRotation = Quaternion.AngleAxis(-angle, StageDraw.Away);
             var up = new Vector3(0f, 1f, 0f);
             float h = WheelR * (3.5f + 0.2f * breath);
-            Set(haloB, 0, mid - Away * 0.1f - up * (h * 0.5f), up * h, Right, h, new Color(1f, 0.72f, 0.30f, 0.30f + 0.08f * breath));
+            Set(haloB, 0, mid - StageDraw.Away * 0.1f - up * (h * 0.5f), up * h, StageDraw.Right, h, new Color(1f, 0.72f, 0.30f, 0.30f + 0.08f * breath));
             // its light down the stair and across the floor toward us
-            Set(haloB, 1, At(WheelSide, 0.03f, -3.2f), Away * 13.5f, Right, 13f, new Color(1f, 0.78f, 0.38f, 0.46f + 0.08f * breath));
+            Set(haloB, 1, At(1.4f, 0.03f, -3.4f), At(1f, 0f, 1.2f) * -1f + At(WheelSide, 0f, 14.4f), StageDraw.Right, 13f, new Color(1f, 0.78f, 0.38f, 0.46f + 0.08f * breath));
             for (int i = 0; i < 12; i++)
             {
                 // rays standing out from the rim, long and short, going round the other way
                 float a = (i * 30f - angle * 0.6f) * Mathf.Deg2Rad, len = (i % 2 == 0 ? 4.2f : 2.6f) * (0.85f + 0.3f * Mathf.Sin(time * 1.1f + i * 1.7f));
-                var dir = Right * Mathf.Sin(a) + up * Mathf.Cos(a); var side = Right * Mathf.Cos(a) - up * Mathf.Sin(a);
-                Set(haloB, 2 + i, mid - Away * 0.09f + dir * (WheelR * 0.72f), dir * len, side, 0.95f, new Color(1f, 0.86f, 0.50f, 0.46f));
+                var dir = StageDraw.Right * Mathf.Sin(a) + up * Mathf.Cos(a); var side = StageDraw.Right * Mathf.Cos(a) - up * Mathf.Sin(a);
+                Set(haloB, 2 + i, mid - StageDraw.Away * 0.09f + dir * (WheelR * 0.72f), dir * len, side, 0.95f, new Color(1f, 0.86f, 0.50f, 0.46f));
             }
             haloB.Apply();
             for (int i = 0; i < 8; i++)
             {
                 float a = (i * 45f + angle) * Mathf.Deg2Rad, beat = 0.8f + 0.2f * Mathf.Sin(time * 2.3f + i * 0.9f), big = 1.05f * beat, small = 0.36f * beat;
-                var at = mid - Away * 0.14f + Right * (Mathf.Sin(a) * WheelR * 0.88f) + up * (Mathf.Cos(a) * WheelR * 0.88f);
-                Set(shardB, i * 2, at - up * (big * 0.5f), up * big, Right, big, new Color(0.30f, 1f, 0.90f, 0.62f));
-                Set(shardB, i * 2 + 1, at - up * (small * 0.5f), up * small, Right, small, new Color(0.94f, 1f, 0.98f, 1f));
+                var at = mid - StageDraw.Away * 0.14f + StageDraw.Right * (Mathf.Sin(a) * WheelR * 0.88f) + up * (Mathf.Cos(a) * WheelR * 0.88f);
+                Set(shardB, i * 2, at - up * (big * 0.5f), up * big, StageDraw.Right, big, new Color(0.30f, 1f, 0.90f, 0.62f));
+                Set(shardB, i * 2 + 1, at - up * (small * 0.5f), up * small, StageDraw.Right, small, new Color(0.94f, 1f, 0.98f, 1f));
             }
             shardB.Apply();
             for (int i = 0; i < rise.Length; i++)

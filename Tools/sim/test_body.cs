@@ -1466,4 +1466,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   bool built=true; foreach(var k in inside.Keys) if(!BattleStagePlaces.Built(k)||!HallStage.Mine(k)) built=false; Check(built&&(int)StageKind.Halls==4&&(int)StageKind.Shore==8&&(int)StageKind.Sunwheel==13&&BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id="11-27",chapter=10}).kind==StageKind.Sunwheel,"Inside: all six built, the older places keep their numbers, 11-27 is ready");
   string bad=""; int n=0; foreach(var k in inside.Keys) for(int dt=0;dt<3;dt++) foreach(var pr in HallStage.Props(k,dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+k+":"+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); } Check(n>300&&bad=="","Inside: "+n+" props stand clear of the fighters"+bad);
 }
+{ // the Sunwheel stays in full view in a duel: no part of the battle screen lies over it, from 16:9 to a wide phone (seen covered in Unity, 27 Dec)
+  var w=HallStage.WheelSpot; bool clear=true; string where=""; double t19=19*Math.PI/180; foreach(float W in new[]{1920f,2160f,2400f,2510f}){ double x0=9e9,x1=-9e9,y0=9e9,y1=-9e9; bool corner=false; for(int i=0;i<360;i++){ double a=i*Math.PI/180, s=w[0]+0.05+w[3]*Math.Sin(a), y=w[1]-1.4+w[3]*Math.Cos(a), d=w[2]-0.0866, up=y*Math.Cos(t19)+d*Math.Sin(t19), z=19.5+d*Math.Cos(t19)-y*Math.Sin(t19), k=540/Math.Tan(15*Math.PI/180)/z, px=W/2+s*k, py=540-up*k; x0=Math.Min(x0,px); x1=Math.Max(x1,px); y0=Math.Min(y0,py); y1=Math.Max(y1,py); if(px<527&&py<97) corner=true; }
+    where+=" "+W+":"+(100*x0/W).ToString("0")+"-"+(100*x1/W).ToString("0")+"%"; if(corner||y0<0||x1>W/2-201||y1>395) clear=false; }   // buttons 527 x 97 at the left, the turn order 402 wide in the middle, a lone hero's head from 395 down
+  Check(clear,"Sunwheel: whole and uncovered in a duel, across the screen at"+where);
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
