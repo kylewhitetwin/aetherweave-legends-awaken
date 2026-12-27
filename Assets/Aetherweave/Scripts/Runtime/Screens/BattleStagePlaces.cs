@@ -48,12 +48,19 @@ namespace Aetherweave
             "Shore Dusk Clear 7-15 9-5",
             "Shore Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
 
+            // the mountains: a stone road over a drop, terraced slopes across it...
             "Mountains Dawn Mist 2-15",
-            "Mountains Dawn Clear 4-21 8-5 8-16 8-18 11-17",
-            "Mountains Dawn Smoke 10-4",
-            "Mountains Day Clear 8-9 8-10 8-12 10-3",
-            "Mountains Dusk Clear 2-16 4-3 8-11 10-14 10-15",
+            "Mountains Dawn Clear 8-5 11-17",
+            "Mountains Day Clear 8-9 8-12",
+            "Mountains Dusk Clear 2-16 4-3 8-11 10-15",
             "Mountains Night Clear 8-7",
+            // ...a rope bridge over a gorge, fought on the bridge itself...
+            "RopeBridge Dawn Clear 4-21 8-16 8-18",
+            "RopeBridge Day Clear 8-10",
+            // ...and the snow-dusted high pass (the towers' summit too)
+            "HighPass Day Clear 10-3",
+            "HighPass Dawn Smoke 10-4",
+            "HighPass Dusk Clear 10-14",
 
             // indoors and underground: a stone hall or passage...
             "Halls Night Clear 3-5 3-6 4-7 7-9 7-11",
@@ -127,7 +134,11 @@ namespace Aetherweave
             {
                 case Mode.Trial: return yard;
                 case Mode.Depths: return new StageChoice(StageKind.Roots, StageHour.Night);
-                case Mode.Tower: return new StageChoice(StageKind.Courtyard, id.StartsWith("starlit") ? StageHour.Night : StageHour.Day);   // the summit, once the mountains are built
+                case Mode.Tower:
+                    // the summit: Starlit Ascent by night, Prism Spire by day in its floor's colour
+                    c = new StageChoice(StageKind.HighPass, id.StartsWith("starlit") ? StageHour.Night : StageHour.Day);
+                    c.tint = FloorTint(stage);
+                    return c;
                 case Mode.Event:
                     if (events == null) events = Read(EventTable);
                     return id.StartsWith("dawnfeather-") && events.TryGetValue(id.Substring("dawnfeather-".Length), out c) ? c : yard;
@@ -137,6 +148,16 @@ namespace Aetherweave
             return stage.chapter >= 0 && stage.chapter < ByChapter.Length ? new StageChoice(ByChapter[stage.chapter], StageHour.Day) : yard;
         }
 
+        /// <summary>The colour of a one-element tower floor's element, or clear.</summary>
+        static Color FloorTint(StageData stage)
+        {
+            if (stage != null && Game.DB != null && Game.DB.towers != null)
+                foreach (var t in Game.DB.towers)
+                    if (t != null && t.rule == TowerRule.SingleElement)
+                        foreach (var f in t.floors) if (f != null && f.stage != null && f.stage.id == stage.id) return ElementInfo.Color(f.requiredElement);
+            return new Color(0f, 0f, 0f, 0f);
+        }
+
         /// <summary>What a fight is for (no outcome is the Beta menu's test fight: its campaign stage decides).</summary>
         public static Mode ModeOf(BattleOutcome o)
         {
@@ -144,7 +165,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k); }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k); }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -161,6 +182,7 @@ namespace Aetherweave
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);
+            if (MountainStage.Mine(c.kind)) return MountainStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
         }
     }

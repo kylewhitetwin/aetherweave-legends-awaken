@@ -19,7 +19,7 @@ namespace Aetherweave.EditorTools
         const int MaxDraws = 35, MaxTriangles = 60000, MaxLights = 4;   // the stage plan's budget for a mid-range phone
         const double Settle = 0.3;                                     // seconds without a change before the place is rebuilt
 
-        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains", "City", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber" };
+        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass" };
         static readonly string[] Hours = { "Dawn", "Day", "Dusk", "Night" };
         static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege" };
         static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss" };
