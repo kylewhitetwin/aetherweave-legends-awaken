@@ -69,6 +69,7 @@ namespace Aetherweave
         int branch;
         RawImage portraitR;
         int bodySize;
+        Transform ownModal;
         /// <summary>True when the last scene ran to its end (not closed part way).</summary>
         public bool Watched { get; private set; }
 
@@ -623,7 +624,7 @@ namespace Aetherweave
         /// <summary>Skipping a scene with a summary: the summary first, then Skip or Keep reading.</summary>
         void ShowSkipSummary()
         {
-            var m = GameRoot.I.Modal(1100);
+            var m = GameRoot.I.Modal(1100); ownModal = m;
             GameRoot.ModalTitle(m, "Skip " + scene.title + "?");
             var t = UI.Text(m, scene.summary, 28, UI.Ink, TextAnchor.MiddleCenter);
             UI.Size(t, -1, 150);
@@ -634,7 +635,7 @@ namespace Aetherweave
 
         void ShowLog()
         {
-            var m = GameRoot.I.Modal(1300);
+            var m = GameRoot.I.Modal(1300); ownModal = m;
             GameRoot.ModalTitle(m, "Log");
             var holder = UI.Node("Lines", m);
             UI.Size(holder, -1, 620);
@@ -665,6 +666,9 @@ namespace Aetherweave
 
         public void OnKey(KeyCode k)
         {
+            // the log or the skip summary is open over the scene: Back closes that, not the scene
+            var top = GameRoot.I.TopModal;
+            if (ownModal != null && top != null && ownModal.IsChildOf(top)) { if (k == KeyCode.Escape) GameRoot.I.CloseModal(); return; }
             if (hidden && k != KeyCode.Escape) { SetHidden(false); return; }
             if (k == KeyCode.Escape) Close(true);
             else if (choiceBox != null && choiceBox.childCount > 0) return;
