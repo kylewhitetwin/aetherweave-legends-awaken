@@ -411,7 +411,7 @@ namespace Aetherweave
         /// <summary>Damage multiplier from milestones, for a hit from a on t (Hit and PreviewHit).</summary>
         float MsDamage(BattleUnit a, BattleUnit t)
         {
-            float m = 1f;
+            float m = EnemyAura(a, t);
             if (t.markTurns > 0) m *= 1.15f;                                    // Hildergrant's mark: everyone hits harder
             if (M(a, "durgan", 2) && a.gritStacks > 0) m *= 1f + 0.05f * a.gritStacks;   // Worse the Odds
             if (t.shade) m *= 0.5f;                                            // Vesper's Shade Step

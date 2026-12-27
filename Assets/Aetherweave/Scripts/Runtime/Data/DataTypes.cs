@@ -15,7 +15,9 @@ namespace Aetherweave
     public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
-    public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage, Seal }
+    public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage, Seal,
+        // the campaign's eight new enemies (balance plan, step 4). Append only.
+        Marksman, Banner, Cover, Mend, Snare, Undertow, Rockslide, Vengeance }
     /// <summary>Battle rows. Melee single-target moves can only reach the enemy front row while it stands; ranged and magic reach anyone.</summary>
     public enum AttackReach { Melee, Ranged }
     /// <summary>How a move uses the enemy rows. Sweep: every enemy it picks comes from the front row. Pierce: the hit also

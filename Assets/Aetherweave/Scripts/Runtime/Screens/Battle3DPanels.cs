@@ -152,6 +152,15 @@ namespace Aetherweave
                 case MonsterTrait.Weaken: return "Its hits can lower your attack.";
                 case MonsterTrait.TwinStrike: return "Sometimes strikes twice in one turn.";
                 case MonsterTrait.Enrage: return "Below half HP it flies into a rage and hits much harder.";
+                case MonsterTrait.Seal: return "Its hits can seal a hero's Skill.";
+                case MonsterTrait.Marksman: return "Always aims at your most hurt hero. A taunt still draws its fire.";
+                case MonsterTrait.Banner: return "The others hit harder while it stands. Take it down first.";
+                case MonsterTrait.Cover: return "The others take less damage while it stands.";
+                case MonsterTrait.Mend: return "Heals its hurt allies instead of attacking.";
+                case MonsterTrait.Snare: return "Its bite can slow you.";
+                case MonsterTrait.Undertow: return "Reaches past your front row and steals energy.";
+                case MonsterTrait.Rockslide: return "Can roll through your whole front row.";
+                case MonsterTrait.Vengeance: return "The others hit harder once it falls. Leave it for last.";
                 default: return "";
             }
         }

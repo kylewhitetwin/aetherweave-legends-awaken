@@ -2774,6 +2774,177 @@
    ]
   },
   {
+   "id": "glassfang_viper",
+   "name": "Glassfang Viper",
+   "element": "verdant",
+   "hpMul": 1.15,
+   "atkMul": 1.3,
+   "defMul": 0.95,
+   "speed": 126,
+   "boss": false,
+   "tier": 6,
+   "trait": "Snare",
+   "traitChance": 0.45,
+   "traitPower": 0.25,
+   "desc": "A jungle viper with fangs like black glass. One bite and your legs forget how to run.",
+   "art": "stormdrake",
+   "tint": [
+    0.62,
+    1,
+    0.6
+   ]
+  },
+  {
+   "id": "ahuizotl",
+   "name": "Ahuizotl",
+   "element": "tide",
+   "hpMul": 1.35,
+   "atkMul": 1.2,
+   "defMul": 1.1,
+   "speed": 114,
+   "boss": false,
+   "tier": 6,
+   "trait": "Undertow",
+   "traitChance": 0.5,
+   "traitPower": 0.2,
+   "desc": "The water-dog of the old lake tales, with a hand at the end of its tail. It reaches past the brave ones and pulls.",
+   "art": "reefjaw",
+   "tint": [
+    0.55,
+    0.72,
+    1
+   ]
+  },
+  {
+   "id": "cragroller",
+   "name": "Cragroller",
+   "element": "solar",
+   "hpMul": 1.9,
+   "atkMul": 1.15,
+   "defMul": 1.6,
+   "speed": 82,
+   "boss": false,
+   "tier": 8,
+   "trait": "Rockslide",
+   "traitChance": 0.4,
+   "traitPower": 0.6,
+   "desc": "A mountain armadillo the size of a cart. When it curls up, get off the road.",
+   "art": "thornboar",
+   "tint": [
+    0.92,
+    0.84,
+    0.7
+   ]
+  },
+  {
+   "id": "weeping_mask",
+   "name": "Weeping Mask",
+   "element": "arcane",
+   "hpMul": 1.25,
+   "atkMul": 1.2,
+   "defMul": 1.1,
+   "speed": 108,
+   "boss": false,
+   "tier": 8,
+   "trait": "Vengeance",
+   "traitChance": 1,
+   "traitPower": 0.3,
+   "desc": "A jade mask with nobody behind it. The tombs mourn when it breaks, and grow angry.",
+   "art": "gloommoth",
+   "tint": [
+    0.6,
+    1,
+    0.86
+   ],
+   "back": true
+  },
+  {
+   "id": "ironshod_crossbow",
+   "name": "Ironshod Crossbow",
+   "element": "arcane",
+   "hpMul": 1.8,
+   "atkMul": 1.85,
+   "defMul": 1.1,
+   "speed": 112,
+   "boss": false,
+   "tier": 11,
+   "trait": "Marksman",
+   "traitChance": 1,
+   "traitPower": 0,
+   "desc": "Counts bolts and waits for whoever is limping.",
+   "art": "raider_badger",
+   "tint": [
+    0.8,
+    0.86,
+    1
+   ],
+   "back": true
+  },
+  {
+   "id": "ironshod_standard",
+   "name": "Ironshod Standard-Bearer",
+   "element": "solar",
+   "hpMul": 2.3,
+   "atkMul": 1.4,
+   "defMul": 1.35,
+   "speed": 100,
+   "boss": false,
+   "tier": 11,
+   "trait": "Banner",
+   "traitChance": 1,
+   "traitPower": 0.3,
+   "desc": "Carries the iron boot on black cloth. While it flies, the company doesn't step back.",
+   "art": "raider_captain",
+   "tint": [
+    1,
+    0.9,
+    0.72
+   ]
+  },
+  {
+   "id": "ironshod_shieldman",
+   "name": "Ironshod Shieldman",
+   "element": "tide",
+   "hpMul": 2.7,
+   "atkMul": 1.25,
+   "defMul": 1.75,
+   "speed": 86,
+   "boss": false,
+   "tier": 11,
+   "trait": "Cover",
+   "traitChance": 1,
+   "traitPower": 0.35,
+   "desc": "A shield as wide as a door. Nobody behind it gets hurt until he does.",
+   "art": "raider_ram",
+   "tint": [
+    0.78,
+    0.88,
+    1
+   ]
+  },
+  {
+   "id": "ironshod_surgeon",
+   "name": "Ironshod Surgeon",
+   "element": "verdant",
+   "hpMul": 1.95,
+   "atkMul": 1.2,
+   "defMul": 1.15,
+   "speed": 106,
+   "boss": false,
+   "tier": 11,
+   "trait": "Mend",
+   "traitChance": 0.7,
+   "traitPower": 0.3,
+   "desc": "Stitches them up and sends them back. He doesn't ask if they want to go.",
+   "art": "raider_boar",
+   "tint": [
+    0.86,
+    1,
+    0.84
+   ],
+   "back": true
+  },
+  {
    "id": "river_warrior",
    "name": "River Warrior",
    "element": "tide",
@@ -3425,18 +3596,18 @@
    "intro": "stage_2-3",
    "outro": "",
    "place": "road",
-   "power": 1.3,
-   "attack": 1.424,
+   "power": 1.0,
+   "attack": 1.58,
    "waves": [
     {
      "enemies": [
       "reefjaw",
-      "mossling"
+      "reefjaw"
      ]
     },
     {
      "enemies": [
-      "reefjaw",
+      "ahuizotl",
       "reefjaw",
       "mossling"
      ]
@@ -3452,19 +3623,19 @@
    "intro": "stage_2-4",
    "outro": "",
    "place": "road",
-   "power": 1.48,
-   "attack": 1.123,
+   "power": 1.39,
+   "attack": 0.885,
    "waves": [
     {
      "enemies": [
-      "cinderbat",
+      "glassfang_viper",
       "gloommoth"
      ]
     },
     {
      "enemies": [
       "cinderbat",
-      "cinderbat",
+      "glassfang_viper",
       "gloommoth"
      ]
     }
@@ -3588,19 +3759,19 @@
    "intro": "stage_2-9",
    "outro": "",
    "place": "road",
-   "power": 1.24,
-   "attack": 0.798,
+   "power": 1.17,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
-      "cinderbat",
-      "direwolf"
+      "direwolf",
+      "glassfang_viper"
      ]
     },
     {
      "enemies": [
       "direwolf",
-      "cinderbat",
+      "glassfang_viper",
       "thornboar"
      ]
     }
@@ -3994,19 +4165,19 @@
    "outro": "",
    "place": "",
    "power": 1.0,
-   "attack": 1.012,
+   "attack": 0.899,
    "waves": [
     {
      "enemies": [
       "ironshod_boar",
-      "reefjaw"
+      "ahuizotl"
      ]
     },
     {
      "enemies": [
       "ironshod_badger",
       "ironshod_boar",
-      "reefjaw"
+      "ahuizotl"
      ]
     }
    ]
@@ -4191,19 +4362,19 @@
    "intro": "stage_4-3",
    "outro": "",
    "place": "road",
-   "power": 1.21,
-   "attack": 0.81,
+   "power": 0.92,
+   "attack": 0.786,
    "waves": [
     {
      "enemies": [
-      "thornboar",
+      "cragroller",
       "cinderbat"
      ]
     },
     {
      "enemies": [
       "thornboar",
-      "thornboar",
+      "cragroller",
       "direwolf"
      ]
     }
@@ -4693,19 +4864,19 @@
    "intro": "stage_5-4",
    "outro": "stage_5-4_after",
    "place": "sea",
-   "power": 1.29,
-   "attack": 1.058,
+   "power": 1.38,
+   "attack": 0.859,
    "waves": [
     {
      "enemies": [
-      "rootwyrm",
+      "glassfang_viper",
       "cinderbat"
      ]
     },
     {
      "enemies": [
       "rootwyrm",
-      "cinderbat",
+      "glassfang_viper",
       "cinderbat"
      ]
     }
@@ -4747,18 +4918,18 @@
    "outro": "",
    "place": "",
    "power": 1.0,
-   "attack": 0.719,
+   "attack": 0.775,
    "waves": [
     {
      "enemies": [
-      "direwolf",
+      "ahuizotl",
       "mossling",
       "direwolf"
      ]
     },
     {
      "enemies": [
-      "direwolf",
+      "ahuizotl",
       "rootwyrm"
      ]
     }
@@ -4773,18 +4944,18 @@
    "intro": "stage_5-7",
    "outro": "",
    "place": "",
-   "power": 1.0,
-   "attack": 0.678,
+   "power": 1.11,
+   "attack": 0.658,
    "waves": [
     {
      "enemies": [
       "gloommoth",
-      "duskmoss"
+      "glassfang_viper"
      ]
     },
     {
      "enemies": [
-      "gloommoth",
+      "glassfang_viper",
       "duskmoss",
       "gloommoth"
      ]
@@ -4875,18 +5046,18 @@
    "intro": "stage_5-13",
    "outro": "",
    "place": "",
-   "power": 0.74,
-   "attack": 0.602,
+   "power": 1.0,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
       "gravemoth",
-      "gravemoth"
+      "weeping_mask"
      ]
     },
     {
      "enemies": [
-      "gravemoth",
+      "weeping_mask",
       "hollow_golem"
      ]
     }
@@ -4901,19 +5072,19 @@
    "intro": "stage_5-14",
    "outro": "",
    "place": "",
-   "power": 0.66,
-   "attack": 0.559,
+   "power": 0.78,
+   "attack": 1.058,
    "waves": [
     {
      "enemies": [
       "silk_sentinel",
-      "gravemoth"
+      "weeping_mask"
      ]
     },
     {
      "enemies": [
       "silk_sentinel",
-      "gravemoth",
+      "weeping_mask",
       "silk_sentinel"
      ]
     }
@@ -4928,19 +5099,20 @@
    "intro": "stage_5-15",
    "outro": "",
    "place": "",
-   "power": 0.6,
-   "attack": 0.496,
+   "power": 0.7,
+   "attack": 0.584,
    "waves": [
     {
      "enemies": [
       "nightmaw",
-      "nightmaw"
+      "weeping_mask"
      ]
     },
     {
      "enemies": [
       "nightmaw",
-      "hollow_golem"
+      "hollow_golem",
+      "weeping_mask"
      ]
     }
    ]
@@ -5427,18 +5599,18 @@
    "outro": "",
    "place": "road",
    "power": 1.0,
-   "attack": 0.81,
+   "attack": 0.834,
    "waves": [
     {
      "enemies": [
-      "reefjaw",
+      "glassfang_viper",
       "gloommoth"
      ]
     },
     {
      "enemies": [
       "reefjaw",
-      "gloommoth",
+      "glassfang_viper",
       "rootwyrm"
      ]
     }
@@ -5481,19 +5653,19 @@
    "outro": "",
    "place": "road",
    "power": 1.0,
-   "attack": 0.859,
+   "attack": 0.775,
    "waves": [
     {
      "enemies": [
       "rootwyrm",
-      "gloommoth"
+      "glassfang_viper"
      ]
     },
     {
      "enemies": [
       "rootwyrm",
-      "gloommoth",
-      "rootwyrm"
+      "glassfang_viper",
+      "gloommoth"
      ]
     }
    ]
@@ -5534,19 +5706,19 @@
    "intro": "stage_7-6",
    "outro": "",
    "place": "",
-   "power": 0.6,
-   "attack": 0.62,
+   "power": 0.71,
+   "attack": 0.611,
    "waves": [
     {
      "enemies": [
       "duskhorn",
-      "rootwyrm"
+      "weeping_mask"
      ]
     },
     {
      "enemies": [
       "duskhorn",
-      "duskhorn",
+      "weeping_mask",
       "rootwyrm"
      ]
     }
@@ -5599,19 +5771,19 @@
    "intro": "stage_7-9",
    "outro": "",
    "place": "",
-   "power": 0.47,
-   "attack": 0.798,
+   "power": 0.6,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
       "stone_guardian",
-      "hollow_golem"
+      "weeping_mask"
      ]
     },
     {
      "enemies": [
       "stone_guardian",
-      "stone_guardian",
+      "weeping_mask",
       "hollow_golem"
      ]
     }
@@ -5638,8 +5810,8 @@
    "intro": "stage_7-11",
    "outro": "",
    "place": "",
-   "power": 0.48,
-   "attack": 0.859,
+   "power": 0.6,
+   "attack": 0.912,
    "waves": [
     {
      "enemies": [
@@ -5649,7 +5821,7 @@
     },
     {
      "enemies": [
-      "stone_guardian",
+      "weeping_mask",
       "hollow_golem",
       "sungolem"
      ]
@@ -5702,7 +5874,7 @@
    "intro": "stage_7-14",
    "outro": "",
    "place": "",
-   "power": 0.7,
+   "power": 0.71,
    "attack": 0.775,
    "waves": [
     {
@@ -5713,7 +5885,7 @@
     },
     {
      "enemies": [
-      "rootwyrm",
+      "glassfang_viper",
       "duskmoss",
       "reefjaw"
      ]
@@ -5811,20 +5983,20 @@
    "intro": "stage_8-3",
    "outro": "",
    "place": "road",
-   "power": 1.0,
-   "attack": 0.847,
+   "power": 1.3,
+   "attack": 0.822,
    "waves": [
     {
      "enemies": [
-      "rootwyrm",
+      "glassfang_viper",
       "cinderbat"
      ]
     },
     {
      "enemies": [
       "rootwyrm",
-      "cinderbat",
-      "rootwyrm"
+      "glassfang_viper",
+      "cinderbat"
      ]
     }
    ]
@@ -5838,8 +6010,8 @@
    "intro": "stage_8-4",
    "outro": "",
    "place": "road",
-   "power": 0.65,
-   "attack": 0.559,
+   "power": 0.72,
+   "attack": 0.593,
    "waves": [
     {
      "enemies": [
@@ -5850,7 +6022,7 @@
     {
      "enemies": [
       "duskhorn",
-      "duskhorn",
+      "cragroller",
       "gloommoth"
      ]
     }
@@ -5865,18 +6037,18 @@
    "intro": "stage_8-5",
    "outro": "",
    "place": "road",
-   "power": 0.76,
-   "attack": 0.709,
+   "power": 0.75,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
       "direwolf",
-      "direwolf"
+      "cragroller"
      ]
     },
     {
      "enemies": [
-      "direwolf",
+      "cragroller",
       "stormdrake"
      ]
     }
@@ -5942,20 +6114,20 @@
    "intro": "stage_8-9",
    "outro": "",
    "place": "",
-   "power": 0.58,
-   "attack": 0.391,
+   "power": 0.71,
+   "attack": 0.519,
    "waves": [
     {
      "enemies": [
       "direwolf",
-      "nightmaw"
+      "cragroller"
      ]
     },
     {
      "enemies": [
       "direwolf",
       "nightmaw",
-      "nightmaw"
+      "cragroller"
      ]
     }
    ]
@@ -6210,8 +6382,8 @@
    "intro": "stage_9-2",
    "outro": "",
    "place": "road",
-   "power": 0.54,
-   "attack": 0.38,
+   "power": 0.62,
+   "attack": 0.403,
    "waves": [
     {
      "enemies": [
@@ -6221,9 +6393,9 @@
     },
     {
      "enemies": [
-      "duskmoss",
+      "glassfang_viper",
       "nightmaw",
-      "nightmaw"
+      "duskmoss"
      ]
     }
    ]
@@ -6238,7 +6410,7 @@
    "outro": "",
    "place": "road",
    "power": 0.88,
-   "attack": 0.719,
+   "attack": 0.822,
    "waves": [
     {
      "enemies": [
@@ -6248,7 +6420,7 @@
     },
     {
      "enemies": [
-      "direwolf",
+      "glassfang_viper",
       "direwolf",
       "rootwyrm"
      ]
@@ -6264,20 +6436,20 @@
    "intro": "stage_9-4",
    "outro": "",
    "place": "road",
-   "power": 0.75,
-   "attack": 1.382,
+   "power": 0.73,
+   "attack": 1.156,
    "waves": [
     {
      "enemies": [
-      "reefjaw",
+      "ahuizotl",
       "tidebreaker"
      ]
     },
     {
      "enemies": [
-      "reefjaw",
+      "ahuizotl",
       "tidebreaker",
-      "tidebreaker"
+      "reefjaw"
      ]
     }
    ]
@@ -6291,18 +6463,18 @@
    "intro": "stage_9-5",
    "outro": "",
    "place": "road",
-   "power": 0.77,
-   "attack": 0.982,
+   "power": 0.84,
+   "attack": 0.872,
    "waves": [
     {
      "enemies": [
       "tidebreaker",
-      "tidebreaker"
+      "ahuizotl"
      ]
     },
     {
      "enemies": [
-      "tidebreaker",
+      "ahuizotl",
       "stormdrake"
      ]
     }
@@ -6317,8 +6489,8 @@
    "intro": "stage_9-6",
    "outro": "stage_9-6_after",
    "place": "",
-   "power": 0.49,
-   "attack": 0.639,
+   "power": 0.53,
+   "attack": 0.629,
    "waves": [
     {
      "enemies": [
@@ -6329,7 +6501,7 @@
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_crossbow",
       "warhound_tracker"
      ]
     }
@@ -6344,21 +6516,21 @@
    "intro": "stage_9-7",
    "outro": "",
    "place": "",
-   "power": 0.38,
-   "attack": 0.475,
+   "power": 0.31,
+   "attack": 0.542,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
-      "warhound_tracker"
+      "warhound_tracker",
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
       "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_shieldman"
      ]
     }
    ]
@@ -6423,20 +6595,20 @@
    "intro": "stage_9-11",
    "outro": "",
    "place": "",
-   "power": 0.51,
-   "attack": 0.698,
+   "power": 0.6,
+   "attack": 0.593,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "rootwyrm"
+      "glassfang_viper"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
-      "rootwyrm"
+      "rootwyrm",
+      "ironshod_crossbow"
      ]
     }
    ]
@@ -6450,19 +6622,19 @@
    "intro": "stage_9-12",
    "outro": "",
    "place": "",
-   "power": 0.44,
-   "attack": 0.527,
+   "power": 0.46,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_surgeon"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_surgeon",
       "ironshod_hound"
      ]
     }
@@ -6477,13 +6649,13 @@
    "intro": "stage_9-13",
    "outro": "stage_9-13_after",
    "place": "",
-   "power": 0.49,
-   "attack": 0.798,
+   "power": 0.51,
+   "attack": 0.752,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_shieldman",
+      "ironshod_crossbow"
      ]
     },
     {
@@ -6565,19 +6737,20 @@
    "intro": "stage_10-2",
    "outro": "",
    "place": "road",
-   "power": 0.88,
-   "attack": 0.559,
+   "power": 0.68,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
       "direwolf",
-      "direwolf"
+      "cragroller"
      ]
     },
     {
      "enemies": [
       "direwolf",
-      "duskhorn"
+      "duskhorn",
+      "cragroller"
      ]
     }
    ]
@@ -6591,19 +6764,19 @@
    "intro": "stage_10-3",
    "outro": "",
    "place": "road",
-   "power": 0.69,
-   "attack": 0.741,
+   "power": 0.75,
+   "attack": 0.775,
    "waves": [
     {
      "enemies": [
-      "stormdrake",
+      "cragroller",
       "cinderbat"
      ]
     },
     {
      "enemies": [
       "stormdrake",
-      "stormdrake",
+      "cragroller",
       "cinderbat"
      ]
     }
@@ -6657,19 +6830,19 @@
    "intro": "stage_10-6",
    "outro": "stage_10-6_after",
    "place": "",
-   "power": 0.5,
+   "power": 0.45,
    "attack": 0.567,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_shieldman",
       "warhound_tracker"
      ]
     }
@@ -6684,20 +6857,20 @@
    "intro": "stage_10-7",
    "outro": "",
    "place": "",
-   "power": 0.35,
-   "attack": 0.489,
+   "power": 0.4,
+   "attack": 0.496,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
       "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_standard",
       "ironshod_hound"
      ]
     }
@@ -6712,19 +6885,19 @@
    "intro": "stage_10-8",
    "outro": "",
    "place": "",
-   "power": 0.45,
-   "attack": 0.576,
+   "power": 0.43,
+   "attack": 0.658,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_hound"
+      "ironshod_surgeon"
      ]
     },
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_shieldman",
+      "ironshod_surgeon",
       "ironshod_hound"
      ]
     }
@@ -6766,20 +6939,20 @@
    "intro": "stage_10-10",
    "outro": "",
    "place": "",
-   "power": 0.42,
-   "attack": 0.584,
+   "power": 0.46,
+   "attack": 0.527,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_shieldman",
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_hound",
-      "ironshod_soldier"
+      "ironshod_crossbow",
+      "ironshod_standard"
      ]
     }
    ]
@@ -6812,13 +6985,13 @@
    "intro": "stage_10-12",
    "outro": "",
    "place": "",
-   "power": 0.49,
-   "attack": 0.752,
+   "power": 0.5,
+   "attack": 0.775,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_shieldman",
+      "ironshod_standard"
      ]
     },
     {
@@ -6849,19 +7022,19 @@
    "intro": "stage_10-14",
    "outro": "",
    "place": "road",
-   "power": 0.61,
-   "attack": 0.468,
+   "power": 0.62,
+   "attack": 0.519,
    "waves": [
     {
      "enemies": [
       "direwolf",
-      "nightmaw"
+      "cragroller"
      ]
     },
     {
      "enemies": [
       "direwolf",
-      "direwolf",
+      "cragroller",
       "nightmaw"
      ]
     }
@@ -6876,18 +7049,18 @@
    "intro": "stage_10-15",
    "outro": "",
    "place": "road",
-   "power": 0.42,
-   "attack": 0.602,
+   "power": 0.5,
+   "attack": 0.496,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_standard",
       "ironshod_hound"
      ]
     },
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_standard",
       "ironshod_soldier",
       "ironshod_hound"
      ]
@@ -6927,19 +7100,19 @@
    "intro": "stage_11-2",
    "outro": "",
    "place": "home",
-   "power": 0.46,
-   "attack": 0.542,
+   "power": 0.59,
+   "attack": 0.496,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow",
+      "warhound_tracker"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_crossbow",
       "ironshod_hound"
      ]
     }
@@ -6978,13 +7151,13 @@
    "intro": "stage_11-5",
    "outro": "stage_11-5_after",
    "place": "home",
-   "power": 0.54,
-   "attack": 0.62,
+   "power": 0.56,
+   "attack": 0.629,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow"
      ]
     },
     {
@@ -7005,19 +7178,19 @@
    "intro": "stage_11-6",
    "outro": "",
    "place": "home",
-   "power": 0.51,
-   "attack": 0.534,
+   "power": 0.54,
+   "attack": 0.698,
    "waves": [
     {
      "enemies": [
-      "stormdrake",
-      "ironshod_soldier"
+      "ahuizotl",
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "stormdrake",
-      "stormdrake",
+      "ahuizotl",
       "ironshod_soldier"
      ]
     }
@@ -7044,19 +7217,19 @@
    "intro": "stage_11-8",
    "outro": "",
    "place": "home",
-   "power": 0.34,
-   "attack": 0.504,
+   "power": 0.36,
+   "attack": 0.441,
    "waves": [
     {
      "enemies": [
+      "ironshod_shieldman",
       "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_standard",
       "ironshod_soldier",
       "ironshod_hound"
      ]
@@ -7072,13 +7245,13 @@
    "intro": "stage_11-9",
    "outro": "stage_11-9_after",
    "place": "home",
-   "power": 0.36,
-   "attack": 0.81,
+   "power": 0.43,
+   "attack": 0.912,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_shieldman",
+      "ironshod_surgeon"
      ]
     },
     {
@@ -7109,8 +7282,8 @@
    "intro": "stage_11-11",
    "outro": "",
    "place": "home",
-   "power": 0.41,
-   "attack": 0.602,
+   "power": 0.43,
+   "attack": 0.511,
    "waves": [
     {
      "enemies": [
@@ -7120,9 +7293,9 @@
     },
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_hound"
+      "ironshod_shieldman",
+      "ironshod_crossbow",
+      "ironshod_crossbow"
      ]
     }
    ]
@@ -7173,20 +7346,20 @@
    "intro": "stage_11-14",
    "outro": "",
    "place": "home",
-   "power": 0.49,
+   "power": 0.61,
    "attack": 0.593,
    "waves": [
     {
      "enemies": [
-      "stormdrake",
+      "ahuizotl",
       "stormdrake"
      ]
     },
     {
      "enemies": [
       "stormdrake",
-      "ironshod_soldier",
-      "stormdrake"
+      "ironshod_crossbow",
+      "ahuizotl"
      ]
     }
    ]
@@ -7200,12 +7373,12 @@
    "intro": "stage_11-15",
    "outro": "stage_11-15_after",
    "place": "home",
-   "power": 0.4,
-   "attack": 0.885,
+   "power": 0.33,
+   "attack": 0.834,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_crossbow",
       "ironshod_soldier"
      ]
     },
@@ -7225,12 +7398,12 @@
    "intro": "stage_11-16",
    "outro": "stage_11-16_after",
    "place": "home",
-   "power": 0.55,
-   "attack": 0.611,
+   "power": 0.63,
+   "attack": 0.551,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_standard",
       "ironshod_hound"
      ]
     },
@@ -7251,21 +7424,21 @@
    "intro": "stage_11-17",
    "outro": "",
    "place": "home",
-   "power": 0.38,
+   "power": 0.36,
    "attack": 0.559,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_shieldman",
       "warhound_tracker"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_surgeon",
+      "ironshod_crossbow"
      ]
     }
    ]
@@ -7291,20 +7464,20 @@
    "intro": "stage_11-19",
    "outro": "stage_11-19_after",
    "place": "home",
-   "power": 0.41,
-   "attack": 0.602,
+   "power": 0.48,
+   "attack": 0.584,
    "waves": [
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_hound"
+      "ironshod_surgeon"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_hound"
+      "ironshod_hound",
+      "ironshod_crossbow"
      ]
     }
    ]
@@ -7318,20 +7491,20 @@
    "intro": "stage_11-20",
    "outro": "",
    "place": "home",
-   "power": 0.34,
-   "attack": 0.482,
+   "power": 0.36,
+   "attack": 0.447,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
+      "ironshod_shieldman",
       "ironshod_soldier",
       "ironshod_hound"
      ]
     },
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_hound",
+      "ironshod_shieldman",
+      "ironshod_standard",
       "ironshod_hound"
      ]
     }
@@ -7346,13 +7519,13 @@
    "intro": "stage_11-21",
    "outro": "stage_11-21_after",
    "place": "home",
-   "power": 0.5,
-   "attack": 0.847,
+   "power": 0.55,
+   "attack": 0.939,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow",
+      "ironshod_surgeon"
      ]
     },
     {
@@ -7371,20 +7544,20 @@
    "intro": "stage_11-22",
    "outro": "",
    "place": "home",
-   "power": 0.33,
-   "attack": 0.496,
+   "power": 0.32,
+   "attack": 0.475,
    "waves": [
     {
      "enemies": [
+      "ironshod_shieldman",
       "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_soldier",
+      "ironshod_surgeon",
       "ironshod_hound"
      ]
     }
@@ -7431,20 +7604,20 @@
    "intro": "stage_11-25",
    "outro": "",
    "place": "home",
-   "power": 0.34,
-   "attack": 0.482,
+   "power": 0.36,
+   "attack": 0.409,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_hound"
+      "ironshod_shieldman",
+      "ironshod_standard",
+      "ironshod_crossbow"
      ]
     },
     {
      "enemies": [
       "ironshod_soldier",
-      "ironshod_hound",
+      "ironshod_surgeon",
       "ironshod_hound"
      ]
     }
@@ -7459,13 +7632,13 @@
    "intro": "stage_11-26",
    "outro": "stage_11-26_after",
    "place": "home",
-   "power": 0.41,
-   "attack": 0.73,
+   "power": 0.43,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier"
+      "ironshod_standard",
+      "ironshod_shieldman"
      ]
     },
     {

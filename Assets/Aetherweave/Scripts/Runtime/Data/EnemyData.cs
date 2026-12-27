@@ -67,6 +67,14 @@ namespace Aetherweave
                 case MonsterTrait.TwinStrike: return "Twin Strike: " + c + "% chance to bite again for " + p + "% power.";
                 case MonsterTrait.Enrage: return "Enrage: below half HP, ATK rises by " + p + "% for the rest of the fight.";
                 case MonsterTrait.Seal: return "Seal: " + c + "% chance per hit to seal the target's Skill for 2 turns.";
+                case MonsterTrait.Marksman: return "Marksman: always aims at the hero with the least health, in either row. A taunt still draws its fire.";
+                case MonsterTrait.Banner: return "Banner: while it stands, the other enemies deal " + p + "% more damage.";
+                case MonsterTrait.Cover: return "Cover: while it stands, the other enemies take " + p + "% less damage.";
+                case MonsterTrait.Mend: return "Mend: " + c + "% chance to heal a badly hurt ally instead of attacking.";
+                case MonsterTrait.Snare: return "Snare: " + c + "% chance per hit to cut the target's SPD by " + p + "%.";
+                case MonsterTrait.Undertow: return "Undertow: " + c + "% chance to reach past the front row, hit someone in the back and take " + p + " energy.";
+                case MonsterTrait.Rockslide: return "Rockslide: " + c + "% chance to hit the whole front row for " + p + "% power each.";
+                case MonsterTrait.Vengeance: return "Vengeance: when it falls, the enemies still standing deal " + p + "% more damage.";
             }
             return "No trait.";
         }

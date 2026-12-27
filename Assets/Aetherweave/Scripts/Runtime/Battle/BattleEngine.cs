@@ -31,6 +31,8 @@ namespace Aetherweave
         public int milestones;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
+        /// <summary>A fallen Vengeance enemy whose comrades have already roared.</summary>
+        public bool avenged;
         /// <summary>Round-based enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
         public int furyStacks;
         /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
@@ -1112,6 +1114,9 @@ namespace Aetherweave
                     return ev;
                 }
             }
+            foreach (var x in enemies)
+                if (x.dead && !x.avenged && x.enemy != null && x.enemy.trait == MonsterTrait.Vengeance && x.sealLeft <= 0)
+                { x.avenged = true; ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Vengeance" }); }
             u.turns++;
             var hs = Alive(heroes);
             if (hs.Count == 0) return ev;
@@ -1142,9 +1147,38 @@ namespace Aetherweave
                 BossSpecial(u, hs, ev);
                 return ev;
             }
-            BattleUnit t = PickTarget(hs);
+            if (!quiet && e.trait == MonsterTrait.Mend && rng.NextDouble() < e.traitChance)
+            {
+                BattleUnit hurt = null;
+                foreach (var x in Alive(enemies)) if (x.HpRatio < MendBelow && (hurt == null || x.HpRatio < hurt.HpRatio)) hurt = x;
+                if (hurt != null)
+                {
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Mend" });
+                    Heal(u, hurt, Mathf.Min(hurt.maxHp, u.maxHp) * e.traitPower, ev, null);   // by the healer's own size, so a boss gets little from it
+                    return ev;
+                }
+            }
+            if (!quiet && e.trait == MonsterTrait.Rockslide && rng.NextDouble() < e.traitChance)
+            {
+                var row = FrontRow(heroes).FindAll(h => !h.possum);
+                if (row.Count > 1)
+                {
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Rockslide" });
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    foreach (var h in row) Hit(u, h, e.traitPower, ev, e.effect);
+                    return ev;
+                }
+            }
+            BattleUnit t = PickTarget(hs, !quiet && e.trait == MonsterTrait.Marksman);
+            bool pull = false;
+            if (!quiet && e.trait == MonsterTrait.Undertow && t != null && t.taunt <= 0 && rng.NextDouble() < e.traitChance)
+            {
+                var back = BackRow(heroes).FindAll(h => !h.possum);
+                if (back.Count > 0) { t = back[rng.Next(back.Count)]; pull = true; ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Undertow" }); }
+            }
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
             int dealt = Hit(u, t, 1f, ev, e.effect);
+            if (pull && !t.dead) t.energy = Mathf.Max(0f, t.energy - e.traitPower * 100f);
             AfterEnemyHit(u, t, dealt, ev);
             if (!quiet && !u.dead && e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
             {
@@ -1161,9 +1195,34 @@ namespace Aetherweave
             return ev;
         }
 
-        BattleUnit PickTarget(List<BattleUnit> hs)
+        /// <summary>A Mend enemy heals allies under this share of HP.</summary>
+        const float MendBelow = 0.65f;
+
+        /// <summary>What an enemy's living (and fallen) comrades do for a hit: Banner and Vengeance raise the damage of the others,
+        /// Cover lowers the damage they take. Two banners (or two shields) don't add up; two fallen masks do. A sealed one gives nothing.</summary>
+        float EnemyAura(BattleUnit a, BattleUnit t)
+        {
+            if (a.isHero == t.isHero) return 1f;
+            var one = a.isHero ? t : a; float banner = 0f, cover = 0f, venge = 0f;
+            foreach (var x in enemies)
+            {
+                if (x == one || x.enemy == null || x.sealLeft > 0) continue;
+                if (x.dead) { if (x.enemy.trait == MonsterTrait.Vengeance) venge += x.enemy.traitPower; }
+                else if (x.enemy.trait == MonsterTrait.Banner) banner = Mathf.Max(banner, x.enemy.traitPower);
+                else if (x.enemy.trait == MonsterTrait.Cover) cover = Mathf.Max(cover, x.enemy.traitPower);
+            }
+            return a.isHero ? 1f - cover : 1f + banner + venge;
+        }
+
+        BattleUnit PickTarget(List<BattleUnit> hs, bool marksman = false)
         {
             foreach (var h in hs) if (h.taunt > 0 && rng.NextDouble() < cfg.tauntChance) return h;
+            if (marksman)
+            {
+                BattleUnit m = null;
+                foreach (var h in hs) if (!h.possum && (m == null || h.HpRatio < m.HpRatio || (h.HpRatio == m.HpRatio && h.hp < m.hp))) m = h;
+                if (m != null) return m;
+            }
             // rows: the front row is picked most of the time, the back row the rest (all of it once one row has fallen)
             var front = FrontRow(heroes).FindAll(h => !h.possum);
             var back = BackRow(heroes).FindAll(h => !h.possum);
@@ -1187,6 +1246,7 @@ namespace Aetherweave
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
+            if (e.trait == MonsterTrait.Snare && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.SPD, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Weaken && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.ATK, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Seal && rng.NextDouble() < e.traitChance) Seal(u, t, cfg.sealTurns, ev);
             else if (e.weakenChance > 0 && rng.NextDouble() < e.weakenChance) AddBuff(t, StatKind.ATK, -0.2f, ev);
