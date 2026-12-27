@@ -34,10 +34,10 @@ namespace Aetherweave
         {
             bool phone = UI.Phone;
             // owner, 23 Dec (option B): small, bottom left (it's a developer drawer; the right side holds the summon card's banners)
-            float bw = phone ? 210 : 170, bh = phone ? 64 : 52;
+            float bw = phone ? 210 : 170, bh = phone ? 100 : 52;
             var b = UI.Button(root, "Beta", null, BtnStyle.Dark, phone ? 24 : 20);
             var brt = b.GetComponent<RectTransform>();
-            UI.Place(brt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 24), new Vector2(bw, bh));
+            UI.Place(brt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, phone ? 140 : 24), new Vector2(bw, bh));
             var t = b.GetComponentInChildren<Text>(true);
             if (t != null) { t.text = "Beta  \u25B2"; t.color = UI.GoldLight; t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
             UI.Trim(b.GetComponent<Image>(), UI.Gold);
@@ -62,7 +62,7 @@ namespace Aetherweave
             shadeBtn.transition = Selectable.Transition.None;
 
             var entries = Entries();
-            float pw = phone ? 760 : 620, row = phone ? 104 : 84, head = phone ? 84 : 68, foot = phone ? 44 : 36;
+            float pw = phone ? 760 : 620, row = phone ? 104 : 84, head = phone ? 112 : 68, foot = phone ? 44 : 36;
             float ph = head + row * (entries.Length + 1 + (TestMode.On ? 1 : 0)) + foot;
             var bg = UI.Image(root, new Color(0.11f, 0.08f, 0.05f, 0.97f), UI.Rounded, "BetaPanel");
             UI.Trim(bg, UI.Gold);

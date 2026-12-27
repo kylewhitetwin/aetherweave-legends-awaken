@@ -702,6 +702,9 @@ namespace Aetherweave
 
         /// <summary>The shortest a button may be on a phone (in 1920x1080 units).</summary>
         public const float PhoneButtonMin = 64;
+        /// <summary>The name of a popup's row of buttons, and how tall they are (6.5 mm on a phone).</summary>
+        public const string PopupRow = "Buttons";
+        public const float PopupButtonH = 100;
 
         public static LayoutElement Size(Component c, float w = -1, float h = -1, float flexW = -1, float flexH = -1)
         {
@@ -709,7 +712,10 @@ namespace Aetherweave
             if (le == null) le = c.gameObject.AddComponent<LayoutElement>();
             // phones: no button is shorter than a comfortable thumb press
             if (Phone && h > 0 && h < PhoneButtonMin && c.GetComponent<Button>() != null) h = PhoneButtonMin;
-            if (w >= 0) { le.preferredWidth = w; le.minWidth = w; }
+            // a popup's row of buttons (GameRoot.ButtonRow): thumb-tall, and a fifth wider where the row has the room (27 Dec)
+            bool popup = Phone && h > 0 && c.transform.parent != null && c.transform.parent.name == PopupRow && c.GetComponent<Button>() != null;
+            if (popup) h = Mathf.Max(h, PopupButtonH);
+            if (w >= 0) { le.preferredWidth = popup ? w * 1.2f : w; le.minWidth = w; }
             if (h >= 0) { le.preferredHeight = h; le.minHeight = h; }
             if (flexW >= 0) le.flexibleWidth = flexW;
             if (flexH >= 0) le.flexibleHeight = flexH;

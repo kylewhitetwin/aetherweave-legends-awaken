@@ -1,10 +1,10 @@
 {
  "AccountScreen.cs": [
-  25,
+  20,
   0
  ],
  "ArmoryScreen.cs": [
-  9,
+  2,
   0
  ],
  "ArtViewer.cs": [
@@ -12,7 +12,7 @@
   0
  ],
  "Battle3DPanels.cs": [
-  7,
+  3,
   0
  ],
  "Battle3DScreen.cs": [
@@ -36,7 +36,7 @@
   0
  ],
  "CampaignMapFinds.cs": [
-  3,
+  1,
   0
  ],
  "CampaignMapScreen.cs": [
@@ -48,11 +48,11 @@
   0
  ],
  "CampaignScreen.cs": [
-  10,
+  5,
   0
  ],
  "CodexUI.cs": [
-  2,
+  1,
   0
  ],
  "DailyMissionsUI.cs": [
@@ -60,63 +60,51 @@
   0
  ],
  "DungeonScreen.cs": [
-  9,
+  7,
   0
  ],
  "EventScreens.cs": [
-  20,
+  12,
   0
  ],
  "FarmScreen.cs": [
-  17,
-  0
- ],
- "FarmUI.cs": [
   7,
   0
  ],
  "FavoursUI.cs": [
-  5,
+  2,
   0
  ],
  "FeatherCatchScreen.cs": [
-  4,
+  2,
   0
  ],
  "GameRoot.cs": [
-  10,
+  6,
   0
  ],
  "GameRootRail.cs": [
   0,
   1
  ],
- "HearthScene.cs": [
-  3,
-  0
- ],
  "HearthScreen.cs": [
-  14,
-  0
- ],
- "HeroInfoPopups.cs": [
-  1,
+  10,
   0
  ],
  "HeroScreens.cs": [
-  21,
+  19,
   1
  ],
  "HomeScreen.cs": [
-  11,
+  2,
   0
  ],
  "InteractScreens.cs": [
-  9,
+  8,
   0
  ],
  "KeepsakesUI.cs": [
-  2,
+  1,
   0
  ],
  "Lodge2DScreen.cs": [
@@ -124,7 +112,7 @@
   0
  ],
  "LodgeCityActivities.cs": [
-  9,
+  6,
   0
  ],
  "LodgeCityBallCourt.cs": [
@@ -136,11 +124,11 @@
   0
  ],
  "LodgeCityCityMap.cs": [
-  6,
+  4,
   2
  ],
  "LodgeCityInvites.cs": [
-  4,
+  3,
   0
  ],
  "LodgeCityPhoto.cs": [
@@ -148,15 +136,7 @@
   0
  ],
  "LodgeCityScreen.cs": [
-  10,
-  0
- ],
- "MailUI.cs": [
-  4,
-  0
- ],
- "PatolliBoard.cs": [
-  1,
+  8,
   0
  ],
  "PatolliScreen.cs": [
@@ -168,15 +148,15 @@
   0
  ],
  "ScalesScreen.cs": [
-  4,
+  2,
   0
  ],
  "ShopBeyond.cs": [
-  4,
+  2,
   0
  ],
  "ShopScreen.cs": [
-  6,
+  4,
   0
  ],
  "SpriteTestScreen.cs": [
@@ -184,15 +164,15 @@
   0
  ],
  "StaminaUI.cs": [
-  7,
+  5,
   0
  ],
  "StoryPlayer.cs": [
-  8,
+  5,
   0
  ],
  "SummonScreen.cs": [
-  22,
+  15,
   0
  ],
  "TacticsScreen.cs": [
@@ -204,7 +184,7 @@
   0
  ],
  "TutorialCoach.cs": [
-  8,
+  3,
   0
  ],
  "UltimateShow.cs": [
@@ -212,7 +192,7 @@
   0
  ],
  "WeaversPathUI.cs": [
-  5,
+  3,
   0
  ],
  "WeeklyQuestsUI.cs": [

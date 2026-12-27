@@ -12,8 +12,13 @@ MIN_BTN, MIN_TEXT = 100, 16
 NUM = r'(-?[\d.]+)f?'
 
 def offenders(path):
-    src = open(path, encoding='utf-8-sig').read().split('\n'); out = []; made = {}
+    src = open(path, encoding='utf-8-sig').read().split('\n'); out = []; made = {}; rows = set()   # rows: a popup's button rows, which UI.Size makes thumb-tall
     for i, l in enumerate(src, 1):
+        m = re.search(r'\b(\w+)\s*=\s*(?:GameRoot\.)?ButtonRow\(', l)
+        if m: rows.add(m[1])
+        elif re.search(r'\b(\w+)\s*=\s*UI\.Node\(', l): rows.discard(re.search(r'\b(\w+)\s*=\s*UI\.Node\(', l)[1])
+        p = re.search(r'UI\.Button\((\w+)', l)
+        if p and p[1] in rows: continue
         m = re.search(r'UI\.Size\(UI\.Button\(.*,\s*' + NUM + r',\s*' + NUM + r'\);', l)
         if m and 0 < float(m[2]) < MIN_BTN: out.append((i, 'button', m[2]))
         m = re.search(r'\b(\w+)\s*=\s*UI\.Button\(', l)

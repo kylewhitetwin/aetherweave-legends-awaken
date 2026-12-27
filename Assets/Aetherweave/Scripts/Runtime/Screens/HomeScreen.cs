@@ -175,7 +175,7 @@ namespace Aetherweave
             // pictures scroll inside the window so Close stays on screen
             var x = UI.Button(m, "X", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(100, 100));
             GameRoot.ModalText(m, "Pick the scene behind your home screen.", 24, UI.Mute);
             var list = new List<NamedSprite>();
             list.Add(new NamedSprite { key = "", sprite = DefaultBackdrop() });
@@ -340,14 +340,14 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(960, 84));   // owner screenshot: at 860 the Change button ran over the right edge
-            UI.SkinFrame(plate, "nameplate", 84, 0.5f);   // Muse's carved name bar, when it comes
-            UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(960, 110));   // owner screenshot: at 860 the Change button ran over the right edge
+            UI.SkinFrame(plate, "nameplate", 110, 0.4f);   // Muse's carved name bar, when it comes
+            UI.HLayout(plate, 16, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
             var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Size(nm, 300, 50);
+            UI.Size(nm, 270, 50).minWidth = 200;
             int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
             if (hcap > 5)
             {
@@ -363,11 +363,11 @@ namespace Aetherweave
             }
             else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
             int unread = Game.Unread(c);
-            var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
-            UI.Size(st, 170, 54);
+            var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 28);
+            UI.Size(st, 222, 90);
             SkinPlateButton(st);
-            var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 22);
-            UI.Size(ch, 140, 54);
+            var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 28);
+            UI.Size(ch, 176, 90);
             SkinPlateButton(ch);
             // sun medallions capping both ends of the nameplate
             foreach (var side in new[] { 0f, 1f })
@@ -419,6 +419,7 @@ namespace Aetherweave
         /// The right side of Home: one large card for the featured banner (the rest of the game is in the top bar,
         /// and the daily supply now comes with the login reward).
         /// </summary>
+        const float CardH = 614f;   // a thumb-tall Summon button, clear of the knob on the bottom edge (Kyle, 27 Dec)
         void BuildMenu()
         {
             BannerData featured = null;
@@ -428,7 +429,7 @@ namespace Aetherweave
             var card = UI.Panel(root);
             var crt = card.rectTransform;
             crt.anchorMin = crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-            crt.sizeDelta = new Vector2(620, 560);
+            crt.sizeDelta = new Vector2(620, CardH);
             if (HomeBanner.HasArt)
             {
                 // option B (owner, 23 Dec): up under the currencies, so the banners can hang beneath it
@@ -465,13 +466,13 @@ namespace Aetherweave
                 var sub = UI.Text(bodyT, featured.subtitle, 22, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
                 UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -432), new Vector2(570, 30));
             }
-            var go = UI.Button(bodyT, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Teal, 30);
-            if (HomeBanner.HasArt) UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -(560 - 20 - 72)), new Vector2(580, 72));   // from the top, so rolling up hides it
-            else UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(580, 72));
+            var go = UI.Button(bodyT, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Teal, 38);
+            if (HomeBanner.HasArt) UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -470), new Vector2(580, 100));   // from the top, so rolling up hides it
+            else UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 44), new Vector2(580, 100));
             // small suns either side of the word, as on the kit's aether button
-            foreach (var x in new[] { -110f, 110f })
+            foreach (var x in new[] { -140f, 140f })
             {
-                var sn = Relic.Sun(go.transform, 40, x < 0 ? 12f : -12f, new Color32(6, 90, 84, 255));
+                var sn = Relic.Sun(go.transform, 50, x < 0 ? 12f : -12f, new Color32(6, 90, 84, 255));
                 sn.anchoredPosition = new Vector2(x, 0);
             }
             if (HomeBanner.HasArt)
@@ -480,7 +481,7 @@ namespace Aetherweave
                 // the crown rolls the card up into a scroll (the banners hang from it), and down again
                 crown.SetAsLastSibling();
                 var hit = UI.Image(crown, new Color(0, 0, 0, 0.004f), UI.Circle, "Tap");
-                UI.Fill(hit.rectTransform, -8, -8, -8, -8);
+                UI.Fill(hit.rectTransform, -16, -16, -16, -16);
                 hit.raycastTarget = true;   // UI.Image makes images that ignore taps
                 var cb = crown.gameObject.AddComponent<Button>();
                 cb.targetGraphic = hit; cb.transition = Selectable.Transition.None;
@@ -538,7 +539,7 @@ namespace Aetherweave
             GameRoot.ModalTitle(m, "Home companion");
             var x = UI.Button(m, "X", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(100, 100));
             GameRoot.ModalText(m, "Who greets you on the home screen. Tapping them raises bond a little, up to " + Game.DB.talksPerDay + " times a day.", 22, UI.Mute);
 
             var current = Game.Companion();
@@ -565,9 +566,9 @@ namespace Aetherweave
             gather();
 
             // the element filter: All, then one button per element
-            var filters = Widgets.Row(m, 64, 12);
+            var filters = Widgets.Row(m, 100, 12);
             var holder = UI.Node("Heroes", m);
-            UI.Size(holder, -1, 500);
+            UI.Size(holder, -1, 460);
             var content = UI.Scroll(holder, 10, 4);
             int filter = -1;   // -1 = all
             var buttons = new List<Button>();
@@ -619,7 +620,7 @@ namespace Aetherweave
                 int k = i;
                 string label = k < 0 ? "All" : ElementInfo.Name((Element)k);
                 var b = UI.Button(filters, label, () => { filter = k; AudioManager.I.Sfx("blip"); fill(); }, BtnStyle.Dark, 22);
-                UI.Size(b, k < 0 ? 120 : 196, 60);
+                UI.Size(b, k < 0 ? 120 : 196, 100);
                 if (k >= 0)
                 {
                     var ic = UI.ElementIcon(b.transform, (Element)k, 30);
@@ -640,7 +641,7 @@ namespace Aetherweave
                     gather();
                     fill();
                 }, 190);
-                UI.Size(shiftChip, 190, 60);
+                UI.Size(shiftChip, 190, 100);
             }
             fill();
             var row = GameRoot.ButtonRow(m);
@@ -706,7 +707,7 @@ namespace Aetherweave
         /// <summary>The name bar's buttons in Muse's carved plaque (pressed: the darker one), when the art is there.</summary>
         static void SkinPlateButton(Button b)
         {
-            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", 54, 0.4f)) return;
+            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", 90, 0.3f)) return;
             var down = Resources.Load<Sprite>("Rail/nameplate_button_down");
             if (down != null) { b.transition = Selectable.Transition.SpriteSwap; var ss = b.spriteState; ss.pressedSprite = down; b.spriteState = ss; }
         }
@@ -1197,7 +1198,7 @@ namespace Aetherweave
             int n = Mathf.Max(1, items.Count);
             float pitch = (cardW - 40f) / n;
             w = Mathf.Min(phone ? 136f : 120f, pitch - 14f);
-            float charm = Mathf.Min(phone ? 88f : 74f, w - 34f), labelH = phone ? 28f : 22f, topPad = phone ? 18f : 14f;
+            float charm = Mathf.Min(phone ? 98f : 74f, w - 34f), labelH = phone ? 34f : 22f, topPad = phone ? 18f : 14f;
             fullH = topPad + charm + labelH + 10f;
             var tasArt = Art("banner_tassels");
             tasH = tasArt != null ? w * tasArt.rect.height / tasArt.rect.width : 0f;
@@ -1257,7 +1258,7 @@ namespace Aetherweave
             }
 
             // the knob over the middle of the card's edge
-            float ks = phone ? 70f : 56f;
+            float ks = phone ? 84f : 56f;
             knob.SetAsLastSibling();
             knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
             knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);

@@ -805,9 +805,9 @@ namespace Aetherweave
 
         public static RectTransform ButtonRow(RectTransform m)
         {
-            var row = UI.Node("Buttons", m);
+            var row = UI.Node(UI.PopupRow, m);
             UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
-            UI.Size(row, -1, 70);
+            UI.Size(row, -1, UI.Phone ? UI.PopupButtonH + 4f : 70);
             return row;
         }
 
@@ -817,9 +817,8 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(row, -1, 104);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 310, 104);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 310, 104);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 260, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 260, 104);
         }
 
         public void Toast(string s)
