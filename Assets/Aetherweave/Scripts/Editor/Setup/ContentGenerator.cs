@@ -53,7 +53,7 @@ namespace Aetherweave.EditorTools
         {
             var notes = new SortedDictionary<int, string>
             {
-                { 172, "The later forms carry their young selves' new names: Mazātl Pahtli, Tochin Meztli, Tlachi Tepan and Tzayul Quetzalli." },
+                { 172, "The later forms carry their young selves' new names: Mazātl Pahtli, Tochin Meztli, Tlachi Tepan and Tzayul Quetzalli; the Gate Warden carries a tepoztopilli." },
                 { 171, "Kemmet and Lin have bond stories of their own, new city scenes and final scenes. Lin practises his sword forms on the temple plaza at dawn." },
                 { 170, "Vesper, Ari, Aurelian and Caelum have new stories and final scenes that fit the campaign. Ari has bond stories of his own: Enough for Nine, The Caiman and Verse Thirty." },
                 { 169, "Corin is now Huo An and Toma is now Ming (Ye Ming). Huo and Kesh have new stories and final scenes." },
@@ -624,10 +624,16 @@ namespace Aetherweave.EditorTools
             {
                 // the private later forms (owner, 26 Dec): adult Linden, Pip, Hector and Tzayul carry their young selves' new names
                 // (Mazātl Pahtli, Tochin Meztli, Tlachi Tepan, Tzayul Quetzalli); an update doesn't rebuild existing heroes, so the names are set here
+                // and their text follows the rules (marigolds, torches, quilted armour; the Gate Warden carries a tepoztopilli)
                 foreach (var id in new[] { "rowan_adult", "pip_adult", "hector_adult", "tzayul_adult" })
                 {
                     var jn = c.characters.Find(x => x.id == id); var hn = db.Character(id);
-                    if (jn != null && hn != null) { hn.displayName = jn.name; hn.fullName = jn.fullName ?? ""; EditorUtility.SetDirty(hn); }
+                    if (jn != null && hn != null)
+                    {
+                        hn.displayName = jn.name; hn.fullName = jn.fullName ?? ""; hn.quote = jn.quote; hn.weapon = jn.weapon;
+                        if (jn.tapLines != null) hn.tapLines = new List<string>(jn.tapLines);
+                        EditorUtility.SetDirty(hn);
+                    }
                 }
             }
             if (db.contentVersion < 170)
