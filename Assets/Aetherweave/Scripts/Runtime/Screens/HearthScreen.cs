@@ -230,7 +230,7 @@ namespace Aetherweave
         void SpendTime(CharacterData c)
         {
             HearthDay.Looked(c);
-            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(c, o)));
+            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(c, o)), p => GameRoot.I.StartCoroutine(PlayScene(c, p)));
         }
 
         IEnumerator PlayScene(CharacterData c, LodgeCityScreen.InviteOption o)
@@ -238,7 +238,8 @@ namespace Aetherweave
             if (player != null && player.Playing) yield break;
             Hush(chat); chat++;   // the talk by the fire stops for the scene
             var p = player = new HearthScene(root);
-            yield return p.Play(c, o);
+            var pair = o as LodgeCityScreen.PairOption;
+            yield return pair != null ? p.PlayPair(c, pair) : p.Play(c, o);
             // the bond and the news change: draw the Hearth again (unless the player went elsewhere)
             if (p.Finished && root != null && GameRoot.I.CurrentId == ScreenId.Interact) GameRoot.I.Navigate(ScreenId.Interact);
         }
@@ -251,7 +252,7 @@ namespace Aetherweave
             if (said == null) yield break;
             Hush(chat); chat++;
             var p = player = new HearthScene(root);
-            yield return p.PlayFavour(who[0], f.place, f.title, Favours.Scene(f, who));
+            yield return p.PlayFavour(who[0], who.Count > 1 ? who[1] : null, f.place, f.title, Favours.Scene(f, who));
             int extra = Favours.Answer(f, p.Answer);
             AudioManager.I.Sfx("heart");
             GameRoot.I.Toast(said + (extra > 0 ? "  ·  +" + extra + " beans" : ""));

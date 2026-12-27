@@ -8,8 +8,8 @@ namespace Aetherweave
     ///
     /// News is a scene that opened since your last visit; without that rule nearly every hero would have news from the start.
     /// It stays until you watch the scene or look through his places, and then the next hero moves up. Your first visit ever only
-    /// takes note of what is open. A hero who is asking one of today's favours has news too, until it's done; written banter will
-    /// add its own (step 6).
+    /// takes note of what is open. A hero who is asking one of today's favours has news too, until it's done, and a pair scene is news
+    /// for both of its heroes.
     /// </summary>
     public static class HearthDay
     {
@@ -42,6 +42,7 @@ namespace Aetherweave
         {
             var l = new List<string>();
             foreach (var o in LodgeCityScreen.InviteOptions(c.id, false)) if (string.IsNullOrEmpty(o.why) && !o.seen) l.Add(o.outing);
+            foreach (var o in LodgeCityScreen.PairOptions(c.id, false)) if (string.IsNullOrEmpty(o.why) && !o.seen) l.Add(o.outing);
             return l;
         }
 
@@ -144,10 +145,17 @@ namespace Aetherweave
         /// <summary>One thing said by the fire.</summary>
         public class Said { public CharacterData who; public string line; }
 
-        /// <summary>The day's banter: two of the heroes by the fire each say one of their own lines. (Written banter for pairs
-        /// comes with step 6.) Empty with fewer than two heroes.</summary>
+        /// <summary>The day's banter: a pair by the fire who have written banter use it (LodgeCityScreen.PairBanter);
+        /// otherwise two of the three each say one of their own lines. Empty with fewer than two heroes.</summary>
         public static List<Said> Banter(List<CharacterData> fire)
         {
+            // a pair with written banter uses it (step 6)
+            for (int i = 0; i < fire.Count; i++)
+                for (int j = i + 1; j < fire.Count; j++)
+                {
+                    var written = LodgeCityScreen.PairBanter(fire[i], fire[j], Roll("banter"));
+                    if (written != null) return written;
+                }
             var l = new List<Said>();
             var talkers = fire.FindAll(c => c.tapLines != null && c.tapLines.Count > 0);
             if (talkers.Count < 2) return l;

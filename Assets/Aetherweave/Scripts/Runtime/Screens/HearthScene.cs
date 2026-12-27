@@ -20,7 +20,7 @@ namespace Aetherweave
     {
         readonly RectTransform host;
         RectTransform scene; Image sceneBg; RawImage sceneBack; AspectRatioFitter backFit; Text sceneName, sceneText, placeTitle;
-        RawImage sceneFace, sceneBody; RectTransform sceneChoices;
+        RawImage sceneFace, sceneBody, sceneBody2; RectTransform sceneChoices;
         bool advance; int pickMade;
 
         /// <summary>True while a scene plays.</summary>
@@ -61,44 +61,59 @@ namespace Aetherweave
 
         /// <summary>Spend time (once a day): pick a place he has scenes for, then a scene when the place has more than one. Open
         /// ones are gold, shut ones dark with why; in Act 2 a city scene says it's a flashback. pick plays one.</summary>
-        public static void ShowInvites(CharacterData c, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick)
+        public static void ShowInvites(CharacterData c, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick, Action<LodgeCityScreen.PairOption> pickPair = null)
         {
             var groups = ByPlace(load());
+            var pairs = pickPair != null ? LodgeCityScreen.PairOptions(c.id) : new List<LodgeCityScreen.PairOption>();
+            bool spent = LodgeCityScreen.InviteSpentToday;
+            if (spent) groups.Clear();   // the pair scenes stay open: they aren't invitations
             var m = GameRoot.I.Modal(780);
             GameRoot.ModalTitle(m, "Spend time with " + c.ShortName);
-            if (LodgeCityScreen.InviteSpentToday)
+            if (spent)
                 GameRoot.ModalText(m, "You've already spent time with someone today. Come back tomorrow.", 22, UI.Mute);
             else if (groups.Count == 0)
                 GameRoot.ModalText(m, c.ShortName + " has no scenes to share yet.", 22, UI.Mute);
-            else
+            else GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + LodgeCityScreen.InviteBondGain + " bond.", 22, UI.Mute);
+            if (groups.Count + pairs.Count > 0)
             {
-                GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + LodgeCityScreen.InviteBondGain + " bond.", 22, UI.Mute);
-                var list = ListIn(m, groups.Count);
+                var list = ListIn(m, groups.Count + pairs.Count);
                 foreach (var g in groups)
                 {
                     var gg = g;
                     if (g.scenes.Count == 1) { SceneButton(list, g.scenes[0], g.place, pick); continue; }
                     int seen = g.scenes.FindAll(o => o.seen).Count;
                     var b = UI.Button(list, (g.AllSeen ? Tick : "") + g.place + Small(g.scenes.Count + " scenes" + (seen > 0 ? ", " + seen + " watched" : "")),
-                        () => { GameRoot.I.CloseModal(); ShowPlace(c, gg, load, pick); }, g.Open ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                        () => { GameRoot.I.CloseModal(); ShowPlace(c, gg, load, pick, pickPair); }, g.Open ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 78);   // a place whose scenes are all shut still opens, to show what each waits for
+                }
+                // his pair scenes, under the other hero's name
+                string with = null;
+                foreach (var p in pairs)
+                {
+                    if (p.partner != with)
+                    {
+                        with = p.partner;
+                        UI.Size(UI.Text(list, "With " + Game.DB.Character(with).ShortName, 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 46);
+                    }
+                    var pp = p;
+                    SceneButton(list, p, null, o => pickPair(pp));
                 }
             }
             var row = GameRoot.ButtonRow(m);
             if (TestMode.On)   // TEST MODE (remove before release): look at either act's places
-                UI.Size(UI.Button(row, Hearth.Act2 ? "Test: show Act 1" : "Test: show Act 2", () => { Hearth.TestAct(!Hearth.Act2); GameRoot.I.CloseModal(); ShowInvites(c, load, pick); }, BtnStyle.Dark, 20), 240, 60);
+                UI.Size(UI.Button(row, Hearth.Act2 ? "Test: show Act 1" : "Test: show Act 2", () => { Hearth.TestAct(!Hearth.Act2); GameRoot.I.CloseModal(); ShowInvites(c, load, pick, pickPair); }, BtnStyle.Dark, 20), 240, 60);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
 
         /// <summary>The scenes at one place.</summary>
-        static void ShowPlace(CharacterData c, PlaceGroup g, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick)
+        static void ShowPlace(CharacterData c, PlaceGroup g, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick, Action<LodgeCityScreen.PairOption> pickPair)
         {
             var m = GameRoot.I.Modal(780);
             GameRoot.ModalTitle(m, g.place);
             var list = ListIn(m, g.scenes.Count);
             foreach (var o in g.scenes) SceneButton(list, o, null, pick);
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Back", () => { GameRoot.I.CloseModal(); ShowInvites(c, load, pick); }, BtnStyle.Dark), 200, 60);
+            UI.Size(UI.Button(row, "Back", () => { GameRoot.I.CloseModal(); ShowInvites(c, load, pick, pickPair); }, BtnStyle.Dark), 200, 60);
         }
 
         /// <summary>Where a window's buttons go: the window itself, or a scrolling list when there are many.</summary>
@@ -140,6 +155,10 @@ namespace Aetherweave
             sceneBody = UI.Node("Hero", scene).gameObject.AddComponent<RawImage>();
             sceneBody.raycastTarget = false;
             UI.Place(sceneBody.rectTransform, new Vector2(0.72f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 150), new Vector2(760, 900));
+            // the other one in a pair scene, facing him from the left
+            sceneBody2 = UI.Node("Partner", scene).gameObject.AddComponent<RawImage>();
+            sceneBody2.raycastTarget = false; sceneBody2.enabled = false;
+            UI.Place(sceneBody2.rectTransform, new Vector2(0.28f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 150), new Vector2(760, 900));
             // where you are
             placeTitle = UI.Text(scene, "", 44, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Shadow(placeTitle, 3); placeTitle.raycastTarget = false;
@@ -158,7 +177,7 @@ namespace Aetherweave
             sceneText = UI.Text(box.transform, "", 28, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(sceneText.rectTransform, 236, 60, 40, 20); sceneText.raycastTarget = false;
             sceneChoices = UI.Node("Choices", scene);
-            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(900, 70));
+            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(980, 70));
             UI.HLayout(sceneChoices, 24, 0, TextAnchor.MiddleCenter);
         }
 
@@ -176,28 +195,41 @@ namespace Aetherweave
         /// the scene is marked watched, today's invitation spent and the bond given. Leaving the screen part way stops it
         /// with nothing spent.
         /// </summary>
-        public IEnumerator Play(CharacterData c, LodgeCityScreen.InviteOption o) { return Run(c, o, null); }
+        public IEnumerator Play(CharacterData c, LodgeCityScreen.InviteOption o) { return Run(c, o, null, null); }
 
         /// <summary>Plays a favour (step 5): the same scene, but it isn't an invitation. Nothing is spent or marked, and Answer says
         /// which answer you gave. title goes under the place's name.</summary>
-        public IEnumerator PlayFavour(CharacterData c, string place, string title, List<LodgeCityScreen.SceneLine> lines)
+        public IEnumerator PlayFavour(CharacterData c, CharacterData partner, string place, string title, List<LodgeCityScreen.SceneLine> lines)
         {
-            return Run(c, new LodgeCityScreen.InviteOption { outing = "", name = title, place = place, why = "", lines = lines }, title);
+            return Run(c, new LodgeCityScreen.InviteOption { outing = "", name = title, place = place, why = "", lines = lines }, title, partner);
+        }
+
+        /// <summary>Plays a pair scene (step 6) with both heroes on the stage, then ticks it and gives them both bond the first time.
+        /// It doesn't use the day's invitation.</summary>
+        public IEnumerator PlayPair(CharacterData c, LodgeCityScreen.PairOption o)
+        {
+            yield return Run(c, o, (o.flashback ? "Flashback  ·  " : "") + o.name, Game.DB.Character(o.partner));
+            if (!Finished) yield break;
+            var said = LodgeCityScreen.FinishPair(c.id, o);
+            AudioManager.I.Sfx("heart");
+            if (said != "") GameRoot.I.Toast(said);
         }
 
         /// <summary>The last answer picked (1 or 2; 0 before any).</summary>
         public int Answer { get; private set; }
 
-        IEnumerator Run(CharacterData c, LodgeCityScreen.InviteOption o, string favour)
+        /// <summary>title: under the place's name, for a scene that isn't an invitation (null: "With him"). partner: the other hero on the
+        /// stage, or null.</summary>
+        IEnumerator Run(CharacterData c, LodgeCityScreen.InviteOption o, string title, CharacterData partner)
         {
             Finished = false; Answer = 0;
-            if (c == null || o == null || Playing || (favour == null && LodgeCityScreen.InviteSpentToday)) yield break;
+            if (c == null || o == null || Playing || (title == null && LodgeCityScreen.InviteSpentToday)) yield break;
             Playing = true;
             if (scene == null) BuildUI();
             scene.gameObject.SetActive(true); scene.SetAsLastSibling();
             SetBoxVisible(false);
-            sceneBody.enabled = false; sceneBack.enabled = false;
-            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (favour ?? (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName) + "</color></size>";
+            sceneBody.enabled = false; sceneBody2.enabled = false; sceneBack.enabled = false;
+            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (title ?? (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName) + "</color></size>";
             placeTitle.enabled = true;
             yield return Fade(0f, 0.96f, 0.5f);
             if (!Alive) { Playing = false; yield break; }
@@ -221,7 +253,14 @@ namespace Aetherweave
             var own = Game.Owned(c.id);
             var side = Resources.Load<Sprite>("Sides/" + Game.Card(c.id) + "_full_l");
             var pic = side != null ? side : c.GetPortrait(own != null ? own.costume : 0);
-            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(pic); }
+            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(sceneBody, pic); }
+            if (partner != null)
+            {
+                var powned = Game.Owned(partner.id);
+                var pside = Resources.Load<Sprite>("Sides/" + Game.Card(partner.id) + "_full_r");
+                var ppic = pside != null ? pside : partner.GetPortrait(powned != null ? powned.costume : 0);
+                if (ppic != null) { sceneBody2.texture = ppic.texture; SetUv(sceneBody2, ppic); sceneBody2.enabled = true; FitBody(sceneBody2, ppic); }
+            }
             yield return Fade(0.96f, 0.82f, 0.3f);   // the dark under the backdrop (it shows where there is none)
             if (!Alive) { Playing = false; yield break; }
             SetBoxVisible(true);
@@ -231,6 +270,13 @@ namespace Aetherweave
                 var l = o.lines[i];
                 if (l.branch != 0 && l.branch != branch) continue;   // the lines for the answer you didn't pick
                 bool narration = string.IsNullOrEmpty(l.who) && string.IsNullOrEmpty(l.name);
+                if (partner != null)
+                {
+                    // whoever is talking stands in the light
+                    var quiet = new Color(0.6f, 0.58f, 0.62f, 1f);
+                    sceneBody.color = narration || !l.guest ? Color.white : quiet;
+                    sceneBody2.color = narration || (l.guest && l.who == partner.id) ? Color.white : quiet;
+                }
                 // a guest (another hero, or someone who isn't one, like Bram's Ma): his name, and his face when there is one
                 sceneName.text = narration ? "" : (l.guest ? l.name ?? "" : c.ShortName).ToUpperInvariant();
                 sceneText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
@@ -247,12 +293,12 @@ namespace Aetherweave
                     {
                         int pick = k + 1;
                         var b = UI.Button(sceneChoices, l.options[k], () => pickMade = pick, k == 0 ? BtnStyle.Gold : BtnStyle.Dark, 26);
-                        UI.Size(b, 400, 66);
+                        UI.Size(b, 470, 66);
                     }
                     while (pickMade == 0) { if (!Alive) { Playing = false; yield break; } yield return null; }
                     UI.Clear(sceneChoices);
                     branch = Answer = pickMade;
-                    if (favour == null) LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, pickMade);
+                    if (title == null) LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, pickMade);
                     AudioManager.I.Sfx("click");
                     continue;
                 }
@@ -260,7 +306,7 @@ namespace Aetherweave
                 while (!advance) { if (!Alive) { Playing = false; yield break; } yield return null; }
             }
             // watched to the end (owner, 25 Dec): today's invitation, the tick and the bond
-            if (favour == null)
+            if (title == null)
             {
                 LodgeCityScreen.SpendInvite(c.id);
                 LodgeCityScreen.MarkSceneSeen(c.id, o.outing);
@@ -271,7 +317,7 @@ namespace Aetherweave
                 Keepsakes.Tell(c);
             }
             Finished = true;
-            SetBoxVisible(false); sceneBody.enabled = false; sceneBack.enabled = false;
+            SetBoxVisible(false); sceneBody.enabled = false; sceneBody2.enabled = false; sceneBody.color = Color.white; sceneBack.enabled = false;
             yield return Fade(0.82f, 0f, 0.5f);
             if (Alive) scene.gameObject.SetActive(false);
             Playing = false;
@@ -306,10 +352,10 @@ namespace Aetherweave
             r.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
         }
 
-        void FitBody(Sprite s)
+        static void FitBody(RawImage body, Sprite s)
         {
             float h = 900f, w = h * s.rect.width / Mathf.Max(1f, s.rect.height);
-            sceneBody.rectTransform.sizeDelta = new Vector2(w, h);
+            body.rectTransform.sizeDelta = new Vector2(w, h);
         }
 
         // ---------- backdrops ----------

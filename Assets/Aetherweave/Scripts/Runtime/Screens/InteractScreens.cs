@@ -139,8 +139,10 @@ namespace Aetherweave
             // the Hearth (owner, 26 Dec): Spend time plays one of his outing scenes here (HearthScene), once a day
             var opts = LodgeCityScreen.InviteOptions(c.id);
             bool open = !LodgeCityScreen.InviteSpentToday && opts.Exists(o => string.IsNullOrEmpty(o.why));
-            bool fresh = open && opts.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
-            var spend = UI.Button(panel.transform, "Spend time" + (fresh ? "  <color=#ffd36a>(new)</color>" : ""), SpendTime, open ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            var pairs = LodgeCityScreen.PairOptions(c.id, false);   // they don't use the day's invitation (step 6)
+            bool pairOpen = pairs.Exists(o => string.IsNullOrEmpty(o.why)), pairFresh = pairs.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
+            bool fresh = pairFresh || open && opts.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
+            var spend = UI.Button(panel.transform, "Spend time" + (fresh ? "  <color=#ffd36a>(new)</color>" : ""), SpendTime, open || pairOpen ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(spend, -1, 60);
             // the 3D Lodge (beta), behind the switch (Hearth.Lodge3DEnabled; retired for 1.0): walk the palace of Tonatitlan
             if (Hearth.Lodge3DEnabled)
@@ -163,13 +165,14 @@ namespace Aetherweave
         {
             if (player != null && player.Playing) return;
             HearthDay.Looked(c);
-            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)));
+            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)), p => GameRoot.I.StartCoroutine(PlayScene(p)));
         }
 
         IEnumerator PlayScene(LodgeCityScreen.InviteOption o)
         {
             if (player == null) player = new HearthScene(root);
-            yield return player.Play(c, o);
+            var pair = o as LodgeCityScreen.PairOption;
+            yield return pair != null ? player.PlayPair(c, pair) : player.Play(c, o);
             // the bond, Scenes watched and the button change: draw the room again (unless the player went elsewhere)
             if (player.Finished && GameRoot.I.CurrentId == ScreenId.InteractRoom && root != null) GameRoot.I.Navigate(ScreenId.InteractRoom, c);
         }
