@@ -464,12 +464,21 @@ namespace Aetherweave
             var art = UI.Image(wrt, u.Tint, bust != null ? bust : u.Art, "Bust");
             art.raycastTarget = false; art.preserveAspect = true;
             var art2 = art.sprite;
-            float aw = w * 1.35f, ah = art2 != null ? aw * art2.rect.height / Mathf.Max(1f, art2.rect.width) : WinH;
-            // head and shoulders: the face sits a little right of centre and about a third down the bust
             var art_rt = art.rectTransform;
-            art_rt.anchorMin = art_rt.anchorMax = new Vector2(1, 1); art_rt.pivot = new Vector2(1, 1);
-            art_rt.sizeDelta = new Vector2(aw, ah);
-            art_rt.anchoredPosition = bust != null ? new Vector2(w * 0.12f, ah * 0.14f) : new Vector2(w * 0.17f, 0);
+            if (bust != null)
+            {
+                var fr = SideArt.HeadFrame(u.hero.id, bust.rect.size, w, WinH, 9f);   // 9: the ultimate gauge
+                art_rt.anchorMin = art_rt.anchorMax = art_rt.pivot = new Vector2(0, 1);
+                art_rt.sizeDelta = fr.size;
+                art_rt.anchoredPosition = new Vector2(fr.x, -fr.y);
+            }
+            else
+            {
+                float aw = w * 1.35f, ah = art2 != null ? aw * art2.rect.height / Mathf.Max(1f, art2.rect.width) : WinH;
+                art_rt.anchorMin = art_rt.anchorMax = new Vector2(1, 1); art_rt.pivot = new Vector2(1, 1);
+                art_rt.sizeDelta = new Vector2(aw, ah);
+                art_rt.anchoredPosition = new Vector2(w * 0.17f, 0);
+            }
             c.art = art;
 
             c.ko = UI.Image(wrt, new Color(0, 0, 0, 0.55f), UI.White, "KO");
