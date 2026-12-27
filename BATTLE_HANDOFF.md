@@ -3,7 +3,7 @@
 Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has the project rules and history: read its style sheet and project sections, then search it rather than reading it all (430 KB).
 
 **The plan:** https://claude.ai/artifact/EdXXDgotwjzX9fdHB4joXK (Claude doc, "The balance plan"). Keep it up to date after each step.
-**State:** content version 180, on `main` and `ui-phone`, and on Kyle's PC.
+**State:** content version 181, on `main` and `ui-phone`, and on Kyle's PC.
 
 ## Done
 | Step | What |
@@ -36,7 +36,9 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 
 - **Stages (27 Dec):** picked per fight, not per chapter. Order: groundwork (night and war light for the courtyard), jungle and fields, water's edge, halls and tunnels (added; also the Depths), mountains, city, ruins. Unbuilt places keep the courtyard. Light follows the story; boat fights use a shore or causeway; Muse only for the ruins' stone heads; his camera stays (it never shows sky).
 - **Trial fighters (27 Dec):** required in 4-19 (young Tezca), 6-17 (Bram, alone), 10-11 (Bram), 11-23 (Bram, alone), 11-26 (Mateo), 11-28 (young Tezca, alone). Optional in every other campaign fight from 1-4, one a fight. The loan is built like the chapter's everyday hero; the stronger of it and your own fights; your own copy earns the EXP and bond. None in towers, the Depths, events or banner trials.
-- **Planned, not started (Kyle, 27 Dec): Balam against Aldent, a trial fighter duel at 11-27 The Sunwheel** (a story stage today). The player fights as Balam, alone. Bringing Aldent down to about half health wins the fight; then the story takes over and Balam falls, as written. It needs an "ends at this much enemy health" rule, the scene split round the fight, and Balam as a lend-only fighter: stats, a kit and battle art (don't store his art in the repo). It would be the seventh required fight, just before 11-28.
+- **Balam's duel, 11-27 (content 181): built.** `StageData.winAt` 0.5 ends it with Aldent standing ("gives ground"), then `stage_11-27_after` and a quiet results page. 0.134 HP, 0.6 attack: 92% wins in 9 rounds. Balam: Solar Guardian, Riposte 200%, Bulwark with a 220% strike and a 30% shield. His chibi set is on Kyle's PC only (`Assets/Aetherweave/Private/Resources/BattleSprites/balam_chibi`); without it he uses his story picture. Never commit his battle art.
+- **Balam will be playable later (Kyle, 27 Dec).** For now he is lend-only: the `lent` list in the content file and `GameDatabase.lent`, which no hero list reads. To make him playable, move him to `characters` with the same id, drop `lendOnly`, and give him what a hero has: art and forms, bond stories, voice, Milestones, a signature weapon, a banner. How that fits his death at 11-27 is Kyle's to decide. Until then don't write anything that rules it out.
+- **Chibis that face left (heroes must face right):** Tochin's idle, windup, strike and guard were mirrored in the game's files 27 Dec (pictures, set.json and overrides). A re-import from Muse's originals needs those four mirrored first. Lanu faces left too, not changed.
 - **Later, with the refit:** the third star asks for 5 rounds a wave, which duels (about 9) and one-wave bosses (about 14) can't meet.
 
 ## How to work
