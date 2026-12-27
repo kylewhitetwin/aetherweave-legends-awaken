@@ -1202,6 +1202,7 @@ namespace Aetherweave
                 case "slump": a.reactDur = 1.0f; break;
                 case "nod": a.reactDur = 0.45f; break;
                 case "turn": a.reactDur = 0.3f; break;
+                case "flip": a.facing = -1; a.react = null; a.reactT = 1; break;   // his art mirrored from the start of the line, with no turn (Tavi in the prologue)
                 default: a.react = null; a.reactT = 1; break;
             }
         }

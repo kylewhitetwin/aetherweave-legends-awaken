@@ -18638,7 +18638,8 @@
      "speaker": "tavi",
      "name": "",
      "text": "Great Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
-     "choices": []
+     "choices": [],
+     "react": "flip"
     },
     {
      "kind": "Say",
