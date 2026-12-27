@@ -88,7 +88,7 @@ namespace Aetherweave
 
         GameObject world;
         Camera cam;
-        CourtyardStage stage;
+        StagePlace stage;
         BattleEngine eng;
         StageData stageData;
         RenderKit.SceneState renderState;
@@ -171,7 +171,8 @@ namespace Aetherweave
             if (post != null) Object.Destroy(post);
             if (world != null) { world.SetActive(false); Object.Destroy(world); }
             world = null;
-            foreach (var f in figs) { if (f.mesh != null) Object.Destroy(f.mesh); if (f.mat != null) Object.Destroy(f.mat); }
+            if (stage != null) { stage.Dispose(); stage = null; }
+            foreach (var f in figs) Drop(f);
             figs.Clear();
             if (cam != null)
             {
@@ -221,7 +222,7 @@ namespace Aetherweave
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
 
             int q = ProtoSettings.Quality;
-            stage = CourtyardStage.Build(world.transform, q);
+            stage = BattleStagePlaces.Build(outcome, stageData, world.transform, q);   // the fight's own place and light
             cam.backgroundColor = stage.ClearColor;
             RenderKit.CameraFX(cam, Settings.BatterySaver ? 0 : q, false);
             if (RenderKit.Urp) RenderKit.SetAmbient(stage.AmbientSky, stage.AmbientEquator, stage.AmbientGround);
@@ -298,10 +299,18 @@ namespace Aetherweave
         static void Drop(Fig f)
         {
             if (f.t != null) Object.Destroy(f.t.gameObject);
-            if (f.shadow != null) Object.Destroy(f.shadow.gameObject);
-            if (f.ring != null) Object.Destroy(f.ring.gameObject);
+            Free(f.shadow); Free(f.ring);
             if (f.mesh != null) Object.Destroy(f.mesh);
             if (f.mat != null) Object.Destroy(f.mat);
+        }
+
+        /// <summary>A floor shadow or target ring goes with the mesh and material made for it (Unity doesn't free those itself).</summary>
+        static void Free(Transform t)
+        {
+            if (t == null) return;
+            var mf = t.GetComponent<MeshFilter>(); if (mf != null && mf.sharedMesh != null) Object.Destroy(mf.sharedMesh);
+            var mr = t.GetComponent<MeshRenderer>(); if (mr != null && mr.sharedMaterial != null) Object.Destroy(mr.sharedMaterial);
+            Object.Destroy(t.gameObject);
         }
 
         /// <summary>A new wave: the old enemies go, the new ones stand in their rows and make their entrance.</summary>

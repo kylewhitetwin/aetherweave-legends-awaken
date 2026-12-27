@@ -1,0 +1,144 @@
+using Unity.Scripting.LifecycleManagement;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// Which place each fight happens in, and in what light (Kyle, 27 Dec: a stage per region, the light follows the
+    /// story). What the fight is for comes first, because event, tower and Depths floors all carry chapter 9, the number of
+    /// Chapter X. A campaign fight is looked up by its id; one missing from the table gets its chapter's place by day, and
+    /// anything else the courtyard. Places not built yet show the courtyard in the fight's own light.
+    /// </summary>
+    public static class BattleStagePlaces
+    {
+        public enum Mode { Campaign, Event, Tower, Depths, Trial }
+
+        /// <summary>Each line: place, hour, air, then the fights.</summary>
+        [NoAutoStaticsCleanup] static readonly string[] Table =
+        {
+            "Courtyard Day Clear 1-7 1-8 1-9 6-17",
+            "Courtyard Night Clear 3-7 5-16",
+            "Courtyard Dusk Smoke 10-7",
+            "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
+            "Courtyard Dusk War 11-23 11-28",
+            "Courtyard Dawn War 11-25",
+            "Courtyard Day War 11-26",
+
+            "Jungle Day Clear 2-4 2-5 5-6 5-7 7-2 7-3 8-3 9-11",
+            "Jungle Dawn Mist 2-6 9-2",
+            "Jungle Day Mist 9-1",
+            "Jungle Dusk Clear 2-9 2-10 5-4 7-14 8-4 9-3",
+            "Jungle Dusk Smoke 2-11 2-12 9-6 9-7",
+
+            "Fields Day Clear 2-7 4-1 4-5",
+            "Fields Dusk Clear 2-8 3-12",
+            "Fields Night Clear 3-13",
+            "Fields Dawn Clear 4-20",
+
+            "Water Dawn Clear 2-2 2-3 3-10 3-11 3-14 6-14 6-15 11-2",
+            "Water Day Clear 4-2 5-3 5-5 5-8 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-8 11-9 11-14 11-15 11-16",
+            "Water Dusk Clear 7-15 9-5 11-11 11-12",
+            "Water Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
+            "Water Night War 11-6",
+
+            "Mountains Dawn Mist 2-15",
+            "Mountains Dawn Clear 4-21 8-5 8-16 8-18 11-17",
+            "Mountains Dawn Smoke 10-4",
+            "Mountains Day Clear 8-9 8-10 8-12 10-3",
+            "Mountains Dusk Clear 2-16 4-3 8-11 10-14 10-15",
+            "Mountains Night Clear 8-7",
+
+            "Halls Night Clear 3-5 3-6 3-8 4-7 4-10 4-11 4-12 4-13 4-14 4-15 4-17 4-18 4-19 5-13 5-14 5-15 6-8 6-9 7-9 7-11 7-12",
+            "Halls Dusk Clear 4-9 4-16 6-11 8-13 8-14",
+
+            "City Day Clear 1-1 1-2 1-4 1-13 6-16",
+            "City Dawn Clear 1-5 1-6 1-10 1-11 1-12",
+            "City Dusk Clear 1-14 1-15",
+            "City Night Clear 3-9",
+            "City Night Smoke 10-6",
+            "City Dusk War 11-20 11-21 11-22",
+
+            "Ruins Dusk Clear 7-4 7-7",
+            "Ruins Day Clear 7-5 7-6",
+        };
+
+        /// <summary>A chapter's usual place, for a fight the table doesn't name.</summary>
+        [NoAutoStaticsCleanup] static readonly StageKind[] ByChapter =
+        {
+            StageKind.City, StageKind.Jungle, StageKind.Water, StageKind.Fields, StageKind.Jungle, StageKind.Water,
+            StageKind.Ruins, StageKind.Mountains, StageKind.Jungle, StageKind.Courtyard, StageKind.Water,
+        };
+
+        /// <summary>The festival's fights, by mission id.</summary>
+        [NoAutoStaticsCleanup] static readonly string[] EventTable =
+        {
+            "City Dusk Clear b01 b02 b03 b04",
+            "Courtyard Night Clear b05",
+            "Jungle Day Clear b06 b07",
+            "Jungle Dusk Clear b08",
+            "Courtyard Day Clear b09 b10 b11 b12",
+            "Courtyard Dusk Clear t1 t2",
+            "Courtyard Dawn Clear t3",
+        };
+
+        [AutoStaticsCleanup] static Dictionary<string, StageChoice> campaign, events;
+
+        static Dictionary<string, StageChoice> Read(string[] lines)
+        {
+            var d = new Dictionary<string, StageChoice>();
+            foreach (var line in lines)
+            {
+                var w = line.Split(' ');
+                var c = new StageChoice(Word<StageKind>(w[0]), Word<StageHour>(w[1]), Word<StageMood>(w[2]));
+                for (int i = 3; i < w.Length; i++) d.Add(w[i], c);   // a fight named twice is an error
+            }
+            return d;
+        }
+        static T Word<T>(string s) { return (T)System.Enum.Parse(typeof(T), s); }
+
+        /// <summary>Whether the table names this campaign fight itself.</summary>
+        public static bool Named(string stageId) { if (campaign == null) campaign = Read(Table); return stageId != null && campaign.ContainsKey(stageId); }
+
+        /// <summary>The place and light of a fight.</summary>
+        public static StageChoice For(Mode mode, StageData stage)
+        {
+            string id = stage != null && stage.id != null ? stage.id : "";
+            var yard = new StageChoice(StageKind.Courtyard, StageHour.Day);
+            StageChoice c;
+            switch (mode)
+            {
+                case Mode.Trial: return yard;
+                case Mode.Depths: return new StageChoice(StageKind.Halls, StageHour.Night);
+                case Mode.Tower: return new StageChoice(StageKind.Courtyard, id.StartsWith("starlit") ? StageHour.Night : StageHour.Day);   // the summit, once the mountains are built
+                case Mode.Event:
+                    if (events == null) events = Read(EventTable);
+                    return id.StartsWith("dawnfeather-") && events.TryGetValue(id.Substring("dawnfeather-".Length), out c) ? c : yard;
+            }
+            if (stage == null) return yard;
+            if (Named(id)) return campaign[id];
+            return stage.chapter >= 0 && stage.chapter < ByChapter.Length ? new StageChoice(ByChapter[stage.chapter], StageHour.Day) : yard;
+        }
+
+        /// <summary>What a fight is for (no outcome is the Beta menu's test fight: its campaign stage decides).</summary>
+        public static Mode ModeOf(BattleOutcome o)
+        {
+            return o == null ? Mode.Campaign : o.IsTrial ? Mode.Trial : o.IsDungeon ? Mode.Depths : o.IsTower ? Mode.Tower : o.IsEvent ? Mode.Event : Mode.Campaign;
+        }
+
+        /// <summary>The places that have a builder.</summary>
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields; }
+
+        /// <summary>Builds the fight's place under root. quality: 0 low, 1 medium, 2 high.</summary>
+        public static StagePlace Build(BattleOutcome outcome, StageData stage, Transform root, int quality)
+        {
+            return Build(For(ModeOf(outcome), stage), root, quality);
+        }
+
+        public static StagePlace Build(StageChoice c, Transform root, int quality)
+        {
+            if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
+            return CourtyardStage.Build(root, quality, c);
+        }
+    }
+}
