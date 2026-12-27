@@ -198,14 +198,14 @@ namespace Aetherweave
             key = key.Trim();
             string k = key.ToLowerInvariant();
             if (k == "battle") return db.BattleMusic;
-            if (k == "boss") return db.bossMusic != null ? db.bossMusic : db.BattleMusic;
+            if (k == "boss") return db.BossMusic != null ? db.BossMusic : db.BattleMusic;
             if (k == "story") return db.storyMusic;
             if (k == "home") return db.HomeMusic;
             if (k == "stage") return db.StageMusic(stage);
             if (k.StartsWith("chapter:"))
             {
                 int n;
-                if (int.TryParse(k.Substring(8), out n) && n >= 1 && n <= db.chapterBattleMusic.Count && db.chapterBattleMusic[n - 1] != null) return db.chapterBattleMusic[n - 1];
+                if (int.TryParse(k.Substring(8), out n) && n >= 1) return db.ChapterMusic(n - 1);
                 return db.BattleMusic;
             }
             if (k.StartsWith("res:"))

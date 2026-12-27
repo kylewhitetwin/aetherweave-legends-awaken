@@ -124,16 +124,34 @@ namespace Aetherweave
         }
         [Tooltip("Campaign battle music by chapter (an empty slot uses Battle Music).")]
         public List<AudioClip> chapterBattleMusic = new List<AudioClip>();
-        [Tooltip("Music for campaign boss stages and trial battles.")]
+        [Tooltip("Music for campaign boss stages and trial battles. Resources/Music/boss (the owner's track) plays instead when it's there.")]
         public AudioClip bossMusic;
+        AudioClip bossOverride; bool bossLooked;
+        /// <summary>The boss music: Resources/Music/boss if present (overrides the slot, like the battle music), else the Boss Music slot.</summary>
+        public AudioClip BossMusic
+        {
+            get
+            {
+                if (!bossLooked) { bossOverride = Resources.Load<AudioClip>("Music/boss"); bossLooked = true; }
+                return bossOverride != null ? bossOverride : bossMusic;
+            }
+        }
+        /// <summary>A chapter's battle music (0 = Chapter 1): its slot, else the battle music. The generated placeholders
+        /// (music_battle_ch2 to ch5) give way to the owner's battle track when there is one (owner, 27 Dec).</summary>
+        public AudioClip ChapterMusic(int chapter)
+        {
+            var c = chapter >= 0 && chapter < chapterBattleMusic.Count ? chapterBattleMusic[chapter] : null;
+            if (c == null || c == battleMusic) return BattleMusic;
+            var own = BattleMusic;
+            return own != battleMusic && c.name.StartsWith("music_battle_ch") ? own : c;
+        }
 
         /// <summary>The music for a campaign stage: the boss theme on boss stages, else the chapter's theme.</summary>
         public AudioClip StageMusic(StageData s)
         {
             if (s == null) return null;
-            if (s.isBoss && bossMusic != null) return bossMusic;
-            var c = s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
-            return c == null || c == battleMusic ? BattleMusic : c; // a chapter slot left on the default uses the (overridable) battle music
+            if (s.isBoss && BossMusic != null) return BossMusic;
+            return ChapterMusic(s.chapter);
         }
         public AudioClip storyMusic;
         [Tooltip("The lodge's music (Interact screens). Empty: Resources/Music/lodge, else the home music.")]
