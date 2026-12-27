@@ -99,7 +99,7 @@ namespace Aetherweave
             if (TestMode.On)
             {
                 Text risk;
-                Row(prt, ref y, row, pw, "Risky normal fights", "Off: about 99% wins at the right level. On: about 90%, enemies hit harder.", phone, out risk, true);
+                Row(prt, ref y, row, pw, "Risky normal fights", "Off: about 99% wins. On: about 90%.", phone, out risk, true);
                 risk.text = TestMode.Risky ? "On" : "Off";
                 risk.transform.parent.GetComponent<Button>().onClick.AddListener(() => { AudioManager.I.Sfx("click"); TestMode.Risky = !TestMode.Risky; risk.text = TestMode.Risky ? "On" : "Off"; });
             }

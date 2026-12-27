@@ -10,6 +10,8 @@ namespace Aetherweave
         public string displayName = "Enemy";
         public Element element;
         public Sprite portrait;
+        [Tooltip("The portrait is a full figure on a transparent background: he stands freely in battle instead of on a card.")]
+        public bool cutout;
         [Tooltip("Colour multiplied over the portrait. Hero bosses use a violet tint to look Threadbound.")]
         public Color tint = Color.white;
         [TextArea(2, 4)] public string description;

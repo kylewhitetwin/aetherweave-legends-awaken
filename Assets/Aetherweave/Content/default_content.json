@@ -2358,12 +2358,7 @@
    "traitChance": 0.3,
    "traitPower": 0.5,
    "desc": "Knows every trail in Tetzcatlan's hills, and drives beasts down them with a goad.",
-   "art": "direwolf",
-   "tint": [
-    1.0,
-    0.86,
-    0.66
-   ]
+   "cutout": true
   },
   {
    "id": "ironshod_boar",
@@ -2459,12 +2454,7 @@
    "traitChance": 0.35,
    "traitPower": 0.15,
    "desc": "Lord Cacamatl's palace spearmen, in jade-scale armour. They guard the lord, not the city.",
-   "art": "direwolf",
-   "tint": [
-    0.74,
-    0.95,
-    0.84
-   ]
+   "cutout": true
   },
   {
    "id": "boss_bartholomew",
@@ -2496,12 +2486,7 @@
    "traitChance": 0.35,
    "traitPower": 0.25,
    "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
-   "art": "direwolf",
-   "tint": [
-    0.98,
-    0.76,
-    0.5
-   ]
+   "cutout": true
   },
   {
    "id": "boss_vesper_free",
@@ -2581,12 +2566,7 @@
    "traitChance": 0.3,
    "traitPower": 0.12,
    "desc": "A white-lipped peccary spearman of Lakamtun in white cotton armour. Since the white-winged ships came, no stranger lands here.",
-   "art": "direwolf",
-   "tint": [
-    0.72,
-    0.68,
-    0.66
-   ]
+   "cutout": true
   },
   {
    "id": "boss_elden_star",
@@ -2618,12 +2598,7 @@
    "traitChance": 0.4,
    "traitPower": 0.3,
    "desc": "A scarred war-hound in steel who holds the stone that binds the lion prince, wrapped round his fist on a cord.",
-   "art": "warhound_tracker",
-   "tint": [
-    0.55,
-    0.52,
-    0.58
-   ]
+   "cutout": true
   },
   {
    "id": "boss_aurelian_bound",
@@ -2655,12 +2630,7 @@
    "traitChance": 0.35,
    "traitPower": 0.15,
    "desc": "A statue in a jaguar helmet that was a statue a moment ago. The old shard keeps it moving.",
-   "art": "sungolem",
-   "tint": [
-    0.62,
-    0.72,
-    0.64
-   ]
+   "cutout": true
   },
   {
    "id": "boss_jadeheart",
@@ -2692,12 +2662,7 @@
    "traitChance": 0.35,
    "traitPower": 0.25,
    "desc": "A guanaco slinger of the mountain kingdom in a red-and-white checked tunic. Loyal to a crown, but whose?",
-   "art": "direwolf",
-   "tint": [
-    0.96,
-    0.84,
-    0.7
-   ]
+   "cutout": true
   },
   {
    "id": "ironshod_hound",
@@ -2745,12 +2710,7 @@
    "traitChance": 1.0,
    "traitPower": 0.4,
    "desc": "Lord Aldent's war-hound lieutenant, paid a share like a soldier. Exposed, he turns on everyone.",
-   "art": "warhound_tracker",
-   "tint": [
-    0.62,
-    0.56,
-    0.52
-   ]
+   "cutout": true
   },
   {
    "id": "ironshod_soldier",
@@ -2766,12 +2726,7 @@
    "traitChance": 0.35,
    "traitPower": 0.25,
    "desc": "One of Captain Carrasco's company, iron boots and a torch. Takes what he can carry and burns the rest.",
-   "art": "raider_boar",
-   "tint": [
-    0.62,
-    0.6,
-    0.64
-   ]
+   "cutout": true
   },
   {
    "id": "glassfang_viper",
@@ -2787,12 +2742,7 @@
    "traitChance": 0.45,
    "traitPower": 0.25,
    "desc": "A jungle viper with fangs like black glass. One bite and your legs forget how to run.",
-   "art": "stormdrake",
-   "tint": [
-    0.62,
-    1,
-    0.6
-   ]
+   "cutout": true
   },
   {
    "id": "ahuizotl",
@@ -2808,12 +2758,7 @@
    "traitChance": 0.5,
    "traitPower": 0.2,
    "desc": "The water-dog of the old lake tales, with a hand at the end of its tail. It reaches past the brave ones and pulls.",
-   "art": "reefjaw",
-   "tint": [
-    0.55,
-    0.72,
-    1
-   ]
+   "cutout": true
   },
   {
    "id": "cragroller",
@@ -2829,12 +2774,7 @@
    "traitChance": 0.4,
    "traitPower": 0.6,
    "desc": "A mountain armadillo the size of a cart. When it curls up, get off the road.",
-   "art": "thornboar",
-   "tint": [
-    0.92,
-    0.84,
-    0.7
-   ]
+   "cutout": true
   },
   {
    "id": "weeping_mask",
@@ -2850,13 +2790,8 @@
    "traitChance": 1,
    "traitPower": 0.3,
    "desc": "A jade mask with nobody behind it. The tombs mourn when it breaks, and grow angry.",
-   "art": "gloommoth",
-   "tint": [
-    0.6,
-    1,
-    0.86
-   ],
-   "back": true
+   "back": true,
+   "cutout": true
   },
   {
    "id": "ironshod_crossbow",
@@ -2872,13 +2807,8 @@
    "traitChance": 1,
    "traitPower": 0,
    "desc": "Counts bolts and waits for whoever is limping.",
-   "art": "raider_ram",
-   "tint": [
-    0.8,
-    0.86,
-    1
-   ],
-   "back": true
+   "back": true,
+   "cutout": true
   },
   {
    "id": "ironshod_standard",
@@ -2894,12 +2824,7 @@
    "traitChance": 1,
    "traitPower": 0.3,
    "desc": "Carries the iron boot on black cloth. While it flies, the company doesn't step back.",
-   "art": "raider_captain",
-   "tint": [
-    1,
-    0.9,
-    0.72
-   ]
+   "cutout": true
   },
   {
    "id": "ironshod_shieldman",
@@ -2915,12 +2840,7 @@
    "traitChance": 1,
    "traitPower": 0.35,
    "desc": "A shield as wide as a door. Nobody behind it gets hurt until he does.",
-   "art": "raider_boar",
-   "tint": [
-    0.78,
-    0.88,
-    1
-   ]
+   "cutout": true
   },
   {
    "id": "ironshod_surgeon",
@@ -2936,13 +2856,8 @@
    "traitChance": 0.7,
    "traitPower": 0.3,
    "desc": "Stitches them up and sends them back. He doesn't ask if they want to go.",
-   "art": "raider_badger",
-   "tint": [
-    0.86,
-    1,
-    0.84
-   ],
-   "back": true
+   "back": true,
+   "cutout": true
   },
   {
    "id": "river_warrior",
@@ -2958,12 +2873,7 @@
    "traitChance": 0.35,
    "traitPower": 0.5,
    "desc": "A giant otter of Queen Jaci's warriors. Comes out of the flooded forest without a sound.",
-   "art": "reefjaw",
-   "tint": [
-    0.72,
-    0.56,
-    0.42
-   ]
+   "cutout": true
   },
   {
    "id": "boss_carrasco",
@@ -2979,12 +2889,7 @@
    "traitChance": 0.5,
    "traitPower": 0.35,
    "desc": "A griffon vulture of the Ironshod Company in a red coat. Picks a village clean, then burns what's left.",
-   "art": "ev_quetzal",
-   "tint": [
-    0.5,
-    0.36,
-    0.34
-   ]
+   "cutout": true
   },
   {
    "id": "boss_durgan_bound",
@@ -3016,12 +2921,7 @@
    "traitChance": 0.5,
    "traitPower": 0.3,
    "desc": "A great bull of the Sable Crown in black and silver. Everything is his eventually. He is only early.",
-   "art": "raider_captain",
-   "tint": [
-    0.36,
-    0.34,
-    0.4
-   ]
+   "cutout": true
   },
   {
    "id": "boss_bartholomew_returned",
@@ -3133,12 +3033,8 @@
    "traitChance": 0.55,
    "traitPower": 0.35,
    "desc": "The vulture who cut the city's water, on the temple steps. He came for the rest.",
-   "art": "ev_quetzal",
-   "tint": [
-    0.42,
-    0.3,
-    0.28
-   ]
+   "art": "boss_carrasco",
+   "cutout": true
   },
   {
    "id": "boss_aldent_final",
@@ -3154,12 +3050,8 @@
    "traitChance": 0.55,
    "traitPower": 0.3,
    "desc": "Lord of the Sable Crown, at the Sunwheel. Everything is his eventually.",
-   "art": "raider_captain",
-   "tint": [
-    0.3,
-    0.28,
-    0.34
-   ]
+   "art": "boss_aldent",
+   "cutout": true
   }
  ],
  "stages": [

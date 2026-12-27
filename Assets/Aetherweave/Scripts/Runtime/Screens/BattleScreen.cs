@@ -18,6 +18,7 @@ namespace Aetherweave
             public string statusKey = "";
             public float width;
             public CanvasGroup group;
+            public bool standing;   // an enemy whose picture is a full figure: he stands freely, with no card
             public Vector2 home;
             public float phase, bob, w, h;
             public bool ultWasReady;
@@ -436,8 +437,9 @@ namespace Aetherweave
             }
             bool chibiMirror = false; Color chibiTint = Color.white;
             var chibiSet = u.isHero ? ChibiSet.ForHero(u.hero) : ChibiSet.ForEnemy(u.enemy, out chibiMirror, out chibiTint);   // enemies with a set fight as chibis too (owner, 22 Dec)
-            v.frame = UI.Image(v.rt, chibiSet != null ? Color.clear : ec, UI.Rounded, "Frame");
-            if (chibiSet == null) UI.Trim(v.frame, UI.GoldDeep);
+            v.standing = chibiSet == null && u.enemy != null && u.enemy.cutout && u.Art != null;
+            v.frame = UI.Image(v.rt, chibiSet != null || v.standing ? Color.clear : ec, UI.Rounded, "Frame");
+            if (chibiSet == null && !v.standing) UI.Trim(v.frame, UI.GoldDeep);
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
             var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
             UI.Fill(box.rectTransform, 4, 4, 4, 4);
@@ -473,6 +475,17 @@ namespace Aetherweave
                 v.reachShade.gameObject.SetActive(false);
             }
             v.art = box.transform.GetChild(0).GetComponent<Image>();
+            if (v.standing)
+            {
+                // feet on the card's bottom edge, like a chibi; the empty frame stays as the tap target
+                Object.Destroy(box.gameObject);
+                var stand = UI.Node("Standing", v.rt);
+                UI.Place(stand, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 58), Vector2.one * h * 1.12f);
+                var shaker = UI.Node("Shaker", stand); UI.Fill(shaker);   // Hurt shakes the picture's parent
+                v.art = UI.Image(shaker, Color.white, u.Art, "Art");
+                v.art.type = Image.Type.Simple; v.art.preserveAspect = true; v.art.raycastTarget = false;
+                UI.Fill(v.art.rectTransform);
+            }
             v.art.color = u.Tint;
             BuildAura(v);
             // an obsidian nameplate tablet under each fighter, holding the name and bars
@@ -576,7 +589,8 @@ namespace Aetherweave
             v.shield.fillAmount = Mathf.Clamp01(u.shield / Mathf.Max(1, u.maxHp));
             if (v.energy != null) v.energy.fillAmount = u.energy / u.ultCost;
             bool cur = eng.current == u && !u.dead;
-            if (v.chibi == null) v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
+            if (v.standing) { }   // the glow behind him shows his turn
+            else if (v.chibi == null) v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
             else { v.chibi.actor.Low = !u.dead && u.HpRatio < 0.3f; v.chibi.actor.Stunned = !u.dead && u.paralyzed > 0; }
             v.glow.color = ElementInfo.Color(u.element) * new Color(1, 1, 1, cur ? 0.85f : 0.4f);
             v.marker.gameObject.SetActive(!u.isHero && u == selected && !u.dead);
@@ -1010,7 +1024,7 @@ namespace Aetherweave
         /// <summary>A blow landing: a white flash on the portrait, a shockwave ring, a slash streak (two on a crit) and a knock back.</summary>
         void Impact(UnitView tv, UnitView sv, Color c, bool crit, bool weak)
         {
-            if (tv.chibi == null)
+            if (tv.chibi == null && !tv.standing)
             {
                 // a white flash over the card (a chibi flashes in his own shader instead)
                 var frame = tv.frame != null ? tv.frame.rectTransform : tv.rt;

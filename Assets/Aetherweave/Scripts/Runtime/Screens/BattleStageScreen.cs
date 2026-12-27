@@ -359,6 +359,8 @@ namespace Aetherweave
             { "cinderbat", EnemyKind.Flyer }, { "gloommoth", EnemyKind.Flyer }, { "stormdrake", EnemyKind.Flyer }, { "ev_quetzal", EnemyKind.Flyer },
             { "sungolem", EnemyKind.Heavy }, { "silk_sentinel", EnemyKind.Heavy }, { "ev_golem", EnemyKind.Heavy },
             { "moth_acolyte", EnemyKind.Caster },
+            { "glassfang_viper", EnemyKind.Beast }, { "ahuizotl", EnemyKind.Beast }, { "cragroller", EnemyKind.Heavy },
+            { "stone_guardian", EnemyKind.Heavy }, { "weeping_mask", EnemyKind.Flyer },
         };
 
         /// <summary>Size on the stage (bosses are 1.45 regardless): small creatures a bit smaller, big ones bigger.</summary>
@@ -366,6 +368,7 @@ namespace Aetherweave
         {
             { "mossling", 0.85f }, { "cinderbat", 0.85f }, { "gloommoth", 0.9f },
             { "thornboar", 1.15f }, { "sungolem", 1.2f }, { "silk_sentinel", 1.2f }, { "stormdrake", 1.2f }, { "ev_golem", 1.25f },
+            { "cragroller", 1.2f }, { "stone_guardian", 1.25f }, { "ahuizotl", 1.1f }, { "weeping_mask", 0.85f },
         };
 
         static string BaseId(EnemyData e) { return e == null ? "" : e.portrait != null && !Kinds.ContainsKey(e.id) && !Sizes.ContainsKey(e.id) ? e.portrait.name : e.id; }
