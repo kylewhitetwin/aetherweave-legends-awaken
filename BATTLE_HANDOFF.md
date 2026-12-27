@@ -3,7 +3,7 @@
 Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has the project rules and history: read its style sheet and project sections, then search it rather than reading it all (430 KB).
 
 **The plan:** https://claude.ai/artifact/EdXXDgotwjzX9fdHB4joXK (Claude doc, "The balance plan"). Keep it up to date after each step.
-**State:** content version 179, on `main` and `ui-phone`, and on Kyle's PC.
+**State:** content version 180, on `main` and `ui-phone`, and on Kyle's PC.
 
 ## Done
 | Step | What |
@@ -12,6 +12,7 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 | 2 | Hero cap 60 in Act 1 and 100 in Act 2, campaign levels 1 to 55, new EXP, enemies grow as heroes do, smaller healing and shields |
 | 4 | Eight new enemies with their own rules, line-ups per region, 19 Muse pictures and Aldent |
 | 3 | Heroes evened out: scores 94 to 110 |
+| 5 | Trial fighters (content 180): `StageRules.cs`; required heroes in six story fights, one optional loan in the other 138 (`Tools/story/loans.py` holds the list); 4-19, 6-17 and 10-11 refitted, Kyle approved the numbers |
 | Extra | Every fight is on the HD-2D stage (`BattleStageScreen` with a `BattleRequest`) |
 
 **Seen working in Unity, 27 Dec (stage 2-4):** the leap in, the new pictures as full figures, attack, knock-outs, wave 2, speed, Auto, Retreat, the defeat results, and going back to Story.
@@ -20,7 +21,7 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 ## Left to do
 1. **Overlapping enemies: fixed in code 27 Dec, not yet seen in Unity.** `StageSpacing` (`BattleStageSpacing.cs`) slides enemies toward the heroes when figures or bars would cover each other; `SeparateBars` in the HUD does the same for bars mid-move. It starts from the Battle Stage Layout asset, which Kyle tunes by hand on his PC: **compare the PC's `BattleStageLayout.asset` before using or writing it.** Look at 2-4 (both waves) and a three-in-front wave such as 2-6.
 2. **A stage per region.** Every fight is in the courtyard (`CourtyardStage.Build`). Kyle was offered jungle, lake, mountains, ruins and city; show him a plan first.
-3. **Trial fighters (plan step 5).** Optional in most fights, required in a few big story ones. **Show Kyle the required list before building.** Use the stronger of your own hero and the loan; that also fixes the duels 11-23 and 11-28.
+3. **Trial fighters: built, not yet seen in Unity.** Look at: the stage card's "Trial fighter" row on a short screen, the "On loan" and "Story" tags, choosing who sits out, the duel card at 6-17, the results caption, and Next opening the card before a required fight. Weak spot: 4-19 without a healer wins about 15% (28% before). Wins at the everyday build: 6-17 75%, 10-11 74%, 4-19 74%, 11-23 70%, 11-26 77%, 11-28 77%. Borrowing keeps normal fights at 99% and moves bosses 3 points or less on average.
 4. **Campaign fit (step 6).** 141 of 146 on goal. 4-3 and 10-2 are a little hard; 1-1, 1-2 and 1-4 are gentle on purpose. Refit after trial fighters.
 5. **Everything else (step 7).** Towers, the Depths, events (9 of 16 on goal) and trials, then beans, EXP and gems.
 6. **Play it (step 8).** Kyle also has to choose Safe or Risky normal fights (Beta menu switch, test mode).
@@ -39,7 +40,7 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 
 ## How to work
 - **Checks, all must pass:** `Tools/compile_check.sh </dev/null`, `AW_DEFINES=-d:AW_URP Tools/compile_check.sh </dev/null`, `Tools/sim/test.sh </dev/null` (prints ALL PASS).
-- **Balance:** `Tools/sim/score.sh campaign` (30 s), `heroes`, `towers`, `events`; `fit` (about 9 minutes: run it in the background) then `python3 Tools/sim/score_apply.py`; `fitevents` for events and the trial. A stage has `power` (enemy HP: length) and `attack` (enemy ATK: danger). `MODS="id:hp:atk"` with `ONLY=1` tries hero changes.
+- **Balance:** `Tools/sim/score.sh campaign` (30 s), `heroes`, `towers`, `events`; `fit` (about 9 minutes: run it in the background) then `python3 Tools/sim/score_apply.py`; `fitevents` for events and the trial. A stage has `power` (enemy HP: length) and `attack` (enemy ATK: danger). `IDS=6-17,4-19` scores or fits only those campaign fights; `LOAN=1` (2, 3) has every team borrow that fight's first (second, third) trial fighter. `MODS="id:hp:atk"` with `ONLY=1` tries hero changes.
 - **Content:** bump `ContentVersion`, add an `UpdateNotes` line, and a `contentVersion < N` block for config or hero changes (heroes and config aren't rebuilt by an update; enemies and stages are).
 - **Push:** fetch, check `origin/main` is an ancestor of HEAD, push `ui-phone` and `ui-phone:main`. Never force. The repo is public: no Act 2 story text in tracked files.
 - **PC copy:** stage the PC's file, compare it with the last commit it should match, then write. **Never overwrite `Data/BattleConfig.asset`:** Unity keeps a fuller one and the content update patches it.
