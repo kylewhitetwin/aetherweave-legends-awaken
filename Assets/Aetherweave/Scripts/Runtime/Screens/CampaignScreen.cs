@@ -60,7 +60,10 @@ namespace Aetherweave
             var seen = new HashSet<Element>();
             foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
             string status = cleared ? "<color=#35c48d><b>Cleared</b></color>" : open ? "" : "Locked";
-            var info = UI.Text(card.transform, (s.waves.Count == 0 ? "<color=#cbb99e>Story</color>" : "<color=" + (power >= s.RecommendedPower ? "#cbb99e" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>") + "\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
+            bool duel = StageRules.IsSolo(s);   // one hero against his own mark, not the team's
+            int need = duel ? StageRules.SoloRecommended(s) : s.RecommendedPower;
+            if (duel) power = StageRules.SoloPower(s);
+            var info = UI.Text(card.transform, (s.waves.Count == 0 ? "<color=#cbb99e>Story</color>" : "<color=" + (power >= need ? "#cbb99e" : "#ff9a8a") + ">Power " + need.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>") + "\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
             UI.Size(info, -1, 50);
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {
@@ -82,6 +85,7 @@ namespace Aetherweave
         public static void Prepare(StageData s)   // also the war room's stage card
         {
             if (s.waves.Count == 0) { PrepareStory(s); return; }
+            StageRules.Focus(s);   // a trial fighter picked for another stage is forgotten
             var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
@@ -107,26 +111,37 @@ namespace Aetherweave
                 }
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
             var solo = StageRules.SoloHero(s);   // Chapter XI's duels: one hero alone, the team isn't used
-            int tp = solo != null ? StageRules.SoloPower(s) : Game.TeamPower(), rp = s.RecommendedPower;
+            int tp = solo != null ? StageRules.SoloPower(s) : StageRules.TeamPower(s), rp = solo != null ? StageRules.SoloRecommended(s) : s.RecommendedPower;
             float ratio = rp > 0 ? tp / (float)rp : 1f;
             string col = ratio >= 1f ? "#7fe08a" : ratio >= 0.8f ? "#ffc54a" : "#ff8a7a";
             var tt = UI.Text(m, (solo != null ? solo.ShortName : "Your team") + "  ·  power <color=" + col + ">" + tp.ToString("N0") + "</color>   <size=22><color=#cbb99e>/  recommended " + rp.ToString("N0") + "</color></size>", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(tt, -1, 38);
-            string advice = ratio >= 1f ? "Your team is ready for this fight."
+            string advice = solo != null && ratio >= 1f ? solo.ShortName + " is ready for this fight."
+                          : ratio >= 1f ? "Your team is ready for this fight."
                           : ratio >= 0.8f ? "A close fight: it can be won, but levels, ascension or a better weapon would make it safer."
                           : "Your team is under-powered here. Train or ascend your heroes, equip weapons, or swap in stronger heroes first.";
             var adv = UI.Text(m, advice, 21, ratio >= 1f ? UI.Mute : (Color)new Color32(255, 200, 150, 255), TextAnchor.MiddleLeft);
             UI.Size(adv, -1, 30);
             var team = Game.Team();
             string problem = StageRules.TeamProblem(s);   // a split team: who fought its pair can't fight here
-            if (solo != null)
+            string story = StageRules.RequiredLine(s);   // the story's own fighter: which copy of him fights, and why
+            var offers = StageRules.Offers(s);
+            if (story != null || offers.Count > 0)
             {
-                var du = UI.Text(m, "A duel: " + solo.ShortName + " fights alone." + (StageRules.SoloLoaned(s) ? " He fights on loan at level " + StageRules.LoanLevel(s) + "." : " Your team stays as it is."), 24, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                var vl = m.GetComponent<VerticalLayoutGroup>();
+                if (vl != null) vl.spacing = 10;   // one row more: the card still fits a short screen
+            }
+            if (story != null)
+            {
+                var du = UI.Text(m, story, 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Size(du, -1, 40);
             }
-            else
+            if (solo == null)
             {
-                Widgets.MiniTeam(m, () => { GameRoot.I.CloseModal(); Prepare(s); }, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf);
+                System.Action again = () => { GameRoot.I.CloseModal(); Prepare(s); };
+                Widgets.MiniTeam(m, again, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf, s);
+                if (offers.Count > 0) LoanRow(m, s, offers, again);
+                else if (story != null) { var so = SitsOutLine(s); if (so != null) UI.Size(UI.Text(m, so, 20, UI.Mute, TextAnchor.MiddleLeft), -1, 30); }
                 if (problem != null) { var pt = UI.Text(m, problem, 21, new Color32(255, 154, 138, 255), TextAnchor.MiddleLeft); UI.Size(pt, -1, 30); }
             }
             bool seenIntro = Game.Save.seenIntros.Contains(s.id);
@@ -144,6 +159,49 @@ namespace Aetherweave
             TutorialCoach.Mark("stage_battle", go);
             if (solo == null) UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
+        }
+
+        /// <summary>Who gives up his place to the lent or required hero, and how to change it (null: nobody has to).</summary>
+        static string SitsOutLine(StageData s)
+        {
+            CharacterData sitsOut;
+            StageRules.Lineup(s, out sitsOut);
+            return sitsOut == null ? null : sitsOut.ShortName + " sits out. Tap a hero to swap.";
+        }
+
+        /// <summary>The trial fighters on offer: tap one to borrow him for this fight, again (or None) to go without.</summary>
+        static void LoanRow(RectTransform m, StageData s, List<CharacterData> offers, System.Action again)
+        {
+            var picked = StageRules.Picked(s);
+            var row = Widgets.Row(m, 100, 12);
+            var head = UI.Text(row, "<b>Trial fighter</b>\n<size=18><color=#cbb99e>" + (picked == null ? "Borrow a hero for this fight." : SitsOutLine(s) ?? "He joins your team.") + "</color></size>", 26, UI.GoldLight, TextAnchor.MiddleLeft);
+            UI.Size(head, 270, 100);
+            foreach (var o in offers)
+            {
+                var c = o; bool on = c == picked;
+                var card = UI.Image(row, on ? UI.Panel2 : UI.Obsidian, UI.RoundedSmall, "Loan_" + c.id);
+                UI.Size(card, 250, 100);
+                UI.Trim(card, on ? UI.Gold : UI.SandstoneDark, true);
+                var pb = Widgets.PortraitBox(card.transform, c.GetPortrait(0), c.GetTint(0));
+                UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(70, 80));
+                var ei = UI.ElementIcon(card.transform, c.element, 24);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -12), new Vector2(24, 24));
+                var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=18><color=#cbb99e>On loan, Lv " + StageRules.LoanLevel(s) + "</color></size>", 22, on ? UI.GoldLight : UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 90, 6, 8, 6);
+                UI.Click(card, () => { StageRules.Pick(s, on ? null : c); again(); });
+            }
+            if (picked != null) UI.Size(UI.Button(row, "None", () => { StageRules.Pick(s, null); again(); }, BtnStyle.Dark, 22), 110, 66);
+        }
+
+        /// <summary>Leaves a finished battle for the Story screen with a stage's card open. After a fight from the war room the
+        /// next battle still goes back there.</summary>
+        public static void ShowCard(StageData s)
+        {
+            var map = Return3D; var from = Return3DFor;
+            Return3D = Return3DFor = ScreenId.Campaign;   // the Story list: the map would build behind a loading card and close this one
+            GameRoot.I.Navigate(ScreenId.Campaign);
+            Return3D = map; Return3DFor = from;
+            Prepare(s);
         }
 
         static string IntroLabel(StageData s)

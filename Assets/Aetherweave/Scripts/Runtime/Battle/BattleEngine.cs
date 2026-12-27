@@ -29,6 +29,9 @@ namespace Aetherweave
         /// <summary>The energy his ultimate needs, which is also the most he can hold.</summary>
         public float ultCost = 100f;
         public int milestones;
+        /// <summary>A lent hero (HeroEntry.loan) and the level he fights at.</summary>
+        public bool loan;
+        public int level;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
         /// <summary>A fallen Vengeance enemy whose comrades have already roared.</summary>
@@ -163,6 +166,9 @@ namespace Aetherweave
         public int milestones;
         /// <summary>The hero's slot in the team (0-4), which sets the row; -1 uses the order in the list.</summary>
         public int slot = -1;
+        /// <summary>Lent for this fight: not the player's own copy (who may still be owned). level is the level he fights at.</summary>
+        public bool loan;
+        public int level;
     }
 
     public class BattleSimResult
@@ -223,7 +229,7 @@ namespace Aetherweave
                     def = h.stats.def, spd = h.stats.spd, ultCost = cfg.UltimateCost(h.character.ultimate), energy = Mathf.Min(cfg.UltimateCost(h.character.ultimate), (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
-                    statusChance = h.mods.statusChance, resolve = Mathf.Min(cfg.resolveCap, h.mods.resolve), cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones,
+                    statusChance = h.mods.statusChance, resolve = Mathf.Min(cfg.resolveCap, h.mods.resolve), cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones, loan = h.loan, level = h.level,
                     backRow = (h.slot >= 0 ? h.slot : i) >= BattleConfig.FrontCount(formation)
                 });
             }

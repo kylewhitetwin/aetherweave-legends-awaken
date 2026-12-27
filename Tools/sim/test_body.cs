@@ -992,14 +992,14 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish (Lin waits for his; "+string.Join(",",noTrait.ToArray())+")"); }
 // Chapter XI (26 Dec): a duel (soloHero) fights one hero alone, a loan if not owned; a split team (excludeTeamOf) rests who fought its pair
 { var SX=Game.Save; var team0=new List<string>(SX.team); int heroes0=SX.heroes.Count; var bramSave=SX.heroes.Find(x=>x.id=="bram"); if(bramSave!=null) SX.heroes.Remove(bramSave);
-  var duel=new StageData{id="11-23",level=60,soloHero="bram"}; var dw=new EnemyWave(); dw.enemies.Add(EN["thornboar"]); duel.waves.Add(dw);
-  var de=Game.StageEntries(duel); int ll=StageRules.LoanLevel(duel);
+  var duel=new StageData{id="11-23",chapter=10,level=54,soloHero="bram"}; var dw=new EnemyWave(); dw.enemies.Add(EN["thornboar"]); duel.waves.Add(dw);
+  var de=Game.StageEntries(duel); int ll=StageRules.RequiredLevel(duel);
   Check(StageRules.IsSolo(duel) && StageRules.SoloLoaned(duel) && de.Count==1 && de[0].character.id=="bram" && de[0].slot==0,"duel: only Bram fights 11-23, on loan when not owned");
-  Check(ll==Math.Max(60,Game.GuestLevel()) && de[0].stats.hp==StageRules.LoanEntry(CH["bram"],ll,Trials.MoveLevel).stats.hp && de[0].atkLv==Trials.MoveLevel,"duel: the loan fights at the stage's level (or the team's best) with trial move levels");
+  Check(ll==Math.Max(55,Game.GuestLevel()) && de[0].loan && de[0].level==ll && de[0].stats.hp==StageRules.LoanEntry(CH["bram"],duel,ll).stats.hp && de[0].atkLv==6,"duel: the loan fights one level above the stage (or at the team's best) with Chapter XI's everyday moves");
   Check(Game.Owned("bram")==null && SX.heroes.Count==heroes0-(bramSave!=null?1:0) && string.Join(",",SX.team.ToArray())==string.Join(",",team0.ToArray()) && StageRules.TeamProblem(duel)==null,"duel: the loan changes nothing in the roster or the team");
   var deng=new BattleEngine(duel,de,cfg,3,Formation.ShieldWall); Check(deng.heroes.Count==1 && deng.heroes[0].hero.id=="bram","duel: the battle has one hero");
   var bs=new HeroSave{id="bram",level=7}; SX.heroes.Add(bs); var de2=Game.StageEntries(duel);
-  Check(!StageRules.SoloLoaned(duel) && de2.Count==1 && de2[0].stats.hp==Game.Stats("bram").hp,"duel: an owned Bram fights as he is");
+  Check(StageRules.SoloLoaned(duel) && de2.Count==1 && de2[0].loan && de2[0].stats.hp==de[0].stats.hp,"duel: an owned Bram at level 7 stays home and the loan fights");
   SX.heroes.Remove(bs); if(bramSave!=null) SX.heroes.Add(bramSave);
   Check(!StageRules.IsSolo(new StageData{id="x",soloHero="nobody"}),"duel: an unknown hero id is no duel");
   var ownedTeam=new List<string>(); foreach(var c in Game.Team()) ownedTeam.Add(c.id);
@@ -1299,4 +1299,92 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var far=new List<StageSpacing.Body>{Bd(3f,0f,1f,0f),Bd(9f,0f,1f,0f)}; StageSpacing.Spread(vw,far,0.15f,-5f); Check(Math.Abs(far[0].pos.x-3f)<0.001f&&Math.Abs(far[1].pos.x-9f)<0.001f,"Stage spacing: enemies already clear don't move");
   var no=new List<StageSpacing.Body>{Bd(8.47f,0.61f,1f,0f),Bd(8.47f,0.61f,1f,0f)}; Check(!StageSpacing.Spread(vw,no,0.15f,8f)&&no[0].pos.x==8.47f&&no[1].pos.x==8.47f,"Stage spacing: with no room, nobody moves");
 }
+// Trial fighters (Kyle, 27 Dec): heroes lent for a campaign fight (StageRules). Not the banner trials (Trials).
+{ var save0=Game.Save; var oldStages=new List<StageData>(db.stages); db.stages.Clear(); for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]==CAMP[i].id) db.stages.Add(CAMP[i]);
+  Action<SaveData> Use=sv=>typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{sv});
+  Func<int,string[],SaveData> Fresh=(lv,ids)=>{ var sv=new SaveData(); foreach(var id in ids) sv.heroes.Add(new HeroSave{id=id,level=lv}); sv.team=new List<string>(ids); while(sv.team.Count<5) sv.team.Add(""); Use(sv); StageRules.Focus(null); return sv; };
+  Func<SaveData,string> Json=sv=>string.Join(",",sv.team.ToArray())+"|"+string.Join(",",sv.heroes.ConvertAll(h=>h.id+h.level+"/"+h.xp+"/"+h.bond+"/"+h.bondPoints).ToArray())+"|"+string.Join(",",sv.presets.ConvertAll(q=>string.Join("+",q.members.ToArray())).ToArray());
+  Func<List<HeroEntry>,string> Ids=l=>string.Join(",",l.ConvertAll(e=>e.character.id+(e.loan?"*":"")).ToArray());
+  StageData s419=db.Stage("4-19"), s617=db.Stage("6-17"), s1011=db.Stage("10-11"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-4"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
+  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==6,"loans: the story picks the fighter in Kyle's six fights and no others");
+
+  // 1. the stronger of the two
+  var f5=new[]{"pip","hector","reyn","rowan","renzo"};
+  var sv1=Fresh(20,f5); sv1.heroes.Add(new HeroSave{id="bram",level=7}); var one=Game.StageEntries(s1123);
+  Check(one.Count==1&&one[0].loan&&one[0].level==55,"loans 1: a level 7 Bram of your own gives the loan");
+  var strong=sv1.heroes.Find(h=>h.id=="bram"); strong.level=60; strong.stars=5; strong.awakening=15; strong.bond=5; strong.atkLv=strong.skillLv=strong.ultLv=10; sv1.weapons.Add(new WeaponItem{uid="lw",id="g_runehammer",asc=10}); strong.weapon="lw";
+  one=Game.StageEntries(s1123); Check(one.Count==1&&!one[0].loan&&one[0].stats.hp==Game.Stats("bram").hp&&StageRules.SoloPower(s1123)==Game.Power("bram"),"loans 1: your own Bram fights when he is the stronger ("+StageRules.SoloPower(s1123)+" against "+StageRules.EntryPower(StageRules.LoanEntry(CH["bram"],s1123,60))+")");
+  var ta=StageRules.LoanEntry(CH["bram"],s1123,55); var tb=StageRules.LoanEntry(CH["bram"],s1123,55); ta.loan=false; Check(StageRules.Better(ta,tb)==ta&&StageRules.Better(null,tb)==tb,"loans 1: a tie gives your own copy");
+
+  // 2. 11-28: everyone owns the prince
+  Fresh(1,new[]{"tezca_prince","pip","rowan"}); one=Game.StageEntries(s1128); float bare=Game.BaseStats(CH["tezca_prince"],cfg,56,2,5,4).atk;
+  Check(one.Count==1&&one[0].character.id=="tezca_prince"&&one[0].loan&&one[0].level==56&&one[0].stats.atk>bare*1.1f&&one[0].mods.startEnergy>0f,"loans 2: a level 1 prince gives a lent prince at 11-28, with a weapon");
+  var sv2=Fresh(50,new[]{"tezca","pip","hector","reyn","rowan"}); sv2.heroes.Add(new HeroSave{id="tezca_prince"}); sv2.formPicks.Add(new FormPick{card="tezca",form="tezca"}); one=Game.StageEntries(s1128);
+  Check(one.Count==1&&one[0].character.id=="tezca_prince"&&one[0].loan&&Game.ActiveForm("tezca")==CH["tezca"],"loans 2: the same for a player who raised the Sunfeather, who stays the form shown");
+
+  // 3. the loan is the path's everyday hero
+  bool same=StageRules.PathCount==PATH.Length; string badP="";
+  foreach(var ch in new[]{1,2,3,4,5,6,7,8,9,10,11}) { var q=StageRules.PathOf(new StageData{chapter=ch-1}); var w=PATH[ch-1]; if(Math.Abs(q.climb-w[0])>1e-5f||q.weapon!=(int)w[1]||q.weaponAsc!=(int)w[2]||q.relic!=(int)w[3]||q.moves!=(int)w[4]){ same=false; badP+=" "+ch; } }
+  Check(same,"loans 3: the game's chapter table is path.json"+badP);
+  string badB=""; foreach(var ch in new[]{4,6,10,11}) foreach(var id in new[]{"bram","tezca_prince","kael","ari","hildergrant"}) {
+    // worked out here the way the scorecard builds its heroes (score_body.cs, Make)
+    var c=CH[id]; var w=PATH[ch-1]; int L=33; int climbN=0; for(int k=c.rarity;k<=5;k++) climbN+=k*3; int left=Mathf.RoundToInt(climbN*w[0]),tier=c.rarity; while(tier<5&&left>=tier*3){ left-=tier*3; tier++; }
+    var b0=Game.BaseStats(c,cfg,L,left,5,tier); WeaponData gw=null; foreach(var g in WP.Values) if(g.signatureOwner==null&&g.rarity==4&&g.CanEquip(c)){ gw=g; break; } var t0=new ModTotals(); foreach(var m in gw.mods) t0.Add(m,gw.Scale((int)w[2]));
+    float rk=w[3]>=4?1.5f:1f; float atk=(b0.atk+gw.Atk((int)w[2]))*(1+t0.atkPct+0.08f*rk), hp=b0.hp*(1+t0.hpPct+0.05f*rk);
+    var e=StageRules.LoanEntry(c,new StageData{chapter=ch-1,level=32},L);
+    if(Math.Abs(e.stats.atk-atk)>1f||Math.Abs(e.stats.hp-hp)>1f||e.stats.def!=Mathf.RoundToInt(b0.def*(1+t0.defPct))||e.stats.spd!=b0.spd+Mathf.RoundToInt(t0.spd)||e.atkLv!=(int)w[4]||e.ultLv!=(int)w[4]||e.milestones!=Ascension.Milestones(c.rarity,tier,left)||Math.Abs(e.mods.critRate-t0.critRate-(w[3]>=4?0.06f:0f))>1e-4f) badB+=" "+ch+":"+id; }
+  Check(badB=="","loans 3: a loan has the everyday build of Chapters 4, 6, 10 and 11"+badB);
+  Fresh(10,f5); Check(Game.StageEntries(s1123)[0].level==55&&StageRules.SoloRecommended(s1123)<=StageRules.SoloPower(s1123)&&StageRules.SoloPower(s1123)<s1123.RecommendedPower/2,"duel card: a lent Bram meets the duel's own power mark, not a team of five's ("+StageRules.SoloRecommended(s1123)+")");
+  Fresh(58,f5); Check(StageRules.Extra(s1011).level==58&&Game.StageEntries(s1123)[0].level==58,"loans 3: in the story's fights he keeps up with your best hero");
+
+  // 4. required, with the team
+  var sv4=Fresh(40,f5); sv4.heroes.Find(h=>h.id=="reyn").level=5; string was=Json(sv4); CharacterData so; var fl=Game.StageEntries(s1011); StageRules.Lineup(s1011,out so);
+  Check(fl.Count==5&&Ids(fl)=="pip,hector,bram*,rowan,renzo"&&fl[2].slot==2&&so!=null&&so.id=="reyn","loans 4: Bram joins a full team at 10-11 and the weakest sits out ("+Ids(fl)+")");
+  StageRules.SitOut(s1011,CH["pip"]); fl=Game.StageEntries(s1011); Check(Ids(fl)=="bram*,hector,reyn,rowan,renzo","loans 4: or whoever you choose sits out");
+  Check(Json(sv4)==was&&Game.Owned("bram")==null&&!sv4.team.Contains("bram"),"loans 4: the saved team, presets and roster never change");
+  bool fill=true; for(int n=1;n<5;n++){ var ids=new string[n]; Array.Copy(f5,ids,n); Fresh(40,ids); fl=Game.StageEntries(s1011); var sl=new HashSet<int>(); foreach(var e in fl) sl.Add(e.slot); StageRules.Lineup(s1011,out so); if(fl.Count!=n+1||sl.Count!=n+1||!fl.Exists(e=>e.character.id=="bram")||so!=null) fill=false; }
+  Check(fill,"loans 4: with one to four heroes he takes an empty slot and nobody sits out");
+
+  // 5. already in the team, and two Tezcas
+  var sv5=Fresh(30,new[]{"pip","hector","bram","rowan","renzo"}); fl=Game.StageEntries(s1011); Check(Ids(fl)=="pip,hector,bram*,rowan,renzo"&&fl[2].slot==2,"loans 5: a weak Bram in the team is lent in his own slot, once");
+  sv5=Fresh(30,new[]{"tezca","pip","hector","rowan","renzo"}); sv5.heroes.Add(new HeroSave{id="tezca_prince"}); fl=Game.StageEntries(s419); StageRules.Lineup(s419,out so);
+  Check(Ids(fl)=="tezca_prince*,pip,hector,rowan,renzo"&&sv5.team[0]=="tezca","loans 5: at 4-19 the prince stands in for the Sunfeather, never beside him");
+
+  // 6. optional loans
+  var sv6=Fresh(6,new[]{"tezca_prince","pip","","rowan"}); sv6.heroes.RemoveAll(h=>h.id==""); was=Json(sv6);
+  Check(Ids(Game.StageEntries(s24))=="tezca_prince,pip,rowan"&&StageRules.Offers(s24).Count==2,"loans 6: nobody joins until you ask; 2-4 offers two");
+  StageRules.Pick(s24,CH["hector"]); fl=Game.StageEntries(s24); Check(fl.Count==4&&fl.FindAll(e=>e.loan).Count==1&&fl.Find(e=>e.loan).character.id=="hector"&&fl.Find(e=>e.loan).level==7&&fl.Find(e=>e.loan).slot==2,"loans 6: a borrowed Tlachi fights in the empty front slot, one level above the stage");
+  StageRules.Pick(s24,CH["reyn"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==1&&fl.Exists(e=>e.loan&&e.character.id=="reyn"),"loans 6: one a fight: the next choice replaces the first");
+  StageRules.Pick(s24,CH["durgan"]); Check(StageRules.Picked(s24)==null&&Game.StageEntries(s24).Count==3,"loans 6: a hero not on the stage's list can't be borrowed");
+  StageRules.Pick(s24,CH["hector"]); StageRules.Focus(db.Stage("2-6")); Check(StageRules.Picked(s24)==null,"loans 6: opening another stage forgets the choice"); Check(Json(sv6)==was,"loans 6: a loan is never saved");
+  var odd=new StageData{id="odd",chapter=3,level=12}; odd.loans.Add("nobody"); odd.loans.Add("bram"); Check(StageRules.Offers(odd).Count==1&&StageRules.Offers(odd)[0].id=="bram","loans 6: an unknown id is ignored");
+  odd.requiredHero="nobody"; Check(StageRules.Required(odd)==null&&Game.StageEntries(odd).Count==3,"loans 6: an unknown required hero is no rule"); odd.requiredHero="";
+  sv6.heroes.Add(strong); sv6.weapons.Add(new WeaponItem{uid="lw",id="g_runehammer",asc=10}); Check(StageRules.Offers(odd).Count==0,"loans 6: no loan of a hero whose own copy is stronger"); sv6.heroes.Remove(strong);
+  Check(StageRules.Offers(s1011).Count==0&&StageRules.Offers(s1123).Count==0&&StageRules.Offers(s11).Count==0,"loans 6: no other loans where the story picks the fighter, nor in 1-1");
+  var sv6b=Fresh(50,new[]{"bram","hector","pip","rowan","reyn"}); sv6b.stageTeams.Add(new StageTeam{id="11-15",heroes=new List<string>{"bram"}});
+  Check(!StageRules.Offers(s1116).Contains(CH["bram"])&&StageRules.TeamProblem(s1116)!=null,"loans 6: a hero resting after 11-15 can't come back as a loan");
+  StageRules.Pick(s1116,CH["kael"]); fl=Game.StageEntries(s1116); Check(StageRules.TeamProblem(s1116)==null&&Ids(fl)=="kael*,hector,pip,rowan,reyn","loans 6: a loan may take the resting hero's place");
+
+  // 7. after a win
+  var sv7=Fresh(20,new[]{"pip","hector","bram","rowan","renzo"}); var eb=new BattleEngine(s1011,Game.StageEntries(s1011),cfg,5,Formation.ShieldWall); var lu=new List<string>(); var bu=new List<string>(); var ob=Game.Owned("bram");
+  var o7=new BattleOutcome(new BattleRequest{stage=s1011}); o7.eng=eb; var pt=o7.Party(null,null).Find(h=>h.c.id=="bram");
+  Check(eb.heroes.Find(u=>u.hero.id=="bram").loan&&pt.loan&&pt.level==47&&pt.fill>=0f,"loans 7: the results show the loan's level and your copy's EXP bar");
+  BattleOutcome.HeroesEarn(eb.heroes,5000,25,lu,bu); Check(ob.level>20&&ob.bondPoints+ob.bond*1000>0&&lu.Contains(CH["bram"].ShortName),"loans 7: your weak Bram earns the EXP and bond though the loan fought");
+  Fresh(20,f5); eb=new BattleEngine(s1011,Game.StageEntries(s1011),cfg,5,Formation.ShieldWall); BattleOutcome.HeroesEarn(eb.heroes,5000,25,lu,bu); o7.eng=eb; pt=o7.Party(null,null).Find(h=>h.c.id=="bram");
+  Check(Game.Owned("bram")==null&&Game.Save.heroes.Count==5&&pt.loan&&pt.fill<0f,"loans 7: a hero you don't own earns nothing and doesn't join");
+  var sv7b=Fresh(20,new[]{"xico","hector","pip","rowan","reyn"}); var s1115=db.Stage("11-15"); StageRules.Pick(s1115,CH["xico"]); eb=new BattleEngine(s1115,Game.StageEntries(s1115),cfg,5,Formation.ShieldWall); StageRules.RecordWin(s1115,StageRules.Fought(eb.heroes));
+  Check(eb.heroes.Exists(u=>u.loan&&u.hero.id=="xico")&&string.Join(",",StageRules.LastTeam("11-15").ToArray())=="hector,pip,rowan,reyn","loans 7: a loan isn't remembered as having fought, even when you own him");
+
+  // 8. the content
+  string bad8=""; int offers=0, fights=0; foreach(var st in db.stages) { if(st.chapter<0) continue; var ids=new List<string>(st.loans); if(st.requiredHero!="") ids.Add(st.requiredHero); if(st.soloHero!="") ids.Add(st.soloHero);
+    if(st.waves.Count==0){ if(ids.Count>0) bad8+=" story:"+st.id; continue; } fights++; if(st.loans.Count>0) offers++; if(st.loans.Count>3||(st.loans.Count>0&&StageRules.Required(st)!=null)) bad8+=" list:"+st.id;
+    if(new HashSet<string>(ids).Count!=ids.Count) bad8+=" twice:"+st.id;
+    foreach(var id in ids){ if(!CH.ContainsKey(id)){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
+  Check(bad8==""&&fights==146&&offers==138,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's six"+bad8);
+
+  // 9. what stays as it was
+  Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));
+  Check(g9.stats.atk==Mathf.RoundToInt((b9.atk+sg.Atk(0))*(1+m9.atkPct))&&g9.stats.hp==Mathf.RoundToInt(b9.hp*(1+m9.hpPct))&&g9.stats.def==Mathf.RoundToInt(b9.def*(1+m9.defPct))&&g9.stats.spd==b9.spd+Mathf.RoundToInt(m9.spd)&&g9.atkLv==3&&g9.skillLv==3&&g9.ultLv==3&&g9.milestones==0,"loans 9: a banner trial's guest is built as before");
+  Fresh(4,new[]{"tezca_prince","pip","rowan"}); fl=Game.StageEntries(s11); Check(fl.Count==5&&fl.Find(e=>e.character.id=="bram").stats.hp==Game.BaseStats(CH["bram"],cfg,4,0,0).hp&&fl.Find(e=>e.character.id=="bram").level==4,"loans 9: 1-1 still fights with its two guests");
+  StageRules.Focus(null); db.stages.Clear(); db.stages.AddRange(oldStages); Use(save0); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
