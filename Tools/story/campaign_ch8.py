@@ -243,7 +243,7 @@ stage("8-17", "The Bridge Between Armies", 67, 1.0, [], "",
 stage("8-18", "Boss: Leoncio", 67, 1.4, [[IH, IH], [LE]], "",
       ("Boss: Leoncio", "dawn", [
           ("N", "The mastiff throws back his head and howls, and war-hounds pour onto the bridge from both ends, hitting both armies at once."),
-          ("S", "hector", "angry", "Weaver! Behind me!"),
+          ("S", "hector", "yelling", "Weaver! Behind me!"),
           ("S", "reyn", "serious", "The bridge won't hold all of them!"),
           ("C", "hector", [("Stop Leoncio, stop the hounds!", "Together, then!"), ("Hold the bridge!", "Holding!")]),
       ]),
