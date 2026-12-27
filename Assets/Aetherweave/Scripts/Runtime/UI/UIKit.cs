@@ -24,10 +24,17 @@ namespace Aetherweave
         /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
         /// <remarks>The owner wants PC and phone to look the same, so every platform uses the phone layout.</remarks>
         public static bool Phone { get { return true; } }
-        /// <summary>On phones, small text grows by up to 3 points, to a minimum of about 19 and at most 22.</summary>
+        /// <summary>The size a text starts at: small text grows by up to 7 points, to 28 at most (32 with Settings > Large text).
+        /// Where the bigger words don't fit, GrowText brings them back toward LeastSize.</summary>
         public static int PhoneSize(int size)
         {
-            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size; // Settings > Large text, any platform
+            if (Settings.LargeText) return size < 32 ? Mathf.Min(32, size + 10) : size;
+            return Phone && size < 28 ? Mathf.Min(28, size + 7) : size;
+        }
+        /// <summary>The size a text never goes below: what it was before 27 Dec 2026.</summary>
+        public static int LeastSize(int size)
+        {
+            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size;
             return Phone && size < 22 ? Mathf.Min(22, size + 3) : size;
         }
         /// <summary>Picks the phone or the desktop wording.</summary>
@@ -480,6 +487,7 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+            if (LeastSize(size) < t.fontSize) { var g = rt.gameObject.AddComponent<GrowText>(); g.least = LeastSize(size); g.most = t.fontSize; }
             return t;
         }
 

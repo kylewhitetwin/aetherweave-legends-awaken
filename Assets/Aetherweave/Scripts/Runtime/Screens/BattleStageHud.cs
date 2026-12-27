@@ -57,7 +57,7 @@ namespace Aetherweave
         public float TargetScale = 2f;
         /// <summary>The screen's own top-left group (Back and the wave tablet): scaled with the top row.</summary>
         public RectTransform TopLeft;
-        public float TopLeftWidth = 488f;
+        public const float TopLeftWidth = TopSide / TopZoom;
         /// <summary>The scales in use this frame, and how high the bottom row reaches (canvas units).</summary>
         public float TopScale { get; private set; }
         public float BottomScale { get; private set; }
@@ -70,6 +70,9 @@ namespace Aetherweave
         static readonly float[] DiscSizes = { 112f, 112f, 150f, 100f };
         const float DiscGap = 30f, CmdBase = 0.5f;
         const float TopBtnW = 132f, TopBtnH = 78f, TopGap = 12f;
+        /// <summary>The top corners are drawn this much larger (Kyle, 27 Dec: buttons big enough for a phone; 109 units is 7 mm).</summary>
+        public const float TopZoom = 1.4f;
+        const float TopSide = (TopBtnW * 3 + TopGap * 2) * TopZoom;   // the room each corner takes
         const float NowSize = 104f, NextSize = 72f, OrderGap = 10f;
         const float EnemyBarW = 150f, EnemyBarH = 14f;
         const float BossBarW = 560f;
@@ -180,7 +183,7 @@ namespace Aetherweave
             // ---- top right: speed, auto, pause
             topRight = UI.Node("TopRight", hud);
             float trW = TopBtnW * 3 + TopGap * 2;
-            UI.Place(topRight, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -18), new Vector2(trW, TopBtnH));
+            UI.Place(topRight, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10), new Vector2(trW, TopBtnH));
             speedBtn = TopButton("1x", 0, () => { if (OnSpeed != null) OnSpeed(); });
             speedLabel = speedBtn.GetComponentInChildren<Text>(true);
             autoBtn = TopButton("Auto", 1, () => { if (OnAuto != null) OnAuto(); });
@@ -190,7 +193,7 @@ namespace Aetherweave
 
             // ---- top right, under the buttons: boss bar (hidden until a boss is on the field)
             bossBar = UI.Node("BossBar", hud);
-            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -18 - TopBtnH - 14), new Vector2(BossBarW, 74));
+            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtnH - 6), new Vector2(BossBarW, 74));
             var bTab = UI.Image(bossBar, InkPanel, UI.RoundedSmall, "Tablet");
             UI.Fill(bTab.rectTransform);
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
@@ -357,16 +360,16 @@ namespace Aetherweave
             // bottom: the party (its full width, so a sixth hero never pushes into the buttons) and the buttons
             float sb = Mathf.Min(s, (W - Margin * 3f) / (PartyMaxW + cmdW * CmdBase));
             // top: the turn order is centred; Back + wave on the left, the three buttons on the right
-            float side = Mathf.Max(TopLeft != null ? TopLeftWidth : 0f, TopBtnW * 3 + TopGap * 2);
             float half = orderStrip != null ? orderStrip.sizeDelta.x * 0.5f : 200f;
-            float st = Mathf.Min(s, (W * 0.5f - Margin - 16f) / (half + side));
+            float room = W * 0.5f - Margin - 16f;
+            float st = Mathf.Min(s, Mathf.Min((room - TopSide) / half, room / (half + 488f)));   // never larger than it was before the corners grew: scenery stands beside it
             st = Mathf.Max(st, 0.6f); sb = Mathf.Max(sb, 0.6f);
             TopScale = st; BottomScale = sb;
 
             var vt = new Vector3(st, st, 1f);
             var vb = new Vector3(sb, sb, 1f);
-            // owner, 23 Dec: Back / wave / Camera / Restart and speed / Auto / Pause back at 1x; the turn order keeps the HUD scale
-            float sc = Mathf.Min(1f, st);
+            // the corners keep one size on every screen; the turn order takes what is left between them, up to the HUD scale
+            float sc = TopZoom;
             var vc = new Vector3(sc, sc, 1f);
             if (TopLeft != null) TopLeft.localScale = vc;
             orderStrip.localScale = vt;
@@ -374,9 +377,9 @@ namespace Aetherweave
             // the boss bar stops short of the turn order (27 Dec: it covered the next fighter's face); the smallest size this
             // fight has needed is kept, so it doesn't grow and shrink as the turn order does
             if (bossBar.gameObject.activeSelf) bossScale = Mathf.Min(bossScale, Mathf.Max(0.6f, Mathf.Min(st, (W * 0.5f - Margin - 16f - half * st) / BossBarW)));
-            float sBoss = Mathf.Min(st, bossScale);
+            float sBoss = Mathf.Min(1.3f, Mathf.Min(st, bossScale));   // 1.3: it ends above the scenery's set pieces
             bossBar.localScale = new Vector3(sBoss, sBoss, 1f);
-            bossBar.anchoredPosition = new Vector2(-Margin, -18 - TopBtnH * sc - 14);
+            bossBar.anchoredPosition = new Vector2(-Margin, -10 - TopBtnH * sc - 6);
             popup.localScale = vt;
             popup.anchoredPosition = new Vector2(0, -14 - (NowSize + 40) * st);
 
@@ -648,7 +651,10 @@ namespace Aetherweave
             foreach (var t in orderItems) if (t != null) UnityEngine.Object.Destroy(t.gameObject);
             orderItems.Clear();
             if (order == null || order.Count == 0) return;
-            int n = Mathf.Min(order.Count, 10);
+            // as many faces as fit between the corners at a size worth looking at (seven on a 16:9 screen, ten on a long phone)
+            float room = (Mathf.Max(ScreenFit.Width, 1920f) * 0.5f - Margin - 16f - TopSide) * 2f / 1.1f;
+            int n = Mathf.Clamp(Mathf.FloorToInt((room - 56f - NowSize) / (NextSize + OrderGap)) + 1, 5, 10);
+            n = Mathf.Min(order.Count, n);
 
             // lay it out left to right, centred
             var xs = new List<float>();

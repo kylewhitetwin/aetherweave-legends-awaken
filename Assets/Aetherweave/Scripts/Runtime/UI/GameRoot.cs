@@ -212,6 +212,7 @@ namespace Aetherweave
             // tap ripples sit above everything, on the whole screen
             var tapLayer = UI.Fill(UI.Node("TapFX", canvasRect));
             go.AddComponent<TapFX>().layer = tapLayer;
+            go.AddComponent<TapAssist>().canvas = go.GetComponent<Canvas>();
         }
 
         // ---------- top bar ----------
@@ -716,6 +717,7 @@ namespace Aetherweave
             crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.VLayout(panel, 18, 40, TextAnchor.UpperCenter);
             UI.FitHeight(panel);
+            panel.gameObject.AddComponent<FitPanel>();
             modals.Push(o.gameObject);
             panel.transform.localScale = Vector3.one * 0.92f;
             UI.Tween(0.18f, t => { if (panel != null) panel.transform.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, UI.EaseOutBack(t)); });
@@ -815,8 +817,9 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }), 240, 64);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark), 240, 64);
+            UI.Size(row, -1, 104);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 310, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 310, 104);
         }
 
         public void Toast(string s)

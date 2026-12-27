@@ -101,11 +101,13 @@ public static class GUIUtility{ public static void ExitGUI(){}  public static st
 namespace UnityEngine.Events{ public class UnityEvent{ public void AddListener(Action a){} public void RemoveAllListeners(){} public void Invoke(){} } public class UnityEvent<T>{ public void AddListener(Action<T> a){} public void RemoveAllListeners(){} } public delegate void UnityAction(); }
 namespace UnityEngine.EventSystems{
 public class UIBehaviour:MonoBehaviour{ public virtual bool IsActive(){return true;} protected virtual void Awake(){} protected virtual void OnEnable(){} protected virtual void Start(){} protected virtual void OnDisable(){} protected virtual void OnDestroy(){} protected virtual void OnRectTransformDimensionsChange(){} }
-public class EventSystem:UIBehaviour{ public static EventSystem current; public bool IsPointerOverGameObject(){return false;} public bool IsPointerOverGameObject(int id){return false;} }
+public struct RaycastResult{ public UnityEngine.GameObject gameObject; }
+public static class ExecuteEvents{ public delegate void EventFunction<T>(T handler,BaseEventData d); public static EventFunction<IPointerClickHandler> pointerClickHandler; public static UnityEngine.GameObject GetEventHandler<T>(UnityEngine.GameObject g) where T:IEventSystemHandler{ return null; } public static bool Execute<T>(UnityEngine.GameObject g,BaseEventData d,EventFunction<T> f) where T:IEventSystemHandler{ return false; } }
+public class EventSystem:UIBehaviour{ public static EventSystem current; public void RaycastAll(PointerEventData d,System.Collections.Generic.List<RaycastResult> l){} public bool IsPointerOverGameObject(){return false;} public bool IsPointerOverGameObject(int id){return false;} }
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
 public class BaseEventData{}
-public class PointerEventData:BaseEventData{ public bool dragging,eligibleForClick,useDragThreshold; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
+public class PointerEventData:BaseEventData{ public PointerEventData(EventSystem es=null){}  public bool dragging,eligibleForClick,useDragThreshold; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
 public interface IEventSystemHandler{}
 public interface IPointerClickHandler:IEventSystemHandler{ void OnPointerClick(PointerEventData e); }
 public interface IPointerDownHandler:IEventSystemHandler{ void OnPointerDown(PointerEventData e); }

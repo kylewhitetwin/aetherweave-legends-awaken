@@ -1,0 +1,226 @@
+{
+ "AccountScreen.cs": [
+  25,
+  0
+ ],
+ "ArmoryScreen.cs": [
+  9,
+  0
+ ],
+ "ArtViewer.cs": [
+  14,
+  0
+ ],
+ "Battle3DPanels.cs": [
+  7,
+  0
+ ],
+ "Battle3DScreen.cs": [
+  6,
+  0
+ ],
+ "BattleScreen.cs": [
+  3,
+  0
+ ],
+ "BattleStageHud.cs": [
+  0,
+  1
+ ],
+ "BattleStageScreen.cs": [
+  8,
+  0
+ ],
+ "CampaignMapBeacon.cs": [
+  1,
+  0
+ ],
+ "CampaignMapFinds.cs": [
+  3,
+  0
+ ],
+ "CampaignMapScreen.cs": [
+  6,
+  0
+ ],
+ "CampaignMapView.cs": [
+  1,
+  0
+ ],
+ "CampaignScreen.cs": [
+  10,
+  0
+ ],
+ "CodexUI.cs": [
+  2,
+  0
+ ],
+ "DailyMissionsUI.cs": [
+  2,
+  0
+ ],
+ "DungeonScreen.cs": [
+  9,
+  0
+ ],
+ "EventScreens.cs": [
+  20,
+  0
+ ],
+ "FarmScreen.cs": [
+  17,
+  0
+ ],
+ "FarmUI.cs": [
+  7,
+  0
+ ],
+ "FavoursUI.cs": [
+  5,
+  0
+ ],
+ "FeatherCatchScreen.cs": [
+  4,
+  0
+ ],
+ "GameRoot.cs": [
+  10,
+  0
+ ],
+ "GameRootRail.cs": [
+  0,
+  1
+ ],
+ "HearthScene.cs": [
+  3,
+  0
+ ],
+ "HearthScreen.cs": [
+  14,
+  0
+ ],
+ "HeroInfoPopups.cs": [
+  1,
+  0
+ ],
+ "HeroScreens.cs": [
+  21,
+  1
+ ],
+ "HomeScreen.cs": [
+  11,
+  0
+ ],
+ "InteractScreens.cs": [
+  9,
+  0
+ ],
+ "KeepsakesUI.cs": [
+  2,
+  0
+ ],
+ "Lodge2DScreen.cs": [
+  3,
+  0
+ ],
+ "LodgeCityActivities.cs": [
+  9,
+  0
+ ],
+ "LodgeCityBallCourt.cs": [
+  4,
+  0
+ ],
+ "LodgeCityCitizens.cs": [
+  1,
+  0
+ ],
+ "LodgeCityCityMap.cs": [
+  6,
+  2
+ ],
+ "LodgeCityInvites.cs": [
+  4,
+  0
+ ],
+ "LodgeCityPhoto.cs": [
+  4,
+  0
+ ],
+ "LodgeCityScreen.cs": [
+  10,
+  0
+ ],
+ "MailUI.cs": [
+  4,
+  0
+ ],
+ "PatolliBoard.cs": [
+  1,
+  0
+ ],
+ "PatolliScreen.cs": [
+  2,
+  0
+ ],
+ "ResultsUI.cs": [
+  3,
+  0
+ ],
+ "ScalesScreen.cs": [
+  4,
+  0
+ ],
+ "ShopBeyond.cs": [
+  4,
+  0
+ ],
+ "ShopScreen.cs": [
+  6,
+  0
+ ],
+ "SpriteTestScreen.cs": [
+  2,
+  0
+ ],
+ "StaminaUI.cs": [
+  7,
+  0
+ ],
+ "StoryPlayer.cs": [
+  8,
+  0
+ ],
+ "SummonScreen.cs": [
+  22,
+  0
+ ],
+ "TacticsScreen.cs": [
+  10,
+  0
+ ],
+ "TowerScreen.cs": [
+  3,
+  0
+ ],
+ "TutorialCoach.cs": [
+  8,
+  0
+ ],
+ "UltimateShow.cs": [
+  1,
+  0
+ ],
+ "WeaversPathUI.cs": [
+  5,
+  0
+ ],
+ "WeeklyQuestsUI.cs": [
+  2,
+  0
+ ],
+ "Widgets.cs": [
+  5,
+  2
+ ]
+}

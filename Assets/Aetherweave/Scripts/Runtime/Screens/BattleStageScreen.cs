@@ -198,7 +198,19 @@ namespace Aetherweave
         void Leave()
         {
             if (!Real) { GameRoot.I.Navigate(ScreenId.Home); return; }
-            if (!finished && !outcome.StoryOpeningBattle) outcome.AskRetreat();
+            if (!finished && !outcome.StoryOpeningBattle) { paused = true; outcome.AskRetreat(); }
+        }
+
+        /// <summary>Pause: the fight waits behind a card with Continue and Retreat (Kyle, 27 Dec: fewer, bigger buttons in the
+        /// fight itself). It goes on when the card closes, however it closes (see Update).</summary>
+        void PauseMenu()
+        {
+            if (paused || finished || GameRoot.I.ModalOpen) return;
+            paused = true;
+            var m = GameRoot.I.Modal(760);
+            GameRoot.ModalTitle(m, "Paused");
+            UI.Size(UI.Button(m, "Continue", GameRoot.I.CloseModal, BtnStyle.Gold, 34), 520, 112);
+            if (Real && !outcome.StoryOpeningBattle) UI.Size(UI.Button(m, "Retreat", () => { GameRoot.I.CloseModal(); Leave(); }, BtnStyle.Dark, 34), 520, 112);
         }
 
         // =====================================================================
@@ -678,6 +690,8 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || cam == null) return;
+            if (paused && !GameRoot.I.ModalOpen) paused = false;
+            if (targeting) TapAssist.Rest();   // the stage reads its own taps then
             // the layout asset was edited (Inspector, Play mode): everyone standing at home moves to the new spots
             if (layoutSeen != BattleStageLayout.Version) { bool first = layoutSeen < 0; layoutSeen = BattleStageLayout.Version; if (!first) Relayout(); }
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
@@ -1396,9 +1410,9 @@ namespace Aetherweave
 
         void BackButton(RectTransform parent)
         {
-            var b = UI.Button(parent, Real ? "Retreat" : "Back", Leave, BtnStyle.Dark, 26);
-            if (Real && outcome.StoryOpeningBattle) b.gameObject.SetActive(false);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(196, 76));
+            if (Real) return;   // Retreat is on the Pause card
+            var b = UI.Button(parent, "Back", Leave, BtnStyle.Dark, 26);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(17, -7), new Vector2(150, 78));
         }
 
         void BuildHud()
@@ -1409,7 +1423,7 @@ namespace Aetherweave
             BackButton(topLeft);
             // owner, 23 Dec: the beta title line is gone; the stage and wave sit on a dark tablet beside Back
             var waveTab = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
-            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -20), new Vector2(300, 76));
+            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(Real ? 17 : 175, -7), new Vector2(Real ? 295 : 230, 78));
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
@@ -1444,7 +1458,6 @@ namespace Aetherweave
             // the battle screen (step 4): turn order, party, commands, speed / auto / pause, enemy bars
             hud = new StageHud(root);
             hud.TopLeft = topLeft;
-            hud.TopLeftWidth = 24 + 170 + 18 + 300;
             hud.TargetScale = BattleStageLayout.Current.hudScale;
             hud.OnCommand = OnCommand;
             hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
@@ -1455,7 +1468,7 @@ namespace Aetherweave
                 if (coachStep >= 0) { CoachDone(true); Auto = true; } else Auto = !Auto;
                 hud.SetAuto(AutoNow);
             };
-            hud.OnPause = () => { paused = !paused; Banner(paused ? "Paused" : "", UI.GoldLight); if (paused) bannerT = 9999f; else bannerT = 0f; };
+            hud.OnPause = PauseMenu;
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
             UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
