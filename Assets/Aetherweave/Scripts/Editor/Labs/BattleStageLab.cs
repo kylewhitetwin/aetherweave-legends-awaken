@@ -19,9 +19,9 @@ namespace Aetherweave.EditorTools
         const int MaxDraws = 35, MaxTriangles = 60000, MaxLights = 4;   // the stage plan's budget for a mid-range phone
         const double Settle = 0.3;                                     // seconds without a change before the place is rebuilt
 
-        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City: market street", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass", "City: canal gardens" };
+        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City: market street", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass", "City: canal gardens", "Sun temple" };
         static readonly string[] Hours = { "Dawn", "Day", "Dusk", "Night" };
-        static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege" };
+        static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege", "Storm" };
         static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss" };
         static readonly string[] Shared = { "Brazier", "Banner", "Leaves" };
 
@@ -244,10 +244,13 @@ namespace Aetherweave.EditorTools
             if (EditorGUI.EndChangeCheck())
             {
                 var now = new StageChoice((StageKind)place, (StageHour)hour, (StageMood)air);
+                if (now.kind == look.kind) now.dress = look.dress;      // the same place keeps its extras
                 if (!now.Equals(look)) fight = "";
                 look = now;
                 Rebuild(0);
             }
+
+            ExtrasGUI();
 
             var fights = Game.DB.stages.FindAll(s => s != null && s.InCampaign && s.waves.Count > 0);
             int at = fights.FindIndex(s => s.id == fight), was = at;
@@ -269,6 +272,22 @@ namespace Aetherweave.EditorTools
                 Rebuild(0);
             }
             if (!BattleStagePlaces.Built(look.kind)) EditorGUILayout.HelpBox(Places[place] + " isn't built yet, so its fights show the courtyard in their own light. Light and props you change here are the courtyard's.", MessageType.Warning);
+        }
+
+        /// <summary>What else the place can show: the temple's summit, the city's festival, a flooded storeroom.</summary>
+        void ExtrasGUI()
+        {
+            StageDress can = look.kind == StageKind.Temple ? StageDress.Summit : look.kind == StageKind.Storeroom ? StageDress.Flooded
+                : look.kind == StageKind.City ? StageDress.Festival | StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Upset : StageDress.None;
+            if (can == StageDress.None) return;
+            EditorGUILayout.BeginHorizontal();
+            foreach (StageDress d in System.Enum.GetValues(typeof(StageDress)))
+            {
+                if (d == StageDress.None || (can & d) == 0) continue;
+                bool was = (look.dress & d) != 0, on = EditorGUILayout.ToggleLeft(Tip(d == StageDress.Summit ? "The summit" : d.ToString(), "An extra this place can show."), was, GUILayout.Width(90));
+                if (on != was) { look.dress ^= d; fight = ""; Rebuild(0); }
+            }
+            EditorGUILayout.EndHorizontal();
         }
 
         // ---------- 2: see clearly ----------
@@ -440,7 +459,7 @@ namespace Aetherweave.EditorTools
         // ---------- 6: pictures ----------
 
         static string PictureFolder() { string f = Path.GetFullPath(Pictures); Directory.CreateDirectory(f); return f; }
-        static string NameOf(StageChoice c) { return c.kind + "_" + c.hour + "_" + c.mood; }
+        static string NameOf(StageChoice c) { return c.kind + (c.dress != StageDress.None ? "_" + c.dress.ToString().Replace(", ", "_") : "") + "_" + c.hour + "_" + c.mood; }
 
         void PicturesGUI()
         {
@@ -452,10 +471,10 @@ namespace Aetherweave.EditorTools
                 EditorUtility.RevealInFinder(PictureFolder());
                 status = "Picture saved: " + file;
             }
-            if (GUILayout.Button("Save every hour and air of " + Places[(int)Shown.kind] + " (16 pictures)", GUILayout.Height(28)))
+            if (GUILayout.Button("Save every hour and air of " + Places[(int)Shown.kind] + " (" + Hours.Length * Airs.Length + " pictures)", GUILayout.Height(28)))
             {
                 shots = new List<StageChoice>();
-                foreach (StageHour h in System.Enum.GetValues(typeof(StageHour))) foreach (StageMood m in System.Enum.GetValues(typeof(StageMood))) shots.Add(new StageChoice(Shown.kind, h, m));
+                foreach (StageHour h in System.Enum.GetValues(typeof(StageHour))) foreach (StageMood m in System.Enum.GetValues(typeof(StageMood))) { var c = new StageChoice(Shown.kind, h, m); c.dress = look.dress; shots.Add(c); }
                 shot = 0; shotStep = 0; shotFrame = 0; shotFolder = PictureFolder();
             }
         }

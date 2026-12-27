@@ -108,6 +108,7 @@ namespace Aetherweave
                 FogColor = Color.Lerp(FogColor, smoke, night ? 0.4f : 0.6f); cloud = Color.Lerp(cloud, smoke, night ? 0.3f : 0.4f); FogStart = 30f; FogEnd = 115f;
                 power *= 0.88f; Grade.contrast += 3f; moteFall = true; moteTint = war ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f);
             }
+            else if (look.mood == StageMood.Storm) cloud = StormCloud(cloud, look.hour);
             if (look.mood != StageMood.Clear) sky = cloud;
             ClearColor = sky;
             MakeSun(root, quality, sun, power, tilt, turn, 0.6f);
@@ -165,7 +166,7 @@ namespace Aetherweave
                     b.ColoredQuad(At(s0 - 1.6f, y + 0.1f, d0), At(s1 - 1.6f, y + 0.1f, d1), At(s1 + 1.6f, y + 0.1f, d1), At(s0 + 1.6f, y + 0.1f, d0), water, water, water, water, solid);
                 }
             }
-            veil = look.mood == StageMood.Mist ? 0.62f : look.mood == StageMood.Clear ? 0f : 0.25f;
+            veil = look.mood == StageMood.Mist ? 0.62f : look.mood == StageMood.Storm ? 0.5f : look.mood == StageMood.Clear ? 0f : 0.25f;
             var far = Color.Lerp(new Color(0.40f, 0.47f, 0.60f), cloud, 0.62f); var mid = Color.Lerp(new Color(0.34f, 0.40f, 0.50f), cloud, 0.42f); var near = Color.Lerp(new Color(0.30f, 0.34f, 0.40f), cloud, 0.24f);
             float dim = look.hour == StageHour.Night ? 0.5f : look.hour == StageHour.Dusk ? 0.85f : 1f;
             Peaks(b, 128f, -9.5f, -1.6f, Shade(far, dim), 8f, 5, solid);
@@ -184,7 +185,7 @@ namespace Aetherweave
         {
             float half = depth * 0.95f + 40f, foot = CloudY - 5f;
             bool night = look.hour == StageHour.Night;
-            var white = Color.Lerp(cloud, Color.white, night ? 0.12f : look.hour == StageHour.Day ? 0.35f : 0.6f); var blue = Color.Lerp(white, rockCol, 0.38f); white.a = blue.a = 1f;
+            var white = Color.Lerp(cloud, Color.white, night ? 0.12f : look.mood == StageMood.Storm ? 0.18f : look.hour == StageHour.Day ? 0.35f : 0.6f); var blue = Color.Lerp(white, rockCol, 0.38f); white.a = blue.a = 1f;
             var lit = Color.Lerp(rockCol, Sun.color, night ? 0.05f : 0.17f); lit.a = 1f;
             float hide = Mathf.Clamp01(veil * depth / 98f);       // the further, the paler: these are unlit, so the fog can't do it
             white = Color.Lerp(white, cloud, hide); blue = Color.Lerp(blue, cloud, hide); lit = Color.Lerp(lit, cloud, hide); rockCol = Color.Lerp(rockCol, cloud, hide);
@@ -612,7 +613,7 @@ namespace Aetherweave
                 smokeB.Apply();
             }
             for (int i = 0; i < flags.Count; i++)
-                flags[i].localRotation = Quaternion.Euler(0f, 9f * Mathf.Sin(time * 2.3f + i * 1.9f) + 5f * Mathf.Sin(time * 5.1f + i), 0f) * Quaternion.AngleAxis(-6f + 5f * Mathf.Sin(time * 1.7f + i * 2.4f), StageDraw.Away);
+                flags[i].localRotation = Quaternion.Euler(0f, (9f * Mathf.Sin(time * 2.3f + i * 1.9f) + 5f * Mathf.Sin(time * 5.1f + i)) * Mathf.Min(2f, Gust), 0f) * Quaternion.AngleAxis(-6f + 5f * Mathf.Sin(time * 1.7f + i * 2.4f), StageDraw.Away);
         }
 
         protected override void Disposed() { bankB = wispB = flakeB = gustB = smokeB = null; flags.Clear(); }

@@ -343,7 +343,7 @@ namespace Aetherweave
 
         void Scenery(Transform root, int quality)
         {
-            bool torches = Dark || look.mood == StageMood.War || look.mood == StageMood.Smoke;
+            bool torches = Dark || look.mood == StageMood.War || look.mood == StageMood.Smoke || look.mood == StageMood.Storm;
             var k = new Near();
             var stone = Mat("temple_stone_dark", new Color(0.40f, 0.36f, 0.33f), Color.white, 0.1f, 0f, 1f);
             var gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), Color.white, 0.55f, 0.8f, 0.6f);
@@ -571,7 +571,7 @@ namespace Aetherweave
             }
             // egrets wading by day
             var egret = Resources.Load<Texture2D>("Farm/egret");
-            if (!Dark && look.mood != StageMood.War && look.mood != StageMood.Smoke && egret != null)
+            if (!Dark && look.mood != StageMood.War && look.mood != StageMood.Smoke && look.mood != StageMood.Storm && egret != null)
             {
                 float[,] at = Deck ? new[,] { { -11.2f, 15.4f }, { 12f, 16.8f }, { 14.4f, 17f } } : new[,] { { -4.6f, 10.4f }, { 6.9f, 10.8f }, { 13.6f, 11.6f } };
                 birds = new Drift[detail == 0 ? 2 : 3];
@@ -599,8 +599,8 @@ namespace Aetherweave
             // the painted surface drifts to the right and a little toward us, with a slow sway
             if (water != null) water.mainTextureOffset = new Vector2(Mathf.Repeat(-time * 0.018f + 0.012f * Mathf.Sin(time * 0.5f), 1f), Mathf.Repeat(time * 0.012f + 0.010f * Mathf.Sin(time * 0.37f + 1f), 1f));
             for (int i = 0; i < sway.Count; i++)
-                sway[i].localRotation = Quaternion.Euler(0f, 30f, 0f) * Quaternion.Euler(0f, 0f, Mathf.Sin(time * (0.8f + i * 0.17f) + i * 2.1f) * 0.22f) * Quaternion.Euler(0f, -30f, 0f);
-            if (afloat != null) { afloat.localPosition = new Vector3(0f, 0.035f * Mathf.Sin(time * 0.9f), 0f); afloat.localRotation = Quaternion.Euler(0.12f * Mathf.Sin(time * 0.7f), 0f, 0.10f * Mathf.Sin(time * 0.55f + 1f)); }
+                sway[i].localRotation = Quaternion.Euler(0f, 30f, 0f) * Quaternion.Euler(0f, 0f, Mathf.Sin(time * (0.8f + i * 0.17f) + i * 2.1f) * 0.22f * Gust) * Quaternion.Euler(0f, -30f, 0f);
+            if (afloat != null) { afloat.localPosition = new Vector3(0f, 0.035f * Mathf.Sin(time * 0.9f) * Gust, 0f); afloat.localRotation = Quaternion.Euler(0.12f * Mathf.Sin(time * 0.7f), 0f, 0.10f * Mathf.Sin(time * 0.55f + 1f)); }
 
             if (ringB != null)
             {

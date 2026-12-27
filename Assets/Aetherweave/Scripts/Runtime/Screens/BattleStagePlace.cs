@@ -5,13 +5,14 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens }
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple }
 
-    /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's.)</summary>
-    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32 }   // saved looks keep the number: add new ones at the end
+    /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the temple's.)</summary>
+    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
-    /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
-    public enum StageMood { Clear, Mist, Smoke, War }
+    /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, the siege (smoke and ash), or a storm
+    /// (rain, gusts, far lightning: BattleStageStorm).</summary>
+    public enum StageMood { Clear, Mist, Smoke, War, Storm }
 
     /// <summary>Where a fight happens and in what light.</summary>
     [System.Serializable]
@@ -106,6 +107,7 @@ namespace Aetherweave
             for (int i = 0; i < owned.Count; i++) if (owned[i] != null) Object.Destroy(owned[i]);
             owned.Clear(); ownedSet.Clear();
             glows = fire = embers = motes = null;
+            StopStorm();
             flames.Clear(); cloths.Clear();
             Disposed();
         }
@@ -152,7 +154,7 @@ namespace Aetherweave
         protected GameObject Piece(string name, Mesh mesh, Material mat, Transform root, bool shadows)
         {
             Own(mesh); Own(mat);
-            return StageMesh.Piece(name, mesh, mat, root, shadows);
+            return StageMesh.Piece(name, mesh, mat, root, shadows && !overcast);
         }
 
         /// <summary>A batch of camera-facing quads that belongs to this place.</summary>
@@ -181,6 +183,12 @@ namespace Aetherweave
                     if (!near.TryGetValue(m, out b)) { b = new StageMesh.Builder(); near[m] = b; order.Add(m); }
                     return b;
                 }
+            }
+
+            /// <summary>Shrinks everything gathered so far toward a point (a town made small, far below).</summary>
+            public void Shrink(Vector3 to, float size)
+            {
+                foreach (var b in near.Values) for (int i = 0; i < b.v.Count; i++) b.v[i] = to + (b.v[i] - to) * size;
             }
 
             /// <summary>Turns every builder into one mesh object.</summary>
@@ -217,6 +225,7 @@ namespace Aetherweave
         /// <summary>Right after a place has set its light: a look saved for exactly this place, hour and air replaces it.</summary>
         protected void TakeSavedLight(StageChoice c)
         {
+            if (c.mood == StageMood.Storm) StormLight(c);
             CodeLight = ReadLight();
             var looks = BattleStageLooks.Current;
             var saved = looks != null ? looks.LightFor(c) : null;
@@ -241,6 +250,7 @@ namespace Aetherweave
         public void Use(StageLight l)
         {
             if (l == null) return;
+            flashAdded = 0f;
             if (Sun != null) { Sun.color = l.sun; Sun.intensity = l.sunStrength; Sun.transform.rotation = Quaternion.Euler(l.sunTilt, l.sunTurn, 0f); }
             AmbientSky = l.ambientSky; AmbientEquator = l.ambientSides; AmbientGround = l.ambientGround;
             FogColor = l.fog; FogStart = l.fogStart; FogEnd = Mathf.Max(l.fogStart + 1f, l.fogEnd); ClearColor = l.background;
@@ -647,6 +657,7 @@ namespace Aetherweave
 
         protected void MakeMotes(Transform root, int count, Texture soft)
         {
+            if (overcast) return;                 // the rain takes their place
             motePos = new Vector3[count]; moteSpeed = new float[count]; motePhase = new float[count]; moteSize = new float[count];
             for (int i = 0; i < count; i++)
             {
@@ -745,6 +756,7 @@ namespace Aetherweave
         /// <summary>The braziers, the banners and the motes.</summary>
         protected void TickShared(float time, float dt, Vector3 camPos)
         {
+            TickStorm(time, dt, camPos);
             int layers = LayerW.Length;
             for (int i = 0; i < flames.Count; i++)
             {
@@ -778,7 +790,7 @@ namespace Aetherweave
                         float ox = LayerX[L] * (L == 1 ? Mathf.Sin(time * 0.45f + f.phase) : 1f);
                         var foot = f.foot + right * (ox * s) + toCam * (0.02f * L * s);
                         // the tip sways sideways (more for the taller, outer layers)
-                        float sway = (Mathf.Sin(time * (2.2f + L * 0.7f) + pl) * 0.07f + nw * 0.12f) * s * (L == 3 ? 0.5f : 1f);
+                        float sway = (Mathf.Sin(time * (2.2f + L * 0.7f) + pl) * 0.07f + nw * 0.12f) * s * (L == 3 ? 0.5f : 1f) * Gust;
                         var c = LayerTint[L];
                         c = new Color(c.r * f.bright, c.g * f.bright, c.b * f.bright, Mathf.Clamp01(c.a * (0.88f + nh * 0.3f)));
                         fire.SetLean(i * layers + L, foot, w, h, right, right * sway, c);
@@ -810,7 +822,7 @@ namespace Aetherweave
             for (int i = 0; i < cloths.Count; i++)
             {
                 var c = cloths[i];
-                c.t.localRotation = Quaternion.Euler(Mathf.Sin(time * 0.9f + c.phase) * 3f, 0f, Mathf.Sin(time * 0.6f + c.phase * 1.3f) * 1.5f);
+                c.t.localRotation = Quaternion.Euler(Mathf.Sin(time * 0.9f + c.phase) * 3f * Gust, 0f, Mathf.Sin(time * 0.6f + c.phase * 1.3f) * 1.5f * Gust + GustLean * 7f);
             }
 
             if (motes != null)
