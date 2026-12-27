@@ -11,7 +11,7 @@ namespace Aetherweave
     /// room, the event map and the 3D battle build their whole world in one go; before, the old screen froze for a
     /// moment on a phone. Now GameRoot shows this card first, lets it draw, builds the screen behind it, then fills the
     /// bar and fades it out. Each place has its own art and hero: the city and the hero you're visiting (or your
-    /// companion); the council hall and your team's leader; the event's art and featured hero; dusk and a hero from
+    /// companion); the council chamber and your team's leader; the event's art and featured hero; dusk and a hero from
     /// your team. A random gameplay tip sits under the name.
     /// </summary>
     public static partial class LoadingScreen

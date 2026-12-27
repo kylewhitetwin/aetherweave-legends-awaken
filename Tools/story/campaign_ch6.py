@@ -42,7 +42,7 @@ def card(name, bg, text):
 
 stage("6-1", "The Steel Trail", 41, 1.0, [], "home",
       ("The Steel Trail", "council", [
-          ("N", "Morning, the council hall. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps."),
+          ("N", "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps."),
           ("S", "Balam", "serious", "Chalchapan has paid us tribute since my grandfather's day. Salt, fish, shell. If someone else sits on Atlaco's steps, someone else eats his tribute."),
           ("S", "Yaotl", "angry", "And sharpens our enemies' blades with it. Send soldiers."),
           ("S", "tezca_prince", "determined", "Send an envoy first. Send me."),

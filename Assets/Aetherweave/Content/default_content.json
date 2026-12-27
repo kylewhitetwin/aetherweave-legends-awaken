@@ -36,7 +36,7 @@
   {
    "id": "tezca",
    "name": "Tezca",
-   "title": "Sunfeather of the Jade Canopy",
+   "title": "Sunfeather of Tonatitlan",
    "rarity": 5,
    "element": "solar",
    "role": "Support",
@@ -1372,7 +1372,7 @@
    "spdMod": 4,
    "tapLines": [
     "Hold still. ...No, you're fine. I just liked the light on you.",
-    "Every wall in the Jade Canopy has a little of me on it. Mostly yellow.",
+    "Every wall in Tonatitlan has a little of me on it. Mostly yellow.",
     "Gravity's more of a suggestion, if you've got the toes for it.",
     "The temple asked me to paint the sun. I asked which one. They didn't laugh."
    ],
@@ -20742,7 +20742,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Evening. The council is sitting late, and Tezca and the Weaver are outside the doors, reporting the day to Ollin, who is mostly relieved they're home.",
+     "text": "Evening. The council is sitting late, and Tezca and the Weaver are waiting beyond the pillars, reporting the day to Ollin, who is mostly relieved they're home.",
      "choices": []
     },
     {
@@ -20770,7 +20770,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He bursts through the council doors. Tezca and the Weaver follow him in.",
+     "text": "He bursts in between the pillars. Tezca and the Weaver follow him.",
      "choices": []
     },
     {
@@ -20811,7 +20811,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks down the table at his son. Something passes over his face: the chief and the father arguing, and the chief winning.",
+     "text": "He looks across the ring of seats at his son. Something passes over his face: the chief and the father arguing, and the chief winning.",
      "choices": []
     },
     {
@@ -23112,7 +23112,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Balam stands as they come in, and so does everyone else. Ollin is at the door, trying very hard not to cry, and failing.",
+     "text": "The council chamber. Balam stands as they come in, and so does everyone else. Ollin is by the pillars, trying very hard not to cry, and failing.",
      "choices": []
     },
     {
@@ -23154,7 +23154,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the table, then at his son.",
+     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the floor, then at his son.",
      "choices": []
     },
     {
@@ -23198,7 +23198,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Weaver sets the carved stone on the table. It glows. Itzel goes very still.",
+     "text": "The Weaver sets the carved stone on the floor, in the middle of the ring. It glows. Itzel goes very still.",
      "choices": []
     },
     {
@@ -23342,7 +23342,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later. The hall has emptied. Balam stays at the table with Tezca and the Weaver.",
+     "text": "Later. The chamber has emptied. Balam stays in his seat, with only Tezca and the Weaver before him.",
      "choices": []
     },
     {
@@ -25762,7 +25762,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other.",
+     "text": "The council chamber. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other.",
      "choices": []
     },
     {
@@ -25800,7 +25800,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And this is Maxixcatl's heir. In our council hall.",
+     "text": "And this is Maxixcatl's heir. In our council chamber.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry",
@@ -27512,7 +27512,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, in the council hall, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
+     "text": "Later, in the council chamber, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
      "choices": []
     },
     {
@@ -27656,7 +27656,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning, the council hall. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
+     "text": "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
      "choices": []
     },
     {
@@ -30357,7 +30357,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca doesn't stop to change. He walks into the council hall, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
+     "text": "Tezca doesn't stop to change. He walks into the council chamber, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
      "choices": []
     },
     {
@@ -30449,7 +30449,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The hall goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
+     "text": "The chamber goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
      "choices": []
     },
     {
@@ -30507,7 +30507,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As the council breaks up, Kanek leans in the doorway.",
+     "text": "As the council breaks up, Kanek leans against a pillar.",
      "choices": []
     },
     {
@@ -30522,7 +30522,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, the council leaves. Only father and son are left in the hall.",
+     "text": "Later, the council leaves. Only father and son are left in the chamber.",
      "choices": []
     },
     {
@@ -30705,7 +30705,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor.",
+     "text": "The council chamber, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor.",
      "choices": []
     },
     {
@@ -30832,7 +30832,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek leans in the doorway, as if he's always been there.",
+     "text": "Kanek leans against a pillar, as if he's always been there.",
      "choices": []
     },
     {
@@ -33304,7 +33304,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Tezca holds up the two new shards, and their light moves on the ceiling. Itzel reaches for them; Balam lifts a hand.",
+     "text": "The council chamber. Tezca holds up the two new shards, and their light moves over the pillars. Itzel reaches for them; Balam lifts a hand.",
      "choices": []
     },
     {
@@ -33340,7 +33340,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then Balam looks past them both, at the tiger standing at the back of the hall in a dark coat.",
+     "text": "Then Balam looks past them both, at the tiger standing at the back of the chamber in a dark coat.",
      "choices": []
     },
     {
@@ -33361,7 +33361,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam walks down the hall until he is face to face with Mateo.",
+     "text": "Balam walks down the chamber until he is face to face with Mateo.",
      "choices": []
     },
     {
@@ -33599,7 +33599,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
+     "text": "The council chamber, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
      "choices": []
     },
     {
@@ -33680,7 +33680,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at Kanek, who has not moved from the doorway.",
+     "text": "Balam looks at Kanek, who has not moved from his pillar.",
      "choices": []
     },
     {
@@ -34790,7 +34790,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. There is no time for the table: Balam has drawn the lake on the floor in maize flour from Renzo's stall. The island city in the middle, three causeways like spokes, the aqueduct running in from the springs on the western hill. Everyone is there: the council, the crew, Ari, Xico, Tzayul with his tablets, Ollin with his worried face.",
+     "text": "The council chamber. There is no time for ceremony: Balam has drawn the lake on the floor in maize flour from Renzo's stall. The island city in the middle, three causeways like spokes, the aqueduct running in from the springs on the western hill. Everyone is there: the council, the crew, Ari, Xico, Tzayul with his tablets, Ollin with his worried face.",
      "choices": []
     },
     {
@@ -36613,7 +36613,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That evening, behind the council hall, Balam catches Itzel by the arm.",
+     "text": "That evening, behind the council chamber, Balam catches Itzel by the arm.",
      "choices": []
     },
     {
@@ -37973,7 +37973,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the empty council hall, Itzel lays the half wheel, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
+     "text": "In the empty council chamber, Itzel lays the half wheel, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
      "choices": []
     },
     {

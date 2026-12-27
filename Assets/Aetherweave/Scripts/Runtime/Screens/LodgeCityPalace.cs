@@ -574,7 +574,7 @@ namespace Aetherweave
             Block("MapTable", mWood, s, table.x - 0.9f, table.x + 0.9f, 0f, 0.85f, table.z - 1.3f, table.z + 1.3f, 1f);
             var map = Piece("MapTableTop", Meshes.FlatQuad(1.7f, 2.5f), Unlit(PalaceTex.MapTable(), Dim(Color.white), 2002), s);
             map.transform.position = table + new Vector3(0, 0.87f, 0);
-            AddAct("Look at the map table", table + new Vector3(1.4f, 0f, 0f), 1.8f, () => ShowLook("A map of the Jade Canopy, the Saltreed Coast and the Maizecrown highlands, weighted with jade stones."));
+            AddAct("Look at the map table", table + new Vector3(1.4f, 0f, 0f), 1.8f, () => ShowLook("A map of Tonatitlan, the lake and the city-states beyond it, weighted with jade stones."));
             for (int k = 0; k < 4; k++)
             {
                 float a = 0.9f + k * 1.5f;
