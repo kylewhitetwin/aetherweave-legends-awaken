@@ -19,6 +19,7 @@ namespace Aetherweave
         const string P = "aw.set.";
         [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, stageBattle = true, chibiBattle = true, reduceMotion, storyAuto;
         [AutoStaticsCleanup] static int storySpeed = 1;
+        [AutoStaticsCleanup] static bool phoneView;
 
         static void Load()
         {
@@ -34,6 +35,7 @@ namespace Aetherweave
             storyAuto = PlayerPrefs.GetInt(P + "storyAuto", 0) == 1;
             storySpeed = Mathf.Clamp(PlayerPrefs.GetInt(P + "storySpeed", 1), 0, 3);
             stageBattle = PlayerPrefs.GetInt(P + "stageBattle", 1) == 1;
+            phoneView = PlayerPrefs.GetInt(P + "phoneView", 0) == 1;
             chibiBattle = PlayerPrefs.GetInt(P + "chibiBattle", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeWeather = PlayerPrefs.GetInt(P + "lodgeWeather", 1) == 1;
@@ -48,6 +50,8 @@ namespace Aetherweave
         public static bool LargeText { get { Load(); return large; } set { Load(); large = value; Set("largeText", value); } }
         /// <summary>Battery saver: 30 frames a second instead of 60.</summary>
         public static bool BatterySaver { get { Load(); return fps30; } set { Load(); fps30 = value; Set("fps30", value); } }
+        /// <summary>On a computer: the game inside a phone-shaped screen, to see how a phone shows it (ScreenFit.PhoneView).</summary>
+        public static bool PhoneView { get { Load(); return phoneView; } set { Load(); phoneView = value; Set("phoneView", value); } }
         public static bool Vibration { get { Load(); return vibration; } set { Load(); vibration = value; Set("vibration", value); } }
         public static bool TapEffect { get { Load(); return tapFx; } set { Load(); tapFx = value; Set("tapFx", value); } }
         /// <summary>Ultimate videos in battle, one per hero (off: the drawn cut-in plays instead).</summary>

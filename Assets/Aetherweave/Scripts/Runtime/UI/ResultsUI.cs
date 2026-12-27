@@ -165,27 +165,27 @@ namespace Aetherweave
 
             // two dark tablets and the red main action
             var buttons = UI.Node("Buttons", layer);
-            UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1300, ButtonsTop - 22));
+            UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(1300, ButtonsTop - 20));
             UI.HLayout(buttons, 40, 0, TextAnchor.MiddleCenter);
             if (left.Valid)
             {
                 var a = left.onClick;
                 var lb = UI.Button(buttons, left.label, () => { close(); a(); }, BtnStyle.Dark, 32);
-                UI.Size(lb, 300, 86);
+                UI.Size(lb, 300, 100);
                 if (left.label == "Home" && Game.DB.MenuIcon("home") != null) UI.IconLabel(lb, Game.DB.MenuIcon("home"), 44);
             }
             if (middle.Valid)
             {
                 var a = middle.onClick;
                 var mb = UI.Button(buttons, middle.label, () => { close(); a(); }, BtnStyle.Dark, 32);
-                UI.Size(mb, Mathf.Max(300, middle.label.Length * 18 + 120), 86);
+                UI.Size(mb, Mathf.Max(300, middle.label.Length * 18 + 120), 100);
                 if ((middle.label.StartsWith("Retry") || middle.label.StartsWith("Again") || middle.label.StartsWith("Try again")) && UI.CtlAuto != null) UI.IconLabel(mb, UI.CtlAuto, 44);
             }
             if (main.Valid)
             {
                 var a = main.onClick;
                 var nb = UI.Button(buttons, main.label, () => { close(); a(); }, BtnStyle.Banner, 40);
-                UI.Size(nb, Mathf.Max(380, main.label.Length * 22 + 140), 98);
+                UI.Size(nb, Mathf.Max(380, main.label.Length * 22 + 140), 100);
                 var nt = nb.GetComponentInChildren<Text>(true);
                 if (nt != null) { nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 22; nt.resizeTextMaxSize = nt.fontSize; nt.rectTransform.offsetMax = new Vector2(-70, nt.rectTransform.offsetMax.y); }
                 if (nt != null && !string.IsNullOrEmpty(main.caption))
@@ -212,7 +212,7 @@ namespace Aetherweave
         }
 
         const float DesignW = 1920f, DesignH = 1080f;
-        const float ButtonsTop = 120f;   // the buttons' row height from the bottom (22 margin + 98)
+        const float ButtonsTop = 120f;   // the buttons' row height from the bottom (20 margin + 100)
         const float RewardsH = 206f;
 
         static void PartyPanel(RectTransform layer, List<Hero> party, float y, float h)

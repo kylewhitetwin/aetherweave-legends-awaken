@@ -259,8 +259,8 @@ namespace Aetherweave
 
         void BuildLoreButton()
         {
-            var b = UI.Button(root, "Lore", OpenLore, BtnStyle.Dark, 24);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -100), new Vector2(150, 60));
+            var b = UI.Button(root, "Lore", OpenLore, BtnStyle.Dark, 28);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -132), new Vector2(200, 100));
         }
 
         void OpenLore()

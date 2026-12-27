@@ -128,14 +128,16 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = city != null ? UI.Button(root, "‹ World map", () => LeaveCity(false), BtnStyle.Dark, 26) : UI.Button(root, "‹ Story", LeaveToCampaign, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(city != null ? 260 : 230, 70));
+            var back = city != null ? UI.Button(root, "‹ World map", () => LeaveCity(false), BtnStyle.Dark, 30) : UI.Button(root, "‹ Story", LeaveToCampaign, BtnStyle.Dark, 30);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(city != null ? 300 : 230, 100));
             var title = UI.Text(root, city != null ? city.name : "War Room  ·  3D beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(700, 60));
             UI.Shadow(title, 2);
             skipBtn = UI.Button(root, "Skip ›", () => { unrollTime = unrollLen; }, BtnStyle.Dark, 26);
-            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(170, 70));
+            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(200, 100));
             // for testing the opening: roll it up and do it again
+            if (TestMode.On)
+            {
             var again = UI.Button(root, "Unroll again", () =>
             {
                 unrollLen = 2.8f; unrollTime = 0f; unrolling = true; ApplyUnroll(0f);
@@ -144,7 +146,8 @@ namespace Aetherweave
                 landWave = contactR; ApplyLand(landWave);
                 skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
             }, BtnStyle.Dark, 22);
-            UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 60));
+            UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 100));
+            }
             if (TestMode.On && city == null)
             {
                 // testing only: forget the furthest chapter reached, so it inks itself in again
@@ -155,10 +158,10 @@ namespace Aetherweave
                     PlayerPrefs.SetInt(SeenKey, open & ~(1 << top)); PlayerPrefs.Save();
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
-                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 60));
+                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 100));
                 // testing only: Tezca travels the next leg between chapters (walk, harbour, boat), one leg per tap
                 var trip = UI.Button(root, "Test: journey", () => TestJourney(), BtnStyle.Dark, 22);
-                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 60));
+                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 100));
                 // testing only: put the hidden finds back on the map (their rewards can be found again)
                 var refind = UI.Button(root, "Test: finds", () =>
                 {
@@ -166,10 +169,10 @@ namespace Aetherweave
                     Game.Commit();
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
-                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 60));
+                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 100));
                 // testing only: the whole Act 1 map with stand-in stones for Chapters II to X (nothing is saved)
                 var prevw = UI.Button(root, previewAll ? "Preview: off" : "Test: preview", TogglePreview, BtnStyle.Dark, 22);
-                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 60));
+                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 100));
             }
         }
 

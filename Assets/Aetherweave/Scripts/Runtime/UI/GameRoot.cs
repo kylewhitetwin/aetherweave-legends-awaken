@@ -786,6 +786,14 @@ namespace Aetherweave
             // Display
             pg = pages[1];
             SettingsHeader(pg, "Display");
+            if (!Application.isMobilePlatform)
+                ToggleRow(pg, "Mobile layout", "Shows the game on this computer inside a phone-shaped screen, camera hole and all.", Settings.PhoneView, v =>
+                {
+                    Settings.PhoneView = v;
+                    var fit = FindAnyObjectByType<ScreenFit>();
+                    if (fit != null) fit.Apply();
+                    RefreshScreen();   // the page behind lays itself out for the new width
+                });
             ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
             ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);

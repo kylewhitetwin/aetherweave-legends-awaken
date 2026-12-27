@@ -1590,4 +1590,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     where+=" "+W+":"+(100*x0/W).ToString("0")+"-"+(100*x1/W).ToString("0")+"%"; if(corner||y0<0||x1>W/2-201||y1>395) clear=false; }   // buttons 527 x 97 at the left, the turn order 402 wide in the middle, a lone hero's head from 395 down
   Check(clear,"Sunwheel: whole and uncovered in a duel, across the screen at"+where);
 }
+{ // Settings > Display > Mobile layout: the phone's screen sits whole and centred in any window (Kyle, 27 Dec)
+  bool ok=true; string at=""; foreach(var z in new[]{new Vector2(1920,1080),new Vector2(2560,1440),new Vector2(3440,1440),new Vector2(1280,800)}){ var r=ScreenFit.PhoneIn(z.x,z.y); at+=" "+z.x+"x"+z.y+":"+r.width.ToString("0")+"x"+r.height.ToString("0");
+    if(r.x<-0.5f||r.y<-0.5f||r.x*2+r.width>z.x+0.5f||r.y*2+r.height>z.y+0.5f||Mathf.Abs(r.width/r.height-20f/9f)>0.01f||(r.width<z.x-1&&r.height<z.y-1)) ok=false; }
+  Check(ok,"Mobile layout on a computer: a 20:9 screen fits"+at);
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

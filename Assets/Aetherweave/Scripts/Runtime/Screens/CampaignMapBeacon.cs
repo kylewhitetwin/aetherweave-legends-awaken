@@ -36,8 +36,8 @@ namespace Aetherweave
             dn.transform.localRotation = Quaternion.Euler(180f, 0f, 0f);   // whichever way the ring's faces wind, one side shows
             beacon.gameObject.SetActive(false); beaconRing.gameObject.SetActive(false);
 
-            nextBtn = UI.Button(root, "➤ Next mission", GlideToNext, BtnStyle.Gold, 24);
-            UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 100), new Vector2(270, 64));
+            nextBtn = UI.Button(root, "➤ Next mission", GlideToNext, BtnStyle.Gold, 28);
+            UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 136), new Vector2(320, 100));
             nextBtn.gameObject.SetActive(false);
         }
 

@@ -14,9 +14,9 @@ namespace Aetherweave
             var content = UI.Scroll(root, 18, 36);
             int power = Game.TeamPower();
             // owner, 23 Dec: Events left the top bar and opens from here, at the very top (the red woven banner it wore there)
-            var evRow = Widgets.Row(content, 96, 18);
+            var evRow = Widgets.Row(content, 100, 14);
             var ev = UI.Button(evRow, "Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Banner, 30);
-            UI.Size(ev, 420, 92);
+            UI.Size(ev, 300, 100);
             var evIcon = Game.DB.MenuIcon("nav_events");
             if (evIcon != null) UI.IconLabel(ev, evIcon, 76);
             var evText = ev.GetComponentInChildren<Text>(true);
@@ -24,24 +24,60 @@ namespace Aetherweave
             Unlocks.Badge(ev, Feature.Events);
             // owner, 21 Dec: the 3D mission select, built beside this one: the war room map. (The patolli board moved to
             // the event's missions as "Event map beta".)
-            var betas = Widgets.Row(content, 76, 18);
-            UI.Size(UI.Button(betas, "Story menu 3D beta", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Gold, 26), 420, 70);
+            UI.Size(UI.Button(evRow, "Story map 3D  (beta)", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Dark, 28), 400, 100);
             // owner, 21 Dec: the Fire Emblem-style tactics prototype (one map)
-            UI.Size(UI.Button(betas, "Tactics (Beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Gold, 26), 300, 70);
-            Widgets.Header(content, "Story", "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems and double hero EXP, and can unlock new features.");
+            UI.Size(UI.Button(evRow, "Tactics  (beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Dark, 28), 310, 100);
+            UI.Size(UI.Text(content, "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems and double hero EXP, and can unlock new features.", 24, UI.Mute), -1, GameRoot.Room(72) < 1900f ? 68 : 36);
             var stages = Game.DB.stages;
             int chapters = 0;
             foreach (var s in stages) if (s != null) chapters = Mathf.Max(chapters, s.chapter + 1);
-            for (int ch = 0; ch < chapters; ch++)
+            // one chapter at a time, opening on the one you are in (Kyle, 27 Dec: easier on a phone than one very long list)
+            int now = Current(stages);
+            if (chapter < 0 || chapterFor != now || Tutorial.Active) { chapter = now; chapterFor = now; }
+            chapter = Mathf.Clamp(chapter, 0, Mathf.Max(0, chapters - 1));
+            var pick = Widgets.Row(content, 108, 12);
+            var prev = UI.Button(pick, "‹", () => { chapter--; Rebuild(); }, BtnStyle.Dark, 44); UI.Size(prev, 120, 108); prev.interactable = chapter > 0;
+            var all = UI.Button(pick, Game.DB.ChapterName(chapter), () => Chapters(chapters, now), BtnStyle.Dark, 34); UI.Size(all, -1, 108, 1);
+            var next = UI.Button(pick, "›", () => { chapter++; Rebuild(); }, BtnStyle.Dark, 44); UI.Size(next, 120, 108); next.interactable = chapter < chapters - 1;
+            var list = new List<int>();
+            for (int i = 0; i < stages.Count; i++) if (stages[i] != null && stages[i].chapter == chapter) list.Add(i);
+            int cols = Widgets.Across(344, 18, 96);
+            var grid = Widgets.GridCols(content, new Vector2(Mathf.Floor((GameRoot.Room(96) - (cols - 1) * 18f) / cols), 214), list.Count, cols, 18);
+            foreach (int i in list) StageCard(grid, i, power);
+        }
+
+        [AutoStaticsCleanup] static int chapter = -1, chapterFor = -1;   // the chapter shown, and the one you were in when it was picked
+
+        /// <summary>The chapter you are in: the first open stage not won yet, else the last open one.</summary>
+        static int Current(List<StageData> stages)
+        {
+            int last = 0;
+            for (int i = 0; i < stages.Count; i++)
             {
-                var list = new List<int>();
-                for (int i = 0; i < stages.Count; i++) if (stages[i] != null && stages[i].chapter == ch) list.Add(i);
-                if (list.Count == 0) continue;
-                var ht = UI.Text(content, Game.DB.ChapterName(ch), 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Size(ht, -1, 50);
-                var grid = Widgets.GridCols(content, new Vector2(344, 214), list.Count, Widgets.Across(344, 18, 96), 18);
-                foreach (int i in list) StageCard(grid, i, power);
+                if (stages[i] == null || !Game.IsStageOpen(i)) continue;
+                last = stages[i].chapter;
+                if (!Game.Save.cleared.Contains(stages[i].id)) return last;
             }
+            return last;
+        }
+
+        /// <summary>Every chapter as a big button, with how far you are in it.</summary>
+        void Chapters(int count, int now)
+        {
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Chapters");
+            int rows = (count + 1) / 2;
+            var holder = UI.Node("List", m); UI.Size(holder, -1, Mathf.Min(690f, rows * 112f));
+            var content = UI.Scroll(holder, 10, 0);
+            var grid = Widgets.GridCols(content, new Vector2(700, 100), count, 2, 12);
+            for (int ch = 0; ch < count; ch++)
+            {
+                int k = ch, done = 0, of = 0;
+                foreach (var s in Game.DB.stages) if (s != null && s.chapter == ch) { of++; if (Game.Save.cleared.Contains(s.id)) done++; }
+                var b = UI.Button(grid, Game.DB.ChapterName(ch) + "   <size=22>" + (done == 0 && ch > now ? "locked" : done + " / " + of) + "</size>", () => { chapter = k; chapterFor = now; GameRoot.I.CloseModal(); Rebuild(); }, ch == chapter ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                if (ch > now) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f; }
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }
 
         void StageCard(Transform grid, int index, int power)
@@ -146,20 +182,19 @@ namespace Aetherweave
                 else if (story != null) { var so = SitsOutLine(s); if (so != null) UI.Size(UI.Text(m, so, 20, UI.Mute, TextAnchor.MiddleLeft), -1, 30); }
                 if (problem != null) { var pt = UI.Text(m, problem, 21, new Color32(255, 154, 138, 255), TextAnchor.MiddleLeft); UI.Size(pt, -1, 30); }
             }
-            bool seenIntro = Game.Save.seenIntros.Contains(s.id);
-            if (s.introScene != null)
-            {
-                playIntro = !seenIntro;
-                var toggle = UI.Button(m, IntroLabel(s), null, BtnStyle.Dark, 22);
-                UI.Size(toggle, -1, 54);
-                toggle.onClick.AddListener(() => { playIntro = !playIntro; toggle.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(s); });
-            }
+            if (s.introScene != null) playIntro = !Game.Save.seenIntros.Contains(s.id);
             var br = GameRoot.ButtonRow(m);
-            var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 30);
-            UI.Size(go, 260, 70);
+            var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 34);
+            UI.Size(go, 280, 100);
             go.interactable = solo != null || (team.Count > 0 && problem == null);
             TutorialCoach.Mark("stage_battle", go);
-            if (solo == null) UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
+            if (s.introScene != null)
+            {
+                // the scene before the fight: on the first time, off after that (Edit team is in the team strip above)
+                var toggle = UI.Button(br, IntroLabel(s), null, BtnStyle.Dark, 28);
+                UI.Size(toggle, 300, 100);
+                toggle.onClick.AddListener(() => { playIntro = !playIntro; toggle.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(s); });
+            }
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
         }
 
@@ -201,6 +236,7 @@ namespace Aetherweave
         {
             var map = Return3D; var from = Return3DFor;
             Return3D = Return3DFor = ScreenId.Campaign;   // the Story list: the map would build behind a loading card and close this one
+            if (s != null) { chapter = s.chapter; chapterFor = Current(Game.DB.stages); }
             GameRoot.I.Navigate(ScreenId.Campaign);
             Return3D = map; Return3DFor = from;
             Prepare(s);
@@ -208,7 +244,7 @@ namespace Aetherweave
 
         static string IntroLabel(StageData s)
         {
-            return "Story intro: " + (playIntro ? "On" : "Off") + "   (" + s.introScene.title + ")";
+            return "Story scene: " + (playIntro ? "On" : "Off");
         }
 
         /// <summary>A story stage (no waves; the new campaign, 25 Dec): its card offers only the scene.</summary>

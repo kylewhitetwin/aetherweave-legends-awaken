@@ -27,24 +27,8 @@
   8,
   0
  ],
- "CampaignMapBeacon.cs": [
-  1,
-  0
- ],
- "CampaignMapFinds.cs": [
-  1,
-  0
- ],
- "CampaignMapScreen.cs": [
-  6,
-  0
- ],
- "CampaignMapView.cs": [
-  1,
-  0
- ],
  "CampaignScreen.cs": [
-  4,
+  1,
   0
  ],
  "CodexUI.cs": [
@@ -127,14 +111,6 @@
   8,
   0
  ],
- "PatolliScreen.cs": [
-  2,
-  0
- ],
- "ResultsUI.cs": [
-  3,
-  0
- ],
  "ScalesScreen.cs": [
   2,
   0
@@ -148,10 +124,6 @@
   0
  ],
  "StaminaUI.cs": [
-  5,
-  0
- ],
- "StoryPlayer.cs": [
   5,
   0
  ],
