@@ -2525,7 +2525,7 @@ namespace Aetherweave
                 case "xico": return new SpotDef(36.5f, 0f, -82f, 90f, 0.6f);                 // spear drills along the Great Ball Court's wall (owner-approved 24 Dec)
                 case "cuica": return new SpotDef(-5.0f, 0f, -51.2f, 0f, 0.8f);               // dancing at the foot of the temple steps, across from Tzayul's morning spot (owner-approved 24 Dec)
                 case "ari": return new SpotDef(-29.0f, 0f, -18.5f, -90f, 0.5f);              // on the bank of the Racing Reach, watching the water (owner-approved 24 Dec)               // at the foot of his Dawn Mural on the temple's lowest wall
-                case "lin": return new SpotDef(-20.5f, 0f, -66f, 90f, 0.4f);                 // the temple plaza's west side, looking across to the temple (owner, 26 Dec: high in the trees over the temple garden; no trees or garden there yet, so on the ground; CHECK ON THE PC)
+                case "lin": return new SpotDef(-21.5f, 0f, -49f, 180f, 0.4f);                // the open plaza in front of the temple, west of the gatehouse, facing the temple (moved 26 Dec: his first spot was inside the temple's lowest tier)
                 case "tzayul": return new SpotDef(5.0f, 0f, -51.2f, 0f, 0.8f);                // practising proclamations at the foot of the temple steps (was inside the stair, 23 Dec check)
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
@@ -3384,6 +3384,7 @@ namespace Aetherweave
             s.hop = 1f;   // he hops, glad to see you (he already faces you)
             s.target = s.root.position;
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
+            nameText.resizeTextMaxSize = 40;
             nameText.text = s.c.ShortName.ToUpperInvariant();
             var es = Vn("vn_emblem_" + s.c.element.ToString().ToLowerInvariant());
             emblemL.sprite = es; emblemR.sprite = es;
@@ -3500,6 +3501,7 @@ namespace Aetherweave
             speakingC = who.c;
             ShowSpeakerFrame(true);
             var c = who.c;
+            nameText.resizeTextMaxSize = 40;
             nameText.text = c.ShortName.ToUpperInvariant();
             var es = Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant());
             emblemL.sprite = es; emblemR.sprite = es;
@@ -3518,6 +3520,7 @@ namespace Aetherweave
             var c = !string.IsNullOrEmpty(heroId) && Game.DB != null ? Game.DB.Character(heroId) : null;
             speakingC = c;
             ShowSpeakerFrame(true);
+            nameText.resizeTextMaxSize = c != null ? 40 : 28;   // "The girl with the broom" is longer than a hero's name (seen in Unity 26 Dec)
             nameText.text = GuestName(heroId, name).ToUpperInvariant();
             var es = c != null ? Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant()) : null;
             emblemL.sprite = es; emblemR.sprite = es;

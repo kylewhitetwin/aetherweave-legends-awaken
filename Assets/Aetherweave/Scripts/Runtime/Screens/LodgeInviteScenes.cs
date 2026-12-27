@@ -1697,7 +1697,7 @@ namespace Aetherweave
                     "1>E:Give it back! Give it back, please, quickly!",
                     "2>~She chews on it, thoughtfully, with her one tooth.",
                     "2>H:Weaver, she's the first person who's ever found a use for it.",
-                    "~By the time the woman takes her back, his stew's cold, and there's dribble all down his sea-green coat.",
+                    "~By the time the woman takes her back, his stew's cold, and there's dribble all down his sea-blue coat.",
                     "H:Nobody in this room has the least idea who I am. I've been handed a baby. I believe that's the best supper of my life.") },
                 { "canoe", Sc("aurelian",
                     "~Aurelian sits in the canoe with one hand resting on the surface of the lake, as though feeling for a pulse.",

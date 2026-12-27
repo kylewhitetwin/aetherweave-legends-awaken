@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **173**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **174**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -97,6 +97,7 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
+- **Checked in Unity (26 Dec, evening, by Claude):** content v173 applied with no errors. Huo (clinic) and Caelum (Festival Steps) stand right. Fixed after it (v174, not yet seen in Unity): Lin's plaza spot was inside the temple's lowest tier, so he and his scenes moved to (-21.5, 0, -49); every outing now opens with the hero in the picture (`OutingYaw`; about 35 opened on an empty view); Nsaku's card still said "Griff"; long speaker names fit the nameplate; the coronation scene isn't listed until it opens (its name is a spoiler); Aurelian's coat is sea-blue in the text, like his art. Still to look at: the other final scenes' spots below, and Lin's art and summon video, which were missing on the owner's PC and were copied there the same evening.
 - **Act 2 must open with the Weaver's return (owner, 26 Dec).** The Weaver is taken at 11-27, and half the wheel vanishes at 11-28. Act 2's prologue is where the Weaver reunites with Tezca, and the player gets the city back after watching it. It must also explain who called the freed heroes back (Vesper, Aurelian, Caelum, Bartholomew, Durgan). When that stage exists, set `DurganFreed` and `BartholomewFreed` (`LodgeInviteScenes.cs`) to it, and close the city between 11-30 and the prologue. Lin's scenes have no lock, so they need the prologue as well.
 - **The city is a hub (owner, 26 Dec):** bond stories and city scenes happen in Tonatitlan, a little apart from the Act 2 campaign (more so than in Act 1). They don't have to match Act 2 stage by stage.
 - **Locks are a little looser (owner, 26 Dec):** Vesper, Aurelian and Caelum's everyday scenes open as soon as you own them. Only scenes that speak of the siege, the chain, Tezca's leaving or a hero who is still locked wait for Act 2.

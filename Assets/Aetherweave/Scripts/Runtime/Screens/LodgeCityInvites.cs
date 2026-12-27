@@ -139,9 +139,9 @@ namespace Aetherweave
             new Outing { id = "aurelian_crown", name = "After the coronation", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
             new Outing { id = "kemmet_final1", name = "The First Hour", place = "The Palace Roof", bondNeeded = 5, dawnOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
             new Outing { id = "kemmet_final2", name = "The First Hour", place = "The Palace Roof", bondNeeded = 5, dawnOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
-            new Outing { id = "lin_dawn", name = "Sword forms with Lin", place = "The Temple Plaza", bondNeeded = 3, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
-            new Outing { id = "lin_final1", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
-            new Outing { id = "lin_final2", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
+            new Outing { id = "lin_dawn", name = "Sword forms with Lin", place = "The Temple Plaza", bondNeeded = 3, dawnOnly = true, you = new Vector3(-19.3f, 0f, -49f), youFace = 270f, him = new Vector3(-21.5f, 0f, -49f), hisFace = 180f },
+            new Outing { id = "lin_final1", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-19.3f, 0f, -49f), youFace = 270f, him = new Vector3(-21.5f, 0f, -49f), hisFace = 180f },
+            new Outing { id = "lin_final2", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-19.3f, 0f, -49f), youFace = 270f, him = new Vector3(-21.5f, 0f, -49f), hisFace = 180f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -282,6 +282,7 @@ namespace Aetherweave
                 case "kesh_final1": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 1);
                 case "kesh_final2": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 2);
                 // owner, 26 Dec: the final scenes of Vesper, Ari, Aurelian and Caelum open after your room; each follows your answer there
+                case "aurelian_crown": return !(Game.DB != null && !string.IsNullOrEmpty(Game.DB.act2EndsAfter) && Game.Save.cleared.Contains(Game.DB.act2EndsAfter));   // its name gives the ending away: not listed until it opens (26 Dec)
                 case "vesper_final1": return !(SceneSeen("vesper", "room") && SceneChoice("vesper", "room") == 1);
                 case "vesper_final2": return !(SceneSeen("vesper", "room") && SceneChoice("vesper", "room") == 2);
                 case "ari_final1": return !(SceneSeen("ari", "room") && SceneChoice("ari", "room") == 1);
@@ -432,6 +433,18 @@ namespace Aetherweave
             if (fader != null) fader.color = new Color(0, 0, 0, to);
         }
 
+        /// <summary>Which way you look when an outing starts: its own direction, turned toward him when he'd be out of the picture
+        /// (seen in Unity 26 Dec: side-by-side scenes opened on an empty view). He then stands about a third in from the edge, with
+        /// the scene's own view beside him. In a canoe the seats already face each other.</summary>
+        static float OutingYaw(Outing o)
+        {
+            if (o.boat) return o.youFace;
+            Vector3 to = o.him - o.you;
+            if (to.x * to.x + to.z * to.z < 0.04f) return o.youFace;
+            float at = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg, off = Mathf.DeltaAngle(at, o.youFace);
+            return Mathf.Abs(off) <= 24f ? o.youFace : at + Mathf.Sign(off) * 24f;
+        }
+
         IEnumerator Go(Standee s, Outing o, HangLine[] lines)
         {
             if (InvitedToday || s == null) yield break;
@@ -444,7 +457,7 @@ namespace Aetherweave
             invitee = s; inviteeHome = s.home; inviteeRadius = s.radius;
             s.home = s.target = o.him; s.radius = 0f;
             s.root.position = o.him;
-            PlacePlayer(o.you + new Vector3(0, 0.05f, 0), o.youFace);
+            PlacePlayer(o.you + new Vector3(0, 0.05f, 0), OutingYaw(o));
             if (o.boat) { InviteBoat(true, o); body.enabled = false; seatedInBoat = true; }
             pitch = o.boat ? 14f : 0f;   // in the canoe, look down a little so the boat shows
             ShowPlace(o.place, "With " + s.c.ShortName);
