@@ -340,6 +340,13 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
 
         static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture); } }
+        /// <summary>TEST MODE (remove before release): which answer a final scene follows, as both versions are listed.</summary>
+        static string TestVersion(string outing)
+        {
+            if (!TestMode.On || outing == null) return "";
+            return outing.EndsWith("_final1") ? " [after answer 1]" : outing.EndsWith("_final2") ? " [after answer 2]" : "";
+        }
+
         static bool InvitedToday { get { return !TestMode.On && PlayerPrefs.HasKey(InviteKey); } }   // TEST MODE (remove before release): no daily invitation limit
 
         Button inviteBtn;
@@ -395,7 +402,7 @@ namespace Aetherweave
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
                     if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
-                    if (OutingHidden(o.id)) continue;   // a follow-up outing a scene's choice hasn't opened yet
+                    if (OutingHidden(o.id) && !TestMode.On) continue;   // a follow-up outing a scene's choice hasn't opened yet (TEST MODE (remove before release): both versions show)
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (" + NeedLabel(need) + ")"
                         : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : o.duskOnly && tod != Tod.Dusk ? "  (at sundown)" : "";
@@ -404,8 +411,8 @@ namespace Aetherweave
                     // Bram's yard: one line depends on his title-bout choice in his room scene (approved 20 Dec)
                     if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
                     string tick = SceneSeen(c.id, o.id) ? "<color=#ffd36a>✓</color>  " : "";   // owner, 25 Dec: outings you've already watched
-                    var b = UI.Button(m, tick + o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                    UI.Size(b, -1, 62); b.interactable = why == "";
+                    var b = UI.Button(m, tick + o.name + TestVersion(o.id) + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    UI.Size(b, -1, 62); b.interactable = why == "" || TestMode.On;   // TEST MODE (remove before release): bond, story and hour don't shut an outing
                 }
             }
             var row = GameRoot.ButtonRow(m);

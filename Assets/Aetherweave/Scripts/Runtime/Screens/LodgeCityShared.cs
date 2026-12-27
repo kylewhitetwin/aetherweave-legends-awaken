@@ -43,13 +43,14 @@ namespace Aetherweave
             {
                 if (!scenes.ContainsKey(o.id)) continue;
                 if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
-                if (OutingHidden(o.id)) continue;
+                if (OutingHidden(o.id) && !TestMode.On) continue;   // TEST MODE (remove before release): both versions of a final scene show
                 string need = StoryNeed(c.id, o.id);
                 string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
                     : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : o.duskOnly && !dusk ? "(at sundown)" : "";
+                if (TestMode.On) why = "";   // TEST MODE (remove before release): bond, story and hour don't shut an outing
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
-                var opt = new InviteOption { outing = o.id, name = o.name, place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };
+                var opt = new InviteOption { outing = o.id, name = o.name + TestVersion(o.id), place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };
                 bool feast = FeastDone;
                 foreach (var l in lines)
                 {
