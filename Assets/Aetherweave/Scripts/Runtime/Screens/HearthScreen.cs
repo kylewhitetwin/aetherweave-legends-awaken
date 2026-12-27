@@ -30,6 +30,7 @@ namespace Aetherweave
         RectTransform strip; readonly List<HearthPlaces.View> views = new List<HearthPlaces.View>(); int at; float slide = 1f, fromX;
         readonly HashSet<HearthPlaces.View> heard = new HashSet<HearthPlaces.View>();
         List<CharacterData> pair; GameObject arrowL, arrowR;
+        Color tone = Color.white;   // a little of the view's light, for the people standing in it
         /// <summary>The view to come back to when the Hearth is drawn again after a scene or a favour (once).</summary>
         [AutoStaticsCleanup] static HearthPlaces.View? back;
         float W, H;
@@ -150,6 +151,9 @@ namespace Aetherweave
 
         // ---------- the pair, and the people who need something ----------
 
+        /// <summary>How tall the tallest may stand: his head stays below the talk bubble.</summary>
+        float Room { get { return H - 372f; } }
+
         static readonly float[] PairX = { 0.36f, 0.68f };
 
         /// <summary>Two heroes face to face, at their true heights. Tapping either opens their scenes together.</summary>
@@ -160,7 +164,7 @@ namespace Aetherweave
                 var c = pair[i]; var other = pair[1 - i];
                 var h = Game.Owned(c.id);
                 int costume = h != null ? h.costume : 0;
-                Figure(view, SideArt.Get(c, false, i == 0) ?? c.FullBody(Emotion.Neutral) ?? c.GetPortrait(costume), W * PairX[i], H * 0.74f * HearthScene.Beside(c, other), Color.white, () => PairMenu(c));
+                Figure(view, SideArt.Get(c, false, i == 0) ?? c.FullBody(Emotion.Neutral) ?? c.GetPortrait(costume), W * PairX[i], Room * HearthScene.Beside(c, other), Color.white, () => PairMenu(c));
             }
             for (int i = 0; i < 2; i++) Nameplate(view, pair[i], W * PairX[i]);
             if (!Together()) return;
@@ -196,7 +200,7 @@ namespace Aetherweave
                 if (hero != null) { s = hero.FullBody(Emotion.Neutral) ?? SideArt.Get(hero, false, i == 0) ?? hero.GetPortrait(0); float cm = HearthScene.Tall(hero); if (cm > 0) tall = cm / 100f; }
                 else { var t = Favours.Look(StoryPlayer.NpcKey(f.asker)); if (t != null) { s = Citizens.Full(t.key); tall = t.height; } }
                 Action ask = () => { if (!done && (player == null || !player.Playing)) FavoursUI.Ask(f, Send, false); };
-                if (s != null) Figure(view, s, x, H * 0.68f * Mathf.Clamp(tall / 1.8f, 0.62f, 1.12f), done ? new Color(0.72f, 0.7f, 0.74f, 1f) : Color.white, ask);
+                if (s != null) Figure(view, s, x, Room * Mathf.Clamp(tall / 1.9f, 0.6f, 1f), done ? new Color(0.72f, 0.7f, 0.74f, 1f) : Color.white, ask);
                 AskerPlate(view, (done ? "<color=#ffd36a>✓</color>  " : "") + Favours.AskerName(f), x, done ? null : "Favour", ask);
             }
         }
@@ -207,7 +211,7 @@ namespace Aetherweave
         void Figure(RectTransform view, Sprite s, float x, float h, Color tint, Action onClick)
         {
             if (s == null) return;
-            var img = UI.Image(view, tint, s, "Figure"); img.preserveAspect = true;
+            var img = UI.Image(view, tint * tone, s, "Figure"); img.preserveAspect = true;
             UI.Place(img.rectTransform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, 112), new Vector2(h * s.rect.width / Mathf.Max(1f, s.rect.height), h));
             UI.Click(img, onClick);
             standing.Add(new Standing { art = img.rectTransform, x = x, phase = x * 0.01f });
@@ -239,14 +243,14 @@ namespace Aetherweave
             bool act2 = Hearth.Act2;
             var now = HearthPlaces.At(DateTime.Now.Hour);
             var catcher = UI.Image(view, new Color(0, 0, 0, 0), UI.White, "Swipe"); catcher.raycastTarget = true; UI.Fill(catcher.rectTransform);
-            Texture2D art = null; Color light;
+            Texture2D art = null; Color light; tone = Color.white;
             foreach (var n in HearthPlaces.ViewArt(act2, v, now, out light)) { art = Resources.Load<Texture2D>("Hearth/bg_" + n); if (art != null) break; }
             if (art != null)
             {
                 var holder = UI.Fill(UI.Node("Backdrop", view));
                 holder.gameObject.AddComponent<RectMask2D>();
                 var raw = UI.Node("Art", holder).gameObject.AddComponent<RawImage>();
-                raw.texture = art; raw.raycastTarget = false; raw.color = light;
+                raw.texture = art; raw.raycastTarget = false; raw.color = light; tone = Color.Lerp(Color.white, light, 0.35f);
                 UI.Fill(raw.rectTransform);
                 var fit = raw.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = art.width / (float)Mathf.Max(1, art.height);
