@@ -453,6 +453,7 @@ namespace Aetherweave
             { "glassfang_viper", EnemyKind.Beast }, { "ahuizotl", EnemyKind.Beast }, { "cragroller", EnemyKind.Heavy },
             { "stone_guardian", EnemyKind.Heavy }, { "weeping_mask", EnemyKind.Flyer },
             { "ev_plume_snatcher", EnemyKind.Beast }, { "ev_plume_king", EnemyKind.Heavy }, { "ev_ehe_big", EnemyKind.Flyer }, { "ev_plumed_storm", EnemyKind.Flyer },
+            { "ev_heart_scarab", EnemyKind.Beast }, { "ev_scarab_swarm", EnemyKind.Heavy }, { "ev_obsidian_owl", EnemyKind.Flyer }, { "ev_hungry_one", EnemyKind.Beast }, { "ev_unweighed", EnemyKind.Caster },
         };
 
         /// <summary>Size on the stage (bosses are 1.45 regardless): small creatures a bit smaller, big ones bigger.</summary>
@@ -461,7 +462,7 @@ namespace Aetherweave
             { "mossling", 0.85f }, { "cinderbat", 0.85f }, { "gloommoth", 0.9f },
             { "thornboar", 1.15f }, { "sungolem", 1.2f }, { "silk_sentinel", 1.2f }, { "stormdrake", 1.2f }, { "ev_golem", 1.25f },
             { "cragroller", 1.2f }, { "stone_guardian", 1.25f }, { "ahuizotl", 1.1f }, { "weeping_mask", 0.85f },
-            { "ev_plume_snatcher", 0.72f },
+            { "ev_plume_snatcher", 0.72f }, { "ev_heart_scarab", 0.72f }, { "ev_scarab_swarm", 1.1f }, { "ev_obsidian_owl", 1.25f },
         };
 
         static string BaseId(EnemyData e) { return e == null ? "" : e.portrait != null && !Kinds.ContainsKey(e.id) && !Sizes.ContainsKey(e.id) ? e.portrait.name : e.id; }
@@ -538,6 +539,7 @@ namespace Aetherweave
             { "ev_shadowtezca", "tezca" }, { "ev_ghostcaptain", "raider_captain" },
             // the festival's, until their own pictures are in
             { "ev_plume_snatcher", "raider_badger" }, { "ev_plume_king", "raider_badger" }, { "ev_ehe_big", "stormdrake" }, { "ev_plumed_storm", "stormdrake" },
+            { "ev_heart_scarab", "reefjaw" }, { "ev_scarab_swarm", "gloommoth" }, { "ev_obsidian_owl", "ev_quetzal" }, { "ev_hungry_one", "raider_boar" }, { "ev_unweighed", "moth_acolyte" },
         };
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Color> BorrowTint = new Dictionary<string, Color>
         {
@@ -545,6 +547,8 @@ namespace Aetherweave
             { "ev_shadowtezca", new Color(0.42f, 0.32f, 0.6f) }, { "ev_ghostcaptain", new Color(0.72f, 0.9f, 1f, 1f) },
             { "ev_plume_snatcher", new Color(1f, 0.8f, 0.55f) }, { "ev_plume_king", new Color(1f, 0.86f, 0.4f) },
             { "ev_ehe_big", new Color(0.6f, 1f, 0.95f) }, { "ev_plumed_storm", new Color(0.62f, 1f, 0.6f) },
+            { "ev_heart_scarab", new Color(0.75f, 0.6f, 0.3f) }, { "ev_scarab_swarm", new Color(0.45f, 0.38f, 0.28f) }, { "ev_obsidian_owl", new Color(0.3f, 0.3f, 0.42f) },
+            { "ev_hungry_one", new Color(0.7f, 0.9f, 0.6f) }, { "ev_unweighed", new Color(0.4f, 0.32f, 0.5f) },
         };
 
         static ChibiSet Borrowed(EnemyData e, out bool mirror, out Color tint)
@@ -1058,6 +1062,19 @@ namespace Aetherweave
                             yield return Wait(0.22f);
                         }
                         else if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), e.text, UI.GoldLight, false);
+                        if (tf != null && e.text == "Gulp!")
+                        {
+                            // swallowed whole: he's gone until it spits him out
+                            tf.fade = 0f; if (tf.shadow != null) tf.shadow.gameObject.SetActive(false);
+                            Banner("Gulp!", new Color32(255, 190, 120, 255)); AudioManager.I.Sfx("debuff");
+                            yield return Wait(0.5f);
+                        }
+                        else if (tf != null && e.text == "Spat out!")
+                        {
+                            tf.fade = 1f; if (tf.shadow != null) tf.shadow.gameObject.SetActive(true);
+                            if (tf.actor != null && !tf.u.dead) tf.actor.Play("hurt");
+                            yield return Wait(0.35f);
+                        }
                         break;
 
                     case BattleEventType.Damage:

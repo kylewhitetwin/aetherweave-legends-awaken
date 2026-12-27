@@ -77,10 +77,8 @@ namespace Aetherweave
                 {
                     if (!x.dead || x.fled || x.enemy == null || x.enemy.trait != MonsterTrait.Snatch) continue;
                     caughtBefore++;   // it was caught once already
-                    x.dead = false; x.hasFeather = false; x.cameAt = round; x.backRow = x.enemy.backRow;
-                    x.hp = Mathf.Max(1f, Mathf.Round(x.maxHp * CalledHp));
-                    x.poisonTurns = x.burnTurns = x.burnStacks = x.paralyzed = x.sealLeft = x.markTurns = 0; x.buffs.Clear();
-                    ev.Add(new BattleEvent { type = BattleEventType.Revive, source = u, target = x, amount = Mathf.RoundToInt(x.hp) });
+                    x.hasFeather = false;
+                    GetUp(u, x, ev);
                 }
                 u.feathers = Mathf.Min(PlumeCount, u.feathers + PlumesBack);
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = u.feathers + " feathers" });

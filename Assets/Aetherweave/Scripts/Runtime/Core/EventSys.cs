@@ -71,7 +71,7 @@ namespace Aetherweave
             Game.Commit();
         }
 
-        /// <summary>Event currency for every Plume Snatcher caught, every win.</summary>
+        /// <summary>Event currency for every Plume Snatcher caught or heart freed, every win.</summary>
         public const int SnatcherReward = 3;
 
         /// <summary>Grants mission rewards after a win and returns lines describing them.</summary>
@@ -83,6 +83,7 @@ namespace Aetherweave
             {
                 int goals = EventGoals.Claim(e, m, EventGoals.Check(m, fight));
                 if (goals > 0 && m.goalReward > 0) lines.Add("<color=#ffc54a>" + goals + (goals == 1 ? " new goal" : " new goals") + "</color>  " + e.currencyName + "s  <b>+" + goals * m.goalReward + "</b>");
+                if (fight.Freed > 0) { int back = fight.Freed * SnatcherReward; s.currency += back; lines.Add((fight.Freed == 1 ? "A heart" : fight.Freed + " hearts") + " freed: " + e.currencyName + "s  <b>+" + back + "</b>"); }
                 if (fight.Caught > 0) { int back = fight.Caught * SnatcherReward; s.currency += back; lines.Add((fight.Caught == 1 ? "A Snatcher" : fight.Caught + " Snatchers") + " caught: " + e.currencyName + "s  <b>+" + back + "</b>"); }
             }
             if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.currencyName + "s  <b>+" + m.currencyReward + "</b>"); }

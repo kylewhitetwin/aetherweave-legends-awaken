@@ -42,6 +42,11 @@ namespace Aetherweave
         /// <summary>The round it joined the fight (a Snatcher runs away some rounds later).</summary>
         public int cameAt;
         public bool hasFeather, fled;
+        /// <summary>The Weighing's enemies (BattleWeighing.cs): a scarab carrying a heart and whose it is; the scarab that has
+        /// this hero's; the owl on the ground; whom the Hungry One has in its cheeks, and its health when it swallowed him.</summary>
+        public bool hasHeart, landed, swallowed;
+        public BattleUnit heartOf, heartTaken, swallowing;
+        public float swallowHp;
         /// <summary>He lost his last turn to a stun, so he can't be stunned again until he has had one.</summary>
         public bool stunRest;
         /// <summary>Round-based enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
@@ -486,7 +491,8 @@ namespace Aetherweave
 
         public List<BattleEvent> NextWave()
         {
-            caughtBefore += CaughtHere();
+            caughtBefore += CaughtHere(); freedBefore += FreedHere();
+            foreach (var h in heroes) { h.swallowed = false; h.heartTaken = null; }
             wave++;
             waveStartRound = round;
             enemies.Clear();
@@ -507,6 +513,8 @@ namespace Aetherweave
                     cameAt = round, feathers = e.trait == MonsterTrait.Plumage ? PlumeCount : 0
                 });
             }
+            // the Unweighed's own scarabs come carrying hearts
+            if (enemies.Exists(x => x.enemy.trait == MonsterTrait.Hoard)) foreach (var x in enemies) if (x.enemy.trait == MonsterTrait.StealHeart) x.hasHeart = true;
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
         }
 
@@ -542,7 +550,7 @@ namespace Aetherweave
             current.defending = false; // a guard lasts until the defender's next turn
             current.counter = false; current.counterAll = false;
             if (current.regrowth.Count > 0) TickRegrowth(current, turnStart);
-            if (Stunned(current, turnStart)) { EndTurn(current); return Next(); }   // a sneeze cost him the turn
+            if (Swallowed(current, turnStart) || Stunned(current, turnStart)) { EndTurn(current); return Next(); }   // a sneeze cost him the turn
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -643,6 +651,7 @@ namespace Aetherweave
 
         public List<BattleEvent> HeroAct(BattleUnit u, ActionKind kind, BattleUnit target)
         {
+            spreading = u != null && (!SingleTarget(u, kind) || RowOf(u, kind) == RowAttack.Sweep);
             var ev = new List<BattleEvent>();
             if (target == null || target.dead || (SingleTarget(u, kind) && !CanTarget(u, kind, target))) target = DefaultTarget(u, kind);
             var c = u.hero;
@@ -1114,6 +1123,7 @@ namespace Aetherweave
 
         public List<BattleEvent> EnemyAct(BattleUnit u)
         {
+            spreading = false;
             var ev = new List<BattleEvent>();
             ev.AddRange(pending); pending.Clear();
             BossFury(u, ev);
@@ -1175,7 +1185,7 @@ namespace Aetherweave
             if (u.isBoss && e.ultSeal && !u.ultSealUsed && !quiet && u.HpRatio <= 0.5f)
             {
                 BattleUnit most = null;
-                foreach (var h in hs) if (!h.possum && (most == null || h.energy > most.energy)) most = h;   // a possum Lanu is left alone
+                foreach (var h in hs) if (!Away(h) && (most == null || h.energy > most.energy)) most = h;   // a possum Lanu is left alone
                 if (most != null && (Resisted(u, most, ev) || Warded(u, most, ev))) u.ultSealUsed = true;
                 else if (most != null)
                 {
@@ -1190,7 +1200,8 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
                 AddShield(u, u, u.maxHp * e.traitPower, ev, null);
             }
-            if (!quiet && FestivalTurn(u, ev)) return ev;
+            if (!quiet && (FestivalTurn(u, ev) || WeighingTurn(u, hs, ev))) return ev;
+            if (e.trait == MonsterTrait.Swallow && u.swallowing != null) { Hit(u, PickTarget(hs), 0.6f, ev, e.effect); return ev; }   // hard to bite with a full mouth
             if (!quiet && u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
             {
                 BossSpecial(u, hs, ev);
@@ -1209,7 +1220,7 @@ namespace Aetherweave
             }
             if (!quiet && e.trait == MonsterTrait.Rockslide && rng.NextDouble() < e.traitChance)
             {
-                var row = FrontRow(heroes).FindAll(h => !h.possum);
+                var row = FrontRow(heroes).FindAll(h => !Away(h));
                 if (row.Count > 1)
                 {
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Rockslide" });
@@ -1222,7 +1233,7 @@ namespace Aetherweave
             bool pull = false;
             if (!quiet && e.trait == MonsterTrait.Undertow && t != null && t.taunt <= 0 && rng.NextDouble() < e.traitChance)
             {
-                var back = BackRow(heroes).FindAll(h => !h.possum);
+                var back = BackRow(heroes).FindAll(h => !Away(h));
                 if (back.Count > 0) { t = back[rng.Next(back.Count)]; pull = true; ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Undertow" }); }
             }
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
@@ -1234,7 +1245,7 @@ namespace Aetherweave
                 var hs2 = Alive(heroes);
                 if (hs2.Count > 0)
                 {
-                    var t2 = (t.dead || t.possum) ? PickTarget(hs2) : t;   // a possum Lanu is left alone
+                    var t2 = (t.dead || Away(t)) ? PickTarget(hs2) : t;   // a possum Lanu is left alone
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Twin Strike" });
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     dealt = Hit(u, t2, e.traitPower, ev, e.effect);
@@ -1269,12 +1280,12 @@ namespace Aetherweave
             if (marksman)
             {
                 BattleUnit m = null;
-                foreach (var h in hs) if (!h.possum && (m == null || h.HpRatio < m.HpRatio || (h.HpRatio == m.HpRatio && h.hp < m.hp))) m = h;
+                foreach (var h in hs) if (!Away(h) && (m == null || h.HpRatio < m.HpRatio || (h.HpRatio == m.HpRatio && h.hp < m.hp))) m = h;
                 if (m != null) return m;
             }
             // rows: the front row is picked most of the time, the back row the rest (all of it once one row has fallen)
-            var front = FrontRow(heroes).FindAll(h => !h.possum);
-            var back = BackRow(heroes).FindAll(h => !h.possum);
+            var front = FrontRow(heroes).FindAll(h => !Away(h));
+            var back = BackRow(heroes).FindAll(h => !Away(h));
             if (front.Count + back.Count == 0) { front = FrontRow(heroes); back = BackRow(heroes); }   // only the one playing dead is left
             if (back.Count > 0 && front.Count > 0) hs = rng.NextDouble() < cfg.frontRowTargetChance ? front : back;
             else hs = front.Count > 0 ? front : back;
@@ -1296,6 +1307,7 @@ namespace Aetherweave
             if (t == null || t.dead) return;
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Snatch) Snatch(u, t, ev);
+            if (e.trait == MonsterTrait.StealHeart && t.isHero) StealHeart(u, t, ev);
             if (e.trait == MonsterTrait.Sneeze && rng.NextDouble() < e.traitChance) Stun(u, t, ev);
             if (e.trait == MonsterTrait.Snare && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.SPD, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Weaken && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.ATK, -e.traitPower, ev);
@@ -1312,7 +1324,7 @@ namespace Aetherweave
             // a hero boss's special keeps its ultimate's row habit: a Sweep only reaches the front row, a Snipe the back row
             var bossRow = e.bossHero != null ? e.bossHero.ultRow : RowAttack.None;
             // a hero playing possum is left alone while anyone else stands, by single and area attacks alike (owner, 23 Dec)
-            System.Func<List<BattleUnit>, List<BattleUnit>> up = l => { var np = l.FindAll(h => !h.possum); return np.Count > 0 ? np : l; };
+            System.Func<List<BattleUnit>, List<BattleUnit>> up = l => { var np = l.FindAll(h => !Away(h)); return np.Count > 0 ? np : l; };
             hs = up(hs);
             if (bossRow == RowAttack.Sweep) hs = up(FrontRow(heroes));
             else if (bossRow == RowAttack.Snipe && BackRow(heroes).Count > 0) hs = up(BackRow(heroes));
@@ -1486,6 +1498,7 @@ namespace Aetherweave
             float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
             if (t.feathers > 0 && a.isHero && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
+            d *= WeighingDamage(a, t);
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -1513,6 +1526,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Enraged" });
                 ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
             }
+            WeighingAfterHit(t, ev);
             if (!t.dead) MsAfterHit(a, t, hpBefore, ev);
             if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance * Pure(a) + a.statusChance) Poison(a, t, ev);
             if (!t.dead && Sub(a, Personality.Brooding) && t.poisonTurns <= 0 && rng.NextDouble() < cfg.subBroodingPoison + a.statusChance) Poison(a, t, ev);
@@ -1558,6 +1572,7 @@ namespace Aetherweave
         void Heal(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
             if (t.dead) return;
+            if (Heartless(t)) amount *= HeartlessHealing;
             if (t.Burning) amount *= 1f - cfg.burnHealCut;   // burning: healing (Drain too) is cut
             if (src != null && src.healFocus == t) amount *= 1.5f;   // Elden's Second Reading
             amount *= MsHealMul(src, t) * (t.isHero ? cfg.heroHealing : cfg.enemyHealing);

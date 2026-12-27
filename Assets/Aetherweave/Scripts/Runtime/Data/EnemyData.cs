@@ -79,6 +79,11 @@ namespace Aetherweave
                 case MonsterTrait.Vengeance: return "Vengeance: when it falls, the enemies still standing deal " + p + "% more damage.";
                 case MonsterTrait.Snatch: return "Snatch: its first hit steals a feather and " + p + " energy, then it hides behind its friends. After " + BattleEngine.SnatchRounds + " rounds it runs away.";
                 case MonsterTrait.Plumage: return "Plumage: each of his " + BattleEngine.PlumeCount + " feathers softens hits by " + p + "%, and every hit knocks one off. When he is badly hurt, he whistles for the Snatchers.";
+                case MonsterTrait.StealHeart: return "Heart Thief: its hit steals a heart. That hero is healed half as much until you beat it.";
+                case MonsterTrait.Scatter: return "Scatter: attacks on one target do " + p + "% less to it. Attacks that hit several do " + p + "% more.";
+                case MonsterTrait.Gale: return "Wind of Knives: strips your team's shields and boosts and cuts everyone for " + p + "% power. Every third turn it has to land, and takes " + Mathf.RoundToInt(BattleEngine.LandedDamage * 100) + "% more damage.";
+                case MonsterTrait.Swallow: return "Gulp: every third turn it swallows a hero whole. He's back after his turn, or as soon as you've hurt it enough.";
+                case MonsterTrait.Hoard: return "Stolen Hearts: he deals " + p + "% more damage for each scarab of his that carries a heart. When he is badly hurt, the fallen ones get up again.";
                 case MonsterTrait.Sneeze: return "Sneeze: " + c + "% chance per hit to stun the target for a turn.";
             }
             return "No trait.";

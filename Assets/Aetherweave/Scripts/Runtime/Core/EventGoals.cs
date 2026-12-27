@@ -11,13 +11,14 @@ namespace Aetherweave
     ///   without:Healer    nobody of that class in the team            heroes:4         that many heroes or fewer
     ///   elements:3        that many different elements in the team
     ///   catch:2           beat that many Plume Snatchers              catch:all        none gets away
+    ///   free:2            free that many stolen hearts
     ///   skills:3          use that many Skills                        ults:2           that many Ultimates in one round
     ///   rounds:10         win within that many rounds                 health:50        everyone ends above that % of health
     /// </summary>
     public static class EventGoals
     {
         public const int Count = 3;
-        public static readonly string[] Kinds = { "element", "hero", "without", "heroes", "elements", "catch", "skills", "ults", "rounds", "health" };
+        public static readonly string[] Kinds = { "element", "hero", "without", "heroes", "elements", "catch", "free", "skills", "ults", "rounds", "health" };
 
         static bool Split(string goal, out string kind, out string arg, out int n)
         {
@@ -48,7 +49,7 @@ namespace Aetherweave
                 case "heroes": return n >= 1 && n <= 4 ? null : "heroes needs 1 to 4";
                 case "elements": return n >= 2 && n <= 5 ? null : "elements needs 2 to 5";
                 case "health": return n > 0 && n < 100 ? null : "health needs 1 to 99";
-                case "skills": case "ults": case "rounds": return n > 0 ? null : k + " needs a number";
+                case "skills": case "ults": case "rounds": case "free": return n > 0 ? null : k + " needs a number";
             }
             return "\"" + k + "\" isn't a kind of goal";
         }
@@ -72,6 +73,7 @@ namespace Aetherweave
                 case "heroes": return n == 1 ? "Bring one hero" : "Bring " + Num(n) + " heroes or fewer";
                 case "elements": return "Bring " + Num(n) + " different elements";
                 case "catch": return a == "all" ? "Let no Snatcher get away" : n == 1 ? "Catch a Snatcher" : "Catch " + Num(n) + " Snatchers";
+                case "free": return n == 1 ? "Free a heart" : "Free " + Num(n) + " hearts";
                 case "skills": return n == 1 ? "Use a Skill" : "Use " + Num(n) + " Skills";
                 case "ults": return Capital(Num(n)) + (n == 1 ? " Ultimate" : " Ultimates in one round");
                 case "rounds": return "Win within " + n + " rounds";
@@ -119,6 +121,7 @@ namespace Aetherweave
             switch (k)
             {
                 case "catch": return a == "all" ? b.Escaped == 0 && b.Caught > 0 : b.Caught >= n;
+                case "free": return b.Freed >= n;
                 case "skills": return b.SkillsUsed >= n;
                 case "ults": return b.BestUltRound >= n;
                 case "rounds": return b.round <= n;

@@ -163,6 +163,11 @@ namespace Aetherweave
                 case MonsterTrait.Vengeance: return "The others hit harder once it falls. Leave it for last.";
                 case MonsterTrait.Snatch: return "Steals a feather and hides, then runs away. Catch it early.";
                 case MonsterTrait.Plumage: return "His feathers soften hits, and every hit knocks one off.";
+                case MonsterTrait.StealHeart: return "Steals a heart: that hero is healed half as much until you beat it.";
+                case MonsterTrait.Scatter: return "Use attacks that hit several. One target at a time hardly works.";
+                case MonsterTrait.Gale: return "Its wind strips shields and boosts. Hit it hard when it lands.";
+                case MonsterTrait.Swallow: return "Swallows a hero for a turn. Hurt it and it spits him out sooner.";
+                case MonsterTrait.Hoard: return "Stronger for every stolen heart. Beat the scarabs that carry them.";
                 case MonsterTrait.Sneeze: return "His sneeze can stun you for a turn.";
                 default: return "";
             }
