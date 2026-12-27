@@ -153,7 +153,7 @@ stage("11-4", "Kanek's Chart", 88, 1.0, [],
 stage("11-5", "The Timber Yard", 89, 1.65, [[IS, IS], [IS, HD, HD]],
       ("The Timber Yard", "night", [
           ("N", "Night. Two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Mateo, Reyn, Xico and Pizo. Ahead, through the reeds, the glow of the boat yard: stacks of cut timber, the ribs of half-built boats on the sand, lamps, soldiers."),
-          ("S", "reyn", "serious", "Twelve. Two hounds by the far stack. They change the watch at the third bell."),
+          ("S", "reyn", "serious", "Twelve. Two hounds by the far stack. They change the watch at the third drum."),
           ("S", "tezca_prince", "determined", "Then this is the plan. Pizo goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Mateo take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once."),
           ("S", "xico", None, "And you?"),
           ("S", "tezca_prince", None, "I'm with the Weaver. Somebody has to fight the twelve."),
