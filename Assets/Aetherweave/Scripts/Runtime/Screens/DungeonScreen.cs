@@ -74,9 +74,9 @@ namespace Aetherweave
             UI.Size(t, -1, 260);
             var th = UI.Text(body, "Team for this run", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(th, -1, 44);
             Widgets.MiniTeam(body, Rebuild);
-            var row = Widgets.Row(body, 76, 16);
-            var b = UI.Button(row, "Begin the descent", () => { if (DungeonSys.Start()) { AudioManager.I.Sfx("buff"); DungeonSys.Fight(); } }, BtnStyle.Gold, 28);
-            UI.Size(b, 400, 70);
+            var row = Widgets.Row(body, 104, 16);
+            var b = UI.Button(row, "Begin the descent", () => { if (DungeonSys.Start()) { AudioManager.I.Sfx("buff"); DungeonSys.Fight(); } }, BtnStyle.Gold, 32);
+            UI.Size(b, 460, 104);
             b.interactable = Game.Team().Count > 0;
         }
 
@@ -140,21 +140,21 @@ namespace Aetherweave
                     UI.Fill(rt.rectTransform, 24, 8, 16, 8);
                 }
                 var nt = UI.Text(body, "The dungeon reshapes itself at midnight.", 22, UI.Mute); UI.Size(nt, -1, 34);
-                var frow = Widgets.Row(body, 76, 16);
-                if (r != null) UI.Size(UI.Button(frow, "Equip it on a hero", () => GameRoot.I.Navigate(ScreenId.Heroes), BtnStyle.Dark, 24), 300, 66);
+                var frow = Widgets.Row(body, 104, 16);
+                if (r != null) UI.Size(UI.Button(frow, "Equip it on a hero", () => GameRoot.I.Navigate(ScreenId.Heroes), BtnStyle.Dark, 28), 380, 104);
                 return;
             }
             var odds = UI.Text(body, "If the run ended now: " + (st.cleared == 0 ? "no relic" : OddsShort(d, st.cleared) + " relic") + ".", 22, UI.Mute); UI.Size(odds, -1, 34);
-            var row = Widgets.Row(body, 76, 16);
+            var row = Widgets.Row(body, 104, 16);
             if (st.offer.Count > 0)
-                UI.Size(UI.Button(row, "Choose a blessing", () => ShowBlessings(false), BtnStyle.Gold, 28), 360, 70);
+                UI.Size(UI.Button(row, "Choose a blessing", () => ShowBlessings(false), BtnStyle.Gold, 30), 420, 104);
             else
             {
-                var b = UI.Button(row, "Fight floor " + (st.cleared + 1), DungeonSys.Fight, BtnStyle.Gold, 28);
-                UI.Size(b, 340, 70);
+                var b = UI.Button(row, "Fight floor " + (st.cleared + 1), DungeonSys.Fight, BtnStyle.Gold, 30);
+                UI.Size(b, 380, 104);
                 b.interactable = DungeonSys.Alive > 0;
             }
-            UI.Size(UI.Button(row, "End run", () => GameRoot.I.Confirm("End today's run?", "You keep the relic for " + st.cleared + " cleared floor" + (st.cleared == 1 ? "" : "s") + ". You can't start again until tomorrow.", "End run", () => { DungeonSys.Finish(); ShowResult(); }), BtnStyle.Dark, 24), 220, 70);
+            UI.Size(UI.Button(row, "End run", () => GameRoot.I.Confirm("End today's run?", "You keep the relic for " + st.cleared + " cleared floor" + (st.cleared == 1 ? "" : "s") + ". You can't start again until tomorrow.", "End run", () => { DungeonSys.Finish(); ShowResult(); }), BtnStyle.Dark, 28), 240, 104);
         }
 
         /// <summary>The pick-one-of-three blessing modal. After a battle it leads on to the next floor.</summary>
@@ -167,7 +167,7 @@ namespace Aetherweave
             var t = GameRoot.ModalTitle(m, "Floor " + st.cleared + " cleared");
             if (fromBattle) t.fontSize = 58;
             GameRoot.ModalText(m, "Choose a blessing for the rest of the run.  Heroes standing: " + DungeonSys.Alive + " / " + st.team.Count, 24, UI.Mute);
-            var row = UI.Node("Choices", m); UI.Size(row, -1, 330);
+            var row = UI.Node("Choices", m); UI.Size(row, -1, 380);
             UI.HLayout(row, 20);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
             foreach (var b in st.offer)
@@ -175,7 +175,7 @@ namespace Aetherweave
                 int pick = b;
                 var parts = DungeonSys.Describe((Blessing)b).Split('|');
                 var card = UI.Image(row, new Color32(22, 34, 26, 255), UI.Rounded, "Blessing");
-                UI.Size(card, 360, 320);
+                UI.Size(card, 380, 376);
                 UI.Outline(card, d.accent, 3);
                 var glow = UI.Image(card.transform, d.accent * new Color(1, 1, 1, 0.3f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -80), new Vector2(240, 160));
@@ -191,8 +191,8 @@ namespace Aetherweave
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.CloseAllModals();
                     if (fromBattle) NextPrompt(); else GameRoot.I.RefreshScreen();
-                }, BtnStyle.Gold, 24);
-                UI.Place(bb.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(220, 56));
+                }, BtnStyle.Gold, 30);
+                UI.Place(bb.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(300, 100));
             }
         }
 

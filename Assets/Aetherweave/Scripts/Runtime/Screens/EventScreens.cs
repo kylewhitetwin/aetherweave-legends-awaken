@@ -16,7 +16,7 @@ namespace Aetherweave
     {
         /// <summary>The event shown large, by id (the last one looked at).</summary>
         [AutoStaticsCleanup] static string shown;
-        const float Gap = 18f, RowH = 236f, HeadH = 46f, SideW = 540f;
+        const float Gap = 18f, RowH = 252f, HeadH = 46f, SideW = 540f;
 
         /// <summary>The events on the tab: running ones that are open first (limited ones before story events), then those still waiting for a stage.</summary>
         public static List<EventData> Listed()
@@ -31,10 +31,11 @@ namespace Aetherweave
 
         public override void Build()
         {
-            var page = UI.Fill(UI.Node("Page", root), 36, 8 + GameRoot.PillClear, 36, 22);
+            var page = UI.Fill(UI.Node("Page", root), 36, 20, 36, 22);
             var events = Listed();
+            const float under = 88f;   // the column on the right starts below the currencies; the large card stands beside them, full height
             var row = UI.Node("Events", page);
-            UI.Fill(row, 0, 0, 0, RowH + HeadH + Gap);
+            UI.Fill(row, 0, events.Count > 1 ? 0 : under, 0, RowH + HeadH + Gap);
             if (events.Count == 0)
             {
                 var none = UI.Panel(row, new Color32(25, 20, 17, 235));
@@ -52,7 +53,7 @@ namespace Aetherweave
                 {
                     var col = UI.Node("Others", row);
                     col.anchorMin = new Vector2(1, 0); col.anchorMax = Vector2.one; col.pivot = new Vector2(1, 0.5f);
-                    col.sizeDelta = new Vector2(SideW, 0); col.anchoredPosition = Vector2.zero;
+                    col.offsetMin = new Vector2(-SideW, 0); col.offsetMax = new Vector2(0, -under);
                     var list = UI.Scroll(col, 14, 0);
                     foreach (var e in events) if (e != main) SmallCard(list, e);
                 }
@@ -126,10 +127,10 @@ namespace Aetherweave
             if (open)
             {
                 UI.Size(UI.Text(col, Progress(e), 23, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 36);
-                var btns = Widgets.Row(col, 68, 14);
-                UI.Size(UI.Button(btns, "Enter", () => Enter(e, 0), BtnStyle.Gold, 30), 240, 68);
-                if (e.HasStore) UI.Size(UI.Button(btns, "Store", () => Enter(e, 1), BtnStyle.Dark, 26), 180, 68);
-                if (BannerFor(e)) UI.Size(UI.Button(btns, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Dark, 26), 190, 68);
+                var btns = Widgets.Row(col, 100, 14);
+                UI.Size(UI.Button(btns, "Enter", () => Enter(e, 0), BtnStyle.Gold, 34), 270, 100);
+                if (e.HasStore) UI.Size(UI.Button(btns, "Store", () => Enter(e, 1), BtnStyle.Dark, 30), 210, 100);
+                if (BannerFor(e)) UI.Size(UI.Button(btns, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Dark, 30), 240, 100);
                 UI.Click(card, () => Enter(e, 0));
             }
             else
@@ -174,14 +175,14 @@ namespace Aetherweave
             var t = UI.Text(card.transform, name, 34, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3);
             UI.Fill(t.rectTransform, 24, 16, 20, 170);
-            UI.Fill(UI.Text(card.transform, line, 21, UI.Parchment, TextAnchor.UpperLeft).rectTransform, 24, 66, 20, 92);
-            UI.Fill(UI.Text(card.transform, status, 24, UI.Ink, TextAnchor.LowerLeft, false, FontStyle.Bold).rectTransform, 24, 150, 200, 36);
+            UI.Fill(UI.Text(card.transform, line, 21, UI.Parchment, TextAnchor.UpperLeft).rectTransform, 24, 66, 20, 122);
+            UI.Fill(UI.Text(card.transform, status, 24, UI.Ink, TextAnchor.LowerLeft, false, FontStyle.Bold).rectTransform, 24, 160, 236, 40);
             var holder = UI.Node("Bar", card.transform);
             holder.anchorMin = Vector2.zero; holder.anchorMax = new Vector2(1, 0); holder.pivot = Vector2.zero;
-            holder.offsetMin = new Vector2(24, 18); holder.offsetMax = new Vector2(-212, 28);
+            holder.offsetMin = new Vector2(24, 18); holder.offsetMax = new Vector2(-236, 28);
             UI.Fill(Widgets.Bar(holder, share, accent, 10).transform.parent.GetComponent<RectTransform>());
-            var b = UI.Button(card.transform, button, () => go(), BtnStyle.Gold, 26);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-18, 16), new Vector2(176, 64));
+            var b = UI.Button(card.transform, button, () => go(), BtnStyle.Gold, 30);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-18, 16), new Vector2(204, 100));
             UI.Click(card, () => go());
         }
 
@@ -226,19 +227,19 @@ namespace Aetherweave
             UI.Fill(dim.rectTransform);
             BuildHeader();
             var tabsRow = UI.Node("Tabs", root);
-            UI.Place(tabsRow, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -188), new Vector2(1000, 62));
+            UI.Place(tabsRow, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -126), new Vector2(1000, 100));
             UI.HLayout(tabsRow, 12);
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
                 if (!HasTab(i)) continue;
-                var b = UI.Button(tabsRow, Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 26);
-                UI.Size(b, 300, 62);
-                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 46);
+                var b = UI.Button(tabsRow, Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 30);
+                UI.Size(b, 280, 100);
+                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 58);
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
-            area.offsetMin = new Vector2(30, 20); area.offsetMax = new Vector2(-30, -264);
+            area.offsetMin = new Vector2(30, 20); area.offsetMax = new Vector2(-30, -238);
             if (tab == 0) StoryTab(area);
             else if (tab == 1) StoreTab(area);
             else MiniGameTab(area);
@@ -251,14 +252,15 @@ namespace Aetherweave
             head.offsetMin = new Vector2(30, -250); head.offsetMax = new Vector2(-30, -14);
             var t = UI.Text(head, e.displayName, 58, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3);
-            UI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(1100, 72));
+            UI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(236, 0), new Vector2(GameRoot.Room(60 + 236 + 580), 66));
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 32; t.resizeTextMaxSize = 58; t.verticalOverflow = VerticalWrapMode.Truncate;
             var st = UI.Text(head, e.subtitle + (e.DaysLeft >= 0 ? "   ·   Ends in " + e.DaysLeft + " days" : ""), 26, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
-            UI.Place(st.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -76), new Vector2(1100, 36));
-            var back = UI.Button(head, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Ghost, 22);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(-10, -112), new Vector2(160, 46));
+            UI.Place(st.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(236, -66), new Vector2(GameRoot.Room(60 + 236 + 580), 36));
+            var back = UI.Button(head, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 28);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(214, 100));
             var chip = UI.Image(head, new Color(0, 0, 0, 0.55f), UI.Pill, "Currency");
             UI.Outline(chip, UI.Gold, 2);
-            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -GameRoot.PillClear), new Vector2(420, 84));
+            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -112), new Vector2(430, 100));
             var ic = UI.Image(chip.transform, Color.white, e.currencyIcon, "Icon");
             ic.preserveAspect = true;
             UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(70, 70));
@@ -287,26 +289,32 @@ namespace Aetherweave
             right.offsetMin = new Vector2(480, 0); right.offsetMax = Vector2.zero;
             var content = UI.Scroll(right, 12, 6);
             // owner, 21 Dec: the patolli board, moved here from the Campaign as the event's map (beta)
-            var mapRow = Widgets.Row(content, 76, 18);
-            if (e.HasFights) UI.Size(UI.Button(mapRow, "Event map", () => GameRoot.I.Navigate(ScreenId.CampaignBoard3D, e), BtnStyle.Gold, 26), 360, 70);
+            var mapRow = Widgets.Row(content, 100, 18);
+            if (e.HasFights) UI.Size(UI.Button(mapRow, "Event map", () => GameRoot.I.Navigate(ScreenId.CampaignBoard3D, e), BtnStyle.Gold, 30), 330, 100);
             int allGoals, goals = EventGoals.Done(e, out allGoals);
-            if (allGoals > 0) UI.Size(UI.Text(mapRow, "Goals  <b>" + goals + " / " + allGoals + "</b>   ·   each one pays " + e.currencyName + "s once", 26, UI.GoldLight, TextAnchor.MiddleLeft), 760, 70);
+            if (allGoals > 0) UI.Size(UI.Text(mapRow, "Goals  <b>" + goals + " / " + allGoals + "</b>   ·   each one pays " + e.currencyName + "s once", 26, UI.GoldLight, TextAnchor.MiddleLeft), Mathf.Min(760f, GameRoot.Room(480 + 60 + 24 + 350)), 80);
             var normal = new List<EventMission>();
             var trials = new List<EventMission>();
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);
             var hd = UI.Text(content, e.HasFights ? "Story missions  ·  battles give " + e.currencyName + "s every time you win" : "The story  ·  no stamina needed", 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(hd, -1, 34);
-            var grid = Widgets.GridCols(content, new Vector2(262, 200), normal.Count, Widgets.Across(262, 10, 480 + 60 + 24), 10);
+            int across = Widgets.Across(272, 12, Beside);
+            var grid = Widgets.GridCols(content, new Vector2(Share(across), 216), normal.Count, across, 12);
             int battleNo = 0;
             for (int i = 0; i < normal.Count; i++) { if (normal[i].kind == EventMissionKind.Battle) battleNo++; MissionCard(grid, normal[i], battleNo); }
             if (trials.Count > 0)
             {
                 var th = UI.Text(content, "Trials  ·  hard bosses with one-time summon rewards", 24, new Color32(255, 150, 130, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Size(th, -1, 40);
-                var tg = Widgets.GridCols(content, new Vector2(446, 230), trials.Count, Widgets.Across(446, 10, 480 + 60 + 24), 10);
+                int wide = Widgets.Across(446, 12, Beside);
+                var tg = Widgets.GridCols(content, new Vector2(Share(wide), 240), trials.Count, wide, 12);
                 foreach (var m in trials) TrialCard(tg, m);
             }
         }
+
+        const float Beside = 480 + 60 + 24;   // the hero's column, the page's margins and the list's own
+        /// <summary>The width of one of n cards that fill the list's line.</summary>
+        static float Share(int n) { return Mathf.Floor((GameRoot.Room(Beside) - (n - 1) * 12f) / n); }
 
         /// <summary>What the featured hero says beside the missions, by how far the player is (EventData.talk).</summary>
         static string Talk(EventData e)
@@ -351,17 +359,17 @@ namespace Aetherweave
             UI.Fill(nm.rectTransform, 16, 40, 16, 70);
             string reward = story ? "Cutscene · no stamina" : "+" + m.currencyReward + " " + e.currencyName + "s";
             var rw = UI.Text(card.transform, reward, 19, story ? UI.Pink : UI.GoldLight, TextAnchor.LowerLeft);
-            UI.Fill(rw.rectTransform, 16, 120, 16, 44);
+            UI.Fill(rw.rectTransform, 16, 120, 16, 56);
             if (!story)
             {
                 var cost = UI.Image(card.transform, new Color(0, 0, 0, 0.5f), UI.Pill, "Cost");
-                UI.Place(cost.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(14, 10), new Vector2(120, 32));
+                UI.Place(cost.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(14, 10), new Vector2(150, 40));
                 var cd = UI.Image(cost.transform, UI.StaminaIcon != null ? Color.white : (Color)new Color32(127, 224, 122, 255), UI.StaminaIcon != null ? UI.StaminaIcon : UI.Diamond, "Icon");
                 cd.preserveAspect = true;
-                UI.Place(cd.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(24, 24));
+                UI.Place(cd.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(30, 30));
                 var ctx = UI.Text(cost.transform, m.staminaCost + " stamina", 17, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(ctx.rectTransform, 32, 0, 6, 0);
-                if (open) GoalStars(card.transform, e, m, new Vector2(1, 0), new Vector2(-12, 10), 32);
+                UI.Fill(ctx.rectTransform, 40, 0, 6, 0);
+                if (open) GoalStars(card.transform, e, m, new Vector2(1, 0), new Vector2(-12, 12), 36);
             }
             if (!open)
             {
@@ -463,11 +471,10 @@ namespace Aetherweave
             if (offers.Count > 0) CampaignScreen.LoanRow(md, m.stage, offers, again);
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + (m.stage != null ? StageRules.TeamPower(m.stage) : Game.TeamPower()).ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
-            if (EventSys.CanSkip(e, m)) SkipRow(e, md, m, rebuild);
             var r = GameRoot.ButtonRow(md);
-            UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);
-            UI.Size(UI.Button(r, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 66);
-            UI.Size(UI.Button(r, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 180, 66);
+            UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m), BtnStyle.Gold, 30), 280, 100);
+            if (EventSys.CanSkip(e, m)) UI.Size(UI.Button(r, "Skip…", () => SkipWindow(e, m, rebuild), BtnStyle.Dark, 30), 220, 100);
+            UI.Size(UI.Button(r, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark, 30), 220, 100);
         }
 
         /// <summary>The fight's three goals: reached ones lit, and whether the team in use fits a goal about who comes.</summary>
@@ -490,32 +497,31 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>Skip controls for a cleared mission: choose a count, then take the rewards without a battle.</summary>
-        static void SkipRow(EventData e, RectTransform md, EventMission m, Action rebuild)
+        /// <summary>Skipping a cleared mission: how many times, then its rewards without a battle. A window of its own (27 Dec), so
+        /// its buttons can be thumb-sized.</summary>
+        static void SkipWindow(EventData e, EventMission m, Action rebuild)
         {
-            int max = EventSys.MaxSkips(m);
-            int count = Mathf.Clamp(1, 1, Mathf.Max(1, max));
-            var panel = UI.Image(md, new Color(0, 0, 0, 0.35f), UI.Rounded, "Skip");
-            UI.Size(panel, -1, 96);
-            var row = UI.Node("Row", panel.transform);
-            UI.Fill(row, 20, 0, 20, 0);
-            UI.HLayout(row, 12, 0, TextAnchor.MiddleCenter);
-            var label = UI.Text(row, "Skip", 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(label, 70, 60);
+            int max = EventSys.MaxSkips(m), count = 1;
+            var md = GameRoot.I.Modal(900);
+            GameRoot.ModalTitle(md, "Skip fights");
+            var label = GameRoot.ModalText(md, " ", 28);
+            var row = Widgets.Row(md, 110, 16);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
             Button go = null;
             Text countText = null;
             Action refresh = () =>
             {
                 countText.text = "×" + count;
-                go.GetComponentsInChildren<Text>(true)[0].text = "Skip ×" + count + "  (" + (EventSys.Cost(m) * count) + " stamina)";
+                label.text = max <= 0 ? "<color=#ff9a8a>Not enough stamina to skip.</color>" : "Costs <b>" + (EventSys.Cost(m) * count) + "</b> stamina   ·   you have " + Account.Stamina;
                 go.interactable = max > 0 && count <= max;
             };
-            UI.Size(UI.Button(row, "−", () => { count = Mathf.Max(1, count - 1); refresh(); }, BtnStyle.Dark, 30), 60, 60);
-            countText = UI.Text(row, "", 28, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            UI.Size(countText, 70, 60);
-            UI.Size(UI.Button(row, "+", () => { count = Mathf.Min(Mathf.Max(1, max), count + 1); refresh(); }, BtnStyle.Dark, 30), 60, 60);
-            UI.Size(UI.Button(row, "Max", () => { count = Mathf.Max(1, max); refresh(); }, BtnStyle.Dark, 22), 90, 60);
-            go = UI.Button(row, "", () =>
+            UI.Size(UI.Button(row, "−", () => { count = Mathf.Max(1, count - 1); refresh(); }, BtnStyle.Dark, 44), 130, 110);
+            countText = UI.Text(row, "", 48, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Size(countText, 140, 110);
+            UI.Size(UI.Button(row, "+", () => { count = Mathf.Min(Mathf.Max(1, max), count + 1); refresh(); }, BtnStyle.Dark, 44), 130, 110);
+            UI.Size(UI.Button(row, "Max", () => { count = Mathf.Max(1, max); refresh(); }, BtnStyle.Dark, 30), 150, 110);
+            var ends = GameRoot.ButtonRow(md);
+            go = UI.Button(ends, "Skip", () =>
             {
                 var lines = EventSys.Skip(e, m, count);
                 GameRoot.I.CloseAllModals();
@@ -530,10 +536,10 @@ namespace Aetherweave
                 UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); }, BtnStyle.Dark), 200, 64);
                 UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); if (rebuild != null) rebuild(); }), 200, 64);
                 if (rebuild != null) rebuild();
-            }, BtnStyle.Gold, 22);
-            UI.Size(go, 420, 60);
+            }, BtnStyle.Gold, 30);
+            UI.Size(go, 260, 100);
+            UI.Size(UI.Button(ends, "Back", GameRoot.I.CloseModal, BtnStyle.Dark, 30), 220, 100);
             refresh();
-            if (max <= 0) GameRoot.ModalText(md, "Not enough stamina to skip.", 20, new Color32(255, 154, 138, 255));
         }
 
         // ---------- store ----------
@@ -610,7 +616,7 @@ namespace Aetherweave
             UI.Fill(UI.Text(foot.transform, Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play as often as you like.", 24, UI.Parchment, TextAnchor.LowerLeft).rectTransform, 30, 80, 340, 22);
             Action play = () => GameRoot.I.Navigate(ScreenId.EventGame, e);
             var go = UI.Button(foot.transform, "Play", () => play(), BtnStyle.Gold, 38);
-            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-28, 0), new Vector2(290, 92));
+            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-28, 0), new Vector2(290, 110));
             UI.Click(box, () => play());
 
             var panel = UI.Panel(area);
@@ -625,7 +631,7 @@ namespace Aetherweave
                 if (r == null) continue;
                 bool got = s.miniClaimed.Contains(r.score);
                 var row = UI.Image(panel.transform, got ? new Color(0.2f, 0.45f, 0.3f, 0.5f) : new Color(0, 0, 0, 0.35f), UI.Rounded, "Reward");
-                UI.Size(row, -1, 66);
+                UI.Size(row, -1, 72);
                 UI.Fill(UI.Text(row.transform, "Score " + r.score + "   ·   " + EventSys.RewardText(e, r.kind, r.amount), 24, got ? UI.Green : UI.Ink, TextAnchor.MiddleLeft, false, got ? FontStyle.Normal : FontStyle.Bold).rectTransform, 18, 0, 120, 0);
                 UI.Fill(UI.Text(row.transform, got ? "Claimed" : "", 22, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold).rectTransform, 18, 0, 18, 0);
             }

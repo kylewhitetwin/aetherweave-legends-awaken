@@ -192,7 +192,7 @@ namespace Aetherweave
                 UI.Fill(t.rectTransform, 90, 6, 8, 6);
                 UI.Click(card, () => { StageRules.Pick(s, on ? null : c); again(); });
             }
-            if (picked != null) UI.Size(UI.Button(row, "None", () => { StageRules.Pick(s, null); again(); }, BtnStyle.Dark, 22), 110, 66);
+            if (picked != null) UI.Size(UI.Button(row, "None", () => { StageRules.Pick(s, null); again(); }, BtnStyle.Dark, 28), 130, 100);
         }
 
         /// <summary>Leaves a finished battle for the Story screen with a stage's card open. After a fight from the war room the

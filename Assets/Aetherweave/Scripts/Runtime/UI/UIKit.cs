@@ -473,12 +473,28 @@ namespace Aetherweave
             s.effectDistance = new Vector2(d * 0.5f, -d);
         }
 
+        /// <summary>Small print set inside a line ("&lt;size=18>") grows with it: up to 4 points, to 24 at most (27 Dec).</summary>
+        static string SmallPrint(string s)
+        {
+            if (!Phone || string.IsNullOrEmpty(s) || s.IndexOf("<size=", StringComparison.Ordinal) < 0) return s;
+            var sb = new System.Text.StringBuilder(s.Length + 8);
+            int at = 0;
+            while (true)
+            {
+                int i = s.IndexOf("<size=", at, StringComparison.Ordinal), end = i < 0 ? -1 : s.IndexOf('>', i), n;
+                if (end < 0) { sb.Append(s, at, s.Length - at); return sb.ToString(); }
+                sb.Append(s, at, i + 6 - at);
+                if (int.TryParse(s.Substring(i + 6, end - i - 6), out n)) sb.Append(n < 24 ? Mathf.Min(24, n + 4) : n); else sb.Append(s, i + 6, end - i - 6);
+                at = end;
+            }
+        }
+
         public static Text Text(Transform parent, string s, int size, Color c, TextAnchor a = TextAnchor.MiddleLeft, bool title = false, FontStyle style = FontStyle.Normal)
         {
             var rt = Node("Text", parent);
             var t = rt.gameObject.AddComponent<Text>();
             t.font = title ? Title : Body;
-            t.text = s;
+            t.text = SmallPrint(s);
             t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
