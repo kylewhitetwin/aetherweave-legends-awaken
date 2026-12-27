@@ -2,7 +2,7 @@
 
 Tavi (game id `tavi`) still carries a staff with a **big metal bell** in his battle poses. His people sound the alarm with a **conch**, as in his full-body picture and his new icon.
 
-**Status:** waiting for art.
+**Status:** done and in the game (27 Dec), thank you!
 
 ## The staff
 
