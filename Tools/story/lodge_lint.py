@@ -37,10 +37,11 @@ OLD_WORLD = [
     r"goats?", r"sheep", r"pigs?", r"chickens?", r"cows?", r"horses?", r"oxen", r"cats?", r"kittens?",
     r"wool(len)?", r"oranges?", r"bread", r"wheat", r"cinnamon", r"tea(pot|cup)?s?", r"kettles?", r"coffee",
     r"lemons?", r"limes?", r"mangoe?s?", r"bananas?", r"rice", r"sugar", r"spectacles", r"hinges?", r"latch(es)?",
-    r"doors?", r"keys?", r"coins?", r"gold pieces?", r"letters?", r"quills?", r"pens?", r"pencils?", r"(?<!bark )paper",
+    # door, minute, lamp and letter are fine (owner, 26 Dec: easy for an English reader), and so is Breno's "coin" (his sun-disc)
+    r"locks?", r"keys?", r"coins?", r"gold pieces?", r"quills?", r"pens?", r"pencils?", r"(?<!bark )paper",
     r"ledgers?", r"steel", r"iron", r"brass", r"bellows", r"chimneys?", r"pigeons?", r"carts?", r"wheels?",
-    r"barrels?", r"crates?", r"clocks?", r"candles?", r"lamps?", r"lanterns?", r"compass(es)?", r"sails?", r"masts?",
-    r"ships?", r"decks?", r"wine", r"beer", r"miles?", r"forks?", r"buckets?", r"cannon(ball)?s?", r"minutes?",
+    r"barrels?", r"crates?", r"clocks?", r"candles?", r"lanterns?", r"compass(es)?", r"sails?", r"masts?",
+    r"ships?", r"decks?", r"wine", r"beer", r"miles?", r"forks?", r"buckets?", r"cannon(ball)?s?",
     r"bells?", r"bonfires?",
 ]
 OLD_LORE = [r"Sunwheel pulled me", r"pulled me through", r"\bbound\b", r"Moth Weaver", r"stolen threads?", r"freed me"]

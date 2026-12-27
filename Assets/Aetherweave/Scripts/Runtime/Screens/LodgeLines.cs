@@ -327,7 +327,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] DurganBath =
         {
             L(Emotion.Happy, "Stand back, Weaver. No, further. FURTHER."),
-            L(Emotion.Happy, "The attendants have a rule now. One cannonball a day. It's called the Durgan rule. I'm very proud."),
+            L(Emotion.Happy, "The attendants have a rule now. One great splash a day. It's called the Durgan rule. I'm very proud."),
             L(Emotion.Angry, "The bathkeeper says I make the biggest splash in the city. The bathkeeper is very wise."),
         };
 
@@ -496,7 +496,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Serious, "No one passes this doorway after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
             { "elden", new[] {
                 new[] { L(Emotion.Happy, "Third shelf, second fold: the founding of Tonatitlan. I've corrected it. Twice."), L(Emotion.Serious, "Mind the books on the left. They're older than the city walls.") },
-                new[] { L(Emotion.Happy, "The candle's half gone and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
+                new[] { L(Emotion.Happy, "The lamp's nearly out and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
             { "ishan", new[] {
                 new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
                 new[] { L(Emotion.Surprised, "There, the bright one low in the south. It wasn't there last week."), L(Emotion.Happy, "Lie back and look up. Getting lost is much harder when you know the sky.") } } },
@@ -522,7 +522,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Serious, "The White Rose keeps the gate till dawn. You may rest easy."), L(Emotion.Confused, "I've bowed to the moon twice now. It hasn't bowed back. Rude.") } } },
             { "hector", new[] {
                 new[] { L(Emotion.Serious, "Name and reason. …Right, it's you. Go on, then."), L(Emotion.Neutral, "Nobody gets through this gate unless I know them. I know a lot of people now.") },
-                new[] { L(Emotion.Serious, "Night watch. Quiet so far. Let's keep it that way."), L(Emotion.Serious, "If you're wandering this late, at least take a lantern.") } } },
+                new[] { L(Emotion.Serious, "Night watch. Quiet so far. Let's keep it that way."), L(Emotion.Serious, "If you're wandering this late, at least take a torch.") } } },
             { "corin", new[] {
                 new[] { L(Emotion.Happy, "Sit, sit. Let me look at that. …Oh, you're fine. Sit anyway."), L(Emotion.Happy, "Twelve scrapes, two burns and one very dramatic splinter so far today.") },
                 new[] { L(Emotion.Neutral, "I keep a brazier lit in here. Hurt people come at odd hours."), L(Emotion.Serious, "You should be asleep. Doctor's orders. Well, medic's orders.") } } },
@@ -545,7 +545,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Best of nine. Then best of nineteen."), L(Emotion.Happy, "Losing is just winning that hasn't happened yet!") } } },
             { "bram", new[] {
                 new[] { L(Emotion.Happy, "Three summers champion. Durgan's trying to make it a fourth for me."), L(Emotion.Serious, "Keep your guard up. Don't watch the fists, watch the feet.") },
-                new[] { L(Emotion.Happy, "His arm's like an anvil. Mine's like two."), L(Emotion.Happy, "Put a gold coin on me. I'll split it with you.") } } },
+                new[] { L(Emotion.Happy, "His arm's like an anvil. Mine's like two."), L(Emotion.Happy, "Put ten beans on me. I'll split it with you.") } } },
             { "garrick", new[] {
                 new[] { L(Emotion.Serious, "Loose stone here. Give me an hour and it'll outlast us both."), L(Emotion.Happy, "*hums* Walls listen when you hum to them. That's the trick.") },
                 new[] { L(Emotion.Neutral, "Forge stays hot till midnight. Good time to think."), L(Emotion.Happy, "Sparks are just tiny stars that forgot to leave.") } } },
@@ -561,11 +561,11 @@ namespace Aetherweave
                 new[] { L(Emotion.Embarrassed, "Three messages for the palace, one for you. …I may have read it. It's lovely."), L(Emotion.Happy, "Any message, any time. Smaller fee if you don't ask questions.") },
                 new[] { L(Emotion.Happy, "Best view of every window in the city. For delivery purposes."), L(Emotion.Surprised, "Shh. Someone down there is painting a message to a sweetheart. Riveting.") } } },
             { "griff", new[] {
-                new[] { L(Emotion.Happy, "Drink's on you, Weaver! …What? I'm paid in coin, not generosity."), L(Emotion.Happy, "HA! Did you hear the one about the jaguar and the canoe? Neither did I.") },
+                new[] { L(Emotion.Happy, "Drink's on you, Weaver! …What? I'm paid in beans, not generosity."), L(Emotion.Happy, "HA! Did you hear the one about the jaguar and the canoe? Neither did I.") },
                 new[] { L(Emotion.Happy, "Tavern's best after dark. Louder. Better stories. Worse decisions."), L(Emotion.Happy, "Pull up a stool. I'll tell you how I lost that tooth. Version three.") } } },
             { "kesh", new[] {
                 new[] { L(Emotion.Angry, "That merchant's prices are criminal. I'd know."), L(Emotion.Neutral, "Looking for something? I can find it. Probably not in this stall, though.") },
-                new[] { L(Emotion.Happy, "Don't look up. …You looked up."), L(Emotion.Neutral, "Night market's quieter. Easier to hear the coins.") } } },
+                new[] { L(Emotion.Happy, "Don't look up. …You looked up."), L(Emotion.Neutral, "Night market's quieter. Easier to hear the beans.") } } },
             { "kael", new[] {
                 new[] { L(Emotion.Neutral, "Good steel."), L(Emotion.Serious, "Balance. Edge. Enough.") },
                 new[] { L(Emotion.Neutral, "Water's still."), L(Emotion.Neutral, "Stay. If you like.") } } },

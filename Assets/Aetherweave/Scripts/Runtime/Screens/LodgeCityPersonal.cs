@@ -287,7 +287,7 @@ namespace Aetherweave
             LookAt("Look at the picture book", new Vector3(37.1f, y, -37.6f), "A picture book about Quetzalcoatl, the feathered serpent, worn soft at the corners. It's open at the page where the warrior wins. That page is worn softest of all.");
             var list = Piece("NightlyList", Meshes.Quad(0.8f, 1.0f, 0f), Unlit(PersonalTex.NightList(), Dim(Color.white), 2002), st);
             list.transform.position = new Vector3(35.6f, y + 0.85f, SBz0 + 0.22f);
-            LookAt("Look at the list", new Vector3(35.6f, y, -37.9f + 1.0f), "Every name in the lodge in wobbly glyphs, each with a column of ticks. One tick per night, for every single one who came back. Yours is the longest column.");
+            LookAt("Look at the list", new Vector3(35.6f, y, -37.9f + 1.0f), "Every name in the palace in wobbly glyphs, each with a column of ticks. One tick per night, for every single one who came back. Yours is the longest column.");
             var drawing = Piece("HomeDrawing", Meshes.Quad(0.7f, 0.5f, 0f), Unlit(PersonalTex.HomeDrawing(), Dim(Color.white), 2002), st);
             drawing.transform.position = new Vector3(36.6f, y + 1.1f, SBz0 + 0.22f);
             LookAt("Look at the drawing", new Vector3(36.8f, y, -37.0f), "Crayon hills, a crooked house, a round sun, and a lot of rabbits. Someone has added a tall warrior standing beside the house.");
@@ -314,7 +314,7 @@ namespace Aetherweave
             LookAt("Look at the helmet and sword", new Vector3(stand.x - 0.6f, y, stand.z - 1.6f), "A helmet three sizes too big, stuffed with straw so it stays on, and a wooden sword with \"SIR PIP\" scratched along the blade.");
             // buttons on the sill, kites from the rafters, the honey rolls behind the hay
             Round("ButtonJar", RenderKit.Lit(null, C(200, 220, 225), 0.9f), st, new Vector3(38.6f, 3.32f, -32.2f), 0.09f, 0.16f, 10, 1f, false);
-            LookAt("Look at the jar of buttons", new Vector3(38.6f, y, -33.0f), "Buttons of shell, bone, copper and one real gold one, sorted by shininess. The gold one has its own little cloth.");
+            LookAt("Look at the jar of beads", new Vector3(38.6f, y, -33.0f), "Beads of shell, bone, copper and one real gold one, sorted by shininess. The gold one has its own little cloth.");
             Color[] kiteCols = { new Color(0.85f, 0.25f, 0.2f, 1f), new Color(0.95f, 0.8f, 0.3f, 1f), new Color(0.3f, 0.6f, 0.75f, 1f) };
             for (int k = 0; k < 3; k++)
             {
@@ -660,7 +660,7 @@ namespace Aetherweave
                 page.transform.rotation = Quaternion.Euler(0f, 0f, pg == 0 ? 4f : -4f);
             }
             LBlock("LedgerSpine", Lit(null, C(90, 50, 30)), s, -10.2f, -10.15f, 0.8f, 0.86f, iz0 + 0.2f, iz0 + 0.7f, 1f);
-            LookAt("Look at the gate ledger", new Vector3(-10.2f, 0f, iz0 + 1.8f), "The gate ledger, open to today. A hundred and twelve years of names, three hands, one rule: never lie in the book. Today's page has three arrivals and one turkey.");
+            LookAt("Look at the gate book", new Vector3(-10.2f, 0f, iz0 + 1.8f), "The gate book, open to today. A hundred and twelve years of names, three hands, one rule: never lie in the book. Today's page has three arrivals and one turkey.");
             Round("ChocolatePot", clay, s, new Vector3(-9.1f, 0.8f, iz0 + 0.4f), 0.12f, 0.24f, 10, 1f, false);
             for (int c = 0; c < 2; c++) Round("Cup", clay, s, new Vector3(-8.85f, 0.8f, iz0 + 0.2f + c * 0.32f), 0.05f, 0.09f, 8, 1f, false);
             LookAt("Look at the chocolate pot", new Vector3(-8.6f, 0f, iz0 + 1.6f), "A clay pot of chocolate, cold for hours. There's a second cup beside it. There's always a second cup.");
@@ -678,7 +678,7 @@ namespace Aetherweave
                 var key = Piece("Key", Meshes.Box(0.02f, 0.2f, 0.03f, 1f), bronze, s);
                 key.transform.position = new Vector3(ix1 - 0.07f, 1.32f, GHDoorZ0 - 0.74f + k * 0.04f); key.transform.rotation = Quaternion.Euler(-12f + k * 6f, 0f, 0f);
             }
-            LookAt("Look at the gate keys", new Vector3(ix1 - 1.1f, 0f, GHDoorZ0 - 0.9f), "A ring of heavy bronze keys. Most open gates that were torn down before Tlachi was born. He oils them every month anyway.");
+            LookAt("Look at the gate pins", new Vector3(ix1 - 1.1f, 0f, GHDoorZ0 - 0.9f), "A ring of heavy bronze gate pins. Most open gates that were torn down before Tlachi was born. He oils them every month anyway.");
 
             // the cloak on its peg by the west wall
             LBlock("Peg", mWood, s, ix0, ix0 + 0.15f, 2.05f, 2.1f, -49.05f, -48.95f, 1f);
@@ -691,7 +691,7 @@ namespace Aetherweave
             LBlock("Shelf", mWood, s, -14.2f, -12.6f, 1.45f, 1.5f, iz1 - 0.3f, iz1, 1f);
             var cup = Round("CanoeCup", copper, s, new Vector3(-13.3f, 1.5f, iz1 - 0.15f), 0.08f, 0.16f, 12, 1f, false);
             cup.transform.rotation = Quaternion.Euler(0f, 17f, 0f);
-            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright, marked with a wolf's-head glyph, his name sign. It's tucked behind the ledgers, where his father won't see it.");
+            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright, marked with a wolf's-head glyph, his name sign. It's tucked behind the old gate books, where his father won't see it.");
             var paddle = new GameObject("CrackedPaddle").transform; paddle.SetParent(s, false);
             paddle.position = new Vector3(-15.4f, 1.6f, iz1 - 0.05f); paddle.rotation = Quaternion.Euler(0f, 0f, -20f);
             var shaft = Piece("Shaft", Meshes.Box(0.05f, 1.0f, 0.04f, 1f), mWood, paddle); shaft.transform.localPosition = new Vector3(0f, 0f, 0f);
@@ -754,7 +754,7 @@ namespace Aetherweave
                 Block("RowMarker", mWood, s, x - 0.06f, x + 0.06f, 0f, 0.6f, -21.4f, -21.3f, 1f, false);
                 Block("MarkerBoard", Lit(CityTex.Wood(), C(220, 200, 160)), s, x - 0.18f, x + 0.18f, 0.42f, 0.6f, -21.42f, -21.36f, 1f, false);
             }
-            LookAt("Look at the herb beds", new Vector3(-203.6f + WestCut, 0f, -26f), "Rows of herbs in black lake soil: mint, epazote, marigold, feverfew. Every row has a little wooden marker in careful letters.");
+            LookAt("Look at the herb beds", new Vector3(-203.6f + WestCut, 0f, -26f), "Rows of herbs in black lake soil: hoja santa, epazote, marigold, feverleaf. Every row has a little wooden marker in careful letters.");
 
             // the night-blooming bed along the causeway wall: buds by day, white stars after dark
             Block("NightBed", mDirt ?? mWood, s, -213.6f + WestCut, -207.6f + WestCut, 0f, 0.22f, -20.6f, -18.6f, 2f, false);

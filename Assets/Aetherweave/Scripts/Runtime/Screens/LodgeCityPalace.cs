@@ -963,7 +963,7 @@ namespace Aetherweave
             var rug = Piece("Rug", Meshes.FlatQuad(2.2f, 1.6f), BannerCloth(), s);
             rug.transform.position = new Vector3(28.5f, 0.045f, 92.0f);
             RotBlock("LooseTile", mTile, s, new Vector3(27.9f, 0.04f, 93.1f), 7f, 0.5f, 0f, 0.035f, 0.5f, false);
-            LookAt("Look at the loose tile", new Vector3(27.5f, 0f, 92.4f), "One tile by the bed rocks when you step on it. Underneath: charcoal rubbings of the Sunwheel's glyphs, and a heavy copper key stamped with the temple's sign. Now you know how he got in that night.");
+            LookAt("Look at the loose tile", new Vector3(27.5f, 0f, 92.4f), "One tile by the bed rocks when you step on it. Underneath: charcoal rubbings of the Sunwheel's glyphs, and a heavy copper seal stamped with the temple's sign. Now you know how he got in that night.");
 
             // light: a lamp on the desk and a torch by the bed
             Torch(live, new Vector3(25.1f, 1.05f, 87.4f), 5f, 0.22f);

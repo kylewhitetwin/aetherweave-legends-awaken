@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **171**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **173**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -59,7 +59,8 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - **No Old World things in native contexts:**
   - Animals: goats, sheep, pigs, chickens, cows, horses, oxen, cats, pigeons (use doves).
   - Food and drink: wool, oranges, bread, wheat, cinnamon, tea, coffee, lemons, limes, mangoes, bananas, rice, sugar, wine, beer (use octli).
-  - Buildings and fittings: doors, hinges, latches and keys (use doorways, curtains, reed screens and bars), chimneys, bellows (use blowpipes), clocks and minutes, candles, lamps and lanterns (use torches), big bells (small copper bells and conches are fine).
+  - **Loosened by the owner (26 Dec, v173)** so that the text stays easy for an English reader: door, minute, lamp and letter are fine. Breno's sun-disc can be called a coin.
+  - Buildings and fittings: locks, hinges, latches and keys (use bars, pins and curtains), chimneys, bellows (use blowpipes), clocks, candles, lanterns (use torches or lamps), big bells (small copper bells and conches are fine).
   - Objects and transport: coins (money is cacao beans), steel, iron and brass (copper is native), carts and wheels, barrels and crates (use baskets and bales), forks, buckets, compasses, ships, sails, masts and decks (use canoes), cannonballs, miles, spectacles.
   - Names: English or Spanish names for natives.
 - **Exceptions:**
@@ -69,7 +70,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
   - Tzayul is a copyist, which is fine.
   - Kanek's tally book is his own private marks.
   - Kusi reads knot cords, not glyphs.
-  - No letters, quills or paper writing; use spoken word carried by Mapach, painted glyph books for scribes, or bark paper for painting.
+  - No quills or ledgers (a letter is fine since v173); use spoken word carried by Mapach, painted glyph books for scribes, or bark paper for painting.
 - Balam is the "Great Chief". The word "lodge" is never used in-world. Only Bartholomew and Lucien say "knight".
 - **Old lore is gone** (the campaign was rewritten 25 Dec): no bound heroes freed as bosses, no Moth Weaver, no stolen threads, no "the Sunwheel pulled me through" for heroes. Summoned-only heroes need a real origin.
 - Every hero's lodge scenes open once he's in Tonatitlan in the campaign. The room and final scene come after the events they mention.
@@ -107,9 +108,6 @@ Work in **batches of four heroes**:
 - **Batch 1, v166:** check in Unity Noct's hanging stone (beside the window, it replaces the bell) and its new sound, and the final scenes' spots (Lucien at the West Gate and Noct on the Temple Steps reuse Kusi's and Mateo's; Ishan's star chart isn't modelled).
 - **Acoatl (ozric), v165:** check in Unity where he and you stand in "The Other Half" (it uses the mossling scene's spot at the Lakeshore Reeds; Huitzil's canoe isn't modelled and she has no portrait).
 - **Nsaku and Ishan in finished heroes: done (v164).** Tezca, Bram, Reyn, Tochin and Mazātl now say "the tavern keeper" (Bram's "Hanging the belts" too), Reyn's dog is the potter's, and Tezca's stargazing names Elden. Tezca's bond story 3 gives the feather because his mother made it.
-- **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.
-- **Mapach's 3D home:** quills, ink, letters and a door. The courier post itself is now knot cords and painted bundles.
+- **Final word sweep: done (v173).** 65 fixes. The 3D props keep their old shapes: the gatehouse key ring (now gate pins), the potter's wheel (now a turning block), Mapach's quills (now brushes).
 - **Labs event plans** (`Editor/Labs/EventPlan.cs`): "The Tidewell Treasure" and "The Pearl Tide" are Old World pirate events naming Kanek and Xook. Review them before they ship.
 - **Art:** Tlachi's weapon icon still shows a halberd (for Muse). Nilo's two market-gate panels are placeholders (Muse). Adult Tlachi's private "Vale Halberd".
-- **Ledgers:** Renzo's "the fawn thinks I count for the ledger", and Marrek-era ledger lines elsewhere.
-- **Doors:** many doors remain in older campaign chapters (fix them when a chapter is touched).

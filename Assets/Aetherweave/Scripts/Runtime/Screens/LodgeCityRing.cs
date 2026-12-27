@@ -304,7 +304,7 @@ namespace Aetherweave
             LookAt("Look at the white roses", new Vector3(x1 - 1.4f, y, LTz0 + 2.4f), "White roses in clay pots, pale as moonlight. Nobody else in the city grows them. He waters them by hand.");
             LookAt("Look at the kneeling stone", new Vector3(x0 + 3.6f, y, mz), "A flat stone worn smooth in two places, just where knees would go. He kneels here by choice.");
             LookAt("Look at the view", new Vector3(x1 - 1.4f, y, LTz1 - 2.2f), "The whole city spread out below: canals silver, roofs dark, the temple fires small and orange.");
-            LookAt("Look at the lanterns", new Vector3(x0 + 1.4f, y, LTz0 + 1.2f), "Two lanterns, lit at dusk. He keeps them low, so they don't outshine the moon.");
+            LookAt("Look at the torches", new Vector3(x0 + 1.4f, y, LTz0 + 1.2f), "Two small torches, lit at dusk. He keeps them low, so they don't outshine the moon.");
         }
 
         static bool InRingSchool(Vector3 p) { return p.x > -169f + WestCut && p.x < -161f + WestCut && p.z > 4f && p.z < 18f && p.y < 3f; }
@@ -313,8 +313,8 @@ namespace Aetherweave
         /// <summary>The west ring's Look spots. Approved by the owner 20 Dec ("The west ring: lines for approval").</summary>
         void RingWestLooks(RingSide sd)
         {
-            LookAt("Look at the school", sd.P(19.4f, 9f), "A long low hall with its doors thrown open. Rows of reed mats, a wall of slates, and a smell of chalk and ink.");
-            LookAt("Look at the slates", sd.P(15.2f, 13f), "Sums, sums, a very good owl, more sums. Someone has written ELDEN IS AN OWL in the corner, and someone else has corrected the spelling.");
+            LookAt("Look at the school", sd.P(19.4f, 9f), "A long low hall with its doors thrown open. Rows of reed mats, a stack of lime-white boards, and a smell of paint and pine smoke.");
+            LookAt("Look at the boards", sd.P(15.2f, 13f), "Sums, sums, a very good owl, more sums. Someone has written ELDEN IS AN OWL in the corner, and someone else has corrected the spelling.");
             LookAt("Look at the school yard", sd.P(22f, -1.2f), "A beaten-earth yard with a ball court chalked on it. The lines have been redrawn so many times they glow.");
             Vector3 court = Vector3.zero, roof = Vector3.zero; bool hasCourt = false, hasRoof = false;
             foreach (var h in RingWestHouses())

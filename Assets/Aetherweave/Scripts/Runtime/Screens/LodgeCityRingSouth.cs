@@ -160,7 +160,7 @@ namespace Aetherweave
             foreach (var h in RingSouthHouses())
                 if (h.special == "court" && h.front.x > 60f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "A young family's yard: a cradle in the shade, a dog asleep in the sun, and a grandmother keeping an eye on both."); break; }
             LookAt("Look at the clinic doorway", sd.P(23.2f, (RSCorin.x + RSCorin.y) * 0.5f - 2.5f), "A clean cloth hangs over the doorway, with a big hand painted on it, pointing in. Underneath is a smaller hand, waving.");
-            LookAt("Look at the pigeons", sd.P(4.2f, 11.5f), "A paved landing at the foot of the gate stair. Pigeons wait here for anyone carrying bread.");
+            LookAt("Look at the doves", sd.P(4.2f, 11.5f), "A paved landing at the foot of the gate stair. Doves wait here for anyone carrying maize.");
         }
 
         /// <summary>Vesper's nook (approved 20 Dec, "Hildergrant and Vesper: personal areas"): a tall stone arch over the family

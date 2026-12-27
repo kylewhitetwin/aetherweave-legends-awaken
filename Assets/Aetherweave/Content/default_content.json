@@ -1325,7 +1325,7 @@
     "Haggling's a dance, Weaver. You lead. I'll still win."
    ],
    "greetings": [
-    "Fresh off the cart! Take one. Take two.",
+    "Fresh off the griddle! Take one. Take two.",
     "Slow hour. Good. Sit with me and shell beans.",
     "Closing up. There's always one tamale left over for a friend.",
     "Still awake? Warm atole. Doctor's orders. Well, stallholder's."
@@ -1431,7 +1431,7 @@
     "Morning! Early bird gets the best deals. And the unguarded ones.",
     "Market's busy. Perfect. Nobody notices a weasel in a crowd.",
     "Evening's my favourite. Everything looks better by lamplight. Especially gold.",
-    "Night, Weaver. Lock your door. ...Not because of me. Probably."
+    "Night, Weaver. Bar your door. ...Not because of me. Probably."
    ],
    "outfit": "#ece6dc",
    "outfit2": "#2a2420",
@@ -10258,12 +10258,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi shows you a key on a chain around his neck."
+     "text": "Tlachi shows you a copper gate pin on a cord around his neck."
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "This opens the old gate. The only key. My father's guarded it since before I was born."
+     "text": "This opens the old gate. There's only one like it. My father's guarded it since before I was born."
     },
     {
      "kind": "Say",
@@ -10288,7 +10288,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He presses the key and its chain into your hand, very seriously."
+     "text": "He presses the pin and its cord into your hand, very seriously."
     },
     {
      "kind": "Say",
@@ -10557,7 +10557,7 @@
     {
      "kind": "Say",
      "speaker": "renzo",
-     "text": "Twenty-three today. A knot for every bowl. The fawn thinks I count for the ledger."
+     "text": "Twenty-three today. A knot for every bowl. Mazātl thinks I count for the stores."
     },
     {
      "kind": "Say",
@@ -13059,7 +13059,7 @@
    "id": "breno_ep2",
    "owner": "breno",
    "episode": 1,
-   "title": "Fell Off a Cart",
+   "title": "Fell Off a Porter",
    "background": "dawn",
    "lines": [
     {

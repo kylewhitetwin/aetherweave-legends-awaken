@@ -473,7 +473,7 @@ namespace Aetherweave
             var water = Piece("FountainWater", Meshes.Disc(2.0f, 28, 1f), mPool, st);
             water.transform.position = c + new Vector3(0f, 0.5f, 0f);
             Round("FountainSpout", jade, st, c, 0.3f, 1.6f, 12, 1f);
-            LookAt("Look at the fountain", c + new Vector3(0f, 0f, -2.9f), "A round fountain with a jade spout. Coins glint on the bottom, and one very lost hummingbird feather floats on top.");
+            LookAt("Look at the fountain", c + new Vector3(0f, 0f, -2.9f), "A round fountain with a jade spout. Copper beads glint on the bottom, and one very lost hummingbird feather floats on top.");
             // planters of bright flowers, benches, the map board, banners of feathers
             for (int k = 0; k < 4; k++)
             {
@@ -1029,7 +1029,7 @@ namespace Aetherweave
                 }
                 var lump = s.Piece("ClayLump", Meshes.Rock(0.25f, 801, 0.2f), wet, hs);
                 lump.transform.localPosition = new Vector3(-0.8f, 0.15f, d - t - 0.6f);
-                s.LookAt("Look at the wheel", hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f - 1.3f)), "A heavy wooden wheel, still turning slowly, a pot half thrown on it. Whoever left it means to be right back.");
+                s.LookAt("Look at the turning block", hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f - 1.3f)), "A heavy round block that you turn with your feet, with a pot half built on it in coils. Whoever left it means to be right back.");
                 s.LookAt("Look at the kiln", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, d - t - 2.4f)), "A clay kiln shaped like a beehive, warm from across the room. The pots inside glow orange at the mouth.");
                 s.LookAt("Look at the drying pots", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, d * 0.5f)), "Shelves of pots drying pale in the warm air, every one a little different. One has a thumbprint pressed into the rim on purpose.");
             }
@@ -1106,7 +1106,7 @@ namespace Aetherweave
                 s.LBlock("ChestBand", s.mGold, hs, -0.52f, 0.52f, 0.3f, 0.36f, d - t - 0.72f, d - t - 0.08f, 1f);
                 s.LookAt("Look at the furnace", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, d - t - 2.1f)), "A little clay furnace, hot enough to melt gold. The jeweller keeps a pot of beans warming beside it, which is either clever or a fire hazard.");
                 s.LookAt("Look at the jade and gold", hs.TransformPoint(new Vector3(-hw + t + 1.8f, 0f, d * 0.5f)), "Pieces of jade and scraps of gold laid out on the bench, each with a tiny note of who it's for. One note just says: THE CHIEF. DON'T DROP IT.");
-                s.LookAt("Look at the chest", hs.TransformPoint(new Vector3(0f, 0f, d - t - 1.6f)), "A heavy chest banded in gold, with three locks. The jeweller says it's empty. The jeweller is lying.");
+                s.LookAt("Look at the chest", hs.TransformPoint(new Vector3(0f, 0f, d - t - 1.6f)), "A heavy chest banded in gold, with three seals. The jeweller says it's empty. The jeweller is lying.");
             }
 
             public static void Jasper(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1127,7 +1127,7 @@ namespace Aetherweave
                 }
                 var hat = s.Piece("WideHat", Meshes.Cylinder(0.32f, 0.06f, 16, 1f), Lit(CityTex.Cloth(), C(60, 50, 44)), hs);
                 hat.transform.localPosition = new Vector3(hw - t - 0.3f, 1.75f, 0.6f);
-                s.LookAt("Look at the quills", hs.TransformPoint(new Vector3(tx - 0.3f, 0f, d - t - 2.2f)), "A jar of quills, white and green, every nib cut a little differently. An ink smudge on the table where he rests his paw.");
+                s.LookAt("Look at the brushes", hs.TransformPoint(new Vector3(tx - 0.3f, 0f, d - t - 2.2f)), "A jar of brushes, every one trimmed a little differently. A smudge of black paint on the table where he rests his paw.");
                 s.LookAt("Look at the letters", hs.TransformPoint(new Vector3(0f, 0f, 2.2f)), "Letters pinned along a string across the room. Every one is addressed, and not one has been sent.");
                 s.LookAt("Look at the hat", hs.TransformPoint(new Vector3(hw - t - 1.2f, 0f, 1.0f)), "A wide-brimmed courier's hat on its peg by the door, rain-stained and patched. It's seen every street in the city.");
             }
@@ -1260,7 +1260,7 @@ namespace Aetherweave
                 // approved 20 Dec ("Bartholomew and Lucien: personal areas")
                 s.LookAt("Look at the workbench", hs.TransformPoint(new Vector3(-0.8f, 0f, d - t - 1.6f)), "Tools laid out in a straight row, largest to smallest. Nothing is out of place. Nothing would dare.");
                 s.LookAt("Look at the armour rack", hs.TransformPoint(new Vector3(hw - t - 1.4f, 0f, 3.2f)), "Breastplates and greaves from half the guard, each with a scrap of cloth tied on, naming its owner.");
-                s.LookAt("Look at the latches", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 1.3f)), "A box of latches and hinges, oiled and sorted. Every loose door in the ring ends up here eventually.");
+                s.LookAt("Look at the pegs", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 1.3f)), "A box of wooden pegs and cord loops, oiled and sorted. Every loose door in the ring ends up here eventually.");
                 s.LookAt("Look at Tochin's stool", hs.TransformPoint(new Vector3(0.8f, 0f, 1.4f)), "A small stool by the bench, worn smooth. A child's wooden sword leans against it.");
             }
 
@@ -1437,9 +1437,9 @@ namespace Aetherweave
                     slate.transform.localPosition = new Vector3(hw - t - 0.1f, 0.3f, 1.0f + k * 0.35f); slate.transform.localRotation = Quaternion.Euler(0f, -90f, 8f);
                 }
                 // approved 20 Dec ("The west ring: lines for approval")
-                s.LookAt("Look at the books", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, 2.6f)), "Books stacked waist-high along one wall. Not one of them has a lock or a seal.");
+                s.LookAt("Look at the books", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, 2.6f)), "Books stacked waist-high along one wall. Not one of them has a seal.");
                 s.LookAt("Look at the copying desk", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.8f)), "Two books lie open side by side: an old one, and a new copy in Elden's tiny hand. The copy has pictures in the margins for children.");
-                s.LookAt("Look at the slates", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.5f)), "A row of slates waiting to be marked. One just says THANK YOU in enormous letters.");
+                s.LookAt("Look at the boards", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.5f)), "A row of boards, white with lime, waiting to be marked. One just says THANK YOU in enormous letters.");
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
