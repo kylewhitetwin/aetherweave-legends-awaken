@@ -170,16 +170,11 @@ namespace Aetherweave
 
         IEnumerator PlayScene(LodgeCityScreen.InviteOption o)
         {
-            if (player == null) player = new HearthScene(root);
+            if (player == null) player = new HearthScene();
             var pair = o as LodgeCityScreen.PairOption;
             yield return pair != null ? player.PlayPair(c, pair) : player.Play(c, o);
             // the bond, Scenes watched and the button change: draw the room again (unless the player went elsewhere)
             if (player.Finished && GameRoot.I.CurrentId == ScreenId.InteractRoom && root != null) GameRoot.I.Navigate(ScreenId.InteractRoom, c);
-        }
-
-        public override void OnKey(KeyCode k)
-        {
-            if (player != null && player.Playing && (k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E)) player.Advance();
         }
 
         void RefreshHearts()

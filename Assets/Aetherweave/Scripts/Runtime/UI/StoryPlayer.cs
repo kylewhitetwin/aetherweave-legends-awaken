@@ -23,7 +23,7 @@ namespace Aetherweave
         static readonly Color Bone = new Color32(242, 230, 216, 255);
         static readonly Color NarrationInk = new Color32(224, 212, 238, 255);
 
-        RectTransform root, box, choiceBox, top, stage, portraitHolder, sideRow, indicator, plate;
+        RectTransform root, box, choiceBox, top, stage, sideRow, indicator, plate;
         Image bg, curtain, emblemL, emblemR, plateImage;
         Sprite plateFull, platePlain;
         RawImage portrait;
@@ -45,14 +45,47 @@ namespace Aetherweave
 
         public bool IsOpen { get { return root != null; } }
 
+        /// <summary>What a Hearth scene adds to the campaign's layout (owner, 26 Dec: the same look, "a portrait section on both sides
+        /// so that pairing conversations can feel more direct"). Null for the campaign and hero episodes.</summary>
+        public class Talk
+        {
+            /// <summary>Per line: the answer it follows (0: always).</summary>
+            public readonly List<int> branches = new List<int>();
+            /// <summary>Lines said by someone who isn't seen yet (Tochin under the nets).</summary>
+            public readonly HashSet<StoryLine> unseen = new HashSet<StoryLine>();
+            /// <summary>Two portraits: right's on the right, whoever else talks on the left.</summary>
+            public bool two;
+            public CharacterData right;
+            public Color light = Color.white;
+            /// <summary>The face of someone who isn't a hero.</summary>
+            public Func<StoryLine, Sprite> face;
+            /// <summary>How tall a hero stands beside the other (1: the taller).</summary>
+            public Func<CharacterData, float> size;
+            /// <summary>An answer was picked (1 or 2).</summary>
+            public Action<int> picked;
+        }
+
+        Talk talk;
+        int branch;
+        RawImage portraitR;
+        int bodySize;
+        /// <summary>True when the last scene ran to its end (not closed part way).</summary>
+        public bool Watched { get; private set; }
+
+        /// <summary>Plays a Hearth scene. label goes over its title.</summary>
+        public void PlayTalk(StoryScene s, Talk t, string label, Action onDone)
+        {
+            Play(s, onDone, -1, null, label, t);
+        }
+
         static Sprite Vn(string name) { return Resources.Load<Sprite>("UI/VN/" + name); }
 
-        public void Play(StoryScene s, Action onDone, int episodeIndex, CharacterData episodeOwner, string label = null)
+        public void Play(StoryScene s, Action onDone, int episodeIndex, CharacterData episodeOwner, string label = null, Talk hearth = null)
         {
             if (s == null) { if (onDone != null) onDone(); return; }
             Close(false);
             scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner; summaryShown = false;
-            log.Clear(); hidden = false;
+            log.Clear(); hidden = false; talk = hearth; branch = 0; Watched = false; portraitR = null;
             previous = AudioManager.I.CurrentTrack; previousClip = AudioManager.I.CurrentClip;
             if (s.music != MusicTrack.None) AudioManager.I.PlayMusic(s.music);
             AudioManager.I.Sfx("page");
@@ -63,7 +96,7 @@ namespace Aetherweave
         void Build(string label)
         {
             root = GameRoot.I.Overlay("Story");
-            bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), Color.white);
+            bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), talk != null ? talk.light : Color.white);
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.55f);
@@ -111,15 +144,8 @@ namespace Aetherweave
             UI.Click(boxImg, Advance, false);
 
             // the speaker's face, under the stepped gold frame
-            portraitHolder = UI.Node("Portrait", box);
-            UI.Place(portraitHolder, new Vector2(0, 1), new Vector2(0, 1), new Vector2(184 * K, -86 * K), new Vector2(200 * K, 194 * K));
-            var well = UI.Fill(UI.Node("Well", portraitHolder), 19 * K, 19 * K, 20 * K, 18 * K);
-            well.gameObject.AddComponent<RectMask2D>();
-            portrait = UI.Fill(UI.Node("Face", well)).gameObject.AddComponent<RawImage>();
-            portrait.raycastTarget = false;
-            var frameArt = Vn("vn_portrait_frame");
-            if (frameArt != null) UI.Fill(UI.Image(portraitHolder, Color.white, frameArt, "Frame").rectTransform);
-            else UI.Outline(UI.Image(portraitHolder, new Color(0, 0, 0, 0), UI.White, "Frame"), UI.Gold, 3);
+            portrait = PortraitFrame(false);
+            if (talk != null && talk.two) { portraitR = PortraitFrame(true); portrait.enabled = portraitR.enabled = false; }
 
             // the red nameplate, an element emblem at each end (the right one mirrored)
             var plateArt = Vn("vn_nameplate");
@@ -139,6 +165,7 @@ namespace Aetherweave
 
             // the spoken text, on the obsidian relief
             bodyText = UI.Text(box, "", 32, Bone, TextAnchor.UpperLeft);
+            bodySize = bodyText.fontSize;
             UI.Fill(bodyText.rectTransform, 408 * K, 126 * K, 210 * K, 22 * K);
 
             // the gold double chevron: the line is done, tap for the next
@@ -150,16 +177,50 @@ namespace Aetherweave
             UI.Fill(chev.rectTransform);
             if (chevArt == null) chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
 
-            // Log and Hide text sit just above the box's top edge, as stone chips
+            // Log and Hide text sit just above the box's top edge, as stone chips (in the middle when a nameplate can be on either side)
             sideRow = UI.Node("SideRow", box);
-            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K - 160, 15 * K), new Vector2(650, 56 * K));
-            UI.HLayout(sideRow, 18 * K, 0, TextAnchor.MiddleRight);
+            if (portraitR != null)
+            {
+                UI.Fill(bodyText.rectTransform, 408 * K, 126 * K, 446 * K, 22 * K);
+                UI.Place(sideRow, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 15 * K), new Vector2(650, 56 * K));
+            }
+            else UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K - 160, 15 * K), new Vector2(650, 56 * K));
+            UI.HLayout(sideRow, 18 * K, 0, portraitR != null ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight);
             // owner, 21 Dec: Auto (lines move on by themselves) and the text speed, both remembered
             autoChip = Chip("Auto", 94 * K, () => { Settings.StoryAuto = !Settings.StoryAuto; PaintAuto(); if (Settings.StoryAuto && indicator.gameObject.activeSelf) autoWait = 0.4f; });
             PaintAuto();
             speedChip = Chip("Text: " + Settings.StorySpeedName(Settings.StorySpeed), 170 * K, () => { Settings.StorySpeed = (Settings.StorySpeed + 1) % 4; speedChip.text = ("Text: " + Settings.StorySpeedName(Settings.StorySpeed)).ToUpperInvariant(); });
             Chip("Log", 94 * K, ShowLog);
             Chip("Hide text", 140 * K, () => SetHidden(true));
+        }
+
+        /// <summary>A face under the stepped gold frame, at the left end of the box, or mirrored at the right.</summary>
+        RawImage PortraitFrame(bool right)
+        {
+            var holder = UI.Node(right ? "PortraitRight" : "Portrait", box);
+            var corner = new Vector2(right ? 1 : 0, 1);
+            UI.Place(holder, corner, corner, new Vector2((right ? -184 : 184) * K, -86 * K), new Vector2(200 * K, 194 * K));
+            var well = UI.Fill(UI.Node("Well", holder), 19 * K, 19 * K, 20 * K, 18 * K);
+            well.gameObject.AddComponent<RectMask2D>();
+            var face = UI.Fill(UI.Node("Face", well)).gameObject.AddComponent<RawImage>();
+            face.raycastTarget = false;
+            var frameArt = Vn("vn_portrait_frame");
+            if (frameArt != null) UI.Fill(UI.Image(holder, Color.white, frameArt, "Frame").rectTransform);
+            else UI.Outline(UI.Image(holder, new Color(0, 0, 0, 0), UI.White, "Frame"), UI.Gold, 3);
+            return face;
+        }
+
+        /// <summary>Two portraits: the speaker's face and nameplate on his side, in the light; the other one stays, dimmed, with
+        /// the look he last had.</summary>
+        void ShowPortraits(StoryLine line, Sprite face, bool cutout, bool narration)
+        {
+            bool right = !narration && line.speaker != null && line.speaker == talk.right;
+            if (!narration) SetPortrait(right ? portraitR : portrait, face, cutout);
+            Color lit = Color.white, quiet = new Color(0.45f, 0.44f, 0.47f, 1f), half = new Color(0.72f, 0.7f, 0.74f, 1f);
+            portrait.color = narration ? half : right ? quiet : lit;
+            portraitR.color = narration ? half : right ? lit : quiet;
+            var corner = new Vector2(right ? 1 : 0, 1);
+            UI.Place(plate, corner, corner, new Vector2((right ? -98 : 98) * K, 2 * K), new Vector2(376 * K, 86 * K));
         }
 
         Text autoChip, speedChip;
@@ -216,6 +277,7 @@ namespace Aetherweave
             for (int i = 0; i < scene.lines.Count && guard < 2000; i++, guard++)
             {
                 var line = scene.lines[i];
+                if (talk != null && talk.branches[i] != 0 && talk.branches[i] != branch) continue;   // follows the answer you didn't pick
                 switch (line.kind)
                 {
                     case StoryLineKind.Say:
@@ -249,8 +311,9 @@ namespace Aetherweave
                         break;
                     case StoryLineKind.Choice:
                         Dismiss(i);
-                        if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
+                        if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, talk != null && CastKey(line) == null);
                         yield return Choose(line);
+                        if (talk != null && choice >= 0) { branch = choice + 1; if (talk.picked != null) talk.picked(branch); }
                         if (choice >= 0 && choice < line.choices.Count)
                         {
                             var ch = line.choices[choice];
@@ -365,11 +428,13 @@ namespace Aetherweave
                 {
                     face = NpcArt(NpcKey(speaker), line.emotion, false);
                     faceCutout = face != null;
+                    if (face == null && talk != null && talk.face != null) { face = talk.face(line); faceCutout = face != null; }
                 }
-                actor = Bring(line, speaker);
+                if (talk == null || !talk.unseen.Contains(line)) actor = Bring(line, speaker);
             }
             Spotlight(actor, narration);
-            SetPortrait(face, faceCutout);
+            if (portraitR != null) ShowPortraits(line, face, faceCutout, narration);
+            else SetPortrait(portrait, face, faceCutout);
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
             nameText.text = speaker.ToUpperInvariant();
             // the speaker's element on both ends of the nameplate (named people without one get the plain nameplate, no mounts)
@@ -383,6 +448,7 @@ namespace Aetherweave
             if (plateFull != null && platePlain != null) plateImage.sprite = es != null ? plateFull : platePlain;
             UI.SetFontStyle(bodyText, false, narration ? FontStyle.Italic : FontStyle.Normal);
             bodyText.color = narration ? NarrationInk : Bone;
+            if (portraitR != null) bodyText.fontSize = text.Length > 180 ? Mathf.RoundToInt(bodySize * 0.86f) : bodySize;   // the longest lines, beside two portraits
             indicator.gameObject.SetActive(false);
             advance = false;
             if (skipping) SnapStage();
@@ -421,7 +487,7 @@ namespace Aetherweave
         }
 
         /// <summary>The face in the text box: busts show head and shoulders (the top of the picture), square art whole.</summary>
-        void SetPortrait(Sprite s, bool cutout)
+        static void SetPortrait(RawImage portrait, Sprite s, bool cutout)
         {
             portrait.enabled = s != null;
             if (s == null) return;
@@ -480,7 +546,7 @@ namespace Aetherweave
 
         IEnumerator Finish()
         {
-            finished = true;
+            finished = true; Watched = true;
             // the scene is over: everyone still on stage walks off
             if (CountOnStage() > 0 && !skipping)
             {
@@ -810,6 +876,7 @@ namespace Aetherweave
             // wide phones have a shorter canvas: the art shrinks to stay clear of the top bar
             float room = StageHeight - BandTop - 120f;
             a.h = Mathf.Min(cut ? BustH : CardH, cut ? room + 44f : room + 150f);
+            if (talk != null && talk.size != null && a.hero != null) a.h *= talk.size(a.hero);
             // upper halves and busts stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
             a.baseY = cut ? BandTop - 44 : BandTop - 150;
             float aspect = shownH > 0 ? tr.width / shownH : 1f;

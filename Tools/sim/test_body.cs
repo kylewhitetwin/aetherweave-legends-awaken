@@ -1249,6 +1249,14 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";
     foreach(var ch in db.characters){ if(ch==null||Game.Owned(ch.id)==null) continue; foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.lines==null||o.lines.Count==0){ lined=false; empty+=" "+ch.id+"/"+o.outing; } }
-    Check(lined,"Hearth: every outing offered has its scene's lines"+empty); }
+    Check(lined,"Hearth: every outing offered has its scene's lines"+empty);
+    // the scenes in the campaign's player: every line is there with its answer's branch, and the hero from the start (a pair comes on when they speak)
+    string badS=""; int longest=0, played=0; Action<CharacterData,LodgeCityScreen.InviteOption,CharacterData> Try=(c,o,with)=>{ StoryPlayer.Talk t; var s=HearthScene.Script(c,o,with,out t); played++; int said=0, bi=0; bool pair=o is LodgeCityScreen.PairOption;
+      if(s.lines.Count!=t.branches.Count || (!pair && (s.lines[0].kind!=StoryLineKind.Stage || s.lines[0].speaker!=c)) || (with!=null && !t.two)) badS+=" "+c.id+"/"+o.name+":shape";
+      for(int i=0;i<s.lines.Count;i++){ var l=s.lines[i]; if(l.kind==StoryLineKind.Stage) continue; var src=o.lines[bi++]; said++; if(l.text!=src.text||t.branches[i]!=src.branch||(src.options!=null&&src.options.Length!=l.choices.Count)) badS+=" "+c.id+"/"+o.name+":"+bi; if(t.two) longest=Math.Max(longest,l.text.Length); if(l.kind==StoryLineKind.Say&&l.speaker==null&&string.IsNullOrEmpty(l.speakerNameOverride)) badS+=" "+c.id+"/"+o.name+":who"; }
+      if(said!=o.lines.Count) badS+=" "+c.id+"/"+o.name+":count"; };
+    foreach(var ch in db.characters){ if(ch==null||Game.Owned(ch.id)==null) continue; foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.lines!=null) Try(ch,o,null); foreach(var o in LodgeCityScreen.PairOptions(ch.id)) Try(ch,o,db.Character(o.partner)); }
+    Check(badS=="" && played>100,"Hearth: "+played+" scenes play in the campaign's player, longest line beside two portraits "+longest+badS);
+    { LodgeCityScreen.PairOption nets=LodgeCityScreen.PairOptions("finn").Find(o=>o.name=="Under the nets"); StoryPlayer.Talk t; var s=HearthScene.Script(db.Character("finn"),nets,db.Character("pip"),out t); int st=s.lines.FindIndex(l=>l.kind==StoryLineKind.Stage); Check(t.unseen.Count>3 && s.lines.FindAll(l=>l.kind==StoryLineKind.Stage).Count==1 && s.lines[st].speaker.id=="pip" && s.lines[st+1].text.StartsWith("The thunder comes again") && !s.lines.GetRange(st,s.lines.Count-st).Exists(l=>t.unseen.Contains(l)) && t.size(db.Character("pip"))<0.8f && t.size(db.Character("finn"))==1f,"Hearth: Tochin stays under the nets until the thunder, and comes up to Xook's chest"); } }
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

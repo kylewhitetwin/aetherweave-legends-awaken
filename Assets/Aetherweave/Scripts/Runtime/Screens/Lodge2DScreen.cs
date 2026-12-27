@@ -635,7 +635,7 @@ namespace Aetherweave
             if (LodgeCityScreen.InviteSpentToday || inScene) yield break;
             inScene = true; target = null; walkTo = null;
             talkBtn.gameObject.SetActive(false); inviteBtn.gameObject.SetActive(false); bubble.gameObject.SetActive(false);
-            if (player == null) player = new HearthScene(root);
+            if (player == null) player = new HearthScene();
             yield return player.Play(a.c, o);
             inviteCache.Clear();
             inScene = false;
@@ -643,7 +643,7 @@ namespace Aetherweave
 
         public override void OnKey(KeyCode k)
         {
-            if (inScene) { if ((k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E) && player != null) player.Advance(); return; }
+            if (inScene) return;
             if (k == KeyCode.Escape) GameRoot.I.Navigate(ScreenId.Interact);   // back to the Hearth
             else if (k == KeyCode.E || k == KeyCode.Space || k == KeyCode.Return) { var n = Nearest(); if (n != null) Talk(n); }
         }

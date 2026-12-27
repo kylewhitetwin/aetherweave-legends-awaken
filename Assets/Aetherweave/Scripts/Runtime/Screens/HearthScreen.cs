@@ -241,7 +241,7 @@ namespace Aetherweave
         {
             if (player != null && player.Playing) yield break;
             Hush(chat); chat++;   // the talk by the fire stops for the scene
-            var p = player = new HearthScene(root);
+            var p = player = new HearthScene();
             var pair = o as LodgeCityScreen.PairOption;
             yield return pair != null ? p.PlayPair(c, pair) : p.Play(c, o);
             // the bond and the news change: draw the Hearth again (unless the player went elsewhere)
@@ -255,17 +255,12 @@ namespace Aetherweave
             var said = Favours.Send(f, who);
             if (said == null) yield break;
             Hush(chat); chat++;
-            var p = player = new HearthScene(root);
+            var p = player = new HearthScene();
             yield return p.PlayFavour(who[0], who.Count > 1 ? who[1] : null, f.place, f.title, Favours.Scene(f, who));
             int extra = Favours.Answer(f, p.Answer);
             AudioManager.I.Sfx("heart");
             GameRoot.I.Toast(said + (extra > 0 ? "  ·  +" + extra + " beans" : ""));
             if (root != null && GameRoot.I.CurrentId == ScreenId.Interact) GameRoot.I.Navigate(ScreenId.Interact);
-        }
-
-        public override void OnKey(KeyCode k)
-        {
-            if (player != null && player.Playing && (k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E)) player.Advance();
         }
 
         // ---------- the roster drawer ----------
