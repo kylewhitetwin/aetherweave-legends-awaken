@@ -74,3 +74,6 @@ Tools/voice/out/
 # Python caches
 __pycache__/
 Tools/sim/out/
+
+# Pictures taken by the Battle Stage Lab
+/StagePictures/

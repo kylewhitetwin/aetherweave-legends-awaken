@@ -1410,4 +1410,16 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(props>300&&inWay=="","Stages: "+props+" jungle and field props stand clear of the fighters"+inWay);
   Check(!StagePlace.Fits(new StagePlace.Prop{side=2f,depth=1f,half=0.5f,height=1f})&&!StagePlace.Fits(new StagePlace.Prop{side=2f,depth=-5f,half=0.5f,height=2f})&&StagePlace.Fits(new StagePlace.Prop{side=2f,depth=7f,half=0.5f,height=9f}),"Stages: a prop among or tall in front of the fighters would be caught");
 }
+{ // the Battle Stage Lab's saved looks (27 Dec)
+  Check(BattleStageLooks.Current==null,"Stage looks: no asset, so every place keeps its code's light");
+  var jd=new StageChoice(StageKind.Jungle,StageHour.Day); var lk=new BattleStageLooks(); Check(lk.LightFor(jd)==null&&lk.PropsFor(StageKind.Jungle)==null,"Stage looks: an empty asset changes nothing");
+  var mine=new StageLight{sunStrength=2f}; lk.looks.Add(new BattleStageLooks.Look{place=StageKind.Jungle,hour=StageHour.Day,air=StageMood.Clear,light=mine}); lk.propSets.Add(new BattleStageLooks.PropSet{place=StageKind.Fields}); int hits=0;
+  foreach(StageKind k in Enum.GetValues(typeof(StageKind))) foreach(StageHour h in Enum.GetValues(typeof(StageHour))) foreach(StageMood m in Enum.GetValues(typeof(StageMood))) if(lk.LightFor(new StageChoice(k,h,m))!=null) hits++;
+  Check(hits==1&&lk.LightFor(jd)==mine&&lk.PropsFor(StageKind.Jungle)==null&&lk.PropsFor(StageKind.Fields)!=null,"Stage looks: a saved light is for its own place, hour and air, props for their own place");
+  var cp=mine.Copy(); cp.sunStrength=9f; Check(mine.sunStrength==2f&&BattleStagePlaces.Shown(new StageChoice(StageKind.Water,StageHour.Dusk)).Equals(new StageChoice(StageKind.Courtyard,StageHour.Dusk))&&BattleStagePlaces.Shown(jd).Equals(jd),"Stage looks: a place not built yet uses the courtyard's looks");
+  StagePlace.Prop bx; bool amid=StagePlace.Box(new StageProp{model="Brazier",side=2f,depth=1f,height=2.2f},out bx)&&!StagePlace.Fits(bx), tall=StagePlace.Box(new StageProp{model="Brazier",side=2f,depth=-6f,height=2.2f},out bx)&&!StagePlace.Fits(bx), back=StagePlace.Box(new StageProp{model="Brazier",side=2f,depth=8f,height=2.2f},out bx)&&StagePlace.Fits(bx)&&Math.Abs(bx.half-0.6f)<0.001f;
+  Check(amid&&tall&&back,"Stage props: a brazier among or tall in front of the fighters is flagged, one behind isn't");
+  Check(!StagePlace.Box(new StageProp{model="NoSuchTree",depth=8f},out bx)&&!StagePlace.Box(new StageProp{model="",depth=8f},out bx)&&!StagePlace.Box(new StageProp{model=null,depth=8f},out bx)&&!StagePlace.Box(null,out bx),"Stage props: a model that isn't there is skipped");
+  Check(Math.Abs(StagePlace.PictureTop(6f)-6.04f)<0.03f&&Math.Abs(StagePlace.PictureTop(40f)-3.66f)<0.03f,"Stage guides: how high the picture reaches");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

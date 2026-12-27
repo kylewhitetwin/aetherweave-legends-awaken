@@ -75,7 +75,7 @@ public class AudioClip:Object{ public static AudioClip Create(string n,int len,i
 public class AudioSource:Behaviour{ public float spatialBlend,time;  public AudioClip clip; public float volume,pitch; public bool loop,playOnAwake,isPlaying; public void Play(){} public void Stop(){} public void PlayOneShot(AudioClip c,float v){} public void PlayOneShot(AudioClip c){} }
 public static class SystemInfo{ public static int systemMemorySize,graphicsMemorySize,processorCount;  public static string deviceUniqueIdentifier=""; }
 public static class RectTransformUtility{ public static Vector2 WorldToScreenPoint(Camera c,Vector3 w){return new Vector2();}  public static bool ScreenPointToLocalPointInRectangle(RectTransform r,Vector2 p,Camera c,out Vector2 l){l=p;return true;} public static bool RectangleContainsScreenPoint(RectTransform r,Vector2 p,Camera c){return false;} }
-public class Camera:Behaviour{ public bool allowHDR;  public static Camera main; public Matrix4x4 worldToCameraMatrix, projectionMatrix; public Matrix4x4 CalculateObliqueMatrix(Vector4 p){return projectionMatrix;} public void CopyFrom(Camera c){} public void Render(){} public int cullingMask; public RenderTexture targetTexture; public float fieldOfView, nearClipPlane, farClipPlane; public Vector3 WorldToScreenPoint(Vector3 p){return p;} public Ray ScreenPointToRay(Vector3 p){return new Ray();} public Color backgroundColor; public CameraClearFlags clearFlags; public bool orthographic; }
+public class Camera:Behaviour{ public float orthographicSize, aspect; public bool allowHDR;  public static Camera main; public Matrix4x4 worldToCameraMatrix, projectionMatrix; public Matrix4x4 CalculateObliqueMatrix(Vector4 p){return projectionMatrix;} public void CopyFrom(Camera c){} public void Render(){} public int cullingMask; public RenderTexture targetTexture; public float fieldOfView, nearClipPlane, farClipPlane; public Vector3 WorldToScreenPoint(Vector3 p){return p;} public Ray ScreenPointToRay(Vector3 p){return new Ray();} public Color backgroundColor; public CameraClearFlags clearFlags; public bool orthographic; }
 public enum CameraClearFlags{Skybox=1,SolidColor=2,Depth=3,Nothing=4}
 public class AudioListener:Behaviour{}
 public enum RenderMode{ScreenSpaceOverlay,ScreenSpaceCamera,WorldSpace}
@@ -95,6 +95,7 @@ public class AnimationCurve{ public static AnimationCurve EaseInOut(float a,floa
 [RequireComponent(typeof(RectTransform))] public class CanvasRenderer:Component{}
 public enum RuntimeInitializeLoadType{AfterSceneLoad,BeforeSceneLoad}
 [AttributeUsage(AttributeTargets.Method)] public class RuntimeInitializeOnLoadMethodAttribute:Attribute{public RuntimeInitializeOnLoadMethodAttribute(){} public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType t){}}
+public static class ScreenCapture{ public static void CaptureScreenshot(string f){} }
 public static class GUIUtility{ public static void ExitGUI(){}  public static string systemCopyBuffer; }
 }
 namespace UnityEngine.Events{ public class UnityEvent{ public void AddListener(Action a){} public void RemoveAllListeners(){} public void Invoke(){} } public class UnityEvent<T>{ public void AddListener(Action<T> a){} public void RemoveAllListeners(){} } public delegate void UnityAction(); }

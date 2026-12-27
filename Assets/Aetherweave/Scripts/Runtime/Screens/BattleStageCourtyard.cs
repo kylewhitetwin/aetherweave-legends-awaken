@@ -36,11 +36,13 @@ namespace Aetherweave
         {
             var s = new CourtyardStage { look = look };
             s.Atmosphere(root, quality);
+            s.TakeSavedLight(look);
             var kit = new Kit(s);
             s.Floor(kit, root);
             s.Courtyard(kit, root, quality);
             s.Temple(kit);
             s.Foreground(root);
+            s.AddSavedProps(kit, root, StageKind.Courtyard, quality);
             kit.Emit(s, "CourtyardNear", root);
             s.City(root);
             s.Backdrop(root);

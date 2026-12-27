@@ -29,6 +29,7 @@ namespace Aetherweave
             var s = new JungleStage { look = look, detail = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
             s.dice = new System.Random(look.kind == StageKind.Fields ? 71 : 41);
             s.Air(root, quality);
+            s.TakeSavedLight(look);
             s.modelTint = new Color(0.74f, 0.78f, 0.66f);
             s.Ground(root);
             s.Scenery(root);
@@ -363,6 +364,7 @@ namespace Aetherweave
                     case Kind.Stump: k[bark].Frustum(at, i.r * 1.15f, i.r * 0.9f, i.h, 10, 1.4f, true, Quaternion.identity); break;
                 }
             }
+            AddSavedProps(k, root, look.kind, detail);
             k.Emit(this, "JungleNear", root);
             for (int i = 0; i < swaying.Length; i++)
                 if (swaying[i].Count > 0) sway.Add(Piece("SwayingLeaves", swaying[i].ToMesh("SwayingLeaves" + i), leaves, root, false).transform);
@@ -523,6 +525,7 @@ namespace Aetherweave
                 bankB = Batch("MistBanks", banks.Length, Unlit(t != null ? t : soft, Color.white, 2992), root);
             }
             if (look.mood == StageMood.Smoke) { puffs = Scatter(detail == 0 ? 6 : 14, 0f, 1f, 0f, 1f, 24f, 33f, 0.05f, 0.09f, 4f, 7f); puffB = Batch("Smoke", puffs.Length, Unlit(soft, Color.white, 2991), root); }
+            FireEffects(root, detail);   // only when a brazier was placed by hand
             Tick(0f, 0f, null);
         }
 
