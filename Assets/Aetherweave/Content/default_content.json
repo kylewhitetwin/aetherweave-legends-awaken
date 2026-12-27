@@ -3378,8 +3378,8 @@
    "boss": false,
    "intro": "stage_1-5",
    "outro": "",
-   "power": 1.78,
-   "attack": 1.322,
+   "power": 1.6,
+   "attack": 1.1,
    "waves": [
     {
      "enemies": [

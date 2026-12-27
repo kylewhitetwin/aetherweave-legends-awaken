@@ -170,6 +170,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   StageData f2=null; for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]=="1-2") f2=CAMP[i];
   int w2=0, ko2=0; for(int k=0;k<400;k++){ var l=new List<HeroEntry>(); foreach(var id in new[]{"tezca_prince","pip","rowan","hector","reyn"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1}); var r=BattleEngine.Simulate(f2,l,cfg,k,3000); if(r.won) w2++; ko2+=r.heroDeaths; }
   Check(w2>=396,"1-2: a new level 1 team wins "+w2+" of 400 ("+(ko2/400f).ToString("0.00")+" knocked out a fight)");
+  Check(!VoiceLines.Recordings && VoiceLines.Clip(CH["pip"],"tap1")==null,"the December recordings stay silent, wherever their files still are");
+  Check(System.IO.File.ReadAllText("Assets/Aetherweave/Resources/Render/AW_LitEmit.mat").Contains("- _EMISSION"),"a sample material keeps glows in phone builds");
   Check(System.IO.File.ReadAllText("Assets/Aetherweave/Resources/Render/AW_LitCut.mat").Contains("- _ALPHATEST_ON"),"a sample material keeps leaf cut-outs in phone builds");
   float keepAtk=f1.enemyAttack; f1.enemyAttack=60f; int fell=0, low=99; bool plainFalls=false;
   for(int pass=0;pass<2;pass++) for(int k=0;k<20;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=pass==0; e.NextWave(); for(int t=0;t<40;t++) foreach(var en in e.enemies.ToArray()) if(!en.dead) e.EnemyAct(en);
