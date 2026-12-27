@@ -18190,7 +18190,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Tell me I am wrong. Tell me the wheel lit itself.",
+     "text": "Tell me I am wrong. Tell me it was not your hand on the wheel.",
      "choices": []
     },
     {
@@ -18242,6 +18242,47 @@
      "text": "...What of the Weaver?",
      "choices": [],
      "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Who?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks at you. One by one, so do the priests.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The one on the wall, Great Chief. You were brought here to see it as a boy, as every child is.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "A stranger from beyond the world, who steps out of the wheel and can turn it by hand. Warriors follow, from lands no one can name. Any child in the market could tell you that much.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "That is a story for children.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Until today, half my priests would have agreed with you.",
+     "choices": []
     },
     {
      "kind": "Say",
