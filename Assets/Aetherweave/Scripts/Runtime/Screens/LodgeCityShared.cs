@@ -28,7 +28,7 @@ namespace Aetherweave
         /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).
         /// dawn/day/dusk/night: the scene is set then (its backdrop follows; with the 3D city off it can be played at any hour).</summary>
         public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; public bool dawn, day, dusk, night;
-            /// <summary>In Act 2: a city scene remembered (it plays in its city place), or the camp's version of a scene (HearthPlaces.CampVersion).</summary>
+            /// <summary>In Act 2: a city scene remembered (it plays in its city place), or the camp's version of a scene (CampScenes).</summary>
             public bool flashback, camp;
             /// <summary>The time of day the scene is set at, or Any.</summary>
             public HearthPlaces.Time Time { get { return dawn ? HearthPlaces.Time.Dawn : day ? HearthPlaces.Time.Day : dusk ? HearthPlaces.Time.Dusk : night ? HearthPlaces.Time.Night : HearthPlaces.Time.Any; } } }
@@ -62,27 +62,25 @@ namespace Aetherweave
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
                 var opt = new InviteOption { outing = o.id, name = o.name + TestVersion(o.id), place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>(),
                                            dawn = o.dawnOnly, day = o.dayOnly, dusk = o.duskOnly, night = o.nightOnly };
-                if (act2)
-                {
-                    string campPlace, campName;
-                    if (HearthPlaces.CampVersion(SceneKey(c.id), o.id, out campPlace, out campName)) { opt.camp = true; opt.place = campPlace; opt.name = campName; }
-                    else opt.flashback = !OpensInAct2(need);
-                }
+                // where it plays in Act 2 (step 8, CampScenes): at the camp, or in the city as a flashback
+                string campPlace, campName;
+                if ((act2 || TestMode.On && CampScenes.Always(SceneKey(c.id), o.id)) && CampScenes.Of(SceneKey(c.id), o.id, out campPlace, out campName)) { opt.camp = true; opt.place = campPlace; opt.name = campName + TestVersion(o.id); }
+                else opt.flashback = act2 && !AfterAct2(need);
                 bool feast = FeastDone;
                 if (withLines) foreach (var l in lines)
                 {
                     if (l.feast && !feast) continue;   // "F>" lines wait for the Tlaxcatlan feast
-                    opt.lines.Add(new SceneLine { who = l.who, text = l.text, mood = l.mood, branch = l.branch, options = l.options, guest = l.guest, name = l.guest ? GuestName(l.who, l.name) : null });
+                    opt.lines.Add(new SceneLine { who = l.who, text = opt.camp ? CampScenes.Line(SceneKey(c.id), o.id, l.text) : l.text, mood = l.mood, branch = l.branch, options = l.options, guest = l.guest, name = l.guest ? GuestName(l.who, l.name) : null });
                 }
                 list.Add(opt);
             }
             return list;
         }
 
-        /// <summary>A story lock that only opens once Act 1 is over.</summary>
-        static bool OpensInAct2(string need)
+        /// <summary>Waits for the end of Act 2 (Aurelian's coronation scene): the city is home again by then, so it's no flashback.</summary>
+        static bool AfterAct2(string need)
         {
-            return need != null && (need == DurganFreed || need == BartholomewFreed || need == "" || (Game.DB != null && (need == Game.DB.act2StartsAfter || need == Game.DB.act2EndsAfter)));
+            return need != null && (need == "" || (Game.DB != null && need == Game.DB.act2EndsAfter));
         }
 
         /// <summary>The name a guest of a scene shows: a non-hero's own name, else the hero's short name (griff shows Nsaku),

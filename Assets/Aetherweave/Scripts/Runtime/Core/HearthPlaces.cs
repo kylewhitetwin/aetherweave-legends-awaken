@@ -14,7 +14,7 @@ namespace Aetherweave
     /// painting toward an hour it wasn't painted at.
     /// They are loaded by name when a scene opens, not held by the database, so 72 big paintings never sit in memory.
     ///
-    /// In Act 2 a city scene plays as a flashback in its city place; a scene listed in CampReady plays at the camp instead.
+    /// In Act 2 a city scene plays as a flashback in its city place; some play at the camp instead (CampScenes).
     /// </summary>
     public static class HearthPlaces
     {
@@ -143,27 +143,6 @@ namespace Aetherweave
             var l = new List<Place>();
             foreach (var p in all.Values) if (p.camp == camp) l.Add(p);
             return l;
-        }
-
-        // ---------- Act 2 ----------
-
-        /// <summary>Scenes that play at the camp in Act 2 instead of as a flashback, "hero/outing": a stars, bath or room scene
-        /// whose text fits the camp place as written (nothing of the city, the palace or the building in it). Only these two so
-        /// far; the scene sort (step 8) adds the rest as they are touched up and approved.</summary>
-        static readonly HashSet<string> CampReady = new HashSet<string> { "noct/stars", "bartholomew/bath" };
-
-        /// <summary>The camp's version of an outing in Act 2: its place, and the name it's listed under. False when it stays in the city.</summary>
-        public static bool CampVersion(string hero, string outing, out string place, out string name)
-        {
-            place = name = null;
-            if (!CampReady.Contains(hero + "/" + outing)) return false;
-            switch (outing)
-            {
-                case "stars": place = "The Lookout Rock"; name = "Stargazing from the lookout rock"; return true;
-                case "bath": place = "The Hot Springs"; name = "The hot springs"; return true;
-                case "room": place = "Your Tent"; name = "Your tent"; return true;
-            }
-            return false;
         }
 
         // ---------- backgrounds ----------
