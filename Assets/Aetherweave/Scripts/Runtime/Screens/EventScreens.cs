@@ -551,7 +551,7 @@ namespace Aetherweave
             UI.Size(hd, -1, 40);
             var list = new List<ShopItem>();
             foreach (var i in e.store) if (i != null && i.enabled) list.Add(i);
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, GameRoot.Room(60 + 24));
+            var grid = Widgets.GridOf(content, new Vector2(330, ShopScreen.CardH), list.Count, GameRoot.Room(60 + 24));
             int have = EventSys.Currency(e);
             foreach (var item in list)
             {

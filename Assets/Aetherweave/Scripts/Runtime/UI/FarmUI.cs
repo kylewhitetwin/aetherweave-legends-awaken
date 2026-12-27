@@ -102,13 +102,13 @@ namespace Aetherweave
                 if (have <= 0) continue;
                 shown++;
                 var cc = c;
-                var row = Widgets.Row(parent, 60, 14);
-                var sp = Pic(row, Farm.CropArt(c), 56);
-                var stx = UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " cacao beans each  ›", 22, ink, TextAnchor.MiddleLeft);
-                UI.Size(stx, 560, 60);
+                var row = Widgets.Row(parent, 96, 14);
+                var sp = Pic(row, Farm.CropArt(c), 80);
+                var stx = UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " cacao beans each  ›", 24, ink, TextAnchor.MiddleLeft);
+                UI.Size(stx, 560, 96);
                 HeroInfoPopups.TapArea(stx, () => ShowCrop(cc)); if (sp != null) HeroInfoPopups.TapArea(sp, () => ShowCrop(cc));
-                UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 22), 160, 56);
-                UI.Size(UI.Button(row, "Sell all", () => Sell(cc, have, refresh), BtnStyle.Gold, 22), 180, 56);
+                UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 28), 160, 96);
+                UI.Size(UI.Button(row, "Sell all", () => Sell(cc, have, refresh), BtnStyle.Gold, 28), 180, 96);
             }
             if (shown == 0) UI.Size(UI.Text(parent, "You have no crops to sell. The Chinampa Fields grow them.", 22, UI.Mute), -1, 40);
         }
@@ -120,13 +120,13 @@ namespace Aetherweave
             {
                 if (c.rare) continue;
                 var cc = c;
-                var row = Widgets.Row(parent, 60, 14);
+                var row = Widgets.Row(parent, 96, 14);
                 bool sale = Farm.SeedOnSale(c);
                 int price = Farm.SeedPrice(c);
                 string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " cacao beans" : "from account level " + c.seedLevel);
-                var bp = Pic(row, Farm.CropArt(c), 56);
-                var btx = UI.Text(row, label + "  ›", 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft);
-                UI.Size(btx, 560, 60);
+                var bp = Pic(row, Farm.CropArt(c), 80);
+                var btx = UI.Text(row, label + "  ›", 24, sale ? ink : UI.Mute, TextAnchor.MiddleLeft);
+                UI.Size(btx, 560, 96);
                 HeroInfoPopups.TapArea(btx, () => ShowCrop(cc)); if (bp != null) HeroInfoPopups.TapArea(bp, () => ShowCrop(cc));
                 foreach (int n in new[] { 1, 5 })
                 {
@@ -137,8 +137,8 @@ namespace Aetherweave
                         AudioManager.I.Sfx("click");
                         GameRoot.I.RefreshTopBar();
                         refresh();
-                    }, n == 1 ? BtnStyle.Dark : BtnStyle.Gold, 22);
-                    UI.Size(b, 160, 56);
+                    }, n == 1 ? BtnStyle.Dark : BtnStyle.Gold, 28);
+                    UI.Size(b, 160, 96);
                     b.interactable = sale && Game.Save.gold >= price * n;
                 }
             }
@@ -250,9 +250,9 @@ namespace Aetherweave
                     GameRoot.I.RefreshTopBar();
                     GameRoot.I.CloseModal();
                     if (after != null) after();
-                }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 22);
-                UI.Size(b, -1, 62);
-                UI.IconLabel(b, Farm.DishArt(d), 54);
+                }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Size(b, -1, 100);
+                UI.IconLabel(b, Farm.DishArt(d), 78);
             }
             if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the Kitchen.", 22, UI.Ink);
             Close(m);
