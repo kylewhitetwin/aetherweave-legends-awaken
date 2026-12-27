@@ -1,0 +1,48 @@
+# Battle and balance handoff (27 Dec 2026)
+
+Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has the project rules and history: read its style sheet and project sections, then search it rather than reading it all (430 KB).
+
+**The plan:** https://claude.ai/artifact/EdXXDgotwjzX9fdHB4joXK (Claude doc, "The balance plan"). Keep it up to date after each step.
+**State:** content version 179, on `main` and `ui-phone`, and on Kyle's PC.
+
+## Done
+| Step | What |
+| --- | --- |
+| 1 | Measuring tools: `Tools/sim/score.sh` |
+| 2 | Hero cap 60 in Act 1 and 100 in Act 2, campaign levels 1 to 55, new EXP, enemies grow as heroes do, smaller healing and shields |
+| 4 | Eight new enemies with their own rules, line-ups per region, 19 Muse pictures and Aldent |
+| 3 | Heroes evened out: scores 94 to 110 |
+| Extra | Every fight is on the HD-2D stage (`BattleStageScreen` with a `BattleRequest`) |
+
+**Seen working in Unity, 27 Dec (stage 2-4):** the leap in, the new pictures as full figures, attack, knock-outs, wave 2, speed, Auto, Retreat, the defeat results, and going back to Story.
+**Not seen yet:** a win with rewards, the 1-1 lesson, a boss, towers, the Depths, events and trials on the stage, the eight new rules in action, the flat 2D battle after its fix, and anything on a phone.
+
+## Left to do
+1. **Stage fixes, seen in the 2-4 test:** with one enemy in front and one behind, the back one stands on top of the front one and their health bars overlap (`BattleStageLayout`, `LayRow`, `StageHud` enemy bars).
+2. **A stage per region.** Every fight is in the courtyard (`CourtyardStage.Build`). Kyle was offered jungle, lake, mountains, ruins and city; show him a plan first.
+3. **Trial fighters (plan step 5).** Optional in most fights, required in a few big story ones. **Show Kyle the required list before building.** Use the stronger of your own hero and the loan; that also fixes the duels 11-23 and 11-28.
+4. **Campaign fit (step 6).** 141 of 146 on goal. 4-3 and 10-2 are a little hard; 1-1, 1-2 and 1-4 are gentle on purpose. Refit after trial fighters.
+5. **Everything else (step 7).** Towers, the Depths, events (9 of 16 on goal) and trials, then beans, EXP and gems.
+6. **Play it (step 8).** Kyle also has to choose Safe or Risky normal fights (Beta menu switch, test mode).
+7. **Pictures still borrowed:** the recoloured beasts, the Ironshod Hound and the Jadeheart Golem.
+
+## Kyle's decisions
+- Wins: 75% for bosses. Normal fights: trying both 99% (Safe) and 90% (Risky).
+- Heroes: raise the weak, trim only the very top. Show old and new numbers before a balance change goes in.
+- Balam: talk about him for 1.0; don't store his art.
+- He likes short replies in plain words, numbered choices with a recommendation, and being told plainly what was and wasn't seen in Unity. Pushing and copying to his PC is always fine.
+
+## How to work
+- **Checks, all must pass:** `Tools/compile_check.sh </dev/null`, `AW_DEFINES=-d:AW_URP Tools/compile_check.sh </dev/null`, `Tools/sim/test.sh </dev/null` (prints ALL PASS).
+- **Balance:** `Tools/sim/score.sh campaign` (30 s), `heroes`, `towers`, `events`; `fit` (about 9 minutes: run it in the background) then `python3 Tools/sim/score_apply.py`; `fitevents` for events and the trial. A stage has `power` (enemy HP: length) and `attack` (enemy ATK: danger). `MODS="id:hp:atk"` with `ONLY=1` tries hero changes.
+- **Content:** bump `ContentVersion`, add an `UpdateNotes` line, and a `contentVersion < N` block for config or hero changes (heroes and config aren't rebuilt by an update; enemies and stages are).
+- **Push:** fetch, check `origin/main` is an ancestor of HEAD, push `ui-phone` and `ui-phone:main`. Never force. The repo is public: no Act 2 story text in tracked files.
+- **PC copy:** stage the PC's file, compare it with the last commit it should match, then write. **Never overwrite `Data/BattleConfig.asset`:** Unity keeps a fuller one and the content update patches it.
+- **Unity check** (needs Kyle's approval card each time; release the screen after; 1456x819): Play (701,54), wait 32 s, tap (805,581), wait 8 s, Story (199,296), drag (1250,630) to (1250,160), 2-4 at (905,446), Battle (688,568). Don't win a story fight on his save without asking.
+
+## Helpers
+Kyle has said yes to helpers. Give each one its own files, and let one chat make every balance number, commit and push.
+- **Stage builder:** region stages (`BattleStageCourtyard.cs` and new files beside it).
+- **Trial fighters:** `StageRules.cs`, the team screen, the lending rules.
+- **Balance runner:** `Tools/sim` and the content file; only after trial fighters land.
+- **Checker:** reads the result fresh and tries to break it with odd teams.
