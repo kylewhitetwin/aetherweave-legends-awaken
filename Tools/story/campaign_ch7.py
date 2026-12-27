@@ -121,7 +121,7 @@ stage("7-10", "The Sealed Door", 54, 1.0, [], "",
       ("The Sealed Door", "sanctum", [
           ("N", "At the bottom of the stair stands a round door of solid jade, taller than Xico standing on Pizo's shoulders. No handle, no hinge. In its centre, a carved jaguar face."),
           ("N", "Xico puts his shoulder to it and shoves. Nothing."),
-          ("S", "xico", "angry", "Barred. Of course it's barred."),
+          ("S", "xico", "angry", "Sealed. Of course it's sealed."),
           ("N", "Pizo sniffs along the seam."),
           ("S", "pizo", "serious", "Hot stone after rain. It's behind this. Close."),
           ("N", "Tezca puts his hand on the jaguar's face. The jade is warm. Under his palm it hums, the way the shards hum on Itzel's cushion when they sit together, and the door rolls aside."),
