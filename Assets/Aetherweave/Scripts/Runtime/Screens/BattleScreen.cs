@@ -228,7 +228,7 @@ namespace Aetherweave
             atkBtn = ActionButton(acts, "Attack", 116, new Color32(200, 168, 255, 255), 0, out dummy);
             skillBtn = ActionButton(acts, "Skill", 116, UI.Gold, 1, out skillLabel);
             ultBtn = ActionButton(acts, "Ultimate", 156, new Color32(255, 208, 96, 255), 2, out ultLabel);
-            defBtn = ActionButton(acts, "Defend", 104, new Color32(150, 205, 255, 255), 3, out dummy);
+            defBtn = ActionButton(acts, "Guard", 104, new Color32(150, 205, 255, 255), 3, out dummy);
             var sb = skillBtn.GetComponent<Image>();
             skillShade = UI.Image(sb.transform, new Color(0, 0, 0, 0.7f), UI.Circle, "Cooldown");
             UI.Fill(skillShade.rectTransform);
@@ -281,7 +281,7 @@ namespace Aetherweave
                 case 2:
                     u.energy = u.ultCost; // Tezca lends his strength for the lesson
                     required = 2; coach.Hint("battle_ult", "I've lent " + u.hero.ShortName + " my strength: energy is full! An Ultimate is each hero's strongest move. Tap Ultimate.", true); break;
-                case 3: required = 3; coach.Hint("battle_defend", "Defend halves the damage this hero takes until his next turn, and builds energy. Tap Defend.", true); break;
+                case 3: required = 3; coach.Hint("battle_defend", "Guard halves the damage this hero takes until his next turn, and builds energy. Tap Guard.", true); break;
                 case 4: coach.Hint(null, "Elements matter. An enemy marked WEAK takes 150% damage from this hero. Tap an enemy to target it, then pick any move. Hold anything for details.", false); break;
                 case 5: coach.Hint("battle_auto", "Auto lets your heroes fight on their own. Turn it on whenever you like.", false); break;
                 default: coach.ClearHint(); coachStep = -1; Tutorial.Finish("battle"); break;
@@ -357,7 +357,7 @@ namespace Aetherweave
                     body = Cfg.DescribeUltimate(u.hero.ultimate) + "\n\nEnergy <b>" + Mathf.FloorToInt(u.energy) + " / " + Mathf.RoundToInt(u.ultCost) + "</b>";
                     break;
                 default:
-                    title = "Defend";
+                    title = "Guard";
                     body = "Takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until " + u.name + "'s next turn, and gains " + Cfg.energyOnDefend + " energy.";
                     break;
             }
@@ -865,7 +865,7 @@ namespace Aetherweave
         void ShowActions(BattleUnit u)
         {
             SetActionsVisible(true);
-            hintText.text = UI.ByDevice("Tap an enemy to target, hold a move or fighter for details. ", "Tap an enemy to target. Keys 1-4. Hold for details. ") + "Defend: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
+            hintText.text = UI.ByDevice("Tap an enemy to target, hold a move or fighter for details. ", "Tap an enemy to target. Keys 1-4. Hold for details. ") + "Guard: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
             skillLabel.text = u.hero.skill.name;
             ultLabel.text = u.hero.ultimate.name;
             skillShade.gameObject.SetActive(u.cooldown > 0 || u.sealLeft > 0);
@@ -926,7 +926,7 @@ namespace Aetherweave
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("shield");
                         Burst(tv, col, e.effect);
                         if (tv.chibi != null) tv.chibi.actor.Play("guard");
-                        Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26);
+                        Popup(tv, "Guard  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26);
                         Refresh(tv);
                         yield return Wait(0.35f);
                         break;

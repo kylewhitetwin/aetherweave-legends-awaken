@@ -364,7 +364,7 @@ namespace Aetherweave
                 case 2:
                     u.energy = Cfg.ultimateCost;   // Tezca lends his strength for the lesson
                     required = 2; coach.Hint("battle_ult", "I've lent " + u.hero.ShortName + " my strength: energy is full! An Ultimate is each hero's strongest move. Tap Ultimate.", true); break;
-                case 3: required = 3; coach.Hint("battle_defend", "Defend halves the damage this hero takes until his next turn, and builds energy. Tap Defend.", true); break;
+                case 3: required = 3; coach.Hint("battle_defend", "Guard halves the damage this hero takes until his next turn, and builds energy. Tap Guard.", true); break;
                 case 4: coach.Hint(null, "Elements matter. An enemy marked WEAK takes 150% damage from this hero. Tap an enemy card to target it, then pick any move. Drag to turn the camera; hold anything for details.", false); break;
                 case 5: coach.Hint("battle_auto", "Auto lets your heroes fight on their own. Turn it on whenever you like.", false); break;
                 default: coach.ClearHint(); coachStep = -1; Tutorial.Finish("battle"); break;

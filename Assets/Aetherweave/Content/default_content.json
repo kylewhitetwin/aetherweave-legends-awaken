@@ -15114,7 +15114,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Shy things bite when they're cornered, Tochin. Hold still, and I'll tend to your wounds.",
+     "text": "Shy things bite when they're cornered, Tochin. Step back, and give it room to run.",
      "choices": [],
      "emotion": "serious",
      "enter": "walk",
@@ -15130,7 +15130,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Tezca?! What are you doing down here? You're supposed to be up at the temple!",
+     "text": "Tezca?! What are you doing down here? You're supposed to be up at the palace!",
      "choices": [],
      "emotion": "surprised"
     },
@@ -15147,7 +15147,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared. They never come this far.",
+     "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared.",
      "choices": [],
      "emotion": "sad"
     },
@@ -15201,7 +15201,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sells cacao and keeps a spear behind his stall. So did his mother.",
+     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a spear before he's handed a trade. My father sells cacao and keeps a spear behind his stall. So did his mother.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15319,6 +15319,11 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "at": "centerright"
+    },
+    {
      "kind": "Say",
      "speaker": "rowan",
      "text": "Of course you could. Sit. Let me see that leg.",
@@ -15328,7 +15333,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "So. The Chief's son brings a stranger in strange clothes into the market, on the day the city burns.",
+     "text": "So. The Great Chief's son brings a stranger in strange clothes into the market, on the day beasts overrun it.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15404,7 +15409,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Then here's something real. Something is driving the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
+     "text": "Then here's something real. Something has scared the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15425,7 +15430,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them Cinder Bats with wings like embers.",
+     "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them a cloud of Cinder Bats.",
      "choices": []
     },
     {
