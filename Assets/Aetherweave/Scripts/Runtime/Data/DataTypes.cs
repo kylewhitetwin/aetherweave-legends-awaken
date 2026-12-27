@@ -10,7 +10,8 @@ namespace Aetherweave
     public enum Personality { Cheerful, Stoic, Brooding, Fierce, Suave, Gracious, Honorable, Roguish }
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
-    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name, Stage }
+    /// <summary>Append only. Picture: a full-screen story picture (label = its file name in Resources/Story/Pictures; empty puts it away).</summary>
+    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name, Stage, Picture }
     /// <summary>A hero's face in a story line (expression sheets, one sprite each). Append only.</summary>
     public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused,
         // Tezca's campaign poses (27 Dec). Append only: assets keep the number. A hero without one uses Emotions.Near.

@@ -24,7 +24,7 @@ namespace Aetherweave
         static readonly Color NarrationInk = new Color32(224, 212, 238, 255);
 
         RectTransform root, box, choiceBox, top, stage, sideRow, indicator, plate;
-        Image bg, curtain, emblemL, emblemR, plateImage;
+        Image bg, picture, curtain, emblemL, emblemR, plateImage;
         Sprite plateFull, platePlain;
         RawImage portrait;
         Text nameText, bodyText;
@@ -39,6 +39,9 @@ namespace Aetherweave
         MusicTrack previous;
         AudioClip previousClip;
         float quake;
+        // the full-screen story picture (null: none up), and how long it has been drifting
+        CanvasGroup pictureFade;
+        float pictureT;
         // the log of lines shown so far, and whether the text box is hidden (tap the screen to bring it back)
         readonly List<string> log = new List<string>();
         bool hidden;
@@ -104,6 +107,11 @@ namespace Aetherweave
             UI.Hit(root, Advance);
             // the cast stands here, between the scene and the text box
             stage = UI.Fill(UI.Node("Stage", root));
+            // a full-screen story picture covers the place and the cast, under the curtain and the text box
+            picture = UI.Cover(root, null, Color.white);
+            pictureFade = picture.transform.parent.gameObject.AddComponent<CanvasGroup>();
+            pictureFade.alpha = 0f; pictureFade.blocksRaycasts = false; pictureFade.interactable = false;
+            pictureFade.gameObject.SetActive(false);
             // a black curtain for scene cuts
             curtain = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Curtain");
             UI.Fill(curtain.rectTransform);
@@ -290,6 +298,10 @@ namespace Aetherweave
                     case StoryLineKind.Background:
                         if (line.background != null) yield return Cut(line.background, i == 0);
                         break;
+                    case StoryLineKind.Picture:
+                        if (string.IsNullOrEmpty(line.label)) yield return HidePicture();
+                        else yield return ShowPicture(line.label);
+                        break;
                     case StoryLineKind.Sfx:
                         if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
                         break;
@@ -362,6 +374,55 @@ namespace Aetherweave
             if (IsOpen) box.gameObject.SetActive(boxOn && !hidden);
         }
 
+        const float PictureIn = 0.6f, PictureOut = 0.45f, PictureBeat = 2.4f;
+
+        /// <summary>A full-screen story picture: it fades in with the words away for a moment (a tap brings them back early), then
+        /// stays behind the text box and drifts closer, until a Picture line with no name, a scene cut or the end. A picture that
+        /// isn't in the project yet is skipped, and the scene plays as before.</summary>
+        IEnumerator ShowPicture(string name)
+        {
+            var req = Resources.LoadAsync<Sprite>("Story/Pictures/" + name);
+            while (!req.isDone) { if (!IsOpen) yield break; yield return null; }
+            var s = req.asset as Sprite;
+            if (!IsOpen || s == null) yield break;
+            if (pictureFade.gameObject.activeSelf && picture.sprite != s) yield return HidePicture();
+            if (!IsOpen) yield break;
+            picture.sprite = s;
+            picture.GetComponent<AspectRatioFitter>().aspectRatio = s.rect.width / s.rect.height;
+            picture.rectTransform.localScale = Vector3.one;
+            pictureT = 0f;
+            pictureFade.gameObject.SetActive(true);
+            if (skipping) { pictureFade.alpha = 1f; yield break; }
+            indicator.gameObject.SetActive(false);
+            box.gameObject.SetActive(false); top.gameObject.SetActive(false);
+            for (float t = 0; t < PictureIn && IsOpen; t += Time.unscaledDeltaTime) { pictureFade.alpha = Mathf.SmoothStep(0f, 1f, t / PictureIn); yield return null; }
+            if (!IsOpen) yield break;
+            pictureFade.alpha = 1f;
+            advance = false;
+            for (float t = 0; t < PictureBeat && IsOpen && !advance && !skipping; t += Time.unscaledDeltaTime) yield return null;
+            if (!IsOpen) yield break;
+            advance = false;
+            box.gameObject.SetActive(!hidden); top.gameObject.SetActive(!hidden);
+        }
+
+        IEnumerator HidePicture()
+        {
+            if (pictureFade == null || !pictureFade.gameObject.activeSelf) yield break;
+            for (float t = 0; t < PictureOut && IsOpen && !skipping; t += Time.unscaledDeltaTime) { pictureFade.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / PictureOut); yield return null; }
+            if (IsOpen) DropPicture();
+        }
+
+        /// <summary>Puts the picture away at once and lets go of its art (each is a few megabytes).</summary>
+        void DropPicture()
+        {
+            if (pictureFade == null || !pictureFade.gameObject.activeSelf) return;
+            var s = picture.sprite;
+            picture.sprite = null;
+            pictureFade.alpha = 0f;
+            pictureFade.gameObject.SetActive(false);
+            if (s != null) Resources.UnloadAsset(s.texture);
+        }
+
         void SetBackground(Sprite s)
         {
             bg.sprite = s;
@@ -372,9 +433,10 @@ namespace Aetherweave
         /// <summary>A scene cut: fade to black, clear the stage, new place, fade back in.</summary>
         IEnumerator Cut(Sprite s, bool first)
         {
-            if (first || skipping || (cast.Count == 0 && bg.sprite == s)) { ClearStage(); SetBackground(s); yield break; }
+            if (first || skipping || (cast.Count == 0 && bg.sprite == s && !pictureFade.gameObject.activeSelf)) { ClearStage(); DropPicture(); SetBackground(s); yield break; }
             yield return Curtain(0f, 1f, 0.28f);
             ClearStage();
+            DropPicture();
             SetBackground(s);
             yield return Curtain(1f, 0f, 0.34f);
         }
@@ -680,6 +742,13 @@ namespace Aetherweave
             if (root == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             TickStage(dt);
+            // a story picture drifts slowly closer, unless motion is turned down
+            if (picture != null && picture.sprite != null && !Settings.ReduceMotion)
+            {
+                pictureT += dt;
+                float z = 1f + 0.05f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(pictureT / 24f));
+                picture.rectTransform.localScale = new Vector3(z, z, 1f);
+            }
             if (indicator != null && indicator.gameObject.activeSelf)
                 indicator.anchoredPosition = new Vector2(-417 * K, 50 * K + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3.2f)) * 6f);
             // a quake shakes the scene and the stage, not the text box
@@ -698,6 +767,7 @@ namespace Aetherweave
         {
             if (root == null) return;
             Voice.Stop();
+            DropPicture();
             if (routine != null && GameRoot.I != null) GameRoot.I.StopCoroutine(routine);
             routine = null;
             UnityEngine.Object.Destroy(root.gameObject);

@@ -15532,6 +15532,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_01_first_sight"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "You lie at the foot of a great stone wheel, its rings glowing. Across from you kneels someone young in jade and gold feathers, hands shaking.",
@@ -15562,6 +15566,9 @@
       }
      ],
      "emotion": "confused"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -16111,6 +16118,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_02_father_kneels"
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I'm sorry. I'm so sorry.",
@@ -16143,6 +16154,9 @@
      "name": "Balam",
      "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -19219,6 +19233,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_09_yaretzi"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "An old tamandua sits on the step of the council house, straight-backed, a carved staff across her knees. She does not stand when Tezca comes.",
@@ -19249,6 +19267,9 @@
      "text": "His son. Not his warriors.",
      "choices": [],
      "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -20417,6 +20438,10 @@
      "at": "right"
     },
     {
+     "kind": "Picture",
+     "label": "cg_03_white_plume"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Light rises round the warrior like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Tochin catches it.",
@@ -20428,6 +20453,9 @@
      "text": "Where did he go?!",
      "choices": [],
      "emotion": "surprised"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -21770,6 +21798,10 @@
      ]
     },
     {
+     "kind": "Picture",
+     "label": "cg_10_tochin_waves"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Tochin sits up, half asleep, sees a shape standing over Tezca, and does what he does with every shape he doesn't know. He waves.",
@@ -21788,6 +21820,9 @@
      "speaker": "",
      "text": "The shadow freezes. One heartbeat. Two.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -22653,6 +22688,10 @@
      "name": "Neli"
     },
     {
+     "kind": "Picture",
+     "label": "cg_11_floor_bursts"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The floor bursts. Up through the planks comes an alligator covered in lamp oil and grain dust, with everyone else behind him.",
@@ -22671,6 +22710,9 @@
      "emotion": "embarrassed",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -24607,6 +24649,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_12_star_calendar"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Chained to the calendar is an old owl with ink-stained fingers. He turns his head all the way round, and sees them.",
@@ -24628,6 +24674,9 @@
      "choices": [],
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -26531,6 +26580,10 @@
      "emotion": "embarrassed"
     },
     {
+     "kind": "Picture",
+     "label": "cg_13_drum_tower"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He climbs. At the top he beats the great drum once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the drum did.",
@@ -26548,6 +26601,9 @@
      "speaker": "",
      "text": "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Kanek's smugglers row for the chain boom with axes.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -27282,6 +27338,10 @@
      "at": "centerright"
     },
     {
+     "kind": "Picture",
+     "label": "cg_14_last_mural"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The last wall: one priest alone, carrying the wheel's heart north toward a lake. He wears a jaguar helmet. In his hand is a jade sword.",
@@ -27292,6 +27352,9 @@
      "speaker": "",
      "text": "Tezca stops. The lamp shakes.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -28210,6 +28273,10 @@
      "speaker": "",
      "text": "On the other side of the door, Tezca lies awake and listens to every word.",
      "choices": []
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_04_blanket"
     },
     {
      "kind": "Narrate",
@@ -29335,6 +29402,10 @@
      "at": "right"
     },
     {
+     "kind": "Picture",
+     "label": "cg_15_great_bridge"
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I'm in your way. Both of you. And I'm not moving until you hear me.",
@@ -29361,6 +29432,9 @@
      "speaker": "",
      "text": "Kusi reads them aloud, in a voice that carries down both sides of the gorge. Both messages. Same hound, same steel, same lie.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -30525,6 +30599,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_16_lagoon_shard"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Queen Jaci sets down her spear, walks into the lagoon, and dives. A long time later she comes up in the middle of it with the light in her paws. She swims back and holds it out to Tezca: a shard, glowing gold.",
@@ -30538,6 +30616,9 @@
      "name": "Queen Jaci",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -31343,6 +31424,10 @@
      "emotion": "sad"
     },
     {
+     "kind": "Picture",
+     "label": "cg_17_empty_plaza"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Tochin, its strap snapped.",
@@ -31356,6 +31441,9 @@
      "emotion": "sad",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -31876,6 +31964,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_05_ring_of_spears"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Aldent walks through the ring to Tezca, slowly, and looks him over the way he did in Wayra's tent. He lifts the satchel off Tezca's shoulder, opens it, and looks at the two shards glowing inside.",
@@ -31889,6 +31981,9 @@
      "name": "Neli",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -32909,6 +33004,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_06_six_in_chains"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl with ink-stained fingers. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
@@ -32922,6 +33021,9 @@
      "emotion": "surprised",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -34529,6 +34631,10 @@
      "at": "left"
     },
     {
+     "kind": "Picture",
+     "label": "cg_18_a_hair_away"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The Weaver closes both hands round the stone. The chain between it and the boar snaps. Durgan's sword stops in mid-swing, a hair from Bram's head. The boar looks down at his crocodile, and his eyes are his own.",
@@ -34551,6 +34657,9 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -34719,10 +34828,17 @@
      ]
     },
     {
+     "kind": "Picture",
+     "label": "cg_19_last_embrace"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Balam stands, and pulls his son up with him, and holds him for a long moment. He doesn't say anything else. He goes up into the dark toward the wheel.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     }
    ]
   },
@@ -34977,6 +35093,10 @@
      "name": "Aldent"
     },
     {
+     "kind": "Picture",
+     "label": "cg_07_father_falls"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Tezca kneels by his father, and picks up the jade sword.",
@@ -35040,10 +35160,17 @@
      "at": "left"
     },
     {
+     "kind": "Picture",
+     "label": "cg_20_wheel_breaks"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He falls. And the wheel, burning with every stone at once and no hand to hold it, cracks. The crack runs round its rim with a sound like the sky tearing. Half of the wheel vanishes into light, the way the Weaver went. The other half crashes to the floor, and most of the shards fly out of it like sparks, out of the windows, over the city, over the lake, far away in every direction. A few fall ringing to the floor. Tezca is thrown against the wall, and the world goes dark.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     }
    ]
   },
@@ -35455,6 +35582,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_08_far_shore"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The far shore of the lake, at sunrise. A small canoe pulled up in the reeds. A boy sits on the bank with no feather, no father, no friend, and no city, looking back across the water at the smoke.",
@@ -35471,6 +35602,9 @@
      "speaker": "",
      "text": "End of Act 1.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Stage",

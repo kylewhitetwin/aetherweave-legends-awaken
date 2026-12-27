@@ -18,6 +18,8 @@ namespace Aetherweave.EditorTools
 
         /// <summary>Story art for named people who are not heroes (Itzel, Balam...), loaded as sprites while a scene plays.</summary>
         public const string CastRoot = "Assets/Aetherweave/Resources/Story/Cast";
+        /// <summary>Full-screen story pictures (StoryLineKind.Picture), cg_&lt;nn&gt;_&lt;name&gt;.png: 2048 wide.</summary>
+        public const string StoryPictureRoot = "Assets/Aetherweave/Resources/Story/Pictures";
 
         /// <summary>Costume art, loaded at run time by CharacterData: Portraits (menus, battle), Full (cut-out full body), Sheets (reference sheets).</summary>
         public const string CostumeRoot = "Assets/Aetherweave/Resources/Costumes";
@@ -199,7 +201,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot) || assetPath.StartsWith(Lodge2DRoot) || assetPath.StartsWith(HearthRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(StoryPictureRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot) || assetPath.StartsWith(Lodge2DRoot) || assetPath.StartsWith(HearthRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -319,7 +321,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, PrivateLentRoot, BannerRoot, BackdropRoot, TitleRoot, LodgeMapRoot, TacticsRoot, LodgeWeatherRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, StoryPictureRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, PrivateLentRoot, BannerRoot, BackdropRoot, TitleRoot, LodgeMapRoot, TacticsRoot, LodgeWeatherRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)

@@ -1,0 +1,57 @@
+"""Places the 20 story pictures in the campaign's scenes as Picture lines (label = file name; empty = put away).
+Safe to run again, and to run after a campaign_ch*.py script has rebuilt its chapter: old Picture lines are removed first.
+Each entry: scene, picture, the line it comes up before, the last line it stays for (None: to the end of the scene).
+Usage: python3 Tools/story/pictures.py [--check]"""
+import json, os, sys
+CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets/Aetherweave/Content/default_content.json")
+PLACES = [
+ ("tut_prologue", "cg_01_first_sight", "You lie at the foot of a great stone wheel", "You're not what I asked for."),
+ ("tut_prologue", "cg_02_father_kneels", "I'm sorry. I'm so sorry.", "We will make this right, together."),
+ ("stage_2-13", "cg_09_yaretzi", "An old tamandua sits on the step", "His son. Not his warriors."),
+ ("stage_3-8_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
+ ("stage_4-7", "cg_10_tochin_waves", "Tochin sits up, half asleep", "The shadow freezes."),
+ ("stage_4-16", "cg_11_floor_bursts", "The floor bursts.", "Sorry! Wrong room!"),
+ ("stage_5-16", "cg_12_star_calendar", "Chained to the calendar is", "You asked for us."),
+ ("stage_6-15", "cg_13_drum_tower", "He climbs. At the top", "For a heartbeat, nothing."),
+ ("stage_7-8", "cg_14_last_mural", "The last wall: one priest alone", "Tezca stops. The lamp shakes."),
+ ("stage_7-17", "cg_04_blanket", "At dawn he opens the door.", None),
+ ("stage_8-17", "cg_15_great_bridge", "I'm in your way. Both of you.", "Kusi reads them aloud"),
+ ("stage_9-13_after", "cg_16_lagoon_shard", "Queen Jaci sets down her spear", "For longer than anyone remembers"),
+ ("stage_10-5", "cg_17_empty_plaza", "Bram has gone ahead, alone", "This is the boar's."),
+ ("stage_10-13", "cg_05_ring_of_spears", "Aldent walks through the ring", "My lord says: you carried his stones"),
+ ("stage_11-7", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),
+ ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the stone.", "Next life. You're buying."),
+ ("stage_11-24", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
+ ("stage_11-27_after", "cg_07_father_falls", "Tezca kneels by his father", None),
+ ("stage_11-28_after", "cg_20_wheel_breaks", "He falls. And the wheel", "He falls. And the wheel"),
+ ("stage_11-30", "cg_08_far_shore", "The far shore of the lake, at sunrise.", "End of Act 1."),
+]
+
+def place(lines, name, first, last, blank):
+    def find(t, a=0):
+        hits = [i for i, l in enumerate(lines) if i >= a and (l.get("text") or "").startswith(t)]
+        assert len(hits) == 1, (name, t, len(hits))
+        return hits[0]
+    a = find(first); b = len(lines) - 1 if last is None else find(last, a)
+    # nothing may jump out of the picture past its closing line, or into the middle of it
+    labels = {l["label"]: i for i, l in enumerate(lines) if l["kind"] == "Label"}
+    for i, l in enumerate(lines):
+        for t in [l.get("label")] * (l["kind"] == "Jump") + [c.get("jump") for c in l.get("choices") or [] if c.get("jump")]:
+            assert (a <= i <= b) == (a <= labels[t] <= b), (name, "a jump crosses the picture", t)
+    assert not any(l["kind"] == "Background" for l in lines[a:b + 1]), name
+    if last is not None: lines.insert(b + 1, dict(blank, kind="Picture"))
+    lines.insert(a, dict(blank, kind="Picture", label=name))
+
+def main(check=False):
+    raw = open(CONTENT, encoding="utf-8").read(); d = json.loads(raw)
+    S = {s["id"]: s for s in d["stories"]}
+    for s in d["stories"]: s["lines"] = [l for l in s["lines"] if l["kind"] != "Picture"]
+    for sid, name, first, last in PLACES: place(S[sid]["lines"], name, first, last, {})
+    out = json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else "")
+    if check:
+        assert out == raw, "story pictures are out of place: run python3 Tools/story/pictures.py"
+        print("PASS Story pictures: all", len(PLACES), "are in their scenes, each put away or kept to the end"); return
+    open(CONTENT, "w", encoding="utf-8").write(out)
+    print(len(PLACES), "pictures placed")
+
+if __name__ == "__main__": main("--check" in sys.argv)
