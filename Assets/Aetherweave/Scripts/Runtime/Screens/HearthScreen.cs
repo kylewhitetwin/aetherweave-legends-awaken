@@ -10,7 +10,7 @@ namespace Aetherweave
     /// The Hearth (owner, 26 Dec 2026: "The Hearth plan", step 3): three heroes stand by the fire, big and close (HearthDay picks
     /// them: the pinned favourite in the middle, then news, then the day's draw). One greets you, then two trade a line. A
     /// townsperson with news stands at the edge. Tap a hero to talk, spend time or pin him; "All heroes" pulls up the roster
-    /// drawer; "Places" lists the places with open scenes and who is there. The favour board comes with step 5.
+    /// drawer; "Places" lists the places with open scenes and who is there; "Keepsakes" opens their shelf. The favour board comes with step 5.
     /// </summary>
     public class HearthScreen : GameScreen
     {
@@ -123,6 +123,8 @@ namespace Aetherweave
             Widgets.HeroTabs(tabs, 2);
             var all = UI.Button(root, "All heroes", Drawer, BtnStyle.Gold, 28);
             UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 68));
+            var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
+            UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 68));
             var places = UI.Button(root, "Places", ShowPlaces, BtnStyle.Dark, 28);
             UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 20), new Vector2(230, 68));
         }
@@ -202,6 +204,7 @@ namespace Aetherweave
             var hearts = Widgets.Row(m, 40, 0);
             hearts.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
             UI.Hearts(hearts, Mathf.Min(h.bond, cap), cap, 34);
+            GameRoot.ModalText(m, Game.BondStage(Mathf.Min(h.bond, cap)), 24, UI.GoldLight);
             var news = HearthDay.For(c);
             UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  <color=#ffd36a>(new)</color>" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 28), -1, 72);
             UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 28), -1, 72);

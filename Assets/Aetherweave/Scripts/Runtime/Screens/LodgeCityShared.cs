@@ -127,6 +127,13 @@ namespace Aetherweave
             return Game.Save.seenScenes != null && Game.Save.seenScenes.Contains(SeenKey(heroId, outing));
         }
 
+        /// <summary>Whether this hero has a scene for an outing (Keepsakes and the tests).</summary>
+        public static bool HasScene(string heroId, string outing)
+        {
+            Dictionary<string, HangLine[]> scenes;
+            return !string.IsNullOrEmpty(heroId) && InviteScenes.TryGetValue(SceneKey(heroId), out scenes) && scenes != null && scenes.ContainsKey(outing);
+        }
+
         /// <summary>One of a hero's outing scenes, for the Scenes watched list.</summary>
         public class SceneEntry { public string outing, name, place; public bool seen; }
 

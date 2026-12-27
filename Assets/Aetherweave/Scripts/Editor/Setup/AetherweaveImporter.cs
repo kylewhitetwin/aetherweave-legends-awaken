@@ -44,7 +44,7 @@ namespace Aetherweave.EditorTools
         public const string LodgeMapRoot = "Assets/Aetherweave/Resources/LodgeMap";   // the 3D Lodge's baked city map (25 Dec)
         public const string TacticsRoot = "Assets/Aetherweave/Resources/Tactics";     // Tactics battle scene backgrounds (25 Dec)
         public const string LodgeWeatherRoot = "Assets/Aetherweave/Resources/LodgeWeather";   // 3D Lodge weather icons and effects (25 Dec)
-        static bool IsExtraRoot(string p) { return p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot); }
+        static bool IsExtraRoot(string p) { return p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
@@ -53,6 +53,8 @@ namespace Aetherweave.EditorTools
         public const string PrivateSideRoot = "Assets/Aetherweave/Private/Resources/Sides";
         /// <summary>The 2D city's painted district maps (one big picture each): kept sharp up to 4096, mipmapped for phones.</summary>
         public const string Lodge2DRoot = "Assets/Aetherweave/Resources/Lodge2D";
+        /// <summary>The Keepsakes page's pictures (one per hero, &lt;hero id&gt;.png): sprites.</summary>
+        public const string KeepsakeRoot = "Assets/Aetherweave/Resources/Keepsakes/";
         /// <summary>The Hearth's painted places (bg_&lt;name&gt;.png, HearthPlaces): textures loaded by name when a scene opens.</summary>
         public const string HearthRoot = "Assets/Aetherweave/Resources/Hearth/";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";

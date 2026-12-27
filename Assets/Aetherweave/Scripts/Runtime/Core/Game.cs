@@ -754,6 +754,9 @@ namespace Aetherweave
             return Act2Started ? MaxBond : 5;
         }
 
+        /// <summary>The name of a bond level (owner, 26 Dec: "The Hearth plan"): two levels to a stage.</summary>
+        public static string BondStage(int bond) { return bond <= 2 ? "Stranger" : bond <= 4 ? "Friend" : bond <= 6 ? "Close friend" : bond <= 8 ? "Crew" : "Kin"; }
+
         /// <summary>Why the bond stops at 5 for this hero right now, or "" when it doesn't.</summary>
         public static string BondCapReason(string id)
         {

@@ -1170,6 +1170,20 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     var ban=HearthDay.Banter(by); Check(ban.Count==2 && ban[0].who!=ban[1].who && ban.TrueForAll(b=>b.who.tapLines.Contains(b.line)),"Hearth: two of the three trade their own lines"); by[1].tapLines=new List<string>(); by[2].tapLines=null; Check(HearthDay.Banter(by).Count==0,"Hearth: no banter when only one has something to say"); for(int i=0;i<by.Count;i++) by[i].tapLines=tapKeep[i];
     bool town=true; for(int i=0;i<LodgeCityScreen.TownNewsCount;i++){ Citizens.Type tw; string tt,tl; town&=LodgeCityScreen.TownNews(i,out tw,out tt,out tl) && !string.IsNullOrEmpty(tt) && !string.IsNullOrEmpty(tl); } Check(town,"Hearth: every townsperson's news has a face, a trade and a line");
     Check(LodgeCityScreen.InviteOptions("noct",false).Count==LodgeCityScreen.InviteOptions("noct").Count && LodgeCityScreen.InviteOptions("noct",false).TrueForAll(o=>o.lines.Count==0),"Hearth: the quick list leaves out the scenes' text");
+    // step 4: bond stages and keepsakes
+    Check(Game.BondStage(1)=="Stranger" && Game.BondStage(2)=="Stranger" && Game.BondStage(3)=="Friend" && Game.BondStage(5)=="Close friend" && Game.BondStage(8)=="Crew" && Game.BondStage(9)=="Kin" && Game.BondStage(10)=="Kin","Hearth: the bond stages' names");
+    { var toldKeep=SL.keepsakesTold; SL.keepsakesTold=new List<string>(); var readKeep=new List<string>(SL.readStories); SL.readStories.Clear(); SL.seenScenes=new List<string>();
+      string noItem="",badScene=""; var cards=new HashSet<string>(); foreach(var ch in db.characters) if(ch!=null){ cards.Add(Game.Card(ch.id)); if(Keepsakes.Of(ch)==null) noItem+=" "+ch.id; }
+      foreach(var i in Keepsakes.All){ if(!cards.Contains(i.hero)) badScene+=" "+i.hero; else if(!i.after.StartsWith("ep") && !LodgeCityScreen.HasScene(i.hero,i.after)) badScene+=" "+i.hero+"/"+i.after; else if(i.finalLine!=null && !(LodgeCityScreen.HasScene(i.hero,i.hero+"_final1")&&LodgeCityScreen.HasScene(i.hero,i.hero+"_final2"))) badScene+=" "+i.hero+"/final"; }
+      Check(noItem=="" && Keepsakes.All.Count==43,"Hearth: every hero has one keepsake"+noItem); Check(badScene=="","Hearth: every keepsake comes from a scene he has"+badScene);
+      foreach(var hid in new[]{"pizo","tezca"}) if(Game.Owned(hid)==null) Game.AddHero(hid);
+      Check(!Keepsakes.Has(CH["noct"]) && !Keepsakes.Has(CH["tezca"]),"Hearth: no keepsake before its scene");
+      LodgeCityScreen.MarkSceneSeen("noct","room"); SL.readStories.Add(Game.EpisodeKey(CH["tezca"],2)); SL.readStories.Add(Game.EpisodeKey(CH["tavi"],2));
+      Check(Keepsakes.Has(CH["noct"]) && Keepsakes.Has(CH["tezca"]) && !Keepsakes.Has(CH["tavi"]),"Hearth: a Hearth scene or a bond story gives its keepsake");
+      Keepsakes.Tell(CH["noct"]); Keepsakes.Tell(CH["noct"]); Keepsakes.Tell(CH["tavi"]); Check(SL.keepsakesTold.Count==1 && SL.keepsakesTold[0]=="noct","Hearth: a new keepsake is told once"); Keepsakes.Seen(); Check(SL.keepsakesTold.Contains("tezca") && SL.keepsakesTold.Count==2,"Hearth: opening the page counts as told");
+      LodgeCityScreen.MarkSceneSeen("pizo","room"); string pl=Keepsakes.Line(CH["pizo"]); Check(!Keepsakes.Returned(CH["pizo"]) && pl.StartsWith("It was his"),"Hearth: you mind Pizo's fish until his final scene");
+      LodgeCityScreen.MarkSceneSeen("pizo","pizo_final2"); Check(Keepsakes.Returned(CH["pizo"]) && Keepsakes.Line(CH["pizo"]).StartsWith("It's back with him") && Keepsakes.Has(CH["pizo"]),"Hearth: then he has it back, and its place stays on the shelf");
+      SL.keepsakesTold=toldKeep; SL.readStories.Clear(); SL.readStories.AddRange(readKeep); }
     Game.Owned("noct").bond=noctBond; SL.seenScenes=seen3; SL.hearthPin=pinKeep; SL.hearthKnown=knownKeep; SL.hearthNews=newsKeep; SL.hearthVisited=visKeep;
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";

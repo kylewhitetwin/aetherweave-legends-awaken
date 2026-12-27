@@ -995,7 +995,7 @@ namespace Aetherweave
             int bond = h != null ? Mathf.Min(h.bond, cap) : 0;
             var row = Widgets.Row(p, 44, 18);
             UI.Hearts(row, bond, cap, cap > 5 ? 26 : 34);
-            var bt = UI.Text(row, "Bond " + bond + " / " + cap + (h != null && bond < cap ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/" + Game.BondNeed(bond) + " to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var bt = UI.Text(row, "Bond " + bond + " / " + cap + (h != null ? "  ·  " + Game.BondStage(bond) : "") + (h != null && bond < cap ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/" + Game.BondNeed(bond) + " to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(bt, 640, 44);
             string why = h != null ? Game.BondCapReason(h.id) : "";
             var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Bonds 1-5 add " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats each, and Bond 10 adds " + Mathf.RoundToInt(Game.DB.battle.bond10Bonus * 100) + "% more." + (why != "" ? " " + why : ""), 22, UI.Mute, TextAnchor.UpperLeft);
@@ -1041,7 +1041,7 @@ namespace Aetherweave
         {
             "His Basics on the Profile",
             "Favourites  ·  Bond story 2",
-            "Likes and dislikes, his day in the city  ·  New voice lines",
+            "Likes and dislikes  ·  New voice lines",
             "Personality  ·  Bond story 3",
             "His secret  ·  A Hearth hangout",
             "Bond story 4",

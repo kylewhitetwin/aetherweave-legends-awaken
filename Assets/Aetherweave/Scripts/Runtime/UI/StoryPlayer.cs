@@ -501,6 +501,7 @@ namespace Aetherweave
                     AudioManager.I.Sfx("coin");
                     rewarded = true;
                 }
+                Keepsakes.Tell(owner);
                 box.gameObject.SetActive(false);
                 top.gameObject.SetActive(false);
                 var dim = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "Dim");

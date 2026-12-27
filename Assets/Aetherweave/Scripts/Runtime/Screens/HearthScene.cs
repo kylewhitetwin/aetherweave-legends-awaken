@@ -256,6 +256,7 @@ namespace Aetherweave
             Game.Commit();
             AudioManager.I.Sfx(up ? "buff" : "heart");
             GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
+            Keepsakes.Tell(c);
             Finished = true;
             SetBoxVisible(false); sceneBody.enabled = false; sceneBack.enabled = false;
             yield return Fade(0.82f, 0f, 0.5f);

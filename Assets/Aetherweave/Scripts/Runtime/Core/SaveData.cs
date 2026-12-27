@@ -271,5 +271,7 @@ namespace Aetherweave
         public List<string> hearthKnown = new List<string>();
         public List<string> hearthNews = new List<string>();
         public bool hearthVisited;
+        /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>
+        public List<string> keepsakesTold = new List<string>();
     }
 }
