@@ -21,7 +21,7 @@ namespace Aetherweave
             "Courtyard Night Clear 3-7 5-16",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
-            "Courtyard Dusk War 11-23 11-28",
+            "Courtyard Dusk War 11-23",
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
@@ -55,8 +55,19 @@ namespace Aetherweave
             "Mountains Dusk Clear 2-16 4-3 8-11 10-14 10-15",
             "Mountains Night Clear 8-7",
 
-            "Halls Night Clear 3-5 3-6 3-8 4-7 4-10 4-11 4-12 4-13 4-14 4-15 4-17 4-18 4-19 5-13 5-14 5-15 6-8 6-9 7-9 7-11 7-12",
-            "Halls Dusk Clear 4-9 4-16 6-11 8-13 8-14",
+            // indoors and underground: a stone hall or passage...
+            "Halls Night Clear 3-5 3-6 4-7 7-9 7-11",
+            "Halls Dusk Clear 6-11 8-13",
+            "Halls Day Clear 7-12",                       // open to the sky through a shaft
+            // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
+            "Storeroom Night Clear 4-13 4-14 4-15 4-17 4-19 6-8 6-9",
+            "Storeroom Dusk Clear 4-9",
+            "Tomb Night Clear 5-13 5-14 5-15",
+            "Throne Night Clear 3-8",
+            "Throne Dusk Clear 4-16 8-14",
+            "Roots Night Clear 4-10 4-11 4-12 4-18",
+            // the wheel chamber, where Act 1 ends (11-27 has no fight yet)
+            "Sunwheel Dusk War 11-27 11-28",
 
             "City Day Clear 1-1 1-2 1-4 1-13 6-16",
             "City Dawn Clear 1-5 1-6 1-10 1-11 1-12",
@@ -115,7 +126,7 @@ namespace Aetherweave
             switch (mode)
             {
                 case Mode.Trial: return yard;
-                case Mode.Depths: return new StageChoice(StageKind.Halls, StageHour.Night);
+                case Mode.Depths: return new StageChoice(StageKind.Roots, StageHour.Night);
                 case Mode.Tower: return new StageChoice(StageKind.Courtyard, id.StartsWith("starlit") ? StageHour.Night : StageHour.Day);   // the summit, once the mountains are built
                 case Mode.Event:
                     if (events == null) events = Read(EventTable);
@@ -133,7 +144,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore; }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k); }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -149,6 +160,7 @@ namespace Aetherweave
             c = Shown(c);
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
+            if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
         }
     }
