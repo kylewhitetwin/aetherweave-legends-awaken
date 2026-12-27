@@ -112,8 +112,8 @@ namespace Aetherweave
                 case "aurelian":   // shells and sea glass, a jug of cold water, the crown-cloth he won't wear, a rain chime
                     QuarterProps.Aurelian(this, hs, hw, d, h, t, tx);
                     break;
-                case "brannoc":   // his bakery: the oven, loaves on a rack, flour sacks, his grandmother's recipes
-                    QuarterProps.Brannoc(this, hs, hw, d, h, t, tx);
+                case "brannoc":   // Suamo's guest house: a maize hearth, his gold bench, the bowl of lake water, eight mats
+                    QuarterProps.Suamo(this, hs, hw, d, h, t, tx);
                     break;
                 case "griff":   // barrels, a stew pot, mugs, his old shield
                     QuarterProps.Nsaku(this, hs, hw, d, h, t, tx);
@@ -174,7 +174,7 @@ namespace Aetherweave
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
             TownKeeper tk;
-            string roomName = TownKeepers.TryGetValue(owner, out tk) ? tk.room : owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : owner == "brannoc" ? "The Honey Bakery" : owner == "corin" ? "Corin's Clinic" : owner == "bartholomew" ? "Bartholomew's Workshop" : owner == "hildergrant" ? "Hildergrant's Parlour" : owner == "kael" ? "Mateo's Salle" : (who != null ? who.ShortName : owner) + "'s Home";
+            string roomName = TownKeepers.TryGetValue(owner, out tk) ? tk.room : owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : owner == "brannoc" ? "Suamo's Guest House" : owner == "corin" ? "Corin's Clinic" : owner == "bartholomew" ? "Bartholomew's Workshop" : owner == "hildergrant" ? "Hildergrant's Parlour" : owner == "kael" ? "Mateo's Salle" : (who != null ? who.ShortName : owner) + "'s Home";
             NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 

@@ -193,6 +193,7 @@ namespace Aetherweave
             { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
             { "noct", new[] { "Tempo. You lost the tempo.", "Hm. A nice phrase, that one.", "A quiet victory. Like a closing chord.", "You played well. I'll write you a piece about it." } },
             { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "The sums win again!", "Well played. I need better maths." } },
+            { "brannoc", new[] { "Forgive me. I was standing in the way. It's a habit.", "Ah. The ball went round me. Very few things do.", "A fair win. Sit. I'll bring water.", "Well struck! My ancestors saw that." } },
             { "griff", new[] { "HA! Drinks are on you!", "Ow, my pride! Nice hit.", "Victory! The tavern's open, everyone's invited!", "Beaten fair! Next round's on me anyway!" } },
             { "thane", new[] { "Slow and steady.", "Good. You moved like water.", "Hm. The old badger still has it.", "Well played. My hips aren't what they were." } },
             { "lumen", new[] { "And the bard scores! Write that down!", "Ooh, a key change! Lovely hit!", "Victory! I feel a ballad coming on.", "Defeated! Tragic! Inspiring! Verse three!" } },
@@ -290,6 +291,7 @@ namespace Aetherweave
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
             { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
             { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling is almost like a sky. Almost.") } },
+            { "brannoc", new[] { L(Emotion.Embarrassed, "The water rose when I got in. I apologised to everyone."), L(Emotion.Neutral, "No gold tonight. Just a bear.") } },
             { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
             { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
             { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
@@ -340,6 +342,13 @@ namespace Aetherweave
         };
 
         // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
+        /// <summary>Suamo at his guest house at dawn. Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] SuamoHome =
+        {
+            L(Emotion.Happy, "Come in. The first cob is always the guest's."),
+            L(Emotion.Embarrassed, "I made a small gold bird this morning. It looks like a potato with opinions."),
+            L(Emotion.Neutral, "The bowl is from home. Put your hand over it. It's colder than it should be, isn't it?"),
+        };
         [NoAutoStaticsCleanup] public static readonly Line[] GriffHome =
         {
             L(Emotion.Happy, "Stew's been going since noon. It's not ready. It's never ready. That's the secret."),
@@ -544,6 +553,9 @@ namespace Aetherweave
                 new[] { L(Emotion.Neutral, "Water's still."), L(Emotion.Neutral, "Stay. If you like.") } } },
 
             // ---------- the streets and canals ----------
+            { "brannoc", new[] {
+                new[] { L(Emotion.Happy, "Have you eaten? You have the look of someone who said yes to be polite."), L(Emotion.Neutral, "This water has walked a long way. So have I. We're getting on.") },
+                new[] { L(Emotion.Serious, "I count the torches. If one goes out, I like to know why."), L(Emotion.Neutral, "Still water. That's a good sign. Usually.") } } },
             { "marrek", new[] {
                 new[] { L(Emotion.Happy, "Every boat here has a secret compartment. Some of them even know it."), L(Emotion.Happy, "Tide's coming in. Good tide for honest work. Or the other kind.") },
                 new[] { L(Emotion.Embarrassed, "This boat's empty. Definitely empty. Don't lift that sack."), L(Emotion.Neutral, "Night canals are the best roads in the city. Nobody watches the water.") } } },

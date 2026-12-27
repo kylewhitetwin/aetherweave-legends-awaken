@@ -807,7 +807,7 @@ namespace Aetherweave
                 "340 lb (154 kg)",
                 "B",
                 "The golden crater lake in the high cloud forest",
-                "King and guardian of the sacred lake",
+                "King and guardian of the sacred lake; walked north to stand in the strangers' way",
                 "Roasted maize and wild honey, shared with whoever walks up the path",
                 "Chicha brewed by the lakeshore villages",
                 "The lake at sunrise, before anyone else is awake",

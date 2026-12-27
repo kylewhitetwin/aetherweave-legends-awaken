@@ -8,7 +8,7 @@ namespace Aetherweave
     /// The residential ring, north side (owner's plan, 20 Dec; step 3). The same band as the west side (see
     /// LodgeCityRing), here along the inside of the north wall: z = 182 - u, v = x. The North Causeway (x -2..2) splits it in
     /// two; its walls are open where the lane, the courtyards and the quay walk meet it. The north market sits west of
-    /// the causeway between Brannoc's bakery and Nsaku's home; Ishan's star platform stands in the north-east corner with
+    /// the causeway between Suamo's guest house and Nsaku's home; Ishan's star platform stands in the north-east corner with
     /// his garden house by the wall; the Fishers' Dock runs up through the band from the north-east quarter. Canoes from
     /// jetties by the two water gates go out through them and round to the North Landing.
     /// </summary>
@@ -121,7 +121,7 @@ namespace Aetherweave
             dw.far = farW; de.far = farE;
         }
 
-        static bool InBrannocBakery(Vector3 p) { return p.x > RNBrannoc.x && p.x < RNBrannoc.y && p.z > WallZN - 22f && p.z < WallZN - 15f && p.y < 3f; }
+        static bool InSuamoHome(Vector3 p) { return p.x > RNBrannoc.x && p.x < RNBrannoc.y && p.z > WallZN - 22f && p.z < WallZN - 15f && p.y < 3f; }
         static bool InGriffHome(Vector3 p) { return p.x > RNGriff.x && p.x < RNGriff.y && p.z > WallZN - 22f && p.z < WallZN - 15f && p.y < 3f; }
         static bool OnStarPlatform(Vector3 p) { return p.x > RNStar.x && p.x < RNStar.y && p.z > WallZN - 23f && p.z < WallZN - 13f; }
 
@@ -130,7 +130,7 @@ namespace Aetherweave
         {
             LookAt("Look at the market stalls", sd.P(22.6f, -28f), "Beans, chillies, salt fish and string: the north side's shopping, done by people who all know each other's names.");
             LookAt("Look at the shrine", sd.P(16.2f, -30f), "Tonatiuh, the sun, burns gold in a red niche. People pass it on their way to work and touch the step for a good day.");
-            LookAt("Look at the bakery", sd.P(23.2f, -46.5f), "The smell of honey bread reaches halfway down the lane. A queue forms before the door even opens.");
+            LookAt("Look at the guest house", sd.P(23.2f, -46.5f), "The smell of roasting maize reaches halfway down the lane. There is always a cob waiting on the step.");
             foreach (var h in RingNorthHouses())
                 if (h.special == "court" && h.front.x > -108f && h.front.x < -90f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "Two grandmothers share this yard and its gossip. The grinding stone is worn into a deep smooth dip."); break; }
             LookAt("Look at the steps", sd.P(26f, -3.2f), "The causeway wall stops here, and a few worn steps lead down into the neighbourhood.");
@@ -230,7 +230,7 @@ namespace Aetherweave
                     v += 15.5f;
                 }
             }
-            // the heroes' homes: Brannoc's bakery and Nsaku's home either side of the market, facing the lane; Ishan's garden
+            // the heroes' homes: Suamo's guest house and Nsaku's home either side of the market, facing the lane; Ishan's garden
             // house by the wall, behind his star platform
             list.Add(MakeSlot(sd.P(22f, (RNBrannoc.x + RNBrannoc.y) * 0.5f), sd.YawFacing(true), RNBrannoc.y - RNBrannoc.x, 7f, 4.4f, 0, "brannoc"));
             list.Add(MakeSlot(sd.P(22f, (RNGriff.x + RNGriff.y) * 0.5f), sd.YawFacing(true), RNGriff.y - RNGriff.x, 7f, 4.0f, 0, "griff"));

@@ -79,6 +79,7 @@ namespace Aetherweave
             new Outing { id = "corin_bath", name = "Doctor's orders with Corin", place = "The Great Bathhouse", bondNeeded = 3, dayOnly = true, you = new Vector3(28.8f, 0.6f, -152.4f + SouthCut), youFace = 180f, him = new Vector3(31.2f, 0.6f, -152.4f + SouthCut), hisFace = 180f },
             new Outing { id = "kesh_market", name = "A haggling lesson with Kesh", place = "The East Ring Market", bondNeeded = 3, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
             new Outing { id = "aurelian_steps", name = "Cold water with Aurelian", place = "Aurelian's Water Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(174.8f - EastCut, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f - EastCut, 0f, 66.1f), hisFace = 270f },
+            new Outing { id = "suamo_home", name = "Breakfast at the guest house", place = "Suamo's Guest House", bondNeeded = 3, dawnOnly = true, you = new Vector3(-44.8f, 0f, 163f - NorthCut), youFace = 90f, him = new Vector3(-42.8f, 0f, 163f - NorthCut), hisFace = 270f },
             new Outing { id = "griff_stew", name = "Stew day at Nsaku's", place = "Nsaku's Home", bondNeeded = 3, dayOnly = true, you = new Vector3(-16.8f, 0f, 163f - NorthCut), youFace = 90f, him = new Vector3(-14.8f, 0f, 163f - NorthCut), hisFace = 270f },
             new Outing { id = "ishan_platform", name = "Finding the way with Ishan", place = "The Star Platform", bondNeeded = 3, nightOnly = true, you = new Vector3(77.2f, 2.4f, 164.6f - NorthCut), youFace = 0f, him = new Vector3(78.8f, 2.4f, 164.6f - NorthCut), hisFace = 0f },
             new Outing { id = "elden_school", name = "Marking slates with Elden", place = "The School", bondNeeded = 3, dayOnly = true, you = new Vector3(-165.5f + WestCut, 0f, 9.8f), youFace = 0f, him = new Vector3(-165.5f + WestCut, 0f, 12.2f), hisFace = 180f },
@@ -113,6 +114,8 @@ namespace Aetherweave
             new Outing { id = "nilo_final1", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             new Outing { id = "nilo_final2", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             // owner, 26 Dec: Xook's final scene, at dawn at the end of the Fishers' Dock, after your room (it follows how the pendant went back)
+            new Outing { id = "suamo_final1", name = "The First New Moon", place = "The Reed Shallows", bondNeeded = 5, nightOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
+            new Outing { id = "suamo_final2", name = "The First New Moon", place = "The Reed Shallows", bondNeeded = 5, nightOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -235,6 +238,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Xook's final scene opens after your room; its opening follows how the pendant went back
                 // owner, 26 Dec: Acoatl's (id ozric) final scene opens after your room; it follows what you did with the curse
                 // owner, 26 Dec: the final scenes of Lucien, Noct and Ishan open after your room; each follows your answer there
+                // owner, 26 Dec: Suamo's (id brannoc) final scene opens after your room; it follows your answer about the rite
+                case "suamo_final1": return !(SceneSeen("brannoc", "room") && SceneChoice("brannoc", "room") == 1);
+                case "suamo_final2": return !(SceneSeen("brannoc", "room") && SceneChoice("brannoc", "room") == 2);
                 case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
                 case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
                 case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);

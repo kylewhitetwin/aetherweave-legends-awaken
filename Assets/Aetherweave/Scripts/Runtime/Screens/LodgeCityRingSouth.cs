@@ -151,7 +151,7 @@ namespace Aetherweave
             float vm = (RSBath.x + RSBath.y) * 0.5f;
             LookAt("Look at the porch", sd.P(24.6f, vm), "Two great white pillars hold up a lintel of gold fretwork. The banners above them ripple like water.");
             LookAt("Look at the halls", sd.P(24.6f, RSBath.x + 5f), "Tall white halls, cool inside even at noon. Steam drifts out of the dark doorways, smelling of copal and herbs.");
-            LookAt("Look at the domes", sd.P(24.6f, RSBath.y - 5f), "Round sweat baths sit on the roofs like loaves. A thread of smoke rises from each one.");
+            LookAt("Look at the domes", sd.P(24.6f, RSBath.y - 5f), "Round sweat baths sit on the roofs like upturned bowls. A thread of smoke rises from each one.");
             LookAt("Look at the pool", sd.P(21.6f, vm - 4f, 0.6f), "A raised pool of clear turquoise water. Bathers sit along the rim with their feet in, talking about nothing.");
             LookAt("Look at the waterfall", sd.P(14.6f, vm + 2.2f, 0.6f), "Water pours from a golden spout into a stone channel, and from there into the pool. The sound fills the whole court.");
             LookAt("Look at the shrine", sd.P(15f, vm - 2.8f, 0.6f), "Temazcalteci, grandmother of the sweat baths, watches over the court. People thank her on their way out, pink and sleepy.");

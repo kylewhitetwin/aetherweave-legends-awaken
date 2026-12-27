@@ -164,7 +164,7 @@ namespace Aetherweave
         static readonly Dictionary<string, string> PlaceDistrict = new Dictionary<string, string>
         {
             { "Garrick's Forge", "artisans" }, { "The Carving Yard", "artisans" }, { "Toma's Lantern Workshop", "artisans" },
-            { "Bartholomew's Workshop", "artisans" }, { "The Honey Bakery", "artisans" }, { "Mateo's Salle", "artisans" },
+            { "Bartholomew's Workshop", "artisans" }, { "Suamo's Guest House", "homes" }, { "Mateo's Salle", "artisans" },
             { "Corin's Clinic", "artisans" }, { "Noct's Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
             { "Acoatl's Home", "homes" }, { "Mapach's Home", "homes" }, { "Nsaku's Home", "homes" }, { "Tochin's Loft", "homes" },
             { "Kanek's Home", "homes" }, { "Hildergrant's Parlour", "homes" }, { "The Warden's Room", "homes" }, { "Vesper's Nook", "homes" },

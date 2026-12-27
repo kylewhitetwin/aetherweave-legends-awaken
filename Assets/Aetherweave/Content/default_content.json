@@ -433,7 +433,7 @@
    "greetings": [
     "The sun is up, and so is the lake. Good morning, Weaver.",
     "Rest a while. Even a guardian sits down at noon.",
-    "The lake is gold at sunset. It remembers the old kings.",
+    "Your lake is gold at sunset. It almost remembers mine.",
     "Still awake? Then I will keep watch for both of us."
    ],
    "outfit": "#1f5b8f",
@@ -11285,6 +11285,168 @@
      "kind": "Say",
      "speaker": "nilo",
      "text": "One more month and it's all back. Then I'll need a wall of my own beside it. ...I've got an idea for that. You'll see.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep1",
+   "owner": "brannoc",
+   "episode": 0,
+   "title": "The Guest's Cob",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An enormous bear is sitting by the pier with a small fire and two roasted cobs. He holds one out to you before you've said a word.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "The big one is yours. I'm Suamo. Now we may be introduced.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you.",
+       "reply": "No, no. Thank you. A path nobody walks up is only a hill."
+      },
+      {
+       "text": "What if I'd already eaten?",
+       "reply": "Then you would eat again, and we would both be happy."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He watches, very seriously, until you've taken the first bite.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Good. Now tell me your troubles. In that order. It never works the other way round.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep2",
+   "owner": "brannoc",
+   "episode": 1,
+   "title": "What It's Worth",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A trader has stopped in front of Suamo's shield. He tilts his head at it, and names a price. Then he doubles it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "It isn't for sale. But you've walked a long way. Have some maize.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The trader goes, chewing, a little confused.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Three strangers came up my path once and asked the same thing. I gave them maize too. They didn't look at the maize.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "What did they look at?",
+       "reply": "The lake. The way you'd look at a jar, to see how it opens."
+      },
+      {
+       "text": "What did you tell them?",
+       "reply": "That it was worth one night's sleep, because I stand behind it. They thought I was joking."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns the shield so the sun slides across it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "So I came to find out where they were going next. Here, it turned out. So here I am.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep3",
+   "owner": "brannoc",
+   "episode": 2,
+   "title": "Small Offerings",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Suamo is bent over his bench, tapping at something with a hammer no bigger than your finger. He has flecks of gold all the way up to his elbows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "At home we make these for the lake. A frog, for rain. A canoe, for somebody travelling. You put your worry into it, and then you let go of it.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "What's that one?",
+       "reply": "This one is a person. I've had to guess at the ears."
+      },
+      {
+       "text": "Does it work?",
+       "reply": "The worry goes in the water. Whether it stays there is between you and the water."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets a tiny gold figure in your palm. It has no fur, no tail, and a very determined expression.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "It's you. I made it for the lake here, so it would know who to look after. Then I found I didn't want to throw it in.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "So you'd better keep it. Don't tell the lake.",
      "choices": []
     }
    ]

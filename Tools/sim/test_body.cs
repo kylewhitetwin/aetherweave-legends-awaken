@@ -1115,6 +1115,11 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     LodgeCityScreen.SaveSceneChoice(hid,"room",1,1); LodgeCityScreen.MarkSceneSeen(hid,"room");
     Check(LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing==hid+"_final1") && !LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing==hid+"_final2"),"Lodge: "+hid+"'s final scene follows your answer in the room");
   }
+  // Suamo (id brannoc): his full set is in, and his final scene waits for his room and follows the rite
+  { var all=LodgeCityScreen.AllScenes("brannoc"); foreach(var sc in new[]{"tavern","canoe","ball","stars","bath","room","suamo_home"}) Check(all.Exists(e=>e.outing==sc),"Lodge: Suamo has his "+sc+" scene");
+    Check(!all.Exists(e=>e.outing!=null && e.outing.Contains("_final")),"Lodge: Suamo's final scene is hidden before his room scene");
+    LodgeCityScreen.SaveSceneChoice("brannoc","room",1,2); LodgeCityScreen.MarkSceneSeen("brannoc","room"); all=LodgeCityScreen.AllScenes("brannoc");
+    Check(all.Exists(e=>e.outing=="suamo_final2") && !all.Exists(e=>e.outing=="suamo_final1"),"Lodge: letting Sie do the rite opens the matching final scene"); }
   Check(LodgeCityScreen.GuestName("","Bram's Ma")=="Bram's Ma" && LodgeCityScreen.GuestFace("","Bram's Ma",Emotion.Happy)==null,"Lodge: Bram's Ma has her name and no face until Muse's art");
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

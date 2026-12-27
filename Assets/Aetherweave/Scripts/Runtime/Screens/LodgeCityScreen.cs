@@ -3469,6 +3469,7 @@ namespace Aetherweave
                       : s.c.id == "corin" && InCorinClinic(s.root.position) ? LodgeLines.CorinClinic
                       : s.c.id == "kesh" && InEastMarket(s.root.position) ? LodgeLines.KeshMarket
                       : s.c.id == "aurelian" && OnAurelianSteps(s.root.position) ? LodgeLines.AurelianSteps
+                      : s.c.id == "brannoc" && InSuamoHome(s.root.position) ? LodgeLines.SuamoHome
                       : s.c.id == "griff" && InGriffHome(s.root.position) ? LodgeLines.GriffHome
                       : s.c.id == "ishan" && OnStarPlatform(s.root.position) ? LodgeLines.IshanPlatform
                       : s.c.id == "elden" && InRingSchool(s.root.position) ? LodgeLines.EldenSchool

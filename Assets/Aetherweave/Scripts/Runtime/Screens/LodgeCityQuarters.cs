@@ -1326,33 +1326,36 @@ namespace Aetherweave
                 s.LookAt("Look at the rain chime", hs.TransformPoint(new Vector3(0f, 0f, 1.4f)), "Strips of blue glass that ring when the wind comes off the lake. He says it sounds like rain at sea.");
             }
 
-            public static void Brannoc(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            public static void Suamo(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // a domed bread oven in the back corner, loaves cooling on a rack, flour sacks, his grandmother's recipes on a peg
+                // Suamo's guest house (owner-approved 26 Dec; it was Brannoc's bakery): a clay hearth with maize roasting round its edge
                 var oven = hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 1.1f));
-                s.Round("OvenBase", s.mStoneDark, hs, oven, 0.95f, 0.7f, 14, 1f);
-                var dome = s.Piece("OvenDome", Meshes.Rock(0.95f, 1950, 0.05f), Lit(CityTex.Plaster(), C(190, 120, 80)), hs);
-                dome.transform.position = oven + new Vector3(0f, 0.75f, 0f); dome.transform.localScale = new Vector3(1f, 0.8f, 1f);
-                var glow = s.Piece("OvenMouth", Meshes.Quad(0.5f, 0.35f, 0f), Lit(null, new Color(1f, 0.55f, 0.2f)), hs);
-                glow.transform.localPosition = new Vector3(hw - t - 1.1f, 0.95f, d - t - 2.06f); glow.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                s.LBlock("BreadRack", s.mWood, hs, -hw + t + 0.1f, -hw + t + 0.6f, 0f, 1.6f, 1.0f, 2.6f, 1f);
-                for (int k = 0; k < 8; k++)
+                s.Round("HearthBase", s.mStoneDark, hs, oven, 0.95f, 0.5f, 14, 1f);
+                var glow = s.Piece("HearthCoals", Meshes.Rock(0.55f, 1950, 0.12f), Lit(null, new Color(1f, 0.5f, 0.18f)), hs);
+                glow.transform.position = oven + new Vector3(0f, 0.5f, 0f); glow.transform.localScale = new Vector3(1f, 0.25f, 1f);
+                for (int k = 0; k < 9; k++)
                 {
-                    var loaf = s.Piece("Loaf", Meshes.Rock(0.13f, 1960 + k, 0.15f), Lit(null, C(200, 140, 70)), hs);
-                    loaf.transform.localPosition = new Vector3(-hw + t + 0.35f, 0.62f + (k / 4) * 0.5f, 1.2f + (k % 4) * 0.4f); loaf.transform.localScale = new Vector3(1f, 0.6f, 1.5f);
-                    for (int toe = 0; toe < 4; toe++)   // the bear-paw score: a pad and three toes
-                    {
-                        var dot = s.Piece("PawScore", Meshes.Rock(toe == 0 ? 0.035f : 0.02f, 1980 + toe, 0.1f), Lit(null, C(120, 70, 30)), hs);
-                        dot.transform.localPosition = loaf.transform.localPosition + new Vector3(toe == 0 ? 0f : (toe - 2) * 0.04f, 0.075f, toe == 0 ? -0.03f : 0.05f);
-                    }
+                    float a = k * Mathf.PI * 2f / 9f;
+                    var cob = s.Piece("Cob", Meshes.Rock(0.09f, 1960 + k, 0.1f), Lit(null, k % 3 == 0 ? C(214, 150, 50) : C(236, 196, 84)), hs);
+                    cob.transform.position = oven + new Vector3(Mathf.Cos(a) * 0.76f, 0.56f, Mathf.Sin(a) * 0.76f); cob.transform.localScale = new Vector3(0.7f, 0.7f, 2f); cob.transform.rotation = Quaternion.Euler(0f, 90f - a * Mathf.Rad2Deg, 0f);
                 }
-                for (int k = 0; k < 3; k++) s.LBlock("FlourSack", Lit(CityTex.Cloth(), C(225, 215, 190)), hs, -hw + t + 0.2f + k * 0.55f, -hw + t + 0.65f + k * 0.55f, 0f, 0.7f, d - t - 0.7f, d - t - 0.2f, 1f, false);
-                var recipe = s.Piece("Recipes", Meshes.Quad(0.35f, 0.45f, 0f), Lit(PersonalTex.LedgerPage(3), Color.white), hs);
-                recipe.transform.localPosition = new Vector3(0.4f, 1.55f, d - t - 0.02f); recipe.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                // approved 20 Dec ("The north ring: lines for approval")
-                s.LookAt("Look at the oven", hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 2.5f)), "A domed clay oven, glowing at the mouth. The bricks round the door are black from years of bread.");
-                s.LookAt("Look at the loaves", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.9f)), "Loaves cooling on a rack, each neatly scored across the top.");
-                s.LookAt("Look at the recipes", hs.TransformPoint(new Vector3(0.4f, 0f, d - t - 1.0f)), "The baker's grandmother's recipes, written large and stained with honey. One just says MORE BUTTER.");
+                // his gold bench along the side wall: a tiny hammer and a row of small gold figures
+                var gold = Lit(null, C(240, 190, 60));
+                s.LBlock("GoldBench", s.mWood, hs, -hw + t + 0.1f, -hw + t + 0.6f, 0f, 0.55f, 1.0f, 2.6f, 1f);
+                for (int k = 0; k < 6; k++)
+                {
+                    var fig = s.Piece("GoldFigure", Meshes.Rock(0.05f, 1980 + k, 0.35f), gold, hs);
+                    fig.transform.localPosition = new Vector3(-hw + t + 0.35f, 0.6f, 1.15f + k * 0.2f); fig.transform.localScale = new Vector3(0.8f, 1.3f, 0.8f);
+                }
+                s.LBlock("SmallHammer", s.mStoneDark, hs, -hw + t + 0.26f, -hw + t + 0.32f, 0.55f, 0.6f, 2.36f, 2.5f, 1f, false);
+                // the lidded bowl of water from his lake, on a stone of its own
+                s.Round("BowlStone", s.mStone, hs, hs.TransformPoint(new Vector3(-hw + t + 0.45f, 0f, d - t - 0.5f)), 0.28f, 0.5f, 12, 1f);
+                s.Round("LakeBowl", Lit(CityTex.Plaster(), C(150, 84, 56)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.45f, 0.5f, d - t - 0.5f)), 0.2f, 0.16f, 14, 1f, false);
+                s.Round("BowlLid", Lit(null, C(31, 91, 143)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.45f, 0.66f, d - t - 0.5f)), 0.21f, 0.03f, 14, 1f, false);
+                // owner-approved 26 Dec
+                s.LookAt("Look at the hearth", hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 2.5f)), "A clay hearth with maize roasting round the edge. There is always one more cob than there are people.");
+                s.LookAt("Look at the bench", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.9f)), "A low bench with a tiny hammer and a row of gold figures no longer than a thumb. A frog. A canoe. A bear, asleep.");
+                s.LookAt("Look at the bowl", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, d - t - 1.1f)), "A clay bowl of water with a lid. He carried it all the way from his lake. He hasn't spilled any.");
             }
 
             public static void Nsaku(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
