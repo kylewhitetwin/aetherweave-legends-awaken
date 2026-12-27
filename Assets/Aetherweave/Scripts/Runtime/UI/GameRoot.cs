@@ -742,7 +742,7 @@ namespace Aetherweave
             };
             var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 30);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(100, 100));
 
             const float pageH = 700f;
             var body = UI.Node("Body", m);
@@ -839,9 +839,9 @@ namespace Aetherweave
             var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
             var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(info, 900, 104);
-            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
-            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
-            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
+            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 100);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 28), 380, 100);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 28), 400, 100);
 
             // the tabs: the open one in gold; it opens on Sound every time
             Action<int> show = null;
@@ -853,7 +853,7 @@ namespace Aetherweave
                 {
                     int k = i;
                     var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
-                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 26), 300, 76);
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 28), 300, 100);
                 }
             };
             show(0);
@@ -888,9 +888,9 @@ namespace Aetherweave
         static void CycleRow(Transform parent, string label, string sub, string[] names, int value, Action<int> set)
         {
             var row = UI.Node(label, parent);
-            UI.Size(row, -1, 72);
+            UI.Size(row, -1, 100);
             var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            UI.Fill(t.rectTransform, 0, 0, 230, 0);
             int cur = Mathf.Clamp(value, 0, names.Length - 1);
             Button b = null;
             b = UI.Button(row, names[cur], () =>
@@ -899,16 +899,16 @@ namespace Aetherweave
                 set(cur);
                 var lbl = b.GetComponentsInChildren<Text>(true);
                 if (lbl.Length > 0) lbl[0].text = names[cur];
-            }, BtnStyle.Gold, 24);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            }, BtnStyle.Gold, 28);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
         }
 
         static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
         {
             var row = UI.Node(label, parent);
-            UI.Size(row, -1, 72);
+            UI.Size(row, -1, 100);
             var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            UI.Fill(t.rectTransform, 0, 0, 230, 0);
             bool on = value;
             Button b = null;
             RectTransform glyph = null;
@@ -923,15 +923,15 @@ namespace Aetherweave
                 if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
                 if (glyph != null) glyph.gameObject.SetActive(on);
                 if (disc != null) disc.sprite = on ? UI.ToggleOn : UI.ToggleOff;
-            }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            }, on ? BtnStyle.Gold : BtnStyle.Dark, 30);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
             if (painted)
             {
                 // the painted sun disc: lit gold for On, dark bronze for Off
                 disc = UI.Image(b.transform, Color.white, on ? UI.ToggleOn : UI.ToggleOff, "Disc"); disc.preserveAspect = true; disc.raycastTarget = false;
-                UI.Place(disc.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(50, 50));
+                UI.Place(disc.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 0), new Vector2(64, 64));
                 var lt = b.GetComponentsInChildren<Text>(true);
-                if (lt.Length > 0) lt[0].rectTransform.offsetMin = new Vector2(52, lt[0].rectTransform.offsetMin.y);
+                if (lt.Length > 0) lt[0].rectTransform.offsetMin = new Vector2(76, lt[0].rectTransform.offsetMin.y);
             }
             else
             {
@@ -1001,11 +1001,11 @@ namespace Aetherweave
         {
             var row = UI.Node(label, parent);
             UI.HLayout(row, 20, 0);
-            UI.Size(row, -1, 56);
+            UI.Size(row, -1, 96);
             var l = UI.Text(row, label, 28, UI.Ink);
-            UI.Size(l, 160, 56);
+            UI.Size(l, 200, 56);
             var holder = UI.Node("Slider", row);
-            UI.Size(holder, 460, 40);
+            UI.Size(holder, 460, 40, 1).minWidth = 280;   // as long as its row allows
             // carved groove, gold fill, sun-disc thumb
             var track = UI.Image(holder, UI.Obsidian, UI.Pill, "Track");
             UI.Trim(track, UI.SandstoneDark);
@@ -1016,12 +1016,12 @@ namespace Aetherweave
             UI.Fill(fill.rectTransform);
             var handleArea = UI.Fill(UI.Node("HandleArea", holder), 18, 0, 18, 0);
             var handle = UI.Image(handleArea, UI.SliderThumb != null ? Color.white : UI.GoldDeep, UI.SliderThumb != null ? UI.SliderThumb : UI.Circle, "Handle");
-            handle.rectTransform.sizeDelta = UI.SliderThumb != null ? new Vector2(60, 60) : new Vector2(46, 46);
+            handle.rectTransform.sizeDelta = UI.SliderThumb != null ? new Vector2(92, 92) : new Vector2(80, 80);
             handle.raycastTarget = true;
             handle.preserveAspect = true;
             if (UI.SliderThumb == null)
             {
-                var thumb = Relic.Sun(handle.transform, 56);
+                var thumb = Relic.Sun(handle.transform, 88);
                 thumb.anchoredPosition = Vector2.zero;
             }
             var s = holder.gameObject.AddComponent<Slider>();
@@ -1034,7 +1034,7 @@ namespace Aetherweave
             // the value on a stepped obsidian plaque, updated live
             var plaque = UI.Image(row, UI.Obsidian, UI.Pill, "ValuePlaque");
             UI.Trim(plaque, UI.GoldDeep);
-            UI.Size(plaque, 74, 46);
+            UI.Size(plaque, 96, 60);
             var valText = UI.Text(plaque.transform, Mathf.RoundToInt(value * 100).ToString(), 24, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(valText.rectTransform);
             s.onValueChanged.AddListener(v => { valText.text = Mathf.RoundToInt(v * 100).ToString(); onChange(v); });

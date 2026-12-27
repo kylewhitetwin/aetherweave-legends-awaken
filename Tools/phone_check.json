@@ -1,9 +1,5 @@
 {
  "AccountScreen.cs": [
-  20,
-  0
- ],
- "ArmoryScreen.cs": [
   2,
   0
  ],
@@ -72,7 +68,7 @@
   0
  ],
  "GameRoot.cs": [
-  6,
+  2,
   0
  ],
  "GameRootRail.cs": [

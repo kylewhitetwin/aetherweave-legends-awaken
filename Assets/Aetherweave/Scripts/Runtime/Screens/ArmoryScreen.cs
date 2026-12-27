@@ -31,8 +31,7 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-900, -30);
             UI.VLayout(left, 12);
-            // owner, 23 Dec (Armory overhaul): one short line here, the full rules behind the ? beside the tabs
-            Widgets.Header(left, "Armory", "Forge, temper and meld your weapons.");
+            // (27 Dec: no heading; the side menu says where you are, and the rules are behind the ?)
             Tabs(left);
             var listBox = UI.Node("List", left);
             UI.Size(listBox, -1, -1, 1, 1);
@@ -75,7 +74,7 @@ namespace Aetherweave
             int copies = Weapons.Copies(id).Count;
             bool sel = id == selectedId;
             var rc = UI.RarityColor(d.rarity);
-            const float rowH = 96f;
+            const float rowH = 108f;
             var row = UI.Panel(content, sel ? UI.Panel2 : UI.PanelColor, false);
             UI.Size(row, -1, rowH);
             UI.Trim(row, sel ? UI.GoldBright : UI.Sandstone, true);
@@ -126,7 +125,7 @@ namespace Aetherweave
         void BuildDetail(RectTransform right)
         {
             var panel = UI.Panel(right);
-            UI.Size(panel, -1, 470);
+            UI.Size(panel, -1, 466);
             if (selectedId == null) return;
             var d = Game.DB.Weapon(selectedId);
             var best = Weapons.Best(selectedId);
@@ -206,7 +205,7 @@ namespace Aetherweave
         {
             var panel = UI.Panel(right);
             UI.Size(panel, -1, -1, -1, 1);
-            UI.VLayout(panel, 10, 26);
+            UI.VLayout(panel, 8, 24);
             var head = UI.Text(panel.transform, "<b>Forge Embers  " + s.forgeEmbers + "</b>   <size=20><color=#" + Hex(UI.Mute) + ">Temper Stones: 3-star " + s.temper3 + " · 4-star " + s.temper4 + " · 5-star " + s.temper5 + "</color></size>", 28, UI.Ember, TextAnchor.MiddleLeft);
             UI.Size(head, -1, 44);
 
@@ -215,17 +214,14 @@ namespace Aetherweave
             int gain = 0; foreach (var w in extras) gain += Weapons.MeldValue(w);
             if (extras.Count > 0)
             {
-                var all = UI.Button(panel.transform, "Meld all extras  <size=20>(" + extras.Count + " weapons · +" + gain + " embers)</size>", () => ConfirmMeldAll(extras.Count, gain), BtnStyle.Forge, 24);
-                UI.Size(all, -1, 66);
-                var note = UI.Text(panel.transform, "Extras are copies beyond what each weapon still needs to reach +" + WeaponData.MaxAscension + ".", 19, UI.Mute, TextAnchor.UpperLeft);
-                UI.Size(note, -1, 28);
+                var all = UI.Button(panel.transform, "Meld all extras  <size=20>(" + extras.Count + " weapons · +" + gain + " embers)</size>", () => ConfirmMeldAll(extras.Count, gain), BtnStyle.Forge, 28);
+                UI.Size(all, -1, 100);
             }
 
-            var shopHead = UI.Text(panel.transform, "Armory shop", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(shopHead, -1, 38);
+            else { var shopHead = UI.Text(panel.transform, "Armory shop", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(shopHead, -1, 38); }   // no room for it beside Meld all
             var grid = UI.Node("Shop", panel.transform);
-            UI.Size(grid, -1, 172);
-            var gl = UI.Grid(grid, new Vector2(384, 80), new Vector2(14, 12));
+            UI.Size(grid, -1, 212);
+            var gl = UI.Grid(grid, new Vector2(384, 100), new Vector2(14, 12));
             gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 2;
             for (int r = 3; r <= 5; r++)
             {
@@ -233,15 +229,15 @@ namespace Aetherweave
                 var b = UI.Button(grid, "Temper Stone  " + new string('★', rarity) + "\n<size=19><color=#ff9a4a>" + cfg.TemperCost(rarity) + " embers</color></size>", () =>
                 {
                     if (Weapons.BuyTemper(rarity)) { AudioManager.I.Sfx("coin"); Rebuild(); }
-                }, BtnStyle.Dark, 21);
-                UI.IconLabel(b, UI.Diamond, 40, UI.RarityColor(rarity));
+                }, BtnStyle.Dark, 26);
+                UI.IconLabel(b, UI.Diamond, 50, UI.RarityColor(rarity));
                 b.interactable = s.forgeEmbers >= cfg.TemperCost(rarity);
             }
             var fang = UI.Button(grid, "Fang Crystal\n<size=19><color=#ff9a4a>" + cfg.fangCrystalEmbers + " embers</color></size>", () =>
             {
                 if (Weapons.BuyFangCrystal()) { AudioManager.I.Sfx("coin"); Rebuild(); }
-            }, BtnStyle.Dark, 21);
-            UI.IconLabel(fang, Game.DB.fangIcon, 44);
+            }, BtnStyle.Dark, 26);
+            UI.IconLabel(fang, Game.DB.fangIcon, 60);
             fang.interactable = s.forgeEmbers >= cfg.fangCrystalEmbers;
         }
 
@@ -253,7 +249,7 @@ namespace Aetherweave
             GameRoot.ModalText(m, "<b>Forge</b>: put a duplicate copy into a weapon for +1, up to +" + WeaponData.MaxAscension + ". Each + makes its stats " + Mathf.RoundToInt(WeaponData.AscStep * 100) + "% stronger.\n\n" +
                 "<b>Temper</b>: a Temper Stone of the weapon's rarity stands in for a copy.\n\n" +
                 "<b>Meld</b>: melt a spare copy into Forge Embers. Spend embers in the Armory shop on Temper Stones and Fang Crystals. Equipped weapons are never melded.\n\n" +
-                "<b>Relics</b>: upgrade them with Forge Embers, reroll a side effect, or salvage spares.", 23, UI.Ink);
+                "<b>Relics</b>: upgrade them to +" + Relics.MaxLevel + " with Forge Embers, reroll a side effect, or salvage spares. New ones come from the Depths, one a day.", 23, UI.Ink);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Got it", GameRoot.I.CloseModal, BtnStyle.Gold), 220, 60);
         }
@@ -282,10 +278,10 @@ namespace Aetherweave
 
         void Tabs(RectTransform left)
         {
-            var row = Widgets.Row(left, 60, 12);
-            UI.Size(UI.Button(row, "Weapons", () => { if (!relicTab) return; relicTab = false; Rebuild(); }, relicTab ? BtnStyle.Dark : BtnStyle.Gold, 24), 220, 56);
-            UI.Size(UI.Button(row, "Relics  (" + Game.Save.relics.Count + ")", () => { if (relicTab) return; relicTab = true; Rebuild(); }, relicTab ? BtnStyle.Gold : BtnStyle.Dark, 24), 240, 56);
-            UI.Size(UI.Button(row, "?", ShowHelp, BtnStyle.Dark, 26), 56, 56);
+            var row = Widgets.Row(left, 100, 12);
+            UI.Size(UI.Button(row, "Weapons", () => { if (!relicTab) return; relicTab = false; Rebuild(); }, relicTab ? BtnStyle.Dark : BtnStyle.Gold, 30), 270, 100);
+            UI.Size(UI.Button(row, "Relics  (" + Game.Save.relics.Count + ")", () => { if (relicTab) return; relicTab = true; Rebuild(); }, relicTab ? BtnStyle.Gold : BtnStyle.Dark, 30), 300, 100);
+            UI.Size(UI.Button(row, "?", ShowHelp, BtnStyle.Dark, 36), 100, 100);
         }
 
         // ---------- the Relics tab ----------
@@ -296,7 +292,6 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-900, -30);
             UI.VLayout(left, 12);
-            Widgets.Header(left, "Armory", "Upgrade relics to +" + Relics.MaxLevel + " with Forge Embers, reroll a side effect, or melt spares into embers. New relics come from the daily dungeon.");
             Tabs(left);
             var listBox = UI.Node("List", left);
             UI.Size(listBox, -1, -1, 1, 1);
@@ -337,7 +332,7 @@ namespace Aetherweave
         void RelicDetail(RectTransform right, GachaConfig cfg)
         {
             var panel = UI.Panel(right);
-            UI.Size(panel, -1, 470);
+            UI.Size(panel, -1, 466);
             var r = Relics.Item(selectedRelic);
             if (r == null) return;
             var type = Relics.Type(r);
@@ -393,8 +388,8 @@ namespace Aetherweave
                     GameRoot.I.CloseModal();
                     var old = ModInfo.Text(eff[idx].kind, eff[idx].value);
                     if (Relics.Reroll(r, idx)) { AudioManager.I.Sfx("upgrade"); var e2 = Relics.Effective(r); GameRoot.I.Toast(old + "  →  " + ModInfo.Text(e2[idx].kind, e2[idx].value)); Rebuild(); }
-                }, BtnStyle.Dark, 24);
-                UI.Size(b, -1, 64);
+                }, BtnStyle.Dark, 28);
+                UI.Size(b, -1, 100);
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
