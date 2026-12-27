@@ -15194,14 +15194,14 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "This is the Weaver. I'll explain later... they're new around here.",
+     "text": "A friend. I'll explain later... they're new around here.",
      "choices": [],
      "emotion": "embarrassed"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sells cacao and keeps a spear behind his counter. So did his mother.",
+     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sells cacao and keeps a spear behind his stall. So did his mother.",
      "choices": [],
      "emotion": "serious"
     },
@@ -17882,7 +17882,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then a light that had no business being there. A wheel of carved gold turned beneath you, and everything you knew fell away.",
+     "text": "Then a light that had no business being there. A great wheel of carved stone turned beneath you, blazing with light, and everything you knew fell away.",
      "choices": []
     },
     {
@@ -17940,7 +17940,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You're in the Sun Temple of Tonatitlan, the heart of the Jade Canopy. You came out of the Sunwheel, because I turned it. My father told me never to.",
+     "text": "You're in the Sun Temple of Tonatitlan. You came out of the Sunwheel, because I turned it. My father told me never to.",
      "choices": []
     },
     {
@@ -17978,7 +17978,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Every child in the Canopy is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
+     "text": "Every child in the city is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
      "choices": [],
      "emotion": "serious"
     },
@@ -18285,10 +18285,16 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns to you.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "You will be coming too. I need to sort out this situation, and it would be better if the council saw you.",
+     "text": "Then you are coming too, stranger. If this is what my son has done, the council should see it for themselves.",
      "choices": []
     },
     {
@@ -18327,7 +18333,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel does not wake alone, Great Chief. When it was broken, long ago, its eight shards were scattered. Each one has slept since.",
+     "text": "The wheel does not wake alone, Great Chief. What stands in our temple is only its heart. When it was broken, long ago, eight shards were scattered, and they have slept as long as it has.",
      "choices": []
     },
     {
@@ -18515,7 +18521,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "The day they came, I put the whole Canopy on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
+     "text": "The day they came, I put the whole city on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
      "choices": []
     },
     {
@@ -18652,7 +18658,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Yaotl, the eastern gate, every spear you have. Itzel, open the temple to anyone who needs shelter.",
+     "text": "Yaotl, close the eastern gate before more come through. Every spear you have. Itzel, open the temple to anyone who needs shelter.",
      "choices": []
     },
     {
@@ -18791,7 +18797,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "He said the shards are awake whether we like it or not. If our enemies can call warriors, the Canopy will not stand alone.",
+     "text": "He said the shards are awake whether we like it or not. If our enemies can call warriors, Tonatitlan will not stand alone.",
      "choices": []
     },
     {
@@ -19329,7 +19335,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds the temple empty.",
+     "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds you gone.",
      "choices": [],
      "emotion": "happy"
     },
@@ -19844,7 +19850,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Balam sits at the head of the table, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
+     "text": "The council chamber, open to the sky. Balam sits at the head of the ring of stone seats, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
      "choices": []
     },
     {
@@ -19869,13 +19875,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The doors open. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The hall goes silent.",
+     "text": "Footsteps on the stone. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The chamber goes silent.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca walks to the table and lays the black arrowhead in front of his father.",
+     "text": "Tezca crosses the floor and lays the black arrowhead at his father's feet.",
      "choices": []
     },
     {
@@ -20075,7 +20081,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As they leave, Tlachi lets out a breath he has been holding since the doors.",
+     "text": "As they leave, Tlachi lets out a breath he has been holding since they walked in.",
      "choices": []
     },
     {
