@@ -101,6 +101,10 @@ namespace Aetherweave
         {
             bool changed = false;
             if (Save.formPicks == null) Save.formPicks = new List<FormPick>();
+            // summoning, Build Team and the login moved from 1-2 to 1-3 (owner, 27 Dec): a save that had already met them keeps them
+            if (Save.cleared.Contains("1-2") && !Save.cleared.Contains("1-3"))
+                foreach (var f in new[] { "Summon", "BuildTeam", "Login" })
+                    if (Save.unlockSeen.Contains(f) && !Save.keptUnlocks.Contains(f)) { Save.keptUnlocks.Add(f); changed = true; }
             // shifts: saves from before the prince joined gain him (his card keeps its bond)
             if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();

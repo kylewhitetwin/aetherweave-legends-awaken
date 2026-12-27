@@ -117,7 +117,7 @@ namespace Aetherweave
                     Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Atole with the team whenever you like."),
                 }
             });
-            // 3. after 1-2: the beginner banner, the open banners, then Build Team
+            // 3. after 1-3: the beginner banner, the open banners, then Build Team
             l.Add(new Lesson
             {
                 id = "summon",
@@ -357,6 +357,8 @@ namespace Aetherweave
             foreach (var r in Unlocks.Rules) if (r.stage == rule.stage && Unlocks.Has(r.feature) && (r.feature == f || !Game.Save.unlockSeen.Contains(r.feature.ToString()))) group.Add(r);
             // lesson features in the same group keep their own announcement
             group.RemoveAll(r => r.feature != f && Tutorial.Active && ((r.feature == Feature.Weapons && Tutorial.FreeForge) || (r.feature == Feature.Summon && Tutorial.BeginnerAvailable)));
+            // a feature with its own story scene keeps its own window, or the scene would never play (the farm, also at 1-3)
+            group.RemoveAll(r => r.feature != f && Tutorial.Active && !string.IsNullOrEmpty(r.scene) && !Game.Save.tutDone.Contains("scene_" + r.scene));
             foreach (var r in group) Unlocks.MarkSeen(r.feature);
             var m = GameRoot.I.Modal(1000);
             AudioManager.I.Sfx("reveal4");

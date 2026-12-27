@@ -19578,7 +19578,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
+     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
      "choices": []
     },
     {
@@ -37729,7 +37729,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The ships came after. You carried the stones out to him, and he took them.",
+     "text": "The ships only sat and waited, until you did. Then you carried the stones out to him, and he took them.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
@@ -37848,7 +37848,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the wheel his son woke. The prince turned the wheel that brought the ships. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
+     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the wheel his son woke. The prince turned the wheel, and the enemy came ashore. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",

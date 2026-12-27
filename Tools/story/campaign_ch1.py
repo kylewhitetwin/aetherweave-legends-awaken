@@ -90,7 +90,7 @@ def stage(sid, name, level, power, waves, intro=None, outro=None):
 
 stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
       ("The Canal Gardens", "sanctum", [
-          ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
+          ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
           ("S", "Itzel", "serious", "No fur. No feathers. No scales. And the wheel chose this."),
           ("S", "tezca_prince", "embarrassed", "The wheel chose them. I just turned it."),
           ("S", "Itzel", "angry", "You turned what no one has turned in fifty years, against your father's law. Pray the sun forgives you before he does."),
