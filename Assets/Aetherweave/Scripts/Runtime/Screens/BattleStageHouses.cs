@@ -11,6 +11,9 @@ namespace Aetherweave
             public Material wallA, wallB, trim, wood, window, night, door;
             /// <summary>How many windows glow, 0 to 1.</summary>
             public float lit;
+            /// <summary>How far from the camera a window still glows: past it the air has swallowed the house, and lit windows hung in the sky (owner's screenshot, 27 Dec).</summary>
+            public float reach = 999f;
+            public bool Glows(Vector3 at, float roll) { return night != null && roll < lit && (at - RestCamera).magnitude < reach; }
         }
 
         /// <summary>The usual paints: cream and ochre plaster, red (or another colour) trim, the painted windows and doors.</summary>
@@ -21,7 +24,8 @@ namespace Aetherweave
                 wallA = Mat("plaster_wall", a, a, 0.06f, 0f, 0.6f), wallB = Mat("plaster_wall", b, b, 0.06f, 0f, 0.6f),
                 // the red comes from its own painting; any other colour is painted over plaster
                 trim = Mat(plainTrim ? "plaster_wall" : "roof_red", plainTrim ? trim : new Color(0.66f, 0.20f, 0.14f), trim, 0.1f, 0f, 0.5f), wood = Mat("wood_planks", new Color(0.42f, 0.29f, 0.19f), new Color(0.72f, 0.62f, 0.54f), 0.06f, 0f, 0.8f),
-                window = Mat("window", new Color(0.16f, 0.14f, 0.15f), new Color(0.80f, 0.78f, 0.76f), 0.2f, 0f, 0f), door = Mat("door_wood_carved", new Color(0.36f, 0.22f, 0.14f), new Color(0.82f, 0.74f, 0.66f), 0.08f, 0f, 0f), lit = lit
+                window = Mat("window", new Color(0.16f, 0.14f, 0.15f), new Color(0.80f, 0.78f, 0.76f), 0.2f, 0f, 0f), door = Mat("door_wood_carved", new Color(0.36f, 0.22f, 0.14f), new Color(0.82f, 0.74f, 0.66f), 0.08f, 0f, 0f), lit = lit,
+                reach = FogStart + (FogEnd - FogStart) * 0.6f
             };
             var t = CityTex.Load("window_night");
             if (lit > 0f) p.night = Unlit(t != null ? (Texture)t : SoftDotTexture(), t != null ? new Color(1f, 0.92f, 0.80f) : new Color(1f, 0.72f, 0.34f), 2003);
@@ -98,7 +102,7 @@ namespace Aetherweave
                 {
                     float x = (i + 0.5f) / across * w - w * 0.5f, y = floors == 2 && f == 1 ? h * 0.60f : Mathf.Min(h * 0.42f, 1.25f), size = Mathf.Min(0.86f, h * 0.27f);
                     if (near > 0 && f == 0 && Mathf.Abs(x - doorAt) < 1.15f) continue;
-                    bool glow = p.night != null && Hash(seed * 5.9f + i * 1.7f + f * 3.1f) < p.lit;
+                    bool glow = p.Glows(at, Hash(seed * 5.9f + i * 1.7f + f * 3.1f));
                     k[glow ? p.night : p.window].Card(at + up * y + q * new Vector3(x, 0f, front - (glow ? 0.03f : 0f)), size, size, right, Vector2.zero, Vector2.one);
                 }
             if (!upper) return;
@@ -106,7 +110,7 @@ namespace Aetherweave
             var u = at + up * h + q * new Vector3(ux, 0f, d * 0.12f);
             wall.Box(u + up * (uh * 0.5f), new Vector3(uw, uh, ud), q, 3f);
             k[p.trim].Box(u + up * uh, new Vector3(uw + 0.2f, 0.2f, ud + 0.2f), q, 2f);
-            k[p.night != null && Hash(seed * 7.7f) < p.lit ? p.night : p.window].Card(u + up * (uh * 0.32f) + q * new Vector3(0f, 0f, -ud * 0.5f - 0.05f), 0.8f, 0.8f, right, Vector2.zero, Vector2.one);
+            k[p.Glows(at, Hash(seed * 7.7f)) ? p.night : p.window].Card(u + up * (uh * 0.32f) + q * new Vector3(0f, 0f, -ud * 0.5f - 0.05f), 0.8f, 0.8f, right, Vector2.zero, Vector2.one);
         }
 
         /// <summary>A small stepped temple with its shrine on top, three to five steps, a stair down the front.</summary>

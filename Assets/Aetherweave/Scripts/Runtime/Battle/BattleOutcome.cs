@@ -31,6 +31,8 @@ namespace Aetherweave
         public bool IsTower { get { return tower != null; } }
         public bool IsDungeon { get { return dungeon != null; } }
         public string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        /// <summary>The label on the battle's small tablet: an event fight goes by its own name, without the event's.</summary>
+        public string ShortLabel { get { return IsEvent ? mission.displayName : StageLabel; } }
         public AudioClip MusicClip { get { return IsTrial ? Game.DB.bossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
 
         /// <summary>The fighters: a trial's guests, the Depths' run, or your team.</summary>

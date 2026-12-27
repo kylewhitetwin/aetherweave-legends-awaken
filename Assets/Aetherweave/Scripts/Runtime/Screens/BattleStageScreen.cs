@@ -1381,7 +1381,7 @@ namespace Aetherweave
         {
             var b = UI.Button(parent, Real ? "Retreat" : "Back", Leave, BtnStyle.Dark, 26);
             if (Real && outcome.StoryOpeningBattle) b.gameObject.SetActive(false);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(170, 76));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(196, 76));
         }
 
         void BuildHud()
@@ -1392,11 +1392,11 @@ namespace Aetherweave
             BackButton(topLeft);
             // owner, 23 Dec: the beta title line is gone; the stage and wave sit on a dark tablet beside Back
             var waveTab = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
-            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(212, -26), new Vector2(300, 64));
+            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -20), new Vector2(300, 76));
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
-            waveText.resizeTextForBestFit = true; waveText.resizeTextMinSize = 14; waveText.resizeTextMaxSize = 24;
+            waveText.resizeTextForBestFit = true; waveText.resizeTextMinSize = 14; waveText.resizeTextMaxSize = 24; waveText.verticalOverflow = VerticalWrapMode.Truncate;   // so a long name shrinks to fit
 
             // the camera panel, bottom left
             var panel = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
@@ -1479,7 +1479,7 @@ namespace Aetherweave
 
         void ShowWave()
         {
-            if (waveText != null && eng != null) waveText.text = (Real ? outcome.StageLabel : "Stage " + stageData.id) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount;
+            if (waveText != null && eng != null) waveText.text = (Real ? outcome.ShortLabel : "Stage " + stageData.id) + "\nWave " + (eng.wave + 1) + "/" + eng.WaveCount;
         }
     }
 }
