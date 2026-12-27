@@ -1,0 +1,58 @@
+// The scorecard (balance plan, step 1): every campaign fight, tower floor, event mission and hero against the plan's goals.
+// Run it with Tools/sim/score.sh. Results are tab-separated lines; score_report.py turns them into the scorecard.
+string mode=a.Length>0?a[0]:"campaign"; int part=0,parts=1; { var pe=Environment.GetEnvironmentVariable("AW_PART"); if(!string.IsNullOrEmpty(pe)){ var q=pe.Split('/'); part=int.Parse(q[0]); parts=int.Parse(q[1]); } }
+int RUNS=60; { var re=Environment.GetEnvironmentVariable("RUNS"); if(!string.IsNullOrEmpty(re)) RUNS=int.Parse(re); }
+const int LONG=3000;   // turns: far past any real fight, so a fight that drags on shows as long, not as lost
+var inv=System.Globalization.CultureInfo.InvariantCulture;
+// a hero as a player would have him. climb: the share of the whole Ascension climb (through his stars up to 5-star +15).
+// wm: 0 no weapon, 1 his signature (a generic 4-star when he has none), 2 a generic 4-star. rr: the relic's stars. mv: move level
+Func<CharacterData,int,float,int,int,int,int,HeroEntry> Make=(c,L,climb,wm,wa,rr,mv)=>{
+  int steps=0; for(int s0=c.rarity;s0<=5;s0++) steps+=s0*3; int left=Mathf.RoundToInt(steps*Mathf.Clamp01(climb)), tier=c.rarity; while(tier<5 && left>=tier*3){ left-=tier*3; tier++; }
+  var s=Game.BaseStats(c,cfg,L,left,5,tier); var t=new ModTotals();
+  WeaponData w=wm==1&&SIG.ContainsKey(c.id)?SIG[c.id]:null; if(w==null&&wm>0) foreach(var gw in WP.Values) if(gw.signatureOwner==null&&gw.rarity==4&&gw.CanEquip(c)){ w=gw; break; }
+  if(w!=null){ s.atk+=w.Atk(wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }
+  if(rr>0){ float k=rr==5?2.1f:rr==4?1.5f:1f; t.Add(new StatMod(ModKind.ATKPct,0.05f*k*1.6f)); t.Add(new StatMod(ModKind.HPPct,0.05f*k)); if(rr>=4) t.Add(new StatMod(ModKind.CritRate,0.04f*k)); if(rr>=5) t.Add(new StatMod(ModKind.DEFPct,0.06f*k)); }
+  s.hp=Mathf.RoundToInt(s.hp*(1+t.hpPct)); s.atk=Mathf.RoundToInt(s.atk*(1+t.atkPct)); s.def=Mathf.RoundToInt(s.def*(1+t.defPct)); s.spd+=Mathf.RoundToInt(t.spd);
+  return new HeroEntry{character=c,stats=s,mods=t,atkLv=mv,skillLv=mv,ultLv=mv,milestones=Ascension.Milestones(c.rarity,tier,left)};
+};
+Func<string[],int,float,int,int,int,int,List<HeroEntry>> Squad=(ids,L,cl,wm,wa,rr,mv)=>{ var l=new List<HeroEntry>(); foreach(var id in ids) l.Add(Make(CH[id],L,cl,wm,wa,rr,mv)); return l; };
+// [win %, average rounds, average heroes lost, longest]
+Func<StageData,Func<List<HeroEntry>>,int,int,float[]> Fight=(st,team,n,seed)=>{ int w=0,rd=0,dh=0,mx=0; for(int k=0;k<n;k++){ var r=BattleEngine.Simulate(st,team(),cfg,seed+k,LONG); if(r.won) w++; rd+=r.rounds; dh+=r.heroDeaths; mx=Math.Max(mx,r.rounds); } return new[]{w*100f/n,rd/(float)n,dh/(float)n,mx}; };
+// the teams: the story's own, four other everyday mixes (each class gets a turn, one has no healer, one no guardian), and five 5-stars
+var TEAMN=new[]{"story","no-healer","no-guardian","mixed","tricky","five-star"};
+var TEAMS=new[]{ new[]{"pip","bram","hector","rowan","kael"}, new[]{"pip","hector","finn","tzayul","reyn"}, new[]{"bram","renzo","jasper","ozric","finn"}, new[]{"garrick","corin","tavi","cuica","ishan"}, new[]{"ollin","renzo","griff","noct","breno"}, new[]{"durgan","vesper","caelum","elden","tezca"} };
+Func<StageData,bool> HasBoss=st=>{ foreach(var w in st.waves) foreach(var e in w.enemies) if(e.isBoss) return true; return false; };
+Func<float,string> F=v=>v.ToString("0.0",inv);
+if(mode=="campaign"){
+ int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; var id=CAMPN[i]; int ch; if(st.waves.Count==0 || !id.Contains("-") || !int.TryParse(id.Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue;
+  var p=PATH[Math.Min(PATH.Length,ch)-1]; int L=Math.Min(cfg.maxLevel,st.level+1); var solo=SOLO.ContainsKey(id)?SOLO[id]:null;
+  var line="C\t"+id+"\t"+(solo!=null?"duel":HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;
+  if(solo!=null){ var r=Fight(st,()=>Squad(new[]{solo},L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),RUNS,700); line+="\t"+solo+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); }
+  else for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); }
+  if(solo==null){ var r=Fight(st,()=>Squad(TEAMS[5],cfg.maxLevel,1f,1,5,5,10),RUNS,700); line+="\tbest="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); }
+  Console.WriteLine(line); }
+}
+// each hero in turn joins three different teams of four; his score is how strong the enemies can be before the team wins only half
+// its fights, over four mixed waves of different elements. score_report.py turns that into 100 = the middle hero.
+if(mode=="heroes"){
+ int L=40; { var le=Environment.GetEnvironmentVariable("LEVEL"); if(!string.IsNullOrEmpty(le)) L=int.Parse(le); } float cl=0.5f; { var ce=Environment.GetEnvironmentVariable("CLIMB"); if(!string.IsNullOrEmpty(ce)) cl=float.Parse(ce,inv); }
+ var shells=new[]{ new[]{"lucien","rowan","pip","kael"}, new[]{"garrick","toma","finn","noct"}, new[]{"corin","reyn","jasper","tavi"} }; var spare=new Dictionary<string,string>{{"lucien","brannoc"},{"rowan","renzo"},{"pip","bram"},{"kael","xico"},{"garrick","thane"},{"toma","cuica"},{"finn","xico"},{"noct","lanu"},{"corin","kusi"},{"reyn","ozric"},{"jasper","marrek"},{"tavi","pizo"}};
+ var waves=new[]{ new[]{new[]{"thornboar","gloommoth","reefjaw"},new[]{"direwolf","sungolem","gloommoth"}}, new[]{new[]{"reefjaw","cinderbat","reefjaw"},new[]{"stormdrake","cinderbat"}}, new[]{new[]{"ironshod_boar","ironshod_badger","warhound_tracker"},new[]{"ironshod_ram","ironshod_captain"}}, new[]{new[]{"sungolem","mossling"},new[]{"ev_golem"}} };
+ var fights=new List<StageData>(); foreach(var ws in waves){ var st=new StageData(); st.level=L; st.waves=new List<EnemyWave>(); foreach(var w in ws){ var ew=new EnemyWave(); foreach(var e in w) ew.enemies.Add(EN[e]); st.waves.Add(ew); } fights.Add(st); }
+ int hn=-1; foreach(var c in CH.Values){ hn++; if(hn%parts!=part) continue; var line="H\t"+c.id+"\t"+c.rarity+"\t"+ClassInfo.Name(c.Class); 
+  foreach(var sh in shells){ float sum=0; foreach(var st in fights){ var ids=new List<string>(); foreach(var x in sh) ids.Add(Game.Card(x)==Game.Card(c.id)?spare[x]:x); ids.Add(c.id); var arr=ids.ToArray();
+    float lo=0.2f,hi=12f; for(int it=0;it<9;it++){ float mid=Mathf.Sqrt(lo*hi); st.enemyPower=mid; if(Fight(st,()=>Squad(arr,L,cl,2,2,4,7),40,4000)[0]>=50f) lo=mid; else hi=mid; } sum+=(float)Math.Log(lo); }
+   line+="\t"+(sum/fights.Count).ToString("0.0000",inv); }
+  Console.WriteLine(line); }
+}
+if(mode=="towers"){
+ // [level, climb, weapon, weapon rank, relic, moves] of three stages of a player's growth
+ var gr=new Dictionary<string,float[]>{{"growing",new[]{0.8f,0.25f,2,1,3,6}},{"strong",new[]{1f,0.6f,2,3,4,8}},{"best",new[]{1f,1f,1,5,5,10}}};
+ var el=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","corin","garrick"}},{"verdant",new[]{"thane","rowan","pip","reyn","xico"}},{"tide",new[]{"marrek","ishan","hector","finn","pizo"}},{"solar",new[]{"lucien","toma","tavi","renzo","kesh"}},{"arcane",new[]{"noct","lumen","jasper","ozric","ollin"}}};
+ int n=-1; foreach(var tw in new[]{"starlit","prism"}){ var fl=tw=="starlit"?starlit:prism; var fe=tw=="starlit"?starlitE:prismE; for(int i=0;i<fl.Count;i++){ n++; if(n%parts!=part) continue; var st=fl[i];
+   var ids=tw=="prism"&&el.ContainsKey(fe[i])?el[fe[i]]:TEAMS[3]; var line="T\t"+tw+" "+(i+1)+"\t"+fe[i]+"\t"+st.level; foreach(var g in gr){ var q=g.Value; int L=Mathf.RoundToInt(cfg.maxLevel*q[0]); var r=Fight(st,()=>Squad(ids,L,q[1],(int)q[2],(int)q[3],(int)q[4],(int)q[5]),40,300); line+="\t"+g.Key+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); } }
+}
+if(mode=="events"){
+ int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; int ch; if(st.waves.Count==0 || int.TryParse(CAMPN[i].Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue; int L=Math.Min(cfg.maxLevel,st.level+1); var line="E\t"+CAMPN[i]+"\t"+(HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;
+  for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,0.2f,2,1,3,4),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); }
+}

@@ -34,6 +34,11 @@ o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')
 for f in dg['floors']:
     o.append(f'dfl.Add(new[]{{{f["level"]},{f["tierMin"]},{f["tierMax"]},{f["waves"]},{f["enemies"]}}}); dboss.Add({("EN[\""+f["boss"]+"\"]") if f.get("boss") else "null"});')
+# the scorecard (score_body.cs): the player's path by chapter, and the campaign's duels
+if 'PATH[' in open(BODY).read():
+    pj=json.load(open('Tools/sim/path.json'))['chapters']
+    o.append('var PATH=new float[][]{'+','.join('new[]{'+','.join(str(float(c[k]))+'f' for k in ('asc','weapon','weaponAsc','relic','moves'))+'}' for c in pj)+'};')
+    o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages'] if s.get('soloHero') or s.get('solo'))+'};')
 o.append(open(BODY).read())
 o.append('}}')
 open(OUT,'w').write('\n'.join(o))

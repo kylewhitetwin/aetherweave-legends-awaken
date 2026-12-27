@@ -8,7 +8,16 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 | `Tools/compile_check.sh` | Compiles every runtime and editor script against the stubs in `Tools/stubs`. This catches C# errors without opening Unity. |
 | `Tools/sim/test.sh` | Logic tests: pity limits, duplicates and Totems, ascension caps and star colours, the weapon banner and rebates, signature and class weapon rules, relics, the dungeon run, login, save migration, and the class mechanics (poison, paralysis, slow, counter, Specialist tricks), the tutorial unlocks, Interact hearts, bonus stories, the daily cap on repeat gems and the Weaver's Path. Ends with `ALL PASS`. |
 
-## Balance simulators
+## Balance scorecard
+`Tools/sim/score.sh [campaign|heroes|towers|events|all]` measures the whole game against the balance plan's goals (https://claude.ai/artifact/EdXXDgotwjzX9fdHB4joXK) with the real `BattleEngine`. The campaign takes about 30 seconds, everything about 7 minutes.
+
+- **campaign**, **events**: six teams per fight (five everyday mixes and five 5-stars) at the level and gear in `path.json` for that chapter, plus the best team possible. Wins, rounds, and what is off goal (`out/campaign_off_goal.txt`). A duel is fought by its own hero.
+- **heroes**: each hero in three teams; how tough the enemies can be before the team wins only half. 100 is the middle hero.
+- **towers**: every floor for a growing, a strong and the best team.
+- Fights run up to 3,000 turns, so one that drags on shows as long, not lost. Ascension milestones count.
+- `baseline/` holds the numbers from before the rebalance (26 Dec 2026).
+
+## Older balance simulators
 `Tools/sim/run.sh <mode> …` turns `Tools/sim/sim3_body.cs` and the content JSON into a C# program, then runs the real `BattleEngine` headless. Set `AW_FORM=arrow` to simulate the Arrow Line formation (default Shield Wall); teams are placed in rows like Auto does.
 
 - `trials`: event trials 1-3 for the starter team and a 5★ team.
@@ -20,7 +29,7 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 
 `python3 Tools/sim/economy.py [key=value …]` simulates 7 to 90 days of gems, tickets, Fang Crystals and gold for a casual, a regular and a grinding free player: summons, 5-stars, distinct 5-stars, weapon summons and how far the team gets trained. Pass settings to try tuning, for example `dailyGems=300 baseRate5=0.02`.
 
-`Tools/sim/campaign.sh` prints win rates by hero level (no gear) for every campaign stage and event mission.
+`Tools/sim/campaign.sh` is short for `score.sh campaign`.
 
 **Investment profiles** are defined in `sim3_body.cs`:
 

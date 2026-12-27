@@ -73,3 +73,4 @@ Tools/voice/out/
 /Assets/Aetherweave/Resources/Audio/Battle3D/*.ogg.meta
 # Python caches
 __pycache__/
+Tools/sim/out/
