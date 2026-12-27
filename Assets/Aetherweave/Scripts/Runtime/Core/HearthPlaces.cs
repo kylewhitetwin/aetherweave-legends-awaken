@@ -153,6 +153,13 @@ namespace Aetherweave
 
         // ---------- backgrounds ----------
 
+        /// <summary>The Hearth's own painting, best first: the palace's hearth room, or the camp fire in Act 2; each by day and night.</summary>
+        public static List<string> HearthArt(bool act2, bool night)
+        {
+            var art = act2 ? "hearth_camp" : "hearth_palace";
+            return night ? new List<string> { art + "_night", art } : new List<string> { art };
+        }
+
         /// <summary>The time of day at an hour, as the outings count it (dawn 5 to 8, day to 17, dusk to 20, then night).</summary>
         public static Time At(int hour) { return hour < 5 || hour >= 20 ? Time.Night : hour < 8 ? Time.Dawn : hour < 17 ? Time.Day : Time.Dusk; }
 

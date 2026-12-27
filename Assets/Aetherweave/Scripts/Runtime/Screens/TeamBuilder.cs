@@ -9,11 +9,12 @@ namespace Aetherweave
     /// <summary>
     /// Build Team's mini hero cards (owner, 23 Dec): the hero's right-facing bust (Resources/Sides/&lt;id&gt;_bust_r, else his
     /// portrait) over a backdrop in his element's colour, element and class stacked top-left, a slim name strip with his
-    /// level, and a rim in his rarity colour. Many fit on screen; they are dragged onto the formation slots.
+    /// level, and a rim in his rarity colour. The Hearth's drawer uses them without element, class and level: bond and what's new.
+    ///  Many fit on screen; they are dragged onto the formation slots.
     /// </summary>
     public static class MiniCards
     {
-        public static Image Make(Transform parent, CharacterData c, float w, float h, bool dim = false)
+        public static Image Make(Transform parent, CharacterData c, float w, float h, bool dim = false, bool hearth = false, string tag = null)
         {
             var owned = Game.Owned(c.id);
             var ec = ElementInfo.Color(c.element);
@@ -50,10 +51,13 @@ namespace Aetherweave
             art_rt.anchoredPosition = bust != null ? new Vector2(-w * 0.04f, ah * 0.04f) : new Vector2(w * 0.025f, 0);   // the whole muzzle inside the card
             // element above class, top-left
             float ic = Mathf.Round(w * 0.2f);
-            var el = UI.ElementIcon(rt, c.element, ic); el.raycastTarget = false;
-            UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(ic, ic));
-            var pi = UI.PersonalityIcon(rt, ClassInfo.Archetype(c.Class), ic); pi.raycastTarget = false;
-            UI.Place(pi.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -5 - ic), new Vector2(ic, ic));
+            if (!hearth)
+            {
+                var el = UI.ElementIcon(rt, c.element, ic); el.raycastTarget = false;
+                UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(ic, ic));
+                var pi = UI.PersonalityIcon(rt, ClassInfo.Archetype(c.Class), ic); pi.raycastTarget = false;
+                UI.Place(pi.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -5 - ic), new Vector2(ic, ic));
+            }
             // name strip
             var strip = UI.Image(rt, new Color(0.05f, 0.04f, 0.035f, 0.88f), UI.White, "Name");
             strip.raycastTarget = false;
@@ -63,7 +67,17 @@ namespace Aetherweave
             nm.rectTransform.anchorMin = new Vector2(0, 0.4f); nm.rectTransform.anchorMax = new Vector2(1, 1);
             nm.rectTransform.offsetMin = new Vector2(3, 0); nm.rectTransform.offsetMax = new Vector2(-3, 0);
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 9; nm.resizeTextMaxSize = nm.fontSize;
-            if (owned != null)
+            if (hearth && owned != null)
+            {
+                // the Hearth's drawer (owner, 26 Dec): his bond in place of his level
+                float hs = h * 0.11f;
+                var heart = UI.HeartImage(srt, true); heart.raycastTarget = false;
+                UI.Place(heart.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0f), new Vector2(-2, 3), new Vector2(hs, hs));
+                var bd = UI.Text(srt, owned.bond.ToString(), Mathf.RoundToInt(h * 0.1f), UI.GoldLight, TextAnchor.LowerLeft, false, FontStyle.Bold);
+                bd.rectTransform.anchorMin = new Vector2(0.5f, 0); bd.rectTransform.anchorMax = new Vector2(1, 0.45f);
+                bd.rectTransform.offsetMin = new Vector2(3, 1); bd.rectTransform.offsetMax = Vector2.zero;
+            }
+            else if (owned != null)
             {
                 var lv = UI.Text(srt, "Lv " + owned.level, Mathf.RoundToInt(h * 0.095f), UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
                 lv.rectTransform.anchorMin = new Vector2(0, 0); lv.rectTransform.anchorMax = new Vector2(1, 0.45f);
@@ -78,6 +92,14 @@ namespace Aetherweave
                 fr.type = frameArt.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
                 if (frameArt.border.w > 0f) fr.pixelsPerUnitMultiplier = frameArt.border.w / 18f * (100f / frameArt.pixelsPerUnit);   // the corner art about 18 px on screen (band ~9 px)
                 UI.Fill(fr.rectTransform);
+            }
+            if (!string.IsNullOrEmpty(tag))
+            {
+                // what's new with him, in a word, over the frame's top edge
+                var tg = UI.Image(root.rectTransform, UI.Red, UI.Pill, "New"); tg.raycastTarget = false;
+                UI.Place(tg.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -4), new Vector2((w + inset * 2) * 0.72f, h * 0.15f));
+                var tt = UI.Text(tg.transform, tag, Mathf.RoundToInt(h * 0.1f), UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(tt.rectTransform, 4, 0, 4, 0);
             }
             if (dim)
             {

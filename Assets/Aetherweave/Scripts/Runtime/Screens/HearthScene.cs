@@ -57,7 +57,7 @@ namespace Aetherweave
         }
 
         const string Tick = "<color=#ffd36a>✓</color>  ";
-        static string Small(string s) { return "\n<size=19>" + s + "</size>"; }
+        internal static string Small(string s) { return "\n<size=19>" + s + "</size>"; }
 
         /// <summary>Spend time (once a day): pick a place he has scenes for, then a scene when the place has more than one. Open
         /// ones are gold, shut ones dark with why; in Act 2 a city scene says it's a flashback. pick plays one.</summary>
@@ -102,7 +102,7 @@ namespace Aetherweave
         }
 
         /// <summary>Where a window's buttons go: the window itself, or a scrolling list when there are many.</summary>
-        static Transform ListIn(RectTransform m, int count)
+        internal static Transform ListIn(RectTransform m, int count)
         {
             if (count <= 6) return m;
             var holder = UI.Node("List", m);
@@ -110,8 +110,8 @@ namespace Aetherweave
             return UI.Scroll(holder, 6, 0);
         }
 
-        /// <summary>One scene: under its place's name when it's the only one there, else by its own.</summary>
-        static void SceneButton(Transform list, LodgeCityScreen.InviteOption o, string place, Action<LodgeCityScreen.InviteOption> pick)
+        /// <summary>One scene: under a heading (its place's name when it's the only one there, or the hero's in the Places list), else by its own name.</summary>
+        internal static void SceneButton(Transform list, LodgeCityScreen.InviteOption o, string place, Action<LodgeCityScreen.InviteOption> pick)
         {
             bool ok = string.IsNullOrEmpty(o.why);
             string under = place != null ? o.name : "";

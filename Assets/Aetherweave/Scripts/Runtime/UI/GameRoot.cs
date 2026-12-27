@@ -618,7 +618,7 @@ namespace Aetherweave
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
-                case ScreenId.Interact: current = new InteractScreen(); break;
+                case ScreenId.Interact: current = new HearthScreen(); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;

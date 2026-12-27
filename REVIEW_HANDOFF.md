@@ -17,7 +17,8 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - The 3D lodge city and the 2D city prototype are switched off for 1.0 (`Hearth.Lodge3DEnabled`, `Hearth.City2DEnabled` in `Core/Hearth.cs`); every way into them opens the Hearth. "Lodge" is "Hearth" in player text.
 - **The plan:** https://claude.ai/artifact/WjD5XLLn4TkxqSNYmGW59m (Claude Docs project `f0bdb3ea-c2e2-4e5c-9d92-828c609753c4`, body node `2368e102-eab4`). It holds the vision, every decision (screen, favours, pair scenes, bond unlocks and stage names, places, banter, camp growth, scene rewrites), the 72 backgrounds for Muse, and the eight-step build checklist.
 - **Step 1 is built** (33d8409, 018b207): Spend time in each hero's room plays every outing on a placeholder backdrop (`Screens/HearthScene.cs`).
-- **Step 2 is built** (`Core/HearthPlaces.cs`; details in `HANDOFF.md`): places first, no hour locks, the Act 1 and Act 2 sets, flashbacks. Not yet seen in Unity. **Next: step 3** (the Hearth screen).
+- **Step 2 is built** (`Core/HearthPlaces.cs`; details in `HANDOFF.md`): places first, no hour locks, the Act 1 and Act 2 sets, flashbacks. Not yet seen in Unity.
+- **Step 3 is built** (`Screens/HearthScreen.cs`, `Core/HearthDay.cs`; details in `HANDOFF.md`): three heroes by the fire, pin, news, the roster drawer, Places, the daily banter from tap lines and a townsperson. Not yet seen in Unity. **Next: step 4** (bond stage names and the keepsake page).
 - **Left for the scene sort (step 8):** the 35 scenes that open only in Act 2 but happen in the city (`DurganFreed` / `BartholomewFreed` in `StoryNeed`), and camp versions of the stars, bath and room scenes (only `noct/stars` and `bartholomew/bath` fit as written).
 - **For Muse:** 25 place-and-hour pairs have scenes but no painting at that hour in the plan (for example the reeds at dawn, the West Gate at sundown, the temple steps at night). Those scenes use the place's plain painting.
 

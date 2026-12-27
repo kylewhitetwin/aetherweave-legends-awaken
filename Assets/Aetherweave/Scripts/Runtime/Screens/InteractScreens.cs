@@ -7,36 +7,6 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    /// <summary>The Hearth (was the lodge): pick a hero to visit.</summary>
-    public class InteractScreen : GameScreen
-    {
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
-        public override void Build()
-        {
-            var bg = UI.Cover(root, InteractRoomScreen.Background(), new Color(0.35f, 0.3f, 0.32f, 1f));
-            var content = UI.Scroll(root, 16, 36);
-            int left = Game.PetsLeftAll();
-            Widgets.HeroTabs(content, 2);
-            Widgets.HeartPool(content);
-            // the heart pool above already shows today's hearts
-            var note = UI.Text(content, left > 0 ? "Pick a hero to visit. Tap them for hearts (bond), or give them a gift." : "Every heart is given for today. Gifts still work. Come back tomorrow for more hearts!", 22, UI.Ink);
-            UI.Size(note, -1, 40);
-            var owned = Game.OwnedCharacters();
-            owned.Sort((a, b) =>
-            {
-                int pa = Game.PetsLeft(a.id), pb = Game.PetsLeft(b.id);
-                if ((pa > 0) != (pb > 0)) return pa > 0 ? -1 : 1;
-                return string.Compare(a.displayName, b.displayName, StringComparison.Ordinal);   // List.Sort isn't stable
-            });
-            var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
-            foreach (var c in owned)
-            {
-                var ch = c;
-                Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.InteractRoom, ch));
-            }
-        }
-    }
-
     /// <summary>A cosy room with one hero. Tap them for daily hearts, give treats, read their stories.</summary>
     public partial class InteractRoomScreen : GameScreen
     {
@@ -192,6 +162,7 @@ namespace Aetherweave
         void SpendTime()
         {
             if (player != null && player.Playing) return;
+            HearthDay.Looked(c);
             HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)));
         }
 

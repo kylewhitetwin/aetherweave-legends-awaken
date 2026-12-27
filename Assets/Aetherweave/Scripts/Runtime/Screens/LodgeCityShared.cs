@@ -36,8 +36,9 @@ namespace Aetherweave
         /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules (story lock, bond, hidden
         /// follow-ups). Routines and hours are dropped with the 3D city (the Hearth plan, step 2: every scene is open any time,
         /// except for its story lock). In Act 2 (Hearth.Act2) a scene moves to the camp when it has a camp version; any other city
-        /// scene is a flashback, except those that only open in Act 2 (they can't be memories of Act 1; the scene sort places them).</summary>
-        public static List<InviteOption> InviteOptions(string heroId)
+        /// scene is a flashback, except those that only open in Act 2 (they can't be memories of Act 1; the scene sort places them).
+        /// withLines false leaves out the scenes' text (the Hearth asks about every hero at once).</summary>
+        public static List<InviteOption> InviteOptions(string heroId, bool withLines = true)
         {
             var list = new List<InviteOption>();
             var c = Game.DB.Character(heroId);
@@ -68,7 +69,7 @@ namespace Aetherweave
                     else opt.flashback = !OpensInAct2(need);
                 }
                 bool feast = FeastDone;
-                foreach (var l in lines)
+                if (withLines) foreach (var l in lines)
                 {
                     if (l.feast && !feast) continue;   // "F>" lines wait for the Tlaxcatlan feast
                     opt.lines.Add(new SceneLine { who = l.who, text = l.text, mood = l.mood, branch = l.branch, options = l.options, guest = l.guest, name = l.guest ? GuestName(l.who, l.name) : null });
@@ -145,6 +146,22 @@ namespace Aetherweave
             }
             return list;
         }
+
+        /// <summary>The Hearth's townsperson (step 3): one of the city's shopkeepers and neighbours with a bit of news, a new one each
+        /// day. Their own approved lines, only those that make sense away from their shops.</summary>
+        public static bool TownNews(int roll, out Citizens.Type who, out string title, out string line)
+        {
+            var pick = TownNewsLines[roll % TownNewsLines.Length];
+            var cut = pick.Split('#');
+            var k = TownKeepers[cut[0]];
+            who = Citizens.Get(k.citizen); title = k.title; line = k.day[int.Parse(cut[1])];
+            return who != null;
+        }
+
+        public static int TownNewsCount { get { return TownNewsLines.Length; } }
+
+        static string[] TownNewsLines { get { return new[] { "town_tortilla#1", "town_farmhome#0", "town_farmhome#1", "town_cacao#0", "town_cacao#1", "town_drummer#0", "town_drummer#1",
+            "town_kites#0", "town_kites#1", "town_herbs#0", "town_herbs#1", "town_bathkeeper#0", "town_bathkeeper#1" }; } }
 
         /// <summary>Every place an outing happens at (each once), for the Hearth's backdrops (HearthScene) and the tests.</summary>
         public static List<string> AllOutingPlaces()

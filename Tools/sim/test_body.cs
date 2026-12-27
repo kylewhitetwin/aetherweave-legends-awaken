@@ -1151,6 +1151,26 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     var opts2=LodgeCityScreen.InviteOptions("noct"); var groups=HearthScene.ByPlace(opts2); int inGroups=0; foreach(var g in groups) inGroups+=g.scenes.Count;
     Check(inGroups==opts2.Count && groups.Count>1 && groups.TrueForAll(g=>g.scenes.TrueForAll(o=>o.place==g.place)) && HearthScene.ByPlace(null).Count==0,"Hearth: Spend time lists each scene once, under its place");
     SL.cleared.Clear(); SL.cleared.AddRange(act);
+    // step 3: who stands by the fire
+    string pinKeep=SL.hearthPin; var knownKeep=SL.hearthKnown; var newsKeep=SL.hearthNews; bool visKeep=SL.hearthVisited; var seen3=SL.seenScenes; SL.seenScenes=new List<string>();
+    SL.hearthPin=""; SL.hearthKnown=new List<string>(); SL.hearthNews=new List<string>(); SL.hearthVisited=false;
+    int noctBond=Game.Owned("noct").bond; Game.Owned("noct").bond=2;
+    HearthDay.Visit(); var f1=HearthDay.ByTheFire(); var f2=HearthDay.ByTheFire();
+    Check(SL.hearthVisited && SL.hearthKnown.Count>0 && SL.hearthNews.Count==0 && f1.Count==3 && f1[0]==f2[0] && f1[1]==f2[1] && f1[2]==f2[2],"Hearth: the first visit only takes note of open scenes, and the day's three stay put");
+    HearthDay.Visit(); Check(SL.hearthNews.Count==0,"Hearth: nothing opened, so nothing is news");
+    Game.Owned("noct").bond=3; HearthDay.Visit(); f1=HearthDay.ByTheFire();
+    Check(HearthDay.For(CH["noct"])==HearthDay.News.Scene && f1[0]==CH["noct"] && HearthDay.Roster()[0]==CH["noct"],"Hearth: a scene that opened since the last visit brings its hero to the fire and the top of the drawer");
+    HearthDay.Pin(CH["durgan"],true); f1=HearthDay.ByTheFire(); Check(f1[0]==CH["durgan"] && f1[1]==CH["noct"] && HearthDay.Pinned(CH["durgan"]),"Hearth: the pinned favourite stands in the middle, news on his left");
+    HearthDay.Pin(CH["tavi"],true); Check(!HearthDay.Pinned(CH["durgan"]) && HearthDay.ByTheFire()[0]==CH["tavi"],"Hearth: one favourite at a time"); HearthDay.Pin(CH["tavi"],false); Check(SL.hearthPin=="" ,"Hearth: unpinning lets him go");
+    SL.hearthNews.Add("tavi:tavi_final1"); Check(HearthDay.For(CH["tavi"])==HearthDay.News.Final && HearthDay.ByTheFire()[0]==CH["tavi"],"Hearth: a final scene comes before other news");
+    HearthDay.Visit(); Check(HearthDay.For(CH["tavi"])==HearthDay.News.None,"Hearth: news that isn't open any more goes");
+    HearthDay.Looked(CH["noct"]); HearthDay.Visit(); Check(HearthDay.For(CH["noct"])==HearthDay.News.None,"Hearth: looking through his places clears his news for good");
+    var ros=HearthDay.Roster(); bool byBond=true; for(int i=1;i<ros.Count;i++) byBond&=Game.Owned(ros[i-1].id).bond>=Game.Owned(ros[i].id).bond; Check(byBond && ros.Count==Game.OwnedCharacters().Count,"Hearth: the drawer has every hero, the closest bond first");
+    var by=HearthDay.ByTheFire(); var tapKeep=by.ConvertAll(c=>c.tapLines); foreach(var c in by) c.tapLines=new List<string>{c.id+" one",c.id+" two"};
+    var ban=HearthDay.Banter(by); Check(ban.Count==2 && ban[0].who!=ban[1].who && ban.TrueForAll(b=>b.who.tapLines.Contains(b.line)),"Hearth: two of the three trade their own lines"); by[1].tapLines=new List<string>(); by[2].tapLines=null; Check(HearthDay.Banter(by).Count==0,"Hearth: no banter when only one has something to say"); for(int i=0;i<by.Count;i++) by[i].tapLines=tapKeep[i];
+    bool town=true; for(int i=0;i<LodgeCityScreen.TownNewsCount;i++){ Citizens.Type tw; string tt,tl; town&=LodgeCityScreen.TownNews(i,out tw,out tt,out tl) && !string.IsNullOrEmpty(tt) && !string.IsNullOrEmpty(tl); } Check(town,"Hearth: every townsperson's news has a face, a trade and a line");
+    Check(LodgeCityScreen.InviteOptions("noct",false).Count==LodgeCityScreen.InviteOptions("noct").Count && LodgeCityScreen.InviteOptions("noct",false).TrueForAll(o=>o.lines.Count==0),"Hearth: the quick list leaves out the scenes' text");
+    Game.Owned("noct").bond=noctBond; SL.seenScenes=seen3; SL.hearthPin=pinKeep; SL.hearthKnown=knownKeep; SL.hearthNews=newsKeep; SL.hearthVisited=visKeep;
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";
     foreach(var ch in db.characters){ if(ch==null||Game.Owned(ch.id)==null) continue; foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.lines==null||o.lines.Count==0){ lined=false; empty+=" "+ch.id+"/"+o.outing; } }

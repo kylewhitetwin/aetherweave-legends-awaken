@@ -265,5 +265,11 @@ namespace Aetherweave
         public bool beyondBackPay;
         public List<string> beyondBought = new List<string>();
         public bool beyondTitle;
+        /// <summary>The Hearth (HearthDay): the favourite pinned by the fire (card id), the scenes known to be open at the last
+        /// visit and those that are news ("card id:outing"), and whether the Hearth was ever visited.</summary>
+        public string hearthPin = "";
+        public List<string> hearthKnown = new List<string>();
+        public List<string> hearthNews = new List<string>();
+        public bool hearthVisited;
     }
 }
