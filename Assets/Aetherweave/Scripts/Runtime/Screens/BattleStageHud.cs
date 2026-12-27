@@ -131,6 +131,7 @@ namespace Aetherweave
             public ActionKind kind;
             public Button btn;
             public Text label, sub;
+            public string name; public bool banned;
             public Image lockIcon, glow, disc, rim, icon, plate;
             public CanvasGroup group;
             public RectTransform discRt;
@@ -280,7 +281,7 @@ namespace Aetherweave
         /// rim, a mark (diamond, star, shield), and over it the cooldown, energy or seal when there is one.</summary>
         void AddCmd(ActionKind k, string label, float x, float size)
         {
-            var c = new Cmd { kind = k, size = size };
+            var c = new Cmd { kind = k, size = size, name = label };
             int idx = (int)k;
             var cell = UI.Node(label, cmdBlock);
             UI.Place(cell, Vector2.zero, Vector2.zero, new Vector2(x, 0), new Vector2(size * 1.3f + 6, size * 1.3f + 46));
@@ -768,7 +769,7 @@ namespace Aetherweave
             var ready = Art("hud_rim_ready") ?? UI.SkillRimReady;
             var plain = Art("hud_rim") ?? UI.SkillRim;
             if (plain != null) c.rim.sprite = (on || c.ready) && ready != null ? ready : plain;
-            c.label.color = on ? UI.GoldBright : c.ready ? UI.GoldLight : UI.Ink;
+            c.label.color = c.banned ? (Color)new Color32(255, 120, 100, 255) : on ? UI.GoldBright : c.ready ? UI.GoldLight : UI.Ink;
             if (c.plate.sprite == UI.Pill) UI.Trim(c.plate, on ? UI.GoldBright : c.ready ? UI.Gold : UI.SandstoneDark);
             c.discRt.localScale = on ? new Vector3(1.08f, 1.08f, 1f) : Vector3.one;
         }
@@ -807,7 +808,11 @@ namespace Aetherweave
                 var ic = c.icon.color; if (Mathf.Abs(ic.a - ia) > 0.001f) { ic.a = ia; c.icon.color = ic; }
                 if (c.lockIcon.gameObject.activeSelf != sealedNow) c.lockIcon.gameObject.SetActive(sealedNow);
 
-                bool ready = c.kind == ActionKind.Ultimate && can;
+                // the Lord's Voice forbids this move: it still works, at a price (BattleGate.cs)
+                bool banned = eng != null && eng.Order == c.kind;
+                if (banned != c.banned) { c.banned = banned; c.label.text = banned ? "Forbidden" : c.name; StyleCmd(c); }
+                // an Ultimate that's full; Guard, when the Gatekeeper can only be asked
+                bool ready = c.kind == ActionKind.Ultimate && can || c.kind == ActionKind.Defend && eng != null && eng.AskNow;
                 if (ready != c.ready) { c.ready = ready; StyleCmd(c); }
                 if (c.glow.gameObject.activeSelf != ready) c.glow.gameObject.SetActive(ready);
                 if (ready)

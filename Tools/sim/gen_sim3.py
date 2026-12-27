@@ -29,7 +29,7 @@ for name,m in EVM:
         o.append(f'{{var x=new StageData(); x.level={m["level"]}; {w} trials.Add(x); trialN.Add("{name}");}}')
 # a campaign stage's own rules: who fights there (StageRules)
 def rules(st):
-    if 'chapter' not in st: return ''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
+    if 'chapter' not in st: return (f'x.soloHero="{st["soloHero"]}"; ' if st.get('soloHero') else '')+(f'x.winAt={st["winAt"]}f; ' if st.get('winAt') else '')+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
     r=f'x.id="{st["id"]}"; x.chapter={st["chapter"]}; x.isBoss={str(st["boss"]).lower()}; '
     for k in ('soloHero','requiredHero','excludeTeamOf'):
         if st.get(k): r+=f'x.{k}="{st[k]}"; '
@@ -50,7 +50,7 @@ for f in dg['floors']:
 if 'PATH[' in open(BODY).read():
     pj=json.load(open('Tools/sim/path.json'))['chapters']
     o.append('var PATH=new float[][]{'+','.join('new[]{'+','.join(str(float(c[k]))+'f' for k in ('asc','weapon','weaponAsc','relic','moves'))+'}' for c in pj)+'};')
-    o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages'] if s.get('soloHero') or s.get('solo'))+'};')
+    o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages']+[{**m,'id':n} for n,m in EVM] if s.get('soloHero') or s.get('solo'))+'};')
     o.append('var REQ=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s['requiredHero']) for s in d['stages'] if s.get('requiredHero'))+'};')
 o.append(open(BODY).read())
 o.append('}}')

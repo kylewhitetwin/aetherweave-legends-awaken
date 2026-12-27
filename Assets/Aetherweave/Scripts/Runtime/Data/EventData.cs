@@ -31,7 +31,7 @@ namespace Aetherweave
     }
 
     /// <summary>Which game an event has. None: the event has no mini-game tab. Append only.</summary>
-    public enum MiniGameKind { FeatherCatch, None, Scales }
+    public enum MiniGameKind { FeatherCatch, None, Scales, OneCut }
 
     [Serializable]
     public class MiniGameReward

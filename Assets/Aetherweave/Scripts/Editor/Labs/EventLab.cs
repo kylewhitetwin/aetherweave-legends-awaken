@@ -315,7 +315,7 @@ namespace Aetherweave.EditorTools
             so.Update();
         }
 
-        [NoAutoStaticsCleanup] static readonly string[] GoalNames = { "No goals", "Bring an element", "Bring a hero", "Win without a class", "This many heroes or fewer", "This many elements", "Catch Snatchers", "Free hearts", "Use Skills", "Ultimates in one round", "Win within rounds", "Everyone above % health" };
+        [NoAutoStaticsCleanup] static readonly string[] GoalNames = { "No goals", "Bring an element", "Bring a hero", "Win without a class", "This many heroes or fewer", "This many elements", "Catch Snatchers", "Free hearts", "Use Skills", "Ultimates in one round", "Win within rounds", "Everyone above % health", "No soldier folds back up", "Both lions in one round", "Disobey orders" };
 
         /// <summary>The fight's special goal, picked from menus and written as the short rule EventGoals reads.</summary>
         void GoalGUI(SerializedProperty mission, EventMission m)
@@ -326,10 +326,10 @@ namespace Aetherweave.EditorTools
             string now = p.stringValue ?? ""; int cut = now.IndexOf(':');
             string kind = cut > 0 ? now.Substring(0, cut) : "", arg = cut > 0 ? now.Substring(cut + 1) : "";
             int was = System.Array.IndexOf(EventGoals.Kinds, kind) + 1, at = EditorGUILayout.Popup("Special goal", was, GoalNames);
-            if (at != was) { kind = at == 0 ? "" : EventGoals.Kinds[at - 1]; arg = kind == "element" ? Element.Ember.ToString().ToLowerInvariant() : kind == "hero" ? (ev.featuredHero != null ? ev.featuredHero.id : "tezca") : kind == "without" ? Role.Healer.ToString() : kind == "catch" || kind == "free" ? "1" : kind == "health" ? "50" : kind == "rounds" ? "10" : kind == "heroes" ? "4" : "3"; }
+            if (at != was) { kind = at == 0 ? "" : EventGoals.Kinds[at - 1]; arg = kind == "element" ? Element.Ember.ToString().ToLowerInvariant() : kind == "hero" ? (ev.featuredHero != null ? ev.featuredHero.id : "tezca") : kind == "without" ? Role.Healer.ToString() : kind == "catch" || kind == "free" ? "1" : kind == "folds" ? "none" : kind == "lions" ? "together" : kind == "disobey" ? "3" : kind == "health" ? "50" : kind == "rounds" ? "10" : kind == "heroes" ? "4" : "3"; }
             if (kind == "element") { Element e; System.Enum.TryParse(arg, true, out e); arg = ((Element)EditorGUILayout.EnumPopup("Element", e)).ToString().ToLowerInvariant(); }
             else if (kind == "without") { Role r; System.Enum.TryParse(arg, true, out r); arg = ((Role)EditorGUILayout.EnumPopup("Class", r)).ToString(); }
-            else if (kind != "") arg = EditorGUILayout.TextField(kind == "hero" ? "Hero (id)" : kind == "catch" ? "How many (or: all)" : "Number", arg);
+            else if (kind != "" && kind != "folds" && kind != "lions") arg = EditorGUILayout.TextField(kind == "hero" ? "Hero (id)" : kind == "catch" ? "How many (or: all)" : "Number", arg);
             string next = kind == "" ? "" : kind + ":" + arg;
             if (next != now) p.stringValue = next;
             if (next == "") return;

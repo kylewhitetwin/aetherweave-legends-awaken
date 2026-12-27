@@ -50,7 +50,7 @@ namespace Aetherweave
         {
             int ch = st != null ? st.chapter : 0;
             // an event's fights all say chapter 9: theirs goes by level, as they are fitted (score_body.cs, fitevents)
-            if (st != null && !string.IsNullOrEmpty(st.id) && !char.IsDigit(st.id[0]) && st.loans != null && st.loans.Count > 0) ch = (st.level + 4) / 5 - 1;
+            if (st != null && !string.IsNullOrEmpty(st.id) && !char.IsDigit(st.id[0]) && (!string.IsNullOrEmpty(st.soloHero) || st.loans != null && st.loans.Count > 0)) ch = (st.level + 4) / 5 - 1;
             return Paths[Mathf.Clamp(ch, 0, Paths.Length - 1)];
         }
 

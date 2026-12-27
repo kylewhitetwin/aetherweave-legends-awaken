@@ -84,6 +84,11 @@ namespace Aetherweave
                 case MonsterTrait.Gale: return "Wind of Knives: strips your team's shields and boosts and cuts everyone for " + p + "% power. Every third turn it has to land, and takes " + Mathf.RoundToInt(BattleEngine.LandedDamage * 100) + "% more damage.";
                 case MonsterTrait.Swallow: return "Gulp: every third turn it swallows a hero whole. He's back after his turn, or as soon as you've hurt it enough.";
                 case MonsterTrait.Hoard: return "Stolen Hearts: he deals " + p + "% more damage for each scarab of his that carries a heart. When he is badly hurt, the fallen ones get up again.";
+                case MonsterTrait.Veil: return "In the Mist: the first hit on it each round misses. Attacks that hit several always find it.";
+                case MonsterTrait.Refold: return "Folded Paper: gets up once after it falls, with " + Mathf.RoundToInt(BattleEngine.FoldHp * 100) + "% health. Not if it's burning, or if an Ember hero beats it.";
+                case MonsterTrait.Pair: return "One of Two: takes half damage while the other lion stands. The last one takes " + Mathf.RoundToInt(BattleEngine.LionAlone * 100) + "% more.";
+                case MonsterTrait.Orders: return "Orders: forbids attacks, Skills or guarding until its next turn. A hero who does it anyway is hit back, but the drum cracks and it loses " + Mathf.RoundToInt(BattleEngine.CrackShare * 100) + "% of its health. Ultimates ignore it.";
+                case MonsterTrait.Straight: return "The Straightest Back: strikes back at anyone who hits him twice running. When he can't be hurt any more, guard with everyone.";
                 case MonsterTrait.Sneeze: return "Sneeze: " + c + "% chance per hit to stun the target for a turn.";
             }
             return "No trait.";

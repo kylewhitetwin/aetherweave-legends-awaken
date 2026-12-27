@@ -510,7 +510,7 @@ namespace Aetherweave.EditorTools
                     jm.stamina = m.staminaCost; jm.currency = m.currencyReward; jm.tickets = m.firstClearTickets; jm.gems = m.firstClearGems; jm.goal = m.goal ?? ""; jm.goalReward = m.goalReward;
                     if (m.stage != null)
                     {
-                        jm.level = m.stage.level; jm.power = m.stage.enemyPower; jm.attack = m.stage.enemyAttack; jm.place = m.stage.battlePlace ?? ""; if (m.stage.loans != null) jm.loans.AddRange(m.stage.loans);
+                        jm.level = m.stage.level; jm.power = m.stage.enemyPower; jm.attack = m.stage.enemyAttack; jm.place = m.stage.battlePlace ?? ""; jm.soloHero = m.stage.soloHero ?? ""; jm.winAt = m.stage.winAt; if (m.stage.loans != null) jm.loans.AddRange(m.stage.loans);
                         jm.bg = Or(backgroundKey(m.stage.background), om != null ? om.bg : "");
                         jm.intro = m.stage.introScene != null ? m.stage.introScene.id : ""; jm.outro = m.stage.outroScene != null ? m.stage.outroScene.id : "";
                         foreach (var w in m.stage.waves) { var jw = new ContentGenerator.JWave(); foreach (var x in w.enemies) if (x != null) jw.enemies.Add(x.id); jm.waves.Add(jw); }
@@ -602,7 +602,8 @@ namespace Aetherweave.EditorTools
                 {
                     var ws = new List<string>();
                     foreach (var w in m.waves) { var es = new List<string>(); foreach (var x in w.enemies) es.Add("        " + Q(x)); ws.Add(new Obj(6).Raw("enemies", List(es, 7)).ToString()); }
-                    o.N("level", m.level).F("power", m.power > 0 ? m.power : 1f).F("attack", m.attack > 0 ? m.attack : 1f).Raw("waves", List(ws, 5)).N("stamina", m.stamina).N("currency", m.currency).N("tickets", m.tickets, false).N("gems", m.gems, false).S("bg", m.bg).S("intro", m.intro).S("outro", m.outro).S("goal", m.goal).N("goalReward", m.goalReward, false).S("place", m.place);
+                    o.N("level", m.level).F("power", m.power > 0 ? m.power : 1f).F("attack", m.attack > 0 ? m.attack : 1f).Raw("waves", List(ws, 5)).N("stamina", m.stamina).N("currency", m.currency).N("tickets", m.tickets, false).N("gems", m.gems, false).S("bg", m.bg).S("intro", m.intro).S("outro", m.outro).S("goal", m.goal).N("goalReward", m.goalReward, false).S("place", m.place).S("soloHero", m.soloHero);
+                    if (m.winAt > 0f) o.F("winAt", m.winAt);
                     if (m.loans != null && m.loans.Count > 0) { var ls = new List<string>(); foreach (var x in m.loans) ls.Add("      " + Q(x)); o.Raw("loans", List(ls, 5)); }
                 }
                 ms.Add(o.ToString());

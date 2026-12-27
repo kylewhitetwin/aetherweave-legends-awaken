@@ -459,10 +459,13 @@ namespace Aetherweave
             Action again = () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); };
             StageRules.Focus(m.stage);   // a fighter borrowed for another fight is forgotten
             var offers = StageRules.Offers(m.stage);
-            Widgets.MiniTeam(md, again, null, null, m.stage);
+            string duel = StageRules.RequiredLine(m.stage), mark = StageRules.GoalLine(m.stage);   // a duel: one hero, no team
+            if (duel != null) UI.Size(UI.Text(md, duel, 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 40);
+            if (mark != null) UI.Size(UI.Text(md, mark, 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 34);
+            if (!StageRules.IsSolo(m.stage)) Widgets.MiniTeam(md, again, null, null, m.stage);
             if (offers.Count > 0) CampaignScreen.LoanRow(md, m.stage, offers, again);
             int st = Account.Stamina;
-            GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + (m.stage != null ? StageRules.TeamPower(m.stage) : Game.TeamPower()).ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
+            GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + (m.stage != null ? StageRules.TeamPower(m.stage) : Game.TeamPower()).ToString("N0") + (m.stage != null ? "  (recommended " + (StageRules.IsSolo(m.stage) ? StageRules.SoloRecommended(m.stage) : m.stage.RecommendedPower).ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
             if (EventSys.CanSkip(e, m)) SkipRow(e, md, m, rebuild);
             var r = GameRoot.ButtonRow(md);
             UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);

@@ -2073,6 +2073,107 @@
    "desc": "A tall robe of scarabs round nothing at all, holding a heart sewn out of other people's. He never stepped up to the scale."
   },
   {
+   "id": "ev_mist_bat",
+   "name": "Mist Bat",
+   "element": "tide",
+   "hpMul": 0.95,
+   "atkMul": 1.0,
+   "defMul": 0.95,
+   "speed": 124,
+   "tier": 4,
+   "boss": false,
+   "trait": "Veil",
+   "traitChance": 1,
+   "traitPower": 0,
+   "art": "cinderbat",
+   "tint": [
+    0.75,
+    0.82,
+    0.9
+   ],
+   "desc": "A big soft bat with wings like torn cloud. You mostly notice it when it has already gone past."
+  },
+  {
+   "id": "ev_paper_soldier",
+   "name": "Paper Soldier",
+   "element": "verdant",
+   "hpMul": 1.1,
+   "atkMul": 1.1,
+   "defMul": 0.95,
+   "speed": 104,
+   "tier": 6,
+   "boss": false,
+   "trait": "Refold",
+   "traitChance": 1,
+   "traitPower": 0,
+   "art": "ironshod_soldier",
+   "tint": [
+    1.0,
+    0.95,
+    0.85
+   ],
+   "desc": "A guard folded out of stiff paper, with his armour painted on. He's very brave, for something you could post."
+  },
+  {
+   "id": "ev_stone_lion",
+   "name": "Stone Lion",
+   "element": "solar",
+   "hpMul": 1.9,
+   "atkMul": 1.15,
+   "defMul": 1.15,
+   "speed": 84,
+   "tier": 7,
+   "boss": false,
+   "trait": "Pair",
+   "traitChance": 1,
+   "traitPower": 0,
+   "art": "sungolem",
+   "tint": [
+    0.68,
+    0.72,
+    0.72
+   ],
+   "desc": "One of two. They've sat on either side of the same step for four hundred years, and they've never had an argument."
+  },
+  {
+   "id": "ev_lords_voice",
+   "name": "The Lord's Voice",
+   "element": "ember",
+   "hpMul": 6.4,
+   "atkMul": 1.35,
+   "defMul": 1.1,
+   "speed": 98,
+   "tier": 9,
+   "boss": true,
+   "trait": "Orders",
+   "traitChance": 1,
+   "traitPower": 0.55,
+   "art": "moth_acolyte",
+   "tint": [
+    0.85,
+    0.35,
+    0.35
+   ],
+   "special": "Kneel",
+   "desc": "A great robe, a great drum, and nobody inside. Four hundred soldiers did whatever it said."
+  },
+  {
+   "id": "ev_gatekeeper",
+   "name": "The Gatekeeper",
+   "element": "verdant",
+   "hpMul": 6.0,
+   "atkMul": 1.4,
+   "defMul": 1.1,
+   "speed": 116,
+   "tier": 10,
+   "boss": true,
+   "trait": "Straight",
+   "traitChance": 1,
+   "traitPower": 0.5,
+   "special": "Perfect Form",
+   "desc": "Lin at twenty-three. He has his orders, a new robe, and the straightest back in the province."
+  },
+  {
    "id": "ev_golem",
    "name": "Jadeheart Golem",
    "element": "verdant",
@@ -17863,6 +17964,1375 @@
      "text": "Peel.",
      "choices": [],
      "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_1",
+   "owner": "",
+   "episode": -1,
+   "title": "Somebody's Knocking",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The third night of mist. You can't see the lake. You can't see the end of your own arm. But you can hear it, somewhere out along the causeway: three knocks, and a wait. Three knocks, and a wait.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "That's eleven. I've been counting. It never gets cross.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What's it knocking ON? There's nothing out here.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then the mist moves over, and there is. A gate stands across the causeway, twice as high as a man, made of black wood and iron studs. There's no wall on either side of it. Along the bottom, in a neat row, somebody has set out nine bowls of soup.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Oh, good, you've found it! The soup's from the fishermen. The tamales are mine. Well, somebody's outside, aren't they? You can't just leave them there.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I'll go round and say hello.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He goes round the left side, into the mist. He comes out of the mist on the right. He looks at the gate. He looks at you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "It's the front again!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What sort of doorway doesn't let you through? What's it FOR?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Please don't answer it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You hadn't seen him. He's been standing beside the gate the whole time, quite still, with the mist running off the brim of his hat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lin! Is it yours?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "...Yes. I'm afraid that it is.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "cuica",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Three knocks. Then, from the other side, a voice. It's small, and very well brought up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Excuse me. We're sorry to trouble you. Is it morning yet?",
+     "choices": [],
+     "name": "The small voice",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The small voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. Lin has shut his eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who's in there?",
+       "reply": "A town. I never asked what it was called. I'd like you to remember that I said that."
+      },
+      {
+       "text": "Why won't it open?",
+       "reply": "Because somebody's guarding it. He's very good. I ought to know."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we'll ask him to move.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "He'll say no. He'll be extremely polite about it.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Overhead, in the white, something flaps. It sounds like wet cloth. There are a good many of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Those are going to land in the soup.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Straightest Back in the Province",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The guard steps back to his post, and puts his feet exactly where they were before. He isn't out of breath. He's young. His robe is new, and still has the folds in it. There isn't one hair out of place, and he has Lin's face.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He's YOU!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "He was. I was twenty-three. I'd had the robe made specially.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Hello! We'd like to go in, please. Or for them to come out. We don't mind which.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have my orders.",
+     "choices": [],
+     "name": "The guard",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Yes, but there are people in there.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have my orders.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "I've brought TAMALES.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have my orders.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't say it rudely. He bows a little each time. He might be telling you the hour.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Does he say anything else?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Not that night. I was rather pleased with it. I thought that it sounded strong.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "cuica",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin has gone to stand next to the guard. He's put his feet together. He's stuck his chest out, and his chin up, and his little shield straight down at his side.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Look! Look, I can do it too! He's got the straightest back I've ever seen!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's a very good likeness. Lin looks at it for longer than he looked at the sword.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Tochin. Would you stop, please?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Am I doing it wrong?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "No. You're doing it perfectly.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin lets his shoulders down, a bit at a time. He goes and stands by Tlachi instead, and leans on him.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "You fought him, and he just went back.",
+       "reply": "He isn't angry with me. He isn't thinking about me at all. He's thinking about his feet."
+      },
+      {
+       "text": "Were you proud of it?",
+       "reply": "Until about dawn."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Three knocks. The guard doesn't turn his head. But you're standing close to him, and you see it. Every time they knock, he blinks.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "If we can't go through it, and we can't go round it, then we go to where it came from.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "It came from a mountain on the other side of the sea.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi points with his spear. Behind the gate there was only mist. Now there are pine trees standing in it, very tall and very quiet, and a path going up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "...That's my way home. That's the way that I walked down.",
+     "choices": [],
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_3",
+   "owner": "",
+   "episode": -1,
+   "title": "Is It Morning Yet?",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The path went up through the pines, and over the top, and down. It came out in front of the gate. It was always going to. The guard is back at his post, and there are fourteen bowls now.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lin sits down on the causeway stones, with his back against nothing, and puts his sword on the ground.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "You've all been very patient. Nobody's asked me. I'd rather tell you than be asked.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "My temple was sworn to a lord. He sent for our best sword, and they sent me. He said, hold the north gate for one night. Nobody goes in. Nobody comes out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's such a small word. Lin looks at him as if he'd drawn a knife.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes. You see? It took you no time at all.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "He wanted the valley for his hunting. There was a town in it. About midnight they began to knock. I told them that it would be opened in the morning. I could smell smoke. I thought that somebody had burned their supper.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin's ears have gone flat. He gets it a moment after the others do. You see it arrive.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "But they're only asking if it's MORNING.",
+     "choices": [],
+     "emotion": "teary",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes. I'd told them it would be opened in the morning.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a while, there's only the water under the causeway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I would have held it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tlachi! You wouldn't.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "If your father had said it to me, in that voice? At twenty-three? I'd have held it, young lord. I'd have stood very straight. I have been standing here trying to be sure that I wouldn't, and I can't do it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lin looks up at him. It isn't comfort, exactly. But he moves over, and after a moment Tlachi sits down beside him.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Three knocks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Excuse me. We found the soup. Somebody pushed it underneath. Would you say thank you to whoever it was? It's still warm.",
+     "choices": [],
+     "name": "The small voice",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "It was the fishermen, love. There's more coming.",
+     "choices": [],
+     "emotion": "teary",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Oh, good. There are rather a lot of us. ...Is it morning yet?",
+     "choices": [],
+     "name": "The small voice"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Soon.",
+       "reply": "That's what the other one says."
+      },
+      {
+       "text": "Not yet. But we're here.",
+       "reply": "...Nobody's ever said that part before."
+      }
+     ],
+     "name": "The small voice"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The small voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something else is coming through the wood. It isn't a knock. It's slow, and deep, and it goes on and on, like a heart that belongs to somebody very big.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "That's his drum. That's the lord's own drum. He's IN there.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then I'd like a word with him. How did that soup get in?",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody looks at the bottom of the gate. There's a gap underneath. It's just about as high as a bowl of soup. Then everybody looks at you.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You put your hand to the gap, and the mist comes up round your wrist like water, and lets you through.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_4",
+   "owner": "",
+   "episode": -1,
+   "title": "Nobody's Drum",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The great robe comes down slowly, all by itself, like washing off a line. The drum rolls out of the collar. It goes once round in the ash, and stops.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin pokes the robe with one toe. He lifts the hem and looks underneath.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "There's nobody in it.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "No. He was... he had a voice. I heard him. I knelt.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "There's a stick. And a hat stand.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca picks up the drum. He turns it over, and looks at the bottom of it, and holds it up to his ear.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who beats it?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I don't know.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who did you all THINK beat it?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "There was a man, once. There must have been. By my time, there was a gate, and a curtain, and the drum behind it. One didn't look behind the curtain. It wasn't forbidden. It simply would have been so very rude.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes the drum out of Tezca's hands. He's quite gentle with it. He raps on it once with one knuckle. It's an ordinary sort of noise.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Four hundred soldiers.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He says it quietly. It's the first time that you've ever heard him angry, and it isn't with the drum.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "At home, the king beats his own.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And he's terrible at it. You can always tell that it's him.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "All along the street, there are doorways with no doors. There's a well, and a cart, and a kite caught on a black beam. And there are people, sitting in rows in the ash with their hands in their laps. They're grey, and a bit thin at the edges, and every one of them is holding a soup bowl.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They look at Lin. They know him. You can see that they know him.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Stand beside him.)",
+       "reply": "Don't let me bow to them. I'll want to. It would only make them feel that they had to be polite."
+      },
+      {
+       "text": "Say something to them.",
+       "reply": "What would I say? ...I haven't got anything the right size."
+      }
+     ]
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A very small girl gets up out of the front row. She has one shoe. She holds her empty bowl out to him in both hands, the way that you'd hand something back to a neighbour.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're the one from outside. You've got old. Is it morning?",
+     "choices": [],
+     "name": "The small voice",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lin goes down on one knee, so that he's no taller than she is. It takes him two tries to answer.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Not yet. I'm going to go and see about it.",
+     "choices": [],
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_5",
+   "owner": "",
+   "episode": -1,
+   "title": "What Is It For?",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's the last hour of the night. You're outside again. The mist has got into everybody's fur, and the row of bowls goes all the way back along the causeway and out of sight. The guard hasn't moved.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There are people behind you, now. The fishermen have come. The potter has, and the honey lady, and half the market in their blankets. Nobody told them to.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "They heard that there were children in there.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I've fought him twice. I know every cut that he has, and he's got five years fewer aches. I could do it until the spring. He'd go back to his post every time.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then how do you beat him?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I don't believe that one does.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "cuica",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He walks up to the guard. They're exactly the same height. He's near enough to straighten the young man's collar, and for a moment you think that he's going to.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "You're tired. You won't say so. Your left knee hurts. You've been wondering for some time now about the smoke.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have my orders.",
+     "choices": [],
+     "name": "The guard",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I know. I know you have. They're very heavy, aren't they? I carried them for years. I never once looked to see what was in them.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Three knocks. The guard blinks.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And Lin turns round. He turns his back on the guard, and he faces the gate. He puts one hand flat on the black wood, as if it were the side of a horse. He's standing where the people are standing. He's only on the other side of it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I had it the wrong way round, all night. This is where I ought to have stood.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Now I'm going to knock, too. You'll have to do something about it. I'm sorry. I remember how much you'll hate it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He knocks. It's a polite sort of knock. It's the loudest thing that you've ever heard.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Knock with him.)",
+       "reply": "",
+       "jump": "b1_0"
+      },
+      {
+       "text": "We're right behind you.",
+       "reply": "",
+       "jump": "b1_1"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_0",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You knock. So does Tochin, down at the bottom. So does Tezca. Then, all the way back along the causeway, people start to knock on anything that they've brought.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_1",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "...Yes. I can hear that you are. That's new.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind Lin, a sword comes out of its sheath. It's a perfect draw. There's only one small thing wrong with it. It's shaking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have. My orders.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Don't hurt him. He's only stuck. When he's tired out, everybody put your swords down, and we'll ask him nicely.",
+     "choices": [],
+     "emotion": "determined"
+    }
+   ]
+  },
+  {
+   "id": "ev_gate_6",
+   "owner": "",
+   "episode": -1,
+   "title": "Names in Water",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody has put their swords down. The guard is still standing, with his own held out in front of him in both hands. There's nobody left for him to point it at.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "What is it for?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I have...",
+     "choices": [],
+     "name": "The guard",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops. Three knocks. This time he doesn't blink. He turns his head, and looks at the gate, as if somebody had only just put it there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...I didn't ask.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "No.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "There are people knocking.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They've been knocking all NIGHT.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops the sword. He gets both his hands on the bar, and it's too heavy for one man. It always was. Lin takes hold of the other end. They lift it together, without counting, because they both know when.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The gate opens. It doesn't make any noise at all.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The first one out is an old man with a goose under his arm. He looks at the lake, and the mist, and about two hundred people in blankets holding soup. He clears his throat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Good evening. Bo Wen. I'm a cooper. This is only a goose.",
+     "choices": [],
+     "name": "The old man",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I... good evening.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old man seems to be waiting. So does the woman behind him, and the two boys behind her. Lin looks at his empty hands. Then he takes a brush out of his sleeve, dips it in the lake, and kneels down. He writes it on the causeway in water, very carefully. \"Bo Wen. Cooper.\"",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The old man"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old man reads it, and nods. He walks on, down the row of bowls. After a few steps you can see the lake through him. After a few more, there's only the lake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I'll hold the gate.",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes. Open, this time.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They come out one after another. Mei, who mends nets. Old Fourth Uncle, who'd like it known that he won the kite contest. A baby who hasn't got a name yet. Lin writes \"somebody's daughter\", and her mother says yes, that will do very well.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lin writes, and writes. The line goes back through the gate, and up the street, and round the corner. The first names are already drying.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "There's too many. He'll never do it by morning.",
+     "choices": [],
+     "emotion": "teary",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The potter grunts. He gets down on his bad knee, sticks one finger in his soup, and looks up at the next woman in the line.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Well? Speak up. How's it spelled?",
+     "choices": [],
+     "name": "The potter",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The potter"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then they're all down on the stones. The fishermen write with their thumbs. Cuica writes with the end of his tail. Half of them can't write at all, so they draw it: a kite, a goose, a cooking pot, a boat.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By the time the sky goes grey, there are three hundred and eleven names on the causeway, all the way to the shore, and every one of them is shining.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last one out is very small, and has one shoe. She stops in front of Lin, and holds up her bowl.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It's empty. I've washed it. Is it morning?",
+     "choices": [],
+     "name": "The small voice",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "dawn",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lin looks up. Behind her, the edge of the sun has just come over the lake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes. It's morning.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Oh, GOOD. ...I'm Xiao Yu. It means \"little rain\".",
+     "choices": [],
+     "name": "The small voice",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He knows how to write that one. It has eight strokes for the rain. He takes his time over every one of them.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The small voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She reads it. She gives him the bowl. Then she runs, the way that you'd run on any morning at all, with one shoe slapping on the stones.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Help him up.)",
+       "reply": "In a minute. I'd like to see them dry."
+      },
+      {
+       "text": "Three hundred and twelve.",
+       "reply": "Yes. I never knew that. It wasn't in the orders. I would have had to ask."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The young man is still holding the gate open, with his back against it. His robe's filthy. He looks at Lin for a long moment. He isn't standing straight at all.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "What do I do now?",
+     "choices": [],
+     "name": "The guard",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "You walk up into the mountains, and you're very unhappy for five years. ...Then somebody knocks. You'll do better.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The guard"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bows, not very neatly. The mist goes up off the water all at once, like a flock of something. When it's gone, there's no gate. There's a causeway, and the sun on it, and a great many people with wet knees.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The names are drying, from the far end towards you. Nobody tries to stop them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "They're going.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Yes. That's how it's done. We'll write them again next year. ...I'll need somebody to help me remember the goose.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I'll do the goose!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Somebody's brought more soup. Lin looks down at the bowl in his hands. It's very clean. He holds it out, and Cuica fills it right up to the top.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I'm not hungry. ...I'm quite hungry.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Where the gate stood, there's a crack between two of the stones. A green twig's growing out of it, no longer than your finger. It has three leaves. It's a willow.",
+     "choices": []
     }
    ]
   },
@@ -39856,6 +41326,668 @@
     ]
    },
    "music": "music_depths"
+  },
+  {
+   "id": "gate",
+   "name": "The Gate That Knocks",
+   "subtitle": "Is It Morning Yet?",
+   "desc": "For three nights there has been mist on the lake. Now a shut gate stands on the causeway, with no wall on either side, and somebody behind it is knocking. The city has brought soup. Lin asks you, very politely, not to answer it.",
+   "startDate": "2027-03-18",
+   "endDate": "",
+   "hero": "lin",
+   "background": "night",
+   "currencyName": "Willow Leaf",
+   "currencyIcon": "willowleaf",
+   "talk": [
+    "You came. I'd hoped that you wouldn't. I'm glad that you did.",
+    "The path goes up. Mind the ninth step. It has always been loose.",
+    "They're home. There are still some things in the mist that haven't been told.",
+    "It's quiet. Listen. ...No. Nothing at all. Good."
+   ],
+   "missions": [
+    {
+     "id": "s1",
+     "name": "Somebody's Knocking",
+     "kind": "Story",
+     "desc": "Three knocks, and a wait. Three knocks, and a wait.",
+     "scene": "ev_gate_1",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b01",
+     "name": "Something on the Causeway",
+     "kind": "Battle",
+     "desc": "You can hear wings. You can't see any. Keep them out of the soup.",
+     "level": 12,
+     "power": 1.12,
+     "attack": 0.847,
+     "waves": [
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "gloommoth",
+        "ev_mist_bat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "night",
+     "intro": "",
+     "goal": "element:verdant",
+     "goalReward": 20,
+     "place": "Causeway Night Mist"
+    },
+    {
+     "id": "b02",
+     "name": "Wings in the White",
+     "kind": "Battle",
+     "desc": "The mist has got into the streets, and so have they. The first swing always seems to miss.",
+     "level": 13,
+     "power": 1.0,
+     "attack": 0.658,
+     "waves": [
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "ev_mist_bat",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "night",
+     "intro": "",
+     "goal": "rounds:8",
+     "goalReward": 20,
+     "place": "City Night Mist"
+    },
+    {
+     "id": "b03",
+     "name": "Paper Soldiers",
+     "kind": "Battle",
+     "desc": "The gate has guards. They're folded very neatly. If one falls down, watch it.",
+     "level": 15,
+     "power": 1.11,
+     "attack": 1.123,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_mist_bat"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "night",
+     "intro": "",
+     "goal": "folds:none",
+     "goalReward": 20,
+     "place": "Causeway Night Mist"
+    },
+    {
+     "id": "b04",
+     "name": "The Guard",
+     "kind": "Battle",
+     "desc": "He has Lin's face, and Lin's sword. Lin says that he'd rather do this alone.",
+     "level": 16,
+     "power": 0.91,
+     "attack": 0.303,
+     "waves": [
+      {
+       "enemies": [
+        "ev_gatekeeper"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "night",
+     "intro": "",
+     "goal": "health:50",
+     "goalReward": 20,
+     "place": "NorthGate Night Mist",
+     "soloHero": "lin",
+     "winAt": 0.5
+    },
+    {
+     "id": "s2",
+     "name": "The Straightest Back in the Province",
+     "kind": "Story",
+     "desc": "He only says one thing. He says it very well.",
+     "scene": "ev_gate_2",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b05",
+     "name": "The Path That Wasn't There",
+     "kind": "Battle",
+     "desc": "There were never any mountains behind the causeway. Go up.",
+     "level": 18,
+     "power": 1.0,
+     "attack": 0.872,
+     "waves": [
+      {
+       "enemies": [
+        "glassfang_viper",
+        "ev_mist_bat"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "ev_paper_soldier",
+        "glassfang_viper"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "night",
+     "intro": "",
+     "goal": "without:Tank",
+     "goalReward": 20,
+     "place": "CloudForest Night Mist"
+    },
+    {
+     "id": "b06",
+     "name": "Two Stone Lions",
+     "kind": "Battle",
+     "desc": "They've always done everything together. It would be kinder to let them.",
+     "level": 19,
+     "power": 0.88,
+     "attack": 1.139,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_mist_bat"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_stone_lion",
+        "ev_stone_lion"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "night",
+     "intro": "",
+     "goal": "lions:together",
+     "goalReward": 20,
+     "place": "CloudForest Night Mist"
+    },
+    {
+     "id": "b07",
+     "name": "The Hunting Party",
+     "kind": "Battle",
+     "desc": "The lord wanted this valley for his hunting. Here come the hounds.",
+     "level": 20,
+     "power": 1.0,
+     "attack": 0.62,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "direwolf",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "night",
+     "intro": "",
+     "goal": "elements:3",
+     "goalReward": 20,
+     "place": "CloudForest Night Mist"
+    },
+    {
+     "id": "b08",
+     "name": "The Guard Again",
+     "kind": "Battle",
+     "desc": "All the way up, and over, and down, and here he is. Lin has thought of a better cut. So has he.",
+     "level": 22,
+     "power": 0.88,
+     "attack": 0.286,
+     "waves": [
+      {
+       "enemies": [
+        "ev_gatekeeper"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "night",
+     "intro": "",
+     "goal": "rounds:10",
+     "goalReward": 20,
+     "place": "NorthGate Night Mist",
+     "soloHero": "lin",
+     "winAt": 0.5
+    },
+    {
+     "id": "s3",
+     "name": "Is It Morning Yet?",
+     "kind": "Story",
+     "desc": "Lin tells you what the order was.",
+     "scene": "ev_gate_3",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b09",
+     "name": "Smoke Under the Door",
+     "kind": "Battle",
+     "desc": "The other side of the gate. It's very quiet, and it smells of somebody's supper, burned.",
+     "level": 23,
+     "power": 1.11,
+     "attack": 0.81,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_stone_lion",
+        "ev_paper_soldier",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "void",
+     "intro": "",
+     "goal": "heroes:4",
+     "goalReward": 20,
+     "place": "NorthGate Night Smoke+Inside"
+    },
+    {
+     "id": "b10",
+     "name": "The Lord's Voice",
+     "kind": "Battle",
+     "desc": "It tells you what you can't do. Do it anyway. It will hurt, and the drum will crack.",
+     "level": 25,
+     "power": 1.43,
+     "attack": 0.63,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_paper_soldier"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_lords_voice",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "void",
+     "intro": "",
+     "goal": "disobey:3",
+     "goalReward": 20,
+     "place": "NorthGate Night Smoke+Inside",
+     "outro": "ev_gate_4"
+    },
+    {
+     "id": "b11",
+     "name": "The Last Hour of the Night",
+     "kind": "Battle",
+     "desc": "The coldest one. Stay close together.",
+     "level": 26,
+     "power": 0.74,
+     "attack": 0.763,
+     "waves": [
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "ev_paper_soldier"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_stone_lion",
+        "ev_mist_bat",
+        "ev_stone_lion"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "void",
+     "intro": "",
+     "goal": "health:50",
+     "goalReward": 20,
+     "place": "NorthGate Night Smoke+Inside"
+    },
+    {
+     "id": "b12",
+     "name": "The Gatekeeper",
+     "kind": "Battle",
+     "desc": "This time Lin isn't alone. You can't beat certainty with a sword. When he can't be hurt any more, guard with everyone, and ask.",
+     "level": 28,
+     "power": 1.08,
+     "attack": 0.764,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_mist_bat"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_gatekeeper",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "night",
+     "intro": "ev_gate_5",
+     "goal": "hero:lin",
+     "goalReward": 20,
+     "place": "NorthGate Night Mist",
+     "outro": "ev_gate_6",
+     "loans": [
+      "lin"
+     ]
+    },
+    {
+     "id": "t1",
+     "name": "Trial of Wings",
+     "kind": "Trial",
+     "desc": "Somebody woke the whole roost. Bring something that hits everybody.",
+     "level": 34,
+     "power": 0.53,
+     "attack": 0.62,
+     "waves": [
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "ev_mist_bat",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_mist_bat",
+        "ev_mist_bat",
+        "ev_mist_bat",
+        "ev_mist_bat"
+       ]
+      }
+     ],
+     "stamina": 20,
+     "currency": 100,
+     "bg": "night",
+     "intro": "",
+     "goal": "rounds:12",
+     "goalReward": 20,
+     "place": "CloudForest Dawn Mist",
+     "tickets": 3
+    },
+    {
+     "id": "t2",
+     "name": "Trial of the Voice",
+     "kind": "Trial",
+     "desc": "It has found another drum.",
+     "level": 42,
+     "power": 1.0,
+     "attack": 0.633,
+     "waves": [
+      {
+       "enemies": [
+        "ev_stone_lion",
+        "ev_stone_lion"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_lords_voice",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 25,
+     "currency": 120,
+     "bg": "void",
+     "intro": "",
+     "goal": "without:Healer",
+     "goalReward": 20,
+     "place": "NorthGate Night Smoke+Inside",
+     "tickets": 3
+    },
+    {
+     "id": "t3",
+     "name": "Trial of the Straight Back",
+     "kind": "Trial",
+     "desc": "Lin still practises against him, on some mornings. He says that it keeps them both honest.",
+     "level": 50,
+     "power": 1.09,
+     "attack": 0.809,
+     "waves": [
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_stone_lion"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_paper_soldier",
+        "ev_gatekeeper",
+        "ev_paper_soldier"
+       ]
+      }
+     ],
+     "stamina": 30,
+     "currency": 150,
+     "bg": "night",
+     "intro": "",
+     "goal": "hero:lin",
+     "goalReward": 20,
+     "place": "NorthGate Night Mist",
+     "tickets": 4,
+     "loans": [
+      "lin"
+     ]
+    }
+   ],
+   "store": [
+    {
+     "id": "gs_ticket",
+     "name": "Summon Ticket",
+     "desc": "One summon on any banner. Try for Lin!",
+     "kind": "SummonTicket",
+     "price": 300,
+     "amount": 1,
+     "lifetimeLimit": 10,
+     "icon": "ticket",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "gs_gold_totem",
+     "name": "Gold Totem",
+     "desc": "Ascends any 5-star hero. Five in stock.",
+     "kind": "Totem5",
+     "price": 400,
+     "amount": 1,
+     "lifetimeLimit": 5,
+     "icon": "totem_5"
+    },
+    {
+     "id": "gs_silver_totem",
+     "name": "Silver Totem",
+     "desc": "Ascends any 4-star hero. Ten in stock.",
+     "kind": "Totem4",
+     "price": 150,
+     "amount": 1,
+     "lifetimeLimit": 10,
+     "icon": "totem_4"
+    },
+    {
+     "id": "gs_bronze_totem",
+     "name": "Bronze Totem",
+     "desc": "Ascends any 3-star hero. Fifteen in stock.",
+     "kind": "Totem3",
+     "price": 60,
+     "amount": 1,
+     "lifetimeLimit": 15,
+     "icon": "totem_3"
+    },
+    {
+     "id": "gs_fang",
+     "name": "Fang Crystal",
+     "desc": "One weapon summon. Five in stock.",
+     "kind": "FangCrystal",
+     "price": 350,
+     "amount": 1,
+     "lifetimeLimit": 5,
+     "icon": "fang"
+    },
+    {
+     "id": "gs_drink",
+     "name": "Stamina Drink",
+     "desc": "Restores 60 stamina.",
+     "kind": "StaminaDrink",
+     "price": 100,
+     "amount": 1,
+     "lifetimeLimit": 6,
+     "icon": "stamina",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "gs_gems",
+     "name": "Aether Gems",
+     "desc": "60 gems.",
+     "kind": "Gems",
+     "price": 150,
+     "amount": 60,
+     "lifetimeLimit": 10,
+     "icon": "gems_small",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "gs_tonic",
+     "name": "Rare Seeds ×2",
+     "desc": "Two rare seeds (cacao, maguey or Metzxochitl) for the Chinampa Fields.",
+     "kind": "RareSeeds",
+     "price": 80,
+     "amount": 2,
+     "lifetimeLimit": 15,
+     "icon": "tonic",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "gs_treat",
+     "name": "Honey Treat",
+     "desc": "Sweet and sticky. +60 bond.",
+     "kind": "BondTreat",
+     "price": 60,
+     "amount": 1,
+     "lifetimeLimit": 15,
+     "icon": "treat",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "gs_gold",
+     "name": "Sack of Cacao Beans",
+     "desc": "500 cacao beans. No limit.",
+     "kind": "Gold",
+     "price": 40,
+     "amount": 500,
+     "lifetimeLimit": 0,
+     "icon": "gold",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    }
+   ],
+   "minigame": {
+    "name": "One Cut",
+    "kind": "OneCut",
+    "seconds": 60,
+    "rewards": [
+     {
+      "score": 10,
+      "kind": "EventCurrency",
+      "amount": 200
+     },
+     {
+      "score": 20,
+      "kind": "Gems",
+      "amount": 200
+     },
+     {
+      "score": 35,
+      "kind": "SummonTicket",
+      "amount": 2
+     },
+     {
+      "score": 50,
+      "kind": "SummonTicket",
+      "amount": 3
+     }
+    ]
+   },
+   "music": "music_starlit"
   }
  ],
  "redeemCodes": [

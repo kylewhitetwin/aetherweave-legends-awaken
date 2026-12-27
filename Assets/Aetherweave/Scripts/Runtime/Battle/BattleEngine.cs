@@ -45,6 +45,12 @@ namespace Aetherweave
         /// <summary>The Weighing's enemies (BattleWeighing.cs): a scarab carrying a heart and whose it is; the scarab that has
         /// this hero's; the owl on the ground; whom the Hungry One has in its cheeks, and its health when it swallowed him.</summary>
         public bool hasHeart, landed, swallowed;
+        /// <summary>The Gate's enemies (BattleGate.cs): the round a bat last slipped a hit; a soldier folded back up; the round it
+        /// fell; the Voice's orders so far; whom the Gatekeeper was last hit by, and on which turn; holding: he can't be hurt any
+        /// more; asked: this hero has guarded since then.</summary>
+        public int veilRound = -1, fellRound, orders, riposteStamp = -1;
+        public bool folded, holding, asked;
+        public BattleUnit lastHitter;
         public BattleUnit heartOf, heartTaken, swallowing;
         public float swallowHp;
         /// <summary>He lost his last turn to a stun, so he can't be stunned again until he has had one.</summary>
@@ -229,6 +235,7 @@ namespace Aetherweave
         {
             if (!victory) return "Defeat";
             if (!Yielded) return "Victory";
+            if (AskNow) return "The gate opens";
             var b = enemies.Find(e => e.isBoss);
             return (b != null ? b.name : "The enemy") + " gives ground";
         }
@@ -513,6 +520,7 @@ namespace Aetherweave
                     cameAt = round, feathers = e.trait == MonsterTrait.Plumage ? PlumeCount : 0
                 });
             }
+            GateWave();
             // the Unweighed's own scarabs come carrying hearts
             if (enemies.Exists(x => x.enemy.trait == MonsterTrait.Hoard)) foreach (var x in enemies) if (x.enemy.trait == MonsterTrait.StealHeart) x.hasHeart = true;
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
@@ -530,9 +538,11 @@ namespace Aetherweave
             if (Alive(heroes).Count == 0) { over = true; won = false; return BattleStep.Defeat; }
             if (Alive(enemies).Count == 0)
             {
+                NoteFallen();
                 if (HasNextWave) return BattleStep.WaveCleared;
                 over = true; won = true; return BattleStep.Victory;
             }
+            NoteFallen();
             queue.RemoveAll(u => u.dead);
             if (queue.Count == 0)
             {
@@ -620,6 +630,7 @@ namespace Aetherweave
         ActionKind AutoKind(BattleUnit u, out BattleUnit target)
         {
             target = DefaultTarget(u, ActionKind.Attack);
+            if (AskNow) return ActionKind.Defend;   // the Gatekeeper can't be hurt: lower the swords
             // a Regrowth ultimate has no shield to give a healthy team: wait for someone to be hurt
             var ult = u.hero.ultimate;
             if (CanUse(u, ActionKind.Ultimate) && (ult.regrow <= 0f || Allies(u).Exists(a => a.HpRatio < cfg.autoRegrowUltBelowHp))) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
@@ -650,6 +661,14 @@ namespace Aetherweave
         // ---------- actions ----------
 
         public List<BattleEvent> HeroAct(BattleUnit u, ActionKind kind, BattleUnit target)
+        {
+            var order = Order;   // what the Lord's Voice forbids as the move begins
+            var ev = HeroMove(u, kind, target);
+            GateAfterHero(u, kind, order, ev);
+            return ev;
+        }
+
+        List<BattleEvent> HeroMove(BattleUnit u, ActionKind kind, BattleUnit target)
         {
             spreading = u != null && (!SingleTarget(u, kind) || RowOf(u, kind) == RowAttack.Sweep);
             var ev = new List<BattleEvent>();
@@ -1137,6 +1156,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.burner, target = u, amount = bd, element = Element.Ember });
                 if (u.burnTurns == 0) { u.burnStacks = 0; u.burnDmg = 0; }
                 if (Yields(u)) return ev;
+                Holds(u, ev);
                 if (u.hp <= 0)
                 {
                     u.dead = true; u.shield = 0;
@@ -1155,6 +1175,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.poisoner, target = u, amount = dmg, element = u.poisoner != null ? u.poisoner.element : u.element });
                 if (u.poisonTurns == 0) u.poison = 0;
                 if (Yields(u)) return ev;
+                Holds(u, ev);
                 if (u.hp <= 0)
                 {
                     u.dead = true; u.shield = 0;
@@ -1200,6 +1221,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
                 AddShield(u, u, u.maxHp * e.traitPower, ev, null);
             }
+            GateTurn(u, ev);
             if (!quiet && (FestivalTurn(u, ev) || WeighingTurn(u, hs, ev))) return ev;
             if (e.trait == MonsterTrait.Swallow && u.swallowing != null) { Hit(u, PickTarget(hs), 0.6f, ev, e.effect); return ev; }   // hard to bite with a full mouth
             if (!quiet && u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
@@ -1484,6 +1506,7 @@ namespace Aetherweave
         int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
             if (t == null || t.dead || a.dead || Yielded) return 0;   // a counterattack can kill an attacker partway through its move
+            if (Misses(a, t, ev)) return 0;
             if (logging && a.isHero && !t.isHero) { if (!hitLog.Contains(t)) hitLog.Add(t); hitAll.Add(t); }
             if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage * Pure(a);
             if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed * Pure(a);
@@ -1498,7 +1521,7 @@ namespace Aetherweave
             float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
             if (t.feathers > 0 && a.isHero && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
-            d *= WeighingDamage(a, t);
+            d *= WeighingDamage(a, t) * GateDamage(a, t);
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -1512,8 +1535,9 @@ namespace Aetherweave
             if (crit && a.isHero) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (Yields(t)) return dmg;
+            Holds(t, ev);
             if (t.feathers > 0 && a.isHero && t.hp > 0) LoseFeather(t, ev);
-            if (t.hp <= 0 && !RegrowSave(t, ev) && !MsCheatDeath(t, ev))
+            if (t.hp <= 0 && !RegrowSave(t, ev) && !MsCheatDeath(t, ev) && !Folds(a, t, ev))
             {
                 t.dead = true; t.shield = 0; t.defending = false; t.regrowth.Clear();
                 ev.Add(new BattleEvent { type = BattleEventType.Death, target = t });
@@ -1527,6 +1551,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
             }
             WeighingAfterHit(t, ev);
+            GateAfterHit(a, t, ev);
             if (!t.dead) MsAfterHit(a, t, hpBefore, ev);
             if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance * Pure(a) + a.statusChance) Poison(a, t, ev);
             if (!t.dead && Sub(a, Personality.Brooding) && t.poisonTurns <= 0 && rng.NextDouble() < cfg.subBroodingPoison + a.statusChance) Poison(a, t, ev);

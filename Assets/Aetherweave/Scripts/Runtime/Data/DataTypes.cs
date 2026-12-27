@@ -41,7 +41,9 @@ namespace Aetherweave
         // the festival's (27 Dec): see BattleFestival.cs. Append only.
         Snatch, Plumage, Sneeze,
         // The Night of the Weighing's (27 Dec): see BattleWeighing.cs. Append only.
-        StealHeart, Scatter, Gale, Swallow, Hoard }
+        StealHeart, Scatter, Gale, Swallow, Hoard,
+        // The Gate That Knocks (27 Dec): see BattleGate.cs. Append only.
+        Veil, Refold, Pair, Orders, Straight }
     /// <summary>Battle rows. Melee single-target moves can only reach the enemy front row while it stands; ranged and magic reach anyone.</summary>
     public enum AttackReach { Melee, Ranged }
     /// <summary>How a move uses the enemy rows. Sweep: every enemy it picks comes from the front row. Pierce: the hit also

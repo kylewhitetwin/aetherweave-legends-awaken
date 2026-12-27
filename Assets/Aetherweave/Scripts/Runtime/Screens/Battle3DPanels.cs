@@ -168,6 +168,11 @@ namespace Aetherweave
                 case MonsterTrait.Gale: return "Its wind strips shields and boosts. Hit it hard when it lands.";
                 case MonsterTrait.Swallow: return "Swallows a hero for a turn. Hurt it and it spits him out sooner.";
                 case MonsterTrait.Hoard: return "Stronger for every stolen heart. Beat the scarabs that carry them.";
+                case MonsterTrait.Veil: return "The first hit each round misses. Attacks that hit several always find it.";
+                case MonsterTrait.Refold: return "Gets up once after it falls. Burn it, or beat it with an Ember hero.";
+                case MonsterTrait.Pair: return "Takes half damage while the other lion stands. Beat them together.";
+                case MonsterTrait.Orders: return "Forbids one kind of move. Disobey: it hurts, but it cracks the drum.";
+                case MonsterTrait.Straight: return "Strikes back if the same hero hits him twice running. When he can't be hurt, guard with everyone.";
                 case MonsterTrait.Sneeze: return "His sneeze can stun you for a turn.";
                 default: return "";
             }
