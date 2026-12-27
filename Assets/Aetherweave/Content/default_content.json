@@ -1636,7 +1636,7 @@
     "You ask a lot of questions, Weaver. ...Good. Ask the next one slower."
    ],
    "greetings": [
-    "Dawn. The best hour for sword forms. The second best for tea.",
+    "Dawn. The best hour for sword forms. The second best for tea. There isn't any tea here. I've noticed.",
     "The heat makes the forest quiet. I like the forest quiet.",
     "Evening. Rain's coming. I can smell it in the leaves.",
     "Still awake? Then sit. The branch is wide enough for two."
@@ -11794,6 +11794,330 @@
      "kind": "Say",
      "speaker": "ari",
      "text": "There. It's in now. You can't take a verse out, you know. The whole song falls over.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "kemmet_ep1",
+   "owner": "kemmet",
+   "episode": 0,
+   "title": "Nothing, Since Dawn",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kemmet is standing in the middle of the market with his hands behind his back, being walked round by everybody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I'm on holiday. I asked a fisherman how it's done. He said that one does nothing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I've been doing it since dawn. I believe I've nearly finished.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "You can't finish nothing.",
+       "reply": "Ah. That explains the last hour. I'd run out, and it kept going."
+      },
+      {
+       "text": "Try sitting down.",
+       "reply": "Sitting down. As well as nothing? ...At the same time?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sits on an upturned basket. Somebody hands him a slice of papaya. He looks at it for so long that the juice runs down his wrist.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I see. One does nothing, and things arrive.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "kemmet_ep2",
+   "owner": "kemmet",
+   "episode": 1,
+   "title": "The Case of the Frog",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Two children have brought Kemmet a case. It's about a frog. They both found it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I have heard the arguments. She saw it first. He caught it first. The frog has declined to speak.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "In the Hall, I'd know at once. Here I have to ask. I've asked eleven questions, and I'm still not certain.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let them share it.",
+       "reply": "Share it. A verdict where nobody sinks. I don't believe we had that one."
+      },
+      {
+       "text": "Ask the frog again.",
+       "reply": "...The frog has left. While I was deliberating. I suppose that's also a verdict."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By sunset the children have made friends, lost interest, and gone home to be fed.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Nobody was guilty. We simply sat in the sun until it stopped mattering. What an extraordinary way to run a court.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "kemmet_ep3",
+   "owner": "kemmet",
+   "episode": 2,
+   "title": "The Potter",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kemmet is walking along the wall at night, saying one quiet word at every step.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Names. I remember every heart I ever weighed. If I say a few each night, I'll get round to everybody. Eventually.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "This one was a potter. He was afraid that he'd been dull. He had the loveliest heart. I ought to have told him so.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tell him now.",
+       "reply": "...Potter. You weren't dull. Not for a moment. ...How odd. That's lighter."
+      },
+      {
+       "text": "Who remembers yours?",
+       "reply": "Mine? Nobody's ever needed to. I was always there."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He walks a little way without saying anything at all.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Would you come with me to the end of the wall? It's only about four hundred people.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "lin_ep1",
+   "owner": "lin",
+   "episode": 0,
+   "title": "The First Stroke",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rain on the palace roof. Lin has a brush, a bowl of black water and a flat grey stone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "No paper. This is better. The stone dries, and you begin again. Nobody can keep your mistakes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "This is \"rain\". Eight strokes. Today, you may have one.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "Only one?",
+       "reply": "One, done well, is a great deal. I was given one for a month."
+      },
+      {
+       "text": "Which one?",
+       "reply": "...Nobody asks which. The first. It's the sky. Everything else hangs from it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You paint it eleven times. After the eleventh, he doesn't say anything. He only moves the bowl a little nearer to you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "That was the sky. Come back tomorrow. There'll be a cloud under it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "lin_ep2",
+   "owner": "lin",
+   "episode": 1,
+   "title": "Wide Enough for Two",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's a foot hanging out of the big tree by the canal. It belongs to Lin. The rest of him is lying along a branch no wider than your arm.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "I'm awake. You breathe like somebody with a question.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Come up. Left foot first. Don't look for the branch that's strong. Look for the one that bends.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "What if I fall?",
+       "reply": "Then I'll catch you. I'd rather not. I'm comfortable."
+      },
+      {
+       "text": "What can you see from there?",
+       "reply": "Nine roofs. Two arguments. One child who's meant to be in bed. It's enough."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It takes you a long time. He doesn't tell you to hurry, and he doesn't tell you that you're doing well. When you get there, he moves over.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "You see? It bent. It's still here. So are you.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "lin_ep3",
+   "owner": "lin",
+   "episode": 2,
+   "title": "The Letter",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, and a very small fire on the temple plaza. Lin is holding a letter over it, folded into a square.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "Every new year I write to the masters who taught me. Then I burn it. It goes up. I think of that as sending it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "They've never answered. I've never told them where I am.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lin",
+     "text": "",
+     "choices": [
+      {
+       "text": "What does it say?",
+       "reply": "The same as every year. I was wrong. I'm well. Is the plum tree still alive?"
+      },
+      {
+       "text": "Don't burn this one.",
+       "reply": "And do what with it? There's an ocean. ...I suppose I could simply have it. I've never had one."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fire burns down while he thinks. When it goes out, the letter's still in his hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lin",
+     "text": "...Well. I've missed it. It seems that I'll have to keep it until next year.",
      "choices": []
     }
    ]

@@ -167,19 +167,29 @@ namespace Aetherweave
             L(Emotion.Serious, "Forty-two jars in the palace store. I counted them before bed. And after."),
         };
 
+        /// <summary>Lin at his sword forms on the temple plaza (dawn). Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] LinPlaza =
+        {
+            L(Emotion.Neutral, "You're early. Good. The stones are still cold."),
+            L(Emotion.Serious, "The same form as yesterday. It isn't the same. I was a day younger."),
+            L(Emotion.Embarrassed, "Somebody left me a tamale on the step. I don't know who. I've bowed in every direction."),
+        };
+
         /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] LindenGarden =
         {
             L(Emotion.Happy, "Good morning, Weaver! The marigolds were asking about you. Well. I was asking about you. They agreed."),
             L(Emotion.Neutral, "Water before the sun gets high. Afterward it just runs off and the roots stay thirsty."),
             L(Emotion.Serious, "Mind the basket, please. Someone in there is very small and very cross."),
-            L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his lyre, so."),
+            L(Emotion.Embarrassed, "I talk to the seedlings. Tochin says it's normal. Tochin also talks to his shield, so."),
         };
 
         /// <summary>Acoatl (id ozric) at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
         // ball-court match lines, approved by the owner 20 Dec ("Ball court: match lines for approval"): he scores, you score, he wins, he loses
         [NoAutoStaticsCleanup] public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
         {
+            { "kemmet", new[] { "I'm sorry. I calculated again.", "Well struck. I didn't see that coming. How lovely.", "I appear to have won. What does one do now?", "I lost! I've never lost anything before. Again, please." } },   // Kemmet and Lin: owner, 26 Dec
+            { "lin", new[] { "The wall did most of it.", "Good. You stopped thinking.", "I won. Or the ball did. It's hard to say.", "You were better. Show me that turn again." } },
             { "tezca", new[] { "A point for the prince! Er. For me.", "Good hip! I mean it. Well played.", "I won! Ollin will want to hear every second of this.", "You beat me fairly. A prince says so out loud." } },
             { "hildergrant", new[] { "The odds were always in my favour.", "Ah. I may have misjudged the odds.", "Pay up, my friend. In bragging rights.", "Well played. I'll want a rematch, and better odds." } },
             { "bartholomew", new[] { "Steady. Watch the ball, not my face.", "Good. That was a true hit.", "A fair match. Thank you for it.", "Well struck. I yield the court." } },
@@ -290,6 +300,8 @@ namespace Aetherweave
             { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean tally book. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
             { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
+            { "kemmet", new[] { L(Emotion.Happy, "No order to it. No prayers. One simply gets wet."), L(Emotion.Neutral, "If anyone needs judging, I'm not here.") } },
+            { "lin", new[] { L(Emotion.Neutral, "Rain, but hot, and going up. I approve."), L(Emotion.Serious, "I'll sit at this end. I can hear the doorway from here.") } },
             { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling is almost like a sky. Almost.") } },
             { "brannoc", new[] { L(Emotion.Embarrassed, "The water rose when I got in. I apologised to everyone."), L(Emotion.Neutral, "No gold tonight. Just a bear.") } },
             { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "One of my regulars says I talk too much in the bath. He can bathe somewhere quieter.") } },
@@ -493,6 +505,12 @@ namespace Aetherweave
                 new[] { L(Emotion.Neutral, "The steps are cold and the stars are listening. Perfect audience."), L(Emotion.Sad, "Sit, if you like. This one's for no one in particular.") } } },
 
             // ---------- the palace ----------
+            { "kemmet", new[] {   // Kemmet and Lin: owner, 26 Dec
+                new[] { L(Emotion.Neutral, "Good day. No, don't straighten up. I'm not working."), L(Emotion.Happy, "Everyone's in such a hurry, and they've so much time. I find it charming.") },
+                new[] { L(Emotion.Happy, "The quiet part's coming. It's the best part. Don't tell the morning."), L(Emotion.Neutral, "I count the torches as they go out. It's nicer than counting the other thing.") } } },
+            { "lin", new[] {
+                new[] { L(Emotion.Serious, "That awning's torn. Somebody should mend it. ...I'll get a needle."), L(Emotion.Embarrassed, "They keep thanking me. I've started taking the back lanes.") },
+                new[] { L(Emotion.Neutral, "I've walked the west wall twice. Nobody asked me to. That's why I did."), L(Emotion.Neutral, "Go on. I'll be a little way behind you. I'm not following. I'm facing the same way.") } } },
             { "aurelian", new[] {
                 new[] { L(Emotion.Neutral, "From here you can see every canal. My father's palace had a canal as well. Nobody was allowed to put his feet in it."), L(Emotion.Serious, "A crown is heavy. A city that trusts you is heavier.") },
                 new[] { L(Emotion.Sad, "Empty thrones are honest. They don't pretend to be anything."), L(Emotion.Sad, "Sit with me a moment, Weaver. Princes get lonely too.") } } },

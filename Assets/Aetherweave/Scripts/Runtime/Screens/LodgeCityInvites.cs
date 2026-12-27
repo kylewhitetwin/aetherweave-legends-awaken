@@ -137,6 +137,11 @@ namespace Aetherweave
             new Outing { id = "caelum_final1", name = "The Honest One", place = "The Festival Steps", bondNeeded = 5, nightOnly = true, you = new Vector3(-1.1f, 0f, -43.6f), youFace = 90f, him = new Vector3(1.1f, 0f, -43.6f), hisFace = 270f },
             new Outing { id = "caelum_final2", name = "The Honest One", place = "The Festival Steps", bondNeeded = 5, nightOnly = true, you = new Vector3(-1.1f, 0f, -43.6f), youFace = 90f, him = new Vector3(1.1f, 0f, -43.6f), hisFace = 270f },
             new Outing { id = "aurelian_crown", name = "After the coronation", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
+            new Outing { id = "kemmet_final1", name = "The First Hour", place = "The Palace Roof", bondNeeded = 5, dawnOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
+            new Outing { id = "kemmet_final2", name = "The First Hour", place = "The Palace Roof", bondNeeded = 5, dawnOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
+            new Outing { id = "lin_dawn", name = "Sword forms with Lin", place = "The Temple Plaza", bondNeeded = 3, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
+            new Outing { id = "lin_final1", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
+            new Outing { id = "lin_final2", name = "Ask First", place = "The Temple Plaza", bondNeeded = 5, dawnOnly = true, you = new Vector3(-20.5f, 0f, -63.8f), youFace = 90f, him = new Vector3(-20.5f, 0f, -66f), hisFace = 90f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -285,6 +290,11 @@ namespace Aetherweave
                 case "aurelian_final2": return !(SceneSeen("aurelian", "room") && SceneChoice("aurelian", "room") == 2);
                 case "caelum_final1": return !(SceneSeen("caelum", "room") && SceneChoice("caelum", "room") == 1);
                 case "caelum_final2": return !(SceneSeen("caelum", "room") && SceneChoice("caelum", "room") == 2);
+                // owner, 26 Dec: the final scenes of Kemmet and Lin open after your room; each follows your answer there
+                case "kemmet_final1": return !(SceneSeen("kemmet", "room") && SceneChoice("kemmet", "room") == 1);
+                case "kemmet_final2": return !(SceneSeen("kemmet", "room") && SceneChoice("kemmet", "room") == 2);
+                case "lin_final1": return !(SceneSeen("lin", "room") && SceneChoice("lin", "room") == 1);
+                case "lin_final2": return !(SceneSeen("lin", "room") && SceneChoice("lin", "room") == 2);
                 case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
                 case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
                 case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);

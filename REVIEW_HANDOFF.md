@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **170**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **171**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -77,14 +77,11 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 ## Done (review finished)
 
-Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), Lucien, Noct, Ishan, Suamo (brannoc), Nsaku (griff), Thane, Lumen, Ming (toma), Huo An (corin), Kesh, Vesper, Ari, Aurelian, Caelum, and the tutorial pass.
+Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), Lucien, Noct, Ishan, Suamo (brannoc), Nsaku (griff), Thane, Lumen, Ming (toma), Huo An (corin), Kesh, Vesper, Ari, Aurelian, Caelum, Kemmet, Lin, and the tutorial pass.
 
-## Left: 2 heroes (all summoned-only; most need a new origin)
+## Left: 0 heroes
 
-1. Kemmet (5-star)
-2. Lin (5-star)
-
-The owner asked to save the 5-star summoned heroes for last.
+The hero-by-hero lodge review is finished (26 Dec, v171). What remains is the open items below.
 
 ## Faster process (owner-approved, 26 Dec)
 
@@ -99,6 +96,7 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
+- **Batch 5, v171:** Kemmet is the real keeper of the Hall. The heart he tipped the scale for is Kesh's mother (never named; keep Kesh's and Kemmet's texts in step). Lin held a gate for his lord and never asked what was behind it; he came through the light the wheel lost when it cracked, on the night of the fire. Check in Unity where you and Lin stand on the temple plaza (sword forms and "Ask First"), and Kemmet's final scene on the palace roof at dawn. The crowd, the seedling and the burned streets aren't modelled.
 - **Batch 4, v170:** Vesper is from Malacca and Caelum from Vienna. Vesper, Aurelian and Caelum fade when freed, so all their lodge scenes wait for 11-30. Ari was lured north by a merchant prince (no magic); his scenes open at 5-2, and his room and race at 9-16. Check in Unity the final scenes' spots (Vesper at the ball court, Ari on the Racing Reach, Aurelian at his Water Steps, Caelum at the foot of the Festival Steps; the crowds, leaning roof and big pot aren't modelled), Vesper's mending tools and cords (nook and alley house), and Caelum's obsidian mirror.
 - **Aurelian's coronation scene** is kept as `aurelian_crown`, locked until the end of Act 2. Fix its small Old World things (desk, door, balcony, tea) and check it against the story when Act 2 is written. His old stargazing scene (Tezca by the camp fire) is in git before v170.
 - **Batch 3, v169:** Corin is now Huo An (known as Huo) and Toma is now Ming (full name Ye Ming); ids stay corin and toma. Check in Unity where you and Huo stand in his clinic for "The Other Tally", Kesh's market spot for "Prices and All" (the marked wall and the stall aren't modelled), and Kesh's senet board and beer jar.

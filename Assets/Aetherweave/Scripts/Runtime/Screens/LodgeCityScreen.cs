@@ -3444,6 +3444,7 @@ namespace Aetherweave
                       : s.c.id == "xico" && HeroCityHours.IsOut("xico") && InXicoCourt(s.root.position) ? LodgeLines.XicoCourt
                       : s.c.id == "pizo" && HeroCityHours.IsOut("pizo") && InPizoReeds(s.root.position) ? LodgeLines.PizoReeds
                       : s.c.id == "tavi" && HeroCityHours.IsOut("tavi") && InTaviStair(s.root.position) ? LodgeLines.TaviStair
+                      : s.c.id == "lin" && HeroCityHours.IsOut("lin") && InLinPlaza(s.root.position) ? LodgeLines.LinPlaza
                       : s.c.id == "renzo" && HeroCityHours.IsOut("renzo") && InRenzoStall(s.root.position) ? LodgeLines.RenzoStall
                       : s.c.id == "lanu" && HeroCityHours.IsOut("lanu") && InLanuGarden(s.root.position) ? LodgeLines.LanuGarden
                       : s.c.id == "cuica" && HeroCityHours.IsOut("cuica") && InCuicaSteps(s.root.position) ? LodgeLines.CuicaSteps
