@@ -87,7 +87,7 @@ namespace Aetherweave
             var word = UI.Text(ribbon.transform, (headline ?? (won ? "Victory" : "Defeat")).ToUpperInvariant(), 92, won ? UI.Gold : (Color)new Color32(255, 160, 150, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
             if (painted) { word.rectTransform.anchorMin = new Vector2(0.2f, 0.15f); word.rectTransform.anchorMax = new Vector2(0.8f, 0.65f); /* the red panel of the art */ word.rectTransform.offsetMin = word.rectTransform.offsetMax = Vector2.zero; }
             else UI.Fill(word.rectTransform, 24, 4, 24, 8);
-            word.resizeTextForBestFit = true; word.resizeTextMinSize = 36; word.resizeTextMaxSize = 92; word.verticalOverflow = VerticalWrapMode.Truncate;
+            word.resizeTextForBestFit = true; word.resizeTextMinSize = 36; word.resizeTextMaxSize = Mathf.Clamp(Mathf.FloorToInt(528f / (0.74f * Mathf.Max(1, word.text.Length))), 36, 92);   // a longer headline stays on one line of the ribbon word.verticalOverflow = VerticalWrapMode.Truncate;
             if (won) { var wg = word.gameObject.AddComponent<UIGradient>(); wg.top = UI.GoldBright; wg.bottom = UI.GoldDeep; }
             var wo = word.gameObject.AddComponent<Outline>(); wo.effectColor = new Color32(60, 20, 8, 255); wo.effectDistance = new Vector2(3, -3);
             var plaque = UI.Image(layer, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f), UI.Pill, "Stage");

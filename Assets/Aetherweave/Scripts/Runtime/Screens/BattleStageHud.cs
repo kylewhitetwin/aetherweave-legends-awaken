@@ -88,6 +88,7 @@ namespace Aetherweave
         Image bossFill, bossShield, bossMark;
         RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
         string bossDotKey = "";
+        float bossScale = 3f;
         Button speedBtn, autoBtn, pauseBtn;
         bool autoOn;
         float popupLeft, descLeft;
@@ -370,7 +371,11 @@ namespace Aetherweave
             if (TopLeft != null) TopLeft.localScale = vc;
             orderStrip.localScale = vt;
             topRight.localScale = vc;
-            bossBar.localScale = vt;
+            // the boss bar stops short of the turn order (27 Dec: it covered the next fighter's face); the smallest size this
+            // fight has needed is kept, so it doesn't grow and shrink as the turn order does
+            if (bossBar.gameObject.activeSelf) bossScale = Mathf.Min(bossScale, Mathf.Max(0.6f, Mathf.Min(st, (W * 0.5f - Margin - 16f - half * st) / BossBarW)));
+            float sBoss = Mathf.Min(st, bossScale);
+            bossBar.localScale = new Vector3(sBoss, sBoss, 1f);
             bossBar.anchoredPosition = new Vector2(-Margin, -18 - TopBtnH * sc - 14);
             popup.localScale = vt;
             popup.anchoredPosition = new Vector2(0, -14 - (NowSize + 40) * st);
@@ -608,6 +613,7 @@ namespace Aetherweave
                     bars.Add(MakeEnemyBar(u));
                 }
             bossBar.gameObject.SetActive(bossUnit != null);
+            bossScale = 3f;
             bossDotKey = "";
             if (bossUnit != null) bossName.text = bossUnit.name;
         }
