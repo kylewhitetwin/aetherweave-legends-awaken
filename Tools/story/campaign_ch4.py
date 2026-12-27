@@ -123,7 +123,7 @@ stage("4-7", "Shadow on the Wall", 24, 1.1, [[VB]], "",
           ("S", "pip", None, "...Hello?"),
           ("N", "The shadow freezes. One heartbeat. Two."),
           ("N", "It is enough. Tlachi's tepoztopilli comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes."),
-          ("S", "hector", "yelling", "Lamps! Somebody light a lamp!"),
+          ("S", "hector", "yelling", "Torches! Somebody light a torch!"),
           ("N", "In the sudden light: the black panther from the ballgame, eyes empty, chains of light trailing off through the window toward the palace."),
       ]),
       ("Shadow on the Wall", "night", [
