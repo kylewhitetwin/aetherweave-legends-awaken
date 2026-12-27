@@ -54,13 +54,6 @@ namespace Aetherweave
             return m ?? ProtoMaps.Current;
         }
 
-        /// <summary>Real fights use the 3D battle unless Settings > Battle view is 2D, or it's the tutorial's coached
-        /// first fight (its lessons point at the 2D battle's buttons).</summary>
-        public static bool Use3D(BattleRequest r)
-        {
-            if (!Settings.Battle3D || r == null || r.stage == null) return false;
-            return true;   // owner, 21 Dec: the coached first fight is 3D too (Battle3DScreen coaches it)
-        }
         public override bool ShowTopBar { get { return false; } }
         /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
         public override void Rebuild() { }

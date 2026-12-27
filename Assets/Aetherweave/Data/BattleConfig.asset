@@ -51,9 +51,9 @@ MonoBehaviour:
   ripostePower: 2
   counterPower: 0.9
   trickPower: 1.75
-  inspireAtkUp: 0.3
-  inspireSpdUp: 0.2
-  poisonPower: 0.6
+  inspireAtkUp: 0.22
+  inspireSpdUp: 0.12
+  poisonPower: 0.8
   poisonTurns: 3
   paralyzeTurns: 2
   paralyzeSkip: 0.4
@@ -131,8 +131,8 @@ MonoBehaviour:
     def: 0.9
     speed: 118
   - role: 5
-    hp: 0.98
-    atk: 1.05
+    hp: 1.08
+    atk: 1.18
     def: 0.92
     speed: 108
   - role: 6

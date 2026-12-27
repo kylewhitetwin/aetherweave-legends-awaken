@@ -18,6 +18,7 @@ namespace Aetherweave
             public string statusKey = "";
             public float width;
             public CanvasGroup group;
+            public Color chibiTint = Color.white;
             public bool standing;   // an enemy whose picture is a full figure: he stands freely, with no card
             public Vector2 home;
             public float phase, bob, w, h;
@@ -449,7 +450,7 @@ namespace Aetherweave
                 // tap target and the portrait is hidden
                 box.gameObject.SetActive(false);
                 v.chibi = ChibiGraphic.Make(v.rt, new ChibiActor(chibiSet), h * 1.3f);
-                v.chibi.mirror = chibiMirror; v.chibi.color = chibiTint;
+                v.chibi.mirror = chibiMirror; v.chibi.color = v.chibiTint = chibiTint;
                 var crt = v.chibi.rectTransform;
                 crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0); crt.pivot = new Vector2(0.5f, 0);
                 crt.sizeDelta = new Vector2(w, h * 1.3f); crt.anchoredPosition = new Vector2(0, 62);
@@ -613,7 +614,11 @@ namespace Aetherweave
             {
                 // a melee hero can't reach the back row while the front row stands: those enemies dim on its turn
                 var actor = eng.current;
-                v.reachShade.gameObject.SetActive(!u.dead && !ended && !auto && actor != null && actor.isHero && !actor.dead && !eng.CanTarget(actor, ActionKind.Attack, u));
+                bool far = !u.dead && !ended && !auto && actor != null && actor.isHero && !actor.dead && !eng.CanTarget(actor, ActionKind.Attack, u);
+                var dim = far ? new Color(0.42f, 0.4f, 0.44f, 1f) : Color.white;   // a figure darkens; a card gets the shade
+                if (v.chibi != null) v.chibi.color = v.chibiTint * dim;
+                else if (v.standing) v.art.color = u.Tint * dim;
+                v.reachShade.gameObject.SetActive(far && v.chibi == null && !v.standing);
             }
             bool weak = !u.isHero && eng.current != null && eng.current.isHero && ElementInfo.Beats(eng.current.element, u.element);
             v.weak.gameObject.SetActive(weak && !u.dead);

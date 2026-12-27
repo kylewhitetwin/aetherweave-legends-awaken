@@ -256,6 +256,7 @@ namespace Aetherweave
     }
 
     /// <summary>Draws a list of ChibiFxQuads in the UI (the 2D battle): positions in hero heights from the rect's pivot.</summary>
+    [RequireComponent(typeof(CanvasRenderer))]   // without it Unity draws nothing (27 Dec: the 2D battle's figures were invisible)
     public class ChibiFxGraphic : MaskableGraphic
     {
         public List<ChibiFxQuad> quads;

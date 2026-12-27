@@ -10,6 +10,7 @@ namespace Aetherweave
     /// Aetherweave/ChibiSpriteUI shader (one material per chibi, since each flashes on its own); without the shader
     /// he draws plain. Not a tap target: the battle keeps its own invisible frame for taps and holds.
     /// </summary>
+    [RequireComponent(typeof(CanvasRenderer))]   // without it Unity draws nothing (27 Dec: the 2D battle's figures were invisible)
     public class ChibiGraphic : MaskableGraphic
     {
         public ChibiActor actor;

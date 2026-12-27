@@ -609,9 +609,9 @@ namespace Aetherweave
                 case ScreenId.Team: current = new TeamScreen(); break;
                 case ScreenId.Battle:
                 {
-                    // owner, 21 Dec: real fights in 3D unless Settings > Battle view is 2D (BattleRequest from a stage too)
+                    // owner, 27 Dec: every fight on the HD-2D stage, unless Settings > HD-2D battles is off (BattleRequest from a stage too)
                     var req = arg as BattleRequest ?? new BattleRequest { stage = arg as StageData };
-                    current = Battle3DScreen.Use3D(req) ? (GameScreen)new Battle3DScreen(req) : new BattleScreen(req);
+                    current = Settings.StageBattle ? (GameScreen)new BattleStageScreen(req) : new BattleScreen(req);
                     break;
                 }
                 case ScreenId.Events: current = new EventsScreen(); break;
@@ -635,7 +635,7 @@ namespace Aetherweave
                 case ScreenId.CampaignBoard3D: current = new PatolliScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
-            Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
+            Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D || id == ScreenId.BattleStage ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
             PlaceScreens(current.ShowTopBar);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
@@ -932,7 +932,7 @@ namespace Aetherweave
             CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
             SettingsHeader(pg, "Battle");
             ToggleRow(pg, "Reduce motion", "Softer battles: no white flashes, faint screen cracks, little shaking, steady camera and no hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
-            ToggleRow(pg, "3D battles", "Fights take place in a 3D arena. Off: the 2D battle screen (lighter on older phones).", Settings.Battle3D, v => Settings.Battle3D = v);
+            ToggleRow(pg, "HD-2D battles", "Heroes leap across a painted stage. Off: the flat 2D battle (lighter on older phones).", Settings.StageBattle, v => Settings.StageBattle = v);
             ToggleRow(pg, "Chibi battle style", "Heroes fight as animated chibis instead of cards (heroes whose chibi isn't drawn yet keep their card). Off: cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
             ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             SettingsHeader(pg, "Phone");

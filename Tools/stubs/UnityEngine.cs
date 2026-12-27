@@ -92,6 +92,7 @@ public class AnimationCurve{ public static AnimationCurve EaseInOut(float a,floa
 [AttributeUsage(AttributeTargets.Class)] public class CreateAssetMenuAttribute:Attribute{public string menuName,fileName; public int order;}
 [AttributeUsage(AttributeTargets.Class)] public class DisallowMultipleComponent:Attribute{}
 [AttributeUsage(AttributeTargets.Class)] public class RequireComponent:Attribute{public RequireComponent(Type t){}}
+[RequireComponent(typeof(RectTransform))] public class CanvasRenderer:Component{}
 public enum RuntimeInitializeLoadType{AfterSceneLoad,BeforeSceneLoad}
 [AttributeUsage(AttributeTargets.Method)] public class RuntimeInitializeOnLoadMethodAttribute:Attribute{public RuntimeInitializeOnLoadMethodAttribute(){} public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType t){}}
 public static class GUIUtility{ public static void ExitGUI(){}  public static string systemCopyBuffer; }

@@ -18,7 +18,7 @@ namespace Aetherweave
         {
             var list = new System.Collections.Generic.List<Entry>
             {
-                new Entry { name = "Battle Stage", line = "The new HD-2D battles: camera, Ultimates, your own turns.", open = () => GameRoot.I.Navigate(ScreenId.BattleStage) },
+                new Entry { name = "Battle Stage", line = "A free test fight with the camera tools.", open = () => GameRoot.I.Navigate(ScreenId.BattleStage) },
                 new Entry { name = "Battle Simulation Prototype", line = "The earlier 3D battle test.", open = () => GameRoot.I.Navigate(ScreenId.Battle3D) },
             };
             // the 3D Lodge only while its switch is on (Hearth.Lodge3DEnabled; retired for 1.0, owner 26 Dec)

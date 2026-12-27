@@ -17,7 +17,7 @@ namespace Aetherweave
     public static partial class Settings
     {
         const string P = "aw.set.";
-        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
+        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, stageBattle = true, chibiBattle = true, reduceMotion, storyAuto;
         [AutoStaticsCleanup] static int storySpeed = 1;
 
         static void Load()
@@ -33,7 +33,7 @@ namespace Aetherweave
             reduceMotion = PlayerPrefs.GetInt(P + "reduceMotion", 0) == 1;
             storyAuto = PlayerPrefs.GetInt(P + "storyAuto", 0) == 1;
             storySpeed = Mathf.Clamp(PlayerPrefs.GetInt(P + "storySpeed", 1), 0, 3);
-            battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
+            stageBattle = PlayerPrefs.GetInt(P + "stageBattle", 1) == 1;
             chibiBattle = PlayerPrefs.GetInt(P + "chibiBattle", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeWeather = PlayerPrefs.GetInt(P + "lodgeWeather", 1) == 1;
@@ -59,8 +59,8 @@ namespace Aetherweave
         public static int StorySpeed { get { Load(); return storySpeed; } set { Load(); storySpeed = Mathf.Clamp(value, 0, 3); PlayerPrefs.SetInt(P + "storySpeed", storySpeed); PlayerPrefs.Save(); } }
         public static string StorySpeedName(int s) { return s <= 0 ? "Slow" : s == 1 ? "Normal" : s == 2 ? "Fast" : "Instant"; }
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
-        /// <summary>Battle view (owner, 21 Dec): real fights in the 3D arena (default) or the 2D battle screen.</summary>
-        public static bool Battle3D { get { Load(); return battle3D; } set { Load(); battle3D = value; Set("battle3D", value); } }
+        /// <summary>Battle view (owner, 27 Dec 2026): every fight on the HD-2D stage (default), or the flat 2D battle for slow phones.</summary>
+        public static bool StageBattle { get { Load(); return stageBattle; } set { Load(); stageBattle = value; Set("stageBattle", value); } }
         /// <summary>Battle style (owner, 22 Dec 2026): heroes with a chibi set fight as their chibi (default); off = cards.</summary>
         public static bool ChibiBattle { get { Load(); return chibiBattle; } set { Load(); chibiBattle = value; Set("chibiBattle", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>

@@ -181,6 +181,7 @@ namespace Aetherweave
             speedBtn = TopButton("1x", 0, () => { if (OnSpeed != null) OnSpeed(); });
             speedLabel = speedBtn.GetComponentInChildren<Text>(true);
             autoBtn = TopButton("Auto", 1, () => { if (OnAuto != null) OnAuto(); });
+            TutorialCoach.Mark("battle_auto", autoBtn);
             pauseBtn = TopButton("Pause", 2, () => { if (OnPause != null) OnPause(); });
             SetAuto(autoOn);
 
@@ -321,6 +322,7 @@ namespace Aetherweave
             c.btn = c.disc.gameObject.AddComponent<Button>();
             c.btn.targetGraphic = c.disc;
             c.btn.onClick.AddListener(() => { HideDesc(); if (OnCommand != null) OnCommand(k); });
+            TutorialCoach.Mark("battle_" + (k == ActionKind.Attack ? "attack" : k == ActionKind.Skill ? "skill" : k == ActionKind.Ultimate ? "ult" : "defend"), c.btn);
             c.disc.gameObject.AddComponent<PressScale>();
             var hold = c.disc.gameObject.AddComponent<StageHudHold>();
             hold.onHold = () => ShowDesc(Describe(k));

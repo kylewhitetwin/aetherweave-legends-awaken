@@ -98,15 +98,15 @@ namespace Aetherweave
         [Tooltip("Counterattack power while a Duelist's Riposte stance holds.")]
         public float counterPower = 0.9f;
         public float trickPower = 1.75f;
-        [Range(0, 1)] public float inspireAtkUp = 0.3f;
-        [Range(0, 1)] public float inspireSpdUp = 0.2f;
+        [Range(0, 1)] public float inspireAtkUp = 0.22f;
+        [Range(0, 1)] public float inspireSpdUp = 0.12f;
         [Tooltip("Turns Inspire's boosts last.")]
         public int inspireTurns = 4;
-        public float inspireEnergy = 20f;
+        public float inspireEnergy = 15f;
 
         [Header("Status effects")]
         [Tooltip("Poison damage each turn, as a share of the poisoner's ATK (reduced by DEF like a hit, never crits).")]
-        public float poisonPower = 0.6f;
+        public float poisonPower = 0.8f;
         public int poisonTurns = 3;
         public int paralyzeTurns = 2;
         [Tooltip("Turns of paralysis on an enemy judged by a Stasis ultimate (Kemmet).")]
@@ -245,7 +245,7 @@ namespace Aetherweave
                 new RoleStats { role = Role.Support, hp = 1.05f, atk = 0.92f, def = 1f, speed = 106 },
                 new RoleStats { role = Role.Healer, hp = 1.12f, atk = 0.84f, def = 1.02f, speed = 98 },
                 new RoleStats { role = Role.Vanguard, hp = 0.95f, atk = 1.12f, def = 0.9f, speed = 118 },
-                new RoleStats { role = Role.Afflictor, hp = 0.98f, atk = 1.05f, def = 0.92f, speed = 108 },
+                new RoleStats { role = Role.Afflictor, hp = 1.08f, atk = 1.18f, def = 0.92f, speed = 108 },
                 new RoleStats { role = Role.Controller, hp = 1.02f, atk = 1.08f, def = 0.95f, speed = 112 },
                 new RoleStats { role = Role.Specialist, hp = 1.06f, atk = 1.08f, def = 1.02f, speed = 108 },
             };

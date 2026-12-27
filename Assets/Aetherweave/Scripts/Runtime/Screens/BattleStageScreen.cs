@@ -21,6 +21,20 @@ namespace Aetherweave
     public partial class BattleStageScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
+        /// <summary>The world keeps itself up to date: a redraw (RefreshScreen) would build a second one over the first.</summary>
+        public override void Rebuild() { }
+        public override MusicTrack Music { get { return MusicTrack.Battle; } }
+        public override AudioClip MusicClip { get { return Real ? outcome.MusicClip : null; } }
+        public override bool LockModals { get { return Real && finished; } }
+
+        // Every fight in the game takes place here (owner, 27 Dec 2026: "use the HD 2D battle system for battles"). A real
+        // fight has an outcome: its team, rewards, results, Leave and Retry (BattleOutcome, shared with the 2D battle).
+        // Without one it's the free test fight from the Beta menu, with the camera tools.
+        readonly BattleOutcome outcome;
+        bool Real { get { return outcome != null; } }
+        bool finished;   // the fight is over and the results are on their way
+        public BattleStageScreen() { }
+        public BattleStageScreen(BattleRequest r) { outcome = new BattleOutcome(r); }
 
         /// <summary>The build step shown in the title (doc, "Build order").</summary>
         const string Step = "5: enemies";
@@ -87,7 +101,7 @@ namespace Aetherweave
         StageFx fx;
         Coroutine loop;
         bool ended;
-        int speedIdx;                       // 1x, 2x, 3x
+        [AutoStaticsCleanup] static int speedIdx;   // 1x, 2x, 3x (kept from fight to fight)
         static readonly float[] Speeds = { 1f, 2f, 3f };
         float hitStop;                      // a short freeze on impact
         // step 3: the cinematic camera, the Ultimate sequence
@@ -123,9 +137,9 @@ namespace Aetherweave
         public override void Build()
         {
             pitch = Pref("pitch", DefPitch); yaw = Pref("yaw", DefYaw); fov = Pref("fov", DefFov); dist = Pref("dist", DefDist); if (Mathf.Approximately(dist, 17f)) dist = DefDist;   // a saved old default follows the new one
-            var team = Game.TeamEntries();
-            stageData = Game.DB.stages.Find(s => s != null && s.id == "1-4" && s.waves.Count > 0);   // the new campaign: 1-3 is a story stage (25 Dec)
-            if (stageData == null) stageData = Game.DB.stages.Find(s => s != null && s.waves.Count > 0);
+            var team = Real ? outcome.Team() : Game.TeamEntries();
+            stageData = Real ? outcome.Stage : Game.DB.stages.Find(s => s != null && s.id == "1-4" && s.waves.Count > 0);   // the new campaign: 1-3 is a story stage (25 Dec)
+            if (stageData == null && !Real) stageData = Game.DB.stages.Find(s => s != null && s.waves.Count > 0);
             if (stageData == null || team.Count == 0)
             {
                 var t = UI.Text(root, stageData == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
@@ -133,7 +147,8 @@ namespace Aetherweave
                 BackButton(root);
                 return;
             }
-            eng = new BattleEngine(stageData, team, Game.DB.battle, 7, Game.Formation);
+            eng = new BattleEngine(stageData, team, Game.DB.battle, Real ? System.Environment.TickCount : 7, Real ? outcome.Formation : Game.Formation);
+            if (Real) { outcome.eng = eng; outcome.root = root; if (outcome.NeedsCoach) coachStep = 0; }   // Tezca's lesson in the first fight
             eng.NextWave();   // the first wave's enemies
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
@@ -171,7 +186,18 @@ namespace Aetherweave
 
         public override void OnKey(KeyCode k)
         {
-            if (k == KeyCode.Escape) GameRoot.I.Navigate(ScreenId.Home);
+            if (k == KeyCode.Escape) { Leave(); return; }
+            if (k == KeyCode.Alpha1) OnCommand(ActionKind.Attack);
+            if (k == KeyCode.Alpha2) OnCommand(ActionKind.Skill);
+            if (k == KeyCode.Alpha3) OnCommand(ActionKind.Ultimate);
+            if (k == KeyCode.Alpha4) OnCommand(ActionKind.Defend);
+        }
+
+        /// <summary>Retreat (Escape, Android's Back): a real fight asks first; there is none in the story's opening battle.</summary>
+        void Leave()
+        {
+            if (!Real) { GameRoot.I.Navigate(ScreenId.Home); return; }
+            if (!finished && !outcome.StoryOpeningBattle) outcome.AskRetreat();
         }
 
         // =====================================================================
@@ -624,7 +650,7 @@ namespace Aetherweave
         void StartFight(bool fresh)
         {
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
-            ended = false;
+            ended = false; finished = false;
             if (fresh)
             {
                 eng = new BattleEngine(stageData, Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
@@ -635,9 +661,9 @@ namespace Aetherweave
             ShowWave();
             ultUsed.Clear();
             if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
-            ults.Prepare(eng.heroes, "battle-stage-beta");
+            ults.Prepare(eng.heroes, Real ? outcome.StageLabel : "battle-stage-beta");
             if (cutIn == null) cutIn = new StageCutIn(root);
-            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetAuto(Auto); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
+            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetAuto(AutoNow); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
             acting = null; targeting = false; committed = false; ShowTargets(false); paused = false;
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
@@ -653,6 +679,7 @@ namespace Aetherweave
 
         IEnumerator Fight()
         {
+            while (LoadingScreen.Covering) yield return null;   // the leap in waits for the loading card to lift
             yield return Intro();
             while (!ended)
             {
@@ -680,6 +707,9 @@ namespace Aetherweave
                 if (step == BattleStep.Victory || step == BattleStep.Defeat)
                 {
                     bool won = step == BattleStep.Victory;
+                    if (coachStep >= 0 || (Real && outcome.NeedsCoach)) CoachDone(true);
+                    finished = true;
+                    AudioManager.I.Sfx(won ? "victory" : "defeat");
                     foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
                     Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
                     if (won)
@@ -691,6 +721,19 @@ namespace Aetherweave
                         scam.Hold(c, 0.55f, -18f, -5f, 0.86f, 4f);
                     }
                     if (hud != null) hud.HideCommands();
+                    if (Real)
+                    {
+                        if (won)
+                        {
+                            UltimateShow.MissionWon();   // the next mission shows the Ultimate videos again
+                            var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
+                            if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
+                        }
+                        yield return new WaitForSecondsRealtime(won ? 1.6f : 1.4f);
+                        ended = true;
+                        yield return outcome.Finish(won);   // the rewards, the closing scene and the results screen
+                        yield break;
+                    }
                     ended = true;
                     yield break;
                 }
@@ -703,7 +746,8 @@ namespace Aetherweave
                     BattleUnit target = null;
                     ActionKind kind = ActionKind.Attack;
                     committed = false;
-                    if (!Auto)
+                    if (coachStep >= 0 && Tutorial.Active && !AutoNow) CoachTurn(u); else required = -1;
+                    if (!AutoNow)
                     {
                         // your move: the 2x2 commands, then tap an enemy (or the same command again for the glowing one)
                         acting = u;
@@ -715,9 +759,10 @@ namespace Aetherweave
                         if (selected == null || selected.dead || !legal.Contains(selected)) selected = eng.DefaultTarget(u, ActionKind.Attack);
                         targeting = true;
                         ShowTargets(true);
-                        while (!committed && !Auto && !ended) yield return null;
+                        while (!committed && !AutoNow && !ended) yield return null;
                         acting = null; targeting = false;
                         hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
+                        if (coachStep >= 0) CoachDone(false);
                         if (committed) { kind = pickedKind; target = pickedTarget; }
                     }
                     if (!committed)
@@ -846,6 +891,7 @@ namespace Aetherweave
                 switch (e.type)
                 {
                     case BattleEventType.Lunge:
+                        if (tf == null) tf = FigOf(FirstFoeHit(events, i, e.source));   // the engine leaves the target out: it's whoever he hits next
                         if (sf == null || tf == null) break;
                         if (Ranged(sf.u) && !sf.u.isHero && sf.kind == EnemyKind.Caster)
                         {
@@ -884,6 +930,7 @@ namespace Aetherweave
                         if (sf == null) break;
                         bool ult = e.type == BattleEventType.UltimateCast;
                         bool special = e.type == BattleEventType.BossSpecial;
+                        VoiceLines.Skill(sf.u.isHero ? sf.u.hero : sf.u.enemy != null ? sf.u.enemy.bossHero : null);
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text,
                             ult ? (Color)new Color32(255, 214, 100, 255) : special ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         var foe = FirstFoeHit(events, i, e.source);
@@ -974,6 +1021,7 @@ namespace Aetherweave
                         scam.Shake(ultLanding ? 0.6f : e.crit ? 0.35f : 0.15f);
                         if (ultLanding) { fx.Impact(Chest(tf), Color.white, true); ultLanding = false; }
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        if (tf.u.isHero && !tf.u.dead) VoiceLines.Hit(tf.u.hero);
                         yield return Wait(0.16f);
                         break;
                     }
@@ -1005,6 +1053,7 @@ namespace Aetherweave
                     case BattleEventType.Death:
                         if (tf == null) break;
                         if (tf.actor != null) tf.actor.Play("downed");
+                        if (tf.u.isHero) VoiceLines.KO(tf.u.hero);
                         if (!tf.u.isHero)
                         {
                             // a flash, then he dissolves into motes in his element colour
@@ -1054,6 +1103,7 @@ namespace Aetherweave
         {
             var u = acting;
             if (u == null || committed || paused || !eng.CanUse(u, k)) return;
+            if (required >= 0 && (int)k != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
             if (k == ActionKind.Defend) { Commit(k, null); return; }
             var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
             Commit(k, aim);   // one tap (owner, 23 Dec): on the picked enemy if this move can reach him, else its usual target
@@ -1226,7 +1276,8 @@ namespace Aetherweave
 
         void BackButton(RectTransform parent)
         {
-            var b = UI.Button(parent, "Back", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
+            var b = UI.Button(parent, Real ? "Retreat" : "Back", Leave, BtnStyle.Dark, 26);
+            if (Real && outcome.StoryOpeningBattle) b.gameObject.SetActive(false);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(170, 76));
         }
 
@@ -1242,6 +1293,7 @@ namespace Aetherweave
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
+            waveText.resizeTextForBestFit = true; waveText.resizeTextMinSize = 14; waveText.resizeTextMaxSize = 24;
 
             // the camera panel, bottom left
             var panel = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
@@ -1252,6 +1304,7 @@ namespace Aetherweave
             UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(170, 64));
             var reB = UI.Button(topLeft, "Restart", () => StartFight(true), BtnStyle.Dark, 22);
             UI.Place(reB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(206, -108), new Vector2(170, 64));
+            camB.gameObject.SetActive(!Real); reB.gameObject.SetActive(!Real);   // the camera tools belong to the test fight
             Row(pt, 0, "Tilt", () => { pitch = Mathf.Clamp(pitch - 1f, 0f, 40f); Save(); }, () => { pitch = Mathf.Clamp(pitch + 1f, 0f, 40f); Save(); });
             Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); Relayout(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); Relayout(); });
             Row(pt, 2, "Lens", () => { fov = Mathf.Clamp(fov - 2f, 12f, 60f); Save(); }, () => { fov = Mathf.Clamp(fov + 2f, 12f, 60f); Save(); });
@@ -1276,7 +1329,12 @@ namespace Aetherweave
             hud.OnCommand = OnCommand;
             hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
-            hud.OnAuto = () => { Auto = !Auto; hud.SetAuto(Auto); };
+            hud.OnAuto = () =>
+            {
+                if (coachStep >= 0 && coachStep < 5 && Tutorial.Active) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
+                if (coachStep >= 0) { CoachDone(true); Auto = true; } else Auto = !Auto;
+                hud.SetAuto(AutoNow);
+            };
             hud.OnPause = () => { paused = !paused; Banner(paused ? "Paused" : "", UI.GoldLight); if (paused) bannerT = 9999f; else bannerT = 0f; };
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
             UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
@@ -1318,7 +1376,7 @@ namespace Aetherweave
 
         void ShowWave()
         {
-            if (waveText != null && eng != null) waveText.text = "Stage " + stageData.id + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount;
+            if (waveText != null && eng != null) waveText.text = (Real ? outcome.StageLabel : "Stage " + stageData.id) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount;
         }
     }
 }

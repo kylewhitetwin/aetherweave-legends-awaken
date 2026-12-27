@@ -174,7 +174,11 @@ namespace Aetherweave
             {
                 float vx = havePrev ? (c.x - prevX) / dt : 0f;
                 float target = Mathf.Clamp(-vx * 0.012f, -14f, 14f);
-                springV += (60f * (target - springA) - 9f * springV) * dt; springA += springV * dt;
+                // small steps, and never more than a tenth of a second: a stalled frame (a battle loading) used to throw the
+                // spring to infinity, and from then on his whole mesh was invalid and he was invisible (27 Dec)
+                float left = Mathf.Min(dt, 0.1f);
+                while (left > 0f) { float h = Mathf.Min(left, 0.02f); springV += (60f * (target - springA) - 9f * springV) * h; springA += springV * h; left -= h; }
+                if (float.IsNaN(springA) || float.IsInfinity(springA) || float.IsNaN(springV) || float.IsInfinity(springV)) springA = springV = 0f;
                 prevX = c.x; havePrev = true;
             }
             return c;
