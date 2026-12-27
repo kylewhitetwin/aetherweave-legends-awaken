@@ -1121,5 +1121,18 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     LodgeCityScreen.SaveSceneChoice("brannoc","room",1,2); LodgeCityScreen.MarkSceneSeen("brannoc","room"); all=LodgeCityScreen.AllScenes("brannoc");
     Check(all.Exists(e=>e.outing=="suamo_final2") && !all.Exists(e=>e.outing=="suamo_final1"),"Lodge: letting Sie do the rite opens the matching final scene"); }
   Check(LodgeCityScreen.GuestName("","Bram's Ma")=="Bram's Ma" && LodgeCityScreen.GuestFace("","Bram's Ma",Emotion.Happy)==null,"Lodge: Bram's Ma has her name and no face until Muse's art");
+  // the Hearth (owner, 26 Dec): the 3D city is switched off, and every outing plays as a plain scene on a backdrop
+  Check(!Hearth.Lodge3DEnabled,"Hearth: the 3D lodge city is switched off for 1.0");
+  { var keys=new HashSet<string>{"palace","home","sanctum","council","ruins","camp","market","market_eve","steps","festival","night","sky","dawn","dusk"};
+    var unmapped=LodgeCityScreen.AllOutingPlaces().FindAll(pl=>!HearthScene.KnownPlace(pl));
+    Check(unmapped.Count==0,"Hearth: every outing place has a placeholder backdrop"+(unmapped.Count>0?" (missing: "+string.Join(", ",unmapped.ToArray())+")":""));
+    bool allKeys=true; foreach(var pl in LodgeCityScreen.AllOutingPlaces()) foreach(var t in new[]{0,1,2,3,4}) allKeys&=keys.Contains(HearthScene.PlaceholderKey(pl,t==1,t==2,t==3,t==4));
+    Check(allKeys,"Hearth: placeholder backdrops are campaign backgrounds");
+    Check(HearthScene.PlaceholderKey("Gatehouse Lookout",false,false,false,true)=="night" && HearthScene.PlaceholderKey("Renzo's Stall",false,false,false,true)=="market_eve" && HearthScene.PlaceholderKey("Your Room",false,false,false,true)=="palace" && HearthScene.PlaceholderKey("The Fishers' Dock",true,false,false,false)=="dawn","Hearth: backdrops follow the outing's hour outdoors, not indoors");
+    Check(HearthScene.PlaceKey("Tochin's Loft")=="tochins_loft" && HearthScene.PlaceKey("The Great Ball Court")=="great_ball_court","Hearth: painted backdrops keep their file names");
+    // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
+    bool lined=true; string empty="";
+    foreach(var ch in db.characters){ if(ch==null||Game.Owned(ch.id)==null) continue; foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.lines==null||o.lines.Count==0){ lined=false; empty+=" "+ch.id+"/"+o.outing; } }
+    Check(lined,"Hearth: every outing offered has its scene's lines"+empty); }
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

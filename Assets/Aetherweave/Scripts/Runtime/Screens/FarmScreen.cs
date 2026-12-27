@@ -172,7 +172,7 @@ namespace Aetherweave
         void BuildHud()
         {
             var hud = UI.Fill(UI.Node("Hud", root));
-            var back = UI.Button(hud, fromLodge ? "‹ Back to the Lodge" : "‹ Home", Leave, BtnStyle.Dark, 22);
+            var back = UI.Button(hud, fromLodge ? "‹ Back to the Hearth" : "‹ Home", Leave, BtnStyle.Dark, 22);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(fromLodge ? 300 : 170, 58));
 
             var title = UI.Text(hud, "Chinampa Fields", 46, UI.Gold, TextAnchor.UpperCenter, true, FontStyle.Bold);
@@ -276,7 +276,8 @@ namespace Aetherweave
 
         void Leave()
         {
-            if (fromLodge) { LodgeCityScreen.ArriveAt = LodgeCityScreen.FarmArrival; GameRoot.I.Navigate(ScreenId.Lodge3D); }
+            if (fromLodge && Hearth.Lodge3DEnabled) { LodgeCityScreen.ArriveAt = LodgeCityScreen.FarmArrival; GameRoot.I.Navigate(ScreenId.Lodge3D); }
+            else if (fromLodge) GameRoot.I.Navigate(ScreenId.Interact);   // the 3D city is off: back to the Hearth
             else GameRoot.I.Navigate(ScreenId.Home);
         }
 

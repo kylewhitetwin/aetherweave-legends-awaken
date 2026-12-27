@@ -25,10 +25,12 @@ namespace Aetherweave
         /// (GuestName), face from GuestFace. Narration has neither who nor name.</summary>
         public class SceneLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest; }
 
-        /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).</summary>
-        public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; }
+        /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).
+        /// dawn/day/dusk/night: the outing happens only then (its scene picks a matching placeholder backdrop in the Hearth).</summary>
+        public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; public bool dawn, day, dusk, night; }
 
-        /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules.</summary>
+        /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules (story lock, bond, the
+        /// hour flags, hidden follow-ups). Nothing here depends on where his routine (HeroCityHours) puts him: the Hearth uses it.</summary>
         public static List<InviteOption> InviteOptions(string heroId)
         {
             var list = new List<InviteOption>();
@@ -50,7 +52,8 @@ namespace Aetherweave
                 if (TestMode.On) why = "";   // TEST MODE (remove before release): bond, story and hour don't shut an outing
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
-                var opt = new InviteOption { outing = o.id, name = o.name + TestVersion(o.id), place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };
+                var opt = new InviteOption { outing = o.id, name = o.name + TestVersion(o.id), place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>(),
+                                           dawn = o.dawnOnly, day = o.dayOnly, dusk = o.duskOnly, night = o.nightOnly };
                 bool feast = FeastDone;
                 foreach (var l in lines)
                 {
@@ -121,6 +124,14 @@ namespace Aetherweave
                 if (OutingHidden(o.id) && !SceneSeen(heroId, o.id)) continue;   // a follow-up not opened yet (one already watched stays listed)
                 list.Add(new SceneEntry { outing = o.id, name = o.name, place = o.place, seen = SceneSeen(heroId, o.id) });
             }
+            return list;
+        }
+
+        /// <summary>Every place an outing happens at (each once), for the Hearth's backdrops (HearthScene) and the tests.</summary>
+        public static List<string> AllOutingPlaces()
+        {
+            var list = new List<string>();
+            foreach (var o in Outings) if (!list.Contains(o.place)) list.Add(o.place);
             return list;
         }
 

@@ -12,6 +12,11 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Labs/Check Lodge Reachability")]
         public static void Run()
         {
+            if (!Hearth.Lodge3DEnabled)
+            {
+                EditorUtility.DisplayDialog("Lodge reachability", "The 3D lodge city is switched off (Hearth.Lodge3DEnabled in Core/Hearth.cs).", "OK");
+                return;
+            }
             if (!Application.isPlaying)
             {
                 EditorUtility.DisplayDialog("Lodge reachability", "Press Play first (any screen), then choose this again. It opens the Lodge by itself.", "OK");

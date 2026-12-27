@@ -577,6 +577,14 @@ namespace Aetherweave
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
             if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
             else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
+            // the 3D lodge city is switched off (Hearth.Lodge3DEnabled, owner 26 Dec): every way into it opens the Hearth instead,
+            // the hero's room when a hero is given (the hero page, an invitation), else the hero list
+            if (id == ScreenId.Lodge3D && !Hearth.Lodge3DEnabled)
+            {
+                var hc = arg as CharacterData;
+                if (hc != null && Game.Save != null && Game.Owned(hc.id) != null) { id = ScreenId.InteractRoom; arg = hc; }
+                else { id = ScreenId.Interact; arg = null; }
+            }
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
@@ -877,7 +885,8 @@ namespace Aetherweave
             UI.Size(body, -1, pageH);
             var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 300, pageH);
             var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
-            string[] names = { "Sound", "Display", "Game", "3D Lodge", "Save data" };
+            // the 3D page: while the 3D lodge is off (Hearth.Lodge3DEnabled) it keeps only the graphics quality the other 3D screens use
+            string[] names = { "Sound", "Display", "Game", Hearth.Lodge3DEnabled ? "3D Lodge" : "3D graphics", "Save data" };
             var pages = new RectTransform[names.Length];
             var holders = new RectTransform[names.Length];
             for (int i = 0; i < names.Length; i++)
@@ -931,7 +940,7 @@ namespace Aetherweave
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
             SettingsHeader(pg, "Testing");
-            ToggleRow(pg, "Test mode", "Unlimited gems, cacao beans, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
+            ToggleRow(pg, "Test mode", "Unlimited gems, cacao beans, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and Hearth hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
             {
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
@@ -941,11 +950,12 @@ namespace Aetherweave
 
             // 3D Lodge
             pg = pages[3];
-            SettingsHeader(pg, "3D Lodge");
-            CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
+            SettingsHeader(pg, names[3]);
+            CycleRow(pg, "Graphics quality", Hearth.Lodge3DEnabled ? "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow."
+                : "Detail and shadows in the 3D views (the farm, the story map). Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
                 v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
-            ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
-            ToggleRow(pg, "Weather effects", "Rain, storms and morning mist on some days. Turn off for a clear sky every day and a smoother phone.", Settings.LodgeWeather, v => Settings.LodgeWeather = v);
+            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
+            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Weather effects", "Rain, storms and morning mist on some days. Turn off for a clear sky every day and a smoother phone.", Settings.LodgeWeather, v => Settings.LodgeWeather = v);
 
             // Save data: set apart, a red-trimmed tablet with a warning glyph
             pg = pages[4];

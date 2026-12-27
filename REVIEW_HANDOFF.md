@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **174**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **175**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.

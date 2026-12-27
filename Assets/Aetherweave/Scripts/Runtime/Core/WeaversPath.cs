@@ -98,7 +98,7 @@ namespace Aetherweave
             Add(1, "equip1", "Equip a weapon", 1, Equipped, ShopItemKind.FangCrystal, 1);
             Add(2, "clear16", "Clear stage 1-6", 1, () => Cleared("1-6"), ShopItemKind.Gems, 200);
             Add(2, "story1", "Read a hero story", 1, () => S.readStories.Count, ShopItemKind.BondTreat, 2);
-            Add(2, "hearts10", "Give 10 hearts at the lodge", 10, () => S.heartsEver, ShopItemKind.SkillScroll, 2);
+            Add(2, "hearts10", "Give 10 hearts at the Hearth", 10, () => S.heartsEver, ShopItemKind.SkillScroll, 2);
             Add(2, "move1", "Level up a move", 1, MovesLevelled, ShopItemKind.Gold, 500);
             Add(3, "clear22", "Clear stage 2-2", 1, () => Cleared("2-2"), ShopItemKind.Gems, 200);
             Add(3, "asc1", "Ascend a hero once", 1, MaxAscension, ShopItemKind.Totem3, 10);

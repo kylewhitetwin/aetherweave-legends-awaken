@@ -447,7 +447,7 @@ namespace Aetherweave
         public static void HeroTabs(Transform parent, int active)
         {
             var row = Row(parent, 74, 12);
-            string[] names = { "Heroes", "Build Team", "Interact" };
+            string[] names = { "Heroes", "Build Team", "Hearth" };   // the Hearth, once "Interact" (owner, 26 Dec: Lodge is renamed the Hearth)
             string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
             {

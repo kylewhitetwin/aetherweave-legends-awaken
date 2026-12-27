@@ -321,7 +321,7 @@ namespace Aetherweave
             var top = UI.Node("Top", root);
             top.anchorMin = new Vector2(0, 1); top.anchorMax = new Vector2(1, 1); top.pivot = new Vector2(0.5f, 1);
             top.sizeDelta = new Vector2(0, 96);
-            var back = UI.Button(top, "‹ Lodge", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 24);
+            var back = UI.Button(top, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 24);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24 + GameRoot.FrameLeft, 0), new Vector2(180, 64));
             var title = UI.Text(top, D.name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">2D city prototype · " + (night ? "Night" : "Day") + " · " + DateTime.Now.ToString("HH:mm") + "</color></size>", 30, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(title.rectTransform, 240, 0, 240, 0); title.raycastTarget = false;
@@ -609,7 +609,7 @@ namespace Aetherweave
             AudioManager.I.Sfx("blip");
         }
 
-        // ---------- invitations: the 3D city's outings and scenes, played over the 2D city ----------
+        // ---------- invitations: the outings and scenes (the 3D city's rules), played over the 2D city by HearthScene ----------
 
         readonly Dictionary<string, List<LodgeCityScreen.InviteOption>> inviteCache = new Dictionary<string, List<LodgeCityScreen.InviteOption>>();
 
@@ -624,197 +624,30 @@ namespace Aetherweave
 
         void ShowInvites(Actor a)
         {
-            var c = a.c;
-            var m = GameRoot.I.Modal(780);
-            GameRoot.ModalTitle(m, "Invite " + c.ShortName);
-            if (LodgeCityScreen.InviteSpentToday)
-                GameRoot.ModalText(m, "You've already spent time with someone today. Invite a hero again tomorrow.", 22, UI.Mute);
-            else
-            {
-                GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + LodgeCityScreen.InviteBondGain + " bond.", 22, UI.Mute);
-                foreach (var o in Options(a))
-                {
-                    var oo = o;
-                    bool ok = string.IsNullOrEmpty(o.why);
-                    var b = UI.Button(m, (o.seen ? "<color=#ffd36a>✓</color>  " : "") + o.name + (ok ? "" : "  " + o.why), () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(PlayInvite(a, oo)); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                    UI.Size(b, -1, 62); b.interactable = ok;
-                }
-            }
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+            HearthScene.ShowInvites(a.c, Options(a), o => GameRoot.I.StartCoroutine(PlayInvite(a, o)));
         }
 
-        RectTransform scene; Image sceneBg; RawImage sceneBack; Text sceneName, sceneText, placeTitle; RawImage sceneFace, sceneBody; RectTransform sceneChoices;
-        bool advance; int pickMade;
+        HearthScene player;
 
-        void BuildSceneUI()
-        {
-            scene = UI.Fill(UI.Node("Scene", root));
-            sceneBg = UI.Image(scene, new Color(0, 0, 0, 0), UI.White, "Dark");
-            UI.Fill(sceneBg.rectTransform);
-            UI.Click(sceneBg, () => advance = true, false);
-            // the place's painted backdrop (Muse, Resources/Lodge2D/Scenes), over the dark, under him
-            sceneBack = UI.Node("Backdrop", scene).gameObject.AddComponent<RawImage>();
-            sceneBack.raycastTarget = false; UI.Fill(sceneBack.rectTransform);
-            sceneBack.enabled = false;
-            // the hero, full height, facing you from the right
-            sceneBody = UI.Node("Hero", scene).gameObject.AddComponent<RawImage>();
-            sceneBody.raycastTarget = false;
-            UI.Place(sceneBody.rectTransform, new Vector2(0.72f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 150), new Vector2(760, 900));
-            // where you are
-            placeTitle = UI.Text(scene, "", 44, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            UI.Shadow(placeTitle, 3); placeTitle.raycastTarget = false;
-            UI.Place(placeTitle.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(1400, 160));
-            // the talk box: face, name, line
-            var box = UI.Image(scene, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.RoundedSmall, "TalkBox");
-            UI.Trim(box, UI.Sandstone, true);
-            UI.Place(box.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 30), new Vector2(1500, 230));
-            UI.Click(box, () => advance = true, false);
-            var frame = UI.Image(box.transform, UI.Panel1, UI.Circle, "FaceFrame"); frame.raycastTarget = false;
-            UI.Place(frame.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(28, 0), new Vector2(180, 180));
-            sceneFace = UI.Node("Face", frame.transform).gameObject.AddComponent<RawImage>();
-            sceneFace.raycastTarget = false; UI.Fill(sceneFace.rectTransform, 8, 8, 8, 8);
-            sceneName = UI.Text(box.transform, "", 28, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Fill(sceneName.rectTransform, 236, 18, 40, 170); sceneName.raycastTarget = false;
-            sceneText = UI.Text(box.transform, "", 28, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(sceneText.rectTransform, 236, 60, 40, 20); sceneText.raycastTarget = false;
-            sceneChoices = UI.Node("Choices", scene);
-            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(900, 70));
-            UI.HLayout(sceneChoices, 24, 0, TextAnchor.MiddleCenter);
-        }
-
-        IEnumerator Fade(float from, float to, float secs)
-        {
-            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / secs) { if (sceneBg == null) yield break; sceneBg.color = new Color(0, 0, 0, Mathf.Lerp(from, to, t)); yield return null; }
-            if (sceneBg != null) sceneBg.color = new Color(0, 0, 0, to);
-        }
-
+        /// <summary>The outing's scene over the city (HearthScene, the Hearth's own player), then back to walking.</summary>
         IEnumerator PlayInvite(Actor a, LodgeCityScreen.InviteOption o)
         {
             if (LodgeCityScreen.InviteSpentToday || inScene) yield break;
-            LodgeCityScreen.SpendInvite(a.c.id);
             inScene = true; target = null; walkTo = null;
             talkBtn.gameObject.SetActive(false); inviteBtn.gameObject.SetActive(false); bubble.gameObject.SetActive(false);
-            if (scene == null) BuildSceneUI();
-            scene.gameObject.SetActive(true); scene.SetAsLastSibling();
-            SetBoxVisible(false);
-            sceneBody.enabled = false; sceneBack.enabled = false;
-            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">With " + a.c.ShortName + "</color></size>";
-            placeTitle.enabled = true;
-            yield return Fade(0f, 0.96f, 0.5f);
-            yield return new WaitForSecondsRealtime(1.3f);
-            placeTitle.enabled = false;
-            // the place's backdrop when Muse has painted it: it fades in over the dark; night outings at any-time places
-            // are dimmed blue (the backdrops are painted in their outing's own light)
-            var back = Resources.Load<Texture2D>("Lodge2D/Scenes/" + PlaceKey(o.place));
-            if (back != null)
-            {
-                sceneBack.texture = back; sceneBack.enabled = true;
-                int hr = DateTime.Now.Hour; bool dark = hr >= 20 || hr < 5;
-                for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.5f) { sceneBack.color = new Color(1, 1, 1, t) * (dark ? new Color(0.55f, 0.6f, 0.85f, 1f) : Color.white); yield return null; }
-                sceneBack.color = dark ? new Color(0.55f, 0.6f, 0.85f, 1f) : Color.white;
-            }
-            // his full-height side picture, facing left toward you; his portrait when he has none
-            var side = Resources.Load<Sprite>("Sides/" + Game.Card(a.c.id) + "_full_l");
-            var pic = side != null ? side : a.c.GetPortrait(Game.Owned(a.c.id) != null ? Game.Owned(a.c.id).costume : 0);
-            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(pic); }
-            yield return Fade(0.96f, 0.82f, 0.3f);
-            SetBoxVisible(true);
-            int branch = 0, choices = 0;
-            for (int i = 0; i < o.lines.Count; i++)
-            {
-                var l = o.lines[i];
-                if (l.branch != 0 && l.branch != branch) continue;   // the lines for the answer you didn't pick
-                bool narration = string.IsNullOrEmpty(l.who) && string.IsNullOrEmpty(l.name);
-                // a guest (another hero, or someone who isn't one, like Bram's Ma): his name, and his face when there is one
-                sceneName.text = narration ? "" : (l.guest ? l.name ?? "" : a.c.ShortName).ToUpperInvariant();
-                sceneText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
-                var face = narration ? UI.SunMedallion : l.guest ? LodgeCityScreen.GuestFace(l.who, l.name, l.mood) : (a.c.Expression(l.mood) ?? pic);
-                sceneFace.enabled = face != null;
-                if (face != null) { sceneFace.texture = face.texture; SetUv(sceneFace, face); }
-                yield return TypeLine(l.text);
-                if (l.options != null && l.options.Length > 0)
-                {
-                    pickMade = 0;
-                    UI.Clear(sceneChoices);
-                    for (int k = 0; k < l.options.Length; k++)
-                    {
-                        int pick = k + 1;
-                        var b = UI.Button(sceneChoices, l.options[k], () => pickMade = pick, k == 0 ? BtnStyle.Gold : BtnStyle.Dark, 26);
-                        UI.Size(b, 400, 66);
-                    }
-                    while (pickMade == 0) yield return null;
-                    UI.Clear(sceneChoices);
-                    branch = pickMade;
-                    LodgeCityScreen.SaveSceneChoice(a.c.id, o.outing, ++choices, pickMade);
-                    AudioManager.I.Sfx("click");
-                    continue;
-                }
-                advance = false;
-                while (!advance) yield return null;
-            }
-            // the bond, then back to the courtyard
-            LodgeCityScreen.MarkSceneSeen(a.c.id, o.outing);   // watched to the end (owner, 25 Dec)
-            inviteCache.Remove(a.c.id);
-            bool up = Game.AddBond(a.c.id, LodgeCityScreen.InviteBondGain);
-            Game.Commit();
-            AudioManager.I.Sfx(up ? "buff" : "heart");
-            GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + a.c.ShortName + (up ? ". Bond rose to " + Game.Owned(a.c.id).bond + "! New stories may be open." : ""));
-            SetBoxVisible(false); sceneBody.enabled = false; sceneBack.enabled = false;
-            yield return Fade(0.82f, 0f, 0.5f);
-            if (scene != null) scene.gameObject.SetActive(false);
+            if (player == null) player = new HearthScene(root);
+            yield return player.Play(a.c, o);
             inviteCache.Clear();
             inScene = false;
         }
 
-        /// <summary>A place's backdrop file name: "Tochin's Loft" is tochins_loft, "The Great Ball Court" great_ball_court.</summary>
-        public static string PlaceKey(string place)
-        {
-            var sb = new System.Text.StringBuilder();
-            foreach (char ch in place.ToLowerInvariant())
-                if (char.IsLetterOrDigit(ch)) sb.Append(ch);
-                else if (ch == ' ' || ch == '-') { if (sb.Length > 0 && sb[sb.Length - 1] != '_') sb.Append('_'); }
-            var k = sb.ToString().Trim('_');
-            return k.StartsWith("the_") ? k.Substring(4) : k;
-        }
-
-        IEnumerator TypeLine(string text)
-        {
-            advance = false;
-            sceneText.text = "";
-            float shown = 0f;
-            while (shown < text.Length)
-            {
-                if (advance) break;   // a tap shows the whole line
-                shown += Time.unscaledDeltaTime * 55f;
-                sceneText.text = text.Substring(0, Mathf.Min(text.Length, (int)shown));
-                yield return null;
-            }
-            sceneText.text = text;
-            advance = false;
-        }
-
-        void SetBoxVisible(bool on)
-        {
-            foreach (Transform t in scene) if (t.name == "TalkBox") t.gameObject.SetActive(on);
-        }
-
-        static void SetUv(RawImage r, Sprite s)
-        {
-            var tr = s.textureRect; float tw = s.texture.width, th = s.texture.height;
-            r.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
-        }
-
-        void FitBody(Sprite s)
-        {
-            float h = 900f, w = h * s.rect.width / Mathf.Max(1f, s.rect.height);
-            sceneBody.rectTransform.sizeDelta = new Vector2(w, h);
-        }
+        /// <summary>A place's backdrop file name (HearthScene.PlaceKey).</summary>
+        public static string PlaceKey(string place) { return HearthScene.PlaceKey(place); }
 
         public override void OnKey(KeyCode k)
         {
-            if (inScene) { if (k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E) advance = true; return; }
-            if (k == KeyCode.Escape) GameRoot.I.Navigate(ScreenId.Interact);
+            if (inScene) { if ((k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E) && player != null) player.Advance(); return; }
+            if (k == KeyCode.Escape) GameRoot.I.Navigate(ScreenId.Interact);   // back to the Hearth
             else if (k == KeyCode.E || k == KeyCode.Space || k == KeyCode.Return) { var n = Nearest(); if (n != null) Talk(n); }
         }
 

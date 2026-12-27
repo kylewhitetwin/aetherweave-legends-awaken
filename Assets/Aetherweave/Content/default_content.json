@@ -34911,7 +34911,7 @@
    {
     "id": "treat",
     "name": "Honey Treat",
-    "desc": "A sweet snack. +60 bond. Give it at the lodge (Interact).",
+    "desc": "A sweet snack. +60 bond. Give it to a hero at the Hearth.",
     "kind": "BondTreat",
     "section": "Supplies",
     "currency": "Gold",

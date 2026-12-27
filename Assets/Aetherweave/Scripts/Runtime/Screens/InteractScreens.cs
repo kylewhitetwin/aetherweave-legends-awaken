@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    /// <summary>Pick a hero to visit at the lodge.</summary>
+    /// <summary>The Hearth (was the lodge): pick a hero to visit.</summary>
     public class InteractScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
@@ -134,7 +134,7 @@ namespace Aetherweave
             UI.VLayout(panel, 9, 26);   // a touch tighter (25 Dec) to make room for Scenes watched
 
             var top = Widgets.Row(panel.transform, 56, 10);
-            UI.Size(UI.Button(top, "‹ Lodge", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 160, 52);
+            UI.Size(UI.Button(top, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 160, 52);
             var sp = UI.Node("Spacer", top); UI.Size(sp, -1, -1, 1);
             UI.Size(UI.Button(top, "‹", () => Step(-1), BtnStyle.Dark, 30), 64, 52);
             UI.Size(UI.Button(top, "›", () => Step(1), BtnStyle.Dark, 30), 64, 52);
@@ -166,12 +166,43 @@ namespace Aetherweave
             int unread = Game.Unread(c);
             var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
             UI.Size(sb, -1, 60);
-            // the 3D Lodge (beta): walk the palace of Tonatitlan, starting next to this hero
-            var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Gold, 24);
-            UI.Size(city, -1, 60);
+            // the Hearth (owner, 26 Dec): Spend time plays one of his outing scenes here (HearthScene), once a day
+            var opts = LodgeCityScreen.InviteOptions(c.id);
+            bool open = !LodgeCityScreen.InviteSpentToday && opts.Exists(o => string.IsNullOrEmpty(o.why));
+            bool fresh = open && opts.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
+            var spend = UI.Button(panel.transform, "Spend time" + (fresh ? "  <color=#ffd36a>(new)</color>" : ""), SpendTime, open ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Size(spend, -1, 60);
+            // the 3D Lodge (beta), behind the switch (Hearth.Lodge3DEnabled; retired for 1.0): walk the palace of Tonatitlan
+            if (Hearth.Lodge3DEnabled)
+            {
+                var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Dark, 22);
+                UI.Size(city, -1, 52);
+            }
             // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down
             var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
             UI.Size(city2, -1, 52);
+        }
+
+        HearthScene player;
+
+        /// <summary>Spend time: his outings (story locks, bond and hour as ever; his routine plays no part), then the scene here.</summary>
+        void SpendTime()
+        {
+            if (player != null && player.Playing) return;
+            HearthScene.ShowInvites(c, LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)));
+        }
+
+        IEnumerator PlayScene(LodgeCityScreen.InviteOption o)
+        {
+            if (player == null) player = new HearthScene(root);
+            yield return player.Play(c, o);
+            // the bond, Scenes watched and the button change: draw the room again (unless the player went elsewhere)
+            if (player.Finished && GameRoot.I.CurrentId == ScreenId.InteractRoom && root != null) GameRoot.I.Navigate(ScreenId.InteractRoom, c);
+        }
+
+        public override void OnKey(KeyCode k)
+        {
+            if (player != null && player.Playing && (k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E)) player.Advance();
         }
 
         void RefreshHearts()
@@ -324,7 +355,7 @@ namespace Aetherweave
             var scenes = LodgeCityScreen.AllScenes(c.id);
             if (scenes.Count > 0)
             {
-                sb.Append("\n<b>Lodge scenes</b>   <color=#").Append(gold).Append(">").Append(sceneSeen).Append(" / ").Append(sceneAll).Append("</color>\n");
+                sb.Append("\n<b>Hearth scenes</b>   <color=#").Append(gold).Append(">").Append(sceneSeen).Append(" / ").Append(sceneAll).Append("</color>\n");
                 foreach (var e in scenes)
                     sb.Append(e.seen ? "<color=#" + gold + ">✓</color>  " : "<color=#" + mute + ">○</color>  ").Append(e.name).Append("  <color=#").Append(mute).Append(">").Append(e.place).Append("</color>\n");
             }

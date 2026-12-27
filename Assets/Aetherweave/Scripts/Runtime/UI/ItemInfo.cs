@@ -63,10 +63,10 @@ namespace Aetherweave
                     get = "The Shop and events."; break;
                 case ShopItemKind.XpTonic:
                     does = "A warm maize drink: 400 EXP and a little bond for one hero. Bigger dishes (Tamales, Milpa Stew, Xocolatl, Metzxochitl Tea) give more. Feed it on a hero's Stats tab.";
-                    get = "Cooked in the palace kitchen (3D Lodge) from maize grown in the Chinampa Fields; also the Shop and the Weaver's Path."; break;
+                    get = "Cooked in the Kitchen from maize grown in the Chinampa Fields; also the Shop and the Weaver's Path."; break;
                 case ShopItemKind.FarmSeeds:
                     does = "Everyday seeds (maize, beans, squash, chili, tule reeds) to plant in the Chinampa Fields.";
-                    get = "The Shop, the Tianguis in the 3D Lodge's market."; break;
+                    get = "The Shop, and the Tianguis in the Market."; break;
                 case ShopItemKind.RareSeeds:
                     does = "Rare seeds: cacao, maguey or Metzxochitl, for the best dishes.";
                     get = "Bosses, events and lucky harvests."; break;

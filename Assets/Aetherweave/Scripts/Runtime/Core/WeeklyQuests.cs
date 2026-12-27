@@ -114,7 +114,7 @@ namespace Aetherweave
                     new Quest { id = "skill",    stat = "skill",    goal = 3,   points = 10, title = "Level up a move 3 times",                target = ScreenId.Heroes },
                     new Quest { id = "grow",     stat = "grow",     goal = 2,   points = 10, title = "Ascend a hero or forge a weapon twice",  target = ScreenId.Heroes },
                     new Quest { id = "summons",  stat = "summons",  goal = 10,  points = 10, title = "Summon 10 times",                        target = ScreenId.Summon },
-                    new Quest { id = "hearts",   stat = "hearts",   goal = 15,  points = 10, title = "Give 15 hearts in the lodge",            target = ScreenId.Interact },
+                    new Quest { id = "hearts",   stat = "hearts",   goal = 15,  points = 10, title = "Give 15 hearts at the Hearth",           target = ScreenId.Interact },
                     new Quest { id = "gift",     stat = "gift",     goal = 1,   points = 5,  title = "Give a hero a gift",                     target = ScreenId.Interact },
                     new Quest { id = "stories",  stat = "stories",  goal = 2,   points = 5,  title = "Read 2 stories",                         target = ScreenId.Heroes },
                 };

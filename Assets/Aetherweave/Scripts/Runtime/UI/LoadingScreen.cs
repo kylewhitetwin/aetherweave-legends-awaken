@@ -34,7 +34,7 @@ namespace Aetherweave
             "Solar and Arcane each hit the other harder.",
             "Front-row heroes take most enemy hits. Put Guardians there.",
             "Arrow Line puts three in the back row: +6% ATK and +8% healing there.",
-            "Hearts from Interact raise bond: 15 a day, 5 from each hero.",
+            "Hearts from the Hearth raise bond: 15 a day, 5 from each hero.",
             "Cleared event missions can be skipped: the rewards, no battle.",
             "First clears of campaign stages give Aether Gems and double hero EXP.",
             "Three stars: win, lose no one, and finish within the turn limit.",
