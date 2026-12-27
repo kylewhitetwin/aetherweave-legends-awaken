@@ -65,6 +65,14 @@ if(mode=="events"){
  int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; int ch; if(st.waves.Count==0 || int.TryParse(CAMPN[i].Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue; int L=Math.Min(cfg.maxLevel,st.level+1); var line="E\t"+CAMPN[i]+"\t"+(HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;
   for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,0.2f,2,1,3,4),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); }
 }
+// stars: for the boss fights and duels, how many of the won fights ended by round 6, 7 ... 20 (the third star's limit), and how many had nobody knocked out.
+// everyday = the five everyday teams at the path's build; ahead = the same teams 5 levels up. One row each.
+if(mode=="stars"){
+ int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; var id=CAMPN[i]; int ch; if(st.waves.Count==0 || !id.Contains("-") || !int.TryParse(id.Split('-')[0],out ch)) continue; var solo=SOLO.ContainsKey(id)?SOLO[id]:null; if(solo==null&&!HasBoss(st)) continue; n++; if(n%parts!=part) continue;
+  var p=PATH[Math.Min(PATH.Length,ch)-1]; for(int up=0;up<=5;up+=5){ int L=Math.Min(cfg.maxLevel,st.level+1+up); int all=0,won=0,clean=0; var by=new int[21];
+   for(int t=0;t<(solo!=null?1:5);t++){ var ids=solo!=null?new[]{solo}:With(id,TEAMS[t]); int R=solo!=null?RUNS*5:RUNS; for(int k=0;k<R;k++){ var r=BattleEngine.Simulate(st,Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),cfg,700+k,LONG); all++; if(!r.won) continue; won++; if(r.heroDeaths==0) clean++; for(int q=r.rounds;q<=20;q++) by[q]++; } }
+   var line="S\t"+id+"\t"+(solo!=null?"duel":"boss")+"\t"+st.waves.Count+"\t"+(up>0?"ahead":"everyday")+"\t"+F(100f*won/all)+"\t"+F(won>0?100f*clean/won:0); for(int q=5;q<=20;q++) line+="\t"+F(won>0?100f*by[q]/won:0); Console.WriteLine(line); } }
+}
 // fit: finds each campaign fight's enemy HP (length) and ATK (danger) for the goals. score_apply.py writes them into the content file.
 // env GOAL="rounds,win,boss rounds,boss win". A 99.5% goal is measured with a little less gear than the path, so it isn't on a knife's edge.
 if(mode=="fit"||mode=="fitevents"){ bool evs=mode=="fitevents"; // fitevents: the event missions and the banner trial

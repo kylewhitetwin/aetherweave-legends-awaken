@@ -14,4 +14,4 @@ for m in $W; do
   for p in "${pids[@]}"; do wait $p; done
   cat $B/part_*.tsv > $O/score_$m.tsv; rm -f $B/part_*.tsv
 done
-case "$W" in fit*|recovery|power) echo "Results: $O/score_$W.tsv";; *) python3 Tools/sim/score_report.py $W;; esac
+case "$W" in fit*|recovery|power|stars) echo "Results: $O/score_$W.tsv";; *) python3 Tools/sim/score_report.py $W;; esac
