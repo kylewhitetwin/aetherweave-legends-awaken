@@ -1444,6 +1444,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Console.WriteLine("Feather Catch scores (worst, middle, best): slow "+lo[0]+" "+lo[1]+" "+lo[2]+"; fair "+md[0]+" "+md[1]+" "+md[2]+"; quick "+hi[0]+" "+hi[1]+" "+hi[2]+"; standing still "+idle[1]);
   Check(lo[0]>=0&&idle[1]<=20&&md[1]>=30&&hi[1]>=60&&lo[1]<45,"Feather Catch: a slow hand reaches the first prizes, a quick one the last, and standing still never gets past the first");
 }
+{ // Balance the Scales: hands of three skills, and one that does nothing (27 Dec)
+  Func<float,float,float,int,int[]> Play=(speed,late,err,seed)=>{ var g=new ScalesGame(45f,seed); var rn=new System.Random(seed*7+1); float seen=0f,wait=0f; int dropped=0,guard=0; var tap=new Dictionary<ScalesGame.Load,float>(); while(!g.Over&&guard++<9000){ wait-=1f/60f; if(wait<=0f){ wait=late; seen=Mathf.Clamp(g.weight-g.Pull/ScalesGame.WeightPull+(float)(rn.NextDouble()*2-1)*err,-1f,1f); } g.Step(1f/60f,Mathf.Clamp(seen-g.weight,-speed/60f,speed/60f)); foreach(var e in g.events) if(e.what==ScalesGame.What.Floor) dropped++; if(late<9f) foreach(var l in new List<ScalesGame.Load>(g.loads)) if(l.scarab){ float t; tap.TryGetValue(l,out t); tap[l]=t+1f/60f; if(tap[l]>late*2.5f+0.4f) g.Flick(l); } } return new[]{guard>=9000?-1:g.score,dropped}; };
+  Func<float,float,float,int[]> Mid=(sp,lt,er)=>{ var l=new List<int>(); int fl=0; for(int k=0;k<60;k++){ var r=Play(sp,lt,er,k); l.Add(r[0]); fl+=r[1]; } l.Sort(); return new[]{l[0],l[30],l[59],fl}; }; var idle=Mid(0f,99f,0f); var slow=Mid(0.5f,0.9f,0.22f); var fair=Mid(1.1f,0.5f,0.12f); var quick=Mid(2.5f,0.2f,0.05f);
+  Console.WriteLine("Balance the Scales scores (worst, middle, best, floors in 60 rounds): idle "+string.Join(" ",idle)+"; slow "+string.Join(" ",slow)+"; fair "+string.Join(" ",fair)+"; quick "+string.Join(" ",quick));
+  Check(idle[0]>=0&&idle[1]<20&&slow[1]>=20&&slow[1]<45&&fair[1]>=40&&fair[1]<75&&quick[1]>=78,"Balance the Scales: a slow hand reaches the first prize, a fair one the middle, a quick one the last, and doing nothing none");
+}
 { // a battle stage per region (27 Dec): every fight finds its place, and what stands there keeps out of the way
   Func<string,int,StageData> St=(id,ch)=>new StageData{id=id,chapter=ch}; Func<BattleRequest,StageChoice> Pl=r=>BattleStagePlaces.For(BattleStagePlaces.ModeOf(new BattleOutcome(r)),r.stage);
   var tw=new TowerData(); var dn=new DungeonData(); var ev=new EventData(); var ms=new EventMission(); var bn=new BannerData();

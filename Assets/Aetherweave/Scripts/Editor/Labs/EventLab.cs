@@ -443,6 +443,13 @@ namespace Aetherweave.EditorTools
         void MiniGUI()
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
+            if (ev.miniGame == MiniGameKind.Scales)
+            {
+                EditorGUILayout.HelpBox("Balance the Scales, full screen: a point for every second the beam is level, two once six in a row have lit the lamps, and 12 for being level when the feather lands. In tests a slow player scores about 20, a fair one 47 and a quick one 88. The falling items below aren't used.", MessageType.Info);
+                foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "miniGameRewards" }) EditorGUILayout.PropertyField(so.FindProperty(n), true);
+                EditorGUILayout.EndScrollView();
+                return;
+            }
             EditorGUILayout.HelpBox("Feather Catch, full screen: feathers +1, long feathers +3, wasps -3, a caught Snatcher +5, the golden feather +10. Six in a row bring the drums (every 4th feather counts double), twelve bring Ehe. Reaching each score gives its reward once. A small event can have no mini-game: pick None.", MessageType.Info);
             foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "spawnRate", "fallSpeed", "thornChance", "rainbowChance", "miniGameRewards" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);

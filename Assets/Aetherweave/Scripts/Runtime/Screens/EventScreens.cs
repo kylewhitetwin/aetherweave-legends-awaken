@@ -541,7 +541,7 @@ namespace Aetherweave
         void StoreTab(RectTransform area)
         {
             var content = UI.Scroll(area, 14, 6);
-            var hd = UI.Text(content, "Spend " + e.currencyName + "s from event battles, trials and Feather Catch. Stock lasts for the whole event.", 24, UI.Mute);
+            var hd = UI.Text(content, "Spend " + e.currencyName + "s from event battles, trials" + (e.HasGame ? " and " + e.miniGameName : "") + ". Stock lasts for the whole event.", 24, UI.Mute);
             UI.Size(hd, -1, 40);
             var list = new List<ShopItem>();
             foreach (var i in e.store) if (i != null && i.enabled) list.Add(i);
@@ -577,10 +577,10 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 240, 64);
         }
 
-        // ---------- mini-game: Feather Catch ----------
+        // ---------- mini-game ----------
 
         /// <summary>The mini-game's page: a picture with Play on the left, the prizes on the right. The game itself is a full
-        /// screen of its own (FeatherCatchScreen).</summary>
+        /// screen of its own (FeatherCatchScreen, ScalesScreen).</summary>
         void MiniGameTab(RectTransform area)
         {
             const float side = 640f;
@@ -589,8 +589,9 @@ namespace Aetherweave
             UI.Fill(box.rectTransform, 0, 0, side + 20, 0);
             UI.Outline(box, UI.Gold, 3);
             box.gameObject.AddComponent<Mask>();
-            var art = Resources.Load<Sprite>("EventGame/poster");
-            var sky = Game.DB.Background("dawn");
+            bool scales = e.miniGame == MiniGameKind.Scales;
+            var art = Resources.Load<Sprite>(scales ? "EventGame/scales_poster" : "EventGame/poster");
+            var sky = scales ? null : Game.DB.Background("dawn");
             var bg = UI.Image(box.transform, Color.white, art != null ? art : sky != null ? sky : e.background, "Bg");
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();

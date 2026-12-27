@@ -616,7 +616,7 @@ namespace Aetherweave
                 }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
-                case ScreenId.EventGame: current = new FeatherCatchScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
+                case ScreenId.EventGame: { var gev = (EventData)arg ?? Game.DB.ActiveEvent; current = gev != null && gev.miniGame == MiniGameKind.Scales ? (GameScreen)new ScalesScreen(gev) : new FeatherCatchScreen(gev); break; }
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new HearthScreen(); break;
@@ -1200,7 +1200,7 @@ namespace Aetherweave
                 case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
                 case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
-                case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : null); return true; }
+                case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; var sc = current as ScalesScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : sc != null ? sc.Event : null); return true; }
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;

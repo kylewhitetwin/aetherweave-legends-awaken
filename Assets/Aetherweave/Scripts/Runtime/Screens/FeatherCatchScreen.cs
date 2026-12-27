@@ -69,13 +69,13 @@ namespace Aetherweave
         }
 
         /// <summary>Something standing on the ground line: anchored at the bottom middle, like the rules' own x and y.</summary>
-        static void Low(RectTransform rt, Vector2 size, Vector2 pos)
+        internal static void Low(RectTransform rt, Vector2 size, Vector2 pos)
         {
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f); rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = size; rt.anchoredPosition = pos;
         }
 
-        Image Blob(Transform parent, Color c, float w, float h, float x, float y)
+        internal static Image Blob(Transform parent, Color c, float w, float h, float x, float y)
         {
             var i = UI.Image(parent, c, UI.Circle, "Blob"); i.raycastTarget = false;
             UI.Place(i.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, y), new Vector2(w, h));

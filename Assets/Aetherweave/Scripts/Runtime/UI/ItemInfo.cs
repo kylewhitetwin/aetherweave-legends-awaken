@@ -51,7 +51,7 @@ namespace Aetherweave
                     get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
                 case ShopItemKind.SummonTicket:
                     does = "Pays for one summon on any hero banner instead of " + pull + " Aether Gems.";
-                    get = "The Shop, events and the Feather Catch mini-game, towers, redeem codes, the Moonglint rebate exchange and the forge rebate on the weapon banner."; break;
+                    get = "The Shop, events and their mini-games, towers, redeem codes, the Moonglint rebate exchange and the forge rebate on the weapon banner."; break;
                 case ShopItemKind.Selector:
                     does = "Choose any 5-star hero from the standard banner and recruit them. Use it from Account > Inventory.";
                     get = "The Shop."; break;
