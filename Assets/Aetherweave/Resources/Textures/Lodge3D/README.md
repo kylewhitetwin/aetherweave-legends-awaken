@@ -10,6 +10,11 @@ door_wood_carved (palace, temple, tavern and street doors, 0–1 on a flat panel
 plaza_medallion (two sun discs on the temple plaza, either side of the stair),
 grass_chinampa (now repeats every 12 m on the chinampas).
 
+## Ruins heads (27 Dec 2026)
+tex_ruins_head_a / _b / _c: the owner's three giant jaguar heads for the Ruins battle stage (`BattleStageRuins.cs`), cut to
+the picture, 1024 on the long side. Clear pixels carry the nearest stone colour so no rim shows. Don't re-crop them: the
+stage knows where each mud edge runs.
+
 ## Optional slots the game already looks for (drop in by name)
 | File | Format | Where |
 |---|---|---|
