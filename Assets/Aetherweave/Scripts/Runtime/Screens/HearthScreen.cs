@@ -260,7 +260,7 @@ namespace Aetherweave
             if (v != HearthPlaces.View.Middle || (!act2 && (now == HearthPlaces.Time.Day || now == HearthPlaces.Time.Dawn))) return;
             glow = UI.Image(view, new Color(1f, 0.6f, 0.25f, 0.28f), UI.Soft, "FireGlow");
             glow.raycastTarget = false;
-            UI.Place(glow.rectTransform, new Vector2(0.53f, 0), new Vector2(0.5f, 0.35f), Vector2.zero, new Vector2(W * 0.95f, H * 0.9f));
+            UI.Place(glow.rectTransform, new Vector2(act2 ? 0.53f : 0.38f, 0), new Vector2(0.5f, 0.35f), Vector2.zero, new Vector2(W * 0.95f, H * 0.9f));
         }
 
         /// <summary>A hero by the fire: his home-screen cut-out (in the costume he wears), feet below the screen's edge.</summary>
@@ -418,7 +418,7 @@ namespace Aetherweave
             UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 28), -1, 72);
             UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 28), -1, 72);
             bool pinned = HearthDay.Pinned(c);
-            UI.Size(UI.Button(m, pinned ? "Unpin" : Hearth.Act2 ? "Pin by the fire" : "Pin in the plaza", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 28), -1, 72);
+            UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 28), -1, 72);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }

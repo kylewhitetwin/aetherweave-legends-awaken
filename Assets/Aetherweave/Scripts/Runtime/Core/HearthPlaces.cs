@@ -158,15 +158,20 @@ namespace Aetherweave
             return v == View.Pair ? "Fountain" : v == View.Middle ? "Plaza" : "Market";
         }
 
-        /// <summary>A view's paintings, best first, at a time of day; light: the tint for the first (paintings we already have; the
-        /// plaza's own can replace them here).</summary>
+        /// <summary>A view's paintings, best first, at a time of day; light: the tint for the first (the sides borrow scene
+        /// paintings; ones of their own can replace them here).</summary>
         public static List<string> ViewArt(bool act2, View v, Time now, out UnityEngine.Color light)
         {
             light = UnityEngine.Color.white;
-            if (act2 && v == View.Middle)
-                return now == Time.Night ? new List<string> { "hearth_camp_night", "hearth_camp" } : new List<string> { "hearth_camp" };
+            if (v == View.Middle)
+            {
+                string fire = act2 ? "hearth_camp" : "hearth_plaza";   // each has its own fire, painted by day and by night
+                if (now == Time.Night) return new List<string> { fire + "_night", fire };
+                if (!act2) light = Light(null, Time.Day, now);
+                return new List<string> { fire };
+            }
             string place = act2 ? (v == View.Pair ? "The Artists' Circle" : "Ollin's Stores")
-                : v == View.Pair ? "Palace Courtyard" : v == View.Middle ? "The Temple Plaza" : "The Market Gate";
+                : v == View.Pair ? "Palace Courtyard" : "The Market Gate";
             var l = Art(place, "", now);
             if (l.Count > 0) light = Light(place, Shown(place, l[0]), now);
             return l;
