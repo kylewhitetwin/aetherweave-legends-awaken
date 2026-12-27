@@ -15166,7 +15166,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord, it's a rare sight to see you out on the streets...",
+     "text": "Young lord! Get behind me!",
      "choices": [],
      "emotion": "surprised"
     },
@@ -15201,16 +15201,9 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a spear before he's handed a trade. My father sells cacao and keeps a spear behind his stall. So did his mother.",
+     "text": "Then they should know: every boy here is handed a spear before he's handed a trade. I guard the west gate. My father sells cacao, and he keeps a spear behind his stall.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "Shield-bearer at the west gate most days, cacao seller on my rest days. A warrior any day the city needs one.",
-     "choices": [],
-     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -15374,14 +15367,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Heroes gathered behind the Weaver, from places no one had ever seen. The Weaver never carried a spear. The Weaver guided them: where to stand, when to strike, whom to protect.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "The priests say that's why the warriors in the carving never fell. They had someone to guide them.",
+     "text": "Heroes stood behind the Weaver, from places no one had ever seen. The Weaver never carried a spear, only guided them: where to stand, when to strike. The priests say that's why they never fell.",
      "choices": [],
      "emotion": "serious"
     },
