@@ -263,7 +263,13 @@
     "Weaver. You do know how to make an entrance.",
     "Shall we dance, or shall we duel? Either way, I lead.",
     "A gentleman never tells. I, however, occasionally hint.",
-    "Violet suits the moon. And, if I may say, you."
+    "Violet suits the moon. It suits me better, but I'd never say so in front of her."
+   ],
+   "greetings": [
+    "Good morning, Weaver. Don't look at me yet. ...There. Now you may.",
+    "Good afternoon! Who are we charming today? Nobody? How restful.",
+    "Good evening. The light's excellent. It'd be a pity to waste it on being sensible.",
+    "Still awake? Good. The best conversations start when everybody respectable's gone to bed."
    ],
    "outfit": "#2a1838",
    "outfit2": "#6a2fa8",
@@ -304,6 +310,12 @@
     "My crown keeps slipping. I think it knows I'd rather not wear it.",
     "The sea sends her regards. She told me this morning.",
     "A prince should listen more than he speaks. I am practising."
+   ],
+   "greetings": [
+    "Good morning, Weaver. The canal's cold and very honest. I recommend it.",
+    "Good afternoon. I've just been told that I'm in the way of the washing. Nobody's ever told me that before. It was marvellous.",
+    "Good evening. Will you eat? Somewhere with too few stools, if possible.",
+    "Still awake? So am I. I like to hear the water being quiet."
    ],
    "outfit": "#f2f4fa",
    "outfit2": "#2a6ab8",
@@ -8216,23 +8228,26 @@
    "id": "caelum_ep1",
    "owner": "caelum",
    "episode": 0,
-   "title": "The Masquerade",
-   "background": "night",
+   "title": "The Mask-Seller",
+   "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Lanterns, music, masks. Caelum appears at your elbow with two glasses."
+     "text": "The mask-seller's stall, at dusk. Caelum tries on a jaguar. Then a parrot. Then, for some time, nothing at all.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "A masquerade in a ruined ballroom. Delightfully dramatic, isn't it?"
+     "text": "Where I come from, we held whole balls for this. A thousand people, every one of them pretending to be somebody else. We thought we were terribly mysterious.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "Every guest here wants something. I am curious what you want, Weaver."
+     "text": "Everyone knew exactly who everyone was. It's all in the walk. Go on, Weaver. Pick one.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -8240,24 +8255,26 @@
      "text": "",
      "choices": [
       {
-       "text": "To dance.",
-       "reply": "Then you shall. Hand on my shoulder. Follow my lead. ...Well done."
+       "text": "The jaguar.",
+       "reply": "Bold! They'll all look at the teeth, and nobody'll look at you. I approve."
       },
       {
-       "text": "To know what you want.",
-       "reply": "Ah. Clever. Tonight, I want nothing more than your company. Tomorrow, we shall see."
+       "text": "None of them.",
+       "reply": "None? ...Well. That's either very brave or very dull. I'm going to say brave."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The music swells. For a moment the ruins feel like a palace."
+     "text": "He hangs the last mask back on its peg and smooths down its feathers, as if it might mind.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "You dance better than you think. Remember that."
+     "text": "I only ever buy the ones that look surprised. It's the one face I never learned to do.",
+     "choices": []
     }
    ]
   },
@@ -8314,23 +8331,26 @@
    "id": "caelum_ep3",
    "owner": "caelum",
    "episode": 2,
-   "title": "Moonlit Waltz",
-   "background": "dusk",
+   "title": "One, Two, Three",
+   "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On a balcony under a violet moon, Caelum offers his paw with a bow."
+     "text": "On the palace balcony, under a violet moon, Caelum is counting under his breath and dancing with nobody.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "I have danced with nobles, spies, and one rather confused duke."
+     "text": "It goes one, two, three. Everybody watches the one. The trick's in the two. Nobody ever looks at the two.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "I have never asked anyone to dance a second time. Until now."
+     "text": "I have danced with nobles, spies, and one rather confused duke. I remember every step, and hardly a word that any of them said.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -8338,24 +8358,26 @@
      "text": "",
      "choices": [
       {
-       "text": "I'd love to.",
-       "reply": "Then let the moon be jealous. One, two, three..."
+       "text": "Teach me the two.",
+       "reply": "It's where you shift your weight and hope that nobody notices. ...It's also most of my career."
       },
       {
-       "text": "Why me?",
-       "reply": "Because you see the man behind the bow. That is rarer than any jewel."
+       "text": "What did the duke say?",
+       "reply": "'Help.' I'm almost certain that it was 'help'."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You waltz slowly as the moon rises, and he does not let go when the music ends."
+     "text": "You stamp it out side by side on the stone, until a guard calls up to ask if everything's all right.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "Whatever comes, Weaver, this dance is ours."
+     "text": "Perfectly all right! We're being dreadful! ...Do you know, I've never said that to a guard before and had it be true.",
+     "choices": []
     }
    ]
   },
@@ -8412,18 +8434,18 @@
    "id": "aurelian_ep2",
    "owner": "aurelian",
    "episode": 1,
-   "title": "Tea for Two",
+   "title": "Chocolate at Dawn",
    "background": "dawn",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aurelian has laid out a tea set on a rock, with great ceremony and a little sand."
+     "text": "Aurelian has laid out breakfast on a rock, with great ceremony and a little sand."
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "Royal custom demands tea at dawn. I have no servants, so I have learned to pour it myself."
+     "text": "Royal custom demands chocolate at dawn. I have no servants, so I have learned to froth it myself."
     },
     {
      "kind": "Say",
@@ -8448,7 +8470,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You drink terrible tea together and watch the waves come in."
+     "text": "You drink terrible chocolate together and watch the waves come in."
     },
     {
      "kind": "Say",
@@ -8461,7 +8483,7 @@
    "id": "aurelian_ep3",
    "owner": "aurelian",
    "episode": 2,
-   "title": "A Shared Crown",
+   "title": "A Heavy Thing",
    "background": "dusk",
    "lines": [
     {
@@ -8486,23 +8508,23 @@
      "choices": [
       {
        "text": "I can't take your crown.",
-       "reply": "Not take. Share. I would like to rule nothing at all, beside someone who makes me better."
+       "reply": "Not take it. Only hold it a moment. It's easier to think when it isn't on my head."
       },
       {
        "text": "You'll be a good king.",
-       "reply": "Only if you are there to remind me why. Will you?"
+       "reply": "Only if somebody tells me when I'm wrong. Will you see to that?"
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He sets the crown gently between you both on the stone."
+     "text": "He sets the crown down on the stone."
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "Let it rest there for now. Halfway is a fine place to start."
+     "text": "Let it rest there for now. It's come a long way."
     }
    ]
   },
@@ -8516,7 +8538,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You find Vesper on the highest broken rooftop, watching the camp below."
+     "text": "You find Vesper on the highest rooftop, watching the city below."
     },
     {
      "kind": "Say",
@@ -8575,7 +8597,7 @@
     {
      "kind": "Say",
      "speaker": "vesper",
-     "text": "I got it the night I left the Eclipse Guild. They don't like people leaving."
+     "text": "I got it the night I left the House. I was fourteen. They don't like people leaving."
     },
     {
      "kind": "Choice",
@@ -8588,7 +8610,7 @@
       },
       {
        "text": "Are they still after you?",
-       "reply": "Probably. Let them come. I've got something worth defending now."
+       "reply": "They're on the other side of the world. I still check. ...Less than I did."
       }
      ]
     },
@@ -8600,7 +8622,7 @@
     {
      "kind": "Say",
      "speaker": "vesper",
-     "text": "Keep it. If anyone from the guild comes, you'll want it. And so you know I trust you."
+     "text": "Hold it a while. Nobody else ever has. That's all. Don't make a speech."
     }
    ]
   },
@@ -8637,19 +8659,19 @@
       },
       {
        "text": "I'm proud of you.",
-       "reply": "Tch. Don't say things like that. ...Say it again later."
+       "reply": "Tch. Don't say things like that. ...Not with people about."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He steps closer, letting his shadow fall over you both."
+     "text": "He stands there a while longer. His shadow stretches out long beside yours."
     },
     {
      "kind": "Say",
      "speaker": "vesper",
-     "text": "I don't need the dark anymore, Weaver. I've got you to stand next to."
+     "text": "I always thought it was the dark that kept me safe. ...It was just dark."
     }
    ]
   },
@@ -11610,6 +11632,168 @@
      "kind": "Say",
      "speaker": "kusi",
      "text": "See? Every knot is a message. And every message gets there, if somebody runs it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ari_ep1",
+   "owner": "ari",
+   "episode": 0,
+   "title": "Enough for Nine",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ari is loading his canoe at first light. He's packed enough food for nine. There are two of you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Captain's rule! You never set out with just enough. Just enough is for people who don't expect company.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Somewhere out there, somebody's forgotten his breakfast. We'll find him. We always do.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "What if we don't?",
+       "reply": "Then I eat it. I've thought of everything!"
+      },
+      {
+       "text": "You just like feeding people.",
+       "reply": "...Sh. I'm supposed to be frightening."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By the middle of the morning you've fed two fishermen, a boatful of cousins and a very suspicious heron.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "You see? It was never too much. We just hadn't met them yet.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ari_ep2",
+   "owner": "ari",
+   "episode": 1,
+   "title": "The Caiman",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ari is telling the caiman story again. Every time he tells it, the caiman gets longer.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "...and he'd a mouth like a cave, and he looked at me, and I looked at him, and I said, \"Not today, my friend!\"",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "And I took him by the jaw with my bare hands, and I held on till the moon came up!",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "What really happened?",
+       "reply": "...He'd a fishing line round his teeth. I was getting it off. He was very upset. So was I."
+      },
+      {
+       "text": "Who won?",
+       "reply": "He swam away, and I kept my fingers. We both won! Best kind of fight there is."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The children have been carried off to bed. He pokes the fire with the end of his oar.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Everybody likes the wrestling. But between us, little Weaver? The hard part was holding still.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ari_ep3",
+   "owner": "ari",
+   "episode": 2,
+   "title": "Verse Thirty",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night on the water. Ari has been singing for most of it. He's reached verse twenty-nine.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "That was the one about my mother's fish stew. People cry at that one. They've usually tasted it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "And now, verse thirty! ...Ah. Verse thirty's the empty one. It's for whoever's in the boat.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "What goes in it?",
+       "reply": "Whatever you did today that was worth singing. Go on. There's always something."
+      },
+      {
+       "text": "Sing mine, then.",
+       "reply": "Small paddler. Big heart. Splashes the captain. ...Ha! It nearly rhymes!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hums it over and over, low and deep, until it fits.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "There. It's in now. You can't take a verse out, you know. The whole song falls over.",
      "choices": []
     }
    ]
@@ -29157,7 +29341,7 @@
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "The thread! Master Yupanqui said! The ones the Weaver frees stay tied to...",
+     "text": "The thread! Master Yupanqui said! The ones the Weaver ties stay tied to...",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",

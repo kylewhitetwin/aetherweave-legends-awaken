@@ -151,16 +151,12 @@ namespace Aetherweave
                         LookAt("Look at the paper and frames", hs.TransformPoint(new Vector3(tx - 0.2f, 0f, d - t - 2.2f)), "Stacks of bark paper and bundles of thin reed frames. There's glue on everything, the bench included.");
                     }
                     break;
-                case "vesper":   // candles, a writing desk of letters, dark drapes
+                case "vesper":   // little clay jars of resin and pitch for mending, coils of cord, dark drapes
                     LBlock("Drape", Lit(CityTex.Cloth(), C(70, 40, 90)), hs, -hw + t + 0.02f, -hw + t + 0.06f, 0.6f, h - 0.35f, 2.9f, d - t - 2.4f, 1f);
                     for (int k = 0; k < 3; k++)
-                        Round("Candle", Lit(null, C(236, 224, 196)), hs, hs.TransformPoint(new Vector3(tx - 0.35f + k * 0.3f, 0.8f, d - t - 0.8f)), 0.04f, 0.22f + k * 0.06f, 8, 1f, false);
+                        Round("ResinJar", Lit(CityTex.Plaster(), C(150, 96, 66)), hs, hs.TransformPoint(new Vector3(tx - 0.35f + k * 0.3f, 0.8f, d - t - 0.8f)), 0.07f, 0.12f + k * 0.03f, 8, 1f, false);
                     for (int k = 0; k < 4; k++)
-                    {
-                        var lt = Piece("Letter", Meshes.FlatQuad(0.3f, 0.22f), Lit(CityTex.Plaster(), C(240, 230, 205)), hs);
-                        lt.transform.localPosition = new Vector3(tx - 0.3f + k * 0.18f, 0.81f + k * 0.004f, d - t - 1.3f + (k % 2) * 0.1f);
-                        lt.transform.localRotation = Quaternion.Euler(0, k * 17f, 0);
-                    }
+                        Round("CordCoil", Lit(null, C(176, 150, 104)), hs, hs.TransformPoint(new Vector3(tx - 0.35f + k * 0.22f, 0.8f, d - t - 1.3f + (k % 2) * 0.1f)), 0.08f, 0.04f, 10, 1f, false);
                     break;
                 default:   // kael: a weapon rack, a whetstone, a practice post
                     LBlock("Rack", mWood, hs, -hw + t, -hw + t + 0.3f, 0f, 1.9f, 0.9f, 2.7f, 1f, true);

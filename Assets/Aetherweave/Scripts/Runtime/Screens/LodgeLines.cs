@@ -185,7 +185,7 @@ namespace Aetherweave
             { "bartholomew", new[] { "Steady. Watch the ball, not my face.", "Good. That was a true hit.", "A fair match. Thank you for it.", "Well struck. I yield the court." } },
             { "elden", new[] { "Ha! Angles, Weaver. It's all angles.", "Oh dear. My hip is older than my theory.", "Victory! I shall write it down. Twice.", "Excellent. I've learned a great deal, mostly about losing." } },
             { "caelum", new[] { "Like a waltz. One, two, and point.", "Lovely footwork. I'm almost jealous.", "And the crowd adores me. As they should.", "Beaten with style. I'll allow it." } },
-            { "aurelian", new[] { "Too slow, Weaver.", "Hm. Lucky.", "Of course I won. Don't tell Durgan it was easy.", "...Again. We go again." } },
+            { "aurelian", new[] { "I won? Are you certain? How extraordinary.", "Oh, well played!", "I won again. Please don't tell Durgan. He'll want a rematch in the water.", "...Again? Please? I was so nearly good." } },
             { "vesper", new[] { "You weren't watching. I was.", "Huh. Didn't see that coming.", "Quiet win. My favourite kind.", "You're better than you look. Good." } },
             { "kael", new[] { "Too wide. Keep your hips square.", "Bien. That's how it's done.", "Good match. Supper's at ten, if you want a rematch first.", "Well played. I'll practise. You'll regret it." } },
             { "rowan", new[] { "Oh! It went where I wanted. That never happens.", "Nicely done. The ball likes you.", "I won? Tochin will never believe it.", "That was fun. Can we just keep playing?" } },
@@ -255,7 +255,7 @@ namespace Aetherweave
         {
             L(Emotion.Neutral, "At court, every dance was a little war. Here, it's only a dance. I'd forgotten how lovely that is."),
             L(Emotion.Happy, "Have you heard? No? Oh, sit down, you'll want to be sitting for this."),
-            L(Emotion.Happy, "Lumen plays a beat too fast when he's happy. I've learned to dance a beat too fast."),
+            L(Emotion.Happy, "The flute-player next door goes a beat too fast when he's happy. I've learned to dance a beat too fast."),
         };
 
         // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
@@ -283,9 +283,9 @@ namespace Aetherweave
             { "ollin", new[] { L(Emotion.Embarrassed, "I brought spare towels. In case the bathhouse ran out. It didn't."), L(Emotion.Happy, "Five more minutes. Then I'll fold these.") } },
             { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Tochin asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
             { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },
-            { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the door."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
+            { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the doorway."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
             { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },
-            { "vesper", new[] { L(Emotion.Neutral, "I check the doors here too. Old habit. They're very good doors."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
+            { "vesper", new[] { L(Emotion.Neutral, "I check the doorways here too. Old habit. They're very good doorways. No doors in them."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
             { "kael", new[] { L(Emotion.Neutral, "Hot bath, cold water after. In Seville we'd call that a good afternoon."), L(Emotion.Serious, "Quiet, please. I'm practising doing nothing.") } },
             { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean tally book. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
@@ -494,11 +494,11 @@ namespace Aetherweave
 
             // ---------- the palace ----------
             { "aurelian", new[] {
-                new[] { L(Emotion.Neutral, "From here you can see every canal. My kingdom was water too, once."), L(Emotion.Serious, "A crown is heavy. A city that trusts you is heavier.") },
+                new[] { L(Emotion.Neutral, "From here you can see every canal. My father's palace had a canal as well. Nobody was allowed to put his feet in it."), L(Emotion.Serious, "A crown is heavy. A city that trusts you is heavier.") },
                 new[] { L(Emotion.Sad, "Empty thrones are honest. They don't pretend to be anything."), L(Emotion.Sad, "Sit with me a moment, Weaver. Princes get lonely too.") } } },
             { "caelum", new[] {
                 new[] { L(Emotion.Happy, "Three diplomats, two dancers and one very confused guard. Good morning so far."), L(Emotion.Happy, "Smile, Weaver. The court notices who smiles.") },
-                new[] { L(Emotion.Happy, "Moonlight flatters everyone. Even you. Especially you."), L(Emotion.Happy, "Shall we pretend we're plotting something? It keeps the guards alert.") } } },
+                new[] { L(Emotion.Happy, "Moonlight flatters everyone. It's the only courtier I ever trusted."), L(Emotion.Happy, "Shall we pretend we're plotting something? It keeps the guards alert.") } } },
             { "lucien", new[] {
                 new[] { L(Emotion.Happy, "Good day! *bows* And good day to you as well, sir dove."), L(Emotion.Serious, "A knight greets everyone who passes. Even the ones who don't greet back.") },
                 new[] { L(Emotion.Serious, "The White Rose keeps the gate till dawn. You may rest easy."), L(Emotion.Confused, "I've bowed to the moon twice now. It hasn't bowed back. Rude.") } } },

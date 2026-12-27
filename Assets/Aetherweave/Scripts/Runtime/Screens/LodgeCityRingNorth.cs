@@ -314,7 +314,7 @@ namespace Aetherweave
             LookAt("Look at the hat", sd.P(19.4f, -76f), "An upturned hat holding three beans, a button and a note that says ENCORE.");
             LookAt("Look at the dance floor", sd.P(18.4f, -68.4f, 0.15f), "Polished stone, worn into a faint circle by the same steps, again and again.");
             LookAt("Look at the ribbons", sd.P(20.8f, -64.5f, 0.15f), "Ribbons of every colour on the canopy posts. They lift and turn whenever someone dances past.");
-            LookAt("Look at the mirror", sd.P(14.4f, -66f, 0.15f), "A long mirror in a gilt frame, the only gilt thing he kept. It is spotless.");
+            LookAt("Look at the mirror", sd.P(14.4f, -66f, 0.15f), "A tall mirror of polished obsidian. It is spotless. He says it makes everybody look mysterious.");
         }
 
         float stageNoteTimer;

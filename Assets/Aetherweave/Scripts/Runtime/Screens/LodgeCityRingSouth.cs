@@ -184,20 +184,20 @@ namespace Aetherweave
             RBarrier(sd, 8f, 8.9f, l1, l1 + 0.3f, -0.5f, 1.1f);
             RBarrier(sd, 8f, 8.9f, l0 - 0.3f, l0, -0.5f, 1.1f);
             RBarrier(sd, 7.7f, 8f, l0 + 2f, l1, -0.5f, 0f);   // the quay's face above the ledge (you climb up only by the steps)
-            // his things: a rolled bedroll, a lantern turned low, keys on a string, a lock in pieces on a cloth, a tin cup
+            // his things: a rolled bedroll, a lantern turned low, cords on a string, his mending tools on a cloth, a tin cup
             float y = -0.5f, mv = (a0 + a1) * 0.5f;
             RBlock(sd, "Bedroll", Lit(CityTex.Cloth(), C(70, 70, 80)), st, 8.05f, 8.45f, y, y + 0.28f, mv - 2.2f, mv - 1.0f, 1f, false);
             Torch(s, sd.P(8.25f, mv + 1.6f, y + 0.35f), 3f, 0.25f, y);
-            var keys = Piece("Keys", Meshes.Rock(0.09f, 2800, 0.3f), Lit(null, C(190, 170, 110)), st); keys.transform.position = sd.P(8.1f, mv + 0.4f, 1.1f);
-            RBlock(sd, "LockCloth", Lit(CityTex.Cloth(), C(200, 196, 186)), st, 8.3f, 8.8f, y, y + 0.02f, mv - 0.6f, mv + 0.2f, 1f, false);
-            for (int k = 0; k < 5; k++) { var part = Piece("LockPart", Meshes.Rock(0.04f, 2810 + k, 0.2f), Lit(null, C(150, 140, 120)), st); part.transform.position = sd.P(8.45f + (k % 2) * 0.15f, mv - 0.5f + k * 0.15f, y + 0.05f); }
+            var keys = Piece("Cords", Meshes.Rock(0.09f, 2800, 0.3f), Lit(null, C(190, 170, 110)), st); keys.transform.position = sd.P(8.1f, mv + 0.4f, 1.1f);
+            RBlock(sd, "ToolCloth", Lit(CityTex.Cloth(), C(200, 196, 186)), st, 8.3f, 8.8f, y, y + 0.02f, mv - 0.6f, mv + 0.2f, 1f, false);
+            for (int k = 0; k < 5; k++) { var part = Piece("Tool", Meshes.Rock(0.04f, 2810 + k, 0.2f), Lit(null, C(150, 140, 120)), st); part.transform.position = sd.P(8.45f + (k % 2) * 0.15f, mv - 0.5f + k * 0.15f, y + 0.05f); }
             Round("TinCup", Lit(null, C(150, 150, 155)), st, sd.P(8.7f, mv + 0.9f, y), 0.05f, 0.1f, 8, 1f, false);
             var r = sd.R(8f, 8.9f, l0, l1);
             NameRoom("Vesper's Nook", r.xMin, r.xMax, r.yMin, r.yMax, -1.5f, 2f);
             // approved 20 Dec ("Hildergrant and Vesper: personal areas")
             LookAt("Look at the bedroll", sd.P(8.45f, mv - 2.6f, y), "A thin bedroll, tightly rolled, ready to go at a moment's notice. It has never needed to.");
-            LookAt("Look at the keys", sd.P(8.45f, mv + 0.6f, y), "Dozens of keys on a string, each one tagged with a tiny scratched symbol only he can read.");
-            LookAt("Look at the lock", sd.P(8.45f, mv - 1.2f, y), "A lock in pieces on a clean cloth, every part laid out in order. Someone's front door, by the look of it.");
+            LookAt("Look at the cords", sd.P(8.45f, mv + 0.6f, y), "Lengths of cord, each one tied in a different knot: one for roofs, one for screens, one for canoes.");
+            LookAt("Look at the tools", sd.P(8.45f, mv - 1.2f, y), "A bent pin, an awl, a bone needle and a ball of thatching twine, laid out in order on a clean cloth.");
             LookAt("Look at the arch", sd.P(6.5f, a0 - 1.5f), "A tall stone arch over the canal. Underneath, the light goes soft and green, and the city sounds far away.");
         }
 

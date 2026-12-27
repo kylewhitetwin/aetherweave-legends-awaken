@@ -128,6 +128,15 @@ namespace Aetherweave
             new Outing { id = "corin_final2", name = "The Other Tally", place = "Huo's Clinic", bondNeeded = 5, dawnOnly = true, you = new Vector3(-18.4f, 0f, -155.6f + SouthCut), youFace = 90f, him = new Vector3(-16.6f, 0f, -155.6f + SouthCut), hisFace = 270f },
             new Outing { id = "kesh_final1", name = "Prices and All", place = "The East Ring Market", bondNeeded = 5, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
             new Outing { id = "kesh_final2", name = "Prices and All", place = "The East Ring Market", bondNeeded = 5, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
+            new Outing { id = "vesper_final1", name = "The One Who Waved", place = "The Great Ball Court", bondNeeded = 5, dayOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            new Outing { id = "vesper_final2", name = "The One Who Waved", place = "The Great Ball Court", bondNeeded = 5, dayOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            new Outing { id = "ari_final1", name = "Three Summers Late", place = "The Racing Reach", bondNeeded = 5, dayOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },
+            new Outing { id = "ari_final2", name = "Three Summers Late", place = "The Racing Reach", bondNeeded = 5, dayOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },
+            new Outing { id = "aurelian_final1", name = "A Great Many Times", place = "Aurelian's Water Steps", bondNeeded = 5, duskOnly = true, you = new Vector3(174.8f - EastCut, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f - EastCut, 0f, 66.1f), hisFace = 270f },
+            new Outing { id = "aurelian_final2", name = "A Great Many Times", place = "Aurelian's Water Steps", bondNeeded = 5, duskOnly = true, you = new Vector3(174.8f - EastCut, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f - EastCut, 0f, 66.1f), hisFace = 270f },
+            new Outing { id = "caelum_final1", name = "The Honest One", place = "The Festival Steps", bondNeeded = 5, nightOnly = true, you = new Vector3(-1.1f, 0f, -43.6f), youFace = 90f, him = new Vector3(1.1f, 0f, -43.6f), hisFace = 270f },
+            new Outing { id = "caelum_final2", name = "The Honest One", place = "The Festival Steps", bondNeeded = 5, nightOnly = true, you = new Vector3(-1.1f, 0f, -43.6f), youFace = 90f, him = new Vector3(1.1f, 0f, -43.6f), hisFace = 270f },
+            new Outing { id = "aurelian_crown", name = "After the coronation", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -267,6 +276,15 @@ namespace Aetherweave
                 case "corin_final2": return !(SceneSeen("corin", "room") && SceneChoice("corin", "room") == 2);
                 case "kesh_final1": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 1);
                 case "kesh_final2": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 2);
+                // owner, 26 Dec: the final scenes of Vesper, Ari, Aurelian and Caelum open after your room; each follows your answer there
+                case "vesper_final1": return !(SceneSeen("vesper", "room") && SceneChoice("vesper", "room") == 1);
+                case "vesper_final2": return !(SceneSeen("vesper", "room") && SceneChoice("vesper", "room") == 2);
+                case "ari_final1": return !(SceneSeen("ari", "room") && SceneChoice("ari", "room") == 1);
+                case "ari_final2": return !(SceneSeen("ari", "room") && SceneChoice("ari", "room") == 2);
+                case "aurelian_final1": return !(SceneSeen("aurelian", "room") && SceneChoice("aurelian", "room") == 1);
+                case "aurelian_final2": return !(SceneSeen("aurelian", "room") && SceneChoice("aurelian", "room") == 2);
+                case "caelum_final1": return !(SceneSeen("caelum", "room") && SceneChoice("caelum", "room") == 1);
+                case "caelum_final2": return !(SceneSeen("caelum", "room") && SceneChoice("caelum", "room") == 2);
                 case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
                 case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
                 case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);
