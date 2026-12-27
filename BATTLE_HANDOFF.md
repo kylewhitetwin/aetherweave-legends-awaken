@@ -18,7 +18,7 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 **Not seen yet:** a win with rewards, the 1-1 lesson, a boss, towers, the Depths, events and trials on the stage, the eight new rules in action, the flat 2D battle after its fix, and anything on a phone.
 
 ## Left to do
-1. **Stage fixes, seen in the 2-4 test:** with one enemy in front and one behind, the back one stands on top of the front one and their health bars overlap (`BattleStageLayout`, `LayRow`, `StageHud` enemy bars).
+1. **Overlapping enemies: fixed in code 27 Dec, not yet seen in Unity.** `StageSpacing` (`BattleStageSpacing.cs`) slides enemies toward the heroes when figures or bars would cover each other; `SeparateBars` in the HUD does the same for bars mid-move. It starts from the Battle Stage Layout asset, which Kyle tunes by hand on his PC: **compare the PC's `BattleStageLayout.asset` before using or writing it.** Look at 2-4 (both waves) and a three-in-front wave such as 2-6.
 2. **A stage per region.** Every fight is in the courtyard (`CourtyardStage.Build`). Kyle was offered jungle, lake, mountains, ruins and city; show him a plan first.
 3. **Trial fighters (plan step 5).** Optional in most fights, required in a few big story ones. **Show Kyle the required list before building.** Use the stronger of your own hero and the loan; that also fixes the duels 11-23 and 11-28.
 4. **Campaign fit (step 6).** 141 of 146 on goal. 4-3 and 10-2 are a little hard; 1-1, 1-2 and 1-4 are gentle on purpose. Refit after trial fighters.

@@ -47,6 +47,12 @@ namespace Aetherweave
         [Tooltip("Moves the whole hero side further away (positive) or nearer (negative).")]
         [Range(-6f, 6f)] public float heroDepth = 0f;
 
+        [Header("Keeping enemies apart")]
+        [Tooltip("Slides enemies toward the heroes when their figures or health bars would cover each other. Off = they stand exactly where the rows above put them.")]
+        public bool spreadEnemies = true;
+        [Tooltip("How much of a figure another enemy may cover (0.15 = 15%).")]
+        [Range(0f, 0.6f)] public float enemyOverlap = 0.15f;
+
         [Header("Boss")]
         [Tooltip("How far a boss stands from the middle of the field.")]
         [Range(0f, 12f)] public float bossX = 4.9f;

@@ -121,6 +121,8 @@ namespace Aetherweave
             public RectTransform dots;
             public string dotKey = "";
             public CanvasGroup group;
+            public Vector2 at;      // under his feet, this frame
+            public float drop;      // pushed down this far to clear another bar
         }
 
         class Cmd
@@ -971,12 +973,14 @@ namespace Aetherweave
                 }
                 if (b.rt.gameObject.activeSelf != show) b.rt.gameObject.SetActive(show);
                 if (!show) continue;
-                b.rt.anchoredPosition = local + new Vector2(0, -14);
+                b.at = local + new Vector2(0, -14);
                 float max = Mathf.Max(1f, u.maxHp);
                 SetBar(b.fill, u.hp / max);
                 SetBar(b.shield, u.shield / max);
                 UpdateDots(u, b.dots, ref b.dotKey, 15f);
             }
+
+            SeparateBars(udt);
 
             // the boss's long bar
             if (bossUnit != null && bossBar.gameObject.activeSelf)
@@ -1002,6 +1006,32 @@ namespace Aetherweave
                 if (descLeft <= 0) descPanel.gameObject.SetActive(false);
             }
         }
+
+        /// <summary>No enemy bar covers another (27 Dec): the layout keeps them clear at rest, and when a leap or a camera
+        /// shot brings two together the lower one slides down below the other, and back up afterwards.</summary>
+        void SeparateBars(float udt)
+        {
+            barOrder.Clear();
+            foreach (var b in bars) if (b.rt.gameObject.activeSelf) barOrder.Add(b);
+            barOrder.Sort(HigherBarFirst);
+            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 6f) * BottomScale;
+            for (int i = 0; i < barOrder.Count; i++)
+            {
+                var b = barOrder[i];
+                float y = b.at.y;
+                for (int j = 0; j < i; j++)
+                {
+                    var o = barOrder[j];
+                    float oy = o.at.y - o.drop;
+                    if (Mathf.Abs(o.at.x - b.at.x) < wide && y > oy - tall && y < oy + tall) y = oy - tall;
+                }
+                b.drop = Mathf.MoveTowards(b.drop, b.at.y - y, 600f * udt);
+                b.rt.anchoredPosition = b.at + new Vector2(0, -b.drop);
+            }
+        }
+
+        readonly List<EnemyBar> barOrder = new List<EnemyBar>();
+        static int HigherBarFirst(EnemyBar a, EnemyBar b) { return b.at.y.CompareTo(a.at.y); }
 
         // ================================================================== hit testing
 

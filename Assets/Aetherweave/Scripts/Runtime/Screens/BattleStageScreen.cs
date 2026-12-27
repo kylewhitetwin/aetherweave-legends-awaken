@@ -327,6 +327,55 @@ namespace Aetherweave
             var lay = BattleStageLayout.Current;   // Aetherweave > Labs > Battle Stage Layout (23 Dec)
             LayRow(front, sign, lay.frontRow, 0f, side);
             LayRow(back, sign, lay.backRow, lay.backRowDepth, side);
+            if (!heroes && lay.spreadEnemies) SpreadEnemies(lay.enemyOverlap);
+        }
+
+        /// <summary>Slides enemies whose figures or bars would cover each other apart (27 Dec; see StageSpacing). The layout's
+        /// own spots are the starting point, so moving a slider still moves them.</summary>
+        void SpreadEnemies(float overlap)
+        {
+            var foes = figs.FindAll(f => !f.u.isHero);
+            if (foes.Count < 2) return;
+            var rect = root != null ? root.rect : new Rect(0f, 0f, 1920f, 1080f);
+            bool sized = rect.width > 100f && rect.height > 100f;
+            var v = new StageSpacing.View
+            {
+                target = Target, pitch = pitch, yaw = yaw, fov = fov, dist = dist,
+                width = sized ? rect.width : 1920f, height = sized ? rect.height : 1080f,
+                hudScale = hud != null && hud.BottomScale > 0.1f ? hud.BottomScale : BattleStageLayout.Current.hudScale,
+            };
+            // room for a leap between the sides: no nearer than 4 units to the closest hero
+            float leftmost = -1f;
+            bool any = false;
+            foreach (var f in figs) if (f.u.isHero) { float l = StageSpacing.Lateral(v, f.home) + 4f; if (!any || l > leftmost) leftmost = l; any = true; }
+            var bodies = new List<StageSpacing.Body>();
+            foreach (var f in foes) bodies.Add(BodyOf(f));
+            StageSpacing.Spread(v, bodies, overlap, leftmost);
+            for (int i = 0; i < foes.Count; i++)
+            {
+                var f = foes[i];
+                f.home = f.pos = bodies[i].pos;
+                f.t.position = f.home;
+                if (f.shadow != null) f.shadow.position = f.home + new Vector3(0f, 0.03f, 0f);
+                if (f.ring != null) f.ring.position = f.home + new Vector3(0f, 0.04f, 0f);
+            }
+        }
+
+        /// <summary>How far his drawn figure reaches round his feet, from the idle picture's own measurements.</summary>
+        static StageSpacing.Body BodyOf(Fig f)
+        {
+            float h = (f.flat && !f.u.isHero ? EnemyH : ChibiH) * f.scale;
+            var b = new StageSpacing.Body { pos = f.home, left = -h * 0.48f, right = h * 0.48f, bottom = 0f, top = h, bar = !f.u.isBoss };
+            SpritePoseJson p;
+            if (f.actor != null && f.actor.set.poses.TryGetValue("idle", out p) && p.bbox != null && p.bbox.Length >= 4 && p.anchor != null && p.anchor.Length >= 2)
+            {
+                float k = ChibiH * f.scale / f.actor.set.HeightPx;
+                float l = (p.bbox[0] - p.anchor[0]) * k, r = (p.bbox[2] - p.anchor[0]) * k;
+                b.left = f.mirror ? -r : l; b.right = f.mirror ? -l : r;
+                b.bottom = (p.anchor[1] - p.bbox[3]) * k; b.top = (p.anchor[1] - p.bbox[1]) * k;
+            }
+            b.bottom += f.hover; b.top += f.hover;
+            return b;
         }
 
         static Vector3 Centre { get { return BattleStageLayout.Current.centre; } }
