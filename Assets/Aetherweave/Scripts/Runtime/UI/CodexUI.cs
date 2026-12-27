@@ -43,18 +43,24 @@ namespace Aetherweave
             if (tab == Tab.Missions && !MissionsOpen) tab = WeaversPath.Available ? Tab.Path : Tab.Login;
             last = (int)tab;
 
-            var m = GameRoot.I.Modal(1500);
+            var m = GameRoot.I.Modal(1600);
             GameRoot.ModalTitle(m, "Codex");
-            var x = UI.Button(m, "X", Close, BtnStyle.Dark, 30);
+            var x = UI.Button(m, "X", Close, BtnStyle.Dark, 36);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -24), new Vector2(104, 104));
 
             // the tabs
-            var tabs = Widgets.Row(m, 70, 12);
+            var tabs = Widgets.Row(m, 100, 12);
             TabButton(tabs, "Missions", Tab.Missions, tab, MissionsDot, !MissionsOpen);
             TabButton(tabs, "Weekly", Tab.Weekly, tab, WeeklyDot, !MissionsOpen);
             TabButton(tabs, "Login", Tab.Login, tab, false, false);
             if (WeaversPath.Available) TabButton(tabs, "Weaver's Path", Tab.Path, tab, PathDot, false);
+
+            if (tab == Tab.Path)
+            {
+                var gap = UI.Node("Gap", tabs); UI.Size(gap, -1, -1, 1);
+                WeaversPathUI.Buttons(tabs, () => Show(Tab.Path));
+            }
 
             // owner, 23 Dec ("make the codex pages all fit well in one menu"): every tab shows in the same fixed-height page,
             // scrolling with a bar when it holds more, so the window keeps one size whichever tab is open
@@ -74,15 +80,12 @@ namespace Aetherweave
                     HomeScreen.LoginBody(page, Game.Save.loginDay, false);
                     break;
                 default:
-                    WeaversPathUI.Body(page, () => Show(Tab.Path), false);   // its Claim all and Close sit under the page
+                    WeaversPathUI.Body(page, () => Show(Tab.Path), false);   // its Claim all sits beside the tabs
                     break;
             }
-            var br = GameRoot.ButtonRow(m);
-            if (tab == Tab.Path) WeaversPathUI.Buttons(br, () => Show(Tab.Path));
-            UI.Size(UI.Button(br, "Close", Close, BtnStyle.Dark, 24), 200, 60);
         }
 
-        const float PageH = 640f;
+        const float PageH = 730f;   // the X closes it, so the page has the rest of a phone's height (Kyle, 27 Dec)
 
         static void Close() { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }   // the banner's gems catch up
 
@@ -101,8 +104,8 @@ namespace Aetherweave
                 AudioManager.I.Sfx("blip");
                 GameRoot.I.CloseModal();
                 Show(t);
-            }, t == current ? BtnStyle.Gold : BtnStyle.Dark, 26);
-            UI.Size(b, t == Tab.Path ? 300 : 240, 64);
+            }, t == current ? BtnStyle.Gold : BtnStyle.Dark, 30);
+            UI.Size(b, t == Tab.Path ? 330 : 250, 100);
             if (locked) Unlocks.Badge(b, Feature.Events, 26);
             if (dot) Relic.GemDot(b.transform);
         }

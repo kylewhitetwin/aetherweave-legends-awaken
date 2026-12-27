@@ -121,12 +121,12 @@ namespace Aetherweave
             var v = views[at + dir];
             var side = new Vector2(dir < 0 ? 0f : 1f, 0.55f);
             var holder = UI.Node("Arrow", root);
-            UI.Place(holder, side, side, new Vector2(dir < 0 ? 18 : -18, 0), new Vector2(150, 150));
-            var b = UI.Button(holder, dir < 0 ? "‹" : "›", () => Look(at + dir), BtnStyle.Dark, 44);
-            UI.Place((RectTransform)b.transform, new Vector2(side.x, 1), new Vector2(side.x, 1), Vector2.zero, new Vector2(88, 88));
-            var name = UI.Text(holder, HearthPlaces.ViewName(Hearth.Act2, v), 22, UI.Parchment, dir < 0 ? TextAnchor.UpperLeft : TextAnchor.UpperRight, false, FontStyle.Bold);
+            UI.Place(holder, side, side, new Vector2(dir < 0 ? 18 : -18, 0), new Vector2(170, 170));
+            var b = UI.Button(holder, dir < 0 ? "‹" : "›", () => Look(at + dir), BtnStyle.Dark, 50);
+            UI.Place((RectTransform)b.transform, new Vector2(side.x, 1), new Vector2(side.x, 1), Vector2.zero, new Vector2(112, 112));
+            var name = UI.Text(holder, HearthPlaces.ViewName(Hearth.Act2, v), 24, UI.Parchment, dir < 0 ? TextAnchor.UpperLeft : TextAnchor.UpperRight, false, FontStyle.Bold);
             UI.Shadow(name, 3); name.raycastTarget = false;
-            UI.Place(name.rectTransform, new Vector2(side.x, 1), new Vector2(side.x, 1), new Vector2(0, -96), new Vector2(240, 34));
+            UI.Place(name.rectTransform, new Vector2(side.x, 1), new Vector2(side.x, 1), new Vector2(0, -118), new Vector2(260, 38));
             int waits = v == HearthPlaces.View.Favours ? Waiting() : v == HearthPlaces.View.Pair && HearthDay.PairNews(pair[0], pair[1]) ? 1 : 0;
             if (waits > 0) Badge(b.transform, waits);
             return holder.gameObject;
@@ -152,7 +152,7 @@ namespace Aetherweave
         // ---------- the pair, and the people who need something ----------
 
         /// <summary>How tall the tallest may stand: his head stays below the talk bubble.</summary>
-        float Room { get { return H - 372f; } }
+        float Room { get { return H - 396f; } }
 
         static readonly float[] PairX = { 0.36f, 0.68f };
 
@@ -168,8 +168,8 @@ namespace Aetherweave
             }
             for (int i = 0; i < 2; i++) Nameplate(view, pair[i], W * PairX[i]);
             if (!Together()) return;
-            var b = UI.Button(view, "Together" + (HearthDay.PairNews(pair[0], pair[1]) ? "  (new)" : ""), () => PairMenu(pair[0]), BtnStyle.Gold, 26);
-            UI.Place((RectTransform)b.transform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(W * (PairX[0] + PairX[1]) * 0.5f, 98), new Vector2(270, 64));
+            var b = UI.Button(view, "Together" + (HearthDay.PairNews(pair[0], pair[1]) ? "  (new)" : ""), () => PairMenu(pair[0]), BtnStyle.Gold, 28);
+            UI.Place((RectTransform)b.transform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(W * (PairX[0] + PairX[1]) * 0.5f, 132), new Vector2(250, 100));
         }
 
         bool Together() { return LodgeCityScreen.PairOptions(pair[0].id, false).Exists(o => o.partner == pair[1].id); }
@@ -179,7 +179,7 @@ namespace Aetherweave
             if (player != null && player.Playing) return;
             if (!Together()) { HeroMenu(c); return; }
             var a = pair[0]; var b = pair[1];
-            var m = GameRoot.I.Modal(780);
+            var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, a.ShortName + " and " + b.ShortName);
             foreach (var o in LodgeCityScreen.PairOptions(a.id).FindAll(x => x.partner == b.id)) HearthScene.SceneButton(m, o, null, x => GameRoot.I.StartCoroutine(PlayScene(a, x)));
             var row = GameRoot.ButtonRow(m);
@@ -212,7 +212,7 @@ namespace Aetherweave
         {
             if (s == null) return;
             var img = UI.Image(view, tint * tone, s, "Figure"); img.preserveAspect = true;
-            UI.Place(img.rectTransform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, 112), new Vector2(h * s.rect.width / Mathf.Max(1f, s.rect.height), h));
+            UI.Place(img.rectTransform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, 136), new Vector2(h * s.rect.width / Mathf.Max(1f, s.rect.height), h));
             UI.Click(img, onClick);
             standing.Add(new Standing { art = img.rectTransform, x = x, phase = x * 0.01f });
         }
@@ -221,7 +221,7 @@ namespace Aetherweave
         {
             var plate = UI.Image(view, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "Plate");
             UI.Trim(plate, tag != null ? UI.GoldBright : UI.SandstoneDark);
-            UI.Place(plate.rectTransform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, 104), new Vector2(340, 52));
+            UI.Place(plate.rectTransform, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, 128), new Vector2(340, 60));
             UI.Click(plate, onClick);
             var nm = UI.Text(plate.transform, name, 26, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(nm.rectTransform, 20, 0, 20, 2);
@@ -287,7 +287,7 @@ namespace Aetherweave
             var news = HearthDay.For(c);
             var plate = UI.Image(view, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "Plate_" + c.id);
             UI.Trim(plate, HearthDay.Pinned(c) ? UI.GoldBright : UI.SandstoneDark);
-            UI.Place(plate.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(x, 104), new Vector2(300, 52));
+            UI.Place(plate.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(x, 128), new Vector2(300, 60));
             UI.Click(plate, () => HeroMenu(c));
             var nm = UI.Text(plate.transform, c.ShortName, 26, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(nm.rectTransform, 24, 0, 84, 2);
@@ -307,7 +307,7 @@ namespace Aetherweave
             float h = H * 0.56f * Mathf.Clamp(t.height / 1.8f, 0.6f, 1.1f), w = h * s.rect.width / Mathf.Max(1f, s.rect.height), x = W * 0.105f;
             var img = UI.Image(view, new Color(0.86f, 0.82f, 0.8f, 1f), s, "Townsperson");   // a step back from the fire
             img.preserveAspect = true;
-            UI.Place(img.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(x, 110), new Vector2(w, h));
+            UI.Place(img.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(x, 134), new Vector2(w, h));
             UI.Click(img, () => { int id = ++chat; GameRoot.I.StartCoroutine(Alone(id, Citizens.Voice(t), title, line, x)); });
         }
 
@@ -318,19 +318,19 @@ namespace Aetherweave
             UI.VLayout(tabs, 0);
             Widgets.HeroTabs(tabs, 2);
             var all = UI.Button(root, "All heroes", Drawer, BtnStyle.Gold, 28);
-            UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 92));
+            UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(300, 104));
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
-            UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 92));
+            UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 16), new Vector2(230, 104));
             // the favour board (step 5): how many are left today on a red badge
             if (Favours.Today().Count > 0)
             {
                 var fav = UI.Button(root, "Favours", () => { int f = views.IndexOf(HearthPlaces.View.Favours); if (f >= 0 && at != f) Look(f); else if (player == null || !player.Playing) FavoursUI.Board(Send); }, BtnStyle.Dark, 28);
-                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 20), new Vector2(230, 92));
+                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 16), new Vector2(230, 104));
                 int left = Favours.Left();
                 if (left > 0) Badge(fav.transform, left);
             }
             var places = UI.Button(root, "Places", ShowPlaces, BtnStyle.Dark, 28);
-            UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 20), new Vector2(230, 92));
+            UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 16), new Vector2(230, 104));
         }
 
         public override void Update()
@@ -407,7 +407,7 @@ namespace Aetherweave
             if (player != null && player.Playing) return;
             var h = Game.Owned(c.id);
             if (h == null) return;
-            var m = GameRoot.I.Modal(620);
+            var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, c.displayName);
             int cap = Game.BondCap(h.id);
             var hearts = Widgets.Row(m, 40, 0);
@@ -415,10 +415,10 @@ namespace Aetherweave
             UI.Hearts(hearts, Mathf.Min(h.bond, cap), cap, 34);
             GameRoot.ModalText(m, Game.BondStage(Mathf.Min(h.bond, cap)), 24, UI.GoldLight);
             var news = HearthDay.For(c);
-            UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 28), -1, 72);
-            UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 28), -1, 72);
+            UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 30), -1, 104);
+            UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 30), -1, 104);
             bool pinned = HearthDay.Pinned(c);
-            UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 28), -1, 72);
+            UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
@@ -462,7 +462,7 @@ namespace Aetherweave
         {
             if (player != null && player.Playing) return;
             var o = GameRoot.I.Popup();
-            float pw = o.rect.width > 300f ? o.rect.width : 1920f, ph = (o.rect.height > 300f ? o.rect.height : 1080f) * 0.5f;
+            float pw = o.rect.width > 300f ? o.rect.width : 1920f, ph = (o.rect.height > 300f ? o.rect.height : 1080f) * 0.62f;
             var panel = UI.Panel(o, new Color32(30, 22, 17, 250));
             panel.raycastTarget = true;   // a tap between the cards doesn't close it
             var rt = panel.rectTransform;
@@ -471,15 +471,15 @@ namespace Aetherweave
             UI.Tween(0.22f, t => { if (rt != null) rt.anchoredPosition = new Vector2(0, -ph * (1f - UI.EaseOut(t))); });
             var head = UI.Node("Head", panel.transform);
             head.anchorMin = new Vector2(0, 1); head.anchorMax = new Vector2(1, 1); head.pivot = new Vector2(0.5f, 1);
-            head.offsetMin = new Vector2(36, -82); head.offsetMax = new Vector2(-36, -18);
+            head.offsetMin = new Vector2(36, -120); head.offsetMax = new Vector2(-36, -16);
             var hl = UI.HLayout(head, 16); hl.childForceExpandHeight = true;
-            UI.Size(Widgets.HeartPool(head, 60), 0, 60, 1);
-            UI.Size(UI.Button(head, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 24), 190, 60);
-            var body = UI.Fill(UI.Node("Body", panel.transform), 20, 90, 20, 14);
+            UI.Size(Widgets.HeartPool(head, 64), 0, 104, 1);
+            UI.Size(UI.Button(head, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 230, 104);
+            var body = UI.Fill(UI.Node("Body", panel.transform), 20, 128, 20, 14);
             var content = UI.Scroll(body, 0, 12);
             UI.AddScrollBar(content);
             var roster = HearthDay.Roster();
-            const float cw = 150f, ch = 186f;
+            const float cw = 164f, ch = 203f;
             var grid = Widgets.GridOf(content, new Vector2(cw, ch), roster.Count, pw - 130f);
             foreach (var c in roster)
             {
@@ -521,7 +521,7 @@ namespace Aetherweave
         void ShowPlaces()
         {
             if (player != null && player.Playing) return;
-            var m = GameRoot.I.Modal(780);
+            var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "Places");
             var places = LodgeCityScreen.InviteSpentToday ? null : OpenPlaces();
             if (places == null) GameRoot.ModalText(m, "You've already spent time with someone today. Come back tomorrow.", 22, UI.Mute);
@@ -541,7 +541,7 @@ namespace Aetherweave
 
         void ShowPlace(AtPlace p)
         {
-            var m = GameRoot.I.Modal(780);
+            var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, p.place);
             var list = HearthScene.ListIn(m, p.scenes.Count);
             foreach (var s in p.scenes)

@@ -218,7 +218,7 @@ namespace Aetherweave
         public static void ShowLogin(int day, bool fresh)
         {
             var db = Game.DB;
-            var m = GameRoot.I.Modal(1400);
+            var m = GameRoot.I.Modal(1500);
             var t = GameRoot.ModalTitle(m, fresh ? "Daily login · Day " + day : "Login calendar");
             LoginBody(m, day, fresh);
             var br = GameRoot.ButtonRow(m);
@@ -231,7 +231,7 @@ namespace Aetherweave
         {
             var db = Game.DB;
             GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory: " + db.dailyGems + " Aether Gems (your daily supply) and Fang Crystals for the Fangforge weapon banner." : "Log in each day for " + db.dailyGems + " Aether Gems and Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
-            var row = UI.Node("Days", m); UI.Size(row, -1, 230);
+            var row = UI.Node("Days", m); UI.Size(row, -1, 290);
             UI.HLayout(row, 12);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
             for (int i = 1; i <= 7; i++)
@@ -239,22 +239,22 @@ namespace Aetherweave
                 bool claimed = i <= day && Game.Save.loginDate == Game.Today || i < day;
                 bool today = i == day && Game.Save.loginDate == Game.Today;
                 var card = UI.Image(row, today ? new Color32(70, 46, 20, 255) : new Color32(39, 32, 27, 255), UI.Rounded, "Day" + i);
-                UI.Size(card, 170, 220);
+                UI.Size(card, 180, 280);
                 UI.Outline(card, today ? UI.Gold : i == 7 ? UI.RarityColor(5) : UI.Line, today ? 4 : 2);
-                var dt = UI.Text(card.transform, "Day " + i, 22, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
-                UI.Fill(dt.rectTransform, 4, 8, 4, 180);
+                var dt = UI.Text(card.transform, "Day " + i, 28, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                UI.Fill(dt.rectTransform, 4, 14, 4, 220);
                 // the day's two rewards side by side: gems and Fang Crystals
                 int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
                 int g = db.dailyGems + (i == 7 ? db.loginDay7Gems : 0);
                 var gemSprite = UI.GemIcon != null ? UI.GemIcon : AccountScreen.IconFor(ShopItemKind.Gems);
                 var gi = UI.Image(card.transform, gemSprite != null ? Color.white : (Color)new Color32(122, 216, 255, 255), gemSprite != null ? gemSprite : UI.Diamond, "Gems"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-38, 22), new Vector2(66, 66));
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-42, 10), new Vector2(76, 76));
                 var fi = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Fangs"); fi.preserveAspect = true;
-                UI.Place(fi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(38, 22), new Vector2(66, 66));
-                var gt = UI.Text(card.transform, g.ToString("N0"), 20, new Color32(160, 228, 255, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(gt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-38, 44), new Vector2(84, 30));
-                var ft = UI.Text(card.transform, "×" + f, 22, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(ft.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(38, 44), new Vector2(84, 30));
+                UI.Place(fi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(42, 10), new Vector2(76, 76));
+                var gt = UI.Text(card.transform, g.ToString("N0"), 26, new Color32(160, 228, 255, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(gt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-42, 52), new Vector2(88, 38));
+                var ft = UI.Text(card.transform, "×" + f, 28, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(ft.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(42, 52), new Vector2(88, 38));
                 if (claimed)
                 {
                     var ck = UI.Image(card.transform, new Color(0, 0, 0, 0.55f), UI.Rounded, "Claimed");

@@ -14,7 +14,7 @@ namespace Aetherweave
         /// <summary>Today's favours. send is given the favour and who goes.</summary>
         public static void Board(Action<Favours.Favour, List<CharacterData>> send)
         {
-            var m = GameRoot.I.Modal(820);
+            var m = GameRoot.I.Modal(960);
             GameRoot.ModalTitle(m, "Favours");
             var today = Favours.Today();
             GameRoot.ModalText(m, "Three a day. Pick who helps.", 22, UI.Mute);
@@ -33,7 +33,7 @@ namespace Aetherweave
         /// <summary>The asking, in full. board: it was opened from the list, so Back goes there; else it closes.</summary>
         public static void Ask(Favours.Favour f, Action<Favours.Favour, List<CharacterData>> send, bool board = true)
         {
-            var m = GameRoot.I.Modal(820);
+            var m = GameRoot.I.Modal(960);
             GameRoot.ModalTitle(m, f.title);
             var face = LodgeCityScreen.GuestFace(f.hero, f.asker, Emotion.Neutral);
             if (face != null)
@@ -61,17 +61,17 @@ namespace Aetherweave
             UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, -24), new Vector2(w - 640f, 72));
             title.resizeTextForBestFit = true; title.resizeTextMinSize = 22; title.resizeTextMaxSize = 36;
             Button go = null;
-            var back = UI.Button(o, "Back", () => { GameRoot.I.CloseModal(); Ask(f, send, board); }, BtnStyle.Dark, 26);
-            UI.Place((RectTransform)back.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -28), new Vector2(210, 66));
+            var back = UI.Button(o, "Back", () => { GameRoot.I.CloseModal(); Ask(f, send, board); }, BtnStyle.Dark, 30);
+            UI.Place((RectTransform)back.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-316, -20), new Vector2(230, 104));
             go = UI.Button(o, "Send", () =>
             {
                 if (picked.Count != want) return;
                 GameRoot.I.CloseModal();
                 send(f, new List<CharacterData>(picked));
-            }, BtnStyle.Gold, 28);
-            UI.Place((RectTransform)go.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -28), new Vector2(220, 66));
+            }, BtnStyle.Gold, 32);
+            UI.Place((RectTransform)go.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -20), new Vector2(240, 104));
             go.interactable = false;
-            var body = UI.Fill(UI.Node("Heroes", o), 40, 116, 40, 20);
+            var body = UI.Fill(UI.Node("Heroes", o), 40, 140, 40, 20);
             var content = UI.Scroll(body, 0, 14);
             UI.AddScrollBar(content);
             var heroes = Favours.CanHelp(f);
@@ -89,13 +89,13 @@ namespace Aetherweave
                 var none = UI.Text(content, "Everyone has helped today.", 26, UI.Mute, TextAnchor.MiddleCenter);
                 UI.Size(none, -1, 60);
             }
-            var grid = Widgets.GridOf(content, new Vector2(150, 186), heroes.Count, w - 190f);
+            var grid = Widgets.GridOf(content, new Vector2(164, 203), heroes.Count, w - 190f);
             var marks = new Dictionary<string, GameObject>();
             foreach (var c in heroes)
             {
                 var hero = c;
                 bool busy = Favours.Busy(c);
-                var card = MiniCards.Make(grid, c, 150, 186, busy, true);
+                var card = MiniCards.Make(grid, c, 164, 203, busy, true);
                 if (busy) continue;
                 var mark = UI.Image(card.transform, new Color(1f, 0.8f, 0.35f, 0.32f), UI.White, "Picked"); mark.raycastTarget = false;
                 UI.Fill(mark.rectTransform); UI.Trim(mark, UI.GoldBright, true);
