@@ -1162,7 +1162,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     string pinKeep=SL.hearthPin; var knownKeep=SL.hearthKnown; var newsKeep=SL.hearthNews; bool visKeep=SL.hearthVisited; var seen3=SL.seenScenes; SL.seenScenes=new List<string>();
     SL.hearthPin=""; SL.hearthKnown=new List<string>(); SL.hearthNews=new List<string>(); SL.hearthVisited=false;
     string fdKeep=SL.favourDay; var fdoneKeep=SL.favoursDone; var fhKeep=SL.favourHelpers; var fpKeep=SL.favourPairs; int beansKeep=SL.gold;
-    SL.favourDay=Game.Today; SL.favoursDone=new List<string>(); SL.favourHelpers=new List<string>(); SL.favourPairs=new List<PurchaseCount>(); foreach(var f in Favours.All) SL.favoursDone.Add(f.id);   // the checks of news below: nobody is asking
+    SL.favourDay=Game.Today; SL.favoursDone=new List<string>(); SL.favourHelpers=new List<string>(); SL.favourPairs=new List<PurchaseCount>(); foreach(var f in Favours.All) SL.favoursDone.Add(f.id); foreach(var f in Camp.AllFavours) SL.favoursDone.Add(f.id);   // the checks of news below: nobody is asking
     int noctBond=Game.Owned("noct").bond; Game.Owned("noct").bond=2;
     HearthDay.Visit(); var f1=HearthDay.ByTheFire(); var f2=HearthDay.ByTheFire();
     Check(SL.hearthVisited && SL.hearthKnown.Count>0 && SL.hearthNews.Count==0 && f1.Count==3 && f1[0]==f2[0] && f1[1]==f2[1] && f1[2]==f2[2],"Hearth: the first visit only takes note of open scenes, and the day's three stay put");
@@ -1233,7 +1233,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       var fm=Favours.Get("moss"); int eld=Game.Owned("elden").bondPoints; Check(Favours.Send(fm,W(new[]{"elden","pip"}))==null && Favours.Send(fm,W(new[]{"pip","finn"}))!=null && Game.Owned("elden").bondPoints==eld+10 && Game.Owned("pip").bondPoints==15 && Favours.PairCount("pip","finn")==0,"Favours: the asker can't be sent, and gets 10 bond");
       Check(!Favours.CanHelp(Favours.Get("supper")).Contains(CH["griff"]) && !Favours.CanHelp(Favours.Get("garlands")).Contains(CH["finn"]),"Favours: Nsaku isn't sent to the tavern keeper, nor Xook to the flower-seller yet"); LodgeCityScreen.MarkSceneSeen("finn","room"); Check(Favours.CanHelp(Favours.Get("garlands")).Contains(CH["finn"]),"Favours: once the pendant is settled, Xook can go");
       SL.favourDay="2020-01-01"; Check(!Favours.Busy(CH["bram"]) && !Favours.Done(fb) && Favours.PairCount("kusi","tavi")==1,"Favours: a new day clears the board but not the pairs' count");
-      SL.cleared.Add(start); if(!Camp.Ready) Check(Favours.Today().Count==0 && !Camp.Open && !Camp.BasketWaiting && !Camp.Grow(),"Favours: none in Act 2, and no camp, in a build without the camp's words"); SL.cleared.Remove(start); if(wasAct2) SL.cleared.Add(start); }
+      SL.cleared.Add(start); if(!Camp.Ready) Check(Favours.Today().Count==0 && !Camp.Open,"Favours: none in Act 2 in a build without the camp's words"); SL.cleared.Remove(start); if(wasAct2) SL.cleared.Add(start); }
     Game.Owned("noct").bond=noctBond; SL.seenScenes=seen3; SL.favourDay=fdKeep; SL.favoursDone=fdoneKeep; SL.favourHelpers=fhKeep; SL.favourPairs=fpKeep; SL.gold=beansKeep; SL.hearthPin=pinKeep; SL.hearthKnown=knownKeep; SL.hearthNews=newsKeep; SL.hearthVisited=visKeep;
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";

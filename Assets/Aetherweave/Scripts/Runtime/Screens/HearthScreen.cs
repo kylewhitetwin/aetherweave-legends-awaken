@@ -125,17 +125,6 @@ namespace Aetherweave
             UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 68));
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
             UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 68));
-            // the camp (step 7): its stage, what it needs to grow and the day's basket
-            if (Camp.Open)
-            {
-                var camp = UI.Button(root, "Camp", () => { if (player == null || !player.Playing) CampUI.Show(() => GameRoot.I.RefreshScreen()); }, BtnStyle.Dark, 28);
-                UI.Place((RectTransform)camp.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(282, 20), new Vector2(200, 68));
-                if (Camp.CanGrow || Camp.BasketWaiting)
-                {
-                    var cd = UI.Image(camp.transform, UI.Red, UI.Circle, "Waiting"); cd.raycastTarget = false;
-                    UI.Place(cd.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -8), new Vector2(26, 26));
-                }
-            }
             // the favour board (step 5): how many are left today on a red badge
             if (Favours.Today().Count > 0)
             {

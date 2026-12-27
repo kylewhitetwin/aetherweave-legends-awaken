@@ -7,8 +7,7 @@ namespace Aetherweave
     /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the first twelve are in the review doc under "Favours", the last three are only here): three a day at the
     /// Hearth, one of them for a pair. Somebody asks, you pick who helps, he gets his line (or the favour's "anyone else" line),
     /// and one small choice changes the reply. The right hero earns more bond, and the right pair counts toward their pair scene
-    /// (step 6). A hero helps once a day. These are Act 1's, set in the city; in Act 2 the camp's people ask their own (Camp.cs), more
-    /// of them as it grows, and each one done helps it grow.
+    /// (step 6). A hero helps once a day. These are Act 1's, set in the city; in Act 2 the camp's people ask their own (Camp.cs).
     /// </summary>
     public static class Favours
     {
@@ -30,8 +29,6 @@ namespace Aetherweave
             public bool asked;
             /// <summary>Extra beans for the first answer (Tenoch's bag).</summary>
             public int beansA;
-            /// <summary>The camp's (Act 2): asked at the camp once it has reached this stage. 0: one of the city's.</summary>
-            public int from;
         }
 
         public const int Daily = 3, RightBond = 30, OtherBond = 15, AskerBond = 10, Beans = 20;
@@ -172,7 +169,7 @@ namespace Aetherweave
         public static List<Favour> Today()
         {
             if (Hearth.Act2 && !Camp.Open) return new List<Favour>();
-            var from = Hearth.Act2 ? Camp.FavoursNow() : all;
+            var from = Hearth.Act2 ? Camp.AllFavours : all;
             return TestMode.On ? new List<Favour>(from) : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, from);
         }
 
@@ -280,9 +277,8 @@ namespace Aetherweave
             if (!string.IsNullOrEmpty(f.hero))
                 foreach (var c in Game.OwnedCharacters()) if (Game.Card(c.id) == f.hero) { Game.AddBond(c.id, AskerBond); break; }
             s.gold += Beans;
-            if (f.from > 0) Camp.Count();
             Game.Commit();
-            return "+" + bond + " bond with " + string.Join(" and ", names.ToArray()) + "  ·  +" + Beans + " beans" + (f.from > 0 ? "  ·  +1 for the camp" : "");
+            return "+" + bond + " bond with " + string.Join(" and ", names.ToArray()) + "  ·  +" + Beans + " beans";
         }
 
         /// <summary>The answer you gave: Tenoch's bag is the only one that pays.</summary>
