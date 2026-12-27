@@ -17,7 +17,8 @@ namespace Aetherweave
     {
         public const int PairBond = 60;
 
-        class PairScene { public string title, place; public bool day, dusk, night; public HangLine[] lines; }
+        /// <summary>need: a later stage this scene waits for than the pair does (null: the pair's).</summary>
+        class PairScene { public string title, place, need; public bool day, dusk, night; public HangLine[] lines; }
 
         class PairSet
         {
@@ -155,7 +156,125 @@ namespace Aetherweave
                 },
             };
             kusiTavi.banterAfter[4] = 3;   // the owls: only after "Somebody at the other end"
-            return new List<PairSet> { kusiTavi };
+            var kanekHildergrant = new PairSet
+            {
+                a = "marrek", b = "hildergrant", need = "7-16",   // Kanek first reaches Tonatitlan at 7-16; the third speaks of his charts (10-1)
+                scenes = new[]
+                {
+                    new PairScene { title = "Three of a kind", place = "The Tavern", night = true, lines = Sc("marrek",
+                        "~Evening at the Tavern. Hildergrant has the best table. Kanek is sitting across from him with five cards, a heap of dried beans and a very innocent face.",
+                        "@hildergrant|H:Weaver! Sit, sit. I'm teaching this gentleman to play. He's a natural.",
+                        "H:Never touched a card before tonight. Lovely little things. So many pictures.",
+                        "~He scratches his ear. One of the cards in his hand is not the card that was there before.",
+                        "@hildergrant|N:And what have you got?",
+                        "H:Three of these. With the little waves on.",
+                        "~He lays them down proudly. Hildergrant looks at them for some time.",
+                        "@hildergrant|N:Three twos of tides.",
+                        "H:Is that good?",
+                        "@hildergrant|N:There's one two of tides in the deck.",
+                        "~Nobody says anything. A fourth one slides out of Kanek's sleeve and lands in the beans.",
+                        "E:...Beginner's luck?",
+                        "?They both look at you.|\"You knew he was cheating.\"|\"Did he at least cheat well?\"",
+                        "1>@hildergrant|H:Since the first hand. He's got wonderful paws. I'd have stopped him, but I wanted to see how it came out.",
+                        "2>@hildergrant|H:Beautifully! I've seen men hanged who couldn't do it half so well. It's the lowest card there is. That's the only trouble.",
+                        "C:Wait. The lowest?",
+                        "@hildergrant|N:You threw away a king to make room for it. Twice.",
+                        "~Kanek puts his head down slowly on the table.",
+                        "D:I cheated my way into LOSING?",
+                        "@hildergrant|H:Four times. I've never seen anything like it. I was nearly in tears.",
+                        "C:So how do YOU do it? You've won every hand. Where do you keep them?",
+                        "@hildergrant|N:I don't. I just look at people. Your whiskers go up when you're about to be clever.",
+                        "~Kanek puts a paw over his whiskers.",
+                        "E:That's worse. That's much worse than cheating.",
+                        "@hildergrant|N:I've always thought so.",
+                        "~Kanek starts pushing the beans across the table. Then he stops, and pushes half of them back to his own side.",
+                        "N:Those are for the lesson. These are for the four cards. They took me all afternoon to paint.",
+                        "~Hildergrant picks one up and holds it to the lamp. He turns it over. He turns it back.",
+                        "@hildergrant|U:...You PAINTED these?",
+                        "H:Same time tomorrow?",
+                        "@hildergrant|H:Oh, I wouldn't miss it for a fleet.") },
+                    new PairScene { title = "The grandmother from Chalchapan", place = "The East Ring Market", day = true, lines = Sc("marrek",
+                        "~Late afternoon in the East Ring Market. The stalls are packing up. Hildergrant takes your elbow and steers you behind a stack of baskets.",
+                        "@hildergrant|S:I need a witness. Somebody's robbing our otter.",
+                        "@hildergrant|S:He sells forty beans' worth of fish a day. I've counted. He goes home with none. Every day, for a month! I've been watching to see who takes it.",
+                        "~Across the way, Kanek ties up a small sack, looks both ways, and leaves it on the step of a house with a mended roof.",
+                        "@hildergrant|H:There! Kanek! You've dropped your...",
+                        "~The door opens. A woman looks out, with three children behind her. She looks at the sack. She looks at Kanek.",
+                        "E:...It's from the grandmother. In Chalchapan. Like always. I only carry it.",
+                        "@hildergrant|C:What grandmother? He's been putting his own...",
+                        "~He hears himself say it. It's too late. The woman has put her hand over her mouth.",
+                        "~Kanek walks away, quite fast, and doesn't stop until there's a wall between him and the street.",
+                        "A:You COUNTED me?",
+                        "@hildergrant|C:I thought you were being robbed.",
+                        "A:They lost their house. They lost everything they had. They'd never have taken it from me. They'd take it from an old woman they'd never have to thank! And now they'll have to look at me and be GRATEFUL!",
+                        "@hildergrant|D:I was trying to help.",
+                        "A:You were reading me. Like a mark. I thought we were friends, and I was a TABLE!",
+                        "~Hildergrant has an answer ready. You can see it. He looks at it, and puts it away again.",
+                        "?Neither of them will look at the other.|\"He was worried about you, Kanek.\"|\"Tell him why you count, Hildergrant.\"",
+                        "1>A:Then he could have asked! It's three words. \"Are you all right?\" ...Four words.",
+                        "1>@hildergrant|D:It didn't cross my mind. To ask. It honestly didn't.",
+                        "2>@hildergrant|S:Because if I know what everybody's got, nobody can surprise me. ...It's a very good way to win. I've been told it's not much of a way to have supper.",
+                        "@hildergrant|S:I'll give you one back. That's fair, isn't it? I've not lost at cards for eleven years. It's because I never sit down with anyone who might beat me.",
+                        "S:You sat down with me.",
+                        "@hildergrant|E:...Yes.",
+                        "~Kanek stares at him.",
+                        "S:That's the rudest thing anyone's ever said to me.",
+                        "@hildergrant|S:It's the truest thing I've got. I don't have many. I thought you should have one.",
+                        "~There's a small cough. The oldest of the three children is standing at the corner, holding something folded.",
+                        "~\"It's for the grandmother,\" she says, looking very hard at Kanek. \"Mama made it. She says to tell her thank you, and that we won't say anything.\"",
+                        "~It's a shawl. It has fish on it. Kanek holds it, and for once he can't seem to find his grin.",
+                        "D:...I'll see that she gets it.",
+                        "~The next morning there are two sacks on the step. The second one has a silver piece in it. Nobody in Tonatitlan has the least idea what to do with a silver piece.") },
+                    new PairScene { title = "One fair hand", place = "The Fishers' Dock", need = "11-15", night = true, lines = Sc("marrek",
+                        "~Night on the Fishers' Dock. There's an upturned basket with a lamp on it. Kanek is wearing the shawl. Neither of them has dealt the cards.",
+                        "N:Sit down, Weaver. We're not playing. We're just sitting near it.",
+                        "@hildergrant|N:He asked me what the worst sale I ever made was. As a joke.",
+                        "~He squares the deck. It was square already.",
+                        "@hildergrant|S:Blades. To Lord Cacamatl's steward. Far more than any city needs, and I noticed. I notice everything! I sold them to him anyway, and gave him a very good price for taking the lot.",
+                        "@hildergrant|D:I told the prince to watch that man's hands. I didn't tell him who'd filled them.",
+                        "~The water slaps under the boards.",
+                        "S:Charts. Every reef and every harbour. A sack of beans and some gold dust. She said they were for a friend who liked the sea.",
+                        "@hildergrant|S:Did you believe her?",
+                        "D:I didn't ask. That's how you do it. You don't ask, and then you never knew.",
+                        "@hildergrant|S:...Yes. That's exactly how you do it.",
+                        "S:I've tried to mark it down. What I owe. I don't know how you'd write it. It's all the pages.",
+                        "?The lamp gutters. They both look tired.|\"You both told the truth in the end.\"|\"You're both still here.\"",
+                        "1>@hildergrant|D:At the end. It's a terrible time for it. Everyone else has already paid.",
+                        "1>N:...Better than after the end, though.",
+                        "2>S:I had a boat. I had a boat the whole time. I kept thinking I'd get in it.",
+                        "2>@hildergrant|N:I had a cart. I even greased the wheels.",
+                        "~Nobody says anything for a while. It isn't a bad sort of quiet.",
+                        "N:Deal the cards.",
+                        "@hildergrant|N:What are we playing for?",
+                        "H:Nothing. No beans. And I've got nothing up my sleeve. I haven't even got sleeves. I've got a shawl.",
+                        "@hildergrant|N:Then I won't look at you.",
+                        "~He turns himself all the way round on his stool, until he's facing the lake, and holds his cards up in front of him.",
+                        "~It's the worst game of cards you have ever seen. Kanek keeps asking what beats what. Hildergrant has to ask him what he's put down.",
+                        "C:Four of the ones with fire on. Is that good?",
+                        "~Hildergrant turns round. He looks at Kanek's cards. He looks at his own. He looks at Kanek's again.",
+                        "@hildergrant|U:...I've lost.",
+                        "S:You let me.",
+                        "@hildergrant|U:I did NOT. I had three kings! I was going to be kind about it!",
+                        "~His ears have gone straight up. He looks horrified. Then, slowly, he starts to laugh, and it isn't the laugh he uses on people.",
+                        "@hildergrant|H:Eleven years! It's HORRIBLE! Is this what it's like for everybody?",
+                        "H:Every day. You get used to it.",
+                        "~He takes out his tally book from habit. He looks at it, and puts it away again without opening it.",
+                        "@hildergrant|C:You're not going to mark it down? You WON.",
+                        "N:I'll remember.",
+                        "~Hildergrant gathers up the cards, and holds out the deck to him.",
+                        "@hildergrant|H:Again. And I want you to know, I haven't the faintest idea who's going to win.") },
+                },
+                banter = new[]
+                {
+                    new[] { "marrek", "I've got a feeling about tonight.", "It's in your left sleeve." },
+                    new[] { "hildergrant", "What do you call an honest smuggler?", "Late for supper." },
+                    new[] { "marrek", "Pearl for your coat?", "That's my pearl." },
+                    new[] { "hildergrant", "Never trust a man who smiles too much.", "You're smiling." },
+                    new[] { "marrek", "That's two you've lost now.", "I'm told it builds character." },
+                },
+            };
+            kanekHildergrant.banterAfter[4] = 3;   // only after "One fair hand"
+            return new List<PairSet> { kusiTavi, kanekHildergrant };
         }
 
         static PairSet PairOf(string x, string y)
@@ -193,7 +312,8 @@ namespace Aetherweave
                 {
                     var s = p.scenes[i];
                     int n = i + 1;
-                    string why = p.need != null && !Game.Save.cleared.Contains(p.need) ? "(" + NeedLabel(p.need) + ")"
+                    var need = s.need ?? p.need;
+                    string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
                         : together < n ? (n == 1 ? "(after a favour together)" : "(after " + n + " favours together)")
                         : bond < PairBondNeed(n) ? "(both at bond " + PairBondNeed(n) + ")" : "";
                     if (TestMode.On) why = "";   // TEST MODE (remove before release): every pair scene is open

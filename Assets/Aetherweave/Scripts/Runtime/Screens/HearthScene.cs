@@ -177,7 +177,7 @@ namespace Aetherweave
             sceneText = UI.Text(box.transform, "", 28, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(sceneText.rectTransform, 236, 60, 40, 20); sceneText.raycastTarget = false;
             sceneChoices = UI.Node("Choices", scene);
-            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(980, 70));
+            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(1500, 70));
             UI.HLayout(sceneChoices, 24, 0, TextAnchor.MiddleCenter);
         }
 
@@ -293,7 +293,7 @@ namespace Aetherweave
                     {
                         int pick = k + 1;
                         var b = UI.Button(sceneChoices, l.options[k], () => pickMade = pick, k == 0 ? BtnStyle.Gold : BtnStyle.Dark, 26);
-                        UI.Size(b, 470, 66);
+                        UI.Size(b, Mathf.Max(400, 60 + l.options[k].Length * 15), 66);   // wide enough for the longest answers on one line
                     }
                     while (pickMade == 0) { if (!Alive) { Playing = false; yield break; } yield return null; }
                     UI.Clear(sceneChoices);
