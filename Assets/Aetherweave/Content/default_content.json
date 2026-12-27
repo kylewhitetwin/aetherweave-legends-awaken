@@ -42962,7 +42962,7 @@
   },
   {
    "id": "g_oakheart",
-   "name": "Oakheart Aegis",
+   "name": "Ceiba-Heart Shield",
    "rarity": 4,
    "type": "Shield",
    "atk": 42,
@@ -42986,7 +42986,7 @@
   },
   {
    "id": "g_hidebuckler",
-   "name": "Hide Buckler",
+   "name": "Hide Shield",
    "rarity": 3,
    "type": "Shield",
    "atk": 28,
@@ -43006,7 +43006,7 @@
   },
   {
    "id": "g_runehammer",
-   "name": "Runebound Maul",
+   "name": "Glyphbound Maul",
    "rarity": 4,
    "type": "Hammer",
    "atk": 42,
@@ -43030,7 +43030,7 @@
   },
   {
    "id": "g_ironfang",
-   "name": "Ironfang Greatblade",
+   "name": "Obsidian-Fang Greatblade",
    "rarity": 3,
    "type": "Greatsword",
    "atk": 28,
@@ -43250,7 +43250,7 @@
   },
   {
    "id": "g_ashspear",
-   "name": "Ash Rapier",
+   "name": "Ashwood Tooth-Blade",
    "rarity": 3,
    "type": "Blade",
    "atk": 28,
@@ -43270,7 +43270,7 @@
   },
   {
    "id": "g_trickster",
-   "name": "Trickster's Deck",
+   "name": "Trickster's Patolli Beans",
    "rarity": 4,
    "type": "Cards",
    "atk": 42,
@@ -43298,7 +43298,7 @@
   },
   {
    "id": "g_hatchet",
-   "name": "Tinker's Hatchet",
+   "name": "Copper Hatchet",
    "rarity": 3,
    "type": "Axe",
    "atk": 28,
