@@ -31,6 +31,8 @@ namespace Aetherweave
         System.Random dice;
         float Roll(float a, float b) { return a + (float)dice.NextDouble() * (b - a); }
         bool Is(StageKind k) { return look.kind == k; }
+        /// <summary>The storeroom under water (6-8 and 6-9).</summary>
+        bool Flooded { get { return Is(StageKind.Storeroom) && (look.dress & StageDress.Flooded) != 0; } }
         bool Daylit { get { return look.hour == StageHour.Day || look.hour == StageHour.Dawn; } }
 
         /// <summary>How far back the wall stands; the cave has none.</summary>
@@ -136,7 +138,13 @@ namespace Aetherweave
         void Room(Near k)
         {
             float back = WallAt(look.kind);
-            StageDraw.Floor(k[floor], -60f, 70f, -14f, back, 0f, Is(StageKind.Storeroom) ? 3.2f : 1.9f);
+            if (Flooded)
+            {
+                // black water over the whole floor, ankle deep: it takes the floor's place, so shadows and rings lie on it as ever
+                var t = CityTex.Load("water_lake"); floor = water = Lit(t != null ? t : ProtoTextures.Rock(), t != null ? new Color(0.30f, 0.29f, 0.24f) : new Color(0.08f, 0.15f, 0.16f), 0.85f, 0f);
+                k.flat.Add(floor);
+            }
+            StageDraw.Floor(k[floor], -60f, 70f, -14f, back, 0f, Flooded ? 5f : Is(StageKind.Storeroom) ? 3.2f : 1.9f);
             StageDraw.Block(k[wall], 5f, 0f, back + 0.5f, 130f, 9f, 1f, Is(StageKind.Storeroom) ? 3f : 2.2f);
             if (Is(StageKind.Storeroom))
             {
@@ -302,6 +310,14 @@ namespace Aetherweave
             foreach (var i in Layout(look.kind, detail))
             {
                 var at = At(i.side, i.y, i.depth);
+                if (Flooded && (i.kind == Kind.Sack || (i.kind == Kind.Jar && i.seed % 2 == 0)))
+                {
+                    // afloat: a jar on its side, half under
+                    if (clay == null) clay = Lit(ProtoTextures.Dirt(), new Color(0.74f, 0.44f, 0.30f), 0.16f);
+                    float r = 0.27f + 0.08f * Hash(i.seed); var lie = Quaternion.Euler(0f, i.turn, 0f) * Quaternion.Euler(74f, 0f, 0f); var end = at + new Vector3(0f, 0.06f, 0f);
+                    k[clay].Frustum(end, r * 0.5f, r, r * 1.5f, 10, 1f, true, lie); k[clay].Frustum(end + lie * new Vector3(0f, r * 1.5f, 0f), r, r * 0.5f, r * 0.9f, 10, 1f, false, lie); k[clay].Frustum(end + lie * new Vector3(0f, r * 2.4f, 0f), r * 0.5f, r * 0.62f, r * 0.3f, 10, 1f, true, lie);
+                    continue;
+                }
                 switch (i.kind)
                 {
                     case Kind.Pillar:
@@ -599,8 +615,8 @@ namespace Aetherweave
             if (Is(StageKind.Roots) || Is(StageKind.Storeroom) || Is(StageKind.Tomb))
             {
                 // water dripping from above: a drop, then its ring
-                drips = new Drift[detail == 0 ? 3 : 6];
-                for (int i = 0; i < drips.Length; i++) drips[i] = new Drift { p = new Vector3(-12f + i * 5f + Roll(-1f, 1f), 0f, Is(StageKind.Roots) ? Roll(10f, 14f) : Roll(5.7f, 6.6f)), speed = Roll(0.16f, 0.26f), phase = Roll(0f, 1f), size = Roll(0.5f, 0.9f) };
+                drips = new Drift[(detail == 0 ? 3 : 6) * (Flooded ? 3 : 1)];
+                for (int i = 0; i < drips.Length; i++) drips[i] = new Drift { p = new Vector3(-12f + (i % 6) * 5f + Roll(-1f, 1f), 0f, Is(StageKind.Roots) ? Roll(10f, 14f) : i > 5 ? Roll(-5.6f, 5.4f) : Roll(5.7f, 6.6f)), speed = Roll(0.16f, 0.26f), phase = Roll(0f, 1f), size = Roll(0.5f, 0.9f) };
                 dripB = Batch("Drips", drips.Length, Unlit(FarmArt.Ripple(), Color.white, 2002), root);
             }
             if (Is(StageKind.Sunwheel))

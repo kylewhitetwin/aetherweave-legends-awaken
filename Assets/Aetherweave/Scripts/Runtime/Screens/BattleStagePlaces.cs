@@ -67,7 +67,8 @@ namespace Aetherweave
             "Halls Dusk Clear 6-11 8-13",
             "Halls Day Clear 7-12",                       // open to the sky through a shaft
             // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
-            "Storeroom Night Clear 4-13 4-14 4-15 4-17 4-19 6-8 6-9",
+            "Storeroom Night Clear 4-13 4-14 4-15 4-17 4-19",
+            "Storeroom Night Clear+Flooded 6-8 6-9",      // under Chalchapan's palace, half under water
             "Storeroom Dusk Clear 4-9",
             "Tomb Night Clear 5-13 5-14 5-15",
             "Throne Night Clear 3-8",
@@ -76,12 +77,17 @@ namespace Aetherweave
             // the wheel chamber, where Act 1 ends (11-27 has no fight yet)
             "Sunwheel Dusk War 11-27 11-28",
 
-            "City Day Clear 1-1 1-2 1-4 1-13 6-16",
-            "City Dawn Clear 1-5 1-6 1-10 1-11 1-12",
+            // the cities: a market street along a canal. After the air, "+" and what else shows (StageDress)
+            "City Day Clear+Upset 1-1",
+            "City Day Clear 1-13",
+            "City Dawn Clear 1-10 1-11 1-12",
             "City Dusk Clear 1-14 1-15",
-            "City Night Clear 3-9",
-            "City Night Smoke 10-6",
-            "City Dusk War 11-20 11-21 11-22",
+            "City Night Clear+Drums 3-9",                 // Tetzcatlan, drums beating
+            "City Day Clear+Harbour+Held 6-16",           // Chalchapan, the steel soldiers falling back
+            "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
+            "City Dusk War+Held+Upset 11-20 11-21 11-22",
+            // ...and the garden plots on the water at the city's edge
+            "Gardens Day Clear 1-2 1-4 1-5 1-6",
 
             "Ruins Dusk Mist 7-4",                        // the heads are only shapes in the mist yet
             "Ruins Dusk Clear 7-7",                       // the carvings glow: the guardians wake
@@ -98,7 +104,7 @@ namespace Aetherweave
         /// <summary>The festival's fights, by mission id.</summary>
         [NoAutoStaticsCleanup] static readonly string[] EventTable =
         {
-            "City Dusk Clear b01 b02 b03 b04",
+            "City Dusk Clear+Festival b01 b02 b03 b04",
             "Courtyard Night Clear b05",
             "Jungle Day Clear b06 b07",
             "Jungle Dusk Clear b08",
@@ -115,7 +121,9 @@ namespace Aetherweave
             foreach (var line in lines)
             {
                 var w = line.Split(' ');
-                var c = new StageChoice(Word<StageKind>(w[0]), Word<StageHour>(w[1]), Word<StageMood>(w[2]));
+                var air = w[2].Split('+');
+                var c = new StageChoice(Word<StageKind>(w[0]), Word<StageHour>(w[1]), Word<StageMood>(air[0]));
+                for (int i = 1; i < air.Length; i++) c.dress |= Word<StageDress>(air[i]);
                 for (int i = 3; i < w.Length; i++) d.Add(w[i], c);   // a fight named twice is an error
             }
             return d;
@@ -166,7 +174,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k) || k == StageKind.Ruins; }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k) || k == StageKind.Ruins || CityStage.Mine(k); }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -183,6 +191,7 @@ namespace Aetherweave
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);
+            if (CityStage.Mine(c.kind)) return CityStage.Build(root, quality, c);
             if (c.kind == StageKind.Ruins) return RuinsStage.Build(root, quality, c);
             if (MountainStage.Mine(c.kind)) return MountainStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
