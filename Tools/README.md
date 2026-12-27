@@ -11,7 +11,7 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 ## Balance scorecard
 `Tools/sim/score.sh [campaign|heroes|towers|events|all]` measures the whole game against the balance plan's goals (https://claude.ai/artifact/EdXXDgotwjzX9fdHB4joXK) with the real `BattleEngine`. The campaign takes about 30 seconds, everything about 7 minutes.
 
-- **campaign**, **events**: six teams per fight (five everyday mixes and five 5-stars) at the level and gear in `path.json` for that chapter, plus the best team possible. Wins, rounds, and what is off goal (`out/campaign_off_goal.txt`). A duel is fought by its own hero.
+- **campaign**, **events**: six teams per fight (five everyday mixes and five 5-stars) at the level and gear in `path.json` for that chapter, plus the best team possible. Wins, rounds, and what is off goal (`out/campaign_off_goal.txt`). A duel is fought by its own hero. Where the story puts a hero in the team (`requiredHero`), every team has him.
 - **heroes**: each hero in three teams; how tough the enemies can be before the team wins only half. 100 is the middle hero.
 - **towers**: every floor for a growing, a strong and the best team.
 - Fights run up to 3,000 turns, so one that drags on shows as long, not lost. Ascension milestones count.
