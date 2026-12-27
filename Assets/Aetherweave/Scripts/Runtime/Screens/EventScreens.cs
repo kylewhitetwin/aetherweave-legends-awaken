@@ -152,18 +152,19 @@ namespace Aetherweave
         {
             bool open = EventSys.Open(e);
             var slot = UI.Node("Small_" + e.id, list);
-            UI.Size(slot, -1, 172);
+            UI.Size(slot, -1, 148);   // three fit beside the large card on a phone
             var card = Card(slot, "Card", e.background, UI.Line, open ? 0.5f : 0.72f);
             if (e.featuredHero != null)
             {
                 var art = UI.FadedArt(card.transform, e.featuredHero.portrait, open ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f));
-                UI.Place(art.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, -16), new Vector2(190, 190));
+                UI.Place(art.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, -20), new Vector2(178, 178));
             }
-            UI.Fill(UI.Text(card.transform, Kind(e), 18, UI.GoldLight, TextAnchor.UpperLeft, false, FontStyle.Bold).rectTransform, 22, 18, 180, 100);
+            UI.Fill(UI.Text(card.transform, Kind(e), 18, UI.GoldLight, TextAnchor.UpperLeft, false, FontStyle.Bold).rectTransform, 22, 14, 180, 100);
             var t = UI.Text(card.transform, e.displayName, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Shadow(t, 2);
-            UI.Fill(t.rectTransform, 22, 40, 180, 46);
-            UI.Fill(UI.Text(card.transform, open ? "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count : "Opens after " + e.needStage, 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 120, 180, 18);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
+            UI.Fill(t.rectTransform, 22, 38, 176, 44);
+            UI.Fill(UI.Text(card.transform, open ? "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count : "Opens after " + e.needStage, 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 100, 180, 14);
             UI.Click(card, () => { shown = e.id; AudioManager.I.Sfx("click"); GameRoot.I.RefreshScreen(); });
         }
 
