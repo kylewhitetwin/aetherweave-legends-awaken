@@ -1,0 +1,194 @@
+using System.Collections.Generic;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// The Hearth's places (owner, 26 Dec 2026: "The Hearth plan", step 2): the Act 1 set (the city) and the Act 2 set (the
+    /// exile camp), each with its painted background, the times of day Muse paints it at, and the campaign background that
+    /// stands in until the painting arrives. The file names and times are the plan's "Backgrounds for Muse" list.
+    ///
+    /// Paintings go in Resources/Hearth as bg_&lt;name&gt;.png. The first time listed for a place is the plain file
+    /// (bg_tavern.png by day, bg_lookout.png by night); the others add their time (bg_tavern_night.png, bg_canals_dusk.png).
+    /// They are loaded by name when a scene opens, not held by the database, so 72 big paintings never sit in memory.
+    ///
+    /// In Act 2 a city scene plays as a flashback in its city place; a scene listed in CampReady plays at the camp instead.
+    /// </summary>
+    public static class HearthPlaces
+    {
+        public enum Time { Any, Dawn, Day, Dusk, Night }
+
+        public class Place
+        {
+            /// <summary>The name players see, and an outing's place.</summary>
+            public string name;
+            /// <summary>The painting: Resources/Hearth/bg_&lt;art&gt;.</summary>
+            public string art;
+            /// <summary>The times it is painted at; the first is the plain file.</summary>
+            public Time[] times;
+            /// <summary>The campaign background that stands in for it, and whether it is indoors (the hour doesn't change it then).</summary>
+            public string standIn; public bool indoor;
+            /// <summary>Part of the Act 2 camp (else the Act 1 city).</summary>
+            public bool camp;
+        }
+
+        static readonly Time[] AtDay = { Time.Day }, AtDawn = { Time.Dawn }, AtDusk = { Time.Dusk }, AtNight = { Time.Night },
+            DayNight = { Time.Day, Time.Night }, DayDusk = { Time.Day, Time.Dusk }, DawnDay = { Time.Dawn, Time.Day };
+
+        static readonly Dictionary<string, Place> all = Build();
+
+        static void Add(Dictionary<string, Place> d, string name, string art, Time[] times, string standIn, bool indoor = false, bool camp = false)
+        {
+            d.Add(name, new Place { name = name, art = art, times = times, standIn = standIn, indoor = indoor, camp = camp });
+        }
+
+        static Dictionary<string, Place> Build()
+        {
+            var d = new Dictionary<string, Place>();
+            // ---- Act 1: the city's shared places ----
+            Add(d, "The Tavern", "tavern", DayNight, "home", true);
+            Add(d, "Chinampa Fields", "chinampas", AtDay, "sky");
+            Add(d, "The Reed Shallows", "reeds", DayDusk, "sky");
+            Add(d, "The Lakeshore Reeds", "reeds", DayDusk, "sky");
+            Add(d, "The Racing Reach", "reeds", DayDusk, "sky");
+            Add(d, "The Great Ball Court", "ballcourt", AtDay, "festival");
+            Add(d, "Gatehouse Lookout", "lookout", AtNight, "night");
+            Add(d, "The Star Platform", "lookout", AtNight, "night");
+            Add(d, "The Tavern Roof", "lookout", AtNight, "night");
+            Add(d, "The Palace Roof", "lookout", AtNight, "sky");
+            Add(d, "Bathhouse", "bathhouse", AtDay, "sanctum", true);
+            Add(d, "The Great Bathhouse", "bathhouse", AtDay, "sanctum", true);
+            Add(d, "Your Room", "room", DayNight, "palace", true);
+            Add(d, "Palace Courtyard", "courtyard", AtDay, "council");
+            Add(d, "Palace Garden", "garden", DayNight, "ruins");
+            Add(d, "The Night Garden", "garden", DayNight, "camp");
+            Add(d, "The Garden at Night", "garden", DayNight, "camp");
+            Add(d, "The Palace Kitchens", "kitchens", AtDay, "home", true);
+            Add(d, "The Palace Stair", "palace_stair", AtDay, "council");
+            Add(d, "The Temple Steps", "temple_steps", DawnDay, "steps");
+            Add(d, "The Temple Plaza", "temple_steps", DawnDay, "steps");
+            Add(d, "The Festival Steps", "temple_steps", DawnDay, "festival");
+            Add(d, "Temple Summit", "temple_summit", DayNight, "steps");
+            Add(d, "The Sunwheel Ledge", "temple_summit", DayNight, "steps");
+            Add(d, "The West Gate", "west_gate", DawnDay, "sky");
+            Add(d, "Causeway", "west_gate", DawnDay, "sky");
+            Add(d, "The Fishers' Dock", "fishers_dock", AtDawn, "sky");
+            Add(d, "The Market Gate", "market_gate", AtDay, "market");
+            Add(d, "The Market Rooftops", "market_rooftops", AtDusk, "market");
+            Add(d, "The East Ring Market", "market", DayNight, "market");   // the campaign's bg_market and bg_market_eve, reused as they are
+            Add(d, "Renzo's Stall", "renzo_stall", AtDawn, "market");
+            Add(d, "The Pit", "pit", AtNight, "sanctum", true);
+            Add(d, "The School", "school", AtDay, "home", true);
+            // ---- Act 1: heroes' own places ----
+            Add(d, "The Dawn Mural", "place_nilo", AtDay, "market");
+            Add(d, "Kanek's Home", "place_kanek", AtDay, "home", true);
+            Add(d, "Mapach's Home", "place_mapach", AtDay, "home", true);
+            Add(d, "Nsaku's Home", "place_nsaku", AtDay, "home", true);
+            Add(d, "Tochin's Loft", "place_tochin", AtDay, "palace", true);
+            Add(d, "Tezca's Room", "place_tezca", AtDay, "palace", true);
+            Add(d, "Mazātl's Herb Garden", "place_mazatl", AtDay, "ruins");
+            Add(d, "The Drum Loft", "place_tzayul", AtDay, "home", true);
+            Add(d, "The Herald's Step", "place_tzayul", AtDay, "steps");
+            Add(d, "The Warden's Table", "place_tlachi", AtDay, "home", true);
+            Add(d, "Garrick's Forge", "place_garrick", AtDay, "home", true);
+            Add(d, "Bram's Training Yard", "place_bram", AtDay, "camp");
+            Add(d, "Hildergrant's Parlour", "place_hildergrant", AtDay, "palace", true);
+            Add(d, "Bartholomew's Workshop", "place_bartholomew", AtDay, "home", true);
+            Add(d, "Mateo's Salle", "place_mateo", AtDay, "council", true);
+            Add(d, "Ming's Lantern Workshop", "place_ming", AtDay, "home", true);
+            Add(d, "Aurelian's Water Steps", "place_aurelian", AtDay, "sky");
+            Add(d, "Caelum's Pavilion", "place_caelum", AtDay, "council", true);
+            Add(d, "Vesper's Nook", "place_vesper", AtDay, "home", true);
+            Add(d, "Lucien's Moon Terrace", "place_lucien", AtNight, "night");
+            Add(d, "Noct's Tower", "place_noct", AtDay, "sanctum", true);
+            Add(d, "Lumen's Stage", "place_lumen", AtDay, "council", true);
+            Add(d, "Thane's Grove", "place_thane", AtDay, "ruins");
+            Add(d, "Huo's Clinic", "place_huo", AtDay, "home", true);
+            Add(d, "Suamo's Guest House", "place_suamo", AtDay, "home", true);
+            Add(d, "Acoatl's Home", "place_acoatl", AtDay, "home", true);
+            Add(d, "Reyn's Camp", "place_reyn", AtNight, "camp");
+            Add(d, "Renzo's Clinic", "place_renzo_clinic", AtDay, "home", true);
+            Add(d, "The Carving Yard", "place_carving", AtDay, "council");
+            // ---- Act 2: the exile camp ----
+            Add(d, "The Camp Kitchen", "camp_kitchen", DayNight, "camp", false, true);
+            Add(d, "The River", "river", DayDusk, "sky", false, true);
+            Add(d, "The Lookout Rock", "lookout_rock", AtNight, "night", false, true);
+            Add(d, "The Hot Springs", "hot_springs", AtDay, "ruins", false, true);
+            Add(d, "Your Tent", "tent", DayNight, "camp", false, true);
+            Add(d, "The Olmec Ruins", "olmec_ruins", AtDay, "ruins", false, true);
+            Add(d, "The Ruined Ball Court", "ballcourt_ruins", AtDay, "ruins", false, true);
+            return d;
+        }
+
+        /// <summary>A place by its name, or null.</summary>
+        public static Place Get(string name) { Place p; return name != null && all.TryGetValue(name, out p) ? p : null; }
+
+        /// <summary>One act's set of places.</summary>
+        public static List<Place> Set(bool camp)
+        {
+            var l = new List<Place>();
+            foreach (var p in all.Values) if (p.camp == camp) l.Add(p);
+            return l;
+        }
+
+        // ---------- Act 2 ----------
+
+        /// <summary>Scenes that play at the camp in Act 2 instead of as a flashback, "hero/outing": a stars, bath or room scene
+        /// whose text fits the camp place as written (nothing of the city, the palace or the building in it). Only these two so
+        /// far; the scene sort (step 8) adds the rest as they are touched up and approved.</summary>
+        static readonly HashSet<string> CampReady = new HashSet<string> { "noct/stars", "bartholomew/bath" };
+
+        /// <summary>The camp's version of an outing in Act 2: its place, and the name it's listed under. False when it stays in the city.</summary>
+        public static bool CampVersion(string hero, string outing, out string place, out string name)
+        {
+            place = name = null;
+            if (!CampReady.Contains(hero + "/" + outing)) return false;
+            switch (outing)
+            {
+                case "stars": place = "The Lookout Rock"; name = "Stargazing from the lookout rock"; return true;
+                case "bath": place = "The Hot Springs"; name = "The hot springs"; return true;
+                case "room": place = "Your Tent"; name = "Your tent"; return true;
+            }
+            return false;
+        }
+
+        // ---------- backgrounds ----------
+
+        /// <summary>The time of day at an hour, as the outings count it (dawn 5 to 8, day to 17, dusk to 20, then night).</summary>
+        public static Time At(int hour) { return hour < 5 || hour >= 20 ? Time.Night : hour < 8 ? Time.Dawn : hour < 17 ? Time.Day : Time.Dusk; }
+
+        /// <summary>The painting names to try for a scene, best first (without "bg_"): the outing's own version, the place at that
+        /// time, the place's plain painting.</summary>
+        public static List<string> Art(string place, string outing, Time t)
+        {
+            var l = new List<string>();
+            var p = Get(place);
+            if (p == null) return l;
+            string art = p.art;
+            if (outing == "canoe") { art = "canals"; if (t == Time.Dusk) l.Add("canals_dusk"); }   // the canoe scenes are painted from the canoe, on the canals
+            else
+            {
+                if (outing == "nilo_final1" || outing == "nilo_final2") l.Add("market_gate_murals");   // both murals are up by his final scene
+                if (p.times[0] != t && System.Array.IndexOf(p.times, t) >= 0) l.Add(art + "_" + t.ToString().ToLowerInvariant());
+            }
+            l.Add(art);
+            return l;
+        }
+
+        /// <summary>The campaign background (Art/Backgrounds/bg_&lt;key&gt;) that stands in for a place: indoor places keep theirs;
+        /// outdoor ones take the sky of the hour when the outing has one (Any: the place by daylight).</summary>
+        public static string StandIn(string place, Time t)
+        {
+            var p = Get(place);
+            string k = p != null ? p.standIn : "sky";
+            if (p != null && p.indoor) return k;
+            if (t == Time.Night)
+            {
+                if (k == "market") return "market_eve";
+                return k == "camp" || k == "festival" ? k : "night";   // already lit by fires and torches
+            }
+            if (t == Time.Dusk) return k == "market" ? "market_eve" : k == "sky" || k == "ruins" ? "dusk" : k;
+            if (t == Time.Dawn) return k == "sky" || k == "ruins" ? "dawn" : k;
+            return k;
+        }
+    }
+}

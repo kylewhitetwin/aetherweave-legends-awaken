@@ -10,11 +10,11 @@ namespace Aetherweave
     /// The Hearth's scene player (owner, 26 Dec 2026: "The Hearth plan", step 1): the invitation list ("Spend time with ...")
     /// and a hero's outing scene played as a plain scene, a backdrop with his full-height picture and the dialogue box, laid
     /// over any screen. The hero's room (InteractRoomScreen, Spend time) and the 2D city prototype (Lodge2DScreen, Invite)
-    /// both use it. The outings, their scenes and their rules are the 3D city's (LodgeCityScreen.InviteOptions: story locks,
-    /// bond, dawn/day/dusk/night, hidden follow-ups); where a hero's routine puts him plays no part.
+    /// both use it. The outings, their scenes and their rules come from LodgeCityScreen.InviteOptions (story locks, bond, hidden
+    /// follow-ups); hours and routines play no part. Spend time lists his places (step 2), then the scenes there.
     ///
-    /// Backdrop: the place's own painting in Resources/Lodge2D/Scenes/&lt;place key&gt; when Muse has painted it, else the
-    /// closest campaign background (PlaceholderKey) until the Hearth's own backgrounds arrive (step 2).
+    /// Backdrop: the place's painting in Resources/Hearth when Muse has painted it, else a campaign background (HearthPlaces).
+    /// In Act 2 the city's scenes play as flashbacks, in a warm, faded light.
     /// </summary>
     public class HearthScene
     {
@@ -33,36 +33,92 @@ namespace Aetherweave
         /// <summary>Show the next line (a tap or a key).</summary>
         public void Advance() { advance = true; }
 
-        /// <summary>The list of a hero's outings (once a day): the open ones in gold, the shut ones dark with why. pick plays one.</summary>
-        public static void ShowInvites(CharacterData c, List<LodgeCityScreen.InviteOption> options, Action<LodgeCityScreen.InviteOption> pick)
+        /// <summary>A place a hero has scenes at, with those scenes in order.</summary>
+        public class PlaceGroup
         {
+            public string place; public List<LodgeCityScreen.InviteOption> scenes = new List<LodgeCityScreen.InviteOption>();
+            public bool Open { get { return scenes.Exists(o => string.IsNullOrEmpty(o.why)); } }
+            public bool Fresh { get { return scenes.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen); } }
+            public bool AllSeen { get { return scenes.TrueForAll(o => o.seen); } }
+        }
+
+        /// <summary>A hero's outings by place, in the order the places first appear.</summary>
+        public static List<PlaceGroup> ByPlace(List<LodgeCityScreen.InviteOption> options)
+        {
+            var list = new List<PlaceGroup>();
+            if (options == null) return list;
+            foreach (var o in options)
+            {
+                var g = list.Find(x => x.place == o.place);
+                if (g == null) list.Add(g = new PlaceGroup { place = o.place });
+                g.scenes.Add(o);
+            }
+            return list;
+        }
+
+        const string Tick = "<color=#ffd36a>✓</color>  ";
+        static string Small(string s) { return "\n<size=19>" + s + "</size>"; }
+
+        /// <summary>Spend time (once a day): pick a place he has scenes for, then a scene when the place has more than one. Open
+        /// ones are gold, shut ones dark with why; in Act 2 a city scene says it's a flashback. pick plays one.</summary>
+        public static void ShowInvites(CharacterData c, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick)
+        {
+            var groups = ByPlace(load());
             var m = GameRoot.I.Modal(780);
             GameRoot.ModalTitle(m, "Spend time with " + c.ShortName);
             if (LodgeCityScreen.InviteSpentToday)
                 GameRoot.ModalText(m, "You've already spent time with someone today. Come back tomorrow.", 22, UI.Mute);
-            else if (options == null || options.Count == 0)
+            else if (groups.Count == 0)
                 GameRoot.ModalText(m, c.ShortName + " has no scenes to share yet.", 22, UI.Mute);
             else
             {
                 GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + LodgeCityScreen.InviteBondGain + " bond.", 22, UI.Mute);
-                // a long list (a hero with many outings) scrolls inside the window
-                Transform list = m;
-                if (options.Count > 7)
+                var list = ListIn(m, groups.Count);
+                foreach (var g in groups)
                 {
-                    var holder = UI.Node("List", m);
-                    UI.Size(holder, -1, 7 * 70);
-                    list = UI.Scroll(holder, 6, 0);
-                }
-                foreach (var o in options)
-                {
-                    var oo = o;
-                    bool ok = string.IsNullOrEmpty(o.why);
-                    var b = UI.Button(list, (o.seen ? "<color=#ffd36a>✓</color>  " : "") + o.name + (ok ? "" : "  " + o.why), () => { GameRoot.I.CloseModal(); pick(oo); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                    UI.Size(b, -1, 62); b.interactable = ok;
+                    var gg = g;
+                    if (g.scenes.Count == 1) { SceneButton(list, g.scenes[0], g.place, pick); continue; }
+                    int seen = g.scenes.FindAll(o => o.seen).Count;
+                    var b = UI.Button(list, (g.AllSeen ? Tick : "") + g.place + Small(g.scenes.Count + " scenes" + (seen > 0 ? ", " + seen + " watched" : "")),
+                        () => { GameRoot.I.CloseModal(); ShowPlace(c, gg, load, pick); }, g.Open ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    UI.Size(b, -1, 78);   // a place whose scenes are all shut still opens, to show what each waits for
                 }
             }
             var row = GameRoot.ButtonRow(m);
+            if (TestMode.On)   // TEST MODE (remove before release): look at either act's places
+                UI.Size(UI.Button(row, Hearth.Act2 ? "Test: show Act 1" : "Test: show Act 2", () => { Hearth.TestAct(!Hearth.Act2); GameRoot.I.CloseModal(); ShowInvites(c, load, pick); }, BtnStyle.Dark, 20), 240, 60);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        /// <summary>The scenes at one place.</summary>
+        static void ShowPlace(CharacterData c, PlaceGroup g, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick)
+        {
+            var m = GameRoot.I.Modal(780);
+            GameRoot.ModalTitle(m, g.place);
+            var list = ListIn(m, g.scenes.Count);
+            foreach (var o in g.scenes) SceneButton(list, o, null, pick);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Back", () => { GameRoot.I.CloseModal(); ShowInvites(c, load, pick); }, BtnStyle.Dark), 200, 60);
+        }
+
+        /// <summary>Where a window's buttons go: the window itself, or a scrolling list when there are many.</summary>
+        static Transform ListIn(RectTransform m, int count)
+        {
+            if (count <= 6) return m;
+            var holder = UI.Node("List", m);
+            UI.Size(holder, -1, 6 * 86);
+            return UI.Scroll(holder, 6, 0);
+        }
+
+        /// <summary>One scene: under its place's name when it's the only one there, else by its own.</summary>
+        static void SceneButton(Transform list, LodgeCityScreen.InviteOption o, string place, Action<LodgeCityScreen.InviteOption> pick)
+        {
+            bool ok = string.IsNullOrEmpty(o.why);
+            string under = place != null ? o.name : "";
+            if (o.flashback) under += (under == "" ? "" : "  ·  ") + "Flashback";
+            if (!ok) under += (under == "" ? "" : "  ") + o.why;
+            var b = UI.Button(list, (o.seen ? Tick : "") + (place ?? o.name) + (under == "" ? "" : Small(under)), () => { GameRoot.I.CloseModal(); pick(o); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Size(b, -1, 78); b.interactable = ok;
         }
 
         void BuildUI()
@@ -129,23 +185,25 @@ namespace Aetherweave
             scene.gameObject.SetActive(true); scene.SetAsLastSibling();
             SetBoxVisible(false);
             sceneBody.enabled = false; sceneBack.enabled = false;
-            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">With " + c.ShortName + "</color></size>";
+            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName + "</color></size>";
             placeTitle.enabled = true;
             yield return Fade(0f, 0.96f, 0.5f);
             if (!Alive) { Playing = false; yield break; }
             yield return new WaitForSecondsRealtime(1.3f);
             if (!Alive) { Playing = false; yield break; }
             placeTitle.enabled = false;
-            // the backdrop fades in over the dark; any-time places are dimmed blue after dark (the paintings are in daylight)
-            bool painted;
+            // the backdrop fades in over the dark; an any-time place not painted for the night is dimmed blue after dark, and a
+            // flashback has the warm, faded light of a memory
+            bool lit;
             Rect uv;
-            var back = Backdrop(o, out painted, out uv);
+            var back = Backdrop(o, out lit, out uv);
             if (back != null)
             {
                 sceneBack.texture = back; sceneBack.uvRect = uv; sceneBack.enabled = true;
                 backFit.aspectRatio = uv.height > 0f ? (back.width * uv.width) / Mathf.Max(1f, back.height * uv.height) : 16f / 9f;
-                int hr = DateTime.Now.Hour; bool dark = (hr >= 20 || hr < 5) && !o.dawn && !o.day && !o.dusk && !o.night;
+                bool dark = !lit && o.Time == HearthPlaces.Time.Any && HearthPlaces.At(DateTime.Now.Hour) == HearthPlaces.Time.Night;
                 var tint = dark ? new Color(0.55f, 0.6f, 0.85f, 1f) : Color.white;
+                if (o.flashback) tint *= new Color(1f, 0.87f, 0.68f, 1f);
                 for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.5f) { if (!Alive) { Playing = false; yield break; } sceneBack.color = new Color(tint.r, tint.g, tint.b, t); yield return null; }
                 sceneBack.color = tint;
             }
@@ -242,77 +300,23 @@ namespace Aetherweave
 
         // ---------- backdrops ----------
 
-        /// <summary>A place's backdrop file name: "Tochin's Loft" is tochins_loft, "The Great Ball Court" great_ball_court.</summary>
-        public static string PlaceKey(string place)
+        /// <summary>The backdrop for an outing: its painting (Resources/Hearth, HearthPlaces.Art) when Muse has painted it, else the
+        /// campaign background that stands in. An any-time scene takes the clock's time. lit: a painting made for that time.</summary>
+        static Texture Backdrop(LodgeCityScreen.InviteOption o, out bool lit, out Rect uv)
         {
-            var sb = new System.Text.StringBuilder();
-            foreach (char ch in (place ?? "").ToLowerInvariant())
-                if (char.IsLetterOrDigit(ch)) sb.Append(ch);
-                else if (ch == ' ' || ch == '-') { if (sb.Length > 0 && sb[sb.Length - 1] != '_') sb.Append('_'); }
-            var k = sb.ToString().Trim('_');
-            return k.StartsWith("the_") ? k.Substring(4) : k;
-        }
-
-        /// <summary>Places indoors: one campaign background whatever the hour (home: a room with shelves and a doorway;
-        /// palace: a palace room at night with a window over the city; sanctum: a torch-lit stone hall).</summary>
-        static readonly Dictionary<string, string> Indoor = new Dictionary<string, string>
-        {
-            { "Your Room", "palace" }, { "Tezca's Room", "palace" }, { "Tochin's Loft", "palace" }, { "Hildergrant's Parlour", "palace" },
-            { "The Tavern", "home" }, { "The Palace Kitchens", "home" }, { "Acoatl's Home", "home" }, { "Nsaku's Home", "home" },
-            { "Kanek's Home", "home" }, { "Mapach's Home", "home" }, { "Suamo's Guest House", "home" }, { "Garrick's Forge", "home" },
-            { "Bartholomew's Workshop", "home" }, { "Ming's Lantern Workshop", "home" }, { "Huo's Clinic", "home" }, { "Renzo's Clinic", "home" },
-            { "The Drum Loft", "home" }, { "The Warden's Table", "home" }, { "The School", "home" }, { "Vesper's Nook", "home" },
-            { "Bathhouse", "sanctum" }, { "The Great Bathhouse", "sanctum" }, { "Noct's Tower", "sanctum" }, { "The Pit", "sanctum" },
-            { "Mateo's Salle", "council" }, { "Lumen's Stage", "council" }, { "Caelum's Pavilion", "council" },
-        };
-
-        /// <summary>Places outdoors, by daylight; dawn, sundown and after-dark outings swap to the matching sky (OutdoorAt).</summary>
-        static readonly Dictionary<string, string> Outdoor = new Dictionary<string, string>
-        {
-            { "Palace Courtyard", "council" }, { "The Palace Stair", "council" }, { "The Carving Yard", "council" },
-            { "Palace Garden", "ruins" }, { "Thane's Grove", "ruins" }, { "Mazātl's Herb Garden", "ruins" },
-            { "The Night Garden", "camp" }, { "The Garden at Night", "camp" }, { "Reyn's Camp", "camp" }, { "Bram's Training Yard", "camp" },
-            { "Renzo's Stall", "market" }, { "The Market Gate", "market" }, { "The East Ring Market", "market" }, { "The Market Rooftops", "market" },
-            { "The Dawn Mural", "market" },
-            { "The Temple Steps", "steps" }, { "The Festival Steps", "festival" }, { "The Temple Plaza", "steps" }, { "The Herald's Step", "steps" },
-            { "The Great Ball Court", "festival" }, { "Temple Summit", "steps" }, { "The Sunwheel Ledge", "steps" },
-            { "Gatehouse Lookout", "night" }, { "The Star Platform", "night" }, { "The Tavern Roof", "night" }, { "The Palace Roof", "sky" },
-            { "Lucien's Moon Terrace", "night" },
-            { "Chinampa Fields", "sky" }, { "The Racing Reach", "sky" }, { "The Reed Shallows", "sky" }, { "The Lakeshore Reeds", "sky" },
-            { "The Fishers' Dock", "sky" }, { "Causeway", "sky" }, { "The West Gate", "sky" }, { "Aurelian's Water Steps", "sky" },
-        };
-
-        /// <summary>True when the place has its own placeholder entry (indoor or outdoor) rather than the plain sky.</summary>
-        public static bool KnownPlace(string place) { return place != null && (Indoor.ContainsKey(place) || Outdoor.ContainsKey(place)); }
-
-        /// <summary>The closest campaign background (Art/Backgrounds/bg_&lt;key&gt;) for an outing whose place isn't painted yet:
-        /// indoor places keep theirs; outdoor ones take the sky of the outing's hour (dawn, sundown, night).</summary>
-        public static string PlaceholderKey(string place, bool dawn, bool day, bool dusk, bool night)
-        {
-            string k;
-            if (place != null && Indoor.TryGetValue(place, out k)) return k;
-            if (place == null || !Outdoor.TryGetValue(place, out k)) k = "sky";
-            if (night)
+            uv = new Rect(0, 0, 1, 1); lit = false;
+            var now = o.Time != HearthPlaces.Time.Any ? o.Time : HearthPlaces.At(DateTime.Now.Hour);
+            foreach (var n in HearthPlaces.Art(o.place, o.outing, now))
             {
-                if (k == "market") return "market_eve";
-                if (k == "camp" || k == "festival" || k == "sanctum") return k;   // already lit by fires and torches
-                return "night";
+                var own = Resources.Load<Texture2D>("Hearth/bg_" + n);
+                if (own == null) continue;
+                var p = HearthPlaces.Get(o.place);
+                lit = n.EndsWith("_night") || (p != null && p.times[0] == HearthPlaces.Time.Night);
+                return own;
             }
-            if (dusk) return k == "market" ? "market_eve" : k == "sky" || k == "ruins" ? "dusk" : k;
-            if (dawn) return k == "sky" || k == "ruins" ? "dawn" : k;
-            return k;
-        }
-
-        /// <summary>The backdrop for an outing: its painting (Resources/Lodge2D/Scenes) when there is one, else the placeholder.</summary>
-        static Texture Backdrop(LodgeCityScreen.InviteOption o, out bool painted, out Rect uv)
-        {
-            uv = new Rect(0, 0, 1, 1);
-            var own = Resources.Load<Texture2D>("Lodge2D/Scenes/" + PlaceKey(o.place));
-            painted = own != null;
-            if (own != null) return own;
             var db = Game.DB;
             if (db == null) return null;
-            var key = PlaceholderKey(o.place, o.dawn, o.day, o.dusk, o.night);
+            var key = HearthPlaces.StandIn(o.place, o.Time);
             Sprite s = null;
             foreach (var b in db.backgrounds) if (b != null && b.key == key) { s = b.sprite; break; }
             if (s == null) s = db.Background("palace");

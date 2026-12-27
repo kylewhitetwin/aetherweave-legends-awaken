@@ -188,11 +188,11 @@ namespace Aetherweave
 
         HearthScene player;
 
-        /// <summary>Spend time: his outings (story locks, bond and hour as ever; his routine plays no part), then the scene here.</summary>
+        /// <summary>Spend time: pick a place he has scenes for (story locks and bond as ever; hours and routines are dropped), then the scene plays here.</summary>
         void SpendTime()
         {
             if (player != null && player.Playing) return;
-            HearthScene.ShowInvites(c, LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)));
+            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(o)));
         }
 
         IEnumerator PlayScene(LodgeCityScreen.InviteOption o)

@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Aetherweave
 {
     /// <summary>
@@ -16,5 +18,21 @@ namespace Aetherweave
         /// <summary>The 2D city prototype's switch (top-down palace courtyard, owner 24 Dec): hidden with the 3D city for 1.0
         /// (owner, 26 Dec), since the Hearth screen replaces it; its code and screen stay.</summary>
         public static readonly bool City2DEnabled = false;
+
+        const string TestActKey = "aw.test.hearth.act2";
+
+        /// <summary>The Hearth is in Act 2 (step 2): Act 1's last stage is cleared, so city scenes are flashbacks and the camp's
+        /// places are open. Unlike Game.Act2Started, test mode doesn't force it: there a button in Spend time picks the act.</summary>
+        public static bool Act2
+        {
+            get
+            {
+                if (TestMode.On && PlayerPrefs.HasKey(TestActKey)) return PlayerPrefs.GetInt(TestActKey, 0) == 1;   // TEST MODE (remove before release)
+                return Game.Save != null && Game.DB != null && !string.IsNullOrEmpty(Game.DB.act2StartsAfter) && Game.Save.cleared.Contains(Game.DB.act2StartsAfter);
+            }
+        }
+
+        /// <summary>TEST MODE (remove before release): shows the other act's Hearth, whatever the story says.</summary>
+        public static void TestAct(bool act2) { PlayerPrefs.SetInt(TestActKey, act2 ? 1 : 0); PlayerPrefs.Save(); }
     }
 }

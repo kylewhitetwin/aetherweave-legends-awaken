@@ -26,11 +26,17 @@ namespace Aetherweave
         public class SceneLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest; }
 
         /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).
-        /// dawn/day/dusk/night: the outing happens only then (its scene picks a matching placeholder backdrop in the Hearth).</summary>
-        public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; public bool dawn, day, dusk, night; }
+        /// dawn/day/dusk/night: the scene is set then (its backdrop follows; with the 3D city off it can be played at any hour).</summary>
+        public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; public bool dawn, day, dusk, night;
+            /// <summary>In Act 2: a city scene remembered (it plays in its city place), or the camp's version of a scene (HearthPlaces.CampVersion).</summary>
+            public bool flashback, camp;
+            /// <summary>The time of day the scene is set at, or Any.</summary>
+            public HearthPlaces.Time Time { get { return dawn ? HearthPlaces.Time.Dawn : day ? HearthPlaces.Time.Day : dusk ? HearthPlaces.Time.Dusk : night ? HearthPlaces.Time.Night : HearthPlaces.Time.Any; } } }
 
-        /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules (story lock, bond, the
-        /// hour flags, hidden follow-ups). Nothing here depends on where his routine (HeroCityHours) puts him: the Hearth uses it.</summary>
+        /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules (story lock, bond, hidden
+        /// follow-ups). Routines and hours are dropped with the 3D city (the Hearth plan, step 2: every scene is open any time,
+        /// except for its story lock). In Act 2 (Hearth.Act2) a scene moves to the camp when it has a camp version; any other city
+        /// scene is a flashback, except those that only open in Act 2 (they can't be memories of Act 1; the scene sort places them).</summary>
         public static List<InviteOption> InviteOptions(string heroId)
         {
             var list = new List<InviteOption>();
@@ -40,6 +46,7 @@ namespace Aetherweave
             if (!InviteScenes.TryGetValue(SceneKey(c.id), out scenes) || scenes == null) return list;
             int hour = DateTime.Now.Hour;
             bool dawn = hour >= 5 && hour < 8, dusk = hour >= 17 && hour < 20, night = hour >= 17 || hour < 5;   // dusk counts as after dark, as in the 3D city
+            bool hours = Hearth.Lodge3DEnabled, act2 = Hearth.Act2;
             int bond = Game.Owned(c.id).bond;
             foreach (var o in Outings)
             {
@@ -48,12 +55,18 @@ namespace Aetherweave
                 if (OutingHidden(o.id) && !TestMode.On) continue;   // TEST MODE (remove before release): both versions of a final scene show
                 string need = StoryNeed(c.id, o.id);
                 string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
-                    : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : o.duskOnly && !dusk ? "(at sundown)" : "";
+                    : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : !hours ? "" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : o.duskOnly && !dusk ? "(at sundown)" : "";
                 if (TestMode.On) why = "";   // TEST MODE (remove before release): bond, story and hour don't shut an outing
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
                 var opt = new InviteOption { outing = o.id, name = o.name + TestVersion(o.id), place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>(),
                                            dawn = o.dawnOnly, day = o.dayOnly, dusk = o.duskOnly, night = o.nightOnly };
+                if (act2)
+                {
+                    string campPlace, campName;
+                    if (HearthPlaces.CampVersion(SceneKey(c.id), o.id, out campPlace, out campName)) { opt.camp = true; opt.place = campPlace; opt.name = campName; }
+                    else opt.flashback = !OpensInAct2(need);
+                }
                 bool feast = FeastDone;
                 foreach (var l in lines)
                 {
@@ -63,6 +76,12 @@ namespace Aetherweave
                 list.Add(opt);
             }
             return list;
+        }
+
+        /// <summary>A story lock that only opens once Act 1 is over.</summary>
+        static bool OpensInAct2(string need)
+        {
+            return need != null && (need == DurganFreed || need == BartholomewFreed || need == "" || (Game.DB != null && (need == Game.DB.act2StartsAfter || need == Game.DB.act2EndsAfter)));
         }
 
         /// <summary>The name a guest of a scene shows: a non-hero's own name, else the hero's short name (griff shows Nsaku),

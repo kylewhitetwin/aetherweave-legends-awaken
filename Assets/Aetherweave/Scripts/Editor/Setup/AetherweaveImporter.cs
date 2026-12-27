@@ -53,6 +53,8 @@ namespace Aetherweave.EditorTools
         public const string PrivateSideRoot = "Assets/Aetherweave/Private/Resources/Sides";
         /// <summary>The 2D city's painted district maps (one big picture each): kept sharp up to 4096, mipmapped for phones.</summary>
         public const string Lodge2DRoot = "Assets/Aetherweave/Resources/Lodge2D";
+        /// <summary>The Hearth's painted places (bg_&lt;name&gt;.png, HearthPlaces): textures loaded by name when a scene opens.</summary>
+        public const string HearthRoot = "Assets/Aetherweave/Resources/Hearth/";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
         /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
         public const string SpriteRoot = "Assets/Aetherweave/Resources/BattleSprites";
@@ -193,7 +195,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot) || assetPath.StartsWith(Lodge2DRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot) || assetPath.StartsWith(Lodge2DRoot) || assetPath.StartsWith(HearthRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -227,9 +229,9 @@ namespace Aetherweave.EditorTools
                 ti.maxTextureSize = 1024;
                 return;
             }
-            if (path.StartsWith(Lodge2DRoot))
+            if (path.StartsWith(Lodge2DRoot) || path.StartsWith(HearthRoot))
             {
-                // a district map (and an outing backdrop, Lodge2D/Scenes) is one big painting drawn as a texture: sharp up to 4096, mipmapped so it stays smooth
+                // a district map (and a Hearth place, Resources/Hearth) is one big painting drawn as a texture: sharp up to 4096, mipmapped so it stays smooth
                 // when the phone shows it smaller
                 ti.textureType = TextureImporterType.Default;
                 ti.mipmapEnabled = true;
@@ -267,7 +269,7 @@ namespace Aetherweave.EditorTools
         public static TextureImporterFormat AndroidBlock(string path)
         {
             if (path.StartsWith(SpriteRoot) || path.StartsWith(PrivateSpriteRoot)) return TextureImporterFormat.ASTC_8x8;
-            if (path.StartsWith(ArtRoot + "/Backgrounds/")) return TextureImporterFormat.ASTC_8x8;
+            if (path.StartsWith(ArtRoot + "/Backgrounds/") || path.StartsWith(HearthRoot)) return TextureImporterFormat.ASTC_8x8;
             if (path.StartsWith(CityTexRoot) && path.Contains("_pano_")) return TextureImporterFormat.ASTC_8x8;
             return TextureImporterFormat.ASTC_6x6;
         }

@@ -1124,12 +1124,33 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // the Hearth (owner, 26 Dec): the 3D city is switched off, and every outing plays as a plain scene on a backdrop
   Check(!Hearth.Lodge3DEnabled,"Hearth: the 3D lodge city is switched off for 1.0");
   { var keys=new HashSet<string>{"palace","home","sanctum","council","ruins","camp","market","market_eve","steps","festival","night","sky","dawn","dusk"};
-    var unmapped=LodgeCityScreen.AllOutingPlaces().FindAll(pl=>!HearthScene.KnownPlace(pl));
-    Check(unmapped.Count==0,"Hearth: every outing place has a placeholder backdrop"+(unmapped.Count>0?" (missing: "+string.Join(", ",unmapped.ToArray())+")":""));
-    bool allKeys=true; foreach(var pl in LodgeCityScreen.AllOutingPlaces()) foreach(var t in new[]{0,1,2,3,4}) allKeys&=keys.Contains(HearthScene.PlaceholderKey(pl,t==1,t==2,t==3,t==4));
-    Check(allKeys,"Hearth: placeholder backdrops are campaign backgrounds");
-    Check(HearthScene.PlaceholderKey("Gatehouse Lookout",false,false,false,true)=="night" && HearthScene.PlaceholderKey("Renzo's Stall",false,false,false,true)=="market_eve" && HearthScene.PlaceholderKey("Your Room",false,false,false,true)=="palace" && HearthScene.PlaceholderKey("The Fishers' Dock",true,false,false,false)=="dawn","Hearth: backdrops follow the outing's hour outdoors, not indoors");
-    Check(HearthScene.PlaceKey("Tochin's Loft")=="tochins_loft" && HearthScene.PlaceKey("The Great Ball Court")=="great_ball_court","Hearth: painted backdrops keep their file names");
+    var times=new[]{HearthPlaces.Time.Any,HearthPlaces.Time.Dawn,HearthPlaces.Time.Day,HearthPlaces.Time.Dusk,HearthPlaces.Time.Night};
+    var unmapped=LodgeCityScreen.AllOutingPlaces().FindAll(pl=>HearthPlaces.Get(pl)==null||HearthPlaces.Get(pl).camp);
+    Check(unmapped.Count==0,"Hearth: every outing place is in the Act 1 set"+(unmapped.Count>0?" (missing: "+string.Join(", ",unmapped.ToArray())+")":""));
+    var places=HearthPlaces.Set(false); places.AddRange(HearthPlaces.Set(true));
+    bool allKeys=true; foreach(var pl in places) foreach(var t in times) allKeys&=keys.Contains(HearthPlaces.StandIn(pl.name,t));
+    Check(allKeys && HearthPlaces.Set(true).Count==7,"Hearth: every place in both sets has a campaign background to stand in, and the camp has its seven");
+    Check(HearthPlaces.StandIn("Gatehouse Lookout",HearthPlaces.Time.Night)=="night" && HearthPlaces.StandIn("Renzo's Stall",HearthPlaces.Time.Night)=="market_eve" && HearthPlaces.StandIn("Your Room",HearthPlaces.Time.Night)=="palace" && HearthPlaces.StandIn("The Fishers' Dock",HearthPlaces.Time.Dawn)=="dawn","Hearth: stand-ins follow the outing's hour outdoors, not indoors");
+    Func<string,string,HearthPlaces.Time,string> Art=(pl,o,t)=>string.Join(",",HearthPlaces.Art(pl,o,t).ToArray());
+    Check(Art("The Tavern","tavern",HearthPlaces.Time.Night)=="tavern_night,tavern" && Art("The Tavern","tavern",HearthPlaces.Time.Dawn)=="tavern" && Art("Gatehouse Lookout","stars",HearthPlaces.Time.Night)=="lookout" && Art("The Reed Shallows","pizo_reeds",HearthPlaces.Time.Dusk)=="reeds_dusk,reeds","Hearth: a painting's time variant comes before its plain file");
+    Check(Art("Chinampa Fields","canoe",HearthPlaces.Time.Dusk)=="canals_dusk,canals" && Art("The Market Gate","nilo_final2",HearthPlaces.Time.Day)=="market_gate_murals,market_gate","Hearth: canoe scenes use the canals, Nilo's final scene the finished murals");
+    Check(HearthPlaces.At(5)==HearthPlaces.Time.Dawn && HearthPlaces.At(8)==HearthPlaces.Time.Day && HearthPlaces.At(17)==HearthPlaces.Time.Dusk && HearthPlaces.At(20)==HearthPlaces.Time.Night && HearthPlaces.At(4)==HearthPlaces.Time.Night,"Hearth: the hour's time of day");
+    // step 2: no scene waits for an hour, and Act 2 turns city scenes into flashbacks
+    string start=db.act2StartsAfter; var act=new List<string>(SL.cleared); SL.cleared.Remove(start);
+    foreach(var hid in new[]{"noct","durgan","tavi","bartholomew"}) { if(Game.Owned(hid)==null) Game.AddHero(hid); Game.Owned(hid).bond=5; }
+    Func<string,string,LodgeCityScreen.InviteOption> At=(h,o)=>LodgeCityScreen.InviteOptions(h).Find(x=>x.outing==o);
+    bool hourless=true; foreach(var ch in db.characters) if(ch!=null) foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.why!="" && !o.why.StartsWith("(bond ") && !o.why.StartsWith("(after stage ") && !o.why.StartsWith("(in Act 2") && !o.why.StartsWith("(after Act 2") && !o.why.StartsWith("(later ")) hourless=false;
+    Check(hourless && At("noct","stars").why=="" && At("tavi","tavi_roofs").why=="" && At("noct","ball").why=="","Hearth: scenes are open at any hour; only the story and bond shut them");
+    Check(!Hearth.Act2 && !At("noct","tavern").flashback && !At("noct","stars").camp && At("noct","stars").place=="Gatehouse Lookout","Hearth: in Act 1 scenes play as they are");
+    SL.cleared.Add(start);
+    var ns=At("noct","stars");
+    Check(Hearth.Act2 && At("noct","tavern").flashback && At("noct","tavern").place=="The Tavern" && ns.camp && !ns.flashback && ns.place=="The Lookout Rock" && At("bartholomew","bath").place=="The Hot Springs","Hearth: in Act 2 city scenes are flashbacks and camp versions move to the camp");
+    Check(At("durgan","tavern")!=null && At("durgan","tavern").why=="" && !At("durgan","tavern").flashback && !At("bram","tavern").flashback && At("bram","canoe").flashback,"Hearth: a scene that only opens in Act 2 is never a flashback");
+    bool campOk=true; foreach(var ch in db.characters) if(ch!=null) foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) campOk&=HearthPlaces.Get(o.place)!=null && HearthPlaces.Get(o.place).camp==o.camp && !(o.camp&&o.flashback);
+    Check(campOk,"Hearth: in Act 2 every scene has a place in the right set");
+    var opts2=LodgeCityScreen.InviteOptions("noct"); var groups=HearthScene.ByPlace(opts2); int inGroups=0; foreach(var g in groups) inGroups+=g.scenes.Count;
+    Check(inGroups==opts2.Count && groups.Count>1 && groups.TrueForAll(g=>g.scenes.TrueForAll(o=>o.place==g.place)) && HearthScene.ByPlace(null).Count==0,"Hearth: Spend time lists each scene once, under its place");
+    SL.cleared.Clear(); SL.cleared.AddRange(act);
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";
     foreach(var ch in db.characters){ if(ch==null||Game.Owned(ch.id)==null) continue; foreach(var o in LodgeCityScreen.InviteOptions(ch.id)) if(o.lines==null||o.lines.Count==0){ lined=false; empty+=" "+ch.id+"/"+o.outing; } }

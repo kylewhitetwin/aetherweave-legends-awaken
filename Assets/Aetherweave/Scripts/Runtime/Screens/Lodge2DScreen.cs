@@ -624,7 +624,7 @@ namespace Aetherweave
 
         void ShowInvites(Actor a)
         {
-            HearthScene.ShowInvites(a.c, Options(a), o => GameRoot.I.StartCoroutine(PlayInvite(a, o)));
+            HearthScene.ShowInvites(a.c, () => Options(a), o => GameRoot.I.StartCoroutine(PlayInvite(a, o)));
         }
 
         HearthScene player;
@@ -640,9 +640,6 @@ namespace Aetherweave
             inviteCache.Clear();
             inScene = false;
         }
-
-        /// <summary>A place's backdrop file name (HearthScene.PlaceKey).</summary>
-        public static string PlaceKey(string place) { return HearthScene.PlaceKey(place); }
 
         public override void OnKey(KeyCode k)
         {
