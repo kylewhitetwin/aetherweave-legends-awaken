@@ -39,11 +39,14 @@ if(mode=="heroes"){
  var shells=new[]{ new[]{"lucien","rowan","pip","kael"}, new[]{"garrick","toma","finn","noct"}, new[]{"corin","reyn","jasper","tavi"} }; var spare=new Dictionary<string,string>{{"lucien","brannoc"},{"rowan","renzo"},{"pip","bram"},{"kael","xico"},{"garrick","thane"},{"toma","cuica"},{"finn","xico"},{"noct","lanu"},{"corin","kusi"},{"reyn","ozric"},{"jasper","marrek"},{"tavi","pizo"}};
  var waves=new[]{ new[]{new[]{"thornboar","gloommoth","reefjaw"},new[]{"direwolf","sungolem","gloommoth"}}, new[]{new[]{"reefjaw","cinderbat","reefjaw"},new[]{"stormdrake","cinderbat"}}, new[]{new[]{"ironshod_boar","ironshod_badger","warhound_tracker"},new[]{"ironshod_ram","ironshod_captain"}}, new[]{new[]{"sungolem","mossling"},new[]{"ev_golem"}} };
  var fights=new List<StageData>(); foreach(var ws in waves){ var st=new StageData(); st.level=L; st.waves=new List<EnemyWave>(); foreach(var w in ws){ var ew=new EnemyWave(); foreach(var e in w) ew.enemies.Add(EN[e]); st.waves.Add(ew); } fights.Add(st); }
- int hn=-1; foreach(var c in CH.Values){ hn++; if(hn%parts!=part) continue; var line="H\t"+c.id+"\t"+c.rarity+"\t"+ClassInfo.Name(c.Class); 
+ // env MODS="id:hp:atk,..." tries stat changes; ONLY=1 measures just those heroes
+ var modOf=new Dictionary<string,StatModifiers>(); var only=new HashSet<string>(); { var me=Environment.GetEnvironmentVariable("MODS"); if(!string.IsNullOrEmpty(me)) foreach(var m in me.Split(',')){ var q=m.Split(':'); modOf[q[0]]=new StatModifiers{hp=float.Parse(q[1],inv),atk=float.Parse(q[2],inv)}; only.Add(q[0]); } }
+ if(Environment.GetEnvironmentVariable("ONLY")!="1") foreach(var kv in modOf) CH[kv.Key].statModifiers=kv.Value;   // the whole cast with the changes in
+ bool just=Environment.GetEnvironmentVariable("ONLY")=="1"; int hn=-1; foreach(var c in CH.Values){ if(just&&!only.Contains(c.id)) continue; hn++; if(hn%parts!=part) continue; var was=c.statModifiers; if(just&&modOf.ContainsKey(c.id)) c.statModifiers=modOf[c.id]; var line="H\t"+c.id+"\t"+c.rarity+"\t"+ClassInfo.Name(c.Class); 
   foreach(var sh in shells){ float sum=0; foreach(var st in fights){ var ids=new List<string>(); foreach(var x in sh) ids.Add(Game.Card(x)==Game.Card(c.id)?spare[x]:x); ids.Add(c.id); var arr=ids.ToArray();
     float lo=0.2f,hi=12f; for(int it=0;it<9;it++){ float mid=Mathf.Sqrt(lo*hi); st.enemyPower=st.enemyAttack=mid; if(Fight(st,()=>Squad(arr,L,cl,2,2,4,7),40,4000)[0]>=50f) lo=mid; else hi=mid; } sum+=(float)Math.Log(lo); }
    line+="\t"+(sum/fights.Count).ToString("0.0000",inv); }
-  Console.WriteLine(line); }
+  c.statModifiers=was; Console.WriteLine(line); }
 }
 if(mode=="towers"){
  // [level, climb, weapon, weapon rank, relic, moves] of three stages of a player's growth
