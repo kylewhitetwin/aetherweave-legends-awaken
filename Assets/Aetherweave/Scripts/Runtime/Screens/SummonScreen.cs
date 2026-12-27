@@ -272,8 +272,17 @@ namespace Aetherweave
                 if (i == 0) TutorialCoach.Mark("banner_forge", wt);
                 Unlocks.Badge(wt, Feature.Weapons, 34);
                 var wf = cfg.Featured5(fb);
-                var wth = Widgets.PortraitBox(wt.transform, fb.art != null ? fb.art : wf != null ? wf.icon : null, Color.white, "Thumb");
+                // a limited forge shows the weapon it features, whole, on a glow (Kyle, 27 Dec); the standard one its art or the crystal
+                var wth = UI.Image(wt.transform, new Color32(24, 12, 10, 255), UI.RoundedSmall, "Thumb"); wth.raycastTarget = false;
                 UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(172, 92));
+                if (wf == null && fb.art != null) UI.Fill(Widgets.PortraitBox(wth.transform, fb.art, Color.white, "Art").rectTransform);
+                else
+                {
+                    var wg = UI.Image(wth.transform, new Color(1f, 0.55f, 0.25f, 0.5f), UI.Soft, "Glow"); wg.raycastTarget = false; UI.Fill(wg.rectTransform, 24, 0, 24, 0);
+                    var wic = UI.Image(wth.transform, Color.white, wf != null ? wf.icon : Game.DB.fangIcon, "Weapon"); wic.preserveAspect = true; wic.raycastTarget = false;
+                    if (wic.sprite == null) wic.color = Color.clear;
+                    UI.Fill(wic.rectTransform, 2, 2, 2, 2);
+                }
                 string sub = !string.IsNullOrEmpty(fb.subtitle) ? fb.subtitle : wf != null ? "Featured: " + wf.displayName : "Weapon summons";
                 var wn = UI.Text(wt.transform, fb.name + "\n<size=18>" + sub + "</size>", 26, fsel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Fill(wn.rectTransform, 200, 12, 18, 12); FitText(wn);
