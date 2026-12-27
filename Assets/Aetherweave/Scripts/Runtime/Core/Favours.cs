@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Aetherweave
 {
     /// <summary>
-    /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the twelve are in the review doc under "Favours"): three a day at the
+    /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the first twelve are in the review doc under "Favours", the last three are only here): three a day at the
     /// Hearth, one of them for a pair. Somebody asks, you pick who helps, he gets his line (or the favour's "anyone else" line),
     /// and one small choice changes the reply. The right hero earns more bond, and the right pair counts toward their pair scene
     /// (step 6). A hero helps once a day. These are Act 1's, set in the city: the camp gets its own with step 7, so in Act 2 there
@@ -117,6 +117,26 @@ namespace Aetherweave
                     other = "{0} says it perfectly, to the front row.",
                     moment = "There's one line left. It's only \"good night\". Do you think I could?", asked = true, a = "\"Go on.\"", b = "\"Wait for the herald.\"",
                     replyA = "GOOD NIGHT! ...They said it back. All of them. They said it BACK!", replyB = "Right. Yes. Rules. ...I'll whisper it. Nobody can tell me off for a whisper." },
+                // step 6 (26 Dec; the owner left the text to Claude): one for Xook and Tochin, and two more for variety
+                new Favour { id = "monster", title = "A hundred teeth", place = "Causeway", asker = "The schoolteacher", needs = "Needs two who aren't afraid of the water.", pair = true,
+                    ask = "The little ones won't cross the bridge to school. They say there's a monster under it with a hundred teeth. I've told them there's no such thing. I'd like somebody to go and make sure.",
+                    right = new[,] { { "finn", "Under the bridge? I swim there every morn... Oh. Oh no." }, { "pip", "It's all right, everybody! It's only Xook! He's on OUR side!" } },
+                    together = "By noon there's a long line of children waiting to be pulled across the canal by the monster.",
+                    other = "{0} and {1} look under the bridge all morning. They find one sandal, and a very surprised heron.",
+                    moment = "The smallest one still won't put a foot on the bridge.", a = "Wait with her", b = "Hold out a hand",
+                    replyA = "She went over last. She's told everyone that she was first.", replyB = "She took it. She hasn't let go of it since. You may have to stay for lessons." },
+                new Favour { id = "kiln", title = "Sixty bowls", place = "The East Ring Market", asker = "The potter", needs = "Needs someone who understands a fire.",
+                    ask = "My kiln's going cold with sixty bowls in it. Too cool and they're mud. Too hot and they're gravel. I've been up two nights with it, and I've started calling it names.",
+                    right = new[,] { { "garrick", "Don't feed it. Let it breathe first. ...There. It was only sulking." }, { "toma", "Lots of little pieces, not one big one. Little fires add up." }, { "corin", "It's got a chill. I'd know one anywhere. Blankets on that side, please." } },
+                    other = "{0} blows on it. It goes out. He blows on it again, and it comes back angry.",
+                    moment = "Fifty-nine come out perfect. One has a dent in it, just the size of a thumb.", a = "Keep it", b = "Give it to the dog",
+                    replyA = "That's my thumb. I fell asleep holding it. ...You keep it, then. Nobody else has got one.", replyB = "He's got eleven already. He's very proud of them." },
+                new Favour { id = "dance", title = "The third step", place = "The Festival Steps", asker = "The dancing master", needs = "Needs someone who can dance.",
+                    ask = "Twenty dancers, one festival, and they all go left on the third step except for one. I can't tell which one. I've begun to think that it's me.",
+                    right = new[,] { { "cuica", "Stop looking at your feet! They know where they are. Look at ME." }, { "caelum", "The trick is to go the wrong way beautifully. The other nineteen will follow." } },
+                    other = "{0} shows them how it's done. Now there are two who go the wrong way.",
+                    moment = "It's the smallest dancer, at the back. She's been counting from the wrong foot, and she's mortified.", a = "Show her the right foot", b = "Turn the others round",
+                    replyA = "She's got it! She's got it, and now she's telling everyone else.", replyB = "Twenty dancers, all going right. ...That's better. Why is that better? We'll keep it." },
             };
         }
 
