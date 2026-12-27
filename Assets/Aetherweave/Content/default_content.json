@@ -39897,7 +39897,9 @@
    "maxRarity": 4,
    "floors": [
     {
-     "level": 8,
+     "level": 6,
+     "power": 2.63,
+     "attack": 2.006,
      "waves": [
       {
        "enemies": [
@@ -39929,6 +39931,8 @@
     },
     {
      "level": 10,
+     "power": 2.75,
+     "attack": 2.309,
      "waves": [
       {
        "enemies": [
@@ -39959,7 +39963,9 @@
      ]
     },
     {
-     "level": 11,
+     "level": 13,
+     "power": 2.42,
+     "attack": 2.069,
      "waves": [
       {
        "enemies": [
@@ -39990,7 +39996,9 @@
      ]
     },
     {
-     "level": 13,
+     "level": 17,
+     "power": 1.34,
+     "attack": 1.914,
      "waves": [
       {
        "enemies": [
@@ -40022,7 +40030,9 @@
      ]
     },
     {
-     "level": 15,
+     "level": 20,
+     "power": 1.46,
+     "attack": 0.803,
      "waves": [
       {
        "enemies": [
@@ -40053,7 +40063,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40066,7 +40076,9 @@
      ]
     },
     {
-     "level": 18,
+     "level": 24,
+     "power": 1.29,
+     "attack": 2.069,
      "waves": [
       {
        "enemies": [
@@ -40108,7 +40120,9 @@
      ]
     },
     {
-     "level": 20,
+     "level": 28,
+     "power": 0.88,
+     "attack": 1.599,
      "waves": [
       {
        "enemies": [
@@ -40150,7 +40164,9 @@
      ]
     },
     {
-     "level": 21,
+     "level": 31,
+     "power": 1.0,
+     "attack": 1.77,
      "waves": [
       {
        "enemies": [
@@ -40192,7 +40208,9 @@
      ]
     },
     {
-     "level": 23,
+     "level": 35,
+     "power": 0.71,
+     "attack": 1.169,
      "waves": [
       {
        "enemies": [
@@ -40236,7 +40254,9 @@
      ]
     },
     {
-     "level": 26,
+     "level": 38,
+     "power": 0.82,
+     "attack": 0.737,
      "waves": [
       {
        "enemies": [
@@ -40275,7 +40295,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40283,16 +40303,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 1
+       "amount": 3
       },
       {
-       "kind": "Totem4",
-       "amount": 2
+       "kind": "SummonTicket",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 28,
+     "level": 42,
+     "power": 0.57,
+     "attack": 1.116,
      "waves": [
       {
        "enemies": [
@@ -40336,7 +40358,9 @@
      ]
     },
     {
-     "level": 31,
+     "level": 46,
+     "power": 0.52,
+     "attack": 1.367,
      "waves": [
       {
        "enemies": [
@@ -40380,7 +40404,9 @@
      ]
     },
     {
-     "level": 32,
+     "level": 49,
+     "power": 0.4,
+     "attack": 1.315,
      "waves": [
       {
        "enemies": [
@@ -40424,7 +40450,9 @@
      ]
     },
     {
-     "level": 35,
+     "level": 53,
+     "power": 0.53,
+     "attack": 1.264,
      "waves": [
       {
        "enemies": [
@@ -40468,7 +40496,9 @@
      ]
     },
     {
-     "level": 37,
+     "level": 56,
+     "power": 0.68,
+     "attack": 0.715,
      "waves": [
       {
        "enemies": [
@@ -40507,7 +40537,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40515,16 +40545,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 1
+       "amount": 3
       },
       {
-       "kind": "Totem4",
-       "amount": 2
+       "kind": "SummonTicket",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 40,
+     "level": 60,
+     "power": 0.48,
+     "attack": 0.962,
      "waves": [
       {
        "enemies": [
@@ -40568,7 +40600,9 @@
      ]
     },
     {
-     "level": 43,
+     "level": 64,
+     "power": 0.48,
+     "attack": 0.842,
      "waves": [
       {
        "enemies": [
@@ -40612,7 +40646,9 @@
      ]
     },
     {
-     "level": 44,
+     "level": 68,
+     "power": 0.32,
+     "attack": 1.04,
      "waves": [
       {
        "enemies": [
@@ -40656,7 +40692,9 @@
      ]
     },
     {
-     "level": 47,
+     "level": 73,
+     "power": 0.44,
+     "attack": 0.903,
      "waves": [
       {
        "enemies": [
@@ -40700,7 +40738,9 @@
      ]
     },
     {
-     "level": 50,
+     "level": 78,
+     "power": 0.44,
+     "attack": 0.709,
      "waves": [
       {
        "enemies": [
@@ -40739,7 +40779,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 120
       },
       {
        "kind": "Totem3",
@@ -40747,16 +40787,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 2
+       "amount": 4
       },
       {
-       "kind": "Totem4",
+       "kind": "SummonTicket",
        "amount": 2
       }
      ]
     },
     {
-     "level": 54,
+     "level": 82,
+     "power": 0.39,
+     "attack": 0.992,
      "waves": [
       {
        "enemies": [
@@ -40800,7 +40842,9 @@
      ]
     },
     {
-     "level": 60,
+     "level": 86,
+     "power": 0.44,
+     "attack": 1.048,
      "waves": [
       {
        "enemies": [
@@ -40844,7 +40888,9 @@
      ]
     },
     {
-     "level": 63,
+     "level": 91,
+     "power": 0.48,
+     "attack": 0.869,
      "waves": [
       {
        "enemies": [
@@ -40888,7 +40934,9 @@
      ]
     },
     {
-     "level": 67,
+     "level": 96,
+     "power": 0.52,
+     "attack": 0.939,
      "waves": [
       {
        "enemies": [
@@ -40932,7 +40980,9 @@
      ]
     },
     {
-     "level": 61,
+     "level": 100,
+     "power": 0.5,
+     "attack": 0.635,
      "waves": [
       {
        "enemies": [
@@ -40967,19 +41017,15 @@
       },
       {
        "kind": "ElderTome",
-       "amount": 6
+       "amount": 10
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 140
       },
       {
        "kind": "SummonTicket",
        "amount": 3
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 4
       },
       {
        "kind": "Totem3",
@@ -40987,11 +41033,7 @@
       },
       {
        "kind": "Totem4",
-       "amount": 2
-      },
-      {
-       "kind": "Totem4",
-       "amount": 2
+       "amount": 4
       }
      ]
     }
@@ -41014,6 +41056,8 @@
    "floors": [
     {
      "level": 10,
+     "power": 2.38,
+     "attack": 3.132,
      "waves": [
       {
        "enemies": [
@@ -41041,7 +41085,9 @@
      "element": "ember"
     },
     {
-     "level": 11,
+     "level": 13,
+     "power": 2.59,
+     "attack": 4.248,
      "waves": [
       {
        "enemies": [
@@ -41069,7 +41115,9 @@
      "element": "verdant"
     },
     {
-     "level": 13,
+     "level": 17,
+     "power": 2.51,
+     "attack": 2.658,
      "waves": [
       {
        "enemies": [
@@ -41097,7 +41145,9 @@
      "element": "tide"
     },
     {
-     "level": 12,
+     "level": 20,
+     "power": 2.63,
+     "attack": 3.156,
      "waves": [
       {
        "enemies": [
@@ -41126,7 +41176,9 @@
      "element": "solar"
     },
     {
-     "level": 16,
+     "level": 23,
+     "power": 1.51,
+     "attack": 1.305,
      "waves": [
       {
        "enemies": [
@@ -41157,7 +41209,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
@@ -41167,7 +41219,9 @@
      "element": "arcane"
     },
     {
-     "level": 17,
+     "level": 27,
+     "power": 1.0,
+     "attack": 3.181,
      "waves": [
       {
        "enemies": [
@@ -41202,7 +41256,9 @@
      "element": "verdant"
     },
     {
-     "level": 20,
+     "level": 30,
+     "power": 1.0,
+     "attack": 2.327,
      "waves": [
       {
        "enemies": [
@@ -41237,7 +41293,9 @@
      "element": "tide"
     },
     {
-     "level": 18,
+     "level": 33,
+     "power": 1.09,
+     "attack": 2.22,
      "waves": [
       {
        "enemies": [
@@ -41272,7 +41330,9 @@
      "element": "solar"
     },
     {
-     "level": 23,
+     "level": 37,
+     "power": 0.69,
+     "attack": 1.357,
      "waves": [
       {
        "enemies": [
@@ -41309,7 +41369,9 @@
      "element": "arcane"
     },
     {
-     "level": 25,
+     "level": 40,
+     "power": 0.55,
+     "attack": 1.99,
      "waves": [
       {
        "enemies": [
@@ -41348,17 +41410,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
        "amount": 1
       }
      ],
      "element": "ember"
     },
     {
-     "level": 27,
+     "level": 43,
+     "power": 1.0,
+     "attack": 1.49,
      "waves": [
       {
        "enemies": [
@@ -41395,7 +41463,9 @@
      "element": "tide"
     },
     {
-     "level": 25,
+     "level": 47,
+     "power": 0.49,
+     "attack": 2.327,
      "waves": [
       {
        "enemies": [
@@ -41432,7 +41502,9 @@
      "element": "solar"
     },
     {
-     "level": 30,
+     "level": 50,
+     "power": 0.64,
+     "attack": 1.899,
      "waves": [
       {
        "enemies": [
@@ -41469,7 +41541,9 @@
      "element": "arcane"
     },
     {
-     "level": 33,
+     "level": 53,
+     "power": 0.36,
+     "attack": 2.169,
      "waves": [
       {
        "enemies": [
@@ -41506,7 +41580,9 @@
      "element": "ember"
     },
     {
-     "level": 34,
+     "level": 57,
+     "power": 0.61,
+     "attack": 1.0,
      "waves": [
       {
        "enemies": [
@@ -41545,17 +41621,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
        "amount": 1
       }
      ],
      "element": "verdant"
     },
     {
-     "level": 31,
+     "level": 60,
+     "power": 0.46,
+     "attack": 1.142,
      "waves": [
       {
        "enemies": [
@@ -41592,7 +41674,9 @@
      "element": "solar"
     },
     {
-     "level": 38,
+     "level": 64,
+     "power": 0.71,
+     "attack": 1.197,
      "waves": [
       {
        "enemies": [
@@ -41629,7 +41713,9 @@
      "element": "arcane"
     },
     {
-     "level": 41,
+     "level": 68,
+     "power": 0.27,
+     "attack": 1.16,
      "waves": [
       {
        "enemies": [
@@ -41666,7 +41752,9 @@
      "element": "ember"
     },
     {
-     "level": 42,
+     "level": 73,
+     "power": 0.42,
+     "attack": 2.006,
      "waves": [
       {
        "enemies": [
@@ -41702,7 +41790,9 @@
      "element": "verdant"
     },
     {
-     "level": 63,
+     "level": 78,
+     "power": 0.58,
+     "attack": 1.04,
      "waves": [
       {
        "enemies": [
@@ -41741,17 +41831,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 120
       },
       {
        "kind": "FangCrystal",
        "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 2
       }
      ],
      "element": "tide"
     },
     {
-     "level": 65,
+     "level": 82,
+     "power": 0.7,
+     "attack": 1.502,
      "waves": [
       {
        "enemies": [
@@ -41785,7 +41881,9 @@
      "element": "arcane"
     },
     {
-     "level": 73,
+     "level": 86,
+     "power": 0.36,
+     "attack": 2.42,
      "waves": [
       {
        "enemies": [
@@ -41819,7 +41917,9 @@
      "element": "ember"
     },
     {
-     "level": 72,
+     "level": 91,
+     "power": 0.61,
+     "attack": 1.742,
      "waves": [
       {
        "enemies": [
@@ -41854,7 +41954,9 @@
      "element": "verdant"
     },
     {
-     "level": 60,
+     "level": 96,
+     "power": 0.44,
+     "attack": 1.16,
      "waves": [
       {
        "enemies": [
@@ -41891,7 +41993,9 @@
      "element": "tide"
     },
     {
-     "level": 74,
+     "level": 100,
+     "power": 0.7,
+     "attack": 1.169,
      "waves": [
       {
        "enemies": [
@@ -41917,19 +42021,15 @@
       },
       {
        "kind": "ElderTome",
-       "amount": 6
+       "amount": 10
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 140
       },
       {
        "kind": "SummonTicket",
        "amount": 3
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 4
       },
       {
        "kind": "FangCrystal",
@@ -43364,35 +43464,45 @@
   ],
   "floors": [
    {
-    "level": 14,
+    "level": 12,
+    "power": 1.41,
+    "attack": 1.444,
     "tierMin": 1,
     "tierMax": 3,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 18,
+    "level": 22,
+    "power": 1.2,
+    "attack": 1.411,
     "tierMin": 1,
     "tierMax": 4,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 22,
+    "level": 31,
+    "power": 1.08,
+    "attack": 1.073,
     "tierMin": 2,
     "tierMax": 5,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 27,
+    "level": 41,
+    "power": 0.76,
+    "attack": 0.835,
     "tierMin": 3,
     "tierMax": 5,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 32,
+    "level": 50,
+    "power": 1.0,
+    "attack": 0.81,
     "tierMin": 3,
     "tierMax": 6,
     "waves": 2,
@@ -43400,28 +43510,36 @@
     "boss": "boss_elden"
    },
    {
-    "level": 37,
+    "level": 60,
+    "power": 0.63,
+    "attack": 0.703,
     "tierMin": 4,
     "tierMax": 7,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 42,
+    "level": 70,
+    "power": 0.46,
+    "attack": 1.024,
     "tierMin": 5,
     "tierMax": 7,
     "waves": 3,
     "enemies": 3
    },
    {
-    "level": 47,
+    "level": 80,
+    "power": 0.32,
+    "attack": 0.72,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
     "enemies": 4
    },
    {
-    "level": 51,
+    "level": 90,
+    "power": 0.4,
+    "attack": 0.616,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -43429,7 +43547,9 @@
     "boss": "boss_durgan"
    },
    {
-    "level": 57,
+    "level": 100,
+    "power": 0.34,
+    "attack": 0.507,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,
