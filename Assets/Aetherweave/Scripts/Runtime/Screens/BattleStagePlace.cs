@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore }   // saved looks keep the number: add new ones at the end
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
     public enum StageMood { Clear, Mist, Smoke, War }
