@@ -35094,7 +35094,8 @@
     },
     {
      "kind": "Picture",
-     "label": "cg_07_father_falls"
+     "label": "cg_07_father_falls",
+     "at": "up"
     },
     {
      "kind": "Narrate",
@@ -35583,7 +35584,8 @@
     },
     {
      "kind": "Picture",
-     "label": "cg_08_far_shore"
+     "label": "cg_08_far_shore",
+     "at": "up"
     },
     {
      "kind": "Narrate",

@@ -27,6 +27,9 @@ PLACES = [
  ("stage_11-30", "cg_08_far_shore", "The far shore of the lake, at sunrise.", "End of Act 1."),
 ]
 
+# faces low in the picture: it slides up while the text box is open
+UP = {"cg_07_father_falls", "cg_08_far_shore"}
+
 def place(lines, name, first, last, blank):
     def find(t, a=0):
         hits = [i for i, l in enumerate(lines) if i >= a and (l.get("text") or "").startswith(t)]
@@ -40,7 +43,7 @@ def place(lines, name, first, last, blank):
             assert (a <= i <= b) == (a <= labels[t] <= b), (name, "a jump crosses the picture", t)
     assert not any(l["kind"] == "Background" for l in lines[a:b + 1]), name
     if last is not None: lines.insert(b + 1, dict(blank, kind="Picture"))
-    lines.insert(a, dict(blank, kind="Picture", label=name))
+    lines.insert(a, dict(blank, kind="Picture", label=name, **({"at": "up"} if name in UP else {})))
 
 def main(check=False):
     raw = open(CONTENT, encoding="utf-8").read(); d = json.loads(raw)

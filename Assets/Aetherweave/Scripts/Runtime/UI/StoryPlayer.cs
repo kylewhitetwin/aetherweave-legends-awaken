@@ -42,6 +42,7 @@ namespace Aetherweave
         // the full-screen story picture (null: none up), and how long it has been drifting
         CanvasGroup pictureFade;
         float pictureT;
+        bool pictureUp;
         // the log of lines shown so far, and whether the text box is hidden (tap the screen to bring it back)
         readonly List<string> log = new List<string>();
         bool hidden;
@@ -300,7 +301,7 @@ namespace Aetherweave
                         break;
                     case StoryLineKind.Picture:
                         if (string.IsNullOrEmpty(line.label)) yield return HidePicture();
-                        else yield return ShowPicture(line.label);
+                        else yield return ShowPicture(line.label, string.Equals(line.at, "up", StringComparison.OrdinalIgnoreCase));
                         break;
                     case StoryLineKind.Sfx:
                         if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
@@ -374,12 +375,12 @@ namespace Aetherweave
             if (IsOpen) box.gameObject.SetActive(boxOn && !hidden);
         }
 
-        const float PictureIn = 0.6f, PictureOut = 0.45f, PictureBeat = 2.4f;
+        const float PictureIn = 0.6f, PictureOut = 0.45f, PictureBeat = 2.4f, PictureLift = 130f;
 
         /// <summary>A full-screen story picture: it fades in with the words away for a moment (a tap brings them back early), then
         /// stays behind the text box and drifts closer, until a Picture line with no name, a scene cut or the end. A picture that
         /// isn't in the project yet is skipped, and the scene plays as before.</summary>
-        IEnumerator ShowPicture(string name)
+        IEnumerator ShowPicture(string name, bool up)
         {
             var req = Resources.LoadAsync<Sprite>("Story/Pictures/" + name);
             while (!req.isDone) { if (!IsOpen) yield break; yield return null; }
@@ -390,7 +391,8 @@ namespace Aetherweave
             picture.sprite = s;
             picture.GetComponent<AspectRatioFitter>().aspectRatio = s.rect.width / s.rect.height;
             picture.rectTransform.localScale = Vector3.one;
-            pictureT = 0f;
+            pictureT = 0f; pictureUp = up;
+            ((RectTransform)pictureFade.transform).anchoredPosition = Vector2.zero;
             pictureFade.gameObject.SetActive(true);
             if (skipping) { pictureFade.alpha = 1f; yield break; }
             indicator.gameObject.SetActive(false);
@@ -742,6 +744,15 @@ namespace Aetherweave
             if (root == null) return;
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             TickStage(dt);
+            // a picture whose faces are low (at: up) slides up while the text box is open, and back when it is hidden. The strip left
+            // under it is behind the box. On a wide phone the trimmed top and bottom are given back to it as well.
+            if (picture != null && picture.sprite != null && pictureUp)
+            {
+                var hr = (RectTransform)pictureFade.transform;
+                float over = Mathf.Max(0f, (picture.rectTransform.rect.height - hr.rect.height) * 0.5f);
+                float want = box.gameObject.activeSelf ? Mathf.Min(PictureLift + over, BoxH - 60f) : 0f;
+                hr.anchoredPosition = new Vector2(0f, Settings.ReduceMotion ? want : Mathf.Lerp(hr.anchoredPosition.y, want, 1f - Mathf.Exp(-5f * dt)));
+            }
             // a story picture drifts slowly closer, unless motion is turned down
             if (picture != null && picture.sprite != null && !Settings.ReduceMotion)
             {
