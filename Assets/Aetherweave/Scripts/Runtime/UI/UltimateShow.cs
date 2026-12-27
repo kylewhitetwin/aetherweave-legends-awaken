@@ -119,8 +119,14 @@ namespace Aetherweave
             }
         }
 
+        // the video now covering the screen. The battle stops its coroutine when it closes, so nothing else would take the
+        // cover away: retreating as an Ultimate began left the game behind it (27 Dec)
+        RectTransform cover;
+
         public void Dispose()
         {
+            if (cover != null) { Object.Destroy(cover.gameObject); AudioManager.I.Duck(1f, 0.6f); }
+            cover = null;
             foreach (var c in videos.Values) if (c != null) c.Dispose();
             videos.Clear();
         }
@@ -135,6 +141,7 @@ namespace Aetherweave
 
             AudioManager.I.Duck(0f, 0.25f);
             var o = GameRoot.I.Overlay("UltimateVideo");
+            cover = o;
             var black = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Black"));
             black.raycastTarget = true;
             var vgo = new GameObject("Video", typeof(RectTransform));
@@ -179,6 +186,7 @@ namespace Aetherweave
                 if (c.audio != null) c.audio.volume = vol * (1 - k);
             });
             if (o != null) Object.Destroy(o.gameObject);
+            cover = null;
             c.Rewind();
             AudioManager.I.Duck(1f, 0.6f);
             done(true);

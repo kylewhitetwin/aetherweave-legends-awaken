@@ -1014,7 +1014,7 @@ namespace Aetherweave
             barOrder.Clear();
             foreach (var b in bars) if (b.rt.gameObject.activeSelf) barOrder.Add(b);
             barOrder.Sort(HigherBarFirst);
-            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 6f) * BottomScale;
+            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 10f) * BottomScale;
             for (int i = 0; i < barOrder.Count; i++)
             {
                 var b = barOrder[i];

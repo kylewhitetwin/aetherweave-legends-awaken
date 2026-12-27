@@ -534,7 +534,7 @@ namespace Aetherweave
                 if (added)
                 {
                     var tag = UI.Tag(cell, fighter.loan ? "On loan" : "Story", UI.Gold);
-                    UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(112, 32));
+                    UI.Place((RectTransform)tag.transform.parent, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(92, 28));   // the plaque (Tag returns its text), low, so his face shows
                 }
                 else if (sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
                 int level = added && fighter.loan ? fighter.level : h != null ? h.level : 0;

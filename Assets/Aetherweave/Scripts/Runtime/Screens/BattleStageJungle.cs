@@ -157,7 +157,7 @@ namespace Aetherweave
                 l0 = l1; r0 = r1;
             }
             Piece("Clearing", e.ToMesh("Clearing"), earth, root, false);
-            Piece("ClearingRim", fade.ToMesh("ClearingRim"), Unlit(ProtoTextures.Dirt(), Color.white, 2000), root, false);
+            Piece("ClearingRim", fade.ToMesh("ClearingRim"), Unlit(ProtoTextures.Dirt(), Color.white, 2001), root, false);
 
             // fallen leaves (or straw) and soft pools of light and shade: flat, unlit, one mesh each
             var litter = new StageMesh.Builder();
@@ -186,7 +186,7 @@ namespace Aetherweave
                 pools.Quad(At(side - w * 0.5f, 0.05f, depth - d * 0.5f), At(side - w * 0.5f, 0.05f, depth + d * 0.5f), At(side + w * 0.5f, 0.05f, depth + d * 0.5f), At(side + w * 0.5f, 0.05f, depth - d * 0.5f),
                     new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
             }
-            Piece("LightPools", pools.ToMesh("LightPools"), Unlit(soft, Color.white, 2001), root, false);
+            Piece("LightPools", pools.ToMesh("LightPools"), Unlit(soft, Color.white, 2002), root, false);
         }
 
         /// <summary>How bright unlit things are at this hour.</summary>

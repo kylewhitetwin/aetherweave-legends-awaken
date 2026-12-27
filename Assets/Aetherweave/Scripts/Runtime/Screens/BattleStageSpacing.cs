@@ -40,7 +40,8 @@ namespace Aetherweave
         }
 
         // the bar as BattleStageHud draws it: 150 wide with the element icon on its left, the effect dots below
-        const float BarHalf = 75f, BarIcon = 26f, BarTall = 38f, BarDrop = 14f, Edge = 15f, Step = 0.05f;
+        const float BarHalf = 75f, BarIcon = 32f, BarTall = 38f, BarDrop = 14f, Edge = 15f, Step = 0.05f;
+        const float BarLine = 14f, OnBody = 0.15f;   // the bar itself, and how much of it may lie across another enemy (27 Dec, seen in Unity)
 
         /// <summary>A stage point as the camera sees it: canvas units from the middle of the screen, and the size of one stage unit there.</summary>
         static Vector3 Project(View v, Vector3 p)
@@ -67,6 +68,15 @@ namespace Aetherweave
             return new Box { x0 = s.x - (BarHalf + BarIcon) * v.hudScale, x1 = s.x + BarHalf * v.hudScale, y0 = y - BarTall * v.hudScale, y1 = y };
         }
 
+        /// <summary>Whether a bar lies across the other enemy's figure, where it would look like his.</summary>
+        public static bool Across(View v, Body bar, Body other)
+        {
+            var b = Bar(v, bar);
+            if (!bar.bar) return false;
+            b.x0 += BarIcon * v.hudScale; b.y0 = b.y1 - BarLine * v.hudScale;
+            return b.Shared(Figure(v, other)) > OnBody * Mathf.Max(1f, b.Area);
+        }
+
         /// <summary>How far right of the middle of the view a point stands (stage units).</summary>
         public static float Lateral(View v, Vector3 p)
         {
@@ -88,19 +98,23 @@ namespace Aetherweave
             foreach (var b in order) start.Add(b.pos);
             for (float allow = overlap; ; allow += 0.1f)
             {
-                if (Try(v, order, allow, leftmost)) return true;
-                for (int i = 0; i < order.Count; i++) order[i].pos = start[i];
+                // bars off the others' bodies first; where there's no room for that, at least off their bars
+                for (int k = 0; k < 2; k++)
+                {
+                    if (Try(v, order, allow, leftmost, k == 0)) return true;
+                    for (int i = 0; i < order.Count; i++) order[i].pos = start[i];
+                }
                 if (allow >= 1f) return false;
             }
         }
 
-        static bool Try(View v, List<Body> order, float allow, float leftmost)
+        static bool Try(View v, List<Body> order, float allow, float leftmost, bool apart)
         {
             float r = v.yaw * Mathf.Deg2Rad, sx = Mathf.Cos(r) * Step, sz = -Mathf.Sin(r) * Step;   // one step to the right, as the camera sees it
             for (int i = 0; i < order.Count; i++)
             {
                 var b = order[i];
-                while (!Clear(v, order, i, allow))
+                while (!Clear(v, order, i, allow, apart))
                 {
                     b.pos = new Vector3(b.pos.x - sx, b.pos.y, b.pos.z - sz);
                     if (Lateral(v, b.pos) < leftmost) return false;
@@ -109,7 +123,7 @@ namespace Aetherweave
             return true;
         }
 
-        static bool Clear(View v, List<Body> order, int i, float allow)
+        static bool Clear(View v, List<Body> order, int i, float allow, bool apart)
         {
             Box fig = Figure(v, order[i]), bar = Bar(v, order[i]);
             if (Mathf.Max(fig.x1, order[i].bar ? bar.x1 : fig.x1) > v.width * 0.5f - Edge) return false;   // off the right edge
@@ -118,6 +132,7 @@ namespace Aetherweave
                 var f = Figure(v, order[j]);
                 if (fig.Shared(f) > allow * Mathf.Max(1f, Mathf.Min(fig.Area, f.Area))) return false;
                 if (bar.Shared(Bar(v, order[j])) > 0f) return false;
+                if (apart && (Across(v, order[i], order[j]) || Across(v, order[j], order[i]))) return false;
             }
             return true;
         }

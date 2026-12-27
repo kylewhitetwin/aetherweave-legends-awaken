@@ -88,7 +88,7 @@ namespace Aetherweave
             StageRules.Focus(s);   // a trial fighter picked for another stage is forgotten
             var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
-            GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
+            GameRoot.ModalText(m, s.waves.Count + (s.waves.Count == 1 ? " wave" : " waves") + " · enemy level " + s.level, 24, UI.Mute);
             var enemies = Widgets.Row(m, 150, 14);
             var seen = new HashSet<EnemyData>();
             foreach (var w in s.waves)

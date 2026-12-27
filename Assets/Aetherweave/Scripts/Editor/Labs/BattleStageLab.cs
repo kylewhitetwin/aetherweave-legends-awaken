@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
 
         static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water's edge", "Halls and tunnels", "Mountains", "City", "Ruins" };
         static readonly string[] Hours = { "Dawn", "Day", "Dusk", "Night" };
-        static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege (smoke and ash)" };
+        static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege" };
         static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss" };
         static readonly string[] Shared = { "Brazier", "Banner", "Leaves" };
 
