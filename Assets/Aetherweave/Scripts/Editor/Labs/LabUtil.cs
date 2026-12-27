@@ -147,7 +147,7 @@ namespace Aetherweave.EditorTools
             EnterPlay();
         }
 
-        static void EnterPlay()
+        public static void EnterPlay()
         {
             AssetDatabase.SaveAssets();
             if (!EditorApplication.isPlaying) ContentGenerator.OpenScene();
