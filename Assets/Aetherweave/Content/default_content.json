@@ -880,7 +880,8 @@
   },
   {
    "id": "toma",
-   "name": "Toma Leafbell",
+   "name": "Ming",
+   "fullName": "Ye Ming",
    "title": "Lantern Keeper",
    "rarity": 3,
    "element": "solar",
@@ -1169,7 +1170,7 @@
   },
   {
    "id": "corin",
-   "name": "Corin Ashvale",
+   "name": "Huo An",
    "title": "Hearth Medic",
    "rarity": 4,
    "element": "ember",
@@ -1186,14 +1187,14 @@
    "tapLines": [
     "Hold still. Ember salve stings for a moment, then it doesn't.",
     "Bram again? He collects bruises like trophies.",
-    "You've a tired look, Weaver. Tea's on the hearth.",
-    "Nobody leaves my tent worse than they came in."
+    "You've a tired look, Weaver. There's broth on the hearth.",
+    "Nobody leaves my clinic worse than they came in."
    ],
    "greetings": [
     "Morning, Weaver. Breakfast first — that's a prescription.",
     "Afternoon. Sit a moment; you've a tired look again.",
-    "Evening, Weaver. Hearth's lit, kettle's on. Doctor's orders: rest.",
-    "Up late again? Fine — tea, then bed. In that order."
+    "Evening, Weaver. Hearth's lit, broth's on. Doctor's orders: rest.",
+    "Up late again? Fine. Broth, then bed. In that order."
    ],
    "outfit": "#c8553d",
    "outfit2": "#f2e3c6",
@@ -1247,9 +1248,9 @@
     }
    ],
    "greetings": [
-    "Morning. Too early. Bring coffee next time and I'll be nicer. ...Slightly.",
+    "Morning. Too early. Bring breakfast next time and I'll be nicer. ...Slightly.",
     "Afternoon. The market's at its loudest. Perfect time to hear what nobody's saying.",
-    "Evening. The night markets are opening. Stay close, and keep your purse closer.",
+    "Evening. The night markets are opening. Stay close, and keep your beans closer.",
     "Night. Best hour there is. Caracals see everything, and nobody sees us."
    ]
   },
@@ -9843,7 +9844,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Toma is lighting paper lanterns along the palace steps."
+     "text": "Ming is lighting paper lanterns along the palace steps."
     },
     {
      "kind": "Say",
@@ -9892,7 +9893,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Toma is surrounded by pots of cacao. So many pots."
+     "text": "Ming is surrounded by pots of cacao. So many pots."
     },
     {
      "kind": "Say",
@@ -9941,7 +9942,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Toma has set a hundred lanterns floating on the lake."
+     "text": "Ming has set a hundred lanterns floating on the lake."
     },
     {
      "kind": "Say",
@@ -13121,7 +13122,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Corin catches your wrist the moment you pass his tent and turns your hand over, frowning."
+     "text": "Huo catches your wrist the moment you pass his clinic and turns your hand over, frowning."
     },
     {
      "kind": "Say",
@@ -13151,12 +13152,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Five minutes later you're bandaged, salved, and holding a cup of tea you didn't ask for."
+     "text": "Five minutes later you're bandaged, salved, and holding a bowl of broth you didn't ask for."
     },
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "There. Nobody leaves my tent worse than they came in. Drink that. All of it.",
+     "text": "There. Nobody leaves my clinic worse than they came in. Drink that. All of it.",
      "emotion": "happy"
     }
    ]
@@ -13171,7 +13172,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You bring Corin breakfast at dawn. He looks at the bowl as if it might be a trick."
+     "text": "You bring Huo breakfast at dawn. He looks at the bowl as if it might be a trick."
     },
     {
      "kind": "Say",
@@ -13194,7 +13195,7 @@
        "reply": "You made it? Yourself? Oh. Oh, now I have to eat every bite."
       },
       {
-       "text": "Nsaku helped. A lot.",
+       "text": "The tavern keeper helped. A lot.",
        "reply": "Honest. Good. It still counts. You carried it."
       }
      ]
@@ -13207,7 +13208,7 @@
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "Best breakfast I've had. Don't tell Nsaku I said that. Actually, do. He'll make you more.",
+     "text": "Best breakfast I've had. Don't tell the tavern keeper I said that. Actually, do. He'll make you more.",
      "emotion": "happy"
     }
    ]
@@ -13222,7 +13223,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's late. Corin sits in his tent by a candle, scratching marks into a notebook already full of them."
+     "text": "It's late. Huo sits in his clinic by the brazier, scratching marks into the leather of a satchel already covered in them."
     },
     {
      "kind": "Say",
@@ -13232,7 +13233,7 @@
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "It's the ones I couldn't mend that I can't stop counting. They don't go in the book. They stay in here.",
+     "text": "It's the ones I couldn't mend that I can't stop counting. They don't go on the bag. They stay in here.",
      "emotion": "sad"
     },
     {
@@ -13245,7 +13246,7 @@
        "reply": "One? ...A little girl outside the palace gates. Broken arm. She drew me a horse. A terrible horse. I kept it."
       },
       {
-       "text": "Put the pen down, Corin.",
+       "text": "Put the bag down, Huo.",
        "reply": "...You're right. You usually are."
       }
      ]
@@ -13253,7 +13254,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He closes the notebook and, for once, leaves the candle for someone else to blow out."
+     "text": "He hangs the satchel on its peg and, for once, leaves the brazier for someone else to bank."
     },
     {
      "kind": "Say",
@@ -13267,13 +13268,13 @@
    "id": "kesh_ep1",
    "owner": "kesh",
    "episode": 0,
-   "title": "Backgammon",
+   "title": "Thirty Squares",
    "background": "camp",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kesh sits cross-legged with a board he's scratched into a flat stone, rattling two dice in his paw."
+     "text": "Kesh sits cross-legged with a board he's scratched into a flat stone, three rows of ten, rattling four flat sticks in his paw."
     },
     {
      "kind": "Say",
@@ -13283,7 +13284,7 @@
     {
      "kind": "Say",
      "speaker": "kesh",
-     "text": "Back home, old men played this in every coffeehouse. Loud. Slamming the pieces. Insulting each other's grandmothers."
+     "text": "Back home, old men played this in every beer-house. Loud. Slamming the pieces. Insulting each other's grandmothers."
     },
     {
      "kind": "Choice",
@@ -13292,11 +13293,11 @@
      "choices": [
       {
        "text": "Teach me.",
-       "reply": "Rule one: move fast. Rule two: complain about the dice."
+       "reply": "Rule one: move fast. Rule two: complain about the sticks."
       },
       {
        "text": "What are the stakes?",
-       "reply": "Your dessert. Obviously. I'm not a monster. Just hungry."
+       "reply": "Your supper. Obviously. I'm not a monster. Just hungry."
       }
      ]
     },
@@ -13317,23 +13318,23 @@
    "id": "kesh_ep2",
    "owner": "kesh",
    "episode": 1,
-   "title": "Mint Tea",
+   "title": "Too Much Honey",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kesh is brewing tea on a small fire, shovelling sugar into the pot with no mercy at all."
+     "text": "Kesh is stirring a pot on a small fire, tipping honey into it with no mercy at all."
     },
     {
      "kind": "Say",
      "speaker": "kesh",
-     "text": "Mint tea. Made properly. Too much sugar. Anything less is an insult to the mint."
+     "text": "Sweet beer. Made properly. Too much honey. Anything less is an insult to the barley. Or the maize. Whatever this is."
     },
     {
      "kind": "Say",
      "speaker": "kesh",
-     "text": "This is how it's made back home. I had to haggle for half an hour to get leaves this good."
+     "text": "This is how my mother made it. I had to haggle all morning to get honey this good."
     },
     {
      "kind": "Choice",
@@ -13342,23 +13343,23 @@
      "choices": [
       {
        "text": "It's very sweet.",
-       "reply": "That's the point. Life's bitter enough. The tea doesn't have to be."
+       "reply": "That's the point. Life's bitter enough. The beer doesn't have to be."
       },
       {
        "text": "Teach me to make it.",
-       "reply": "You? Fine. Watch the sugar. No, more. More. ...There."
+       "reply": "You? Fine. Watch the honey. No, more. More. ...There."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He goes quiet over his glass for a long moment, ears low."
+     "text": "He goes quiet over his cup for a long moment, ears low."
     },
     {
      "kind": "Say",
      "speaker": "kesh",
-     "text": "Don't look at me like that. I'm not sad. I'm remembering. It's different. Drink your tea.",
+     "text": "Don't look at me like that. I'm not sad. I'm remembering. It's different. Drink your beer.",
      "emotion": "serious"
     }
    ]
@@ -13403,7 +13404,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He walks beside you the rest of the way, close enough that his tail brushes your arm."
+     "text": "He walks beside you the rest of the way, and neither of you mentions it."
     },
     {
      "kind": "Say",
@@ -34040,31 +34041,50 @@
    "id": "arrival_corin",
    "owner": "",
    "episode": -1,
-   "title": "Corin's Arrival",
+   "title": "Huo's Arrival",
    "background": "void",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The imperial palace, the hour before dawn. In the apothecary hall, the palace's youngest healer, a red panda, grinds feverleaf by lamplight for a prince who will not stop coughing.",
+     "text": "The imperial capital, the hour before dawn. Outside the palace gates, by one small brazier, the queue is already forty people long. At the front of it kneels a red panda in a silk coat with one sleeve torn off for bandages.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "Steady hands. Steady hands, and no one dies tonight.",
+     "text": "Steady hands. Steady hands, and no one dies tonight. Next.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The steam from his pot turns gold. It folds into a ring of light, and on the other side of it something is calling for a healer.",
+     "text": "He used to work on the other side of that wall. Nobody's opened the gates in the six years since.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The steam from his pot turns gold. It folds into a ring of light, and on the far side of it something is calling for a healer.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "...Someone is hurt over there.",
+     "text": "...Someone's hurt over there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks back along the queue. The old woman he's just finished with takes the ladle out of his hand, and jerks her chin at the light.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "The old woman",
+     "text": "You've taught half of us by now. Go on. They've nobody.",
      "choices": []
     },
     {
@@ -37613,7 +37633,7 @@
   },
   {
    "id": "sig_toma",
-   "name": "Leafbell Glow Lantern",
+   "name": "Leaf-Bright Lantern",
    "rarity": 3,
    "type": "Staff",
    "atk": 28,
@@ -37630,8 +37650,8 @@
    "owner": "toma",
    "cls": "Support",
    "any": false,
-   "bestFor": "Best for Toma: energy and ultimate power so the Festival of Lights comes sooner.",
-   "desc": "Toma's signature paper lantern.",
+   "bestFor": "Best for Ming: energy and ultimate power so the Festival of Lights comes sooner.",
+   "desc": "Ming's signature lantern.",
    "pool": true,
    "icon": "wpn_sig_toma"
   },
@@ -37785,7 +37805,7 @@
   },
   {
    "id": "sig_corin",
-   "name": "Ashvale Ember Censer",
+   "name": "Huo Ember Censer",
    "rarity": 4,
    "type": "Staff",
    "atk": 42,
@@ -37802,8 +37822,8 @@
    "owner": "corin",
    "cls": "Healer",
    "any": false,
-   "bestFor": "Best for Corin: bigger heals and a little more HP so the medic stays on his feet.",
-   "desc": "Corin's signature ember censer.",
+   "bestFor": "Best for Huo: bigger heals and a little more HP so the medic stays on his feet.",
+   "desc": "Huo's signature ember censer.",
    "pool": true,
    "icon": "wpn_sig_corin"
   },

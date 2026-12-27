@@ -1279,34 +1279,35 @@ namespace Aetherweave
                 s.Round("Basin", Lit(CityTex.Plaster(), C(200, 190, 170)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.6f, 0f, d - t - 0.7f)), 0.35f, 0.8f, 12, 1f);
                 var bear = s.Piece("CarvedBear", Meshes.Rock(0.08f, 2320, 0.15f), Lit(CityTex.Wood(), C(150, 100, 60)), hs);   // on the cot's pillow
                 bear.transform.localPosition = new Vector3(hw - t - 0.55f, 0.6f, 2.6f);
-                s.LBlock("KnockSign", Lit(PersonalTex.LedgerPage(5), Color.white), hs, 0.9f, 1.5f, 1.5f, 1.9f, -0.05f, 0f, 1f, false);   // KNOCK. OR JUST COME IN.
+                s.LBlock("KnockSign", Lit(PersonalTex.LedgerPage(5), Color.white), hs, 0.9f, 1.5f, 1.5f, 1.9f, -0.05f, 0f, 1f, false);   // the painted hands: come in
                 // approved 20 Dec ("The south ring: lines for approval")
                 s.LookAt("Look at the cot", hs.TransformPoint(new Vector3(hw - t - 1.6f, 0f, 2.0f)), "A narrow cot with a clean blanket folded at the foot. A small carved bear sits on the pillow.");
                 s.LookAt("Look at the bandages", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.8f)), "Bandages, boiled and folded into perfect squares. Every stack is exactly the same height.");
-                s.LookAt("Look at the yarrow", hs.TransformPoint(new Vector3(0f, 0f, d * 0.5f)), "Bunches of yarrow and chamomile hang drying from the beam. The whole room smells of hay and honey.");
-                s.LookAt("Look at the basin", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, d - t - 1.2f)), "A basin of clean water and a cake of soap, right by the door. Nobody gets past it unwashed.");
+                s.LookAt("Look at the yarrow", hs.TransformPoint(new Vector3(0f, 0f, d * 0.5f)), "Bunches of yarrow and marigold hang drying from the beam. The whole room smells of hay and honey.");
+                s.LookAt("Look at the basin", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, d - t - 1.2f)), "A basin of clean water and a dish of soaproot, right by the doorway. Nobody gets past it unwashed.");
             }
 
             public static void Kesh(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // a backgammon board mid-game, a teapot and small glasses, rolls of cloth and a scale from the night market
-                var board = s.Piece("Backgammon", Meshes.FlatQuad(0.6f, 0.45f), Lit(CityTex.Wood(), C(170, 120, 70)), hs);
+                // a senet board mid-game (three rows of ten), a beer jar with a reed straw, rolls of cloth and a scale from the night market
+                var board = s.Piece("SenetBoard", Meshes.FlatQuad(0.72f, 0.26f), Lit(CityTex.Wood(), C(170, 120, 70)), hs);
                 board.transform.position = hs.TransformPoint(new Vector3(tx, 0.81f, d - t - 1.1f));
                 for (int k = 0; k < 10; k++)
                 {
-                    var piece = s.Piece("Checker", Meshes.Rock(0.03f, 1990 + k, 0.05f), Lit(null, k % 2 == 0 ? C(240, 235, 220) : C(40, 30, 30)), hs);
-                    piece.transform.position = hs.TransformPoint(new Vector3(tx - 0.25f + (k % 5) * 0.12f, 0.83f, d - t - 1.25f + (k / 5) * 0.3f));
+                    var piece = s.Piece("SenetPiece", Meshes.Rock(0.03f, 1990 + k, 0.05f), Lit(null, k % 2 == 0 ? C(240, 235, 220) : C(40, 30, 30)), hs);
+                    piece.transform.position = hs.TransformPoint(new Vector3(tx - 0.29f + (k % 5) * 0.14f, 0.83f, d - t - 1.18f + (k / 5) * 0.16f));
                 }
-                s.Round("Teapot", Lit(null, C(190, 160, 90)), hs, hs.TransformPoint(new Vector3(tx + 0.45f, 0.8f, d - t - 0.8f)), 0.1f, 0.18f, 10, 1f, false);
+                s.Round("BeerJar", Lit(CityTex.Plaster(), C(168, 104, 70)), hs, hs.TransformPoint(new Vector3(tx + 0.45f, 0.8f, d - t - 0.8f)), 0.1f, 0.22f, 10, 1f, false);
+                s.Round("ReedStraw", Lit(null, C(200, 180, 110)), hs, hs.TransformPoint(new Vector3(tx + 0.47f, 0.95f, d - t - 0.8f)), 0.012f, 0.26f, 6, 1f, false);
                 for (int k = 0; k < 3; k++) s.LBlock("ClothRoll", Lit(CityTex.Cloth(), k == 0 ? C(200, 60, 60) : k == 1 ? C(60, 120, 180) : C(220, 180, 60)), hs, -hw + t + 0.1f, -hw + t + 0.4f, 0.1f + k * 0.32f, 0.4f + k * 0.32f, 1.0f, 2.6f, 1f, false);
                 s.LBlock("ScaleBeam", s.mWood, hs, hw - t - 0.9f, hw - t - 0.3f, 1.1f, 1.14f, 1.2f, 1.24f, 1f, false);
                 s.LBlock("ScalePost", s.mWood, hs, hw - t - 0.62f, hw - t - 0.58f, 0f, 1.1f, 1.2f, 1.24f, 1f, false);
-                var note = s.Piece("Note", Meshes.FlatQuad(0.14f, 0.1f), Lit(PersonalTex.LedgerPage(4), Color.white), hs);   // DON'T TOUCH, GRIFF
+                var note = s.Piece("Note", Meshes.FlatQuad(0.14f, 0.1f), Lit(PersonalTex.LedgerPage(4), Color.white), hs);   // a drawing: a hand with a dart through it
                 note.transform.position = hs.TransformPoint(new Vector3(tx + 0.42f, 0.815f, d - t - 1.35f));
                 // approved 20 Dec ("The east ring: lines for approval")
-                s.LookAt("Look at the backgammon board", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.9f)), "A game left mid-move. A note beside it says DON'T TOUCH, GRIFF, underlined three times.");
+                s.LookAt("Look at the senet board", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.9f)), "Three rows of ten squares, scratched into stone, and a game left mid-move. There's a small drawing beside it of a hand with a dart through it.");
                 s.LookAt("Look at the cloth", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.8f)), "Rolls of cloth from the night market, each bought for far less than it was worth. He'll tell you exactly how much less.");
-                s.LookAt("Look at the teapot", hs.TransformPoint(new Vector3(tx + 1.2f, 0f, d - t - 1.2f)), "A brass teapot and three small glasses. The tea is mint, and there is more sugar in it than tea.");
+                s.LookAt("Look at the beer jar", hs.TransformPoint(new Vector3(tx + 1.2f, 0f, d - t - 1.2f)), "A clay beer jar with a reed straw in it, the way they drink it on his river. There is more honey in it than beer.");
             }
 
             public static void Aurelian(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

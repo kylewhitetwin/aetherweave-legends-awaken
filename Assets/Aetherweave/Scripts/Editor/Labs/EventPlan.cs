@@ -37,7 +37,7 @@ namespace Aetherweave.EditorTools
 
         // ---------- starting points ----------
 
-        public static readonly string[] IdeaNames = { "Blank event", "The Thousand Lanterns (Toma)", "The Great Ball Game (Bram)", "The Pearl Tide (Aurelian)", "The Tidewell Treasure (Kanek, pirates)" };
+        public static readonly string[] IdeaNames = { "Blank event", "The Thousand Lanterns (Ming)", "The Great Ball Game (Bram)", "The Pearl Tide (Aurelian)", "The Tidewell Treasure (Kanek, pirates)" };
 
         /// <summary>A filled-in plan to start from (0 = blank). Ideas of 22 Dec 2026: names and beats are drafts for the owner.</summary>
         public static Plan Idea(int i)
@@ -50,14 +50,14 @@ namespace Aetherweave.EditorTools
             p.sceneBeats = new[] { "Introduce the place, the hero and what he wants.", "The problem appears, and it touches the hero personally.", "The hero nearly gives up. A friend answers him.", "He chooses to go on, and says why.", "The problem is settled. A quiet, warm ending." };
             if (i == 1)
             {
-                p.id = "lanterns"; p.name = "The Thousand Lanterns"; p.subtitle = "Toma's Street of Lights"; p.hero = "toma"; p.currency = "Lantern Spark"; p.miniGame = "Spark Catch"; p.costume = "toma/winter-lantern-bearer";
-                p.desc = "Toma hangs a thousand lanterns so his grandmother's street won't be forgotten. One by one they go out, and the memory inside each goes with it. Clear the river road, gather Lantern Sparks and light them again.";
+                p.id = "lanterns"; p.name = "The Thousand Lanterns"; p.subtitle = "Ming's Street of Lights"; p.hero = "toma"; p.currency = "Lantern Spark"; p.miniGame = "Spark Catch"; p.costume = "toma/winter-lantern-bearer";
+                p.desc = "Ming hangs a thousand lanterns so his grandmother's street won't be forgotten. One by one they go out, and the memory inside each goes with it. Clear the river road, gather Lantern Sparks and light them again.";
                 p.background = "market_eve"; p.trialBackground = "night"; p.finalTrial = 43;
                 p.monsters = new List<string> { "cinderbat", "reefjaw", "gloommoth", "embermaw", "moth_acolyte", "gravemoth", "tidebreaker" };
                 p.battles = new[] { "The First String", "Paper and Paste", "Moths at the Lamps", "The Noodle Stall", "The Dark Canal", "Drifting Lights", "The Boatman's Landing", "Whispers on the Water", "Street of No Names", "The Unlit Bridge", "A Thousand Wings", "Grandmother's Door" };
                 p.trials = new[] { "Trial of Paper", "Trial of Smoke", "Trial of Flame" };
                 p.sceneTitles = new[] { "Hanging the Lanterns", "The Names Go Out", "What Did She Call Me?", "One Lamp Left", "The Street Remembers" };
-                p.sceneBeats = new[] { "Toma strings lanterns along the canal and tells the Weaver who each one is for.", "A lantern goes dark, and Toma can't recall whose it was.", "He forgets his grandmother's nickname for him, and stops smiling.", "Tochin and Noct help him light the last lamp from other people's memories of him.", "The street is lit. Her nickname comes back, and he says it aloud." };
+                p.sceneBeats = new[] { "Ming strings lanterns along the canal and tells the Weaver who each one is for.", "A lantern goes dark, and Ming can't recall whose it was.", "He forgets his grandmother's nickname for him, and stops smiling.", "Tochin and Noct help him light the last lamp from other people's memories of him.", "The street is lit. Her nickname comes back, and he says it aloud." };
             }
             else if (i == 2)
             {

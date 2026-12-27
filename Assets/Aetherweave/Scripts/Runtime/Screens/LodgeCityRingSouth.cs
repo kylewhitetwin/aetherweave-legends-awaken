@@ -156,10 +156,10 @@ namespace Aetherweave
             LookAt("Look at the waterfall", sd.P(14.6f, vm + 2.2f, 0.6f), "Water pours from a golden spout into a stone channel, and from there into the pool. The sound fills the whole court.");
             LookAt("Look at the shrine", sd.P(15f, vm - 2.8f, 0.6f), "Temazcalteci, grandmother of the sweat baths, watches over the court. People thank her on their way out, pink and sleepy.");
             LookAt("Look at the market stalls", sd.P(22.6f, -50f), "Herbs, honey, clay cups and bathing cloths. Business is best just after the bathhouse opens.");
-            LookAt("Look at the shrine", sd.P(16.2f, (RSMarket.x + RSMarket.y) * 0.5f), "Patecatl, lord of healing herbs, holds a sprig of greenery in a red niche. Corin leaves him a little yarrow every week.");
+            LookAt("Look at the shrine", sd.P(16.2f, (RSMarket.x + RSMarket.y) * 0.5f), "Patecatl, lord of healing herbs, holds a sprig of greenery in a red niche. Huo leaves him a little yarrow every week.");
             foreach (var h in RingSouthHouses())
                 if (h.special == "court" && h.front.x > 60f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "A young family's yard: a cradle in the shade, a dog asleep in the sun, and a grandmother keeping an eye on both."); break; }
-            LookAt("Look at the clinic door", sd.P(23.2f, (RSCorin.x + RSCorin.y) * 0.5f - 2.5f), "A clean cloth hangs over the door, and a sign says KNOCK. Underneath, in smaller letters: OR JUST COME IN.");
+            LookAt("Look at the clinic doorway", sd.P(23.2f, (RSCorin.x + RSCorin.y) * 0.5f - 2.5f), "A clean cloth hangs over the doorway, with a big hand painted on it, pointing in. Underneath is a smaller hand, waving.");
             LookAt("Look at the pigeons", sd.P(4.2f, 11.5f), "A paved landing at the foot of the gate stair. Pigeons wait here for anyone carrying bread.");
         }
 

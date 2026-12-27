@@ -53,7 +53,7 @@ namespace Aetherweave
             { "town_herbs", new TownKeeper { room = "The Herbalist's", citizen = "fisherman_cormorant", title = "Herbalist",
                 lookA = "Look at the drying herbs", textA = "Bunches of herbs hung upside down from every beam, so the whole room smells green. You have to duck.",
                 lookB = "Look at the jars", textB = "Rows of clay jars, each with a painted sign: a leaf, a tooth, a sad stomach, a sleeping face.",
-                day = new[] { "Corin sends me the ones who need tea, and I send him the ones who need more than tea.", "I fished for twenty years. Now I sell leaves. The leaves never get away." },
+                day = new[] { "Huo sends me the ones who need a hot drink, and I send him the ones who need more than that.", "I fished for twenty years. Now I sell leaves. The leaves never get away." },
                 night = "If you can't sleep, the jar with the sleeping face. Now let me use it myself." } },
             { "town_bathkeeper", new TownKeeper { room = "A Bath Attendant's Home", citizen = "nobleman_macaw", title = "Bath attendant",
                 lookA = "Look at the towels", textA = "Cotton towels folded into perfect squares and stacked higher than is wise.",

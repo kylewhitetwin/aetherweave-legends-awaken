@@ -76,7 +76,7 @@ namespace Aetherweave
             new Outing { id = "caelum_pavilion", name = "A dance lesson with Caelum", place = "Caelum's Pavilion", bondNeeded = 3, dayOnly = true, you = new Vector3(-68.2f, 0.15f, 165f - NorthCut), youFace = 180f, him = new Vector3(-66.2f, 0.15f, 165f - NorthCut), hisFace = 180f },
             new Outing { id = "bart_workshop", name = "Mending with Bartholomew", place = "Bartholomew's Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-41.5f, 0f, -155.2f + SouthCut), youFace = 90f, him = new Vector3(-39.5f, 0f, -155.2f + SouthCut), hisFace = 270f },
             new Outing { id = "lucien_terrace", name = "Under the moon with Lucien", place = "Lucien's Moon Terrace", bondNeeded = 3, nightOnly = true, you = new Vector3(-178.6f + WestCut, CityWallH, 107f), youFace = 90f, him = new Vector3(-178.6f + WestCut, CityWallH, 109f), hisFace = 90f },
-            new Outing { id = "corin_bath", name = "Doctor's orders with Corin", place = "The Great Bathhouse", bondNeeded = 3, dayOnly = true, you = new Vector3(28.8f, 0.6f, -152.4f + SouthCut), youFace = 180f, him = new Vector3(31.2f, 0.6f, -152.4f + SouthCut), hisFace = 180f },
+            new Outing { id = "corin_bath", name = "Doctor's orders with Huo", place = "The Great Bathhouse", bondNeeded = 3, dayOnly = true, you = new Vector3(28.8f, 0.6f, -152.4f + SouthCut), youFace = 180f, him = new Vector3(31.2f, 0.6f, -152.4f + SouthCut), hisFace = 180f },
             new Outing { id = "kesh_market", name = "A haggling lesson with Kesh", place = "The East Ring Market", bondNeeded = 3, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
             new Outing { id = "aurelian_steps", name = "Cold water with Aurelian", place = "Aurelian's Water Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(174.8f - EastCut, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f - EastCut, 0f, 66.1f), hisFace = 270f },
             new Outing { id = "suamo_home", name = "Breakfast at the guest house", place = "Suamo's Guest House", bondNeeded = 3, dawnOnly = true, you = new Vector3(-44.8f, 0f, 163f - NorthCut), youFace = 90f, him = new Vector3(-42.8f, 0f, 163f - NorthCut), hisFace = 270f },
@@ -85,7 +85,7 @@ namespace Aetherweave
             new Outing { id = "elden_school", name = "Marking slates with Elden", place = "The School", bondNeeded = 3, dayOnly = true, you = new Vector3(-165.5f + WestCut, 0f, 9.8f), youFace = 0f, him = new Vector3(-165.5f + WestCut, 0f, 12.2f), hisFace = 180f },
             new Outing { id = "thane_grove", name = "Planting with Thane", place = "Thane's Grove", bondNeeded = 3, dawnOnly = true, you = new Vector3(-175.6f + WestCut, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f + WestCut, 0f, 53.4f), hisFace = 180f },
             new Outing { id = "ozric_home", name = "A brew at Acoatl's", place = "Acoatl's Home", bondNeeded = 4, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
-            new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-97.8f, 0f, -33.0f), youFace = 150f, him = new Vector3(-96.2f, 0f, -34.2f), hisFace = 330f },
+            new Outing { id = "toma_workshop", name = "Lantern-making with Ming", place = "Ming's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-97.8f, 0f, -33.0f), youFace = 150f, him = new Vector3(-96.2f, 0f, -34.2f), hisFace = 330f },
             // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)
             new Outing { id = "jasper_home", name = "Messages with Mapach", place = "Mapach's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-96.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-97.6f, 0f, 2.4f), hisFace = 20f },
             // the stonemasons' quarter: at Garrick's forge (after dark) and in the Carving Yard with Durgan (daylight), approved 20 Dec
@@ -124,6 +124,10 @@ namespace Aetherweave
             new Outing { id = "lumen_final2", name = "Somebody Else's Voice", place = "Palace Courtyard", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "toma_final1", name = "The Worst Lanterns in the World", place = "Causeway", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             new Outing { id = "toma_final2", name = "The Worst Lanterns in the World", place = "Causeway", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
+            new Outing { id = "corin_final1", name = "The Other Tally", place = "Huo's Clinic", bondNeeded = 5, dawnOnly = true, you = new Vector3(-18.4f, 0f, -155.6f + SouthCut), youFace = 90f, him = new Vector3(-16.6f, 0f, -155.6f + SouthCut), hisFace = 270f },
+            new Outing { id = "corin_final2", name = "The Other Tally", place = "Huo's Clinic", bondNeeded = 5, dawnOnly = true, you = new Vector3(-18.4f, 0f, -155.6f + SouthCut), youFace = 90f, him = new Vector3(-16.6f, 0f, -155.6f + SouthCut), hisFace = 270f },
+            new Outing { id = "kesh_final1", name = "Prices and All", place = "The East Ring Market", bondNeeded = 5, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
+            new Outing { id = "kesh_final2", name = "Prices and All", place = "The East Ring Market", bondNeeded = 5, nightOnly = true, you = new Vector3(161f - EastCut, 0f, 30.8f), youFace = 0f, him = new Vector3(161f - EastCut, 0f, 33.2f), hisFace = 180f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -258,6 +262,11 @@ namespace Aetherweave
                 case "lumen_final2": return !(SceneSeen("lumen", "room") && SceneChoice("lumen", "room") == 2);
                 case "toma_final1": return !(SceneSeen("toma", "room") && SceneChoice("toma", "room") == 1);
                 case "toma_final2": return !(SceneSeen("toma", "room") && SceneChoice("toma", "room") == 2);
+                // owner, 26 Dec: the final scenes of Huo An (id corin) and Kesh open after your room; each follows your answer there
+                case "corin_final1": return !(SceneSeen("corin", "room") && SceneChoice("corin", "room") == 1);
+                case "corin_final2": return !(SceneSeen("corin", "room") && SceneChoice("corin", "room") == 2);
+                case "kesh_final1": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 1);
+                case "kesh_final2": return !(SceneSeen("kesh", "room") && SceneChoice("kesh", "room") == 2);
                 case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
                 case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
                 case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);

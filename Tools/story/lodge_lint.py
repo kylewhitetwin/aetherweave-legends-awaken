@@ -30,7 +30,7 @@ MINORS = {"tezca", "tezca_prince", "tlachi", "rowan", "pip", "tzayul"}   # Tezca
 KNIGHT_OK = {"bartholomew", "lucien"}
 
 # heroes who never appear in the campaign: other heroes' lodge text must not name them (display names as players see them)
-SUMMONED_ONLY = ["Nsaku", "Toma", "Ishan", "Suamo", "Noct", "Lucien", "Corin", "Kesh", "Thane", "Lumen", "Acoatl",
+SUMMONED_ONLY = ["Nsaku", "Ming", "Ishan", "Suamo", "Noct", "Lucien", "Huo", "Kesh", "Thane", "Lumen", "Acoatl",
                  "Kemmet", "Lin", "Xook"]
 
 OLD_WORLD = [

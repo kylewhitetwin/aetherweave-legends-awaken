@@ -27,7 +27,7 @@ namespace Aetherweave
             new Entry("ollin", 21, 23, "The Steward's Room", null),   // owner, 26 Dec: beside the guest loft
             new Entry("rowan", 5, 8, "Mazātl's Herb Garden", "linden_garden"),
             new Entry("ozric", 18, 21, "Acoatl's Home", "ozric_home"),
-            new Entry("toma", 9, 12, "Toma's Lantern Workshop", "toma_workshop"),
+            new Entry("toma", 9, 12, "Ming's Lantern Workshop", "toma_workshop"),
             new Entry("jasper", 19, 21, "Mapach's Home", "jasper_home"),
             new Entry("garrick", 20, 23, "Garrick's Forge", "garrick_forge"),
             new Entry("durgan", 13, 16, "The Carving Yard", "durgan_yard"),
@@ -47,7 +47,7 @@ namespace Aetherweave
             new Entry("vesper", 13, 15, "Vesper's Nook", "vesper_nook"),
             new Entry("kael", 7, 9, "Mateo's Salle", "kael_drills"),
             new Entry("noct", 18, 20, "Noct's Tower", "noct_bells"),
-            new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
+            new Entry("corin", 7, 10, "Huo's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),
             // the newest heroes (23 Dec bug check: their Profile card said "Coming soon" though they could be invited); each in

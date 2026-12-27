@@ -163,9 +163,9 @@ namespace Aetherweave
         /// <summary>Which gathering district holds each of the 3D city's own places (a hero there stands at one of its stops).</summary>
         static readonly Dictionary<string, string> PlaceDistrict = new Dictionary<string, string>
         {
-            { "Garrick's Forge", "artisans" }, { "The Carving Yard", "artisans" }, { "Toma's Lantern Workshop", "artisans" },
+            { "Garrick's Forge", "artisans" }, { "The Carving Yard", "artisans" }, { "Ming's Lantern Workshop", "artisans" },
             { "Bartholomew's Workshop", "artisans" }, { "Suamo's Guest House", "homes" }, { "Mateo's Salle", "artisans" },
-            { "Corin's Clinic", "artisans" }, { "Noct's Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
+            { "Huo's Clinic", "artisans" }, { "Noct's Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
             { "Acoatl's Home", "homes" }, { "Mapach's Home", "homes" }, { "Nsaku's Home", "homes" }, { "Tochin's Loft", "homes" },
             { "Kanek's Home", "homes" }, { "Hildergrant's Parlour", "homes" }, { "The Warden's Room", "homes" }, { "Vesper's Nook", "homes" },
             { "Thane's Grove", "farms" }, { "Mazātl's Herb Garden", "farms" }, { "The Night Garden", "farms" }, { "Reyn's Camp", "farms" },
