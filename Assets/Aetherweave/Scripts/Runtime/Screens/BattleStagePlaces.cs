@@ -36,11 +36,17 @@ namespace Aetherweave
             "Fields Night Clear 3-13",
             "Fields Dawn Clear 4-20",
 
-            "Water Dawn Clear 2-2 2-3 3-10 3-11 3-14 6-14 6-15 11-2",
-            "Water Day Clear 4-2 5-3 5-5 5-8 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-8 11-9 11-14 11-15 11-16",
-            "Water Dusk Clear 7-15 9-5 11-11 11-12",
-            "Water Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
-            "Water Night War 11-6",
+            // the water's edge: on a stone causeway or dock with water on both sides...
+            "Causeway Dawn Clear 3-10 3-14 6-15 11-2",
+            "Causeway Day Clear 5-8 11-8 11-9 11-14 11-16",
+            "Causeway Dusk Clear 11-11 11-12",
+            "Causeway Night War 11-6",
+            // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
+            "Shore Dawn Mist 2-2",
+            "Shore Dawn Clear 2-3 3-11 6-14",
+            "Shore Day Clear 4-2 5-3 5-5 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
+            "Shore Dusk Clear 7-15 9-5",
+            "Shore Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
 
             "Mountains Dawn Mist 2-15",
             "Mountains Dawn Clear 4-21 8-5 8-16 8-18 11-17",
@@ -66,8 +72,8 @@ namespace Aetherweave
         /// <summary>A chapter's usual place, for a fight the table doesn't name.</summary>
         [NoAutoStaticsCleanup] static readonly StageKind[] ByChapter =
         {
-            StageKind.City, StageKind.Jungle, StageKind.Water, StageKind.Fields, StageKind.Jungle, StageKind.Water,
-            StageKind.Ruins, StageKind.Mountains, StageKind.Jungle, StageKind.Courtyard, StageKind.Water,
+            StageKind.City, StageKind.Jungle, StageKind.Shore, StageKind.Fields, StageKind.Jungle, StageKind.Shore,
+            StageKind.Ruins, StageKind.Mountains, StageKind.Jungle, StageKind.Courtyard, StageKind.Causeway,
         };
 
         /// <summary>The festival's fights, by mission id.</summary>
@@ -127,7 +133,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields; }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore; }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -142,6 +148,7 @@ namespace Aetherweave
         {
             c = Shown(c);
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
+            if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Water, Halls, Mountains, City, Ruins }
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
     public enum StageMood { Clear, Mist, Smoke, War }
@@ -389,6 +389,119 @@ namespace Aetherweave
             if (maxWidth > 0f && wide * s > maxWidth) s = maxWidth / wide;
             foreach (var p in parts) k[ModelMat(k, p.src, shadows)].Add(p.v, p.n, p.uv, p.t, at, Quaternion.Euler(0f, yaw, 0f), s);
             return true;
+        }
+
+        // ---------------------------------------------------------------- the city on the lake
+
+        /// <summary>The island city seen across the water: isles are centre x, z, width, depth; roads are causeways, from x, z
+        /// to x, z and a width; tall scales the houses' height. Four meshes in all.</summary>
+        protected void IslandCity(Transform root, float[,] isles, float[,] roads, int seed, float tall = 1f)
+        {
+            var plaster = Mat("plaster_wall", new Color(0.93f, 0.89f, 0.80f), Color.white, 0.08f, 0f, 0.4f);
+            var red = Mat("roof_red", new Color(0.66f, 0.20f, 0.14f), Color.white, 0.12f, 0f, 0.4f);
+            var stone = Mat("plaza_stone", new Color(0.68f, 0.62f, 0.54f), Color.white, 0.1f, 0f, 0.4f);
+            var green = Mat("grass_chinampa", new Color(0.45f, 0.55f, 0.30f), Color.white, 0.05f, 0f, 0.4f);
+            var bP = new StageMesh.Builder(); var bR = new StageMesh.Builder(); var bS = new StageMesh.Builder(); var bG = new StageMesh.Builder();
+            var r = new System.Random(seed);
+
+            for (int i = 0; i < isles.GetLength(0); i++)
+            {
+                var ic = new Vector3(isles[i, 0], 0f, isles[i, 1]);
+                float iw = isles[i, 2], id = isles[i, 3];
+                var rot = Quaternion.Euler(0f, (float)(r.NextDouble() * 16.0 - 8.0), 0f);
+                // the island: a stone rim with a green top
+                bS.Box(ic + new Vector3(0f, -0.3f, 0f), new Vector3(iw + 1.5f, 1f, id + 1.5f), rot, 3f);
+                bG.Box(ic + new Vector3(0f, 0.25f, 0f), new Vector3(iw, 0.1f, id), rot, 3f);
+                // houses in rows, a few gaps; one small temple on every third island
+                bool hasTemple = i % 3 == 1;
+                for (float lz = -id * 0.5f + 2.5f; lz < id * 0.5f - 2f; lz += 6.5f)
+                {
+                    for (float lx = -iw * 0.5f + 3f; lx < iw * 0.5f - 2f;)
+                    {
+                        float hw = 4f + (float)r.NextDouble() * 4f, hd = 4f + (float)r.NextDouble() * 2.5f, hh = (3f + (float)r.NextDouble() * 3f) * tall;
+                        if (lx + hw * 0.5f > iw * 0.5f) break;
+                        bool skip = r.NextDouble() < 0.18 || (hasTemple && Mathf.Abs(lx + hw * 0.5f) < 6f && Mathf.Abs(lz) < 5f);
+                        if (!skip)
+                        {
+                            var hc = ic + rot * new Vector3(lx + hw * 0.5f, 0.3f + hh * 0.5f, lz);
+                            bP.Box(hc, new Vector3(hw, hh, hd), rot, 3f);
+                            double roll = r.NextDouble();
+                            if (roll < 0.4) bR.Box(hc + new Vector3(0f, hh * 0.5f + 0.15f, 0f), new Vector3(hw + 0.4f, 0.3f, hd + 0.4f), rot, 2f);
+                            else if (roll < 0.6) bR.Box(hc + new Vector3(0f, hh * 0.5f - 0.35f, 0f), new Vector3(hw + 0.08f, 0.35f, hd + 0.08f), rot, 2f);
+                        }
+                        lx += hw + 1f + (float)r.NextDouble() * 1.5f;
+                    }
+                }
+                if (hasTemple)
+                {
+                    for (int t = 0; t < 3; t++)
+                    {
+                        float tw = 9f - t * 2.4f;
+                        bS.Box(ic + new Vector3(0f, 0.3f + t * 1.6f + 0.8f, 0f), new Vector3(tw, 1.6f, tw), rot, 3f);
+                    }
+                    bP.Box(ic + new Vector3(0f, 5.1f + 1.1f, 0f), new Vector3(3f, 2.2f, 2.4f), rot, 3f);
+                    bR.Box(ic + new Vector3(0f, 5.1f + 2.4f, 0f), new Vector3(3.6f, 0.4f, 3f), rot, 2f);
+                }
+            }
+
+            for (int i = 0; i < roads.GetLength(0); i++)
+                Causeway(bS, new Vector3(roads[i, 0], 0f, roads[i, 1]), new Vector3(roads[i, 2], 0f, roads[i, 3]), roads[i, 4]);
+
+            Piece("CityPlaster", bP.ToMesh("CityPlaster"), plaster, root, false);
+            Piece("CityRed", bR.ToMesh("CityRed"), red, root, false);
+            Piece("CityStone", bS.ToMesh("CityStone"), stone, root, false);
+            Piece("CityGreen", bG.ToMesh("CityGreen"), green, root, false);
+        }
+
+        /// <summary>A thin causeway box from a to b (on the water) with low posts every 10 m.</summary>
+        static void Causeway(StageMesh.Builder b, Vector3 a, Vector3 z, float width)
+        {
+            var d = z - a; d.y = 0f;
+            float len = d.magnitude;
+            var rot = Quaternion.LookRotation(d / len);
+            var mid = (a + z) * 0.5f;
+            b.Box(new Vector3(mid.x, -0.25f, mid.z), new Vector3(width, 0.7f, len), rot, 3f);
+            for (float t = 5f; t < len; t += 10f)
+                for (int s = -1; s <= 1; s += 2)
+                    b.Box(a + rot * new Vector3(s * width * 0.5f, 0.35f, t), new Vector3(0.35f, 0.5f, 0.35f), rot, 1f);
+        }
+
+        /// <summary>A lumpy half-buried stone.</summary>
+        protected static void Stone(StageMesh.Builder b, Vector3 at, float r, float h, int seed)
+        {
+            const int Seg = 9, Rings = 4;
+            var dice = new System.Random(seed * 31 + 5);
+            var p = new Vector3[Rings + 1, Seg];
+            for (int y = 0; y <= Rings; y++)
+                for (int x = 0; x < Seg; x++)
+                {
+                    float el = y / (float)Rings * Mathf.PI * 0.5f, a = x * 2f * Mathf.PI / Seg, k = y == Rings ? 1f : 0.86f + (float)dice.NextDouble() * 0.28f;
+                    p[y, x] = at + new Vector3(Mathf.Sin(a) * Mathf.Cos(el) * r * k, Mathf.Sin(el) * h * Mathf.Min(1f, k) - 0.05f, Mathf.Cos(a) * Mathf.Cos(el) * r * k);
+                }
+            for (int y = 0; y < Rings; y++)
+                for (int x = 0; x < Seg; x++)
+                {
+                    int x1 = (x + 1) % Seg;
+                    float u0 = x * 0.5f, u1 = (x + 1) * 0.5f, v0 = y * 0.35f, v1 = (y + 1) * 0.35f;
+                    b.Quad(p[y, x1], p[y + 1, x1], p[y + 1, x], p[y, x], new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1), new Vector2(u0, v0));
+                }
+        }
+
+        /// <summary>Something that drifts: a leaf, a firefly, a bank of mist, a glint (p is side, height, depth).</summary>
+        protected class Drift { public Vector3 p; public float speed, phase, size; }
+
+        /// <summary>Banks of mist sliding past, left to right, fading in and out at the sides.</summary>
+        protected static void MistBanks(StageMesh.QuadBatch batch, Drift[] banks, float time, Vector3 eye, float strength)
+        {
+            for (int i = 0; i < banks.Length; i++)
+            {
+                var f = banks[i];
+                float s = -26f + Mathf.Repeat(f.p.x + 26f + time * f.speed, 56f);
+                var at = At(s, f.p.y, f.p.z);
+                float a = strength * Mathf.Clamp01((s + 26f) / 8f) * Mathf.Clamp01((30f - s) / 8f);
+                batch.Set(i, at, f.size, f.size * 0.25f, StageMesh.YawRight(at, eye), new Color(0.92f, 0.97f, 0.96f, a));
+            }
+            batch.Apply();
         }
 
         // ---------------------------------------------------------------- braziers
