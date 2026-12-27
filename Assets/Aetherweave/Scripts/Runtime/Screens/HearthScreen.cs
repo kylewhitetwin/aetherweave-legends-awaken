@@ -10,7 +10,7 @@ namespace Aetherweave
     /// The Hearth (owner, 26 Dec 2026: "The Hearth plan", step 3): three heroes stand by the fire, big and close (HearthDay picks
     /// them: the pinned favourite in the middle, then news, then the day's draw). One greets you, then two trade a line. A
     /// townsperson with news stands at the edge. Tap a hero to talk, spend time or pin him; "All heroes" pulls up the roster
-    /// drawer; "Places" lists the places with open scenes and who is there; "Keepsakes" opens their shelf. The favour board comes with step 5.
+    /// drawer; "Places" lists the places with open scenes and who is there; "Keepsakes" opens their shelf. "Favours" opens the day's three (FavoursUI).
     /// </summary>
     public class HearthScreen : GameScreen
     {
@@ -125,6 +125,19 @@ namespace Aetherweave
             UI.Place((RectTransform)all.transform, new Vector2(0.535f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(300, 68));
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
             UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 20), new Vector2(230, 68));
+            // the favour board (step 5): how many are left today on a red badge
+            if (Favours.Today().Count > 0)
+            {
+                var fav = UI.Button(root, "Favours", () => { if (player == null || !player.Playing) FavoursUI.Board((f, who) => GameRoot.I.StartCoroutine(PlayFavour(f, who))); }, BtnStyle.Dark, 28);
+                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 20), new Vector2(230, 68));
+                int left = Favours.Left();
+                if (left > 0)
+                {
+                    var dot = UI.Image(fav.transform, UI.Red, UI.Circle, "Left"); dot.raycastTarget = false;
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -8), new Vector2(38, 38));
+                    var n = UI.Text(dot.transform, left.ToString(), 22, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(n.rectTransform);
+                }
+            }
             var places = UI.Button(root, "Places", ShowPlaces, BtnStyle.Dark, 28);
             UI.Place((RectTransform)places.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 20), new Vector2(230, 68));
         }
@@ -228,6 +241,21 @@ namespace Aetherweave
             yield return p.Play(c, o);
             // the bond and the news change: draw the Hearth again (unless the player went elsewhere)
             if (p.Finished && root != null && GameRoot.I.CurrentId == ScreenId.Interact) GameRoot.I.Navigate(ScreenId.Interact);
+        }
+
+        /// <summary>A favour's scene, with the rewards given as they set off (Favours.Send) and told at the end.</summary>
+        IEnumerator PlayFavour(Favours.Favour f, List<CharacterData> who)
+        {
+            if (player != null && player.Playing) yield break;
+            var said = Favours.Send(f, who);
+            if (said == null) yield break;
+            Hush(chat); chat++;
+            var p = player = new HearthScene(root);
+            yield return p.PlayFavour(who[0], f.place, f.title, Favours.Scene(f, who));
+            int extra = Favours.Answer(f, p.Answer);
+            AudioManager.I.Sfx("heart");
+            GameRoot.I.Toast(said + (extra > 0 ? "  ·  +" + extra + " beans" : ""));
+            if (root != null && GameRoot.I.CurrentId == ScreenId.Interact) GameRoot.I.Navigate(ScreenId.Interact);
         }
 
         public override void OnKey(KeyCode k)

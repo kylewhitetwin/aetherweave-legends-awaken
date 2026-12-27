@@ -19,7 +19,8 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - **Step 1 is built** (33d8409, 018b207): Spend time in each hero's room plays every outing on a placeholder backdrop (`Screens/HearthScene.cs`).
 - **Step 2 is built** (`Core/HearthPlaces.cs`; details in `HANDOFF.md`): places first, no hour locks, the Act 1 and Act 2 sets, flashbacks. Not yet seen in Unity.
 - **Step 3 is built** (`Screens/HearthScreen.cs`, `Core/HearthDay.cs`; details in `HANDOFF.md`): three heroes by the fire, pin, news, the roster drawer, Places, the daily banter from tap lines and a townsperson. Not yet seen in Unity.
-- **Step 4 is built** (`Core/Keepsakes.cs`, `UI/KeepsakesUI.cs`, `Game.BondStage`; details in `HANDOFF.md`): the bond stages' names and the Keepsakes page. Not yet seen in Unity. **Next: step 5** (favours). For Muse: 43 keepsake pictures.
+- **Step 4 is built** (`Core/Keepsakes.cs`, `UI/KeepsakesUI.cs`, `Game.BondStage`; details in `HANDOFF.md`): the bond stages' names and the Keepsakes page. Not yet seen in Unity.
+- **Step 5 is built** (`Core/Favours.cs`, `UI/FavoursUI.cs`; details in `HANDOFF.md`): the favour board with the first twelve. Not yet seen in Unity. Still to write: one for Xook and Tochin, more for variety, and the camp's set (step 7). **Next: step 6** (pair scenes and banter). For Muse: 43 keepsake pictures.
 - **Left for the scene sort (step 8):** the 35 scenes that open only in Act 2 but happen in the city (`DurganFreed` / `BartholomewFreed` in `StoryNeed`), and camp versions of the stars, bath and room scenes (only `noct/stars` and `bartholomew/bath` fit as written).
 - **For Muse:** 25 place-and-hour pairs have scenes but no painting at that hour in the plan (for example the reeds at dawn, the West Gate at sundown, the temple steps at night). Those scenes use the place's plain painting.
 

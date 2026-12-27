@@ -273,5 +273,11 @@ namespace Aetherweave
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>
         public List<string> keepsakesTold = new List<string>();
+        /// <summary>Favours (Favours.cs): the day they count for, the ones done and the heroes (card ids) who helped that day, and how
+        /// often each pair has done its own pair favours together ("kusi+tavi"; kept for good, it opens their pair scenes).</summary>
+        public string favourDay = "";
+        public List<string> favoursDone = new List<string>();
+        public List<string> favourHelpers = new List<string>();
+        public List<PurchaseCount> favourPairs = new List<PurchaseCount>();
     }
 }

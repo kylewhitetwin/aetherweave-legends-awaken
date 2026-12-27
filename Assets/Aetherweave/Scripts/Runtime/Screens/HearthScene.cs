@@ -176,16 +176,28 @@ namespace Aetherweave
         /// the scene is marked watched, today's invitation spent and the bond given. Leaving the screen part way stops it
         /// with nothing spent.
         /// </summary>
-        public IEnumerator Play(CharacterData c, LodgeCityScreen.InviteOption o)
+        public IEnumerator Play(CharacterData c, LodgeCityScreen.InviteOption o) { return Run(c, o, null); }
+
+        /// <summary>Plays a favour (step 5): the same scene, but it isn't an invitation. Nothing is spent or marked, and Answer says
+        /// which answer you gave. title goes under the place's name.</summary>
+        public IEnumerator PlayFavour(CharacterData c, string place, string title, List<LodgeCityScreen.SceneLine> lines)
         {
-            Finished = false;
-            if (c == null || o == null || Playing || LodgeCityScreen.InviteSpentToday) yield break;
+            return Run(c, new LodgeCityScreen.InviteOption { outing = "", name = title, place = place, why = "", lines = lines }, title);
+        }
+
+        /// <summary>The last answer picked (1 or 2; 0 before any).</summary>
+        public int Answer { get; private set; }
+
+        IEnumerator Run(CharacterData c, LodgeCityScreen.InviteOption o, string favour)
+        {
+            Finished = false; Answer = 0;
+            if (c == null || o == null || Playing || (favour == null && LodgeCityScreen.InviteSpentToday)) yield break;
             Playing = true;
             if (scene == null) BuildUI();
             scene.gameObject.SetActive(true); scene.SetAsLastSibling();
             SetBoxVisible(false);
             sceneBody.enabled = false; sceneBack.enabled = false;
-            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName + "</color></size>";
+            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (favour ?? (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName) + "</color></size>";
             placeTitle.enabled = true;
             yield return Fade(0f, 0.96f, 0.5f);
             if (!Alive) { Playing = false; yield break; }
@@ -241,8 +253,8 @@ namespace Aetherweave
                     }
                     while (pickMade == 0) { if (!Alive) { Playing = false; yield break; } yield return null; }
                     UI.Clear(sceneChoices);
-                    branch = pickMade;
-                    LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, pickMade);
+                    branch = Answer = pickMade;
+                    if (favour == null) LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, pickMade);
                     AudioManager.I.Sfx("click");
                     continue;
                 }
@@ -250,13 +262,16 @@ namespace Aetherweave
                 while (!advance) { if (!Alive) { Playing = false; yield break; } yield return null; }
             }
             // watched to the end (owner, 25 Dec): today's invitation, the tick and the bond
-            LodgeCityScreen.SpendInvite(c.id);
-            LodgeCityScreen.MarkSceneSeen(c.id, o.outing);
-            bool up = Game.AddBond(c.id, LodgeCityScreen.InviteBondGain);
-            Game.Commit();
-            AudioManager.I.Sfx(up ? "buff" : "heart");
-            GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
-            Keepsakes.Tell(c);
+            if (favour == null)
+            {
+                LodgeCityScreen.SpendInvite(c.id);
+                LodgeCityScreen.MarkSceneSeen(c.id, o.outing);
+                bool up = Game.AddBond(c.id, LodgeCityScreen.InviteBondGain);
+                Game.Commit();
+                AudioManager.I.Sfx(up ? "buff" : "heart");
+                GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
+                Keepsakes.Tell(c);
+            }
             Finished = true;
             SetBoxVisible(false); sceneBody.enabled = false; sceneBack.enabled = false;
             yield return Fade(0.82f, 0f, 0.5f);

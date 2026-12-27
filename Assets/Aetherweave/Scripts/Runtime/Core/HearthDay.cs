@@ -8,7 +8,8 @@ namespace Aetherweave
     ///
     /// News is a scene that opened since your last visit; without that rule nearly every hero would have news from the start.
     /// It stays until you watch the scene or look through his places, and then the next hero moves up. Your first visit ever only
-    /// takes note of what is open. Favours and banter (steps 5 and 6) will add their own kinds of news.
+    /// takes note of what is open. A hero who is asking one of today's favours has news too, until it's done; written banter will
+    /// add its own (step 6).
     /// </summary>
     public static class HearthDay
     {
@@ -81,7 +82,7 @@ namespace Aetherweave
             if (c == null) return News.None;
             // TEST MODE (remove before release): every scene is open, so about one hero in six has news, to see how it looks
             if (TestMode.On) return Roll("test:" + Game.Card(c.id)) % 6 == 0 && Unwatched(c).Count > 0 ? News.Scene : News.None;
-            var best = News.None;
+            var best = Favours.AskedBy(c) ? News.Favour : News.None;
             var own = Game.Card(c.id) + ":";
             if (Game.Save.hearthNews != null)
                 foreach (var k in Game.Save.hearthNews)
