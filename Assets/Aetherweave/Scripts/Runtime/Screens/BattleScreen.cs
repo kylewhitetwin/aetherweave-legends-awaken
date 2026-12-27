@@ -502,6 +502,12 @@ namespace Aetherweave
             v.hp = UI.Image(hpHolder, u.isHero ? UI.JadeBright : (Color)new Color32(230, 70, 60, 255), UI.White, "Fill"); // HP jade, enemy red
             v.hp.type = Image.Type.Filled; v.hp.fillMethod = Image.FillMethod.Horizontal;
             UI.Fill(v.hp.rectTransform, 2, 2, 2, 2);
+            if (u.isBoss && stage.winAt > 0f)
+            {
+                // where the fight is won (StageData.winAt)
+                var mark = UI.Image(hpHolder, UI.GoldBright, UI.White, "WinMark");
+                UI.Place(mark.rectTransform, new Vector2(stage.winAt, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4, 20));
+            }
             v.shield = UI.Image(hpHolder, new Color(0.78f, 0.9f, 1f, 0.85f), UI.White, "Shield");
             v.shield.type = Image.Type.Filled; v.shield.fillMethod = Image.FillMethod.Horizontal;
             UI.Fill(v.shield.rectTransform, 2, 2, 2, 2);
@@ -1329,10 +1335,11 @@ namespace Aetherweave
             if (coachStep >= 0 || Coaching) CoachDone(true);
             ended = true;
             SetActionsVisible(false);
-            Banner(won ? "Victory" : "Defeat", false);
+            bool quiet = won && eng.Yielded;   // the story takes over (11-27): no fanfare
+            Banner(eng.EndText(won), quiet);
             if (won) UltimateShow.MissionWon();   // mission over: the next one (even this stage again) shows the videos again
-            AudioManager.I.Sfx(won ? "victory" : "defeat");
-            if (won)
+            if (!quiet) AudioManager.I.Sfx(won ? "victory" : "defeat");
+            if (won && !quiet)
             {
                 foreach (var hv in views.Values) if (hv.chibi != null && !hv.unit.dead) hv.chibi.actor.Play("victory");
                 var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);

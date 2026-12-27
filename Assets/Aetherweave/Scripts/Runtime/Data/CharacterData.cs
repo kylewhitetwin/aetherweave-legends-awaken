@@ -97,6 +97,9 @@ namespace Aetherweave
         /// <summary>The card this hero shows on: his own id, or the hero he is a form of.</summary>
         public string FormGroup { get { return string.IsNullOrEmpty(formOf) ? id : formOf; } }
 
+        [Tooltip("Only ever lent for a fight (Balam): lives in GameDatabase.lent, never in the hero lists, pools or a save.")]
+        public bool lendOnly;
+
         [Header("Gacha")]
         public bool inGachaPool = true;
         [Tooltip("Limited heroes only appear as the featured hero of a limited banner.")]

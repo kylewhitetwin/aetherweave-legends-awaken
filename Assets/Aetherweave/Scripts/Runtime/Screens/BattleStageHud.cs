@@ -85,7 +85,7 @@ namespace Aetherweave
         readonly RectTransform root;
         RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, popup, descPanel, bossBar;
         Text popupText, descText, speedLabel, bossName, bossHpText;
-        Image bossFill, bossShield;
+        Image bossFill, bossShield, bossMark;
         RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
         string bossDotKey = "";
         Button speedBtn, autoBtn, pauseBtn;
@@ -201,6 +201,8 @@ namespace Aetherweave
             UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 32, 22));
             bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
             bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
+            bossMark = UI.Image(bBack.transform, UI.GoldBright, UI.White, "WinMark");
+            bossMark.gameObject.SetActive(false);
             bossDots = UI.Node("Effects", bossBar);
             UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -6), new Vector2(BossBarW - 32, 18));
             bossBar.gameObject.SetActive(false);
@@ -584,6 +586,13 @@ namespace Aetherweave
         }
 
         // ================================================================== enemies
+
+        /// <summary>A gold line on the boss bar where the fight is won (StageData.winAt; 0 hides it).</summary>
+        public void SetWinMark(float at)
+        {
+            bossMark.gameObject.SetActive(at > 0f);
+            if (at > 0f) UI.Place(bossMark.rectTransform, new Vector2(at, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4, 30));
+        }
 
         public void SetEnemies(List<BattleUnit> enemies)
         {

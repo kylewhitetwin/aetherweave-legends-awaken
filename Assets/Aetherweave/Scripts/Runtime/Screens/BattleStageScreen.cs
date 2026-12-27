@@ -728,7 +728,7 @@ namespace Aetherweave
             if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
             ults.Prepare(eng.heroes, Real ? outcome.StageLabel : "battle-stage-beta");
             if (cutIn == null) cutIn = new StageCutIn(root);
-            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetAuto(AutoNow); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
+            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); hud.SetAuto(AutoNow); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
             acting = null; targeting = false; committed = false; ShowTargets(false); paused = false;
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
@@ -755,7 +755,7 @@ namespace Aetherweave
                     eng.NextWave();
                     ReplaceEnemies();
                     ShowWave();
-                    if (hud != null) hud.SetEnemies(eng.enemies);
+                    if (hud != null) { hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); }
                     if (selected != null && selected.dead) selected = null;
                     var boss = eng.enemies.Find(e => e.isBoss);
                     Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
@@ -771,13 +771,13 @@ namespace Aetherweave
                 }
                 if (step == BattleStep.Victory || step == BattleStep.Defeat)
                 {
-                    bool won = step == BattleStep.Victory;
+                    bool won = step == BattleStep.Victory, quiet = won && eng.Yielded;   // the story takes over (11-27): no fanfare
                     if (coachStep >= 0 || (Real && outcome.NeedsCoach)) CoachDone(true);
                     finished = true;
-                    AudioManager.I.Sfx(won ? "victory" : "defeat");
-                    foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
-                    Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
-                    if (won)
+                    if (!quiet) AudioManager.I.Sfx(won ? "victory" : "defeat");
+                    if (!quiet) foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
+                    Banner(eng.EndText(won), won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
+                    if (won && !quiet)
                     {
                         // the victory swing to the heroes, then a slow push-in
                         var c = GroupCentre(true);
@@ -792,7 +792,7 @@ namespace Aetherweave
                         {
                             UltimateShow.MissionWon();   // the next mission shows the Ultimate videos again
                             var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
-                            if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
+                            if (!quiet && alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
                         }
                         yield return new WaitForSecondsRealtime(won ? 1.6f : 1.4f);
                         ended = true;

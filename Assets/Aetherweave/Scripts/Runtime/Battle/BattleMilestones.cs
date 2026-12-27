@@ -471,7 +471,7 @@ namespace Aetherweave
                 a.hp = Mathf.Max(0, a.hp - back);
                 t.damageDealt += back;
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = t, target = a, amount = back, element = t.element });
-                if (a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); MsOnKill(t, a, ev); }
+                if (!Yields(a) && a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); MsOnKill(t, a, ev); }
             }
             // young Ollin's Counted Twice: an ally dropping below 30% HP is the next one he shields
             if (t.isHero && !t.dead && hpBefore >= t.maxHp * 0.3f && t.hp < t.maxHp * 0.3f && heroes.Exists(o => !o.dead && M(o, "ollin", 2))) ollinMark = t;

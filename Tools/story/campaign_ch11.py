@@ -29,6 +29,15 @@ def returned(eid, name, hero, element, tier, trait, chance, power, desc, hp=10.5
             "desc": desc}
 
 
+# fighters who are only ever lent (the content file's "lent" list): never in a pool, a list or a save. His art isn't in the repo.
+LENT = [
+    {"id": "balam", "name": "Balam", "title": "Great Chief", "rarity": 5, "element": "solar", "role": "Tank",
+     "weapon": "Jade Macuahuitl", "personality": "Honorable",
+     "quote": "",
+     "skillName": "The Jade Answer", "skillType": "riposte", "ultName": "He Comes Through Me", "ultType": "bulwark",
+     "ultStrike": 2.2, "ultPower": 0.3, "limited": False, "voicePitch": 0.72, "tapLines": [], "reach": "Melee", "costumes": []},
+]
+
 ENEMIES = [
     returned(BB, "Bartholomew, Returned", "bartholomew", "solar", 16, "Harden", 0.5, 0.2,
              "The white warrior, called back by Aldent's stones and bound again. He leads the first day's column.", hp=11.0, df=1.75, spd=104),
@@ -481,7 +490,7 @@ stage("11-26", "Boss: Captain Carrasco", 99, 2.05, [[IS, IS], [CS]],
           ("S", "tezca_prince", "surprised", "The wheel. Father!"),
       ]), boss=True)
 
-stage("11-27", "The Sunwheel", 100, 1.0, [],
+stage("11-27", "The Sunwheel", 100, 0.134, [[AF]],
       ("The Sunwheel", "sanctum", [
           ("N", "The wheel chamber. The guards Yaotl promised are not there. Tezca and the Weaver come through the door at a run."),
           ("N", "The Sunwheel is awake. Every shard is set in it, burning: the ones Aldent took at Ehecatepec, and others. Tezca knows them. They were in the vault."),
@@ -490,7 +499,10 @@ stage("11-27", "The Sunwheel", 100, 1.0, [],
           ("N", "Far below, all over the city, the chains of light snap at once. On the north causeway a grey wolf warrior lifts his head, and his eyes are his own."),
           ("S", "Aldent", None, "You're late, little prince. Your father isn't."),
           ("S", "Balam", "serious", "Tezca. Stay back."),
-          ("N", "Balam fights. He fights the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the wheel, and the jade sword rings on the floor."),
+      ]),
+      # the player fights as Balam until Aldent is at half health (winAt); then the story takes over
+      ("The Sunwheel", "sanctum", [
+          ("N", "Balam has fought the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the wheel, and the jade sword rings on the floor."),
           ("S", "tezca_prince", "angry", "FATHER!"),
           ("N", "Aldent steps over Balam. He looks at the Weaver, the way he looked at the Weaver on the pyramid, and smiles."),
           ("S", "Aldent", None, "The wheel brought you here. The wheel can take you home."),
@@ -500,7 +512,7 @@ stage("11-27", "The Sunwheel", 100, 1.0, [],
           ("N", "The light takes the Weaver anyway. Tezca's hands close on nothing. The thread goes slack, and then it is simply gone."),
           ("S", "Aldent", None, "There. Now you are only a boy."),
           ("N", "Tezca kneels by his father, and picks up the jade sword."),
-      ]))
+      ]), boss=True, attack=0.496, soloHero="balam", winAt=0.5)
 
 stage("11-28", "Boss: Aldent, one on one", 100, 2.1, [[AF]],
       ("Boss: Aldent, one on one", "sanctum", [
@@ -616,6 +628,8 @@ def main():
     d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
     eids = {e["id"] for e in ENEMIES}
     d["enemies"] = [e for e in d["enemies"] if e["id"] not in eids] + ENEMIES
+    lent = {c["id"] for c in LENT}
+    d["lent"] = [c for c in d.get("lent", []) if c["id"] not in lent] + LENT
     with open(CONTENT, "w", encoding="utf-8") as f:
         f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
     print("chapter 11 stages:", [s["id"] for s in new_stages])

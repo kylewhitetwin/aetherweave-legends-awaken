@@ -98,6 +98,8 @@ namespace Aetherweave
                 int turnLimit = Mathf.Max(1, cfg.starTurnsPerWave) * Mathf.Max(1, eng.WaveCount);
                 bool quick = eng.round <= turnLimit;
                 int stars = 1 + (noFalls ? 1 : 0) + (quick ? 1 : 0);
+                bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer or grade; three stars, as a story stage gets
+                if (quiet) stars = 3;
                 int bestBefore = Game.SetStars(stage.id, stars);
                 int starGems = stars >= 3 && bestBefore < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
@@ -109,7 +111,7 @@ namespace Aetherweave
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
                 Game.Commit();
-                AudioManager.I.Sfx("coin");
+                if (!quiet) AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
                 if (stage.outroScene != null && first)
                 {
@@ -127,8 +129,11 @@ namespace Aetherweave
                 }
                 rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
-                rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
-                rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
+                if (!quiet)
+                {
+                    rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+                    rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
+                }
                 rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
@@ -160,12 +165,22 @@ namespace Aetherweave
                     });
                 }
                 else nextBtn = new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign));
+                if (quiet)
+                {
+                    // the muted page, without the fighter's card, the stars or "First clear!"
+                    ShowResults(false, stage.id + "  ·  " + stage.displayName, null, rewards, notes,
+                        new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, "The story goes on");
+                    yield break;
+                }
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
                     new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
             }
             else
             {
-                var notes = new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
+                var lentHero = StageRules.SoloHero(stage);
+                var notes = lentHero != null && lentHero.lendOnly
+                    ? new List<string> { lentHero.ShortName + " is lent for this fight, so training won't change it. Time his Skill and Ultimate, and try again." }
+                    : new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
                 ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
                     new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
                     new ResultsUI.Btn("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
