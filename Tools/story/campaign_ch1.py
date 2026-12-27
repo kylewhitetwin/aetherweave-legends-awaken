@@ -8,7 +8,7 @@ come in (1-1 and its scenes are kept as they were). Run once from the repo root:
 
 Script lines: ("N", text) narration; ("S", speaker, emotion, text) a line (speaker = hero id, or "Name" with a capital
 for a named person with Story/Cast art); ("C", asker, [(choice, reply), ...]) a Weaver choice; ("CB", asker,
-[(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change.
+[(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change; ("L", {...}) a line written out in full.
 """
 import json, os, sys
 import loans   # trial fighters: who the story puts in a fight, and who may be borrowed
@@ -53,6 +53,8 @@ def scene(sid, title, bg, script):
             elif k == "X":   # somebody leaves the stage
                 hero, name = who(it[1]); on.pop(it[1], None)
                 lines.append(dict({"kind": "Stage", "speaker": hero, "text": "", "exit": "fade", "choices": []}, **({"name": name} if name else {})))
+            elif k == "L":   # a line written out in full (staging and all)
+                lines.append(dict(it[1]))
             elif k == "BG":
                 lines.append({"kind": "Background", "speaker": "", "text": "", "bg": it[1], "choices": []}); on.clear()
             elif k == "C":
@@ -107,7 +109,7 @@ stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
           ("C", "tezca_prince", [("Let's go.", ""), ("(Nod.)", "")]),
           ("N", "In the corridor, Ollin is folding linens. He looks at them. He looks at the window. He sighs."),
           ("S", "ollin", "sad", "I didn't see anything. Be back before the council ends, master. Please."),
-          ("BG", "dawn"),
+          ("BG", "chinampas"),
           ("N", "At the garden gate, Mazātl is waiting with his satchel, as if he'd been invited."),
           ("S", "rowan", "happy", "Reyn said beasts. Beasts means bites. Bites means you need me."),
           ("S", "tezca_prince", "surprised", "How did you even know?"),
@@ -116,8 +118,17 @@ stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
           ("S", "hector", "serious", "Young lord. You're meant to be in the palace."),
           ("S", "tezca_prince", "happy", "Then you'd better come with us, so I'm safe."),
           ("N", "Tlachi closes his eyes, just for a moment."),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Shouts from the gardens.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "", "react": "quake"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Deer Servant Woman", "enter": "pass", "from": "right", "react": "flip"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Opossum Girl", "enter": "pass", "from": "right", "react": "flip"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Beasts in the rows! Run!", "choices": [], "emotion": "surprised", "name": "Farmer"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "exit": "fade"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "You're bleeding! Go to Renzo's, he'll see to you!", "choices": [], "emotion": "surprised"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Stay close, young lord.", "choices": [], "emotion": "serious"}),
       ]),
-      ("The Arrowhead in the Reeds", "dawn", [
+      ("The Arrowhead in the Reeds", "chinampas", [
           ("N", "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp."),
           ("S", "reyn", "serious", "Iron. Nobody here works iron."),
           ("S", "hector", "serious", "Then who does?"),
@@ -158,21 +169,33 @@ stage("1-3", "The Arrowhead", 3, 0.8, [],
 
 stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
       ("Herbs for the Clinic", "market", [
-          ("N", "Behind Renzo's market stall, the awnings have become a clinic. Every mat is taken by farmers hurt in the canal attack. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient and wraps another's leg with the same calm hands."),
-          ("S", "renzo", "serious", "Mind your feet. If you're not bleeding, sit down and I'll feed you. If you are, sit down and I'll feed you after."),
-          ("S", "tezca_prince", "serious", "My father sent us to help. All of us, the Weaver too."),
-          ("S", "renzo", "serious", "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway."),
-          ("S", "rowan", "happy", "I know the plots! I know which leaves are which!"),
-          ("S", "renzo", "serious", "Then go. And mind the beasts. They've been nosing round out there since yesterday."),
-          ("N", "He marks a tally on a post of the stall."),
-          ("S", "renzo", "happy", "That's twenty-three today. Twenty-three fed, too."),
+          ("L", {"kind": "Stage", "speaker": "rowan", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Behind Renzo's market stall, every mat in the clinic is taken by people hurt in the market and the canal gardens. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient. Beside him, Mazātl wraps a farmer's leg.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Mind your feet. If you're not bleeding, sit down and I'll feed you. If you are, sit down and I'll feed you after.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left", "exit": "stay"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "I can walk. The maize won't wait.", "choices": [], "emotion": "serious", "name": "Farmer"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "It'll have to. That bite's as big as my hand. Hold still.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "They came through the rows like a flood. Didn't even stop to eat. They just ran.", "choices": [], "emotion": "serious", "name": "Farmer"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl ties off the bandage. The farmer tests his leg, then sets an ear of maize beside Renzo's pot.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "For the next one.", "choices": [], "emotion": "happy", "name": "Farmer"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "exit": "fade"}),
+          ("L", {"kind": "Stage", "speaker": "hector", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Stage", "speaker": "reyn", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn and the Weaver too.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright", "exit": "stay"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "The Weaver can carry a basket? Good. We're out of feverleaf and marigold. They grow on the herb plots out by the west causeway.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "I'll take you! I know which leaves are which!", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Then go. And mind the beasts. They've been nosing round out there since yesterday.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He marks a tally on a post of the stall.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "That's twenty-three patched up so far. Twenty-three fed, too.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "chinampas", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "On the path to the herb plots, the reeds shake. Mosslings push out and block the way.", "choices": []}),
       ]), None)
 
 stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
-      ("Among the Herb Plots", "dawn", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]), None)
+      ("Among the Herb Plots", "chinampas", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]), None)
 
 stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
-      ("Lanu's Patch", "dawn", [
+      ("Lanu's Patch", "chinampas", [
           ("N", "In the shade at the end of the plots, a woolly possum hangs by his tail from a branch, glaring at them upside down."),
           ("S", "lanu", "angry", "Off. My. Plants."),
           ("S", "tezca_prince", "embarrassed", "We only need some feverleaf, for the clinic..."),
@@ -184,7 +207,7 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
           ("N", "A rustle in the brush. Beasts."),
           ("S", "lanu", "angry", "And get THOSE off my plants too."),
       ]),
-      ("Lanu's Patch", "dawn", [
+      ("Lanu's Patch", "chinampas", [
           ("N", "Afterwards, Lanu has gone back up his tree. A fourth stem of feverleaf lies on the path, neatly cut."),
           ("S", "rowan", "happy", "He likes us."),
           ("S", "reyn", None, "He tolerates us."),

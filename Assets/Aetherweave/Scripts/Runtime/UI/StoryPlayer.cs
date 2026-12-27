@@ -811,7 +811,7 @@ namespace Aetherweave
         // The stage: who stands above the text box, how they come and go, and how they move while they talk.
         // =====================================================================================================
 
-        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift }
+        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift, Pass }
 
         class Actor
         {
@@ -863,6 +863,7 @@ namespace Aetherweave
         static readonly System.Collections.Generic.Dictionary<string, string> NpcArtAlias = new System.Collections.Generic.Dictionary<string, string>
         {
             { "atlaco", "coralgate_lord" },
+            { "farmer", "farmer_deer" },   // the hurt farmer of 1-2 and 1-4: the chinampa farmer from the townsfolk
         };
 
         /// <summary>The stage key of a line's character: hero id, "enemy:" id, or "npc:" name (named people with art in Resources/Story/Cast).</summary>
@@ -930,6 +931,9 @@ namespace Aetherweave
             {
                 art = Resources.Load<Sprite>("Story/Cast/" + a.npcName + "_full");
                 full = art != null;
+                // a townsperson ("Farmer", "Deer Servant Woman") stands in their own full body
+                var citizen = art == null ? Citizens.ByName(a.npcName) : null;
+                if (citizen != null) { art = Citizens.Full(citizen.key); full = art != null; }
                 if (art == null) art = NpcArt(a.npcName, e, false);
                 return art != null;
             }
@@ -977,6 +981,7 @@ namespace Aetherweave
             float room = StageHeight - BandTop - 120f;
             a.h = Mathf.Min(cut ? BustH : CardH, cut ? room + 44f : room + 150f);
             if (talk != null && talk.size != null && a.hero != null) a.h *= talk.size(a.hero);
+            if (full && a.npcName != null) { var ct = Citizens.ByName(a.npcName); if (ct != null) a.h *= Mathf.Min(1f, ct.height / 1.7f); }   // a townsperson's child is child-sized
             // upper halves and busts stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
             a.baseY = cut ? BandTop - 44 : BandTop - 150;
             float aspect = shownH > 0 ? tr.width / shownH : 1f;
@@ -1114,6 +1119,25 @@ namespace Aetherweave
             return a;
         }
 
+        /// <summary>Someone runs right across the stage, in front of everyone, and is gone: they take no place in the line-up (enter "pass", from a side).</summary>
+        bool RunPast(StoryLine line, string key)
+        {
+            if (skipping) return false;
+            var a = Spawn(line, key);
+            if (a == null) return false;
+            bool fromLeft = string.Equals(line.side, "left", StringComparison.OrdinalIgnoreCase);
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
+            a.leaving = true; a.move = Move.Pass;
+            a.fromX = fromLeft ? -off : 1f + off; a.toX = fromLeft ? 1f + off : -off;
+            a.x = a.fromX; a.dir = Mathf.Sign(a.toX - a.fromX);
+            a.t = 0; a.dur = Duration(Move.Pass, true);
+            a.bright = a.brightTo = 1f;
+            if (!string.IsNullOrEmpty(line.react)) React(a, line.react);   // flip: his art looks the other way
+            cast.Add(a);
+            Apply(a);
+            return true;
+        }
+
         /// <summary>A character leaves: toward the side they are nearer (or the one named), in the manner asked.</summary>
         void Exit(Actor a, string style, string side)
         {
@@ -1180,6 +1204,7 @@ namespace Aetherweave
                 case Move.Drop: return 0.65f;
                 case Move.Rise: case Move.Sink: return 0.6f;
                 case Move.Shift: return 0.5f;
+                case Move.Pass: return 1.1f;
                 default: return exit ? 0.75f : 0.8f;
             }
         }
@@ -1232,7 +1257,8 @@ namespace Aetherweave
             {
                 var a = Find(key);
                 bool leave = !string.IsNullOrEmpty(line.exit) && !string.Equals(line.exit, "stay", StringComparison.OrdinalIgnoreCase);
-                if (a == null && !leave && (!key.StartsWith("npc:") || NpcArt(key.Substring(4), line.emotion, true) != null))
+                if (string.Equals(line.enter, "pass", StringComparison.OrdinalIgnoreCase)) { if (a == null && RunPast(line, key)) wait = 0.6f; }
+                else if (a == null && !leave && (!key.StartsWith("npc:") || NpcArt(key.Substring(4), line.emotion, true) != null))
                 {
                     // someone arriving without a word stays until told to go (or speaks their last line)
                     a = Enter(line, key, line.enter, line.side, line.at, true);
@@ -1381,6 +1407,9 @@ namespace Aetherweave
                     break;
                 case Move.Shift:
                     e = InOut(p); stepBob = 5; steps = 2;
+                    break;
+                case Move.Pass:
+                    stepBob = 26; steps = 6; lean = 9;
                     break;
             }
             if (a.move != Move.None) a.x = Mathf.Lerp(a.fromX, a.toX, e);

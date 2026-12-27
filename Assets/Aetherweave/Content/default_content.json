@@ -15059,6 +15059,29 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Armadillo Merchant",
+     "enter": "pass",
+     "from": "right"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Rabbit Servant Woman",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Rabbit Servant Girl",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "In the middle of the plaza a huge alligator stands between the crowd and a heaving mass of moss, swinging an awning pole like a club.",
@@ -19699,7 +19722,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "dawn",
+     "bg": "chinampas",
      "choices": []
     },
     {
@@ -19753,13 +19776,76 @@
      "speaker": "tezca_prince",
      "text": "Then you'd better come with us, so I'm safe.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "exit": "stay"
     },
     {
      "kind": "Narrate",
      "speaker": "",
      "text": "Tlachi closes his eyes, just for a moment.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Shouts from the gardens.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "react": "quake"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Deer Servant Woman",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Opossum Girl",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Beasts in the rows! Run!",
+     "choices": [],
+     "emotion": "surprised",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You're bleeding! Go to Renzo's, he'll see to you!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Stay close, young lord.",
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   },
@@ -19768,7 +19854,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Arrowhead in the Reeds",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20103,9 +20189,22 @@
    "background": "market",
    "lines": [
     {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind Renzo's market stall, the awnings have become a clinic. Every mat is taken by farmers hurt in the canal attack. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient and wraps another's leg with the same calm hands.",
+     "text": "Behind Renzo's market stall, every mat in the clinic is taken by people hurt in the market and the canal gardens. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient. Beside him, Mazātl wraps a farmer's leg.",
      "choices": []
     },
     {
@@ -20115,32 +20214,87 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "My father sent us to help. All of us, the Weaver too.",
+     "speaker": "",
+     "text": "I can walk. The maize won't wait.",
      "choices": [],
      "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It'll have to. That bite's as big as my hand. Hold still.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They came through the rows like a flood. Didn't even stop to eat. They just ran.",
+     "choices": [],
+     "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl ties off the bandage. The farmer tests his leg, then sets an ear of maize beside Renzo's pot.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "For the next one.",
+     "choices": [],
+     "emotion": "happy",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "exit": "fade"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn and the Weaver too.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright",
+     "exit": "stay"
+    },
+    {
+     "kind": "Say",
      "speaker": "renzo",
-     "text": "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway.",
+     "text": "The Weaver can carry a basket? Good. We're out of feverleaf and marigold. They grow on the herb plots out by the west causeway.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "I know the plots! I know which leaves are which!",
+     "text": "I'll take you! I know which leaves are which!",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -20158,9 +20312,22 @@
     {
      "kind": "Say",
      "speaker": "renzo",
-     "text": "That's twenty-three today. Twenty-three fed, too.",
+     "text": "That's twenty-three patched up so far. Twenty-three fed, too.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "chinampas",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the path to the herb plots, the reeds shake. Mosslings push out and block the way.",
+     "choices": []
     }
    ]
   },
@@ -20169,7 +20336,7 @@
    "owner": "",
    "episode": -1,
    "title": "Among the Herb Plots",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20184,7 +20351,7 @@
    "owner": "",
    "episode": -1,
    "title": "Lanu's Patch",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20265,7 +20432,7 @@
    "owner": "",
    "episode": -1,
    "title": "Lanu's Patch",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
