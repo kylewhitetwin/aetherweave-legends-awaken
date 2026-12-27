@@ -2,7 +2,7 @@
 
 Tlachi (game id `hector`) still carries a pole with a **European axe head and spike** (a halberd). His weapon is a **practice tepoztopilli**, a native spear, as in his new icon.
 
-**Status:** waiting for art.
+**Status:** done and in the game (27 Dec), thank you!
 
 ## The change: only the head of the weapon
 
