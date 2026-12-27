@@ -15,11 +15,20 @@ namespace Aetherweave
     {
         const string SeenKey = "aw_war_seen";
 
-        /// <summary>Leaving by its own back button: the battles' "back to the Campaign" goes to the Campaign again.</summary>
-        public static void LeaveToCampaign()
+        /// <summary>The Home button, and Back on a phone.</summary>
+        public static void Leave()
         {
             CampaignScreen.Return3D = ScreenId.Campaign;
-            GameRoot.I.Navigate(ScreenId.Campaign);
+            GameRoot.I.Navigate(ScreenId.Home);
+        }
+
+        /// <summary>Opening the map from anywhere but a battle: straight to the city's own map when the next stage is in one.</summary>
+        public static void Arrive()
+        {
+            openNextOnArrival = false;
+            int i = CampaignScreen.NextIndex();
+            if (previewAll || i < 0) return;
+            city = CityOf(Game.DB.stages[i]); cityWalkInPending = false;
         }
 
         readonly List<int> revealing = new List<int>();

@@ -80,6 +80,7 @@ namespace Aetherweave
         {
             var team = outcome.Team();   // trials, the Depths, the campaign's guests, duels and trial fighters, or your team
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, IsTrial ? Formation.ShieldWall : Game.Formation);
+            eng.heroesHold = StoryOpeningBattle;
             outcome.eng = eng; outcome.root = root;
             ults = new UltimateShow(() => Speed, () => ended);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");

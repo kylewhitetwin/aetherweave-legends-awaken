@@ -514,14 +514,15 @@ namespace Aetherweave
 
         void BuildBackToTezca()
         {
-            backToTezca = UI.Button(root, "◆ Tezca", () =>
+            backToTezca = UI.Button(root, "Find Tezca", () =>
             {
                 if (token == null) return;
                 var lp = token.localPosition;
                 GlideTo(new Vector2(lp.x, lp.z), Mathf.Max(viewS, ChapterS));
                 AudioManager.I.Sfx("choice");
             }, BtnStyle.Dark, 24);
-            UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(230, 100));
+            if (TestMode.On) UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 248), new Vector2(260, 100));   // clear of the test buttons
+            else UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(260, 100));
             backToTezca.gameObject.SetActive(false);
         }
 

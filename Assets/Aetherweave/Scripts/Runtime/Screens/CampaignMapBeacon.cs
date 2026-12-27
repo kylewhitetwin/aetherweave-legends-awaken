@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,7 @@ namespace Aetherweave
     /// <summary>
     /// Finding the next mission (owner, 25 Dec: "sometimes I have a hard time finding the next mission"), on the world
     /// map and on a city's map: a jade marker bobs over the next stone with a ring pulsing out round it on the ground,
-    /// kept the same size on screen at any zoom, and a "Next mission" button glides the view there from anywhere.
+    /// kept the same size on screen at any zoom, and a "Next stage" button opens its card from anywhere (owner, 27 Dec: one tap).
     /// The arrow at the frame's edge (CampaignMapView) still points the way while it is out of sight.
     /// </summary>
     public partial class CampaignMapScreen
@@ -36,17 +37,43 @@ namespace Aetherweave
             dn.transform.localRotation = Quaternion.Euler(180f, 0f, 0f);   // whichever way the ring's faces wind, one side shows
             beacon.gameObject.SetActive(false); beaconRing.gameObject.SetActive(false);
 
-            nextBtn = UI.Button(root, "➤ Next mission", GlideToNext, BtnStyle.Gold, 28);
-            UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 136), new Vector2(320, 100));
+            nextStage = CampaignScreen.NextIndex();
+            nextBtn = UI.Button(root, nextStage < 0 ? "" : "Next stage: " + Game.DB.stages[nextStage].id, OpenNext, BtnStyle.Gold, 30);
+            if (TestMode.On) UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 136), new Vector2(380, 100));   // clear of the test buttons
+            else UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(380, 100));
+            if (nextStage >= 0) TutorialCoach.Mark("stage_" + Game.DB.stages[nextStage].id, nextBtn);   // the tutorial points here for 1-1
             nextBtn.gameObject.SetActive(false);
         }
 
-        void GlideToNext()
+        int nextStage = -1;                                      // the stage the button opens
+        [AutoStaticsCleanup] static bool openNextOnArrival;      // the button led to another map: the card opens once it is up
+
+        public static void OpenNextOnArrival() { openNextOnArrival = true; }
+
+        /// <summary>Opens the next stage's card, wherever the view is. In the same chapter Tezca is simply there; into a new
+        /// chapter he makes the journey first. A stage on another map (the city's, or the world) turns to that map.</summary>
+        void OpenNext()
         {
-            var h = NextHex();
-            if (h == null) return;
-            GlideTo(new Vector2(h.top.x, h.top.z), Mathf.Max(viewS, city != null ? 0.8f : ChapterS));
+            if (nextStage < 0 || CampaignScreen.Waiting()) return;
+            var s = Game.DB.stages[nextStage];
+            if (CityOf(s) != city)
+            {
+                city = CityOf(s); cityWalkInPending = false; openNextOnArrival = true;
+                AudioManager.I.Sfx("page");
+                GameRoot.I.Navigate(ScreenId.CampaignMap3D);
+                return;
+            }
+            var h = HexFor(nextStage); var at = HexFor(tokenAt);
+            if (h != null && at != null && at != h && token != null && city == null && at.chapter != h.chapter) { HopTo(h); return; }
+            if (h != null)
+            {
+                tokenAt = nextStage; tokenShown = 1f;
+                if (token != null) { token.gameObject.SetActive(true); token.localPosition = h.top + Vector3.up * 0.14f; }
+                GlideTo(new Vector2(h.top.x, h.top.z), Mathf.Max(viewS, city != null ? 0.8f : ChapterS));
+            }
             AudioManager.I.Sfx("choice");
+            CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);
+            CampaignScreen.Prepare(s);
         }
 
         void UpdateBeacon(bool risen)
@@ -59,8 +86,9 @@ namespace Aetherweave
             if (beacon.gameObject.activeSelf != vis) { beacon.gameObject.SetActive(vis); beaconRing.gameObject.SetActive(vis); }
             if (nextBtn != null)
             {
-                bool b = h != null && risen && !busy;
+                bool b = nextStage >= 0 && risen && !busy;
                 if (nextBtn.gameObject.activeSelf != b) nextBtn.gameObject.SetActive(b);
+                if (b && openNextOnArrival && tokenShown >= 1f) { openNextOnArrival = false; OpenNext(); return; }
             }
             if (!vis) return;
             float t = Time.unscaledTime;

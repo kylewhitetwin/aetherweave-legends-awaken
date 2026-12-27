@@ -407,6 +407,7 @@ namespace Aetherweave
                     else if (IsPreviewStone(idx)) GameRoot.I.Toast("Preview stone " + MapStages[idx].id);
                     else
                     {
+                        if (CampaignScreen.Waiting()) return;
                         CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
                         CampaignScreen.Prepare(Game.DB.stages[idx]);
                     }
@@ -468,8 +469,13 @@ namespace Aetherweave
             }
             if (best.index == tokenAt && city == null && CityOf(best.s) != null) { EnterCity(CityOf(best.s)); return; }
             if (best.index == tokenAt && IsPreviewStone(best.index)) { GameRoot.I.Toast("Preview stone " + best.s.id); return; }
-            if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign); CampaignScreen.Prepare(best.s); return; }
-            // hop along the path, stage by stage, through the open hexes between
+            if (best.index == tokenAt) { if (CampaignScreen.Waiting()) return; AudioManager.I.Sfx("choice"); CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign); CampaignScreen.Prepare(best.s); return; }
+            HopTo(best);
+        }
+
+        /// <summary>Tezca goes to a stone, stage by stage through the open hexes between; its card opens when he is there.</summary>
+        void HopTo(Hex best)
+        {
             hops.Clear();
             int step = best.index > tokenAt ? 1 : -1;
             for (int i = tokenAt + step; ; i += step)

@@ -17,7 +17,7 @@ namespace Aetherweave
     public static partial class Settings
     {
         const string P = "aw.set.";
-        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, stageBattle = true, chibiBattle = true, reduceMotion, storyAuto;
+        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, stageBattle = true, storyMap = true, chibiBattle = true, reduceMotion, storyAuto;
         [AutoStaticsCleanup] static int storySpeed = 1;
         [AutoStaticsCleanup] static bool phoneView;
 
@@ -35,6 +35,7 @@ namespace Aetherweave
             storyAuto = PlayerPrefs.GetInt(P + "storyAuto", 0) == 1;
             storySpeed = Mathf.Clamp(PlayerPrefs.GetInt(P + "storySpeed", 1), 0, 3);
             stageBattle = PlayerPrefs.GetInt(P + "stageBattle", 1) == 1;
+            storyMap = PlayerPrefs.GetInt(P + "storyMap", 1) == 1;
             phoneView = PlayerPrefs.GetInt(P + "phoneView", 0) == 1;
             chibiBattle = PlayerPrefs.GetInt(P + "chibiBattle", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
@@ -65,6 +66,8 @@ namespace Aetherweave
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>Battle view (owner, 27 Dec 2026): every fight on the HD-2D stage (default), or the flat 2D battle for slow phones.</summary>
         public static bool StageBattle { get { Load(); return stageBattle; } set { Load(); stageBattle = value; Set("stageBattle", value); } }
+        /// <summary>Story view (owner, 27 Dec 2026): the Story button opens the 3D map (default), or the mission list for slow phones.</summary>
+        public static bool StoryMap { get { Load(); return storyMap; } set { Load(); storyMap = value; Set("storyMap", value); } }
         /// <summary>Battle style (owner, 22 Dec 2026): heroes with a chibi set fight as their chibi (default); off = cards.</summary>
         public static bool ChibiBattle { get { Load(); return chibiBattle; } set { Load(); chibiBattle = value; Set("chibiBattle", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>

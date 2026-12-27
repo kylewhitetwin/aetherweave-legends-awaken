@@ -152,6 +152,30 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var legacy=Game.NewSave(); legacy.tutorialVersion=0; SetSave.Invoke(null,new object[]{legacy}); After.Invoke(null,null);
   Check(Game.Save.allUnlocked && Unlocks.Has(Feature.Depths) && !Tutorial.Active && !Tutorial.BeginnerAvailable && Unlocks.Unseen().Count==0,"an older save keeps every feature open and skips the tutorial");
   SetSave.Invoke(null,new object[]{keep}); }
+// the first fight (owner, 27 Dec): one wave, long enough for the lesson, and nobody falls; the 3D map is the Story screen
+{ StageData f1=null; for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]=="1-1") f1=CAMP[i];
+  Func<List<HeroEntry>> five=()=>{ var l=new List<HeroEntry>(); int k=0; foreach(var id in new[]{"hector","bram","pip","tezca_prince","rowan"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1,slot=k++}); return l; };
+  int kos=0, wins=0, shortest=99; for(int k=0;k<400;k++){ var r=BattleEngine.Simulate(f1,five(),cfg,k,600); if(r.won) wins++; kos+=r.heroDeaths; shortest=Math.Min(shortest,r.rounds); }
+  Check(f1!=null && f1.waves.Count==1 && wins==400 && kos==0 && shortest>=2,"1-1: one wave, 400 of 400 won with nobody knocked out, never under "+shortest+" rounds");
+  // the lesson as it is played: Attack, Skill, a lent Ultimate, Guard, then two free turns with the tips on elements and Auto
+  int cut=0, spare=99; for(int k=0;k<400;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=true; e.NextWave(); int step=0, turns=0;
+    while(!e.over && turns<400){ var s1=e.Advance(); if(s1==BattleStep.Victory||s1==BattleStep.Defeat) break; if(s1==BattleStep.WaveCleared){ e.NextWave(); continue; } var u=e.current; turns++;
+      if(s1==BattleStep.HeroTurn){ BattleUnit t; var act=e.AutoAction(u,out t); if(step==2) u.energy=u.ultCost;
+        if(step<4){ act=step==0?ActionKind.Attack:step==1?ActionKind.Skill:step==2?ActionKind.Ultimate:ActionKind.Defend; if(!e.CanUse(u,act)) act=ActionKind.Attack; t=e.DefaultTarget(u,act); }
+        e.HeroAct(u,act,t); step++; } else e.EnemyAct(u); e.EndTurn(u); }
+    if(step<6) cut++; spare=Math.Min(spare,step); }
+  Check(cut==0,"1-1's lesson has time for all six steps before the last beast runs (fewest hero turns: "+spare+", cut short in "+cut+" of 400)");
+  float keepAtk=f1.enemyAttack; f1.enemyAttack=60f; int fell=0, low=99; bool plainFalls=false;
+  for(int pass=0;pass<2;pass++) for(int k=0;k<20;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=pass==0; e.NextWave(); for(int t=0;t<40;t++) foreach(var en in e.enemies.ToArray()) if(!en.dead) e.EnemyAct(en);
+    foreach(var h in e.heroes){ if(pass==0){ if(h.dead) fell++; low=Math.Min(low,Mathf.RoundToInt(h.hp)); } else if(h.dead) plainFalls=true; } }
+  f1.enemyAttack=keepAtk;
+  Check(fell==0 && low==1 && plainFalls,"1-1's safety rule: hit forty times over, no hero drops below 1 HP (and without the rule they fall)"); }
+{ bool mapWas=Settings.StoryMap, listWas=CampaignScreen.FromList; Settings.StoryMap=true; CampaignScreen.FromList=false;
+  Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");
+  CampaignScreen.FromList=true;
+  Check(!CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap(null,ScreenId.Campaign) && CampaignScreen.OpensMap(null,ScreenId.Home),"a battle started from the list comes back to the list; from Home, Story is the map again");
+  Settings.StoryMap=false; Check(!CampaignScreen.OpensMap(null,ScreenId.Home),"3D story map off: Story opens the mission list");
+  Settings.StoryMap=mapWas; CampaignScreen.FromList=listWas; }
 // the new campaign (25 Dec): the old story restarts once, opened features stay open, and a thank-you mail arrives
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
   var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});

@@ -148,7 +148,7 @@ namespace Aetherweave
                 return;
             }
             eng = new BattleEngine(stageData, team, Game.DB.battle, Real ? System.Environment.TickCount : 7, Real ? outcome.Formation : Game.Formation);
-            if (Real) { outcome.eng = eng; outcome.root = root; if (outcome.NeedsCoach) coachStep = 0; }   // Tezca's lesson in the first fight
+            if (Real) { outcome.eng = eng; outcome.root = root; eng.heroesHold = outcome.StoryOpeningBattle; if (outcome.NeedsCoach) coachStep = 0; }   // Tezca's lesson in the first fight
             eng.NextWave();   // the first wave's enemies
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
@@ -743,6 +743,7 @@ namespace Aetherweave
             if (fresh)
             {
                 eng = new BattleEngine(stageData, Real ? outcome.Team() : Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
+                eng.heroesHold = Real && outcome.StoryOpeningBattle;
                 eng.NextWave();
                 if (fx != null) fx.Clear();
                 PlaceAll();

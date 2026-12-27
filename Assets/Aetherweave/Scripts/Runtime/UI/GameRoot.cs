@@ -438,8 +438,11 @@ namespace Aetherweave
             if (Game.Save != null && Game.DB != null && Game.DB.battle != null) { DailyMissions.Tick(); WeeklyQuests.Tick(); }   // a new day or week starts before anything counts toward it
             // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
-            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
+            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor && arg as string != "list") id = CampaignScreen.Return3D;
             else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
+            // the Story screen is the 3D map (owner, 27 Dec); the mission list is a button on it
+            if (id == ScreenId.Campaign && CampaignScreen.OpensMap(arg, CurrentId)) id = ScreenId.CampaignMap3D;
+            if (id == ScreenId.CampaignMap3D && CurrentId != ScreenId.CampaignMap3D && CurrentId != ScreenId.Battle) CampaignMapScreen.Arrive();
             // the 3D lodge city and the 2D city prototype are switched off (Hearth.Lodge3DEnabled, City2DEnabled, owner 26 Dec): every way into them opens the Hearth instead,
             // the hero's room when a hero is given (the hero page, an invitation), else the hero list
             if ((id == ScreenId.Lodge3D && !Hearth.Lodge3DEnabled) || (id == ScreenId.Lodge2D && !Hearth.City2DEnabled))
@@ -794,6 +797,7 @@ namespace Aetherweave
                     if (fit != null) fit.Apply();
                     RefreshScreen();   // the page behind lays itself out for the new width
                 });
+            ToggleRow(pg, "3D story map", "Story opens on the 3D map. Off: the mission list first (lighter on older phones).", Settings.StoryMap, v => Settings.StoryMap = v);
             ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
             ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
@@ -1076,7 +1080,7 @@ namespace Aetherweave
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
-                case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.CampaignMap3D: CampaignMapScreen.Leave(); return true;
                 case ScreenId.Tactics: TacticsScreen.Leave(); return true;
                 case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;

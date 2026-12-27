@@ -80,6 +80,7 @@ namespace Aetherweave
         static bool On(params ScreenId[] ids)
         {
             var cur = GameRoot.I.CurrentId;
+            if (cur == ScreenId.CampaignMap3D) cur = ScreenId.Campaign;   // the Story screen, as a map
             foreach (var id in ids) if (cur == id) return true;
             return false;
         }
@@ -309,6 +310,12 @@ namespace Aetherweave
                     {
                         if (b.text != null && !GameRoot.I.OverlayOpen) DrawTip(b.text); else Hide();
                         return;
+                    }
+                    // the 3D map has no side menu: the way to it is the Home button
+                    if (t == null && b.key != null && b.key.StartsWith("nav_") && GameRoot.I.CurrentId == ScreenId.CampaignMap3D)
+                    {
+                        var home = Find("map_home");
+                        if (home != null && !GameRoot.I.Blocked(home)) { Draw(home, "First, back to Home. The menu is there.", false); return; }
                     }
                     if (t == null || GameRoot.I.Blocked(t)) { Hide(); return; }
                     Draw(t, b.text, false);

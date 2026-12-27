@@ -22,11 +22,9 @@ namespace Aetherweave
             var evText = ev.GetComponentInChildren<Text>(true);
             if (evText != null) evText.color = UI.Parchment;   // light on the red banner
             Unlocks.Badge(ev, Feature.Events);
-            // owner, 21 Dec: the 3D mission select, built beside this one: the war room map. (The patolli board moved to
-            // the event's missions as "Event map beta".)
-            UI.Size(UI.Button(evRow, "Story map 3D  (beta)", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Dark, 28), 400, 100);
-            // owner, 21 Dec: the Fire Emblem-style tactics prototype (one map)
-            UI.Size(UI.Button(evRow, "Tactics  (beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Dark, 28), 310, 100);
+            // owner, 27 Dec: Story opens on the 3D map; this list is the map's "Mission list" button, and leads back to it
+            FromList = true;
+            UI.Size(UI.Button(evRow, "3D map", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Dark, 30), 280, 100);
             UI.Size(UI.Text(content, "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems and double hero EXP, and can unlock new features.", 24, UI.Mute), -1, GameRoot.Room(72) < 1900f ? 68 : 36);
             var stages = Game.DB.stages;
             int chapters = 0;
@@ -103,13 +101,42 @@ namespace Aetherweave
             UI.Size(info, -1, 50);
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {
-                // during the tutorial, new features are shown before the next stage
-                if (TutorialCoach.I != null && TutorialCoach.I.Pending()) { GameRoot.I.Toast("Tezca has something new to show you first"); return; }
+                if (Waiting()) return;
                 Prepare(s);
             }));
         }
 
         [AutoStaticsCleanup] public static bool playIntro = true;
+
+        /// <summary>The mission list was the last Story view open: a battle or scene started from it comes back to it.</summary>
+        [AutoStaticsCleanup] public static bool FromList;
+
+        /// <summary>Whether a way to the Story screen leads to the 3D map (owner, 27 Dec: the map is the standard): not when the
+        /// list is asked for (arg "list"), when Settings > 3D story map is off, or when coming back to the list it left from.</summary>
+        public static bool OpensMap(object arg, ScreenId from)
+        {
+            if (!Settings.StoryMap || arg as string == "list") return false;
+            return !(FromList && (from == ScreenId.Campaign || from == ScreenId.Battle));
+        }
+
+        /// <summary>The map's "Mission list" button.</summary>
+        public static void OpenList() { Return3D = Return3DFor = ScreenId.Campaign; GameRoot.I.Navigate(ScreenId.Campaign, "list"); }
+
+        /// <summary>The first open stage not won yet (its place in the list, -1: every one is won).</summary>
+        public static int NextIndex()
+        {
+            var st = Game.DB.stages;
+            for (int i = 0; i < st.Count; i++) if (st[i] != null && Game.IsStageOpen(i) && !Game.Save.cleared.Contains(st[i].id)) return i;
+            return -1;
+        }
+
+        /// <summary>During the tutorial, new features are shown before the next stage: says so, and true while one waits.</summary>
+        public static bool Waiting()
+        {
+            if (TutorialCoach.I == null || !TutorialCoach.I.Pending()) return false;
+            GameRoot.I.Toast("Tezca has something new to show you first");
+            return true;
+        }
 
         /// <summary>Set when a stage is started from a 3D campaign screen (the war room or the patolli board); the game's
         /// "back to the Campaign" then goes back there. Cleared on leaving it yourself or going anywhere but a battle.</summary>
@@ -235,9 +262,16 @@ namespace Aetherweave
         public static void ShowCard(StageData s)
         {
             var map = Return3D; var from = Return3DFor;
+            // from the 3D map the next stage's card opens on the map again (owner, 27 Dec)
+            if (map == ScreenId.CampaignMap3D && s != null && Game.DB.stages.IndexOf(s) == NextIndex())
+            {
+                CampaignMapScreen.OpenNextOnArrival();
+                GameRoot.I.Navigate(ScreenId.Campaign);
+                return;
+            }
             Return3D = Return3DFor = ScreenId.Campaign;   // the Story list: the map would build behind a loading card and close this one
             if (s != null) { chapter = s.chapter; chapterFor = Current(Game.DB.stages); }
-            GameRoot.I.Navigate(ScreenId.Campaign);
+            GameRoot.I.Navigate(ScreenId.Campaign, "list");
             Return3D = map; Return3DFor = from;
             Prepare(s);
         }

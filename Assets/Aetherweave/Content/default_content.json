@@ -3291,16 +3291,11 @@
    "level": 1,
    "boss": false,
    "power": 0.74,
-   "attack": 1.787,
+   "attack": 0.6,
    "waves": [
     {
      "enemies": [
       "mossling",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
       "mossling",
       "cinderbat"
      ]
