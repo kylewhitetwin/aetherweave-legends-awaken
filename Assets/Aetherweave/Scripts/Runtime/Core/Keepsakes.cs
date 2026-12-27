@@ -66,7 +66,7 @@ namespace Aetherweave
             Add("renzo", "ep3", "A cord with 24 knots", "One knot for every bowl he served that night. The last one is you.");
             Add("corin", "ep3", "A strip of satchel leather", "One mark, and not for anything he mended. It's for the night someone sat with him.");
             Add("aurelian", "ep2", "A chocolate cup", "There's still a little sand in it. He asked you to be honest about the seawater.");
-            Add("bartholomew", "room", "A frayed window cord", "He re-tied your window that same night. This is the old one. He did not argue about it. You did.");
+            Add("bartholomew", "room", "A frayed tent cord", "He re-tied your tent flap that same night. This is the old one. He did not argue about it. You did.");
             Add("caelum", "ep1", "A surprised mask", "He only buys the ones that look surprised. It's the one face he never learned to do.");
             Add("lucien", "room", "A carved wooden rose", "There's no oath with this one. He carved it standing up.");
             Add("noct", "room", "A torn strip of your requiem", "He tore it up because it wouldn't end. These are the last three notes. They go up, like a question.");
