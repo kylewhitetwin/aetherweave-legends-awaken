@@ -2872,7 +2872,7 @@
    "traitChance": 1,
    "traitPower": 0,
    "desc": "Counts bolts and waits for whoever is limping.",
-   "art": "raider_badger",
+   "art": "raider_ram",
    "tint": [
     0.8,
     0.86,
@@ -2915,7 +2915,7 @@
    "traitChance": 1,
    "traitPower": 0.35,
    "desc": "A shield as wide as a door. Nobody behind it gets hurt until he does.",
-   "art": "raider_ram",
+   "art": "raider_boar",
    "tint": [
     0.78,
     0.88,
@@ -2936,7 +2936,7 @@
    "traitChance": 0.7,
    "traitPower": 0.3,
    "desc": "Stitches them up and sends them back. He doesn't ask if they want to go.",
-   "art": "raider_boar",
+   "art": "raider_badger",
    "tint": [
     0.86,
     1,
