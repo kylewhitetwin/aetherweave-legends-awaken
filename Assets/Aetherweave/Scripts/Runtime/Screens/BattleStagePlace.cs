@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel }   // saved looks keep the number: add new ones at the end
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
     public enum StageMood { Clear, Mist, Smoke, War }
@@ -15,7 +15,9 @@ namespace Aetherweave
     public struct StageChoice
     {
         public StageKind kind; public StageHour hour; public StageMood mood;
-        public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; }
+        /// <summary>A colour laid lightly over the place's light (Prism Spire: the floor's element); clear is none.</summary>
+        public Color tint;
+        public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; tint = new Color(0f, 0f, 0f, 0f); }
         public override string ToString() { return kind + " " + hour + " " + mood; }
     }
 
@@ -556,6 +558,30 @@ namespace Aetherweave
                 f.light.range = 6f * (0.5f + 0.5f * strength);
                 f.baseIntensity = 1.6f * strength;
                 f.light.intensity = f.baseIntensity;
+            }
+            flames.Add(f);
+        }
+
+        /// <summary>A campfire: a ring of stones, crossed logs, the same fire as a brazier's.</summary>
+        protected void Campfire(Near k, Transform root, Vector3 at, float scale, Material stone, Material wood, Material bed, bool light, float phase)
+        {
+            for (int i = 0; i < 9; i++)
+            {
+                float a = i * 2f * Mathf.PI / 9f;
+                Stone(k[stone], at + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * (0.72f * scale), 0.2f * scale, 0.2f * scale, i + 3);
+            }
+            for (int i = 0; i < 4; i++)
+                k[wood].Frustum(at + Quaternion.Euler(0f, i * 90f + 20f, 0f) * new Vector3(0f, 0.04f, 0.5f * scale), 0.09f * scale, 0.07f * scale, 0.72f * scale, 6, 1f, true, Quaternion.Euler(0f, i * 90f + 20f, 0f) * Quaternion.Euler(-58f, 0f, 0f));
+            k[bed].Frustum(at, 0.5f * scale, 0.4f * scale, 0.07f, 10, 1f, true, Quaternion.identity);
+            var f = new Flame { foot = at + new Vector3(0f, 0.05f, 0f), scale = 1.25f * scale, bright = 1f, phase = phase };
+            if (light)
+            {
+                var lg = new GameObject("CampfireLight");
+                lg.transform.SetParent(root, false);
+                lg.transform.localPosition = at + new Vector3(0f, 1.2f, 0f);
+                f.light = lg.AddComponent<Light>();
+                f.light.type = LightType.Point; f.light.color = new Color(1f, 0.62f, 0.3f); f.light.range = 10f;
+                f.baseIntensity = 3.2f; f.light.intensity = f.baseIntensity;
             }
             flames.Add(f);
         }
