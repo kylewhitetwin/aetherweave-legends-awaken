@@ -273,7 +273,7 @@ namespace Aetherweave
         }
 
         /// <summary>His height in cm, from his profile ("4'3\" (130 cm)"), or 0.</summary>
-        static float Tall(CharacterData c)
+        public static float Tall(CharacterData c)
         {
             var p = HeroProfiles.Get(c.id);
             int cm, i = p != null && p.height != null ? p.height.IndexOf('(') : -1;

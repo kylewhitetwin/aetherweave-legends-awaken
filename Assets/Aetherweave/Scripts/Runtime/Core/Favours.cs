@@ -173,6 +173,30 @@ namespace Aetherweave
             return TestMode.On ? new List<Favour>(from) : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, from);
         }
 
+        /// <summary>The three who stand in the favours view (test mode lists every favour, but only three fit).</summary>
+        public static List<Favour> Here()
+        {
+            var l = Today();
+            return l.Count <= Daily ? l : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, Hearth.Act2 ? Camp.AllFavours : all);
+        }
+
+        /// <summary>What the townsfolk who ask look like, by StoryPlayer.NpcKey (stand-ins from the city's citizens).</summary>
+        static readonly Dictionary<string, string> looks = new Dictionary<string, string>
+        {
+            { "the_old_net-mender", "adult_kinkajou_woman" }, { "old_tenoch", "adult_peccary_man" }, { "the_widow_yoatzin", "adult_coati_woman" },
+            { "the_flower-seller", "servant_rabbit_woman" }, { "the_tavern_keeper", "adult_kinkajou_man" }, { "the_mask-seller", "merchant_armadillo" },
+            { "necahual", "servant_xolo_woman" }, { "the_young_guard", "soldier_ocelot" }, { "the_schoolteacher", "servant_deer_woman" },
+            { "the_potter", "adult_coati_man" }, { "the_dancing_master", "nobleman_macaw" },
+        };
+
+        /// <summary>The citizen who stands for someone asking (his name as StoryPlayer.NpcKey writes it), in the city or the camp; or null.</summary>
+        public static Citizens.Type Look(string npcKey)
+        {
+            string k;
+            if (string.IsNullOrEmpty(npcKey)) return null;
+            return Citizens.Get(looks.TryGetValue(npcKey, out k) ? k : Camp.LookKey(npcKey));
+        }
+
         public static bool Done(Favour f) { Fresh(); return !TestMode.On && Game.Save.favoursDone.Contains(f.id); }
 
         /// <summary>How many of today's are still to do.</summary>

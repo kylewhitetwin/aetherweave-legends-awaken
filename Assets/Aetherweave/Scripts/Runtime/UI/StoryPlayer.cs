@@ -757,7 +757,7 @@ namespace Aetherweave
 
         /// <summary>The Resources/Story/Cast file key for a named person: lower case, spaces to underscores, apostrophes dropped
         /// (K'inich -> kinich). A few people use art filed under another name (Atlaco wears the old Coralgate lord set).</summary>
-        internal static string NpcKey(string name)
+        public static string NpcKey(string name)
         {
             if (string.IsNullOrEmpty(name)) return null;
             string k = name.Trim().ToLowerInvariant().Replace(' ', '_').Replace("'", "").Replace("\u2019", "");
@@ -791,7 +791,7 @@ namespace Aetherweave
             // a generic townsperson ("Puma Soldier", "Rabbit Servant Girl"...): their full body on the stage, their portrait in the box
             if (s == null)
             {
-                var ct = Citizens.ByName(key);
+                var ct = Citizens.ByName(key) ?? Favours.Look(key);   // or somebody who asks a favour
                 if (ct != null) s = stageArt ? Citizens.Full(ct.key) : Citizens.Portrait(ct.key);
             }
             return s;

@@ -30,8 +30,8 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
 
-        /// <summary>The asking, in full.</summary>
-        static void Ask(Favours.Favour f, Action<Favours.Favour, List<CharacterData>> send)
+        /// <summary>The asking, in full. board: it was opened from the list, so Back goes there; else it closes.</summary>
+        public static void Ask(Favours.Favour f, Action<Favours.Favour, List<CharacterData>> send, bool board = true)
         {
             var m = GameRoot.I.Modal(820);
             GameRoot.ModalTitle(m, f.title);
@@ -46,12 +46,12 @@ namespace Aetherweave
             GameRoot.ModalText(m, "\u201C" + f.ask + "\u201D", 27, UI.Ink);
             GameRoot.ModalText(m, f.needs, 22, UI.Mute);
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Back", () => { GameRoot.I.CloseModal(); Board(send); }, BtnStyle.Dark), 200, 64);
-            UI.Size(UI.Button(row, "Pick who helps", () => { GameRoot.I.CloseModal(); Pick(f, send); }, BtnStyle.Gold), 320, 64);
+            UI.Size(UI.Button(row, board ? "Back" : "Close", () => { GameRoot.I.CloseModal(); if (board) Board(send); }, BtnStyle.Dark), 200, 64);
+            UI.Size(UI.Button(row, "Pick who helps", () => { GameRoot.I.CloseModal(); Pick(f, send, board); }, BtnStyle.Gold), 320, 64);
         }
 
         /// <summary>Who goes: one hero, or two for a pair favour. Those who've helped today are ticked and can't go again.</summary>
-        static void Pick(Favours.Favour f, Action<Favours.Favour, List<CharacterData>> send)
+        static void Pick(Favours.Favour f, Action<Favours.Favour, List<CharacterData>> send, bool board)
         {
             int want = f.pair ? 2 : 1;
             var picked = new List<CharacterData>();
@@ -61,7 +61,7 @@ namespace Aetherweave
             UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, -24), new Vector2(w - 640f, 72));
             title.resizeTextForBestFit = true; title.resizeTextMinSize = 22; title.resizeTextMaxSize = 36;
             Button go = null;
-            var back = UI.Button(o, "Back", () => { GameRoot.I.CloseModal(); Ask(f, send); }, BtnStyle.Dark, 26);
+            var back = UI.Button(o, "Back", () => { GameRoot.I.CloseModal(); Ask(f, send, board); }, BtnStyle.Dark, 26);
             UI.Place((RectTransform)back.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-300, -28), new Vector2(210, 66));
             go = UI.Button(o, "Send", () =>
             {

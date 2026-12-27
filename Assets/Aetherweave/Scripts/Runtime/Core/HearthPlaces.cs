@@ -147,11 +147,29 @@ namespace Aetherweave
 
         // ---------- backgrounds ----------
 
-        /// <summary>The Hearth's own painting, best first: the palace's hearth room, or the camp fire in Act 2; each by day and night.</summary>
-        public static List<string> HearthArt(bool act2, bool night)
+        /// <summary>The Hearth's three ways to look (Kyle, 26 Dec: "for act 1 it could be the plaza and act 2 will be the camp, and
+        /// swiping will just move to another part of the camp or looking a different way in the plaza").</summary>
+        public enum View { Pair, Middle, Favours }
+
+        /// <summary>The name of a view, for the arrow that leads there.</summary>
+        public static string ViewName(bool act2, View v)
         {
-            var art = act2 ? "hearth_camp" : "hearth_palace";
-            return night ? new List<string> { art + "_night", art } : new List<string> { art };
+            if (act2) return v == View.Pair ? "Artists' Circle" : v == View.Middle ? "Campfire" : "Stores";
+            return v == View.Pair ? "Fountain" : v == View.Middle ? "Plaza" : "Market";
+        }
+
+        /// <summary>A view's paintings, best first, at a time of day; light: the tint for the first (paintings we already have; the
+        /// plaza's own can replace them here).</summary>
+        public static List<string> ViewArt(bool act2, View v, Time now, out UnityEngine.Color light)
+        {
+            light = UnityEngine.Color.white;
+            if (act2 && v == View.Middle)
+                return now == Time.Night ? new List<string> { "hearth_camp_night", "hearth_camp" } : new List<string> { "hearth_camp" };
+            string place = act2 ? (v == View.Pair ? "The Artists' Circle" : "Ollin's Stores")
+                : v == View.Pair ? "Palace Courtyard" : v == View.Middle ? "The Temple Plaza" : "The Market Gate";
+            var l = Art(place, "", now);
+            if (l.Count > 0) light = Light(place, Shown(place, l[0]), now);
+            return l;
         }
 
         /// <summary>The time of day at an hour, as the outings count it (dawn 5 to 8, day to 17, dusk to 20, then night).</summary>

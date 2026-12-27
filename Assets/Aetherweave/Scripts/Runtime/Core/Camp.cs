@@ -54,6 +54,9 @@ namespace Aetherweave
             return key != null ? Citizens.Portrait(key) : null;
         }
 
+        /// <summary>The same, by the name as StoryPlayer.NpcKey writes it.</summary>
+        public static string LookKey(string npcKey) { foreach (var f in B.faces) if (StoryPlayer.NpcKey(f.Key) == npcKey) return f.Value; return null; }
+
         public static string FaceKey(string name) { string key; return !string.IsNullOrEmpty(name) && B.faces.TryGetValue(name, out key) ? key : null; }
 
         /// <summary>A pair's exchange at the camp, or null when none is written for them.</summary>

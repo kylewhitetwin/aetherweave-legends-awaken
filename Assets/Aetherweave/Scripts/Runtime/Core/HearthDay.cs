@@ -113,6 +113,7 @@ namespace Aetherweave
             var news = new Dictionary<string, News>();
             var l = Game.OwnedCharacters();
             foreach (var c in l) news[c.id] = For(c);
+            l.RemoveAll(c => Favours.AskedBy(c) && !Pinned(c));   // he's waiting with the others who need a favour
             l.Sort((a, b) =>
             {
                 bool pa = Pinned(a), pb = Pinned(b);
@@ -124,6 +125,31 @@ namespace Aetherweave
             });
             if (l.Count > Spots) l.RemoveRange(Spots, l.Count - Spots);
             return l;
+        }
+
+        /// <summary>The two in the pair view today: a pair with written banter, one with a scene to watch first; else two others
+        /// from the day's draw. Never somebody by the fire or asking a favour. Null when fewer than two are left.</summary>
+        public static List<CharacterData> PairHere(List<CharacterData> fire)
+        {
+            var free = Game.OwnedCharacters().FindAll(c => !fire.Contains(c) && !Favours.AskedBy(c));
+            List<CharacterData> best = null; int score = -1;
+            foreach (var w in LodgeCityScreen.WrittenPairs())
+            {
+                var a = free.Find(c => Game.Card(c.id) == w[0]); var b = free.Find(c => Game.Card(c.id) == w[1]);
+                if (a == null || b == null || LodgeCityScreen.PairBanter(a, b, 0) == null) continue;
+                int s = Roll("pair:" + w[0] + "+" + w[1]) % 1000 + (PairNews(a, b) ? 1000 : 0);
+                if (s > score) { score = s; best = new List<CharacterData> { a, b }; }
+            }
+            if (best != null) return best;
+            if (free.Count < 2) return null;
+            free.Sort((x, y) => { int d = Roll("pair:" + x.id).CompareTo(Roll("pair:" + y.id)); return d != 0 ? d : string.CompareOrdinal(x.id, y.id); });
+            return free.GetRange(0, 2);
+        }
+
+        /// <summary>These two have a scene open together that you haven't watched.</summary>
+        public static bool PairNews(CharacterData a, CharacterData b)
+        {
+            return LodgeCityScreen.PairOptions(a.id, false).Exists(o => o.partner == b.id && string.IsNullOrEmpty(o.why) && !o.seen);
         }
 
         /// <summary>The roster drawer's order: news first, then the closest bond.</summary>
