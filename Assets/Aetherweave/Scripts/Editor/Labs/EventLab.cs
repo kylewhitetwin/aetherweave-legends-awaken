@@ -209,7 +209,7 @@ namespace Aetherweave.EditorTools
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.HelpBox("The first active event is shown in the Events tab and in the Shop's Event Store button.", MessageType.None);
-            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "needStage", "featuredHero", "talk", "background", "music", "currencyName", "currencyIcon" })
+            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "startDate", "endDate", "needStage", "featuredHero", "talk", "background", "music", "currencyName", "currencyIcon" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             LabUtil.Preview(ev.background, 200, Color.white);
             GUILayout.Space(6);

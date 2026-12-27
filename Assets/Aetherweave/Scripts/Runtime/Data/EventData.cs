@@ -31,7 +31,7 @@ namespace Aetherweave
     }
 
     /// <summary>Which game an event has. None: the event has no mini-game tab. Append only.</summary>
-    public enum MiniGameKind { FeatherCatch, None }
+    public enum MiniGameKind { FeatherCatch, None, Scales }
 
     [Serializable]
     public class MiniGameReward
@@ -50,6 +50,8 @@ namespace Aetherweave
         public string subtitle;
         [TextArea(2, 4)] public string description;
         public bool active = true;
+        [Tooltip("The day the event opens, yyyy-MM-dd: it shows on the Events page before that, but shut. Empty: open now.")]
+        public string startDate = "";
         [Tooltip("Shown as the end date, yyyy-MM-dd. Leave empty for no end.")]
         public string endDate = "";
         [Tooltip("Campaign stage that opens this event, like 4-3 (win it once). Empty opens it with the Events tab. Use it when the story needs something to have happened.")]

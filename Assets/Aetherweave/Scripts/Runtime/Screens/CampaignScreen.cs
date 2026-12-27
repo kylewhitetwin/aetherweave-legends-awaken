@@ -172,7 +172,7 @@ namespace Aetherweave
         }
 
         /// <summary>The trial fighters on offer: tap one to borrow him for this fight, again (or None) to go without.</summary>
-        static void LoanRow(RectTransform m, StageData s, List<CharacterData> offers, System.Action again)
+        public static void LoanRow(RectTransform m, StageData s, List<CharacterData> offers, System.Action again)
         {
             var picked = StageRules.Picked(s);
             var row = Widgets.Row(m, 100, 12);

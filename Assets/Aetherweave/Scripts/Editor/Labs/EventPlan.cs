@@ -495,7 +495,7 @@ namespace Aetherweave.EditorTools
         {
             var j = new ContentGenerator.JEvent
             {
-                id = e.id, name = e.displayName, subtitle = e.subtitle, desc = e.description, endDate = e.endDate, needStage = e.needStage, hero = e.featuredHero != null ? e.featuredHero.id : "",
+                id = e.id, name = e.displayName, subtitle = e.subtitle, desc = e.description, startDate = e.startDate, endDate = e.endDate, needStage = e.needStage, hero = e.featuredHero != null ? e.featuredHero.id : "",
                 background = Or(backgroundKey(e.background), old != null ? old.background : ""), currencyName = e.currencyName,
                 currencyIcon = Or(ItemKey(e.currencyIcon, fileName), old != null ? old.currencyIcon : ""), music = Or(e.music != null ? fileName(e.music) : "", old != null ? old.music : "")
             };
@@ -510,7 +510,7 @@ namespace Aetherweave.EditorTools
                     jm.stamina = m.staminaCost; jm.currency = m.currencyReward; jm.tickets = m.firstClearTickets; jm.gems = m.firstClearGems; jm.goal = m.goal ?? ""; jm.goalReward = m.goalReward;
                     if (m.stage != null)
                     {
-                        jm.level = m.stage.level; jm.power = m.stage.enemyPower; jm.attack = m.stage.enemyAttack; jm.place = m.stage.battlePlace ?? "";
+                        jm.level = m.stage.level; jm.power = m.stage.enemyPower; jm.attack = m.stage.enemyAttack; jm.place = m.stage.battlePlace ?? ""; if (m.stage.loans != null) jm.loans.AddRange(m.stage.loans);
                         jm.bg = Or(backgroundKey(m.stage.background), om != null ? om.bg : "");
                         jm.intro = m.stage.introScene != null ? m.stage.introScene.id : ""; jm.outro = m.stage.outroScene != null ? m.stage.outroScene.id : "";
                         foreach (var w in m.stage.waves) { var jw = new ContentGenerator.JWave(); foreach (var x in w.enemies) if (x != null) jw.enemies.Add(x.id); jm.waves.Add(jw); }
@@ -603,6 +603,7 @@ namespace Aetherweave.EditorTools
                     var ws = new List<string>();
                     foreach (var w in m.waves) { var es = new List<string>(); foreach (var x in w.enemies) es.Add("        " + Q(x)); ws.Add(new Obj(6).Raw("enemies", List(es, 7)).ToString()); }
                     o.N("level", m.level).F("power", m.power > 0 ? m.power : 1f).F("attack", m.attack > 0 ? m.attack : 1f).Raw("waves", List(ws, 5)).N("stamina", m.stamina).N("currency", m.currency).N("tickets", m.tickets, false).N("gems", m.gems, false).S("bg", m.bg).S("intro", m.intro).S("outro", m.outro).S("goal", m.goal).N("goalReward", m.goalReward, false).S("place", m.place);
+                    if (m.loans != null && m.loans.Count > 0) { var ls = new List<string>(); foreach (var x in m.loans) ls.Add("      " + Q(x)); o.Raw("loans", List(ls, 5)); }
                 }
                 ms.Add(o.ToString());
             }
@@ -610,7 +611,7 @@ namespace Aetherweave.EditorTools
             foreach (var s in e.store)
                 st.Add(new Obj(4).S("id", s.id, true).S("name", s.name, true).S("desc", s.desc, true).S("kind", s.kind, true).S("costume", s.costume).N("price", s.price).N("amount", s.amount).N("lifetimeLimit", s.lifetimeLimit).S("icon", s.icon).ToString());
             var tk = new List<string>(); foreach (var t in e.talk) tk.Add("    " + Q(t));
-            var o2 = new Obj(2).S("id", e.id, true).S("name", e.name, true).S("subtitle", e.subtitle, true).S("desc", e.desc, true).S("endDate", e.endDate, true).S("needStage", e.needStage).S("hero", e.hero, true).S("background", e.background, true)
+            var o2 = new Obj(2).S("id", e.id, true).S("name", e.name, true).S("subtitle", e.subtitle, true).S("desc", e.desc, true).S("startDate", e.startDate).S("endDate", e.endDate, true).S("needStage", e.needStage).S("hero", e.hero, true).S("background", e.background, true)
                 .S("currencyName", e.currencyName, true).S("currencyIcon", e.currencyIcon, true).Raw("talk", List(tk, 3)).Raw("missions", List(ms, 3)).Raw("store", List(st, 3));
             if (e.minigame != null)
             {

@@ -7,7 +7,7 @@ namespace Aetherweave
     /// only heroes listed in ApprovedHeroes can be invited. Batch 1 (Tezca, Toma, Mateo) approved 20 Dec 2026.
     /// Each line: "~" narration, "?question|answer|answer" a choice, else a mood letter and a colon, then his words.
     /// A line starting "1>" or "2>" plays only after that answer to the scene's choice; "F>" only once the Tlaxcatlan feast
-    /// (TlaxcatlanFeast) is cleared (the markers combine: "1>F>..."). "@hector|S:..." is a line someone other than the scene's
+    /// (TlaxcatlanFeast) is cleared; "W>" only once The Night of the Weighing's last story fight is won, "w>" only before that (the markers combine: "1>F>..."). "@hector|S:..." is a line someone other than the scene's
     /// hero says: a hero id (his name and face, owned or not) or the name of someone who isn't a hero ("@Bram's Ma|S:...": the
     /// name, and a face only once their art is in Resources/Story/Cast).
     /// Moods:
@@ -57,11 +57,14 @@ namespace Aetherweave
             {
                 var l = lines[i];
                 int branch = 0;
-                bool feast = false;
-                // markers in front, in any order: "1>" / "2>" (after that answer), "F>" (only once the Tlaxcatlan feast is cleared)
+                bool feast = false; int weighed = 0;
+                // markers in front, in any order: "1>" / "2>" (after that answer), "F>" (only once the Tlaxcatlan feast is cleared),
+                // "W>" (only once The Night of the Weighing is cleared), "w>" (only before that)
                 for (;;)
                 {
                     if (l.Length > 2 && (l[0] == '1' || l[0] == '2') && l[1] == '>') { branch = l[0] - '0'; l = l.Substring(2); continue; }
+                    if (l.StartsWith("W>", System.StringComparison.Ordinal)) { weighed = 1; l = l.Substring(2); continue; }
+                    if (l.StartsWith("w>", System.StringComparison.Ordinal)) { weighed = -1; l = l.Substring(2); continue; }
                     if (l.StartsWith("F>")) { feast = true; l = l.Substring(2); continue; }
                     break;
                 }
@@ -83,10 +86,10 @@ namespace Aetherweave
                 {
                     // a choice: "?question|first answer|second answer"
                     var parts = l.Substring(1).Split('|');
-                    list[i] = new HangLine("", Emotion.Neutral, parts[0].Trim()) { options = new[] { parts[1].Trim(), parts[2].Trim() }, branch = branch, feast = feast };
+                    list[i] = new HangLine("", Emotion.Neutral, parts[0].Trim()) { options = new[] { parts[1].Trim(), parts[2].Trim() }, branch = branch, feast = feast, weighed = weighed };
                     continue;
                 }
-                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()) { branch = branch, feast = feast }; continue; }
+                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()) { branch = branch, feast = feast, weighed = weighed }; continue; }
                 Emotion m = Emotion.Neutral;
                 switch (l[0])
                 {
@@ -98,7 +101,7 @@ namespace Aetherweave
                     case 'C': m = Emotion.Confused; break;
                     case 'D': m = Emotion.Sad; break;
                 }
-                list[i] = new HangLine(speaker, m, l.Substring(2).Trim()) { branch = branch, feast = feast, guest = guest, name = name };
+                list[i] = new HangLine(speaker, m, l.Substring(2).Trim()) { branch = branch, feast = feast, weighed = weighed, guest = guest, name = name };
             }
             return list;
         }
@@ -5920,7 +5923,8 @@ namespace Aetherweave
                     "~He doesn't say anything for a long while.",
                     "E:I put my thumb on the scale.",
                     "N:Just there. Just for a moment. It rose. She went through, still talking. She told me to put a shawl on.",
-                    "S:It was wrong. I'm the one thing in that Hall that isn't allowed to be wrong. I've never told anybody.",
+                    "w>S:It was wrong. I'm the one thing in that Hall that isn't allowed to be wrong. I've never told anybody.",
+                    "W>S:It was wrong. I'm the one thing in that Hall that isn't allowed to be wrong. You've seen where it left its mark. I've never said it out loud on purpose.",
                     "D:I've weighed everyone who ever lived beside that river. I've never dared to weigh the one who does the weighing. I think I know what it would say.",
                     "~He looks at the empty pan, and then at you. For the first time since you've known him, he doesn't seem to know what comes next.",
                     "?What do you tell him?|\"I'll weigh it for you.\"|\"Put the scales away.\"",
@@ -5933,7 +5937,8 @@ namespace Aetherweave
                     "~He takes a white feather from his sleeve and lays it in your palm.",
                     "N:Keep this one. I have others. It's only a feather. People always think it's more.",
                     "~In the doorway he stops, with his back to you.",
-                    "D:I did wonder about the boy. I hope he's loud. I hope he's eating.",
+                    "w>D:I did wonder about the boy. I hope he's loud. I hope he's eating.",
+                    "W>H:I needn't wonder about the boy any more. He's extremely loud. He made me peel nine onions.",
                     "H:Goodnight, Weaver. Sleep through my hour. That's what it's for.") },
                 { "kemmet_final1", Sc("kemmet",   // owner-approved 26 Dec: his final scene, after your room; it follows your answer there
                     "~The last hour, on the palace roof. The city's dark, and the lake's darker.",

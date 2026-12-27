@@ -19,8 +19,19 @@ namespace Aetherweave
 
         public static bool Cleared(EventData e, EventMission m) { return m != null && Save(e).cleared.Contains(m.id); }
 
-        /// <summary>False while the event waits for a campaign stage (EventData.needStage).</summary>
-        public static bool Open(EventData e) { return e != null && (string.IsNullOrEmpty(e.needStage) || Game.Stars(e.needStage) > 0); }
+        /// <summary>False before the event's first day (EventData.startDate; TEST MODE opens it) and while it waits for a campaign stage (needStage).</summary>
+        public static bool Open(EventData e) { return e != null && !Early(e) && (string.IsNullOrEmpty(e.needStage) || Game.Stars(e.needStage) > 0); }
+
+        static bool Early(EventData e) { return !TestMode.On && GachaConfig.Before(e.startDate); }
+
+        /// <summary>When a shut event opens: "Opens on 21 January" or "Opens after stage 4-3".</summary>
+        public static string Opens(EventData e)
+        {
+            DateTime day;
+            if (Early(e) && DateTime.TryParse(e.startDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out day))
+                return "Opens on " + day.Day + " " + day.ToString("MMMM", System.Globalization.CultureInfo.InvariantCulture);
+            return "Opens after stage " + e.needStage;
+        }
 
         public static bool Unlocked(EventData e, EventMission m)
         {
@@ -42,7 +53,7 @@ namespace Aetherweave
         /// <summary>Starts a mission. Story missions play at once; battles spend stamina first.</summary>
         public static void Start(EventData e, EventMission m)
         {
-            if (!Open(e)) { GameRoot.I.Toast("Opens after stage " + e.needStage); return; }
+            if (!Open(e)) { GameRoot.I.Toast(Opens(e)); return; }
             if (!Unlocked(e, m)) { GameRoot.I.Toast("Clear the previous mission first"); return; }
             GameRoot.I.CloseAllModals();
             if (m.kind == EventMissionKind.Story)

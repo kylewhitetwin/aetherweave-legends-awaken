@@ -201,12 +201,12 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro, place, soloHero, requiredHero, excludeTeamOf; public float winAt; public List<string> loans = new List<string>(); public int chapter, level; public float power, attack; public bool boss; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, costume; public int price, amount = 1, dailyLimit, lifetimeLimit; }
-        [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro, goal, place; public int level, stamina, currency, tickets, gems, goalReward; public float power, attack; public List<JWave> waves = new List<JWave>(); }
+        [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro, goal, place; public int level, stamina, currency, tickets, gems, goalReward; public float power, attack; public List<string> loans = new List<string>(); public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
         [Serializable] public class JMini { public string name, kind; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
         [Serializable] public class JFloor { public int level; public string element; public List<JWave> waves = new List<JWave>(); public List<JReward> rewards = new List<JReward>(); }
         [Serializable] public class JTower { public string id, name, subtitle, desc, background, music, rule; public int maxRarity = 4; public float[] accent; public List<JFloor> floors = new List<JFloor>(); }
-        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, needStage, hero, background, currencyName, currencyIcon, music; public List<string> talk = new List<string>(); public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
+        [Serializable] public class JEvent { public string id, name, subtitle, desc, startDate, endDate, needStage, hero, background, currencyName, currencyIcon, music; public List<string> talk = new List<string>(); public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
         [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
@@ -1606,7 +1606,7 @@ namespace Aetherweave.EditorTools
             {
                 if (only != null && je.id != only) continue;
                 var ev = Asset<EventData>(Data + "/Events/" + je.id + ".asset");
-                ev.id = je.id; ev.displayName = je.name; ev.subtitle = je.subtitle; ev.description = je.desc; ev.endDate = je.endDate; ev.needStage = je.needStage ?? ""; ev.active = true;
+                ev.id = je.id; ev.displayName = je.name; ev.subtitle = je.subtitle; ev.description = je.desc; ev.startDate = je.startDate ?? ""; ev.endDate = je.endDate; ev.needStage = je.needStage ?? ""; ev.active = true;
                 ev.featuredHero = db.Character(je.hero);
                 ev.talk = je.talk != null ? new List<string>(je.talk) : new List<string>();
                 ev.background = db.Background(je.background);
@@ -1625,7 +1625,7 @@ namespace Aetherweave.EditorTools
                     if (m.kind != EventMissionKind.Story)
                     {
                         var st = Asset<StageData>(Data + "/Events/Stages/" + je.id + "_" + jm.id + ".asset");
-                        st.battlePlace = jm.place ?? ""; st.id = je.id + "-" + jm.id; st.displayName = jm.name; st.chapter = 9; st.level = jm.level; st.enemyPower = jm.power > 0 ? jm.power : 1f; st.enemyAttack = jm.attack > 0 ? jm.attack : 1f; st.isBoss = m.kind == EventMissionKind.Trial;
+                        st.loans = jm.loans != null ? new List<string>(jm.loans) : new List<string>(); st.battlePlace = jm.place ?? ""; st.id = je.id + "-" + jm.id; st.displayName = jm.name; st.chapter = 9; st.level = jm.level; st.enemyPower = jm.power > 0 ? jm.power : 1f; st.enemyAttack = jm.attack > 0 ? jm.attack : 1f; st.isBoss = m.kind == EventMissionKind.Trial;
                         st.background = db.Background(string.IsNullOrEmpty(jm.bg) ? je.background : jm.bg);
                         st.waves = new List<EnemyWave>();
                         foreach (var w in jm.waves)

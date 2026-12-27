@@ -66,10 +66,9 @@ namespace Aetherweave
                 string campPlace, campName;
                 if ((act2 || TestMode.On && CampScenes.Always(SceneKey(c.id), o.id)) && CampScenes.Of(SceneKey(c.id), o.id, out campPlace, out campName)) { opt.camp = true; opt.place = campPlace; opt.name = campName + TestVersion(o.id); }
                 else opt.flashback = act2 && !AfterAct2(need);
-                bool feast = FeastDone;
                 if (withLines) foreach (var l in lines)
                 {
-                    if (l.feast && !feast) continue;   // "F>" lines wait for the Tlaxcatlan feast
+                    if (Waits(l)) continue;   // "F>" and "W>" lines wait for their story
                     opt.lines.Add(new SceneLine { who = l.who, text = opt.camp ? CampScenes.Line(SceneKey(c.id), o.id, l.text) : l.text, mood = l.mood, branch = l.branch, options = l.options, guest = l.guest, name = l.guest ? GuestName(l.who, l.name) : null });
                 }
                 list.Add(opt);

@@ -275,7 +275,14 @@ namespace Aetherweave
 
         public EventData ActiveEvent
         {
-            get { foreach (var e in events) if (e != null && e.active && (Game.Save == null || EventSys.Open(e))) return e; return null; }
+            // several can run at once: the one that opened last
+            get
+            {
+                EventData best = null;
+                foreach (var e in events)
+                    if (e != null && e.active && (Game.Save == null || EventSys.Open(e)) && (best == null || string.CompareOrdinal(e.startDate ?? "", best.startDate ?? "") > 0)) best = e;
+                return best;
+            }
         }
 
         public Sprite Background(string key)

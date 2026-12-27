@@ -38,7 +38,7 @@ namespace Aetherweave
         {
             if (IsTrial) return Trials.Entries(trial);
             if (IsDungeon) return DungeonSys.Entries();
-            if (!IsEvent && !IsTower && stage != null) return Game.StageEntries(stage);   // campaign: guests, duels, split teams
+            if (!IsTower && stage != null) return Game.StageEntries(stage);   // campaign: guests, duels, split teams; an event fight may lend a hero
             return Game.TeamEntries();
         }
         public Formation Formation { get { return IsTrial ? Formation.ShieldWall : Game.Formation; } }

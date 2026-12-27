@@ -122,7 +122,7 @@ namespace Aetherweave
             var t = UI.Text(col, e.displayName, 60, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3); UI.Size(t, -1, 78);
             UI.Size(UI.Text(col, e.subtitle, 28, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Italic), -1, 38);
-            UI.Size(UI.Text(col, open ? e.description : "This story continues from the campaign. Win stage " + e.needStage + " to open it.", 24, UI.Parchment, TextAnchor.UpperLeft), -1, 128);
+            UI.Size(UI.Text(col, open || !string.IsNullOrEmpty(e.startDate) ? e.description : "This story continues from the campaign. Win stage " + e.needStage + " to open it.", 24, UI.Parchment, TextAnchor.UpperLeft), -1, 128);
             if (open)
             {
                 UI.Size(UI.Text(col, Progress(e), 23, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 36);
@@ -134,8 +134,8 @@ namespace Aetherweave
             }
             else
             {
-                UI.Size(UI.Text(col, "Opens after stage " + e.needStage, 28, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 40);
-                UI.Click(card, () => GameRoot.I.Toast("Opens after stage " + e.needStage));
+                UI.Size(UI.Text(col, EventSys.Opens(e), 28, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 40);
+                UI.Click(card, () => GameRoot.I.Toast(EventSys.Opens(e)));
             }
             Unlocks.Cover(card.rectTransform, Feature.Events);
         }
@@ -164,7 +164,7 @@ namespace Aetherweave
             UI.Shadow(t, 2);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
             UI.Fill(t.rectTransform, 22, 38, 176, 44);
-            UI.Fill(UI.Text(card.transform, open ? "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count : "Opens after " + e.needStage, 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 100, 180, 14);
+            UI.Fill(UI.Text(card.transform, open ? "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count : EventSys.Opens(e), 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 100, 180, 14);
             UI.Click(card, () => { shown = e.id; AudioManager.I.Sfx("click"); GameRoot.I.RefreshScreen(); });
         }
 
@@ -456,9 +456,13 @@ namespace Aetherweave
             if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
             if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
-            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); });
+            Action again = () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); };
+            StageRules.Focus(m.stage);   // a fighter borrowed for another fight is forgotten
+            var offers = StageRules.Offers(m.stage);
+            Widgets.MiniTeam(md, again, null, null, m.stage);
+            if (offers.Count > 0) CampaignScreen.LoanRow(md, m.stage, offers, again);
             int st = Account.Stamina;
-            GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + Game.TeamPower().ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
+            GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + (m.stage != null ? StageRules.TeamPower(m.stage) : Game.TeamPower()).ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
             if (EventSys.CanSkip(e, m)) SkipRow(e, md, m, rebuild);
             var r = GameRoot.ButtonRow(md);
             UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);
@@ -479,7 +483,7 @@ namespace Aetherweave
                 var st = UI.Image(box.transform, got ? (Color)UI.Gold : new Color(1f, 1f, 1f, 0.35f), GoalStar(got), "Star");
                 st.preserveAspect = true;
                 UI.Place(st.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(48, 48));
-                var fits = i == 2 && !got ? EventGoals.TeamFits(m.goal, Game.Team()) : null;
+                var fits = i == 2 && !got ? EventGoals.TeamFits(m.goal, m.stage != null ? Game.StageEntries(m.stage).ConvertAll(x => x.character) : Game.Team()) : null;
                 string under = got ? "<color=#35c48d>Done</color>" : fits == true ? "<color=#35c48d>Your team fits</color>  ·  +" + m.goalReward : fits == false ? "<color=#ff9a8a>Not with this team</color>  ·  +" + m.goalReward : "+" + m.goalReward + " " + e.currencyName + "s";
                 var tx = UI.Text(box.transform, "<b>" + EventGoals.Label(m, i) + "</b>\n" + under, 21, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(tx.rectTransform, 70, 4, 8, 4);

@@ -1947,10 +1947,13 @@ namespace Aetherweave
         // branch: 0 always, 1/2 only after that answer; options: a choice. In an invitation scene: guest, a line someone other
         // than the scene's hero says ("@hector|S:..."): who is that hero's id, or empty with name set for a person who isn't a
         // hero ("@Bram's Ma|S:..."); feast, a line that plays only once the Tlaxcatlan feast is cleared ("F>...")
-        class HangLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest, feast; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
+        class HangLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest, feast; public int weighed; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
 
         /// <summary>True once the Tlaxcatlan feast (Bram and Durgan's first meeting) is cleared: "F>" scene lines play from then on.</summary>
         static bool FeastDone { get { return Game.Save != null && Game.Save.cleared != null && Game.Save.cleared.Contains(DurganFreed); } }   // owner, 26 Dec: the "F>" lines are Durgan's, so they wait for Act 2
+        /// <summary>A line that doesn't play as things stand: "F>" before the feast, "W>" before The Night of the Weighing is won, "w>" after it.</summary>
+        static bool Waits(HangLine l) { return (l.feast && !FeastDone) || (l.weighed != 0 && (l.weighed > 0) != WeighingDone); }
+        static bool WeighingDone { get { return Game.Save != null && Game.Save.events != null && Game.Save.events.Exists(e => e != null && e.id == "weighing" && e.cleared.Contains("b12")); } }
         class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
 
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here
@@ -2038,7 +2041,7 @@ namespace Aetherweave
         {
             // lines for the answer you didn't pick are skipped
             // and lines that wait for the Tlaxcatlan feast, before it
-            while (sceneIdx < scene.Count && ((scene[sceneIdx].branch != 0 && scene[sceneIdx].branch != sceneBranch) || (scene[sceneIdx].feast && !FeastDone))) sceneIdx++;
+            while (sceneIdx < scene.Count && ((scene[sceneIdx].branch != 0 && scene[sceneIdx].branch != sceneBranch) || Waits(scene[sceneIdx]))) sceneIdx++;
             if (sceneIdx >= scene.Count) { EndTalk(); return; }
             var l = scene[sceneIdx];
             if (l.options != null) { Narrate(l.text); ShowChoice(l.options); return; }

@@ -1965,6 +1965,115 @@
    "ultSeal": true
   },
   {
+   "id": "ev_heart_scarab",
+   "name": "Heart Scarab",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 0.85,
+   "defMul": 1.05,
+   "speed": 130,
+   "tier": 4,
+   "boss": false,
+   "trait": "StealHeart",
+   "traitChance": 1,
+   "traitPower": 0,
+   "art": "reefjaw",
+   "tint": [
+    0.8,
+    0.65,
+    0.35
+   ],
+   "desc": "A fat black-and-gold beetle. It has very tidy feet, and it is carrying something that glows."
+  },
+  {
+   "id": "ev_scarab_swarm",
+   "name": "Scarab Swarm",
+   "element": "arcane",
+   "hpMul": 1.5,
+   "atkMul": 1.05,
+   "defMul": 1.0,
+   "speed": 96,
+   "tier": 6,
+   "boss": false,
+   "trait": "Scatter",
+   "traitChance": 1,
+   "traitPower": 0.4,
+   "art": "gloommoth",
+   "tint": [
+    0.5,
+    0.42,
+    0.32
+   ],
+   "desc": "A crawling cloud in the shape of a hand. Hit one beetle and the rest don't mind at all."
+  },
+  {
+   "id": "ev_obsidian_owl",
+   "name": "Obsidian Owl",
+   "element": "arcane",
+   "hpMul": 4.6,
+   "atkMul": 1.35,
+   "defMul": 1.0,
+   "speed": 118,
+   "tier": 8,
+   "boss": true,
+   "trait": "Gale",
+   "traitChance": 1,
+   "traitPower": 0.45,
+   "art": "ev_quetzal",
+   "cutout": true,
+   "tint": [
+    0.35,
+    0.35,
+    0.48
+   ],
+   "special": "Wind of Knives",
+   "desc": "It keeps the high pass of Mictlan. Its feathers are black volcanic glass, and the wind goes where it looks."
+  },
+  {
+   "id": "ev_hungry_one",
+   "name": "The Hungry One",
+   "element": "tide",
+   "hpMul": 6.0,
+   "atkMul": 1.45,
+   "defMul": 1.1,
+   "speed": 92,
+   "tier": 9,
+   "boss": true,
+   "trait": "Swallow",
+   "traitChance": 1,
+   "traitPower": 0,
+   "art": "raider_boar",
+   "tint": [
+    0.7,
+    0.9,
+    0.6
+   ],
+   "special": "One Big Bite",
+   "desc": "The Hall's puppy. Part lion, part crocodile, part hippo, all stomach. In the old stories it eats heavy hearts. Mostly it eats sandals."
+  },
+  {
+   "id": "ev_unweighed",
+   "name": "The Unweighed",
+   "element": "arcane",
+   "hpMul": 6.8,
+   "atkMul": 1.4,
+   "defMul": 1.1,
+   "speed": 104,
+   "tier": 10,
+   "boss": true,
+   "trait": "Hoard",
+   "traitChance": 1,
+   "traitPower": 0.15,
+   "art": "moth_acolyte",
+   "tint": [
+    0.4,
+    0.32,
+    0.5
+   ],
+   "special": "After You",
+   "desc": "A tall robe of scarabs round nothing at all, holding a heart sewn out of other people's. He never stepped up to the scale."
+  },
+  {
    "id": "ev_golem",
    "name": "Jadeheart Golem",
    "element": "verdant",
@@ -16315,6 +16424,1446 @@
      "speaker": "",
      "text": "One last feather drifts down, small and gold, and lands on Tezca's nose. High above the city, something laughs.",
      "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_1",
+   "owner": "",
+   "episode": -1,
+   "title": "The Empty Pan",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The night market, close to midnight. It ought to be loud. Tonight nobody is haggling. Nobody is singing. The old potter is standing in front of his own stall, looking at his pots as if somebody else had made them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Good evening! It's a lovely one!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The potter looks at him, says \"Is it?\", and turns his back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...He gave me a bird whistle when I was four. He's never not said good evening.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "The honey lady told me I was in the way. I wasn't even near her!",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Sir Lucien comes down the middle of the street. He passes the potter's dog. He passes the moon. He passes all of you, and he doesn't bow once.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Sir Lucien! Have you had supper?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "I have eaten. It was adequate.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He didn't bow. He didn't BOW.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Is he ill? Is he dying?",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Neither. Forgive the hour.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kemmet has been standing beside you for some time. He puts one long dark hand flat on Lucien's breastplate, and listens. Lucien lets him, without any interest at all.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "There's nothing in there.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Nothing?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "No heart. He can walk, and eat, and call soup adequate. He simply can't mind about anything. Somebody has taken it. Quite neatly.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can you put it back?",
+       "reply": "I can if I have it. I don't have it. That's rather the trouble with this one."
+      },
+      {
+       "text": "Who steals a heart?",
+       "reply": "In a thousand years, nobody. I find that I'm offended."
+      }
+     ]
+    },
+    {
+     "kind": "Stage",
+     "speaker": "lucien",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bends, and looks at the wall by the tavern. A line of tiny gold scratches runs along the plaster, up over the beam, and into the dark.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Oh dear. Those are from home.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Scarab tracks. Dung beetles with ideas. Hundreds of them, all walking the same way. That's not natural.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh is sitting on the tavern roof. He looks as though he's been there all evening.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I was only passing.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You're on a roof.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I was passing OVER.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I was on holiday.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Not any more. Sorry. Which way did they go?",
+     "choices": [],
+     "emotion": "determined"
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_2",
+   "owner": "",
+   "episode": -1,
+   "title": "You Left It Open",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind the tavern, between the water jars and the wall, stands a doorway. It isn't in the wall. It isn't in anything. Cold air is coming out of it, and it smells of rain on stone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "That's your door.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "It's open.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes. I was rather excited about the holiday.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "How long has it been standing open?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Since I arrived. I did mean to go back and check. One always thinks that one's closed it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Through the doorway, a river goes by without a sound. It's perfectly black. On the near bank there are reeds. On the far bank, for as far as anyone can see, there are marigolds.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "The reeds are mine. I haven't got any marigolds.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca has gone very quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know that river. Everybody's grandmother knows that river. That's Mictlan. That's where our people go.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yours, and mine. Side by side, with the door open between them. Oh, I have been careless.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You need a dog to get across. It's in all the stories. A dog swims over, and you hold on.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody looks at Tlachi.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I am a wolf.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Please?",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...For one river.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "One moment. It isn't made for the living. I shall have to hold it for you, or you'll walk straight out the other side, and be behind a tavern.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "depths",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By then you have already gone through. The river's cold around your ankles. You turn round, and they're all staring at you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "...Most people need me to hold the door. You didn't.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "Was I not supposed to?",
+       "reply": "You weren't supposed to be able to. It's a different thing. I shall think about it later, with a cup."
+      },
+      {
+       "text": "It was open.",
+       "reply": "Yes. It was. That has never once been enough."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Weaver walks into the land of the dead by accident. Of course he does. Hold the door, old man. I'm not getting my tail wet for nothing.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_3",
+   "owner": "",
+   "episode": -1,
+   "title": "Two Rings of Copper",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The marigold road ends at a wall, and under the wall there's a gap, and under the gap it's dark. It isn't quiet, though. Something is murmuring in there, very softly, in every language there is.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Is that... people?",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Hearts. They talk, if you leave them alone together. There must be hundreds.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They're piled against the wall like fruit, each one glowing a little. One is complaining about its knees. One is singing. One says \"How gracious! How gracious!\" to nobody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's Sir Lucien!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes. Don't pick him up yet, he'll want to do a verse. ...Some of these are yours, and some of them are mine. He's taken from both roads.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca stands looking at the hearts. He takes a while to ask.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Kemmet? All those people you weighed. Did you ever weigh my mother?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "No. ...No, Prince. She'd have gone by your road. Past the marigolds, and up.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Is it a good road?",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I only ever saw the end of mine. But I saw a great many flowers on yours. Somebody put them there. I don't think that people plant flowers on a bad road.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...No. They don't.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Put a hand on his shoulder.)",
+       "reply": "I'm all right. I'm all right. ...Leave it there, though."
+      },
+      {
+       "text": "She'd have liked the marigolds.",
+       "reply": "She'd have picked them ALL. Father says so."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh has wandered off along the wall, flicking at the dark with one claw.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Two hundred hearts, and not one of them has anything worth stealing. Aches. Regrets. Someone's recipe for...",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Bean stew, two rings of copper. Bread, one. Onions, free if you're crying already.",
+     "choices": [],
+     "name": "The voice",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh doesn't move. His ears have gone up, all the way, like a kitten's.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Honey beer, three. Or two if you'll sing.",
+     "choices": [],
+     "name": "The voice"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Kesh? Do you know that one?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "...Nobody say anything. Nobody say ANYTHING.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The voice moves. It's going away, deeper in, along with a long dry rustle of legs. And Kesh, who has never in his life run towards trouble, runs.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_4",
+   "owner": "",
+   "episode": -1,
+   "title": "The Thumbprint",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last of the scarabs scatter. What they were carrying rolls to a stop against Kesh's foot. It's smaller than the others, and warmer, and it hasn't stopped talking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...and you, with the barge, you still owe me an onion...",
+     "choices": [],
+     "name": "The voice",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "That's her. That's my mother.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He crouches down. He doesn't touch it. In the soft light, there's a mark on one side of the heart: a small, smooth oval, pressed into it in gold.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "What's that? What is that on her? Somebody's MARKED her.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody answers. Kemmet has stopped a few steps away. He's looking at his own right hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "She had a beer-house, by the river. She came in talking.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh stands up very slowly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "She ought to have gone straight through. But there was one thing in it, like a stone in a shoe. Her boy had gone off to learn a trade, and nobody knew where to send word. And the pan went down.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Down. What's down? What happens when it's down?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "What sinks is lost. It's the rule. I have never broken it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He holds up his thumb. It's the same small, smooth oval.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Once.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "You cheated.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "You. The judge. You put your thumb on the...",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's furious. It lasts for about four seconds. You can see him looking for the rest of it, and not finding any.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "...For her.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I've never told anybody. I'm not sorry. I've tried to be, on slow nights.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's a long time before Kesh says anything.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Did she... did she say anything? When she came through?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "She asked me if I was eating properly. Then she told me to put a shawl on.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh makes a noise. It might be a laugh. He puts his arm across his eyes, and leaves it there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "That's her.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kesh",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Stand next to him.)",
+       "reply": "",
+       "jump": "b1_0"
+      },
+      {
+       "text": "You were the boy.",
+       "reply": "",
+       "jump": "b1_1"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_0",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Don't look at me. Look at the wall. It's a good wall.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_1",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I did wonder about the boy. I hoped he was loud.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's a rustle, like dry leaves in a jar. The gold mark flares. Out of the dark comes a long black sleeve of scarabs, and it closes round the heart, and pulls.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "NO! Not twice!",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "He wants that one more than all the rest. She's the only heart that ever sank, and got through anyway. ...Oh. Oh, I know who this is.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_5",
+   "owner": "",
+   "episode": -1,
+   "title": "The One Who Never Stepped Up",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Hall is so big that it has its own weather. Black columns go up and don't come back. In the middle stands the great scale, twice as tall as the palace gate. One pan holds a feather. The other pan is empty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Between the columns, somebody is waiting. He's very tall. He's made of scarabs, thousands of them, all moving, in the shape of a robe. There's nobody inside it. Where a chest would be, he's holding something together with both sleeves: a big, lumpy, golden heart, sewn out of pieces of other people's.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He hasn't got a face.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "He had one. I remember it. I remember everybody.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The robe turns towards him, and all the small legs go still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "It was a busy night. There was a long line, and he was in it. When it came to his turn, he said, \"After you,\" to the woman behind him. And then again. And again. By morning the line was gone, and so was he.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It would have sunk.",
+     "choices": [],
+     "name": "The Unweighed",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You don't know that.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I heard them go down. I was under the floor. I heard every one.",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kemmet doesn't answer. He looks as if somebody has set something heavy down on his chest.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Under the floor. All this time. You only had to knock.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Now I have made one that will pass. Light things. Only light things. A knight's manners. A potter's whistle. A mother who got through.",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "She's not a PATCH.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh's hand has gone to his darts. Kemmet puts his own hand over it, very gently, and steps in front.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Would you like to try it? The pan's empty. There's nobody behind you. You may take as long as you want.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The robe sways towards the scale. One sleeve comes up. For a moment, you truly think that he will.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...After you.",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And every scarab in the Hall opens its wings.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kemmet",
+     "text": "",
+     "choices": [
+      {
+       "text": "Kemmet, get back!",
+       "reply": "No, I think I'll stay in front. I ought to have done it the first time."
+      },
+      {
+       "text": "He's just frightened.",
+       "reply": "Yes. So was everybody. Most of them held my sleeve."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Fine. We knock him over first, and THEN we're kind. I'm flexible.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "ev_weigh_6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Weighing",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The golden heart comes apart at the seams. The pieces go up like sparks off a fire, and every one of them knows its own way home.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "One goes straight into Sir Lucien, who has been standing by a column, looking bored.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "I say. I SAY. What a magnificent pillar.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bows to the pillar. He bows to the scale. He bows to Tochin, twice, and there are tears running into his fur.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "I told the innkeeper that her soup was ADEQUATE. I must go to her at once. I must take flowers.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "lucien",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "When the light has gone, there's hardly anything left in the middle of the floor. A few tired scarabs. A thread of shadow, trying to be small. It creeps towards the dark under the scale.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And where are you going? Sit down. Look at you. You're thin as a paddle.",
+     "choices": [],
+     "name": "Kesh's mother",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last heart hasn't gone anywhere. It's hanging in the air at about the height of a counter, and in its light you can nearly see her: a shawl, a pair of tufted ears, two hands on two hips.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I...",
+     "choices": [],
+     "name": "The Unweighed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Who's been feeding you? Nobody. I can tell. How long have you been under that floor? In this draught! Come here. Up you get. It's only a scale, love. I've got a worse one for onions.",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It will sink.",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then it sinks, and we'll have a word with the management. I know him. He's soft.",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I am standing right here.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shadow steps up. It takes a very long time. It holds on to Kemmet's sleeve, and Kemmet lets it. The great beam creaks, and starts to move.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The pan goes down. It goes down slowly, and it doesn't stop, until it touches the floor. The sound is very small, in a Hall that size.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...I knew.",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. Kemmet is looking at the pan. He has looked at a great many like it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "What sinks is...",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't finish.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Ours doesn't weigh you.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "I beg your pardon?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Our road. Nobody weighs you. It's long, and it's cold, and you walk it. And you put things down on the way. My grandmother said that everybody gets there light in the end. It just takes some people longer.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Through the great door, across the black river, the marigolds are moving in the wind.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "You put things down. ...I never thought of that. In all this time. I only ever asked how heavy they were.",
+     "choices": [],
+     "emotion": "awe"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "How long is it?",
+     "choices": [],
+     "name": "The Unweighed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Four years. You'll need a dog.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody looks at Tlachi.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...One more river.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "depths",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi wades in. The shadow holds on to the fur at his neck with both hands. On the far bank it stands for a while, among the flowers. Then it takes something out of its sleeve, too small to see from here, and puts it down by the side of the road. And it goes on walking, a little straighter.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kemmet watches until there's nothing left to see but orange.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "...Next, please.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "void",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "There. That wasn't so bad. ...Now, then. YOU.",
+     "choices": [],
+     "name": "Kesh's mother",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh is standing with his weight on one foot, as if he were twelve years old and had just come in late.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Hello, Mama.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You've got thin.",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I have NOT got thin!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "What are they charging for an onion, where you are?",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "...Three beans.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "THREE? For ONE? And you PAY it?",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "It's a different market! There's transport! You can't just walk in and...",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I'd have had it for one, and a carrot.",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "They haven't GOT carrots!",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Kesh's mother"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They walk to the far door together, arguing. It's a long Hall. They argue the whole way. Neither of them says goodbye. She tells him that he's holding his shoulders wrong. He tells her that nobody asked. The door opens, and it's all light, and she goes in still talking.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh stands there with his mouth open, in the middle of a word. Then he shuts it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "...She let me have the last one. She NEVER does that.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kesh",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Say nothing. Stay with him.)",
+       "reply": "...Yeah. All right. A bit longer."
+      },
+      {
+       "text": "What was the last word?",
+       "reply": "Onion. It was \"onion\". Don't you dare laugh. ...Go on, then."
+      }
+     ]
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "dawn",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind the tavern, the sky's going grey. The doorway stands among the water jars. On one side of it, the Hall. On the other side, somebody's turkey, waking up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It has to be shut, doesn't it? Properly, this time.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "Yes. Somebody ought to be on the inside, to see to the lock. It's always been me.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He has one foot on each side. He looks back at the great empty Hall. He looks at Kesh, who is pretending to examine a jar.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I'm making stew. It's a big pot. I don't know how to make a small one. That's all. I'm just saying what size the pot is.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "...It turns out that there's a handle on this side, too. I never thought to look.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He steps through, and pulls the door shut behind him. It closes with a very small click. Where it stood, there's one marigold, growing out of the plaster.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kemmet",
+     "text": "There. Now. What does one do on the second day of a holiday?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Peel.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -37619,6 +39168,680 @@
     "They came back to play! Ready? I'm ready. Are you ready?",
     "Best birthday I've ever had. Same time next year?"
    ]
+  },
+  {
+   "id": "weighing",
+   "name": "The Night of the Weighing",
+   "subtitle": "Hearts Lost and Found",
+   "desc": "At midnight the whole city turns rude, and Sir Lucien forgets to bow. Somebody is stealing hearts. Kemmet knows the tracks on the wall. They come from home, and he may have left the door open.",
+   "startDate": "2027-01-21",
+   "endDate": "",
+   "hero": "kemmet",
+   "background": "night",
+   "currencyName": "Heartstone",
+   "currencyIcon": "heartstone",
+   "talk": [
+    "Good evening. I'm on holiday. It has been a full day of it.",
+    "Mind the step. It's older than you are. It's older than steps.",
+    "The hearts are home. Some of the Hall's old residents would still like a word.",
+    "Next, please. ...No? Nobody? How lovely."
+   ],
+   "missions": [
+    {
+     "id": "s1",
+     "name": "The Empty Pan",
+     "kind": "Story",
+     "desc": "Midnight at the night market. Nobody says good evening.",
+     "scene": "ev_weigh_1",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b01",
+     "name": "Bad Manners",
+     "kind": "Battle",
+     "desc": "Nobody in the market minds about anything, so nobody is minding the stalls. Something else is.",
+     "level": 10,
+     "power": 1.38,
+     "attack": 1.191,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "gloommoth",
+        "cinderbat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "night",
+     "intro": "",
+     "goal": "element:solar",
+     "goalReward": 20,
+     "place": "City Night Clear"
+    },
+    {
+     "id": "b02",
+     "name": "Gold on the Wall",
+     "kind": "Battle",
+     "desc": "Small gold feet, running up the plaster. Whatever they steal, you can take back.",
+     "level": 11,
+     "power": 1.64,
+     "attack": 1.264,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "ev_heart_scarab"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "reefjaw"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "night",
+     "intro": "",
+     "goal": "free:1",
+     "goalReward": 20,
+     "place": "City Night Clear"
+    },
+    {
+     "id": "b03",
+     "name": "The Rudest Night",
+     "kind": "Battle",
+     "desc": "A whole street is shouting, and none of it is kind. Settle this quickly.",
+     "level": 13,
+     "power": 1.35,
+     "attack": 1.074,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "reefjaw",
+        "cinderbat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "night",
+     "intro": "",
+     "goal": "rounds:8",
+     "goalReward": 20,
+     "place": "City Night Clear"
+    },
+    {
+     "id": "b04",
+     "name": "Behind the Tavern",
+     "kind": "Battle",
+     "desc": "The tracks all end in the same place. One beetle is easy to hit. A thousand need something bigger.",
+     "level": 14,
+     "power": 1.24,
+     "attack": 1.191,
+     "waves": [
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_scarab_swarm",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "night",
+     "intro": "",
+     "goal": "skills:4",
+     "goalReward": 20,
+     "place": "City Night Clear"
+    },
+    {
+     "id": "s2",
+     "name": "You Left It Open",
+     "kind": "Story",
+     "desc": "A doorway with no wall around it.",
+     "scene": "ev_weigh_2",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b05",
+     "name": "The Black River",
+     "kind": "Battle",
+     "desc": "It makes no sound at all. The things swimming in it do.",
+     "level": 16,
+     "power": 1.0,
+     "attack": 1.156,
+     "waves": [
+      {
+       "enemies": [
+        "ahuizotl",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "ahuizotl",
+        "ev_heart_scarab",
+        "ahuizotl"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "depths",
+     "intro": "",
+     "goal": "elements:3",
+     "goalReward": 20,
+     "place": "BlackRiver Night Clear"
+    },
+    {
+     "id": "b06",
+     "name": "The Marigold Road",
+     "kind": "Battle",
+     "desc": "Somebody planted every one of these. The scarabs are marching straight through them.",
+     "level": 17,
+     "power": 1.37,
+     "attack": 0.885,
+     "waves": [
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "glassfang_viper"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "glassfang_viper",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "depths",
+     "intro": "",
+     "goal": "free:2",
+     "goalReward": 20,
+     "place": "BlackRiver Night Clear+Marigold"
+    },
+    {
+     "id": "b07",
+     "name": "The Wind of Knives",
+     "kind": "Battle",
+     "desc": "The Obsidian Owl keeps the high pass. Its wind takes your shields. Wait until it lands.",
+     "level": 18,
+     "power": 1.11,
+     "attack": 0.709,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "cragroller"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_obsidian_owl",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "depths",
+     "intro": "",
+     "goal": "without:DPS",
+     "goalReward": 20,
+     "place": "HighPass Night Storm"
+    },
+    {
+     "id": "b08",
+     "name": "The Murmuring Dark",
+     "kind": "Battle",
+     "desc": "Hundreds of hearts are talking in here, and somebody is still bringing more.",
+     "level": 20,
+     "power": 0.83,
+     "attack": 0.899,
+     "waves": [
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_scarab_swarm",
+        "ev_heart_scarab"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_scarab_swarm",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "void",
+     "intro": "",
+     "goal": "free:3",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear+Below"
+    },
+    {
+     "id": "s3",
+     "name": "Two Rings of Copper",
+     "kind": "Story",
+     "desc": "One voice in the dark is reading out a menu.",
+     "scene": "ev_weigh_3",
+     "stamina": 0,
+     "currency": 0,
+     "waves": []
+    },
+    {
+     "id": "b09",
+     "name": "The Hungry One",
+     "kind": "Battle",
+     "desc": "The Hall's puppy hasn't been walked since Kemmet left. Hurt it, and it gives back whoever it swallowed.",
+     "level": 21,
+     "power": 1.0,
+     "attack": 0.758,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_hungry_one",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "void",
+     "intro": "",
+     "goal": "heroes:4",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear"
+    },
+    {
+     "id": "b10",
+     "name": "Every Voice at Once",
+     "kind": "Battle",
+     "desc": "They're running with her. Follow the voice.",
+     "level": 23,
+     "power": 0.95,
+     "attack": 1.058,
+     "waves": [
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_scarab_swarm"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_scarab_swarm",
+        "ev_heart_scarab",
+        "ev_scarab_swarm"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "void",
+     "intro": "",
+     "goal": "ults:2",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear+Below",
+     "outro": "ev_weigh_4"
+    },
+    {
+     "id": "b11",
+     "name": "The Long Counter",
+     "kind": "Battle",
+     "desc": "Forty-two judges used to sit along here. Now it's only you, and a great many legs.",
+     "level": 24,
+     "power": 0.81,
+     "attack": 0.872,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_scarab_swarm",
+        "sungolem",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "void",
+     "intro": "",
+     "goal": "health:50",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear"
+    },
+    {
+     "id": "b12",
+     "name": "The Unweighed",
+     "kind": "Battle",
+     "desc": "He is stronger for every heart he holds. Beat the scarabs that carry them, and he's only frightened.",
+     "level": 26,
+     "power": 0.76,
+     "attack": 0.573,
+     "waves": [
+      {
+       "enemies": [
+        "ev_scarab_swarm",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_heart_scarab",
+        "ev_unweighed",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "void",
+     "intro": "ev_weigh_5",
+     "goal": "hero:kesh",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear",
+     "outro": "ev_weigh_6",
+     "loans": [
+      "kesh"
+     ]
+    },
+    {
+     "id": "t1",
+     "name": "Trial of the Wind",
+     "kind": "Trial",
+     "desc": "The Owl has told a friend about you.",
+     "level": 32,
+     "power": 0.7,
+     "attack": 0.931,
+     "waves": [
+      {
+       "enemies": [
+        "cragroller",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_obsidian_owl",
+        "ev_obsidian_owl"
+       ]
+      }
+     ],
+     "stamina": 20,
+     "currency": 100,
+     "bg": "depths",
+     "intro": "",
+     "goal": "rounds:14",
+     "goalReward": 20,
+     "place": "HighPass Night Storm",
+     "tickets": 3
+    },
+    {
+     "id": "t2",
+     "name": "Trial of the Hungry One",
+     "kind": "Trial",
+     "desc": "It followed you to the river. It has brought your sandal, and it would like the other one.",
+     "level": 40,
+     "power": 0.79,
+     "attack": 0.619,
+     "waves": [
+      {
+       "enemies": [
+        "ahuizotl",
+        "ahuizotl"
+       ]
+      },
+      {
+       "enemies": [
+        "ahuizotl",
+        "ev_hungry_one",
+        "ahuizotl"
+       ]
+      }
+     ],
+     "stamina": 25,
+     "currency": 120,
+     "bg": "depths",
+     "intro": "",
+     "goal": "without:Healer",
+     "goalReward": 20,
+     "place": "BlackRiver Night Clear",
+     "tickets": 3
+    },
+    {
+     "id": "t3",
+     "name": "Trial of the Scale",
+     "kind": "Trial",
+     "desc": "Kemmet remembers how strong the fear was. He would like to face it from the front, this time.",
+     "level": 48,
+     "power": 0.7,
+     "attack": 0.528,
+     "waves": [
+      {
+       "enemies": [
+        "ev_scarab_swarm",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "ev_heart_scarab",
+        "ev_heart_scarab",
+        "ev_unweighed",
+        "ev_heart_scarab"
+       ]
+      }
+     ],
+     "stamina": 30,
+     "currency": 150,
+     "bg": "void",
+     "intro": "",
+     "goal": "hero:kemmet",
+     "goalReward": 20,
+     "place": "TwoTruths Night Clear",
+     "tickets": 4,
+     "loans": [
+      "kemmet"
+     ]
+    }
+   ],
+   "store": [
+    {
+     "id": "ws_ticket",
+     "name": "Summon Ticket",
+     "desc": "One summon on any banner. Try for Kemmet!",
+     "kind": "SummonTicket",
+     "price": 300,
+     "amount": 1,
+     "lifetimeLimit": 10,
+     "icon": "ticket",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "ws_gold_totem",
+     "name": "Gold Totem",
+     "desc": "Ascends any 5-star hero. Five in stock.",
+     "kind": "Totem5",
+     "price": 400,
+     "amount": 1,
+     "lifetimeLimit": 5,
+     "icon": "totem_5"
+    },
+    {
+     "id": "ws_silver_totem",
+     "name": "Silver Totem",
+     "desc": "Ascends any 4-star hero. Ten in stock.",
+     "kind": "Totem4",
+     "price": 150,
+     "amount": 1,
+     "lifetimeLimit": 10,
+     "icon": "totem_4"
+    },
+    {
+     "id": "ws_bronze_totem",
+     "name": "Bronze Totem",
+     "desc": "Ascends any 3-star hero. Fifteen in stock.",
+     "kind": "Totem3",
+     "price": 60,
+     "amount": 1,
+     "lifetimeLimit": 15,
+     "icon": "totem_3"
+    },
+    {
+     "id": "ws_fang",
+     "name": "Fang Crystal",
+     "desc": "One weapon summon. Five in stock.",
+     "kind": "FangCrystal",
+     "price": 350,
+     "amount": 1,
+     "lifetimeLimit": 5,
+     "icon": "fang"
+    },
+    {
+     "id": "ws_drink",
+     "name": "Stamina Drink",
+     "desc": "Restores 60 stamina.",
+     "kind": "StaminaDrink",
+     "price": 100,
+     "amount": 1,
+     "lifetimeLimit": 6,
+     "icon": "stamina",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "ws_gems",
+     "name": "Aether Gems",
+     "desc": "60 gems.",
+     "kind": "Gems",
+     "price": 150,
+     "amount": 60,
+     "lifetimeLimit": 10,
+     "icon": "gems_small",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "ws_tonic",
+     "name": "Rare Seeds ×2",
+     "desc": "Two rare seeds (cacao, maguey or Metzxochitl) for the Chinampa Fields.",
+     "kind": "RareSeeds",
+     "price": 80,
+     "amount": 2,
+     "lifetimeLimit": 15,
+     "icon": "tonic",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "ws_treat",
+     "name": "Honey Treat",
+     "desc": "Sweet and sticky. +60 bond.",
+     "kind": "BondTreat",
+     "price": 60,
+     "amount": 1,
+     "lifetimeLimit": 15,
+     "icon": "treat",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "ws_gold",
+     "name": "Sack of Cacao Beans",
+     "desc": "500 cacao beans. No limit.",
+     "kind": "Gold",
+     "price": 40,
+     "amount": 500,
+     "lifetimeLimit": 0,
+     "icon": "gold",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    }
+   ],
+   "minigame": {
+    "name": "Balance the Scales",
+    "kind": "Scales",
+    "seconds": 45,
+    "rewards": [
+     {
+      "score": 20,
+      "kind": "EventCurrency",
+      "amount": 200
+     },
+     {
+      "score": 40,
+      "kind": "Gems",
+      "amount": 200
+     },
+     {
+      "score": 60,
+      "kind": "SummonTicket",
+      "amount": 2
+     },
+     {
+      "score": 80,
+      "kind": "SummonTicket",
+      "amount": 3
+     }
+    ]
+   },
+   "music": "music_depths"
   }
  ],
  "redeemCodes": [

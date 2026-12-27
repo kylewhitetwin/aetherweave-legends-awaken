@@ -211,11 +211,13 @@ namespace Aetherweave
             int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
             // the Dawnfeather Festival's last mission, whichever event is running now
             bool herald = S.events.Exists(e => e != null && e.id == "dawnfeather" && e.cleared.Contains("t3"));
+            bool thumb = S.events.Exists(e => e != null && e.id == "weighing" && e.cleared.Contains("t3"));
             var list = new List<TitleInfo>
             {
                 new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },
                 new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = LastCampaignStage() != null && S.cleared.Contains(LastCampaignStage().id) },
                 new TitleInfo { name = "Dawn Herald", how = "Clear the final trial of the Dawnfeather Festival.", unlocked = herald },
+                new TitleInfo { name = "Hand on the Scale", how = "Clear the final trial of The Night of the Weighing.", unlocked = thumb },
                 new TitleInfo { name = "Pack Leader", how = "Own 15 heroes.", unlocked = owned >= 15 },
                 new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
                 new TitleInfo { name = "Kindred Soul", how = "Reach max bond with a hero.", unlocked = maxBond >= 1 },

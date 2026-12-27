@@ -21,24 +21,26 @@ for t in d['towers']:
         w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in f['waves'])
         o.append(f'{{var x=new StageData(); x.level={f["level"]}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
 o.append('var trials=new List<StageData>(); var trialN=new List<string>();')
-for m in d['events'][0]['missions']:
+# every event's fights; the first event's go by their mission id (b01), the others' by event and id (weighing:b01)
+EVM=[(m['id'] if i==0 else e['id']+':'+m['id'],m) for i,e in enumerate(d['events']) for m in e['missions']]
+for name,m in EVM:
     if m.get('kind')=='Trial':
         w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in m['waves'])
-        o.append(f'{{var x=new StageData(); x.level={m["level"]}; {w} trials.Add(x); trialN.Add("{m["id"]}");}}')
+        o.append(f'{{var x=new StageData(); x.level={m["level"]}; {w} trials.Add(x); trialN.Add("{name}");}}')
 # a campaign stage's own rules: who fights there (StageRules)
 def rules(st):
-    if 'chapter' not in st: return ''
+    if 'chapter' not in st: return ''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
     r=f'x.id="{st["id"]}"; x.chapter={st["chapter"]}; x.isBoss={str(st["boss"]).lower()}; '
     for k in ('soloHero','requiredHero','excludeTeamOf'):
         if st.get(k): r+=f'x.{k}="{st[k]}"; '
     if st.get('winAt'): r+=f'x.winAt={st["winAt"]}f; '
     return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
-for st in d['stages']+[m for m in d['events'][0]['missions'] if m.get('kind')!='Story']:
+for name,st in [(s['id'],s) for s in d['stages']]+[(n,m) for n,m in EVM if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
-    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; x.enemyAttack={st.get("attack",1)}f; {rules(st)}{w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
-o.append('var GOALS=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(m['id'],m['goal']) for m in d['events'][0]['missions'] if m.get('goal'))+'};')
-o.append('var EVPLACE=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(m['id'],m['place']) for m in d['events'][0]['missions'] if m.get('place'))+'};')
+    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; x.enemyAttack={st.get("attack",1)}f; {rules(st)}{w} CAMP.Add(x); CAMPN.Add("{name}");}}')
+o.append('var GOALS=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(n,m['goal']) for n,m in EVM if m.get('goal'))+'};')
+o.append('var EVPLACE=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(n,m['place']) for n,m in EVM if m.get('place'))+'};')
 dg=d['dungeon']
 o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')
