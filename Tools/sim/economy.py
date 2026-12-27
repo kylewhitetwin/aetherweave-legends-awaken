@@ -26,7 +26,7 @@ CFG = dict(
     exGoldPer60Gems=5000, chestGold=40000, chestGems=600,
     dealTicketGems=60, goldTickets=3, goldTicketPrice=12000,
     eventEveryDays=21, eventGems=60, eventTickets=10 + 10,     # mission tickets + store tickets
-    towerGems=600, towerTickets=6, towerFangs=5,
+    towerGems=480, towerTickets=4, towerFangs=3,   # Act 1's share of both towers (floors 1-16, 27 Dec)
     weeklyGems=[50, 100, 150, 100, 100], weeklyTicketAt=4,     # Weekly Quests chests at 20/40/60/80/100 points
     trainCostPerLevel=250, maxLevel=40,
     # hero banners

@@ -65,11 +65,11 @@ for(int f=0;f<10;f++){ var st=DungeonSys.Floor(DungeonSys.State.cleared); var en
 var ds=DungeonSys.State; var rel=Relics.Item(ds.relicUid);
 Check(ds.finished,"run finished after "+floors+" floors");
 Check(floors==0 ? rel==null : rel!=null,"relic given for progress"+(rel!=null?" ("+rel.rarity+"★ "+rel.name+", "+rel.mods.Count+" effects)":""));
-if(rel!=null){ Check(floors>=10? rel.rarity==5 : floors<=5 ? rel.rarity==3 : rel.rarity>=3,"relic rarity matches floors"); Check(rel.mods.Count==rel.rarity-1,"relic has rarity-1 random effects"); int hp0=Game.Stats("kael").hp; Relics.Equip(kk,rel); Check(Game.Mods("kael").hpPct+Game.Mods("kael").atkPct+Game.Mods("kael").critRate+Game.Mods("kael").spd+Game.Mods("kael").defPct+Game.Mods("kael").startEnergy+Game.Mods("kael").critDamage+Game.Mods("kael").skillPower+Game.Mods("kael").ultPower+Game.Mods("kael").healing+Game.Mods("kael").damageReduction>0,"relic effects apply"); }
+if(rel!=null){ Check(floors>=10? rel.rarity==5 : floors<=2 ? rel.rarity==3 : rel.rarity>=3,"relic rarity matches floors"); Check(rel.mods.Count==rel.rarity-1,"relic has rarity-1 random effects"); int hp0=Game.Stats("kael").hp; Relics.Equip(kk,rel); Check(Game.Mods("kael").hpPct+Game.Mods("kael").atkPct+Game.Mods("kael").critRate+Game.Mods("kael").spd+Game.Mods("kael").defPct+Game.Mods("kael").startEnergy+Game.Mods("kael").critDamage+Game.Mods("kael").skillPower+Game.Mods("kael").ultPower+Game.Mods("kael").healing+Game.Mods("kael").damageReduction>0,"relic effects apply"); }
 int counts=0; for(int k=0;k<300;k++){ var rr=Relics.Make(4,new System.Random(k)); if(rr.mods.Count==3) counts++; } Check(counts==300,"4-star relics roll 3 effects");
 int r5=0,r4=0; var rg=new System.Random(3); for(int k=0;k<2000;k++){ int q=DungeonSys.RelicRarity(9,rg); if(q==5) r5++; if(q==4) r4++; }
-Check(r5>400 && r4>900,"floor-9 odds about 28% 5-star / 55% 4-star ("+r5/20+"% / "+r4/20+"%)");
-Check(DungeonSys.RelicRarity(5,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && DungeonSys.RelicRarity(0,rg)==0,"floors 1-5 give 3-star, full clear gives 5-star, none gives nothing");
+Check(r5>700 && r5<900 && r4>900 && r4<1100,"floor-9 odds about 40% 5-star / 50% 4-star ("+r5/20+"% / "+r4/20+"%)");
+Check(DungeonSys.RelicRarity(2,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && DungeonSys.RelicRarity(0,rg)==0,"floors 1-2 give 3-star, full clear gives 5-star, none gives nothing");
 // login
 S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S.fangCrystals==f0+db.loginFangs[0],"login day 1 gives Fang Crystals"); Check(Login.Check()==0,"login only once a day");
 // migration
