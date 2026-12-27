@@ -2601,7 +2601,7 @@
    "hero": "elden",
    "trait": "Drain",
    "traitChance": 0.5,
-   "traitPower": 0.35,
+   "traitPower": 0.2,
    "desc": "A teacher chained to a star calendar in another country. Between blows, he begs you to stop him."
   },
   {
@@ -2637,8 +2637,8 @@
    "tier": 12,
    "hero": "aurelian",
    "trait": "Harden",
-   "traitChance": 0.45,
-   "traitPower": 0.2,
+   "traitChance": 0.35,
+   "traitPower": 0.12,
    "desc": "A drowned prince guarding a harbour that isn't his. He bows before he strikes, and apologises after."
   },
   {
@@ -2673,8 +2673,8 @@
    "boss": true,
    "tier": 12,
    "trait": "Harden",
-   "traitChance": 0.5,
-   "traitPower": 0.25,
+   "traitChance": 0.4,
+   "traitPower": 0.14,
    "desc": "The ruins' oldest guardian, a shard set in its chest like a heart. It isn't a summoned hero. It's stone that won't stop.",
    "art": "ev_golem"
   },
@@ -2864,8 +2864,8 @@
    "tier": 16,
    "hero": "bartholomew",
    "trait": "Harden",
-   "traitChance": 0.5,
-   "traitPower": 0.2,
+   "traitChance": 0.4,
+   "traitPower": 0.12,
    "desc": "The white warrior, called back by Aldent's stones and bound again. He leads the first day's column."
   },
   {
@@ -2897,7 +2897,7 @@
    "hero": "aurelian",
    "trait": "Drain",
    "traitChance": 0.45,
-   "traitPower": 0.3,
+   "traitPower": 0.2,
    "desc": "The lion with the coral crown, bound again, at the bow of Aldent's first boat."
   },
   {
@@ -2998,6 +2998,8 @@
    "chapter": 0,
    "level": 1,
    "boss": false,
+   "power": 0.75,
+   "attack": 1.735,
    "waves": [
     {
      "enemies": [
@@ -3023,7 +3025,8 @@
    "boss": false,
    "intro": "stage_1-2",
    "outro": "stage_1-2_after",
-   "power": 0.75,
+   "power": 1.0,
+   "attack": 1.314,
    "waves": [
     {
      "enemies": [
@@ -3043,7 +3046,7 @@
    "id": "1-3",
    "name": "The Arrowhead",
    "chapter": 0,
-   "level": 3,
+   "level": 2,
    "boss": false,
    "intro": "stage_1-3",
    "outro": "",
@@ -3054,11 +3057,12 @@
    "id": "1-4",
    "name": "Herbs for the Clinic",
    "chapter": 0,
-   "level": 3,
+   "level": 2,
    "boss": false,
    "intro": "stage_1-4",
    "outro": "",
-   "power": 0.8,
+   "power": 1.7,
+   "attack": 1.533,
    "waves": [
     {
      "enemies": [
@@ -3078,11 +3082,12 @@
    "id": "1-5",
    "name": "Among the Herb Plots",
    "chapter": 0,
-   "level": 4,
+   "level": 3,
    "boss": false,
    "intro": "stage_1-5",
    "outro": "",
-   "power": 0.8,
+   "power": 1.7,
+   "attack": 1.283,
    "waves": [
     {
      "enemies": [
@@ -3103,11 +3108,12 @@
    "id": "1-6",
    "name": "Lanu's Patch",
    "chapter": 0,
-   "level": 4,
+   "level": 3,
    "boss": false,
    "intro": "stage_1-6",
    "outro": "stage_1-6_after",
-   "power": 0.85,
+   "power": 1.53,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -3128,11 +3134,12 @@
    "id": "1-7",
    "name": "The Empty Schoolroom",
    "chapter": 0,
-   "level": 5,
+   "level": 3,
    "boss": false,
    "intro": "stage_1-7",
    "outro": "",
-   "power": 0.85,
+   "power": 1.43,
+   "attack": 1.139,
    "waves": [
     {
      "enemies": [
@@ -3153,11 +3160,12 @@
    "id": "1-8",
    "name": "The Schoolyard",
    "chapter": 0,
-   "level": 5,
+   "level": 3,
    "boss": false,
    "intro": "stage_1-8",
    "outro": "",
-   "power": 0.85,
+   "power": 1.39,
+   "attack": 1.074,
    "waves": [
     {
      "enemies": [
@@ -3178,11 +3186,12 @@
    "id": "1-9",
    "name": "Cuica's Dance",
    "chapter": 0,
-   "level": 6,
+   "level": 4,
    "boss": false,
    "intro": "stage_1-9",
    "outro": "",
-   "power": 0.85,
+   "power": 1.0,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -3204,11 +3213,12 @@
    "id": "1-10",
    "name": "The Dawn Flour Porters",
    "chapter": 0,
-   "level": 6,
+   "level": 4,
    "boss": false,
    "intro": "stage_1-10",
    "outro": "",
-   "power": 0.9,
+   "power": 1.12,
+   "attack": 1.302,
    "waves": [
     {
      "enemies": [
@@ -3229,11 +3239,12 @@
    "id": "1-11",
    "name": "The Road In",
    "chapter": 0,
-   "level": 7,
+   "level": 4,
    "boss": false,
    "intro": "stage_1-11",
    "outro": "",
-   "power": 0.9,
+   "power": 1.0,
+   "attack": 1.264,
    "waves": [
     {
      "enemies": [
@@ -3254,11 +3265,12 @@
    "id": "1-12",
    "name": "Breno's Mask",
    "chapter": 0,
-   "level": 7,
+   "level": 4,
    "boss": false,
    "intro": "stage_1-12",
    "outro": "stage_1-12_after",
-   "power": 0.9,
+   "power": 1.0,
+   "attack": 1.027,
    "waves": [
     {
      "enemies": [
@@ -3279,11 +3291,12 @@
    "id": "1-13",
    "name": "Ore for the Forge",
    "chapter": 0,
-   "level": 8,
+   "level": 5,
    "boss": false,
    "intro": "stage_1-13",
    "outro": "",
-   "power": 0.9,
+   "power": 1.0,
+   "attack": 0.899,
    "waves": [
     {
      "enemies": [
@@ -3304,11 +3317,12 @@
    "id": "1-14",
    "name": "The Rough Quarter",
    "chapter": 0,
-   "level": 8,
+   "level": 5,
    "boss": false,
    "intro": "stage_1-14",
    "outro": "",
-   "power": 0.9,
+   "power": 1.0,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
@@ -3329,11 +3343,12 @@
    "id": "1-15",
    "name": "Mapach's Orders",
    "chapter": 0,
-   "level": 9,
+   "level": 5,
    "boss": false,
    "intro": "stage_1-15",
    "outro": "stage_1-15_after",
-   "power": 0.95,
+   "power": 0.85,
+   "attack": 0.709,
    "waves": [
     {
      "enemies": [
@@ -3355,7 +3370,7 @@
    "id": "1-16",
    "name": "The Runner",
    "chapter": 0,
-   "level": 9,
+   "level": 5,
    "boss": false,
    "intro": "stage_1-16",
    "outro": "",
@@ -3366,7 +3381,7 @@
    "id": "2-1",
    "name": "Leaving at Dawn",
    "chapter": 1,
-   "level": 9,
+   "level": 5,
    "boss": false,
    "intro": "stage_2-1",
    "outro": "",
@@ -3378,12 +3393,13 @@
    "id": "2-2",
    "name": "The Far Shore",
    "chapter": 1,
-   "level": 9,
+   "level": 5,
    "boss": false,
    "intro": "stage_2-2",
    "outro": "stage_2-2_after",
-   "power": 0.95,
    "place": "road",
+   "power": 1.0,
+   "attack": 1.603,
    "waves": [
     {
      "enemies": [
@@ -3404,12 +3420,13 @@
    "id": "2-3",
    "name": "The Shore Path",
    "chapter": 1,
-   "level": 10,
+   "level": 6,
    "boss": false,
    "intro": "stage_2-3",
    "outro": "",
-   "power": 0.95,
    "place": "road",
+   "power": 1.3,
+   "attack": 1.424,
    "waves": [
     {
      "enemies": [
@@ -3430,12 +3447,13 @@
    "id": "2-4",
    "name": "Into the Trees",
    "chapter": 1,
-   "level": 10,
+   "level": 6,
    "boss": false,
    "intro": "stage_2-4",
    "outro": "",
-   "power": 0.95,
    "place": "road",
+   "power": 1.48,
+   "attack": 1.123,
    "waves": [
     {
      "enemies": [
@@ -3456,12 +3474,13 @@
    "id": "2-5",
    "name": "Hildergrant's Cart",
    "chapter": 1,
-   "level": 10,
+   "level": 6,
    "boss": false,
    "intro": "stage_2-5",
    "outro": "stage_2-5_after",
-   "power": 1.0,
    "place": "road",
+   "power": 1.36,
+   "attack": 1.342,
    "waves": [
     {
      "enemies": [
@@ -3482,12 +3501,13 @@
    "id": "2-6",
    "name": "Mud and Mosslings",
    "chapter": 1,
-   "level": 11,
+   "level": 6,
    "boss": false,
    "intro": "stage_2-6",
    "outro": "",
-   "power": 1.0,
    "place": "road",
+   "power": 1.29,
+   "attack": 1.106,
    "waves": [
     {
      "enemies": [
@@ -3509,12 +3529,13 @@
    "id": "2-7",
    "name": "The Farm Fields",
    "chapter": 1,
-   "level": 11,
+   "level": 6,
    "boss": false,
    "intro": "stage_2-7",
    "outro": "",
-   "power": 1.0,
    "place": "road",
+   "power": 1.18,
+   "attack": 1.058,
    "waves": [
     {
      "enemies": [
@@ -3535,12 +3556,13 @@
    "id": "2-8",
    "name": "Empty Fields",
    "chapter": 1,
-   "level": 12,
+   "level": 7,
    "boss": false,
    "intro": "stage_2-8",
    "outro": "",
-   "power": 1.0,
    "place": "road",
+   "power": 1.14,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
@@ -3561,12 +3583,13 @@
    "id": "2-9",
    "name": "The Jungle's Edge",
    "chapter": 1,
-   "level": 12,
+   "level": 7,
    "boss": false,
    "intro": "stage_2-9",
    "outro": "",
-   "power": 1.0,
    "place": "road",
+   "power": 1.24,
+   "attack": 0.798,
    "waves": [
     {
      "enemies": [
@@ -3587,12 +3610,13 @@
    "id": "2-10",
    "name": "Raider Tracks",
    "chapter": 1,
-   "level": 13,
+   "level": 8,
    "boss": false,
    "intro": "stage_2-10",
    "outro": "",
-   "power": 1.0,
    "place": "road",
+   "power": 1.0,
+   "attack": 0.678,
    "waves": [
     {
      "enemies": [
@@ -3613,12 +3637,13 @@
    "id": "2-11",
    "name": "Smoke on the Jungle Road",
    "chapter": 1,
-   "level": 13,
+   "level": 8,
    "boss": false,
    "intro": "stage_2-11",
    "outro": "stage_2-11_after",
-   "power": 1.05,
    "place": "",
+   "power": 0.9,
+   "attack": 0.648,
    "waves": [
     {
      "enemies": [
@@ -3640,12 +3665,13 @@
    "id": "2-12",
    "name": "The Village Burns",
    "chapter": 1,
-   "level": 14,
+   "level": 8,
    "boss": false,
    "intro": "stage_2-12",
    "outro": "",
-   "power": 1.05,
    "place": "",
+   "power": 0.8,
+   "attack": 0.763,
    "waves": [
     {
      "enemies": [
@@ -3667,7 +3693,7 @@
    "id": "2-13",
    "name": "The Chief",
    "chapter": 1,
-   "level": 14,
+   "level": 8,
    "boss": false,
    "intro": "stage_2-13",
    "outro": "",
@@ -3679,7 +3705,7 @@
    "id": "2-14",
    "name": "The White Warrior",
    "chapter": 1,
-   "level": 14,
+   "level": 8,
    "boss": false,
    "intro": "stage_2-14",
    "outro": "",
@@ -3691,12 +3717,13 @@
    "id": "2-15",
    "name": "Day Two, Rain Coming In",
    "chapter": 1,
-   "level": 15,
+   "level": 9,
    "boss": false,
    "intro": "stage_2-15",
    "outro": "",
-   "power": 1.05,
    "place": "",
+   "power": 0.82,
+   "attack": 0.593,
    "waves": [
     {
      "enemies": [
@@ -3718,12 +3745,13 @@
    "id": "2-16",
    "name": "The Hills of Tetzcatlan",
    "chapter": 1,
-   "level": 16,
+   "level": 9,
    "boss": false,
    "intro": "stage_2-16",
    "outro": "stage_2-16_after",
-   "power": 1.1,
    "place": "",
+   "power": 0.4,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
@@ -3752,7 +3780,7 @@
    "id": "3-1",
    "name": "Under the Prince's Banner",
    "chapter": 2,
-   "level": 16,
+   "level": 9,
    "boss": false,
    "intro": "stage_3-1",
    "outro": "",
@@ -3764,7 +3792,7 @@
    "id": "3-2",
    "name": "The Cold Hall",
    "chapter": 2,
-   "level": 16,
+   "level": 9,
    "boss": false,
    "intro": "stage_3-2",
    "outro": "",
@@ -3776,7 +3804,7 @@
    "id": "3-3",
    "name": "The Corridor",
    "chapter": 2,
-   "level": 16,
+   "level": 9,
    "boss": false,
    "intro": "stage_3-3",
    "outro": "",
@@ -3788,7 +3816,7 @@
    "id": "3-4",
    "name": "Tzayul's Warning",
    "chapter": 2,
-   "level": 16,
+   "level": 9,
    "boss": false,
    "intro": "stage_3-4",
    "outro": "",
@@ -3800,12 +3828,13 @@
    "id": "3-5",
    "name": "The Herald's Passages",
    "chapter": 2,
-   "level": 17,
+   "level": 10,
    "boss": false,
    "intro": "stage_3-5",
    "outro": "",
-   "power": 1.05,
    "place": "",
+   "power": 1.0,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -3826,12 +3855,13 @@
    "id": "3-6",
    "name": "The Lower Stair",
    "chapter": 2,
-   "level": 17,
+   "level": 10,
    "boss": false,
    "intro": "stage_3-6",
    "outro": "",
-   "power": 1.05,
    "place": "",
+   "power": 1.0,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -3852,12 +3882,13 @@
    "id": "3-7",
    "name": "The Temple Guards",
    "chapter": 2,
-   "level": 18,
+   "level": 10,
    "boss": false,
    "intro": "stage_3-7",
    "outro": "",
-   "power": 1.05,
    "place": "",
+   "power": 1.0,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
@@ -3878,12 +3909,13 @@
    "id": "3-8",
    "name": "Boss: Bartholomew",
    "chapter": 2,
-   "level": 19,
+   "level": 11,
    "boss": true,
    "intro": "stage_3-8",
    "outro": "stage_3-8_after",
-   "power": 1.1,
    "place": "",
+   "power": 1.14,
+   "attack": 1.106,
    "waves": [
     {
      "enemies": [
@@ -3902,12 +3934,13 @@
    "id": "3-9",
    "name": "The Drums",
    "chapter": 2,
-   "level": 19,
+   "level": 11,
    "boss": false,
    "intro": "stage_3-9",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.709,
    "waves": [
     {
      "enemies": [
@@ -3928,12 +3961,13 @@
    "id": "3-10",
    "name": "The Lake Gate at Dawn",
    "chapter": 2,
-   "level": 20,
+   "level": 11,
    "boss": false,
    "intro": "stage_3-10",
    "outro": "stage_3-10_after",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
@@ -3954,12 +3988,13 @@
    "id": "3-11",
    "name": "Cacamatl's Pursuit",
    "chapter": 2,
-   "level": 20,
+   "level": 11,
    "boss": false,
    "intro": "stage_3-11",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 1.012,
    "waves": [
     {
      "enemies": [
@@ -3980,12 +4015,13 @@
    "id": "3-12",
    "name": "The Road Home, Dusk",
    "chapter": 2,
-   "level": 21,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-12",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.602,
    "waves": [
     {
      "enemies": [
@@ -4006,12 +4042,13 @@
    "id": "3-13",
    "name": "No Time to Rest",
    "chapter": 2,
-   "level": 21,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-13",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 0.79,
+   "attack": 0.798,
    "waves": [
     {
      "enemies": [
@@ -4032,12 +4069,13 @@
    "id": "3-14",
    "name": "The Causeway in Sight",
    "chapter": 2,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-14",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.77,
+   "attack": 0.81,
    "waves": [
     {
      "enemies": [
@@ -4058,7 +4096,7 @@
    "id": "3-15",
    "name": "Homecoming",
    "chapter": 2,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-15",
    "outro": "",
@@ -4070,7 +4108,7 @@
    "id": "3-16",
    "name": "The Envoy",
    "chapter": 2,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-16",
    "outro": "",
@@ -4082,7 +4120,7 @@
    "id": "3-17",
    "name": "Setting Out",
    "chapter": 2,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_3-17",
    "outro": "",
@@ -4094,12 +4132,13 @@
    "id": "4-1",
    "name": "The Road South",
    "chapter": 3,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_4-1",
    "outro": "",
-   "power": 1.1,
    "place": "road",
+   "power": 1.15,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -4120,12 +4159,13 @@
    "id": "4-2",
    "name": "The Salt Road",
    "chapter": 3,
-   "level": 22,
+   "level": 12,
    "boss": false,
    "intro": "stage_4-2",
    "outro": "",
-   "power": 1.1,
    "place": "road",
+   "power": 1.26,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
@@ -4146,12 +4186,13 @@
    "id": "4-3",
    "name": "The Southern Hills",
    "chapter": 3,
-   "level": 23,
+   "level": 13,
    "boss": false,
    "intro": "stage_4-3",
    "outro": "",
-   "power": 1.1,
    "place": "road",
+   "power": 1.21,
+   "attack": 0.81,
    "waves": [
     {
      "enemies": [
@@ -4172,7 +4213,7 @@
    "id": "4-4",
    "name": "Xico in the Maize",
    "chapter": 3,
-   "level": 23,
+   "level": 13,
    "boss": false,
    "intro": "stage_4-4",
    "outro": "",
@@ -4184,12 +4225,13 @@
    "id": "4-5",
    "name": "Between the Rows",
    "chapter": 3,
-   "level": 23,
+   "level": 13,
    "boss": false,
    "intro": "stage_4-5",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.798,
    "waves": [
     {
      "enemies": [
@@ -4210,7 +4252,7 @@
    "id": "4-6",
    "name": "The Ballgame",
    "chapter": 3,
-   "level": 24,
+   "level": 14,
    "boss": false,
    "intro": "stage_4-6",
    "outro": "",
@@ -4222,12 +4264,13 @@
    "id": "4-7",
    "name": "Shadow on the Wall",
    "chapter": 3,
-   "level": 24,
+   "level": 14,
    "boss": false,
    "intro": "stage_4-7",
    "outro": "stage_4-7_after",
-   "power": 1.1,
    "place": "",
+   "power": 1.82,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -4240,7 +4283,7 @@
    "id": "4-8",
    "name": "Xico's Secret",
    "chapter": 3,
-   "level": 24,
+   "level": 14,
    "boss": false,
    "intro": "stage_4-8",
    "outro": "",
@@ -4252,12 +4295,13 @@
    "id": "4-9",
    "name": "Shadow in the Granary",
    "chapter": 3,
-   "level": 25,
+   "level": 14,
    "boss": false,
    "intro": "stage_4-9",
    "outro": "stage_4-9_after",
-   "power": 1.1,
    "place": "",
+   "power": 0.86,
+   "attack": 0.997,
    "waves": [
     {
      "enemies": [
@@ -4278,12 +4322,13 @@
    "id": "4-10",
    "name": "The Tight Bend",
    "chapter": 3,
-   "level": 25,
+   "level": 14,
    "boss": false,
    "intro": "stage_4-10",
    "outro": "stage_4-10_after",
-   "power": 1.1,
    "place": "",
+   "power": 1.15,
+   "attack": 0.834,
    "waves": [
     {
      "enemies": [
@@ -4304,12 +4349,13 @@
    "id": "4-11",
    "name": "Deeper",
    "chapter": 3,
-   "level": 26,
+   "level": 15,
    "boss": false,
    "intro": "stage_4-11",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.27,
+   "attack": 1.012,
    "waves": [
     {
      "enemies": [
@@ -4330,12 +4376,13 @@
    "id": "4-12",
    "name": "Well Done",
    "chapter": 3,
-   "level": 26,
+   "level": 15,
    "boss": false,
    "intro": "stage_4-12",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
@@ -4356,12 +4403,13 @@
    "id": "4-13",
    "name": "The Dark Stretch",
    "chapter": 3,
-   "level": 27,
+   "level": 15,
    "boss": false,
    "intro": "stage_4-13",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.36,
+   "attack": 0.752,
    "waves": [
     {
      "enemies": [
@@ -4382,12 +4430,13 @@
    "id": "4-14",
    "name": "The Lantern",
    "chapter": 3,
-   "level": 27,
+   "level": 15,
    "boss": false,
    "intro": "stage_4-14",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.84,
+   "attack": 0.899,
    "waves": [
     {
      "enemies": [
@@ -4408,12 +4457,13 @@
    "id": "4-15",
    "name": "Under the Feast Hall",
    "chapter": 3,
-   "level": 28,
+   "level": 16,
    "boss": false,
    "intro": "stage_4-15",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.81,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
@@ -4434,12 +4484,13 @@
    "id": "4-16",
    "name": "Boss: Durgan at the feast",
    "chapter": 3,
-   "level": 28,
+   "level": 16,
    "boss": true,
    "intro": "stage_4-16",
    "outro": "stage_4-16_after",
-   "power": 1.2,
    "place": "",
+   "power": 1.22,
+   "attack": 1.074,
    "waves": [
     {
      "enemies": [
@@ -4458,12 +4509,13 @@
    "id": "4-17",
    "name": "Boss: Vesper",
    "chapter": 3,
-   "level": 29,
+   "level": 16,
    "boss": true,
    "intro": "stage_4-17",
    "outro": "stage_4-17_after",
-   "power": 1.2,
    "place": "",
+   "power": 0.93,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
@@ -4481,12 +4533,13 @@
    "id": "4-18",
    "name": "Back Through the Tunnel",
    "chapter": 3,
-   "level": 29,
+   "level": 16,
    "boss": false,
    "intro": "stage_4-18",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.84,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
@@ -4507,12 +4560,13 @@
    "id": "4-19",
    "name": "Boss: Xico",
    "chapter": 3,
-   "level": 30,
+   "level": 17,
    "boss": true,
    "intro": "stage_4-19",
    "outro": "stage_4-19_after",
-   "power": 1.2,
    "place": "",
+   "power": 1.94,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
@@ -4525,12 +4579,13 @@
    "id": "4-20",
    "name": "Through the Maize",
    "chapter": 3,
-   "level": 30,
+   "level": 17,
    "boss": false,
    "intro": "stage_4-20",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.91,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
@@ -4551,12 +4606,13 @@
    "id": "4-21",
    "name": "Boss: Mateo on the bridge",
    "chapter": 3,
-   "level": 31,
+   "level": 17,
    "boss": true,
    "intro": "stage_4-21",
    "outro": "stage_4-21_after",
-   "power": 1.25,
    "place": "",
+   "power": 1.43,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -4569,7 +4625,7 @@
    "id": "4-22",
    "name": "Second Homecoming",
    "chapter": 3,
-   "level": 31,
+   "level": 17,
    "boss": false,
    "intro": "stage_4-22",
    "outro": "",
@@ -4581,7 +4637,7 @@
    "id": "5-1",
    "name": "Elden's Desk",
    "chapter": 4,
-   "level": 32,
+   "level": 18,
    "boss": false,
    "intro": "stage_5-1",
    "outro": "",
@@ -4593,7 +4649,7 @@
    "id": "5-2",
    "name": "Ari at the Oar",
    "chapter": 4,
-   "level": 32,
+   "level": 18,
    "boss": false,
    "intro": "stage_5-2",
    "outro": "",
@@ -4605,12 +4661,13 @@
    "id": "5-3",
    "name": "Down the Coast",
    "chapter": 4,
-   "level": 32,
+   "level": 18,
    "boss": false,
    "intro": "stage_5-3",
    "outro": "",
-   "power": 1.1,
    "place": "sea",
+   "power": 0.87,
+   "attack": 1.283,
    "waves": [
     {
      "enemies": [
@@ -4631,12 +4688,13 @@
    "id": "5-4",
    "name": "Jungle Cliffs",
    "chapter": 4,
-   "level": 33,
+   "level": 18,
    "boss": false,
    "intro": "stage_5-4",
    "outro": "stage_5-4_after",
-   "power": 1.1,
    "place": "sea",
+   "power": 1.29,
+   "attack": 1.058,
    "waves": [
     {
      "enemies": [
@@ -4657,12 +4715,13 @@
    "id": "5-5",
    "name": "The River Mouth",
    "chapter": 4,
-   "level": 33,
+   "level": 18,
    "boss": false,
    "intro": "stage_5-5",
    "outro": "",
-   "power": 1.1,
    "place": "sea",
+   "power": 1.0,
+   "attack": 1.191,
    "waves": [
     {
      "enemies": [
@@ -4682,12 +4741,13 @@
    "id": "5-6",
    "name": "Up the River",
    "chapter": 4,
-   "level": 34,
+   "level": 19,
    "boss": false,
    "intro": "stage_5-6",
    "outro": "",
-   "power": 1.1,
    "place": "",
+   "power": 1.0,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
@@ -4708,12 +4768,13 @@
    "id": "5-7",
    "name": "Under the Canopy",
    "chapter": 4,
-   "level": 34,
+   "level": 19,
    "boss": false,
    "intro": "stage_5-7",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 1.0,
+   "attack": 0.678,
    "waves": [
     {
      "enemies": [
@@ -4734,12 +4795,13 @@
    "id": "5-8",
    "name": "The Docks of Lakamtun",
    "chapter": 4,
-   "level": 35,
+   "level": 20,
    "boss": false,
    "intro": "stage_5-8",
    "outro": "stage_5-8_after",
-   "power": 1.15,
    "place": "",
+   "power": 0.71,
+   "attack": 0.822,
    "waves": [
     {
      "enemies": [
@@ -4760,7 +4822,7 @@
    "id": "5-9",
    "name": "The Owl in the Sky-House",
    "chapter": 4,
-   "level": 35,
+   "level": 20,
    "boss": false,
    "intro": "stage_5-9",
    "outro": "",
@@ -4772,7 +4834,7 @@
    "id": "5-10",
    "name": "King K'inich",
    "chapter": 4,
-   "level": 36,
+   "level": 20,
    "boss": false,
    "intro": "stage_5-10",
    "outro": "",
@@ -4784,7 +4846,7 @@
    "id": "5-11",
    "name": "Gonzalo",
    "chapter": 4,
-   "level": 36,
+   "level": 20,
    "boss": false,
    "intro": "stage_5-11",
    "outro": "",
@@ -4796,7 +4858,7 @@
    "id": "5-12",
    "name": "Neli's Teacher",
    "chapter": 4,
-   "level": 37,
+   "level": 21,
    "boss": false,
    "intro": "stage_5-12",
    "outro": "",
@@ -4808,12 +4870,13 @@
    "id": "5-13",
    "name": "Into the Tombs",
    "chapter": 4,
-   "level": 37,
+   "level": 21,
    "boss": false,
    "intro": "stage_5-13",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.74,
+   "attack": 0.602,
    "waves": [
     {
      "enemies": [
@@ -4833,12 +4896,13 @@
    "id": "5-14",
    "name": "The Painted Halls",
    "chapter": 4,
-   "level": 38,
+   "level": 21,
    "boss": false,
    "intro": "stage_5-14",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.66,
+   "attack": 0.559,
    "waves": [
     {
      "enemies": [
@@ -4859,12 +4923,13 @@
    "id": "5-15",
    "name": "The Upper Tombs",
    "chapter": 4,
-   "level": 38,
+   "level": 21,
    "boss": false,
    "intro": "stage_5-15",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.6,
+   "attack": 0.496,
    "waves": [
     {
      "enemies": [
@@ -4884,12 +4949,13 @@
    "id": "5-16",
    "name": "Boss: Elden on the observatory roof",
    "chapter": 4,
-   "level": 39,
+   "level": 22,
    "boss": true,
    "intro": "stage_5-16",
    "outro": "stage_5-16_after",
-   "power": 1.25,
    "place": "",
+   "power": 1.15,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -4902,7 +4968,7 @@
    "id": "5-17",
    "name": "Friendship Between Nations",
    "chapter": 4,
-   "level": 39,
+   "level": 22,
    "boss": false,
    "intro": "stage_5-17",
    "outro": "",
@@ -4914,7 +4980,7 @@
    "id": "5-18",
    "name": "Home Again",
    "chapter": 4,
-   "level": 40,
+   "level": 22,
    "boss": false,
    "intro": "stage_5-18",
    "outro": "",
@@ -4926,7 +4992,7 @@
    "id": "6-1",
    "name": "The Steel Trail",
    "chapter": 5,
-   "level": 41,
+   "level": 23,
    "boss": false,
    "intro": "stage_6-1",
    "outro": "",
@@ -4938,12 +5004,13 @@
    "id": "6-2",
    "name": "The Shore Path South",
    "chapter": 5,
-   "level": 41,
+   "level": 23,
    "boss": false,
    "intro": "stage_6-2",
    "outro": "",
-   "power": 1.15,
    "place": "road",
+   "power": 0.89,
+   "attack": 0.668,
    "waves": [
     {
      "enemies": [
@@ -4964,12 +5031,13 @@
    "id": "6-3",
    "name": "The Salt Flats",
    "chapter": 5,
-   "level": 42,
+   "level": 23,
    "boss": false,
    "intro": "stage_6-3",
    "outro": "",
-   "power": 1.15,
    "place": "road",
+   "power": 1.0,
+   "attack": 0.885,
    "waves": [
     {
      "enemies": [
@@ -4990,12 +5058,13 @@
    "id": "6-4",
    "name": "The Fish Sheds",
    "chapter": 5,
-   "level": 42,
+   "level": 23,
    "boss": false,
    "intro": "stage_6-4",
    "outro": "stage_6-4_after",
-   "power": 1.15,
    "place": "",
+   "power": 0.88,
+   "attack": 0.834,
    "waves": [
     {
      "enemies": [
@@ -5016,12 +5085,13 @@
    "id": "6-5",
    "name": "The Beach Patrol",
    "chapter": 5,
-   "level": 43,
+   "level": 24,
    "boss": false,
    "intro": "stage_6-5",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 0.8,
+   "attack": 0.752,
    "waves": [
     {
      "enemies": [
@@ -5042,7 +5112,7 @@
    "id": "6-6",
    "name": "Kanek",
    "chapter": 5,
-   "level": 43,
+   "level": 24,
    "boss": false,
    "intro": "stage_6-6",
    "outro": "",
@@ -5054,12 +5124,13 @@
    "id": "6-7",
    "name": "Under the Nets",
    "chapter": 5,
-   "level": 44,
+   "level": 24,
    "boss": false,
    "intro": "stage_6-7",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 1.0,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
@@ -5080,12 +5151,13 @@
    "id": "6-8",
    "name": "The Water Gate",
    "chapter": 5,
-   "level": 44,
+   "level": 24,
    "boss": false,
    "intro": "stage_6-8",
    "outro": "stage_6-8_after",
-   "power": 1.15,
    "place": "",
+   "power": 0.84,
+   "attack": 0.872,
    "waves": [
     {
      "enemies": [
@@ -5106,12 +5178,13 @@
    "id": "6-9",
    "name": "The Flooded Storerooms",
    "chapter": 5,
-   "level": 45,
+   "level": 25,
    "boss": false,
    "intro": "stage_6-9",
    "outro": "",
-   "power": 1.15,
    "place": "",
+   "power": 1.0,
+   "attack": 0.668,
    "waves": [
     {
      "enemies": [
@@ -5132,7 +5205,7 @@
    "id": "6-10",
    "name": "Atlaco",
    "chapter": 5,
-   "level": 45,
+   "level": 25,
    "boss": false,
    "intro": "stage_6-10",
    "outro": "",
@@ -5144,12 +5217,13 @@
    "id": "6-11",
    "name": "Aurelian in the Corridor",
    "chapter": 5,
-   "level": 46,
+   "level": 26,
    "boss": false,
    "intro": "stage_6-11",
    "outro": "stage_6-11_after",
-   "power": 1.2,
    "place": "",
+   "power": 0.79,
+   "attack": 0.872,
    "waves": [
     {
      "enemies": [
@@ -5170,12 +5244,13 @@
    "id": "6-12",
    "name": "The Reef at Low Tide",
    "chapter": 5,
-   "level": 46,
+   "level": 26,
    "boss": false,
    "intro": "stage_6-12",
    "outro": "stage_6-12_after",
-   "power": 1.2,
    "place": "",
+   "power": 0.69,
+   "attack": 1.511,
    "waves": [
     {
      "enemies": [
@@ -5196,12 +5271,13 @@
    "id": "6-13",
    "name": "The Deep Channel",
    "chapter": 5,
-   "level": 47,
+   "level": 26,
    "boss": false,
    "intro": "stage_6-13",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.72,
+   "attack": 1.209,
    "waves": [
     {
      "enemies": [
@@ -5222,12 +5298,13 @@
    "id": "6-14",
    "name": "Boss: Aurelian",
    "chapter": 5,
-   "level": 47,
+   "level": 26,
    "boss": true,
    "intro": "stage_6-14",
    "outro": "stage_6-14_after",
-   "power": 1.25,
    "place": "",
+   "power": 0.54,
+   "attack": 1.042,
    "waves": [
     {
      "enemies": [
@@ -5246,12 +5323,13 @@
    "id": "6-15",
    "name": "The Rising",
    "chapter": 5,
-   "level": 48,
+   "level": 27,
    "boss": false,
    "intro": "stage_6-15",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.74,
+   "attack": 0.648,
    "waves": [
     {
      "enemies": [
@@ -5272,12 +5350,13 @@
    "id": "6-16",
    "name": "The Harbour Streets",
    "chapter": 5,
-   "level": 48,
+   "level": 27,
    "boss": false,
    "intro": "stage_6-16",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.66,
+   "attack": 0.611,
    "waves": [
     {
      "enemies": [
@@ -5299,12 +5378,13 @@
    "id": "6-17",
    "name": "Boss: Durgan on the palace steps",
    "chapter": 5,
-   "level": 49,
+   "level": 27,
    "boss": true,
    "intro": "stage_6-17",
    "outro": "stage_6-17_after",
-   "power": 1.3,
    "place": "",
+   "power": 1.42,
+   "attack": 0.872,
    "waves": [
     {
      "enemies": [
@@ -5317,7 +5397,7 @@
    "id": "6-18",
    "name": "Chalchapan Free",
    "chapter": 5,
-   "level": 49,
+   "level": 27,
    "boss": false,
    "intro": "stage_6-18",
    "outro": "",
@@ -5329,7 +5409,7 @@
    "id": "7-1",
    "name": "Atlaco's Legend",
    "chapter": 6,
-   "level": 50,
+   "level": 28,
    "boss": false,
    "intro": "stage_7-1",
    "outro": "",
@@ -5341,12 +5421,13 @@
    "id": "7-2",
    "name": "Into the Mangroves",
    "chapter": 6,
-   "level": 50,
+   "level": 28,
    "boss": false,
    "intro": "stage_7-2",
    "outro": "",
-   "power": 1.2,
    "place": "road",
+   "power": 1.0,
+   "attack": 0.81,
    "waves": [
     {
      "enemies": [
@@ -5367,12 +5448,13 @@
    "id": "7-3",
    "name": "Pizo in the Water",
    "chapter": 6,
-   "level": 51,
+   "level": 28,
    "boss": false,
    "intro": "stage_7-3",
    "outro": "",
-   "power": 1.2,
    "place": "road",
+   "power": 0.82,
+   "attack": 0.834,
    "waves": [
     {
      "enemies": [
@@ -5393,12 +5475,13 @@
    "id": "7-4",
    "name": "The Drowned Path",
    "chapter": 6,
-   "level": 51,
+   "level": 28,
    "boss": false,
    "intro": "stage_7-4",
    "outro": "",
-   "power": 1.2,
    "place": "road",
+   "power": 1.0,
+   "attack": 0.859,
    "waves": [
     {
      "enemies": [
@@ -5419,12 +5502,13 @@
    "id": "7-5",
    "name": "The Stone Heads",
    "chapter": 6,
-   "level": 52,
+   "level": 29,
    "boss": false,
    "intro": "stage_7-5",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.78,
+   "attack": 0.786,
    "waves": [
     {
      "enemies": [
@@ -5445,12 +5529,13 @@
    "id": "7-6",
    "name": "The Outer Courts",
    "chapter": 6,
-   "level": 52,
+   "level": 29,
    "boss": false,
    "intro": "stage_7-6",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.6,
+   "attack": 0.62,
    "waves": [
     {
      "enemies": [
@@ -5471,12 +5556,13 @@
    "id": "7-7",
    "name": "The Guardians Wake",
    "chapter": 6,
-   "level": 53,
+   "level": 29,
    "boss": false,
    "intro": "stage_7-7",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.5,
+   "attack": 0.859,
    "waves": [
     {
      "enemies": [
@@ -5496,7 +5582,7 @@
    "id": "7-8",
    "name": "The Mural Hall",
    "chapter": 6,
-   "level": 53,
+   "level": 29,
    "boss": false,
    "intro": "stage_7-8",
    "outro": "",
@@ -5508,12 +5594,13 @@
    "id": "7-9",
    "name": "Living Statues",
    "chapter": 6,
-   "level": 54,
+   "level": 30,
    "boss": false,
    "intro": "stage_7-9",
    "outro": "",
-   "power": 1.2,
    "place": "",
+   "power": 0.47,
+   "attack": 0.798,
    "waves": [
     {
      "enemies": [
@@ -5534,7 +5621,7 @@
    "id": "7-10",
    "name": "The Sealed Door",
    "chapter": 6,
-   "level": 54,
+   "level": 30,
    "boss": false,
    "intro": "stage_7-10",
    "outro": "",
@@ -5546,12 +5633,13 @@
    "id": "7-11",
    "name": "The Inner Sanctum",
    "chapter": 6,
-   "level": 55,
+   "level": 30,
    "boss": false,
    "intro": "stage_7-11",
    "outro": "",
-   "power": 1.25,
    "place": "",
+   "power": 0.48,
+   "attack": 0.859,
    "waves": [
     {
      "enemies": [
@@ -5572,12 +5660,13 @@
    "id": "7-12",
    "name": "Boss: the Jadeheart Golem",
    "chapter": 6,
-   "level": 55,
+   "level": 30,
    "boss": true,
    "intro": "stage_7-12",
    "outro": "stage_7-12_after",
-   "power": 1.3,
    "place": "",
+   "power": 0.63,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -5596,7 +5685,7 @@
    "id": "7-13",
    "name": "Stillness",
    "chapter": 6,
-   "level": 56,
+   "level": 31,
    "boss": false,
    "intro": "stage_7-13",
    "outro": "",
@@ -5608,12 +5697,13 @@
    "id": "7-14",
    "name": "Back Through the Swamp",
    "chapter": 6,
-   "level": 56,
+   "level": 31,
    "boss": false,
    "intro": "stage_7-14",
    "outro": "",
-   "power": 1.25,
    "place": "",
+   "power": 0.7,
+   "attack": 0.775,
    "waves": [
     {
      "enemies": [
@@ -5634,12 +5724,13 @@
    "id": "7-15",
    "name": "Boss: Mateo again",
    "chapter": 6,
-   "level": 57,
+   "level": 32,
    "boss": true,
    "intro": "stage_7-15",
    "outro": "stage_7-15_after",
-   "power": 1.3,
    "place": "",
+   "power": 1.27,
+   "attack": 0.926,
    "waves": [
     {
      "enemies": [
@@ -5652,7 +5743,7 @@
    "id": "7-16",
    "name": "Third Homecoming",
    "chapter": 6,
-   "level": 58,
+   "level": 32,
    "boss": false,
    "intro": "stage_7-16",
    "outro": "",
@@ -5664,7 +5755,7 @@
    "id": "7-17",
    "name": "By the Door",
    "chapter": 6,
-   "level": 58,
+   "level": 32,
    "boss": false,
    "intro": "stage_7-17",
    "outro": "",
@@ -5676,7 +5767,7 @@
    "id": "8-1",
    "name": "South by Sea",
    "chapter": 7,
-   "level": 59,
+   "level": 33,
    "boss": false,
    "intro": "stage_8-1",
    "outro": "",
@@ -5688,12 +5779,13 @@
    "id": "8-2",
    "name": "The Sailing Trek",
    "chapter": 7,
-   "level": 59,
+   "level": 33,
    "boss": false,
    "intro": "stage_8-2",
    "outro": "",
-   "power": 1.25,
    "place": "sea",
+   "power": 0.7,
+   "attack": 1.533,
    "waves": [
     {
      "enemies": [
@@ -5714,12 +5806,13 @@
    "id": "8-3",
    "name": "The Isthmus",
    "chapter": 7,
-   "level": 60,
+   "level": 33,
    "boss": false,
    "intro": "stage_8-3",
    "outro": "",
-   "power": 1.25,
    "place": "road",
+   "power": 1.0,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
@@ -5740,12 +5833,13 @@
    "id": "8-4",
    "name": "The Roadless Country",
    "chapter": 7,
-   "level": 60,
+   "level": 33,
    "boss": false,
    "intro": "stage_8-4",
    "outro": "",
-   "power": 1.25,
    "place": "road",
+   "power": 0.65,
+   "attack": 0.559,
    "waves": [
     {
      "enemies": [
@@ -5766,12 +5860,13 @@
    "id": "8-5",
    "name": "The Foothills",
    "chapter": 7,
-   "level": 61,
+   "level": 34,
    "boss": false,
    "intro": "stage_8-5",
    "outro": "",
-   "power": 1.25,
    "place": "road",
+   "power": 0.76,
+   "attack": 0.709,
    "waves": [
     {
      "enemies": [
@@ -5791,7 +5886,7 @@
    "id": "8-6",
    "name": "Wayra's Camp",
    "chapter": 7,
-   "level": 61,
+   "level": 34,
    "boss": false,
    "intro": "stage_8-6",
    "outro": "",
@@ -5803,12 +5898,13 @@
    "id": "8-7",
    "name": "Leoncio's Hounds",
    "chapter": 7,
-   "level": 62,
+   "level": 34,
    "boss": false,
    "intro": "stage_8-7",
    "outro": "",
-   "power": 1.25,
    "place": "",
+   "power": 0.53,
+   "attack": 0.567,
    "waves": [
     {
      "enemies": [
@@ -5829,7 +5925,7 @@
    "id": "8-8",
    "name": "Kusi",
    "chapter": 7,
-   "level": 62,
+   "level": 34,
    "boss": false,
    "intro": "stage_8-8",
    "outro": "",
@@ -5841,12 +5937,13 @@
    "id": "8-9",
    "name": "The Great Road",
    "chapter": 7,
-   "level": 63,
+   "level": 35,
    "boss": false,
    "intro": "stage_8-9",
    "outro": "",
-   "power": 1.25,
    "place": "",
+   "power": 0.58,
+   "attack": 0.391,
    "waves": [
     {
      "enemies": [
@@ -5867,12 +5964,13 @@
    "id": "8-10",
    "name": "The Rope Bridges",
    "chapter": 7,
-   "level": 63,
+   "level": 35,
    "boss": false,
    "intro": "stage_8-10",
    "outro": "",
-   "power": 1.25,
    "place": "",
+   "power": 1.22,
+   "attack": 1.074,
    "waves": [
     {
      "enemies": [
@@ -5892,12 +5990,13 @@
    "id": "8-11",
    "name": "The Way Stations",
    "chapter": 7,
-   "level": 64,
+   "level": 35,
    "boss": false,
    "intro": "stage_8-11",
    "outro": "",
-   "power": 1.3,
    "place": "",
+   "power": 0.56,
+   "attack": 0.593,
    "waves": [
     {
      "enemies": [
@@ -5918,12 +6017,13 @@
    "id": "8-12",
    "name": "Rumi's Capital",
    "chapter": 7,
-   "level": 64,
+   "level": 35,
    "boss": false,
    "intro": "stage_8-12",
    "outro": "stage_8-12_after",
-   "power": 1.3,
    "place": "",
+   "power": 0.5,
+   "attack": 0.698,
    "waves": [
     {
      "enemies": [
@@ -5944,12 +6044,13 @@
    "id": "8-13",
    "name": "The Palace Guards",
    "chapter": 7,
-   "level": 65,
+   "level": 36,
    "boss": false,
    "intro": "stage_8-13",
    "outro": "",
-   "power": 1.3,
    "place": "",
+   "power": 0.46,
+   "attack": 0.698,
    "waves": [
     {
      "enemies": [
@@ -5970,12 +6071,13 @@
    "id": "8-14",
    "name": "Boss: Caelum (freed)",
    "chapter": 7,
-   "level": 65,
+   "level": 36,
    "boss": true,
    "intro": "stage_8-14",
    "outro": "stage_8-14_after",
-   "power": 1.35,
    "place": "",
+   "power": 1.0,
+   "attack": 0.629,
    "waves": [
     {
      "enemies": [
@@ -5988,7 +6090,7 @@
    "id": "8-15",
    "name": "The Cord-Keeper",
    "chapter": 7,
-   "level": 66,
+   "level": 36,
    "boss": false,
    "intro": "stage_8-15",
    "outro": "",
@@ -6000,12 +6102,13 @@
    "id": "8-16",
    "name": "Two Armies",
    "chapter": 7,
-   "level": 66,
+   "level": 36,
    "boss": false,
    "intro": "stage_8-16",
    "outro": "",
-   "power": 1.35,
    "place": "",
+   "power": 0.51,
+   "attack": 0.576,
    "waves": [
     {
      "enemies": [
@@ -6026,7 +6129,7 @@
    "id": "8-17",
    "name": "The Bridge Between Armies",
    "chapter": 7,
-   "level": 67,
+   "level": 37,
    "boss": false,
    "intro": "stage_8-17",
    "outro": "",
@@ -6038,12 +6141,13 @@
    "id": "8-18",
    "name": "Boss: Leoncio",
    "chapter": 7,
-   "level": 67,
+   "level": 37,
    "boss": true,
    "intro": "stage_8-18",
    "outro": "stage_8-18_after",
-   "power": 1.4,
    "place": "",
+   "power": 0.6,
+   "attack": 0.709,
    "waves": [
     {
      "enemies": [
@@ -6062,7 +6166,7 @@
    "id": "8-19",
    "name": "Peace",
    "chapter": 7,
-   "level": 68,
+   "level": 38,
    "boss": false,
    "intro": "stage_8-19",
    "outro": "",
@@ -6074,12 +6178,13 @@
    "id": "9-1",
    "name": "The Cloud Forest",
    "chapter": 8,
-   "level": 69,
+   "level": 38,
    "boss": false,
    "intro": "stage_9-1",
    "outro": "",
-   "power": 1.35,
    "place": "road",
+   "power": 1.26,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -6100,12 +6205,13 @@
    "id": "9-2",
    "name": "Mist and Moss",
    "chapter": 8,
-   "level": 69,
+   "level": 38,
    "boss": false,
    "intro": "stage_9-2",
    "outro": "",
-   "power": 1.35,
    "place": "road",
+   "power": 0.54,
+   "attack": 0.38,
    "waves": [
     {
      "enemies": [
@@ -6126,12 +6232,13 @@
    "id": "9-3",
    "name": "The River's Head",
    "chapter": 8,
-   "level": 70,
+   "level": 39,
    "boss": false,
    "intro": "stage_9-3",
    "outro": "",
-   "power": 1.35,
    "place": "road",
+   "power": 0.88,
+   "attack": 0.719,
    "waves": [
     {
      "enemies": [
@@ -6152,12 +6259,13 @@
    "id": "9-4",
    "name": "Down the River",
    "chapter": 8,
-   "level": 70,
+   "level": 39,
    "boss": false,
    "intro": "stage_9-4",
    "outro": "",
-   "power": 1.35,
    "place": "road",
+   "power": 0.75,
+   "attack": 1.382,
    "waves": [
     {
      "enemies": [
@@ -6178,12 +6286,13 @@
    "id": "9-5",
    "name": "The Rapids",
    "chapter": 8,
-   "level": 71,
+   "level": 39,
    "boss": false,
    "intro": "stage_9-5",
    "outro": "",
-   "power": 1.4,
    "place": "road",
+   "power": 0.77,
+   "attack": 0.982,
    "waves": [
     {
      "enemies": [
@@ -6203,12 +6312,13 @@
    "id": "9-6",
    "name": "The Burned Village",
    "chapter": 8,
-   "level": 71,
+   "level": 39,
    "boss": false,
    "intro": "stage_9-6",
    "outro": "stage_9-6_after",
-   "power": 1.4,
    "place": "",
+   "power": 0.49,
+   "attack": 0.639,
    "waves": [
     {
      "enemies": [
@@ -6229,12 +6339,13 @@
    "id": "9-7",
    "name": "Carrasco's Men",
    "chapter": 8,
-   "level": 72,
+   "level": 40,
    "boss": false,
    "intro": "stage_9-7",
    "outro": "",
-   "power": 1.4,
    "place": "",
+   "power": 0.38,
+   "attack": 0.475,
    "waves": [
     {
      "enemies": [
@@ -6256,7 +6367,7 @@
    "id": "9-8",
    "name": "Mateo Turns",
    "chapter": 8,
-   "level": 72,
+   "level": 40,
    "boss": false,
    "intro": "stage_9-8",
    "outro": "",
@@ -6268,12 +6379,13 @@
    "id": "9-9",
    "name": "Warriors of the River",
    "chapter": 8,
-   "level": 73,
+   "level": 40,
    "boss": false,
    "intro": "stage_9-9",
    "outro": "stage_9-9_after",
-   "power": 1.45,
    "place": "",
+   "power": 0.46,
+   "attack": 0.511,
    "waves": [
     {
      "enemies": [
@@ -6294,7 +6406,7 @@
    "id": "9-10",
    "name": "Queen Jaci",
    "chapter": 8,
-   "level": 73,
+   "level": 40,
    "boss": false,
    "intro": "stage_9-10",
    "outro": "",
@@ -6306,12 +6418,13 @@
    "id": "9-11",
    "name": "The Deep Forest",
    "chapter": 8,
-   "level": 74,
+   "level": 41,
    "boss": false,
    "intro": "stage_9-11",
    "outro": "",
-   "power": 1.45,
    "place": "",
+   "power": 0.51,
+   "attack": 0.698,
    "waves": [
     {
      "enemies": [
@@ -6332,12 +6445,13 @@
    "id": "9-12",
    "name": "The Sacred Lagoon",
    "chapter": 8,
-   "level": 75,
+   "level": 41,
    "boss": false,
    "intro": "stage_9-12",
    "outro": "",
-   "power": 1.45,
    "place": "",
+   "power": 0.44,
+   "attack": 0.527,
    "waves": [
     {
      "enemies": [
@@ -6358,12 +6472,13 @@
    "id": "9-13",
    "name": "Boss: Captain Carrasco",
    "chapter": 8,
-   "level": 76,
+   "level": 42,
    "boss": true,
    "intro": "stage_9-13",
    "outro": "stage_9-13_after",
-   "power": 1.5,
    "place": "",
+   "power": 0.49,
+   "attack": 0.798,
    "waves": [
     {
      "enemies": [
@@ -6382,7 +6497,7 @@
    "id": "9-14",
    "name": "Ari Comes Upriver",
    "chapter": 8,
-   "level": 76,
+   "level": 42,
    "boss": false,
    "intro": "stage_9-14",
    "outro": "",
@@ -6394,12 +6509,13 @@
    "id": "9-15",
    "name": "The Long Sail Home",
    "chapter": 8,
-   "level": 77,
+   "level": 42,
    "boss": false,
    "intro": "stage_9-15",
    "outro": "",
-   "power": 1.5,
    "place": "sea",
+   "power": 0.65,
+   "attack": 0.81,
    "waves": [
     {
      "enemies": [
@@ -6420,7 +6536,7 @@
    "id": "9-16",
    "name": "Home Waters",
    "chapter": 8,
-   "level": 77,
+   "level": 42,
    "boss": false,
    "intro": "stage_9-16",
    "outro": "",
@@ -6432,7 +6548,7 @@
    "id": "10-1",
    "name": "Kanek's Confession",
    "chapter": 9,
-   "level": 78,
+   "level": 43,
    "boss": false,
    "intro": "stage_10-1",
    "outro": "",
@@ -6444,12 +6560,13 @@
    "id": "10-2",
    "name": "The Race Begins",
    "chapter": 9,
-   "level": 78,
+   "level": 43,
    "boss": false,
    "intro": "stage_10-2",
    "outro": "",
-   "power": 1.4,
    "place": "road",
+   "power": 0.88,
+   "attack": 0.559,
    "waves": [
     {
      "enemies": [
@@ -6469,12 +6586,13 @@
    "id": "10-3",
    "name": "The Highland Road",
    "chapter": 9,
-   "level": 79,
+   "level": 44,
    "boss": false,
    "intro": "stage_10-3",
    "outro": "",
-   "power": 1.45,
    "place": "road",
+   "power": 0.69,
+   "attack": 0.741,
    "waves": [
     {
      "enemies": [
@@ -6495,12 +6613,13 @@
    "id": "10-4",
    "name": "Smoke on the Horizon",
    "chapter": 9,
-   "level": 79,
+   "level": 44,
    "boss": false,
    "intro": "stage_10-4",
    "outro": "",
-   "power": 1.45,
    "place": "road",
+   "power": 0.69,
+   "attack": 0.428,
    "waves": [
     {
      "enemies": [
@@ -6521,7 +6640,7 @@
    "id": "10-5",
    "name": "Too Late",
    "chapter": 9,
-   "level": 80,
+   "level": 44,
    "boss": false,
    "intro": "stage_10-5",
    "outro": "",
@@ -6533,12 +6652,13 @@
    "id": "10-6",
    "name": "The Survivors",
    "chapter": 9,
-   "level": 80,
+   "level": 44,
    "boss": false,
    "intro": "stage_10-6",
    "outro": "stage_10-6_after",
-   "power": 1.5,
    "place": "",
+   "power": 0.5,
+   "attack": 0.567,
    "waves": [
     {
      "enemies": [
@@ -6559,12 +6679,13 @@
    "id": "10-7",
    "name": "The Great Plaza",
    "chapter": 9,
-   "level": 81,
+   "level": 45,
    "boss": false,
    "intro": "stage_10-7",
    "outro": "",
-   "power": 1.5,
    "place": "",
+   "power": 0.35,
+   "attack": 0.489,
    "waves": [
     {
      "enemies": [
@@ -6586,12 +6707,13 @@
    "id": "10-8",
    "name": "The Temple Courts",
    "chapter": 9,
-   "level": 81,
+   "level": 45,
    "boss": false,
    "intro": "stage_10-8",
    "outro": "",
-   "power": 1.5,
    "place": "",
+   "power": 0.45,
+   "attack": 0.576,
    "waves": [
     {
      "enemies": [
@@ -6612,12 +6734,13 @@
    "id": "10-9",
    "name": "The Pyramid's Foot",
    "chapter": 9,
-   "level": 82,
+   "level": 45,
    "boss": false,
    "intro": "stage_10-9",
    "outro": "",
-   "power": 1.55,
    "place": "",
+   "power": 0.55,
+   "attack": 0.527,
    "waves": [
     {
      "enemies": [
@@ -6638,12 +6761,13 @@
    "id": "10-10",
    "name": "The Pyramid Stair",
    "chapter": 9,
-   "level": 82,
+   "level": 45,
    "boss": false,
    "intro": "stage_10-10",
    "outro": "",
-   "power": 1.55,
    "place": "",
+   "power": 0.42,
+   "attack": 0.584,
    "waves": [
     {
      "enemies": [
@@ -6664,12 +6788,13 @@
    "id": "10-11",
    "name": "Boss: Durgan",
    "chapter": 9,
-   "level": 83,
+   "level": 46,
    "boss": true,
    "intro": "stage_10-11",
    "outro": "stage_10-11_after",
-   "power": 1.6,
    "place": "",
+   "power": 0.92,
+   "attack": 0.648,
    "waves": [
     {
      "enemies": [
@@ -6682,12 +6807,13 @@
    "id": "10-12",
    "name": "Boss: Aldent",
    "chapter": 9,
-   "level": 84,
+   "level": 46,
    "boss": true,
    "intro": "stage_10-12",
    "outro": "",
-   "power": 1.65,
    "place": "",
+   "power": 0.49,
+   "attack": 0.752,
    "waves": [
     {
      "enemies": [
@@ -6706,7 +6832,7 @@
    "id": "10-13",
    "name": "Beaten",
    "chapter": 9,
-   "level": 84,
+   "level": 46,
    "boss": false,
    "intro": "stage_10-13",
    "outro": "",
@@ -6718,12 +6844,13 @@
    "id": "10-14",
    "name": "The Long Road Home",
    "chapter": 9,
-   "level": 85,
+   "level": 47,
    "boss": false,
    "intro": "stage_10-14",
    "outro": "",
-   "power": 1.55,
    "place": "road",
+   "power": 0.61,
+   "attack": 0.468,
    "waves": [
     {
      "enemies": [
@@ -6744,12 +6871,13 @@
    "id": "10-15",
    "name": "Aldent's Army",
    "chapter": 9,
-   "level": 85,
+   "level": 47,
    "boss": false,
    "intro": "stage_10-15",
    "outro": "",
-   "power": 1.6,
    "place": "road",
+   "power": 0.42,
+   "attack": 0.602,
    "waves": [
     {
      "enemies": [
@@ -6770,7 +6898,7 @@
    "id": "10-16",
    "name": "The Lake in Sight",
    "chapter": 9,
-   "level": 86,
+   "level": 47,
    "boss": false,
    "intro": "stage_10-16",
    "outro": "",
@@ -6782,7 +6910,7 @@
    "id": "11-1",
    "name": "The Warning",
    "chapter": 10,
-   "level": 87,
+   "level": 48,
    "boss": false,
    "intro": "stage_11-1",
    "outro": "",
@@ -6794,12 +6922,13 @@
    "id": "11-2",
    "name": "Scouts on the South Causeway",
    "chapter": 10,
-   "level": 87,
+   "level": 48,
    "boss": false,
    "intro": "stage_11-2",
    "outro": "",
-   "power": 1.6,
    "place": "home",
+   "power": 0.46,
+   "attack": 0.542,
    "waves": [
     {
      "enemies": [
@@ -6820,7 +6949,7 @@
    "id": "11-3",
    "name": "The War Council",
    "chapter": 10,
-   "level": 88,
+   "level": 48,
    "boss": false,
    "intro": "stage_11-3",
    "outro": "",
@@ -6832,7 +6961,7 @@
    "id": "11-4",
    "name": "Kanek's Chart",
    "chapter": 10,
-   "level": 88,
+   "level": 48,
    "boss": false,
    "intro": "stage_11-4",
    "outro": "",
@@ -6844,12 +6973,13 @@
    "id": "11-5",
    "name": "The Timber Yard",
    "chapter": 10,
-   "level": 89,
+   "level": 49,
    "boss": false,
    "intro": "stage_11-5",
    "outro": "stage_11-5_after",
-   "power": 1.65,
    "place": "home",
+   "power": 0.54,
+   "attack": 0.62,
    "waves": [
     {
      "enemies": [
@@ -6870,12 +7000,13 @@
    "id": "11-6",
    "name": "Fire on the Water",
    "chapter": 10,
-   "level": 89,
+   "level": 49,
    "boss": false,
    "intro": "stage_11-6",
    "outro": "",
-   "power": 1.65,
    "place": "home",
+   "power": 0.51,
+   "attack": 0.534,
    "waves": [
     {
      "enemies": [
@@ -6896,7 +7027,7 @@
    "id": "11-7",
    "name": "Aldent's Answer",
    "chapter": 10,
-   "level": 90,
+   "level": 50,
    "boss": false,
    "intro": "stage_11-7",
    "outro": "",
@@ -6908,12 +7039,13 @@
    "id": "11-8",
    "name": "The North Causeway",
    "chapter": 10,
-   "level": 90,
+   "level": 50,
    "boss": false,
    "intro": "stage_11-8",
    "outro": "",
-   "power": 1.7,
    "place": "home",
+   "power": 0.34,
+   "attack": 0.504,
    "waves": [
     {
      "enemies": [
@@ -6935,12 +7067,13 @@
    "id": "11-9",
    "name": "Boss: Bartholomew",
    "chapter": 10,
-   "level": 91,
+   "level": 50,
    "boss": true,
    "intro": "stage_11-9",
    "outro": "stage_11-9_after",
-   "power": 1.75,
    "place": "home",
+   "power": 0.36,
+   "attack": 0.81,
    "waves": [
     {
      "enemies": [
@@ -6959,7 +7092,7 @@
    "id": "11-10",
    "name": "Night on the Walls",
    "chapter": 10,
-   "level": 91,
+   "level": 50,
    "boss": false,
    "intro": "stage_11-10",
    "outro": "",
@@ -6971,12 +7104,13 @@
    "id": "11-11",
    "name": "The West Causeway",
    "chapter": 10,
-   "level": 92,
+   "level": 51,
    "boss": false,
    "intro": "stage_11-11",
    "outro": "",
-   "power": 1.75,
    "place": "home",
+   "power": 0.41,
+   "attack": 0.602,
    "waves": [
     {
      "enemies": [
@@ -6997,12 +7131,13 @@
    "id": "11-12",
    "name": "Boss: Vesper",
    "chapter": 10,
-   "level": 92,
+   "level": 51,
    "boss": true,
    "intro": "stage_11-12",
    "outro": "stage_11-12_after",
-   "power": 1.8,
    "place": "home",
+   "power": 0.59,
+   "attack": 0.62,
    "waves": [
     {
      "enemies": [
@@ -7021,7 +7156,7 @@
    "id": "11-13",
    "name": "The Split",
    "chapter": 10,
-   "level": 93,
+   "level": 51,
    "boss": false,
    "intro": "stage_11-13",
    "outro": "",
@@ -7033,12 +7168,13 @@
    "id": "11-14",
    "name": "War Canoes",
    "chapter": 10,
-   "level": 93,
+   "level": 51,
    "boss": false,
    "intro": "stage_11-14",
    "outro": "",
-   "power": 1.8,
    "place": "home",
+   "power": 0.49,
+   "attack": 0.593,
    "waves": [
     {
      "enemies": [
@@ -7059,12 +7195,13 @@
    "id": "11-15",
    "name": "Boss: Aurelian on the lake",
    "chapter": 10,
-   "level": 94,
+   "level": 52,
    "boss": true,
    "intro": "stage_11-15",
    "outro": "stage_11-15_after",
-   "power": 1.85,
    "place": "home",
+   "power": 0.4,
+   "attack": 0.885,
    "waves": [
     {
      "enemies": [
@@ -7083,12 +7220,13 @@
    "id": "11-16",
    "name": "Boss: Caelum on the south causeway",
    "chapter": 10,
-   "level": 94,
+   "level": 52,
    "boss": true,
    "intro": "stage_11-16",
    "outro": "stage_11-16_after",
-   "power": 1.85,
    "place": "home",
+   "power": 0.55,
+   "attack": 0.611,
    "waves": [
     {
      "enemies": [
@@ -7108,12 +7246,13 @@
    "id": "11-17",
    "name": "The Aqueduct",
    "chapter": 10,
-   "level": 95,
+   "level": 52,
    "boss": false,
    "intro": "stage_11-17",
    "outro": "",
-   "power": 1.85,
    "place": "home",
+   "power": 0.38,
+   "attack": 0.559,
    "waves": [
     {
      "enemies": [
@@ -7135,7 +7274,7 @@
    "id": "11-18",
    "name": "Thirst",
    "chapter": 10,
-   "level": 95,
+   "level": 52,
    "boss": false,
    "intro": "stage_11-18",
    "outro": "",
@@ -7147,12 +7286,13 @@
    "id": "11-19",
    "name": "The Spring Run",
    "chapter": 10,
-   "level": 96,
+   "level": 53,
    "boss": false,
    "intro": "stage_11-19",
    "outro": "stage_11-19_after",
-   "power": 1.9,
    "place": "home",
+   "power": 0.41,
+   "attack": 0.602,
    "waves": [
     {
      "enemies": [
@@ -7173,12 +7313,13 @@
    "id": "11-20",
    "name": "The Breach",
    "chapter": 10,
-   "level": 96,
+   "level": 53,
    "boss": false,
    "intro": "stage_11-20",
    "outro": "",
-   "power": 1.9,
    "place": "home",
+   "power": 0.34,
+   "attack": 0.482,
    "waves": [
     {
      "enemies": [
@@ -7200,12 +7341,13 @@
    "id": "11-21",
    "name": "Boss: Elden in the temple district",
    "chapter": 10,
-   "level": 97,
+   "level": 53,
    "boss": true,
    "intro": "stage_11-21",
    "outro": "stage_11-21_after",
-   "power": 1.95,
    "place": "home",
+   "power": 0.5,
+   "attack": 0.847,
    "waves": [
     {
      "enemies": [
@@ -7224,12 +7366,13 @@
    "id": "11-22",
    "name": "The Hill Road",
    "chapter": 10,
-   "level": 97,
+   "level": 53,
    "boss": false,
    "intro": "stage_11-22",
    "outro": "",
-   "power": 1.95,
    "place": "home",
+   "power": 0.33,
+   "attack": 0.496,
    "waves": [
     {
      "enemies": [
@@ -7251,12 +7394,13 @@
    "id": "11-23",
    "name": "Boss: Durgan at the temple hill gates",
    "chapter": 10,
-   "level": 98,
+   "level": 54,
    "boss": true,
    "intro": "stage_11-23",
    "outro": "stage_11-23_after",
-   "power": 2.0,
    "place": "home",
+   "power": 0.16,
+   "attack": 0.075,
    "waves": [
     {
      "enemies": [
@@ -7270,7 +7414,7 @@
    "id": "11-24",
    "name": "The Last Night",
    "chapter": 10,
-   "level": 98,
+   "level": 54,
    "boss": false,
    "intro": "stage_11-24",
    "outro": "",
@@ -7282,12 +7426,13 @@
    "id": "11-25",
    "name": "The Temple Steps",
    "chapter": 10,
-   "level": 99,
+   "level": 54,
    "boss": false,
    "intro": "stage_11-25",
    "outro": "",
-   "power": 2.0,
    "place": "home",
+   "power": 0.34,
+   "attack": 0.482,
    "waves": [
     {
      "enemies": [
@@ -7309,12 +7454,13 @@
    "id": "11-26",
    "name": "Boss: Captain Carrasco",
    "chapter": 10,
-   "level": 99,
+   "level": 54,
    "boss": true,
    "intro": "stage_11-26",
    "outro": "stage_11-26_after",
-   "power": 2.05,
    "place": "home",
+   "power": 0.41,
+   "attack": 0.73,
    "waves": [
     {
      "enemies": [
@@ -7333,7 +7479,7 @@
    "id": "11-27",
    "name": "The Sunwheel",
    "chapter": 10,
-   "level": 100,
+   "level": 55,
    "boss": false,
    "intro": "stage_11-27",
    "outro": "",
@@ -7345,12 +7491,13 @@
    "id": "11-28",
    "name": "Boss: Aldent, one on one",
    "chapter": 10,
-   "level": 100,
+   "level": 55,
    "boss": true,
    "intro": "stage_11-28",
    "outro": "stage_11-28_after",
-   "power": 2.1,
    "place": "home",
+   "power": 0.04,
+   "attack": 0.13,
    "waves": [
     {
      "enemies": [
@@ -7364,7 +7511,7 @@
    "id": "11-29",
    "name": "The Burning City",
    "chapter": 10,
-   "level": 101,
+   "level": 56,
    "boss": false,
    "intro": "stage_11-29",
    "outro": "",
@@ -7376,7 +7523,7 @@
    "id": "11-30",
    "name": "The Exile",
    "chapter": 10,
-   "level": 101,
+   "level": 56,
    "boss": false,
    "intro": "stage_11-30",
    "outro": "",
@@ -7389,8 +7536,9 @@
    "name": "Trial",
    "chapter": -1,
    "level": 28,
-   "power": 1.28,
    "boss": false,
+   "power": 0.18,
+   "attack": 0.17,
    "waves": [
     {
      "enemies": [
@@ -35079,6 +35227,8 @@
      "kind": "Battle",
      "desc": "Mosslings have wandered in after the lantern light.",
      "level": 5,
+     "power": 1.88,
+     "attack": 1.467,
      "waves": [
       {
        "enemies": [
@@ -35105,6 +35255,8 @@
      "kind": "Battle",
      "desc": "Cinder Bats are snatching festival lanterns.",
      "level": 7,
+     "power": 1.92,
+     "attack": 1.156,
      "waves": [
       {
        "enemies": [
@@ -35131,6 +35283,8 @@
      "kind": "Battle",
      "desc": "Something big is rooting through the honey stalls.",
      "level": 9,
+     "power": 1.51,
+     "attack": 1.362,
      "waves": [
       {
        "enemies": [
@@ -35156,6 +35310,8 @@
      "kind": "Battle",
      "desc": "Keep the drummers safe until the music ends.",
      "level": 11,
+     "power": 1.0,
+     "attack": 1.227,
      "waves": [
       {
        "enemies": [
@@ -35191,6 +35347,8 @@
      "kind": "Battle",
      "desc": "Chase the shadow across the shrine rooftops.",
      "level": 13,
+     "power": 1.0,
+     "attack": 1.027,
      "waves": [
       {
        "enemies": [
@@ -35217,6 +35375,8 @@
      "kind": "Battle",
      "desc": "The road up the canopy is crawling with moths.",
      "level": 15,
+     "power": 0.87,
+     "attack": 0.798,
      "waves": [
       {
        "enemies": [
@@ -35243,6 +35403,8 @@
      "kind": "Battle",
      "desc": "A golem blocks the vine bridge.",
      "level": 17,
+     "power": 0.74,
+     "attack": 0.899,
      "waves": [
       {
        "enemies": [
@@ -35269,6 +35431,8 @@
      "kind": "Battle",
      "desc": "Direwolves have made a den in the hollow tree.",
      "level": 19,
+     "power": 0.88,
+     "attack": 0.496,
      "waves": [
       {
        "enemies": [
@@ -35304,6 +35468,8 @@
      "kind": "Battle",
      "desc": "The first temple steps. The guardians are awake.",
      "level": 21,
+     "power": 0.41,
+     "attack": 0.798,
      "waves": [
       {
        "enemies": [
@@ -35336,6 +35502,8 @@
      "kind": "Battle",
      "desc": "Storm clouds gather over the temple.",
      "level": 23,
+     "power": 0.79,
+     "attack": 0.698,
      "waves": [
       {
        "enemies": [
@@ -35361,6 +35529,8 @@
      "kind": "Battle",
      "desc": "Loose threads whip through the air.",
      "level": 25,
+     "power": 0.59,
+     "attack": 0.639,
      "waves": [
       {
        "enemies": [
@@ -35387,6 +35557,8 @@
      "kind": "Battle",
      "desc": "The last fight before the Trials.",
      "level": 27,
+     "power": 0.41,
+     "attack": 0.629,
      "waves": [
       {
        "enemies": [
@@ -35414,6 +35586,8 @@
      "kind": "Trial",
      "desc": "Strength. The Jadeheart Golem hardens its shell every few turns; burst it down.",
      "level": 36,
+     "power": 0.97,
+     "attack": 0.698,
      "waves": [
       {
        "enemies": [
@@ -35441,6 +35615,8 @@
      "kind": "Trial",
      "desc": "Speed. Quetzal strikes twice; keep shields and heals ready.",
      "level": 41,
+     "power": 0.73,
+     "attack": 0.482,
      "waves": [
       {
        "enemies": [
@@ -35467,6 +35643,8 @@
      "kind": "Trial",
      "desc": "Heart. Shadow Tezca grows stronger when hurt. Defend, then strike together.",
      "level": 47,
+     "power": 0.55,
+     "attack": 0.519,
      "waves": [
       {
        "enemies": [
@@ -39145,35 +39323,35 @@
   ],
   "floors": [
    {
-    "level": 22,
+    "level": 14,
     "tierMin": 1,
     "tierMax": 3,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 28,
+    "level": 18,
     "tierMin": 1,
     "tierMax": 4,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 34,
+    "level": 22,
     "tierMin": 2,
     "tierMax": 5,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 40,
+    "level": 27,
     "tierMin": 3,
     "tierMax": 5,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 47,
+    "level": 32,
     "tierMin": 3,
     "tierMax": 6,
     "waves": 2,
@@ -39181,28 +39359,28 @@
     "boss": "boss_elden"
    },
    {
-    "level": 55,
+    "level": 37,
     "tierMin": 4,
     "tierMax": 7,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 63,
+    "level": 42,
     "tierMin": 5,
     "tierMax": 7,
     "waves": 3,
     "enemies": 3
    },
    {
-    "level": 72,
+    "level": 47,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
     "enemies": 4
    },
    {
-    "level": 77,
+    "level": 51,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -39210,7 +39388,7 @@
     "boss": "boss_durgan"
    },
    {
-    "level": 88,
+    "level": 57,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,

@@ -40,9 +40,9 @@ MonoBehaviour:
   hexDefenseDown: 0.3
   pouncePower: 1.7
   pounceTeamEnergy: 15
-  guardShield: 0.15
-  healPercent: 0.15
-  healAtkRatio: 0.75
+  guardShield: 0.1
+  healPercent: 0.09
+  healAtkRatio: 0.45
   rallyAtkUp: 0.35
   rallyEnergy: 15
   venomPower: 1.7
@@ -78,9 +78,10 @@ MonoBehaviour:
   frenzyHits: 5
   frenzyPower: 1.15
   eclipsePower: 2
-  sanctuaryHeal: 0.25
-  sanctuaryShield: 0.1
-  bulwarkShield: 0.15
+  sanctuaryHeal: 0.16
+  sanctuaryShield: 0.06
+  bulwarkShield: 0.1
+  anthemHeal: 0.06
   plaguePower: 1.6
   stormPower: 1.45
   stasisPower: 2.2
@@ -147,25 +148,25 @@ MonoBehaviour:
   growthPerLevel: 0.07
   awakeningBonus: 0.015
   bondBonus: 0.03
-  maxLevel: 40
-  xpBase: 80
-  xpPerLevel: 40
+  maxLevel: 100
+  actOneMaxLevel: 60
+  xpBase: 200
+  xpPerLevel: 150
   resonance2: 0.08
   resonance3: 0.15
-  enemyHpBase: 340
-  enemyHpPerLevel: 110
-  enemyAtkBase: 80
-  enemyAtkPerLevel: 26
-  enemyDefBase: 36
-  enemyDefPerLevel: 6
+  enemyHp: 1000
+  enemyAtk: 600
+  enemyDef: 42
+  enemyHpGear: 0.02
+  enemyAtkGear: 0.006
   bossSpecialEvery: 3
   bossSpecialPower: 0.85
   heroBossCutIn: 1
   enemyFocusWeakest: 0.6
   firstClearGems: 300
   repeatGems: 40
-  goldBase: 300
-  goldPerLevel: 80
+  goldBase: 30
+  goldPerLevel: 14
   xpRewardBase: 60
   xpRewardPerLevel: 30
   bondPerBattle: 25

@@ -1,16 +1,16 @@
 {
- "note": "What a free player's everyday team has at each chapter. PROVISIONAL (26 Dec 2026): step 2 of the balance plan works this out from the game's real rewards. asc is the share of the whole Ascension climb (0 to 1); weapon: 0 none, 2 a generic 4-star; relic: its stars.",
+ "note": "What a free player's everyday team has at each chapter (27 Dec 2026). From economy.py and the beans a playthrough pays (about 50,000, so moves stay low): two to three weeks of casual play. Safe on purpose: 3- and 4-stars only, though a casual player owns about four 5-stars after a week. asc is the share of the whole Ascension climb (0 to 1); weapon: 0 none, 2 a generic 4-star; relic: its stars.",
  "chapters": [
   {"ch": 1, "asc": 0, "weapon": 0, "weaponAsc": 0, "relic": 0, "moves": 1},
-  {"ch": 2, "asc": 0, "weapon": 2, "weaponAsc": 0, "relic": 0, "moves": 2},
-  {"ch": 3, "asc": 0.1, "weapon": 2, "weaponAsc": 1, "relic": 0, "moves": 3},
-  {"ch": 4, "asc": 0.2, "weapon": 2, "weaponAsc": 1, "relic": 3, "moves": 4},
-  {"ch": 5, "asc": 0.25, "weapon": 2, "weaponAsc": 1, "relic": 3, "moves": 5},
-  {"ch": 6, "asc": 0.35, "weapon": 2, "weaponAsc": 1, "relic": 4, "moves": 6},
-  {"ch": 7, "asc": 0.4, "weapon": 2, "weaponAsc": 1, "relic": 4, "moves": 7},
-  {"ch": 8, "asc": 0.5, "weapon": 2, "weaponAsc": 5, "relic": 4, "moves": 8},
-  {"ch": 9, "asc": 0.6, "weapon": 2, "weaponAsc": 5, "relic": 5, "moves": 9},
-  {"ch": 10, "asc": 0.7, "weapon": 2, "weaponAsc": 5, "relic": 5, "moves": 10},
-  {"ch": 11, "asc": 0.75, "weapon": 2, "weaponAsc": 5, "relic": 5, "moves": 10}
+  {"ch": 2, "asc": 0, "weapon": 2, "weaponAsc": 0, "relic": 0, "moves": 1},
+  {"ch": 3, "asc": 0.03, "weapon": 2, "weaponAsc": 0, "relic": 0, "moves": 2},
+  {"ch": 4, "asc": 0.06, "weapon": 2, "weaponAsc": 1, "relic": 3, "moves": 2},
+  {"ch": 5, "asc": 0.09, "weapon": 2, "weaponAsc": 1, "relic": 3, "moves": 3},
+  {"ch": 6, "asc": 0.12, "weapon": 2, "weaponAsc": 1, "relic": 3, "moves": 3},
+  {"ch": 7, "asc": 0.15, "weapon": 2, "weaponAsc": 2, "relic": 3, "moves": 4},
+  {"ch": 8, "asc": 0.18, "weapon": 2, "weaponAsc": 2, "relic": 4, "moves": 4},
+  {"ch": 9, "asc": 0.22, "weapon": 2, "weaponAsc": 2, "relic": 4, "moves": 5},
+  {"ch": 10, "asc": 0.26, "weapon": 2, "weaponAsc": 3, "relic": 4, "moves": 5},
+  {"ch": 11, "asc": 0.3, "weapon": 2, "weaponAsc": 3, "relic": 4, "moves": 6}
  ]
 }

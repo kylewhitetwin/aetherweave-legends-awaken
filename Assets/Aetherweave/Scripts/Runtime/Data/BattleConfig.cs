@@ -78,9 +78,9 @@ namespace Aetherweave
         [Range(0, 1)] public float hexDefenseDown = 0.3f;
         public float pouncePower = 1.7f;
         public float pounceTeamEnergy = 15f;
-        [Range(0, 1)] public float guardShield = 0.15f;
-        [Range(0, 1)] public float healPercent = 0.15f;
-        public float healAtkRatio = 0.75f;
+        [Range(0, 1)] public float guardShield = 0.1f;
+        [Range(0, 1)] public float healPercent = 0.09f;
+        public float healAtkRatio = 0.45f;
         [Tooltip("Regrowth past full HP becomes a shield too, like a Healer's other overhealing (off: it is lost).")]
         public bool regrowOverheal = false;
         [Tooltip("Auto battle: a Regrowth ultimate waits until an ally is under this share of HP.")]
@@ -175,7 +175,7 @@ namespace Aetherweave
         [Tooltip("Suave: extra crit rate.")]
         public float subSuaveCrit = 0.04f;
         [Tooltip("Gracious: after his action, heals the most injured ally for this share of their max HP.")]
-        public float subGraciousHeal = 0.03f;
+        public float subGraciousHeal = 0.02f;
         [Tooltip("Honorable: less damage taken.")]
         public float subHonorableGuard = 0.05f;
         [Tooltip("Roguish: extra skill and ultimate power.")]
@@ -212,9 +212,11 @@ namespace Aetherweave
         public int frenzyHits = 5;
         public float frenzyPower = 1.15f;
         public float eclipsePower = 2f;
-        [Range(0, 1)] public float sanctuaryHeal = 0.25f;
-        [Range(0, 1)] public float sanctuaryShield = 0.1f;
-        [Range(0, 1)] public float bulwarkShield = 0.15f;
+        [Range(0, 1)] public float sanctuaryHeal = 0.16f;
+        [Range(0, 1)] public float sanctuaryShield = 0.06f;
+        [Range(0, 1)] public float bulwarkShield = 0.1f;
+        [Tooltip("The heal in an Anthem (Festival of Lights heals twice this).")]
+        [Range(0, 1)] public float anthemHeal = 0.06f;
         public float plaguePower = 1.6f;
         public float stormPower = 1.45f;
         public float stasisPower = 2.2f;
@@ -281,23 +283,42 @@ namespace Aetherweave
             return pct / 100f;
         }
         public float bondBonus = 0.03f;
-        public int maxLevel = 40;
-        public int xpBase = 80;
-        public int xpPerLevel = 40;
+        [Tooltip("The highest hero level, once Act 2 has started (Kyle, 26 Dec 2026).")]
+        public int maxLevel = 100;
+        [Tooltip("The highest hero level in Act 1. Its last stage is level 55.")]
+        public int actOneMaxLevel = 60;
+        [Tooltip("EXP for the next level: xpBase + xpPerLevel x level. The story's first clears alone keep five heroes beside the stage level.")]
+        public int xpBase = 200;
+        public int xpPerLevel = 150;
         public float resonance2 = 0.08f;
         public float resonance3 = 0.15f;
 
+        [Header("Recovery dials (for experiments: leave them at 1, because the skill descriptions don't read them)")]
+        [Tooltip("Scales all healing heroes receive (heals, Regrowth, ultimates).")]
+        [Range(0, 2)] public float heroHealing = 1f;
+        [Tooltip("Scales all healing enemies receive (Drain, a healer boss's special).")]
+        [Range(0, 2)] public float enemyHealing = 1f;
+        [Tooltip("Scales every shield heroes gain (Guardians, overheal, Sanctuary).")]
+        [Range(0, 2)] public float heroShields = 1f;
+        [Tooltip("Scales every shield enemies gain (Harden, a guardian boss's special).")]
+        [Range(0, 2)] public float enemyShields = 1f;
+
         [Header("Enemies")]
-        public float enemyHpBase = 340f;
-        public float enemyHpPerLevel = 110f;
-        public float enemyAtkBase = 80f;
-        public float enemyAtkPerLevel = 26f;
-        public float enemyDefBase = 36f;
-        public float enemyDefPerLevel = 6f;
+        [Tooltip("Enemy stats at level 1, before the enemy's own multipliers. They grow by level as fast as heroes do (growthPerLevel), plus the gear growth below, so a fight takes as long in Chapter XI as in Chapter I (Kyle's balance plan, 26 Dec 2026).")]
+        public float enemyHp = 1000f;
+        public float enemyAtk = 600f;
+        public float enemyDef = 42f;
+        [Tooltip("Extra enemy HP and ATK a level, for the gear, moves and Ascension players collect on the way.")]
+        public float enemyHpGear = 0.02f;
+        public float enemyAtkGear = 0.006f;
         public int bossSpecialEvery = 3;
         public float bossSpecialPower = 0.85f;
+        [Tooltip("A Sanctuary hero boss's special heals itself for this share of its max HP...")]
+        [Range(0, 1)] public float bossSanctuaryHeal = 0.06f;
+        [Tooltip("...and shields itself for this share.")]
+        [Range(0, 1)] public float bossSanctuaryShield = 0.06f;
         [Tooltip("A Bulwark hero boss's special shields itself for this share of its max HP.")]
-        [Range(0, 1)] public float bossBulwarkShield = 0.12f;
+        [Range(0, 1)] public float bossBulwarkShield = 0.08f;
         [Tooltip("Hero bosses play their ultimate cut-in when they use their special.")]
         public bool heroBossCutIn = true;
         [Range(0, 1)] public float enemyFocusWeakest = 0.6f;
@@ -343,7 +364,7 @@ namespace Aetherweave
         [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]
         public int repeatGemsDailyCap = 10;
         public int goldBase = 30;   // ÷10 with cacao beans
-        public int goldPerLevel = 8;
+        public int goldPerLevel = 14;   // was 8 when the campaign ran to level 100; at 1-55 the playthrough pays the same
         public int xpRewardBase = 60;
         public int xpRewardPerLevel = 30;
         [Tooltip("A campaign stage's first clear gives this many times the usual hero EXP, so story progress keeps heroes near the stage level.")]
@@ -406,6 +427,14 @@ namespace Aetherweave
         public int missionWins = 3;
         [Tooltip("Stamina to spend for the daily mission.")]
         public int missionStamina = 60;
+
+        /// <summary>How far level growth has carried a stat by this level (1 at level 1).</summary>
+        public float Growth(int level) { return 1f + (Mathf.Max(1, level) - 1) * growthPerLevel; }
+        public float EnemyHp(int level) { return enemyHp * Growth(level) * (1f + enemyHpGear * (Mathf.Max(1, level) - 1)); }
+        public float EnemyAtk(int level) { return enemyAtk * Growth(level) * (1f + enemyAtkGear * (Mathf.Max(1, level) - 1)); }
+        public float EnemyDef(int level) { return enemyDef * Growth(level); }
+        /// <summary>What DEF is measured against in a fight of this level: the same armour blocks the same share all game.</summary>
+        public float DefenseK(int level) { return defenseConstant * Growth(level); }
 
         public int XpNeed(int level) { return xpBase + level * xpPerLevel; }
 
@@ -577,7 +606,7 @@ namespace Aetherweave
                 case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
                 case UltimateType.Storm: return "All enemies take " + (u.hits > 1 ? u.hits + " hits of " + Pct(p) + " ATK each" : Pct(p) + " ATK") + ", with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
                 case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;
-                case UltimateType.Anthem: return "Party ATK +" + Pct(p) + " and DEF +" + Pct(anthemDefUp) + " for " + (buffTurns + 1) + " turns, +" + anthemEnergy + " energy for allies, and a 10% heal." + cost;
+                case UltimateType.Anthem: return "Party ATK +" + Pct(p) + " and DEF +" + Pct(anthemDefUp) + " for " + (buffTurns + 1) + " turns, +" + anthemEnergy + " energy for allies, and a " + Pct(anthemHeal) + " heal." + cost;
                 case UltimateType.Gambit: return "Reads the fight: a big party heal and shields when the team is hurt, a poisoning sweep against crowds, or a crushing paralyzing blow against a lone foe." + cost;
                 case UltimateType.Flourish: return flourishHits + " flashing strikes on one enemy for " + Pct(p) + " ATK each. Every strike crits." + cost;
             }

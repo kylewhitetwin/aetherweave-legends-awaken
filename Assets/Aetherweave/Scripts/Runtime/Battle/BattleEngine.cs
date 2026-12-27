@@ -293,7 +293,7 @@ namespace Aetherweave
             {
                 var r = u.regrowth[i];
                 r.turns--;
-                float amount = u.maxHp * r.share * (1f + (r.source != null ? r.source.healing : 0f));
+                float amount = u.maxHp * r.share * (1f + (r.source != null ? r.source.healing : 0f)) * (u.isHero ? cfg.heroHealing : cfg.enemyHealing);
                 if (u.Burning) amount *= 1f - cfg.burnHealCut;
                 int n = Mathf.RoundToInt(amount);
                 float over = u.hp + n - u.maxHp;
@@ -455,17 +455,17 @@ namespace Aetherweave
             queue.Clear();
             var w = stage.waves[wave];
             int lv = stage.level;
-            float pw = stage.enemyPower > 0 ? stage.enemyPower : 1f;
+            float pw = stage.enemyPower > 0 ? stage.enemyPower : 1f, pa = (stage.enemyAttack > 0 ? stage.enemyAttack : 1f) * TestMode.FightRisk(stage);
             for (int i = 0; i < w.enemies.Count; i++)
             {
                 var e = w.enemies[i];
                 if (e == null) continue;
-                float hp = e.hpMultiplier * (cfg.enemyHpBase + lv * cfg.enemyHpPerLevel) * pw;
+                float hp = e.hpMultiplier * cfg.EnemyHp(lv) * pw;
                 enemies.Add(new BattleUnit
                 {
                     uid = uidCounter++, isHero = false, enemy = e, name = e.displayName, element = e.element,
-                    maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * (cfg.enemyAtkBase + lv * cfg.enemyAtkPerLevel) * pw),
-                    def = (cfg.enemyDefBase + lv * cfg.enemyDefPerLevel) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss, backRow = e.backRow
+                    maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * cfg.EnemyAtk(lv) * pa),
+                    def = cfg.EnemyDef(lv) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss, backRow = e.backRow
                 });
             }
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
@@ -756,8 +756,8 @@ namespace Aetherweave
             if (hurt != null)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Trick: Patch Up" });
-                Heal(u, hurt, hurt.maxHp * 0.28f * p / cfg.trickPower + u.atk * 0.8f, ev, fx);
-                foreach (var a in Allies(u)) if (a != hurt) Heal(u, a, a.maxHp * 0.06f, ev, fx);
+                Heal(u, hurt, hurt.maxHp * 0.17f * p / cfg.trickPower + u.atk * 0.5f, ev, fx);
+                foreach (var a in Allies(u)) if (a != hurt) Heal(u, a, a.maxHp * 0.04f, ev, fx);
                 return;
             }
             BattleUnit low = null;
@@ -916,7 +916,7 @@ namespace Aetherweave
             if (mode == 0)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Second Wind" });
-                foreach (var a in al) { Heal(u, a, a.maxHp * 0.28f * p, ev, ul.effect); AddShield(u, a, a.maxHp * 0.1f * p, ev, ul.effect); }
+                foreach (var a in al) { Heal(u, a, a.maxHp * 0.17f * p, ev, ul.effect); AddShield(u, a, a.maxHp * 0.06f * p, ev, ul.effect); }
                 if (ul.healModeCleanse) CleanseWard(u, true, false, ev);
             }
             else if (mode == 1)
@@ -1055,7 +1055,7 @@ namespace Aetherweave
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
-            float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f);
+            float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f);
             d *= 1f - t.damageReduction;
             if (t.defending) d *= 1f - cfg.defendDamageReduction;
             pv.targets.Add(t);
@@ -1072,7 +1072,7 @@ namespace Aetherweave
             if (u.Burning)
             {
                 u.burnTurns--;
-                int bd = Mathf.Max(1, Mathf.RoundToInt(u.burnDmg * u.burnStacks * cfg.defenseConstant / (cfg.defenseConstant + u.Stat(StatKind.DEF))));
+                int bd = Mathf.Max(1, Mathf.RoundToInt(u.burnDmg * u.burnStacks * DefK / (DefK + u.Stat(StatKind.DEF))));
                 u.hp = Mathf.Max(0, u.hp - bd);
                 if (u.burner != null) u.burner.damageDealt += bd;
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Burn" });
@@ -1089,7 +1089,7 @@ namespace Aetherweave
             if (u.poisonTurns > 0)
             {
                 u.poisonTurns--;
-                int dmg = Mathf.Max(1, Mathf.RoundToInt(u.poison * cfg.defenseConstant / (cfg.defenseConstant + u.Stat(StatKind.DEF))));
+                int dmg = Mathf.Max(1, Mathf.RoundToInt(u.poison * DefK / (DefK + u.Stat(StatKind.DEF))));
                 u.hp = Mathf.Max(0, u.hp - dmg);
                 if (u.poisoner != null) u.poisoner.damageDealt += dmg;
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Poison" });
@@ -1243,8 +1243,8 @@ namespace Aetherweave
                     foreach (var h in hs) { Hit(u, h, p * 0.8f, ev, fx); if (!h.dead) AddBuff(h, StatKind.DEF, -cfg.hexDefenseDown, ev); }
                     break;
                 case UltimateType.Sanctuary:
-                    Heal(u, u, u.maxHp * 0.12f, ev, fx);
-                    AddShield(u, u, u.maxHp * 0.1f, ev, fx);
+                    Heal(u, u, u.maxHp * cfg.bossSanctuaryHeal, ev, fx);
+                    AddShield(u, u, u.maxHp * cfg.bossSanctuaryShield, ev, fx);
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     foreach (var h in hs) Hit(u, h, p * 0.5f, ev, fx);
                     break;
@@ -1372,7 +1372,7 @@ namespace Aetherweave
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
             bool crit = MsForceCrit(a, ev) || forceCrit || rng.NextDouble() < cfg.critChance + a.critRate + MsCritBonus(a);
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
-            float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
+            float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
@@ -1446,7 +1446,7 @@ namespace Aetherweave
             if (t.dead) return;
             if (t.Burning) amount *= 1f - cfg.burnHealCut;   // burning: healing (Drain too) is cut
             if (src != null && src.healFocus == t) amount *= 1.5f;   // Elden's Second Reading
-            amount *= MsHealMul(src, t);
+            amount *= MsHealMul(src, t) * (t.isHero ? cfg.heroHealing : cfg.enemyHealing);
             int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
             float over = t.hp + n - t.maxHp;
@@ -1465,7 +1465,7 @@ namespace Aetherweave
 
         void AddShield(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
-            int n = Mathf.RoundToInt(amount);
+            int n = Mathf.RoundToInt(amount * (t.isHero ? cfg.heroShields : cfg.enemyShields));
             if (cfg.shieldCap > 0) n = Mathf.Max(0, Mathf.Min(n, Mathf.RoundToInt(t.maxHp * cfg.shieldCap - t.shield)));
             t.shield += n;
             ev.Add(new BattleEvent { type = BattleEventType.Shield, source = src, target = t, amount = n, effect = fx, element = src.element });
@@ -1477,6 +1477,9 @@ namespace Aetherweave
             t.buffs.Add(new StatusEffect { stat = k, value = v, turns = turns > 0 ? turns : cfg.buffTurns, stamp = stamp });
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }
+
+        /// <summary>What DEF is measured against in this fight.</summary>
+        float DefK { get { return cfg.DefenseK(stage != null ? stage.level : 1); } }
 
         void GainEnergy(BattleUnit u, float n) { if (u.isHero) u.energy = Mathf.Min(u.ultCost, u.energy + n); }
 

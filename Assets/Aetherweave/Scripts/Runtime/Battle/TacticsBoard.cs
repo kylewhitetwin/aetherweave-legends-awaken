@@ -453,7 +453,7 @@ namespace Aetherweave
         /// <summary>Expected damage (no crit, no spread) of a on d, with a standing at (ax, ay).</summary>
         public int Damage(TUnit a, TUnit d, TAction act, int ax, int ay)
         {
-            float k = cfg.defenseConstant;
+            float k = cfg.DefenseK(stage != null ? stage.level : 1);
             float dmg = a.u.Stat(StatKind.ATK) * Power(a, act) * k / (k + d.u.Stat(StatKind.DEF)) * ElementMul(a, d);
             dmg *= 1f + SupportStep * Supports(a, ax, ay);
             dmg *= 1f - SupportStep * Supports(d, d.x, d.y);

@@ -309,7 +309,7 @@ namespace Aetherweave
                     list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : StageRules.GuestLevel(stage), fill = -1f });
                     continue;
                 }
-                bool cap = h.level >= cfg.maxLevel;
+                bool cap = h.level >= Game.LevelCap;
                 list.Add(new ResultsUI.Hero
                 {
                     c = hu.hero, costume = h.costume, level = h.level, max = cap,

@@ -63,7 +63,7 @@ namespace Aetherweave
 
             var entries = Entries();
             float pw = phone ? 760 : 620, row = phone ? 104 : 84, head = phone ? 84 : 68, foot = phone ? 44 : 36;
-            float ph = head + row * (entries.Length + 1) + foot;
+            float ph = head + row * (entries.Length + 1 + (TestMode.On ? 1 : 0)) + foot;
             var bg = UI.Image(root, new Color(0.11f, 0.08f, 0.05f, 0.97f), UI.Rounded, "BetaPanel");
             UI.Trim(bg, UI.Gold);
             var prt = bg.rectTransform;
@@ -95,6 +95,14 @@ namespace Aetherweave
                 slide.CloseNow();
                 GameRoot.I.SetLayoutBeta(on);   // rebuilds the frame and this screen
             });
+            // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
+            if (TestMode.On)
+            {
+                Text risk;
+                Row(prt, ref y, row, pw, "Risky normal fights", "Off: about 99% wins at the right level. On: about 90%, enemies hit harder.", phone, out risk, true);
+                risk.text = TestMode.Risky ? "On" : "Off";
+                risk.transform.parent.GetComponent<Button>().onClick.AddListener(() => { AudioManager.I.Sfx("click"); TestMode.Risky = !TestMode.Risky; risk.text = TestMode.Risky ? "On" : "Off"; });
+            }
             foreach (var e in entries)
             {
                 Text dummy;

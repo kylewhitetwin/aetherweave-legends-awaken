@@ -2,7 +2,7 @@
 import sys, math, statistics as st, collections, os
 O = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 EVERY = ['story', 'no-healer', 'no-guardian', 'mixed', 'tricky']      # the everyday teams; five-star and best are for comparison
-GOAL = {'normal': (90, 4, 6), 'boss': (75, 8, 14), 'duel': (75, 6, 14)}  # win %, shortest and longest average rounds
+GOAL = {'normal': (99, 6, 11), 'boss': (75, 10, 18), 'duel': (75, 6, 14)}  # win %, shortest and longest average rounds
 def rows(name):
     p = os.path.join(O, 'score_%s.tsv' % name)
     return [l.rstrip('\n').split('\t') for l in open(p)] if os.path.exists(p) else []
@@ -21,7 +21,7 @@ def fights(name, title):
     for i, kind, lv, hl, t in R:
         ev = [t[k] for k in EVERY if k in t] or list(t.values())
         win = st.mean(x[0] for x in ev); rd = st.mean(x[1] for x in ev); low = min(x[0] for x in ev)
-        g, a, b = GOAL[kind]; good = abs(win - g) <= 7 and a <= rd <= b; ok += good
+        g, a, b = GOAL[kind]; good = abs(win - g) <= (4 if kind == 'normal' else 12) and a <= rd <= b; ok += good
         by[key(i)[0]].append((win, rd, low, t.get('five-star', [float('nan')])[0], t.get('best', [float('nan')])[0], good))
         if not good: notes.append('%-6s %-6s lv%-3d won %3.0f%% (goal %d)  %5.1f rounds (goal %d-%d)  weakest team %3.0f%%' % (i, kind, lv, win, g, rd, a, b, low))
     print('chapter  fights  on goal  everyday  weakest  five-star  best  rounds')

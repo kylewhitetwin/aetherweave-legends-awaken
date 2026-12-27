@@ -61,6 +61,22 @@ namespace Aetherweave
             }
         }
 
+        // ---------- Kyle's experiment (27 Dec): normal fights at 99% or 90% wins ----------
+
+        const string RiskKey = "aw.test.risky";
+        /// <summary>How much harder normal enemies hit in the risky version (about 90% wins at the right level instead of 99%).</summary>
+        public const float RiskyAttack = 1.25f;
+
+        /// <summary>Beta menu switch, test mode only: normal campaign fights are the risky version.</summary>
+        public static bool Risky { get { return On && PlayerPrefs.GetInt(RiskKey, 0) == 1; } set { PlayerPrefs.SetInt(RiskKey, value ? 1 : 0); PlayerPrefs.Save(); } }
+
+        /// <summary>The ATK multiplier the experiment gives a fight: only normal campaign fights, never bosses.</summary>
+        public static float FightRisk(StageData st)
+        {
+            if (st == null || !st.InCampaign || !Risky || st.HasBoss || Game.DB == null || !Game.DB.stages.Contains(st)) return 1f;   // event and Depths fights aren't in the stage list
+            return RiskyAttack;
+        }
+
         /// <summary>Called every frame by GameRoot: refills anything that was spent.</summary>
         public static void TopUp()
         {

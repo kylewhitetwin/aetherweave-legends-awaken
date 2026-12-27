@@ -133,7 +133,7 @@ namespace Aetherweave
             { "toma", new Entry { passive = "Lights the Way Home", text = new[] {
                 "Lantern Glow also heals each ally it Cleanses for 8% max HP.",
                 "Allies below 30% HP take 15% less damage.",
-                "Festival of Lights heals 20% instead of 10%." } } },
+                "Festival of Lights heals 12% instead of 6%." } } },
             { "bram", new Entry { passive = "Undefeated", text = new[] {
                 "Tail Slam also pushes the target's turn back.",
                 "+10% ATK for each enemy he defeats, up to 3.",

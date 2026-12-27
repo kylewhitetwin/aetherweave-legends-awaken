@@ -709,8 +709,8 @@ namespace Aetherweave
             if (h != null)
             {
                 // at max level: MAX and a full rainbow bar (the leftover EXP stays saved for a higher cap later)
-                bool maxLv = h.level >= cfg.maxLevel;
-                var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    " + (maxLv ? "<color=#ffc54a><size=24>MAX</size></color>" : "<color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>"), 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                bool maxLv = h.level >= Game.LevelCap;
+                var lv = UI.Text(p, "Level " + h.level + " / " + Game.LevelCap + "    " + (maxLv ? "<color=#ffc54a><size=24>MAX</size></color>" : "<color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>"), 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(lv, -1, compact ? 40 : 44);
                 if (maxLv) Widgets.RainbowBar(p, 14);
                 else Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
@@ -751,11 +751,11 @@ namespace Aetherweave
                     Rebuild();
                 }, BtnStyle.Banner, 24); // the screen's one main action: red banner
                 UI.Size(b, 320, 60);
-                b.interactable = h.level < cfg.maxLevel && Game.Save.gold >= cost;
-                var note = UI.Text(row, h.level < cfg.maxLevel ? "Next level: " + HeroExtras.NextLevelGain(c, h) : "Max level reached.", 22, UI.Ink);
+                b.interactable = h.level < Game.LevelCap && Game.Save.gold >= cost;
+                var note = UI.Text(row, h.level < Game.LevelCap ? "Next level: " + HeroExtras.NextLevelGain(c, h) : (Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level reached."), 22, UI.Ink);
                 UI.Size(note, 700, 60);
                 var items = Widgets.Row(p, 64, 16);
-                bool atMax = h.level >= cfg.maxLevel;
+                bool atMax = h.level >= Game.LevelCap;
                 int dishes = FarmUI.DishCount();
                 var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 22);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
                 UI.Size(tonic, 300, 60);
@@ -797,7 +797,7 @@ namespace Aetherweave
                 foreach (var ch in Game.DB.characters)
                 {
                     if (ch == null) continue;
-                    var m = Game.BaseStats(ch, cfg, cfg.maxLevel, top, 5, 5);
+                    var m = Game.BaseStats(ch, cfg, Game.LevelCap, top, 5, 5);
                     a = Mathf.Max(a, m.atk); d = Mathf.Max(d, m.def); sp = Mathf.Max(sp, m.spd);
                     slow = Mathf.Min(slow, Game.BaseStats(ch, cfg, 1, 0, 0, 0).spd);
                 }

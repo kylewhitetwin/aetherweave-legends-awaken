@@ -41,7 +41,7 @@ if(mode=="heroes"){
  var fights=new List<StageData>(); foreach(var ws in waves){ var st=new StageData(); st.level=L; st.waves=new List<EnemyWave>(); foreach(var w in ws){ var ew=new EnemyWave(); foreach(var e in w) ew.enemies.Add(EN[e]); st.waves.Add(ew); } fights.Add(st); }
  int hn=-1; foreach(var c in CH.Values){ hn++; if(hn%parts!=part) continue; var line="H\t"+c.id+"\t"+c.rarity+"\t"+ClassInfo.Name(c.Class); 
   foreach(var sh in shells){ float sum=0; foreach(var st in fights){ var ids=new List<string>(); foreach(var x in sh) ids.Add(Game.Card(x)==Game.Card(c.id)?spare[x]:x); ids.Add(c.id); var arr=ids.ToArray();
-    float lo=0.2f,hi=12f; for(int it=0;it<9;it++){ float mid=Mathf.Sqrt(lo*hi); st.enemyPower=mid; if(Fight(st,()=>Squad(arr,L,cl,2,2,4,7),40,4000)[0]>=50f) lo=mid; else hi=mid; } sum+=(float)Math.Log(lo); }
+    float lo=0.2f,hi=12f; for(int it=0;it<9;it++){ float mid=Mathf.Sqrt(lo*hi); st.enemyPower=st.enemyAttack=mid; if(Fight(st,()=>Squad(arr,L,cl,2,2,4,7),40,4000)[0]>=50f) lo=mid; else hi=mid; } sum+=(float)Math.Log(lo); }
    line+="\t"+(sum/fights.Count).ToString("0.0000",inv); }
   Console.WriteLine(line); }
 }
@@ -56,3 +56,30 @@ if(mode=="events"){
  int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; int ch; if(st.waves.Count==0 || int.TryParse(CAMPN[i].Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue; int L=Math.Min(cfg.maxLevel,st.level+1); var line="E\t"+CAMPN[i]+"\t"+(HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;
   for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,0.2f,2,1,3,4),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); }
 }
+// fit: finds each campaign fight's enemy HP (length) and ATK (danger) for the goals. score_apply.py writes them into the content file.
+// env GOAL="rounds,win,boss rounds,boss win". A 99.5% goal is measured with a little less gear than the path, so it isn't on a knife's edge.
+if(mode=="fit"||mode=="fitevents"){ bool evs=mode=="fitevents"; // fitevents: the event missions and the banner trial
+ var gs=(Environment.GetEnvironmentVariable("GOAL")??"8,99.5,14,75").Split(','); float GR=float.Parse(gs[0],inv),GW=float.Parse(gs[1],inv),BR=float.Parse(gs[2],inv),BW=float.Parse(gs[3],inv); int every=1; { var ev=Environment.GetEnvironmentVariable("EVERY"); if(!string.IsNullOrEmpty(ev)) every=int.Parse(ev); }
+ Func<StageData,string[][],int,float[],int,float[]> Avg=(st,tms,L,p,runs)=>{ float w=0,r=0,d=0,lo=100; foreach(var ids in tms){ var q=Fight(st,()=>Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),runs,900); w+=q[0]; r+=q[1]; d+=q[2]; lo=Math.Min(lo,q[0]); } int c=tms.Length; return new[]{w/c,r/c,d/c,lo}; };
+ int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; var id=CAMPN[i]; int ch; bool main=int.TryParse(id.Split('-')[0],out ch)&&id.Contains("-"); if(st.waves.Count==0||main==evs) continue; if(evs) ch=Math.Max(1,Math.Min(PATH.Length,(st.level+4)/5)); n++; if(n%parts!=part) continue; bool boss=HasBoss(st); bool duel=SOLO.ContainsKey(id); if(!boss&&(n/parts)%every!=0) continue;
+  var p=PATH[ch-1]; int L=Math.Min(cfg.maxLevel,st.level+1); var tms=duel?new[]{new[]{SOLO[id]}}:new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]}; if(id=="trial"){ L=30; p=new float[]{0f,1f,0f,0f,3f}; tms=new[]{new[]{"lucien","corin","tavi"},new[]{"ari","xico","kusi"},new[]{"griff","kesh","marrek"},new[]{"lumen","nilo","pizo"},new[]{"tezca","tavi","brannoc"}}; } int m=duel?5:1; float gw=boss?BW:GW, gr=duel?9f:boss?BR:GR; if(id=="1-1") gr=4; else if(id=="1-2") gr=5; else if(id=="1-3"||id=="1-4") gr=6.5f; float ease=id=="1-1"?0.5f:id=="1-2"?0.6f:id=="1-3"||id=="1-4"?0.8f:1f; // the first fights teach, so they are short and gentle
+  float ph=1f,pa=1f; for(int it=0;it<14;it++){ st.enemyPower=ph; float lo2=0.01f,hi2=20f; for(int b=0;b<9;b++){ float mm=Mathf.Sqrt(lo2*hi2); st.enemyAttack=mm; if(Avg(st,tms,L,p,16*m)[0]>=gw) lo2=mm; else hi2=mm; } pa=lo2; st.enemyAttack=pa; var q=Avg(st,tms,L,p,20*m); if(Math.Abs(q[1]-gr)<0.5f) break; ph*=Mathf.Clamp(Mathf.Pow(gr/Mathf.Max(1f,q[1]),1.15f),0.6f,1.7f); }
+  pa*=ease;
+  st.enemyPower=ph; st.enemyAttack=pa; var f=Avg(st,tms,L,p,40*m); var b5=Avg(st,tms,Math.Max(1,L-5),p,40*m);
+  float am=0; int c2=0; foreach(var w in st.waves) foreach(var e in w.enemies){ am+=e.atkMultiplier; c2++; } am/=c2; float sh=0; int hc=0; foreach(var ids in tms) foreach(var h in Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4])){ float k=cfg.DefenseK(st.level); sh+=am*cfg.EnemyAtk(st.level)*pa*k/(k+h.stats.def)/h.stats.hp; hc++; }
+  Console.WriteLine("F\t"+id+"\t"+(duel?"duel":boss?"boss":"normal")+"\t"+st.level+"\t"+ph.ToString("0.000",inv)+"\t"+pa.ToString("0.000",inv)+"\t"+F(f[0])+"\t"+F(f[1])+"\t"+F(f[2])+"\t"+F(f[3])+"\t"+F(b5[0])+"\t"+F(100*sh/hc)); }
+}
+// recovery: how much of the damage each side takes is healed or shielded away, at the fit file's values (env FIT: lines from the fit mode, or empty for the content's own)
+if(mode=="recovery"){
+ var fit=new Dictionary<string,string[]>(); { var ff=Environment.GetEnvironmentVariable("FIT"); if(!string.IsNullOrEmpty(ff)) foreach(var l in System.IO.File.ReadAllLines(ff)) if(l.StartsWith("F\t")){ var q=l.Split('\t'); fit[q[1]]=q; } }
+ int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; var id=CAMPN[i]; int ch; if(st.waves.Count==0||SOLO.ContainsKey(id)||!id.Contains("-")||!int.TryParse(id.Split('-')[0],out ch)) continue; if(fit.Count>0){ if(!fit.ContainsKey(id)) continue; st.enemyPower=float.Parse(fit[id][4],inv); st.enemyAttack=float.Parse(fit[id][5],inv); } n++; if(n%parts!=part) continue;
+  var p=PATH[ch-1]; int L=Math.Min(cfg.maxLevel,st.level+1); var line="R\t"+id+"\t"+(HasBoss(st)?"boss":"normal"); float eh=0,es=0,ed=0; string tr="";
+  foreach(var w in st.waves) foreach(var e in w.enemies) if((e.trait==MonsterTrait.Drain||e.trait==MonsterTrait.Harden)&&!tr.Contains(e.id)) tr+=e.id+" ";
+  for(int t=0;t<5;t++){ float hh=0,hs=0,hd=0; int w=0; for(int k=0;k<20;k++){ var tm=Squad(TEAMS[t],L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]); for(int o=0;o<tm.Count;o++) tm[o].slot=-1; var or=new List<int>{0,1,2,3,4}; or.Sort((x,y)=>{ int d=Game.RowPreference(tm[x].character.Class).CompareTo(Game.RowPreference(tm[y].character.Class)); return d!=0?d:x.CompareTo(y); }); for(int o=0;o<5;o++) tm[or[o]].slot=o;
+    var b=new BattleEngine(st,tm,cfg,900+k,BattleEngine.SimFormation); var hp0=new Dictionary<BattleUnit,float>(); Action<List<BattleEvent>> See=ev=>{ if(ev!=null) foreach(var e in ev){ if(e.target==null) continue; if(e.type==BattleEventType.Heal){ if(e.target.isHero) hh+=e.amount; else eh+=e.amount; } else if(e.type==BattleEventType.Shield){ if(e.target.isHero) hs+=e.amount; else es+=e.amount; } else if(e.type==BattleEventType.Damage){ if(e.target.isHero) hd+=e.amount; else ed+=e.amount; } } };
+    See(b.NextWave()); while(!b.over&&b.totalTurns<900){ var s=b.Advance(); if(s==BattleStep.WaveCleared){ See(b.NextWave()); continue; } if(s==BattleStep.Victory||s==BattleStep.Defeat) break; var u=b.current; if(s==BattleStep.HeroTurn){ BattleUnit tt; var kk=b.AutoAction(u,out tt); See(b.HeroAct(u,kk,tt)); } else See(b.EnemyAct(u)); b.EndTurn(u); } if(b.won) w++; }
+   line+="\t"+TEAMN[t]+"="+(w*5)+","+F(100*hh/hd)+","+F(100*hs/hd); }
+  Console.WriteLine(line+"\tenemy="+F(100*eh/ed)+","+F(100*es/ed)+"\t"+tr); }
+}
+// power: the everyday teams' power at each chapter, for StageData.RecommendedPower
+if(mode=="power"){ var seen=new HashSet<string>(); for(int i=0;i<CAMP.Count;i++){ int ch; if(!CAMPN[i].Contains("-")||!int.TryParse(CAMPN[i].Split('-')[0],out ch)||!seen.Add(ch+"|"+CAMP[i].level)) continue; var p=PATH[ch-1]; float s=0; for(int t=0;t<5;t++) foreach(var h in Squad(TEAMS[t],CAMP[i].level,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4])) s+=h.stats.Power; Console.WriteLine("P\t"+ch+"\t"+CAMP[i].level+"\t"+(s/5).ToString("0",inv)); } }

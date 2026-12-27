@@ -163,6 +163,7 @@ namespace Aetherweave
             s.chapter = baseStage != null ? baseStage.chapter : Mathf.Max(0, m.chapter - 1);
             s.level = m.level > 0 ? m.level : baseStage != null ? baseStage.level : 3 + Mathf.Max(0, m.chapter - 1) * 6;
             s.enemyPower = m.enemyPower > 0 ? m.enemyPower : baseStage != null ? baseStage.enemyPower : 1f;
+            s.enemyAttack = m.enemyPower > 0 ? m.enemyPower : baseStage != null ? baseStage.enemyAttack : 1f;
             s.isBoss = boss || (baseStage != null && baseStage.isBoss);
             s.waves = new List<EnemyWave>();
             if (waves.Count > 0)

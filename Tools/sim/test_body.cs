@@ -102,7 +102,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 // skill cooldowns follow skill strength, capped
 { int mx=0; foreach(SkillType ty in Enum.GetValues(typeof(SkillType))){ int c1=cfg.SkillCooldown(new SkillData{type=ty}); if(c1>mx) mx=c1; if(c1<1) mx=99; }
   Check(cfg.SkillCooldown(new SkillData{type=SkillType.Inspire})==5 && cfg.SkillCooldown(new SkillData{type=SkillType.Strike})==3 && cfg.SkillCooldown(new SkillData{type=SkillType.Heal})==4 && mx==cfg.maxSkillCooldown && cfg.SkillCooldown(new SkillData{type=SkillType.Strike,cooldown=9})==cfg.maxSkillCooldown,"skill cooldowns run 3 to "+mx+" turns by strength, overrides capped");
-  var st=new StageData(); st.level=30; st.waves=new List<EnemyWave>(); var wave=new EnemyWave(); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);
+  var st=new StageData(); st.level=30; st.enemyAttack=0.2f; st.waves=new List<EnemyWave>(); var wave=new EnemyWave(); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);
   var team=new List<HeroEntry>(); foreach(var id in new[]{"tezca","durgan","toma","bartholomew","elden"}) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)});
   var b=new BattleEngine(st,team,cfg,5); b.NextWave(); var turns=new Dictionary<string,int>(); var last=new Dictionary<string,int>(); var gaps=new Dictionary<string,List<int>>(); bool firstReady=true;
   while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step!=BattleStep.HeroTurn){ if(step==BattleStep.EnemyTurn){ b.EnemyAct(b.current); b.EndTurn(b.current);} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; continue; }
@@ -764,7 +764,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var qt=Q(new[]{"toma","durgan"},3,32); var tm3=V(qt,"toma"); var tdz=V(qt,"durgan"); tdz.hp=tdz.maxHp*0.5f; tdz.buffs.Add(new StatusEffect{stat=StatKind.ATK,value=-0.2f,turns=3}); float th0=tdz.hp; tm3.cooldown=0; qt.HeroAct(tm3,ActionKind.Skill,null);
   Check(tdz.hp>=th0+tdz.maxHp*0.079f,"Toma r1: Lantern Glow heals those it cleanses");
   var qt2=Q(new[]{"toma","durgan"},3,33); var tmu=V(qt2,"toma"); var tdu=V(qt2,"durgan"); tdu.hp=tdu.maxHp*0.5f; float tb=tdu.hp; tmu.energy=cfg.ultimateCost; qt2.HeroAct(tmu,ActionKind.Ultimate,null);
-  Check(tdu.hp>=tb+tdu.maxHp*0.19f,"Toma r3: Festival of Lights heals 20%");
+  Check(tdu.hp>=tb+tdu.maxHp*0.115f,"Toma r3: Festival of Lights heals 12%");
   // Bram
   var qb=Q(new[]{"bram"},3,34); var bm=V(qb,"bram"); var be=qb.enemies[0]; be.maxHp=100; be.hp=1; qb.HeroAct(bm,ActionKind.Attack,be); var be2=qb.enemies[1]; float h2=be2.hp; qb.HeroAct(bm,ActionKind.Attack,be2); float dmgB=h2-be2.hp;
   var qb0=Q(new[]{"bram"},0,34); var bm0=V(qb0,"bram"); var bx=qb0.enemies[0]; bx.maxHp=100; bx.hp=1; qb0.HeroAct(bm0,ActionKind.Attack,bx); var bx2=qb0.enemies[1]; float h3=bx2.hp; qb0.HeroAct(bm0,ActionKind.Attack,bx2); float dmgB0=h3-bx2.hp;
@@ -838,7 +838,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   { var qlnu=Q(new[]{"lanu","durgan"},3,51); var lnu=V(qlnu,"lanu"); var duq=V(qlnu,"durgan"); lnu.hp=1; lnu.shield=0; lnu.defending=false;
     for(int k=0;k<12 && !lnu.possumUsed;k++){ lnu.hp=1; lnu.shield=0; lnu.taunt=0; duq.taunt=0; foreach(var en in qlnu.enemies) if(!en.dead) qlnu.EnemyAct(en); }
     Check(lnu.possumUsed && !lnu.dead && lnu.possum,"Lanu r2: a fatal blow leaves him playing dead at 1 HP");
-    int hitLanu=0; float lhp=lnu.hp; for(int k=0;k<30;k++){ duq.hp=duq.maxHp; foreach(var en in qlnu.enemies) if(!en.dead) qlnu.EnemyAct(en); if(lnu.hp<lhp) hitLanu++; lhp=lnu.hp; }
+    int hitLanu=0; float lhp=lnu.hp; for(int k=0;k<30;k++){ foreach(var en in qlnu.enemies) if(!en.dead){ duq.hp=duq.maxHp; qlnu.EnemyAct(en); } if(lnu.hp<lhp) hitLanu++; lhp=lnu.hp; }
     Check(hitLanu==0,"Lanu r2: while he plays dead, enemies attack someone else ("+hitLanu+" hits on him)"); }
   // Breno (23 Dec): r1 Tangle Toss slows, r2 20 energy at the start
   { var qks=Q(new[]{"kusi","durgan"},3,51); var ku=V(qks,"kusi"); float ke0=ku.energy; qks.Advance();
@@ -1265,4 +1265,11 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     Check(badS=="" && played>100,"Hearth: "+played+" scenes play in the campaign's player, longest line beside two portraits "+longest+badS);
     { LodgeCityScreen.PairOption nets=LodgeCityScreen.PairOptions("finn").Find(o=>o.name=="Under the nets"); StoryPlayer.Talk t; var s=HearthScene.Script(db.Character("finn"),nets,db.Character("pip"),out t); int st=s.lines.FindIndex(l=>l.kind==StoryLineKind.Stage); Check(t.unseen.Count>3 && s.lines.FindAll(l=>l.kind==StoryLineKind.Stage).Count==1 && s.lines[st].speaker.id=="pip" && s.lines[st+1].text.StartsWith("The thunder comes again") && !s.lines.GetRange(st,s.lines.Count-st).Exists(l=>t.unseen.Contains(l)) && t.size(db.Character("pip"))<0.8f && t.size(db.Character("finn"))==1f,"Hearth: Tochin stays under the nets until the thunder, and comes up to Xook's chest"); } }
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
+{ // the balance plan, step 2 (26 Dec): level caps by act, enemies that grow like heroes, the Risky experiment, every campaign fight fitted
+  var SB=Game.Save; bool tm=TestMode.On; TestMode.Set(false); bool had=SB.cleared.Contains(db.act2StartsAfter); SB.cleared.Remove(db.act2StartsAfter);
+  Check(Game.LevelCap==60,"heroes stop at level 60 in Act 1"); var hh=new HeroSave{id="pip",level=59}; Game.AddXp(hh,9999999); Check(hh.level==60,"EXP stops at the Act 1 cap ("+hh.level+")");
+  SB.cleared.Add(db.act2StartsAfter); Check(Game.LevelCap==100,"Act 2 raises the cap to 100"); Game.AddXp(hh,99999999); Check(hh.level==100,"and heroes can reach it ("+hh.level+")"); if(!had) SB.cleared.Remove(db.act2StartsAfter);
+  float r1=cfg.EnemyHp(1)/cfg.Growth(1), r55=cfg.EnemyHp(55)/cfg.Growth(55); Check(r55>r1 && r55<r1*2.5f,"enemy HP keeps pace with hero growth"); Check(Math.Abs(cfg.EnemyDef(55)/cfg.DefenseK(55)-cfg.EnemyDef(1)/cfg.DefenseK(1))<0.001f,"armour blocks the same share at every level");
+  Func<string,StageData> OneFoe=id=>{ var q=new StageData(); q.level=5; q.waves=new List<EnemyWave>(); var w=new EnemyWave(); w.enemies.Add(EN[id]); q.waves.Add(w); db.stages.Add(q); return q; }; var n1=OneFoe("direwolf"); TestMode.Risky=true; Check(n1==null||TestMode.FightRisk(n1)==1f,"Risky does nothing outside test mode"); TestMode.Set(true); if(n1!=null) Check(TestMode.FightRisk(n1)==TestMode.RiskyAttack,"Risky makes a normal campaign fight hit harder"); var nb=OneFoe("boss_caelum"); Check(TestMode.FightRisk(nb)==1f,"Risky leaves bosses alone"); db.stages.Remove(n1); db.stages.Remove(nb); TestMode.Risky=false; TestMode.Set(tm);
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

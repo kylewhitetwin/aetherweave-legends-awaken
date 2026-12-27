@@ -611,7 +611,7 @@ namespace Aetherweave
             new[] { "Story", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
-            new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends beans for a level. Heroes go up to level 40." },
+            new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends beans for a level. Heroes go up to level 60 in Act 1, and higher once the story goes on." },
         };
 
         public static void ShowCodex() { ShowCodex(null); }

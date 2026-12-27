@@ -1,5 +1,6 @@
 #!/bin/bash
 # The balance scorecard. Tools/sim/score.sh [campaign|heroes|towers|events|all]   (all is the default; about 10 minutes)
+# Also: fit and fitevents (find every fight's enemy HP and ATK; then run score_apply.py), recovery (who heals how much), power (team power by level).
 # RUNS=60 fights per team and stage. Writes Tools/sim/out/score_<part>.tsv and prints the scorecard. Changes nothing in the game.
 set -e
 cd "$(dirname "$0")/../.."
@@ -13,4 +14,4 @@ for m in $W; do
   for p in "${pids[@]}"; do wait $p; done
   cat $B/part_*.tsv > $O/score_$m.tsv; rm -f $B/part_*.tsv
 done
-python3 Tools/sim/score_report.py $W
+case "$W" in fit*|recovery|power) echo "Results: $O/score_$W.tsv";; *) python3 Tools/sim/score_report.py $W;; esac

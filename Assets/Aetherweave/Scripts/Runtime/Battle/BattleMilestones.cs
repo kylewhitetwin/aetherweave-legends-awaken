@@ -315,7 +315,7 @@ namespace Aetherweave
         int StormHits(BattleUnit u, UltimateData ul) { int n = Mathf.Max(1, ul != null ? ul.hits : 0); if (M(u, "lin", 3)) n++; return n; }
 
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "tzayul", 3) || M(u, "ari", 3) ? 1 : 0; }   // Pip's is a heavy blow now (23 Dec)
-        float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
+        float MsAnthemHeal(BattleUnit u) { return cfg.anthemHeal * (M(u, "toma", 3) ? 2f : 1f); }    // Festival of Lights heals twice as much
         bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists
         float MsPoisonPower(BattleUnit src) { return M(src, "kesh", 3) && ultCaster == src ? 1.4f : 1f; }   // Sandsea Blight
 
@@ -467,7 +467,7 @@ namespace Aetherweave
             if (a.isHero && !t.isHero && !t.dead && ultCaster == a && M(a, "tavi", 3)) PushBack(t);
             if (t.isHero && !a.isHero && !a.dead && t.thornsTurns > 0 && M(t, "bartholomew", 1))
             {
-                int back = Mathf.Max(1, Mathf.RoundToInt(t.Stat(StatKind.ATK) * 0.3f * cfg.defenseConstant / (cfg.defenseConstant + a.Stat(StatKind.DEF))));
+                int back = Mathf.Max(1, Mathf.RoundToInt(t.Stat(StatKind.ATK) * 0.3f * DefK / (DefK + a.Stat(StatKind.DEF))));
                 a.hp = Mathf.Max(0, a.hp - back);
                 t.damageDealt += back;
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = t, target = a, amount = back, element = t.element });

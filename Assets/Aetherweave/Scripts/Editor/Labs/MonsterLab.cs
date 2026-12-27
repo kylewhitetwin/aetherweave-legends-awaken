@@ -161,10 +161,10 @@ namespace Aetherweave.EditorTools
                 EditorGUILayout.LabelField("<b>Boss special</b> every " + cfg.bossSpecialEvery + " turns: <b>" + e.SpecialName + "</b>. " + SpecialText(e, cfg), LabUtil.Wrap);
             if (cfg != null)
             {
-                previewLevel = EditorGUILayout.IntSlider("Preview at enemy level", previewLevel, 1, 40);
-                float hp = e.hpMultiplier * (cfg.enemyHpBase + previewLevel * cfg.enemyHpPerLevel);
-                float atk = e.atkMultiplier * (cfg.enemyAtkBase + previewLevel * cfg.enemyAtkPerLevel);
-                float def = (cfg.enemyDefBase + previewLevel * cfg.enemyDefPerLevel) * e.defMultiplier;
+                previewLevel = EditorGUILayout.IntSlider("Preview at enemy level", previewLevel, 1, 100);
+                float hp = e.hpMultiplier * cfg.EnemyHp(previewLevel);
+                float atk = e.atkMultiplier * cfg.EnemyAtk(previewLevel);
+                float def = cfg.EnemyDef(previewLevel) * e.defMultiplier;
                 EditorGUILayout.LabelField("HP <b>" + Mathf.RoundToInt(hp) + "</b>    ATK <b>" + Mathf.RoundToInt(atk) + "</b>    DEF <b>" + Mathf.RoundToInt(def) + "</b>    SPD <b>" + e.speed + "</b>", LabUtil.Wrap);
             }
             EditorGUILayout.EndVertical();
@@ -237,7 +237,7 @@ namespace Aetherweave.EditorTools
             var all = new List<EnemyData>(Filtered(false));
             all.AddRange(Filtered(true));
             float maxHp = 1;
-            foreach (var e in all) maxHp = Mathf.Max(maxHp, e.hpMultiplier * (cfg.enemyHpBase + 30 * cfg.enemyHpPerLevel));
+            foreach (var e in all) maxHp = Mathf.Max(maxHp, e.hpMultiplier * cfg.EnemyHp(30));
             foreach (var e in all)
             {
                 var r = EditorGUILayout.GetControlRect(false, 24);
@@ -247,7 +247,7 @@ namespace Aetherweave.EditorTools
                 GUI.Label(new Rect(r.x + 240, r.y + 2, 60, 20), e.tier.ToString());
                 for (int i = 0; i < levels.Length; i++)
                 {
-                    float hp = e.hpMultiplier * (cfg.enemyHpBase + levels[i] * cfg.enemyHpPerLevel);
+                    float hp = e.hpMultiplier * cfg.EnemyHp(levels[i]);
                     LabUtil.Bar(new Rect(r.x + 300 + i * 90, r.y + 18, 80, 4), hp / maxHp, new Color(1f, 0.43f, 0.38f));
                     GUI.Label(new Rect(r.x + 300 + i * 90, r.y, 90, 18), Mathf.RoundToInt(hp).ToString("N0"), EditorStyles.miniLabel);
                 }

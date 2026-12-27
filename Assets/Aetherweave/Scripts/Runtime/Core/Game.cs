@@ -705,13 +705,17 @@ namespace Aetherweave
             return p;
         }
 
+        /// <summary>The highest level a hero can reach now: 60 in Act 1, 100 once Act 2 has started (Kyle, 26 Dec).</summary>
+        public static int LevelCap { get { return DB == null || DB.battle == null ? 100 : Act2Started ? DB.battle.maxLevel : Mathf.Min(DB.battle.actOneMaxLevel, DB.battle.maxLevel); } }
+
         public static void AddXp(HeroSave h, int xp)
         {
             var cfg = DB.battle;
-            if (h.level >= cfg.maxLevel) return;
+            int top = LevelCap;
+            if (h.level >= top) return;
             h.xp += xp;
             int before = h.level;
-            while (h.level < cfg.maxLevel && h.xp >= cfg.XpNeed(h.level)) { h.xp -= cfg.XpNeed(h.level); h.level++; }
+            while (h.level < top && h.xp >= cfg.XpNeed(h.level)) { h.xp -= cfg.XpNeed(h.level); h.level++; }
             WeeklyQuests.Count("herolv", h.level - before);
         }
 

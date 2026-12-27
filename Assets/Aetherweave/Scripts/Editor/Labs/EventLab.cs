@@ -176,7 +176,7 @@ namespace Aetherweave.EditorTools
                     sso.Update();
                     foreach (var n in new[] { "level", "isBoss", "waves" }) EditorGUILayout.PropertyField(sso.FindProperty(n), true);
                     if (sso.ApplyModifiedProperties()) LabUtil.Dirty(f.stage);
-                    EditorGUILayout.LabelField("Recommended team power " + f.stage.RecommendedPower.ToString("N0") + ". Later floors are meant for highly invested heroes: level 40, ascended, with weapons, relics and levelled moves.", LabUtil.Wrap);
+                    EditorGUILayout.LabelField("Recommended team power " + f.stage.RecommendedPower.ToString("N0") + ". Later floors are meant for highly invested heroes: level 60 and up, ascended, with weapons, relics and levelled moves.", LabUtil.Wrap);
                 }
                 if (GUILayout.Button("Play this floor (test, rules not checked)", GUILayout.Height(26))) { tso.ApplyModifiedProperties(); LabUtil.PlayTowerFloor(tower, floorSel); }
             }

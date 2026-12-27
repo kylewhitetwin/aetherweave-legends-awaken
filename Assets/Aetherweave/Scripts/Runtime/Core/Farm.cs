@@ -674,11 +674,11 @@ namespace Aetherweave
                 Game.Commit();
                 return "+" + d.stamina + " stamina." + (fav ? " " + name + "'s favourite!" : "");
             }
-            if (d.exp > 0 && h.level >= Game.DB.battle.maxLevel && h.bond >= Game.BondCap(h.id)) return null;
+            if (d.exp > 0 && h.level >= Game.LevelCap && h.bond >= Game.BondCap(h.id)) return null;
             if (d.gift && h.bond >= Game.BondCap(h.id)) return null;
             Add(DishId(d.id), -1);
             var parts = new List<string>();
-            if (d.exp > 0 && h.level < Game.DB.battle.maxLevel) { Game.AddXp(h, d.exp); parts.Add("+" + d.exp.ToString("N0") + " EXP"); }
+            if (d.exp > 0 && h.level < Game.LevelCap) { Game.AddXp(h, d.exp); parts.Add("+" + d.exp.ToString("N0") + " EXP"); }
             int bond = d.gift ? Shop.GiftBond(h.id, true) / 2 : d.bond;
             if (fav) bond *= 2;
             if (bond > 0 && h.bond < Game.BondCap(h.id))
