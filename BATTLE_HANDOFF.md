@@ -34,6 +34,7 @@ Start here for the balance project and the HD-2D battle stage. `HANDOFF.md` has 
 
 - **Stages (27 Dec):** picked per fight, not per chapter. Order: groundwork (night and war light for the courtyard), jungle and fields, water's edge, halls and tunnels (added; also the Depths), mountains, city, ruins. Unbuilt places keep the courtyard. Light follows the story; boat fights use a shore or causeway; Muse only for the ruins' stone heads; his camera stays (it never shows sky).
 - **Trial fighters (27 Dec):** required in 4-19 (young Tezca), 6-17 (Bram, alone), 10-11 (Bram), 11-23 (Bram, alone), 11-26 (Mateo), 11-28 (young Tezca, alone). Optional in every other campaign fight from 1-4, one a fight. The loan is built like the chapter's everyday hero; the stronger of it and your own fights; your own copy earns the EXP and bond. None in towers, the Depths, events or banner trials.
+- **Planned, not started (Kyle, 27 Dec): Balam against the villain, a trial fighter duel in Chapter XI.** The place looks like 11-27 The Sunwheel, a story stage today where Balam fights Lord Aldent alone at the wheel and falls. Still to settle with Kyle: that it is 11-27, and how the fight ends, since the story has Balam lose. Balam has no hero data yet, so he needs stats, a kit and battle art (don't store his art in the repo). It would be the seventh required fight.
 - **Later, with the refit:** the third star asks for 5 rounds a wave, which duels (about 9) and one-wave bosses (about 14) can't meet.
 
 ## How to work
