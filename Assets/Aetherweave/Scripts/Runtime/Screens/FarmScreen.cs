@@ -172,8 +172,8 @@ namespace Aetherweave
         void BuildHud()
         {
             var hud = UI.Fill(UI.Node("Hud", root));
-            var back = UI.Button(hud, fromLodge ? "‹ Back to the Hearth" : "‹ Home", Leave, BtnStyle.Dark, 22);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(fromLodge ? 300 : 170, 58));
+            var back = UI.Button(hud, fromLodge ? "‹ Back to the Hearth" : "‹ Home", Leave, BtnStyle.Dark, 28);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(fromLodge ? 380 : 220, 100));
 
             var title = UI.Text(hud, "Chinampa Fields", 46, UI.Gold, TextAnchor.UpperCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(900, 60)); UI.Shadow(title, 3);
@@ -195,22 +195,24 @@ namespace Aetherweave
                 tap.raycastTarget = true;
                 UI.Click(tap, () => OpenPlot(idx));
                 v.tap = tap.rectTransform;
-                v.label = UI.Text(tap.transform, "", 20, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold);
-                UI.Place(v.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -6), new Vector2(260, 52));
+                v.label = UI.Text(tap.transform, "", 24, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold);
+                UI.Place(v.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -22), new Vector2(252, 76));
                 UI.Shadow(v.label, 2); v.label.raycastTarget = false;
             }
             PlaceTaps();
 
             var bar = UI.Node("Bar", hud);
-            UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1300, 70));
+            UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(1300, 108));
             UI.HLayout(bar, 18, 0, TextAnchor.MiddleCenter);
-            harvestBtn = UI.Button(bar, "Harvest all", HarvestAll, BtnStyle.Gold, 24);
-            UI.Size(harvestBtn, 300, 66);
-            UI.Size(UI.Button(bar, "Auto-assign", () => { Farm.AutoAssign(); AudioManager.I.Sfx("click"); GameRoot.I.Toast("The best crew is at work."); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 24), 260, 66);
-            UI.Size(UI.Button(bar, "Kitchen", FarmUI.Kitchen, BtnStyle.Dark, 24), 200, 66);   // cooking from the farm too (owner, 22 Dec)
-            UI.Size(UI.Button(bar, "Stores", ShowStores, BtnStyle.Dark, 24), 200, 66);
+            harvestBtn = UI.Button(bar, "Harvest all", HarvestAll, BtnStyle.Gold, 32);
+            UI.Size(harvestBtn, 360, 108);
+            UI.Size(UI.Button(bar, "Auto-assign", () => { Farm.AutoAssign(); AudioManager.I.Sfx("click"); GameRoot.I.Toast("The best crew is at work."); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 30), 320, 108);
+            UI.Size(UI.Button(bar, "Kitchen", FarmUI.Kitchen, BtnStyle.Dark, 30), 260, 108);   // cooking from the farm too (owner, 22 Dec)
+            UI.Size(UI.Button(bar, "Stores", ShowStores, BtnStyle.Dark, 30), 240, 108);
             RefreshHud();
         }
+
+        Rect tapsFor; float tapsW;   // the screen the tap areas were laid for
 
         /// <summary>Lays each plot's tap area over where it shows on screen.</summary>
         void PlaceTaps()
@@ -218,6 +220,9 @@ namespace Aetherweave
             var canvas = root.GetComponentInParent<Canvas>();
             if (canvas != null && canvas.rootCanvas != null) canvas = canvas.rootCanvas;
             float scale = canvas != null && canvas.scaleFactor > 0f ? canvas.scaleFactor : 1f;
+            // the HUD starts at the safe area's corner, not the window's (a camera hole, or Mobile layout on a computer)
+            tapsFor = ScreenFit.Area; tapsW = ScreenFit.Width;
+            float left = tapsFor.x + ScreenFit.Insets.x * scale, bottom = tapsFor.y + ScreenFit.Insets.y * scale;
             for (int i = 0; i < Farm.PlotSlots; i++)
             {
                 var v = views[i];
@@ -230,13 +235,14 @@ namespace Aetherweave
                 v.tap.anchorMin = v.tap.anchorMax = Vector2.zero;
                 v.tap.pivot = new Vector2(0.5f, 0.5f);
                 v.tap.sizeDelta = new Vector2(Mathf.Max(120f, w), Mathf.Max(110f, h));
-                v.tap.anchoredPosition = new Vector2(mid.x / scale, (lo.y + hi.y) * 0.5f / scale);
+                v.tap.anchoredPosition = new Vector2((mid.x - left) / scale, ((lo.y + hi.y) * 0.5f - bottom) / scale);
             }
         }
 
         void RefreshHud()
         {
             if (subtitle == null) return;
+            if (tapsFor != ScreenFit.Area || Mathf.Abs(tapsW - ScreenFit.Width) > 0.5f) PlaceTaps();
             int ready = Farm.ReadyCount();
             TimeSpan next = TimeSpan.MaxValue;
             for (int i = 0; i < Farm.PlotSlots; i++)
@@ -254,9 +260,9 @@ namespace Aetherweave
                 string who = hero != null ? hero.ShortName : "";
                 string s;
                 if (!Farm.Unlocked(i)) s = "<color=#bba98f>" + (i == Farm.SunPlot ? "Sun Plot · " : "") + (i == Farm.LindenPlot ? "Mazātl's bed" : "Lv " + LevelFor(i)) + "</color>";
-                else if (c == null) s = (i == Farm.SunPlot ? "Sun Plot · " : "") + "Empty" + (who != "" ? "\n<size=16>" + who + "</size>" : "");
-                else if (Farm.Ready(i)) s = "<color=#ffd66a>" + c.name + " ready!</color>" + (who != "" ? "\n<size=16>" + who + "</size>" : "");
-                else s = c.name + " · " + Short(Farm.Left(i)) + (who != "" ? "\n<size=16>" + who + "</size>" : "");
+                else if (c == null) s = (i == Farm.SunPlot ? "Sun Plot · " : "") + "Empty" + (who != "" ? "\n<size=20>" + who + "</size>" : "");
+                else if (Farm.Ready(i)) s = "<color=#ffd66a>" + c.name + " ready!</color>" + (who != "" ? "\n<size=20>" + who + "</size>" : "");
+                else s = c.name + " · " + Short(Farm.Left(i)) + (who != "" ? "\n<size=20>" + who + "</size>" : "");
                 v.label.text = s;
             }
         }
@@ -300,36 +306,42 @@ namespace Aetherweave
 
         void ShowStores()
         {
-            var m = GameRoot.I.Modal(1000);
+            var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Stores");
-            var seeds = new List<string>();
-            foreach (var c in Farm.Crops) { int n = Farm.Count(Farm.SeedId(c.id)); if (n > 0) seeds.Add(c.name + " " + n); }
-            GameRoot.ModalText(m, "Tap anything below for details.", 20, UI.Mute);
-            // tappable chips for every crop and dish you hold (owner, 22 Dec)
-            var have = Widgets.Row(m, 64, 10);
-            int chips = 0;
+            // a big tile for every crop, seed and dish you hold, with how many (Kyle, 27 Dec: was small chips and three lists)
+            var tiles = new List<System.Action<Transform>>();
             foreach (var c in Farm.Crops)
             {
-                int n = Farm.Count(Farm.CropId(c.id)) + Farm.Count(Farm.SeedId(c.id));
-                if (n <= 0) continue;
-                if (chips > 0 && chips % 5 == 0) have = Widgets.Row(m, 64, 10);
-                var cc = c; chips++;
-                UI.IconChip(have, Farm.CropArt(c), Color.white, c.name, false, () => FarmUI.ShowCrop(cc), 180);
+                int n = Farm.Count(Farm.CropId(c.id)), sd = Farm.Count(Farm.SeedId(c.id));
+                if (n + sd <= 0) continue;
+                var cc = c;
+                tiles.Add(g => StoreTile(g, c.name, (n > 0 ? "×" + n : "none") + (sd > 0 ? "  ·  " + sd + (sd == 1 ? " seed" : " seeds") : ""), Farm.CropArt(cc), () => FarmUI.ShowCrop(cc)));
             }
             foreach (var d in Farm.Dishes)
             {
-                if (Farm.Count(Farm.DishId(d.id)) <= 0) continue;
-                if (chips > 0 && chips % 5 == 0) have = Widgets.Row(m, 64, 10);
-                var dd = d; chips++;
-                UI.IconChip(have, Farm.DishArt(d), Color.white, d.name, false, () => FarmUI.ShowDish(dd), 180);
+                int n = Farm.Count(Farm.DishId(d.id));
+                if (n <= 0) continue;
+                var dd = d;
+                tiles.Add(g => StoreTile(g, dd.name, "×" + n + "  ·  dish", Farm.DishArt(dd), () => FarmUI.ShowDish(dd)));
             }
-            GameRoot.ModalText(m, seeds.Count > 0 ? "Seeds: " + string.Join(" · ", seeds.ToArray()) : "No seeds. Buy everyday seeds at the Tianguis in the Market; rare ones come from bosses and events.", 22, UI.Ink);
-            GameRoot.ModalText(m, FarmUI.Pantry(), 22, UI.Ink);
-            var dishes = new List<string>();
-            foreach (var d in Farm.Dishes) { int n = Farm.Count(Farm.DishId(d.id)); if (n > 0) dishes.Add(d.name + " " + n); }
-            GameRoot.ModalText(m, dishes.Count > 0 ? "Dishes: " + string.Join(" · ", dishes.ToArray()) : "No dishes yet. Cook them in the Kitchen.", 22, UI.Ink);
+            if (tiles.Count == 0) GameRoot.ModalText(m, "The stores are empty. Buy everyday seeds at the Tianguis in the Market; rare ones come from bosses and events.", 24, UI.Ink);
+            else
+            {
+                GameRoot.ModalText(m, "Tap one for details.", 22, UI.Mute);
+                int rows = (tiles.Count + 2) / 3;
+                var holder = UI.Node("Tiles", m); UI.Size(holder, -1, Mathf.Min(640f, rows * 122f));
+                var grid = Widgets.GridCols(UI.Scroll(holder, 0, 0), new Vector2(452, 110), tiles.Count, 3, 12);
+                foreach (var t in tiles) t(grid);
+            }
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+            UI.Size(UI.Button(row, "Kitchen", () => { GameRoot.I.CloseModal(); FarmUI.Kitchen(); }, BtnStyle.Gold, 28), 220, 100);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 220, 100);
+        }
+
+        static void StoreTile(Transform grid, string name, string line, Sprite art, System.Action open)
+        {
+            var b = UI.Button(grid, name + "\n<size=22>" + line + "</size>", () => open(), BtnStyle.Dark, 27);
+            UI.IconLabel(b, art, 84);
         }
 
         void Intro()
@@ -348,15 +360,11 @@ namespace Aetherweave
             if (!Farm.Unlocked(i)) { GameRoot.I.Toast(Farm.UnlockText(i)); return; }
             var p = Farm.Plot(i);
             var c = Farm.Crop(p.crop);
-            var m = GameRoot.I.Modal(1100);
+            var m = GameRoot.I.Modal(1400);
             GameRoot.ModalTitle(m, (i == Farm.SunPlot ? "The Sun Plot" : i == Farm.LindenPlot ? "Mazātl's herb bed" : "Plot " + (i + 1)));
             var hero = string.IsNullOrEmpty(p.tender) ? null : Game.DB.Character(p.tender);
             var tr = hero != null ? Farm.TraitOf(hero.id) : null;
             GameRoot.ModalText(m, hero != null ? "Tended by " + hero.ShortName + (tr != null ? "\n<size=18>Specialty: " + tr.own.text + " · Helper (" + (tr.farmWide ? "whole farm" : "neighbours") + "): " + tr.help.text + "</size>" : "") : "No one tends this plot.", 22, UI.Ink);
-            var tend = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(tend, hero != null ? "Change tender" : "Pick a tender", () => { GameRoot.I.CloseModal(); PickTender(i); }, BtnStyle.Gold, 22), 280, 58);
-            if (hero != null) UI.Size(UI.Button(tend, "Remove", () => { Farm.Assign(i, null); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); OpenPlot(i); }, BtnStyle.Dark, 22), 180, 58);
-
             if (c != null)
             {
                 string state = Farm.Ready(i) ? "Ready to harvest: " + Farm.Yield(i, c) + " " + c.name + "." : c.name + " growing: " + Short(Farm.Left(i)) + " left · " + Farm.Yield(i, c) + " per harvest with today's crew.";
@@ -368,38 +376,40 @@ namespace Aetherweave
                     UI.Size(UI.Button(tr2, "Test: half grown", () => { Farm.TestGrow(i, 0.6f); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 22), 260, 58);
                     UI.Size(UI.Button(tr2, "Test: grow now", () => { Farm.TestGrow(i, 1f); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 22), 260, 58);
                 }
-                if (Farm.Ready(i))
-                {
-                    var hr = GameRoot.ButtonRow(m);
-                    UI.Size(UI.Button(hr, "Harvest all", () => { GameRoot.I.CloseModal(); HarvestAll(); }, BtnStyle.Gold, 22), 260, 58);
-                }
             }
             else
             {
                 GameRoot.ModalText(m, "Plant a seed:", 22, UI.Mute);
-                int shown = 0;
-                foreach (var cr in Farm.Crops)
+                var mine = new List<Farm.CropDef>();
+                foreach (var cr in Farm.Crops) if (Farm.Count(Farm.SeedId(cr.id)) > 0) mine.Add(cr);
+                if (mine.Count > 0)
                 {
-                    int have = Farm.Count(Farm.SeedId(cr.id));
-                    if (have <= 0) continue;
-                    shown++;
-                    var cc = cr;
-                    float hrs = Farm.Hours(i, cr);
-                    string time = cr.night ? Short(TimeSpan.FromHours(hrs)) + " of darkness" : Short(TimeSpan.FromHours(hrs));
-                    var b = UI.Button(m, cr.name + "  (" + have + ")   ·   " + Farm.Yield(i, cr) + " per harvest   ·   " + time, () =>
+                    int rows = (mine.Count + 1) / 2;
+                    var holder = UI.Node("Seeds", m); UI.Size(holder, -1, Mathf.Min(560f, rows * 122f));
+                    var grid = Widgets.GridCols(UI.Scroll(holder, 0, 0), new Vector2(646, 110), mine.Count, 2, 12);
+                    foreach (var cr in mine)
                     {
-                        if (!Farm.Plant(i, cc.id)) return;
-                        AudioManager.I.Sfx("click");
-                        GameRoot.I.CloseModal(); RefreshAll(); RefreshHud();
-                    }, BtnStyle.Dark, 22);
-                    UI.Size(b, -1, 58);
-                    UI.IconLabel(b, Farm.CropArt(cr), 50);
-                    UI.Hold(b.GetComponent<Image>(), () => FarmUI.ShowCrop(cc)); // hold: the crop's details
+                        var cc = cr;
+                        float hrs = Farm.Hours(i, cr);
+                        string time = cr.night ? Short(TimeSpan.FromHours(hrs)) + " of darkness" : Short(TimeSpan.FromHours(hrs));
+                        var b = UI.Button(grid, cr.name + "  (" + Farm.Count(Farm.SeedId(cr.id)) + ")\n<size=23>" + Farm.Yield(i, cr) + " per harvest  ·  " + time + "</size>", () =>
+                        {
+                            if (!Farm.Plant(i, cc.id)) return;
+                            AudioManager.I.Sfx("click");
+                            GameRoot.I.CloseModal(); RefreshAll(); RefreshHud();
+                        }, BtnStyle.Dark, 28);
+                        UI.IconLabel(b, Farm.CropArt(cr), 84);
+                        UI.Hold(b.GetComponent<Image>(), () => FarmUI.ShowCrop(cc)); // hold: the crop's details
+                    }
                 }
-                if (shown == 0) GameRoot.ModalText(m, "You have no seeds. The Tianguis in the Market sells everyday seeds.", 22, UI.Ink);
+                else GameRoot.ModalText(m, "You have no seeds. The Tianguis in the Market sells everyday seeds.", 24, UI.Ink);
             }
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+            // everything you can do with the plot, in one row of big buttons (Kyle, 27 Dec)
+            var act = GameRoot.ButtonRow(m);
+            if (c != null && Farm.Ready(i)) UI.Size(UI.Button(act, "Harvest all", () => { GameRoot.I.CloseModal(); HarvestAll(); }, BtnStyle.Gold, 28), 230, 100);
+            UI.Size(UI.Button(act, hero != null ? "Change tender" : "Pick a tender", () => { GameRoot.I.CloseModal(); PickTender(i); }, c != null && Farm.Ready(i) ? BtnStyle.Dark : BtnStyle.Gold, 28), 270, 100);
+            if (hero != null) UI.Size(UI.Button(act, "Remove", () => { Farm.Assign(i, null); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); OpenPlot(i); }, BtnStyle.Dark, 28), 180, 100);
+            UI.Size(UI.Button(act, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 180, 100);
         }
 
         /// <summary>The hero list for plot i, best first, each with what the plot would give with him on it.</summary>
@@ -407,7 +417,7 @@ namespace Aetherweave
         {
             var p = Farm.Plot(i);
             var crop = Farm.Crop(Farm.Growing(i) ? p.crop : "maize");
-            var m = GameRoot.I.Modal(1300);
+            var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Who tends " + (i == Farm.SunPlot ? "the Sun Plot" : "plot " + (i + 1)) + "?");
             GameRoot.ModalText(m, (Farm.Growing(i) ? crop.name + " is growing here" : "Shown for maize") + ": harvest per round and growing time with each hero. Growing time is set when a crop is planted.", 20, UI.Mute);
             var holder = UI.Node("Heroes", m);
@@ -433,19 +443,19 @@ namespace Aetherweave
                 float h = Farm.Hours(i, crop, i, c.id);
                 string label = "<b>" + c.ShortName + "</b>   " + crop.name + " " + baseYield + " → <color=#ffd66a>" + y + "</color>  ·  " + Short(TimeSpan.FromHours(crop.hours)) + " → <color=#ffd66a>" + Short(TimeSpan.FromHours(h)) + "</color>"
                     + (at >= 0 && at != i ? "   <color=#bba98f>(on plot " + (at + 1) + ")</color>" : at == i ? "   <color=#9fe08a>(here)</color>" : "")
-                    + (tr != null ? "\n<size=17>" + tr.own.text + "  ·  " + (tr.farmWide ? "Whole farm: " : "Neighbours: ") + tr.help.text + "</size>" : "");
+                    + (tr != null ? "\n<size=22>" + tr.own.text + "  ·  " + (tr.farmWide ? "Whole farm: " : "Neighbours: ") + tr.help.text + "</size>" : "");
                 var cc = c;
                 var b = UI.Button(content, label, () =>
                 {
                     Farm.Assign(i, cc.id);
                     AudioManager.I.Sfx("click");
                     GameRoot.I.CloseModal(); RefreshAll(); RefreshHud();
-                }, at == i ? BtnStyle.Gold : BtnStyle.Dark, 21);
-                UI.Size(b, -1, 76);
+                }, at == i ? BtnStyle.Gold : BtnStyle.Dark, 27);
+                UI.Size(b, -1, 108);
                 var t = b.GetComponentInChildren<Text>(true);
-                if (t != null) { t.alignment = TextAnchor.MiddleLeft; t.rectTransform.offsetMin = new Vector2(96, t.rectTransform.offsetMin.y); }
+                if (t != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 17; t.resizeTextMaxSize = t.fontSize; t.alignment = TextAnchor.MiddleLeft; t.rectTransform.offsetMin = new Vector2(116, t.rectTransform.offsetMin.y); }
                 var face = UI.Image(b.transform, Color.white, c.GetPortrait(Game.Wearing(c, Game.Owned(c.id))), "Face");
-                UI.Place(face.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(44, 0), new Vector2(64, 64));
+                UI.Place(face.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(88, 88));
                 face.raycastTarget = false;
             }
             var row = GameRoot.ButtonRow(m);

@@ -40,32 +40,36 @@ namespace Aetherweave
 
         public static void Kitchen()
         {
-            var m = GameRoot.I.Modal(1100);
+            var m = GameRoot.I.Modal(1640);
             GameRoot.ModalTitle(m, "Palace Kitchen");
-            GameRoot.ModalText(m, "Cook what the Chinampa Fields grow. " + (Farm.CookBatch > 1 ? "Up to " + Farm.CookBatch + " at a time." : "One at a time (bigger batches at account level 10)."), 22, UI.Mute);
+            GameRoot.ModalText(m, "Cook what the Chinampa Fields grow. " + (Farm.CookBatch > 1 ? "Up to " + Farm.CookBatch + " at a time." : "One at a time (bigger batches at account level 10)."), 24, UI.Mute);
+            // two dishes across, so every one shows without scrolling and each Cook button is thumb-sized (Kyle, 27 Dec)
+            const float cw = 772f, ch = 136f;
+            var grid = Widgets.GridCols(m, new Vector2(cw, ch), Farm.Dishes.Length, 2, 12);
             foreach (var d in Farm.Dishes)
             {
                 var dd = d;
-                var row = Widgets.Row(m, 66, 14);
+                var card = UI.Panel(grid, new Color(0.07f, 0.058f, 0.049f, 0.94f));
                 int can = Farm.CanCook(d);
-                var kp = Pic(row, Farm.DishArt(d), 62);
-                if (kp != null) HeroInfoPopups.TapArea(kp, () => ShowDish(dd));
-                var t = UI.Text(row, "<b>" + d.name + "</b>  (" + Farm.Count(Farm.DishId(d.id)) + ")\n<size=18>" + Ingredients(d) + "  →  " + Effect(d) + "</size>", 22, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Size(t, 640, 66);
+                var kp = Pic(card.rectTransform, Farm.DishArt(d), 104);
+                if (kp != null) { UI.Place(kp.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(104, 104)); HeroInfoPopups.TapArea(kp, () => ShowDish(dd)); }
+                var t = UI.Text(card.transform, "<b>" + d.name + "</b>  ×" + Farm.Count(Farm.DishId(d.id)) + "\n<size=22>" + Ingredients(d) + "\n" + Effect(d) + "</size>", 27, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 130, 6, 226, 6);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 28; t.verticalOverflow = VerticalWrapMode.Truncate;
                 HeroInfoPopups.TapArea(t, () => ShowDish(dd));
                 int n = Mathf.Min(can, Farm.CookBatch);
-                var b = UI.Button(row, n > 1 ? "Cook ×" + n : "Cook", () =>
+                var b = UI.Button(card.transform, n > 1 ? "Cook ×" + n : "Cook", () =>
                 {
                     int made = Farm.Cook(dd, Farm.CookBatch);
                     if (made <= 0) return;
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.Toast("Cooked " + made + " " + dd.name + ".");
                     GameRoot.I.CloseModal(); Kitchen();
-                }, can > 0 ? BtnStyle.Gold : BtnStyle.Dark, 22);
-                UI.Size(b, 220, 60);
+                }, can > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(200, 104));
                 b.interactable = can > 0;
             }
-            GameRoot.ModalText(m, Pantry(), 20, UI.Mute);
+            GameRoot.ModalText(m, Pantry(), 22, UI.Mute);
             Close(m);
         }
 
@@ -87,8 +91,10 @@ namespace Aetherweave
             UI.Size(UI.Button(tabs, "Sell crops", () => { GameRoot.I.CloseModal(); Tianguis(false); }, buying ? BtnStyle.Dark : BtnStyle.Gold, 22), 260, 58);
             UI.Size(UI.Button(tabs, "Buy seeds", () => { GameRoot.I.CloseModal(); Tianguis(true); }, buying ? BtnStyle.Gold : BtnStyle.Dark, 22), 260, 58);
             GameRoot.ModalText(m, "Cacao beans: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
-            if (!buying) SellRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(false); });
-            else BuySeedRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(true); });
+            var holder = UI.Node("Rows", m); UI.Size(holder, -1, 600);   // scrolls: ten crops are taller than the screen
+            var list = UI.Scroll(holder, 10, 0);
+            if (!buying) SellRows(list, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(false); });
+            else BuySeedRows(list, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(true); });
             Close(m);
         }
 
@@ -223,20 +229,21 @@ namespace Aetherweave
         {
             var c = h != null ? Game.DB.Character(h.id) : null;
             if (c == null) return;
-            var m = GameRoot.I.Modal(1000);
+            var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Feed " + c.ShortName);
             string fav; Farm.Favourite.TryGetValue(h.id, out fav);
             var fd = Farm.Dish(fav);
             GameRoot.ModalText(m, fd != null ? "His favourite: " + fd.name + " (double bond)." : "Pick a dish.", 22, UI.Mute);
             int shown = 0;
+            foreach (var d in Farm.Dishes) if (Farm.Count(Farm.DishId(d.id)) > 0) shown++;
+            var grid = shown > 0 ? Widgets.GridCols(m, new Vector2(698, 110), shown, 2, 12) : null;   // two across: all seven fit
             foreach (var d in Farm.Dishes)
             {
                 int have = Farm.Count(Farm.DishId(d.id));
                 if (have <= 0) continue;
-                shown++;
                 var dd = d;
                 bool isFav = d.id == fav;
-                var b = UI.Button(m, (isFav ? "★ " : "") + d.name + "  ×" + have + "   " + Effect(d), () =>
+                var b = UI.Button(grid, (isFav ? "★ " : "") + d.name + "  ×" + have + "\n<size=23>" + Effect(d) + "</size>", () =>
                 {
                     int before = h.level;
                     var res = Farm.Feed(h, dd);
@@ -251,8 +258,7 @@ namespace Aetherweave
                     GameRoot.I.CloseModal();
                     if (after != null) after();
                 }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Size(b, -1, 100);
-                UI.IconLabel(b, Farm.DishArt(d), 78);
+                UI.IconLabel(b, Farm.DishArt(d), 84);
             }
             if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the Kitchen.", 22, UI.Ink);
             Close(m);
