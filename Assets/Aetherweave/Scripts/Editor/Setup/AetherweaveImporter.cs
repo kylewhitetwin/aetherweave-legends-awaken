@@ -48,7 +48,9 @@ namespace Aetherweave.EditorTools
         public const string LodgeWeatherRoot = "Assets/Aetherweave/Resources/LodgeWeather";   // 3D Lodge weather icons and effects (25 Dec)
         /// <summary>Pictures of a fighter who is only ever lent (Balam: &lt;id&gt;_portrait.png, &lt;id&gt;_full.png), in the PC-only Private folder; GameDatabase.Lent finds them.</summary>
         public const string PrivateLentRoot = "Assets/Aetherweave/Private/Resources/Lent";
-        static bool IsExtraRoot(string p) { return p.StartsWith(PrivateLentRoot) || p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
+        /// <summary>The events' mini-game pictures (Resources/EventGame), loaded by name.</summary>
+        public const string EventGameRoot = "Assets/Aetherweave/Resources/EventGame/";
+        static bool IsExtraRoot(string p) { return p.StartsWith(PrivateLentRoot) || p.StartsWith(EventGameRoot) || p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>

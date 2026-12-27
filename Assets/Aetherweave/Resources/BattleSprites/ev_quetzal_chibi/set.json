@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Quetzal",
+ "hero": "ev_quetzal",
+ "kind": "poses",
+ "fx": "clover",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    629.0,
+    982
+   ],
+   "bbox": [
+    185,
+    37,
+    839,
+    987
+   ],
+   "neck": [
+    325,
+    345
+   ],
+   "claws": [
+    824,
+    697,
+    189,
+    173
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    622.0,
+    982
+   ],
+   "bbox": [
+    151,
+    37,
+    873,
+    987
+   ],
+   "neck": [
+    384,
+    437
+   ],
+   "claws": [
+    867,
+    696,
+    155,
+    393
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    448.7,
+    701
+   ],
+   "bbox": [
+    37,
+    318,
+    987,
+    706
+   ],
+   "neck": [],
+   "claws": [
+    962,
+    510,
+    41,
+    516
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    305.0,
+    953
+   ],
+   "bbox": [
+    37,
+    65,
+    987,
+    958
+   ],
+   "neck": [
+    646,
+    369
+   ],
+   "claws": [
+    982,
+    365,
+    41,
+    538
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

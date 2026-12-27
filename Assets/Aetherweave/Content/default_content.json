@@ -1832,7 +1832,8 @@
    "trait": "Sunder",
    "traitChance": 0.35,
    "traitPower": 0.25,
-   "desc": "Charges headlong. Its thorns tear armour open."
+   "desc": "Charges headlong. Its thorns tear armour open.",
+   "cutout": true
   },
   {
    "id": "gloommoth",
@@ -1878,7 +1879,8 @@
    "trait": "TwinStrike",
    "traitChance": 0.35,
    "traitPower": 0.65,
-   "desc": "Hunts in pairs and bites twice before you can blink."
+   "desc": "Hunts in pairs and bites twice before you can blink.",
+   "cutout": true
   },
   {
    "id": "stormdrake",
@@ -1894,7 +1896,8 @@
    "traitChance": 1,
    "traitPower": 0.4,
    "desc": "A sky-sea drake. Wound it and the storm in its chest breaks loose.",
-   "back": true
+   "back": true,
+   "cutout": true
   },
   {
    "id": "boss_elden",
@@ -1962,6 +1965,79 @@
    "ultSeal": true
   },
   {
+   "id": "ev_golem",
+   "name": "Jadeheart Golem",
+   "element": "verdant",
+   "hpMul": 5.0,
+   "atkMul": 1.5,
+   "defMul": 1.3,
+   "speed": 84,
+   "boss": true,
+   "tier": 8,
+   "trait": "Harden",
+   "traitChance": 0.3,
+   "traitPower": 0.1,
+   "desc": "The temple's oldest guardian, its heart a block of living jade. It tests strength."
+  },
+  {
+   "id": "ev_quetzal",
+   "name": "Quetzal, the Canopy King",
+   "element": "solar",
+   "hpMul": 7.5,
+   "atkMul": 1.7,
+   "defMul": 1.25,
+   "speed": 114,
+   "boss": true,
+   "tier": 9,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.6,
+   "desc": "The great green bird of the high forest, with a tail like a waterfall. He tests speed.",
+   "cutout": true
+  },
+  {
+   "id": "ev_shadowtezca",
+   "name": "Shadow Tezca",
+   "element": "arcane",
+   "hero": "tezca",
+   "tint": [
+    0.42,
+    0.34,
+    0.72
+   ],
+   "hpMul": 8.5,
+   "atkMul": 1.85,
+   "defMul": 1.3,
+   "speed": 120,
+   "boss": true,
+   "tier": 10,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.35,
+   "desc": "Tezca's doubts, spun from stolen threads into his own shape. It tests the heart."
+  },
+  {
+   "id": "ev_ghostcaptain",
+   "name": "The Ghost Captain",
+   "element": "arcane",
+   "hero": "marrek",
+   "tint": [
+    0.55,
+    0.95,
+    0.85
+   ],
+   "hpMul": 7.5,
+   "atkMul": 1.65,
+   "defMul": 1.25,
+   "speed": 116,
+   "boss": true,
+   "tier": 9,
+   "trait": "Weaken",
+   "traitChance": 0.35,
+   "traitPower": 0.2,
+   "desc": "A captain of cold light with Kanek's own grin. He never let anyone aboard."
+  },
+  {
    "id": "ev_plume_snatcher",
    "name": "Plume Snatcher",
    "element": "ember",
@@ -2018,6 +2094,7 @@
    "traitChance": 0.3,
    "traitPower": 0,
    "art": "stormdrake",
+   "cutout": true,
    "tint": [
     0.6,
     1.0,
@@ -2040,6 +2117,7 @@
    "traitChance": 0.35,
    "traitPower": 0.6,
    "art": "stormdrake",
+   "cutout": true,
    "tint": [
     0.62,
     1.0,
@@ -2047,78 +2125,6 @@
    ],
    "special": "Thunder on the Steps",
    "desc": "A sky serpent as long as the causeway, feathered in green and gold. She has been looking for something for a week."
-  },
-  {
-   "id": "ev_golem",
-   "name": "Jadeheart Golem",
-   "element": "verdant",
-   "hpMul": 5.0,
-   "atkMul": 1.5,
-   "defMul": 1.3,
-   "speed": 84,
-   "boss": true,
-   "tier": 8,
-   "trait": "Harden",
-   "traitChance": 0.3,
-   "traitPower": 0.1,
-   "desc": "The temple's oldest guardian, its heart a block of living jade. It tests strength."
-  },
-  {
-   "id": "ev_quetzal",
-   "name": "Quetzal, the Canopy King",
-   "element": "solar",
-   "hpMul": 7.5,
-   "atkMul": 1.7,
-   "defMul": 1.25,
-   "speed": 114,
-   "boss": true,
-   "tier": 9,
-   "trait": "TwinStrike",
-   "traitChance": 0.35,
-   "traitPower": 0.6,
-   "desc": "The great green bird of the high forest, with a tail like a waterfall. He tests speed."
-  },
-  {
-   "id": "ev_shadowtezca",
-   "name": "Shadow Tezca",
-   "element": "arcane",
-   "hero": "tezca",
-   "tint": [
-    0.42,
-    0.34,
-    0.72
-   ],
-   "hpMul": 8.5,
-   "atkMul": 1.85,
-   "defMul": 1.3,
-   "speed": 120,
-   "boss": true,
-   "tier": 10,
-   "trait": "Enrage",
-   "traitChance": 1,
-   "traitPower": 0.35,
-   "desc": "Tezca's doubts, spun from stolen threads into his own shape. It tests the heart."
-  },
-  {
-   "id": "ev_ghostcaptain",
-   "name": "The Ghost Captain",
-   "element": "arcane",
-   "hero": "marrek",
-   "tint": [
-    0.55,
-    0.95,
-    0.85
-   ],
-   "hpMul": 7.5,
-   "atkMul": 1.65,
-   "defMul": 1.25,
-   "speed": 116,
-   "boss": true,
-   "tier": 9,
-   "trait": "Weaken",
-   "traitChance": 0.35,
-   "traitPower": 0.2,
-   "desc": "A captain of cold light with Kanek's own grin. He never let anyone aboard."
   },
   {
    "id": "duskmoss",
@@ -2226,7 +2232,8 @@
     0.56,
     0.5,
     0.86
-   ]
+   ],
+   "cutout": true
   },
   {
    "id": "duskhorn",
@@ -2247,7 +2254,8 @@
     0.66,
     0.56,
     0.86
-   ]
+   ],
+   "cutout": true
   },
   {
    "id": "tidebreaker",
@@ -2310,7 +2318,8 @@
     0.56,
     0.86,
     0.56
-   ]
+   ],
+   "cutout": true
   },
   {
    "id": "silk_sentinel",
@@ -2352,7 +2361,8 @@
     0.72,
     0.52,
     0.96
-   ]
+   ],
+   "cutout": true
   },
   {
    "id": "boss_lucien",

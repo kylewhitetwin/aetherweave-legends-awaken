@@ -103,7 +103,7 @@ namespace Aetherweave
             var art = Art("basket");
             var basket = UI.Node("Basket", hero);
             UI.Place(basket, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 92), new Vector2(150, 80));
-            if (art != null) { var b = UI.Image(basket, Color.white, art, "Art"); b.preserveAspect = true; b.raycastTarget = false; UI.Fill(b.rectTransform); }
+            if (art != null) { basket.sizeDelta = new Vector2(136, 136); basket.anchoredPosition = new Vector2(0, 58); var b = UI.Image(basket, Color.white, art, "Art"); b.preserveAspect = true; b.raycastTarget = false; UI.Fill(b.rectTransform); }
             else
             {
                 var bowl = Blob(basket, new Color32(150, 98, 48, 255), 146, 70, 0, -4);

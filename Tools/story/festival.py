@@ -25,10 +25,10 @@ ENEMIES = [
      "trait": "Plumage", "traitChance": 1, "traitPower": 0.1, "art": "raider_badger", "tint": [1.0, 0.86, 0.4], "special": "Hat Avalanche",
      "desc": "The oldest Snatcher of them all, under every hat in the city. He isn't angry. He is very, very busy."},
     {"id": EHE, "name": "Ehe, Grown", "element": "tide", "hpMul": 6.5, "atkMul": 1.55, "defMul": 1.15, "speed": 116, "tier": 9, "boss": True,
-     "trait": "Sneeze", "traitChance": 0.3, "traitPower": 0, "art": "stormdrake", "tint": [0.6, 1.0, 0.95], "special": "The Big Sneeze",
+     "trait": "Sneeze", "traitChance": 0.3, "traitPower": 0, "art": "stormdrake", "cutout": True, "tint": [0.6, 1.0, 0.95], "special": "The Big Sneeze",
      "desc": "Eh-eh! He has grown. He has not noticed. He would like to play the game where you fall over."},
     {"id": STORM, "name": "The Plumed Storm", "element": "verdant", "hpMul": 7.5, "atkMul": 1.6, "defMul": 1.2, "speed": 112, "tier": 9, "boss": True,
-     "trait": "TwinStrike", "traitChance": 0.35, "traitPower": 0.6, "art": "stormdrake", "tint": [0.62, 1.0, 0.6], "special": "Thunder on the Steps",
+     "trait": "TwinStrike", "traitChance": 0.35, "traitPower": 0.6, "art": "stormdrake", "cutout": True, "tint": [0.62, 1.0, 0.6], "special": "Thunder on the Steps",
      "desc": "A sky serpent as long as the causeway, feathered in green and gold. She has been looking for something for a week."},
 ]
 
