@@ -179,9 +179,11 @@ namespace Aetherweave.EditorTools
                 ct.textureType = TextureImporterType.Default;
                 ct.sRGBTexture = true;
                 ct.mipmapEnabled = true;
-                ct.wrapMode = assetPath.Contains("_medallion") || assetPath.Contains("_door_") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                ct.wrapMode = assetPath.Contains("_medallion") || assetPath.Contains("_door_") || assetPath.Contains("_ruins_head_") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
                 ct.filterMode = FilterMode.Bilinear;
                 ct.anisoLevel = 4;
+                // the ruins' stone heads are cut-outs, not repeating stone: their own shape, no dark rim
+                if (assetPath.Contains("_ruins_head_")) { ct.npotScale = TextureImporterNPOTScale.None; ct.alphaIsTransparency = true; }
                 ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 AndroidAstc(ct, AndroidBlock(assetPath));
