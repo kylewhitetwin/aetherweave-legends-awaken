@@ -21,7 +21,7 @@ namespace Aetherweave
         public StageKind kind; public StageHour hour; public StageMood mood;
         /// <summary>A colour laid lightly over the place's light (Prism Spire: the floor's element); clear is none.</summary>
         public Color tint;
-        /// <summary>The city's extras (festival lanterns, an enemy's banners, overturned stalls...); other places ignore it.</summary>
+        /// <summary>The city's extras (the festival's flowers and lamps, an enemy's banners, overturned stalls...); other places ignore it.</summary>
         public StageDress dress;
         public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; tint = new Color(0f, 0f, 0f, 0f); dress = StageDress.None; }
         public override string ToString() { return kind + " " + hour + " " + mood; }
