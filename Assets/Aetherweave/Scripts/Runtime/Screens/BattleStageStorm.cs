@@ -20,9 +20,11 @@ namespace Aetherweave
         protected float stormDepth = 44f;
         /// <summary>How much of a place's clear view is left in the rain.</summary>
         protected float stormReach = 0.6f;
+        /// <summary>How flat the wind drives the rain (1 is an ordinary slant).</summary>
+        protected float stormSlant = 1f;
 
         /// <summary>Whether a place has a roof (or a mountain) over it: no rain, wind or lightning there.</summary>
-        public static bool Sheltered(StageKind k) { return HallStage.Mine(k); }
+        public static bool Sheltered(StageKind k) { return HallStage.Mine(k) || k == StageKind.TwoTruths; }
 
         /// <summary>Under storm cloud nothing throws a sharp shadow: no shadow pass, which more than pays for the rain.</summary>
         bool overcast;
@@ -89,9 +91,9 @@ namespace Aetherweave
             var pale = Color.Lerp(FogColor, new Color(0.86f, 0.92f, 1f), 0.62f);
             float a0 = light < 0.2f ? 0.75f : 1f;
             rain = new RainLayer[q == 0 ? 2 : 3];
-            rain[0] = Rain(root, dice, soft, q == 0 ? 90 : 170, 13f, 30f, 40f, 0.10f, 0.9f, 0.46f * a0, pale, 15f, 2996);
-            rain[1] = Rain(root, dice, soft, q == 0 ? 70 : 120, 5.8f, 12f, 25f, 0.075f, 0.95f, 0.60f * a0, pale, 17f, 2997);
-            if (q > 0) rain[2] = Rain(root, dice, soft, 34, -7f, -3f, 13f, 0.045f, 0.9f, 0.30f * a0, pale, 19f, 3070);
+            rain[0] = Rain(root, dice, soft, q == 0 ? 90 : 170, 13f, 30f, 40f, 0.10f, 0.9f * stormSlant, 0.46f * a0, pale, 15f, 2996);
+            rain[1] = Rain(root, dice, soft, q == 0 ? 70 : 120, 5.8f, 12f, 25f, 0.075f, 0.95f * stormSlant, 0.60f * a0, pale, 17f, 2997);
+            if (q > 0) rain[2] = Rain(root, dice, soft, 34, -7f, -3f, 13f, 0.045f, 0.9f * stormSlant, 0.30f * a0, pale, 19f, 3070);
 
             // wet ground: darker, with the sky lying on it in long soft patches (kept to where every place has floor)
             var wet = new StageMesh.Builder();
