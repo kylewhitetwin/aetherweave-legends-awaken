@@ -16,7 +16,7 @@ namespace Aetherweave
     /// talking (HearthDay.PairHere; tap them for their scenes); on the right are the people with the day's favours. "Favours"
     /// looks that way, and there it opens the whole list.
     /// </summary>
-    public class HearthScreen : GameScreen
+    public partial class HearthScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
 
