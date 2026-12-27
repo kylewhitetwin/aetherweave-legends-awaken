@@ -83,7 +83,8 @@ namespace Aetherweave
             "City Night Smoke 10-6",
             "City Dusk War 11-20 11-21 11-22",
 
-            "Ruins Dusk Clear 7-4 7-7",
+            "Ruins Dusk Mist 7-4",                        // the heads are only shapes in the mist yet
+            "Ruins Dusk Clear 7-7",                       // the carvings glow: the guardians wake
             "Ruins Day Clear 7-5 7-6",
         };
 
@@ -165,7 +166,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k); }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields || k == StageKind.Causeway || k == StageKind.Shore || HallStage.Mine(k) || MountainStage.Mine(k) || k == StageKind.Ruins; }
 
         /// <summary>What a choice really shows: a place not built yet is the courtyard, in the same light.</summary>
         public static StageChoice Shown(StageChoice c) { return Built(c.kind) ? c : new StageChoice(StageKind.Courtyard, c.hour, c.mood); }
@@ -182,6 +183,7 @@ namespace Aetherweave
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);
+            if (c.kind == StageKind.Ruins) return RuinsStage.Build(root, quality, c);
             if (MountainStage.Mine(c.kind)) return MountainStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
         }
