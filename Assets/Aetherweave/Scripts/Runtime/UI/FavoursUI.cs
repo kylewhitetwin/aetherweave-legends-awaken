@@ -23,9 +23,8 @@ namespace Aetherweave
             {
                 var ff = f;
                 bool done = Favours.Done(f);
-                var b = UI.Button(list, (done ? "<color=#ffd36a>✓</color>  " : "") + f.title + HearthScene.Small(Favours.AskerName(f) + (done ? "" : "  ·  " + f.needs)),
-                    () => { GameRoot.I.CloseModal(); Ask(ff, send); }, done ? BtnStyle.Dark : BtnStyle.Gold, 26);
-                UI.Size(b, -1, 82); b.interactable = !done;
+                HearthScene.Row(list, (done ? "<color=#ffd36a>✓</color>  " : "") + f.title, Favours.AskerName(f) + (done ? "" : "  ·  " + f.needs),
+                    () => { GameRoot.I.CloseModal(); Ask(ff, send); }, done ? BtnStyle.Dark : BtnStyle.Gold).interactable = !done;
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);

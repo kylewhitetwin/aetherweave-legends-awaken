@@ -132,7 +132,7 @@ public class Toggle:Selectable{ public bool isOn; public Graphic graphic; public
 public class ScrollRect:UIBehaviour{ public RectTransform content,viewport; public bool horizontal,vertical; public float scrollSensitivity; public enum MovementType{Unrestricted,Elastic,Clamped} public MovementType movementType; public Vector2 normalizedPosition; public Vector2 velocity; public float verticalNormalizedPosition,horizontalNormalizedPosition; public Scrollbar verticalScrollbar; public enum ScrollbarVisibility{Permanent,AutoHide,AutoHideAndExpandViewport} public ScrollbarVisibility verticalScrollbarVisibility; public float verticalScrollbarSpacing; public bool inertia; public void OnBeginDrag(PointerEventData e){} public void OnDrag(PointerEventData e){} public void OnEndDrag(PointerEventData e){} public void OnInitializePotentialDrag(PointerEventData e){} }
 public class Scrollbar:Selectable{ public enum Direction{LeftToRight,RightToLeft,BottomToTop,TopToBottom} public Direction direction; public RectTransform handleRect; public float value,size; }
 public class Mask:UIBehaviour{ public bool showMaskGraphic; }
-public class RectMask2D:UIBehaviour{}
+public class RectMask2D:UIBehaviour{ public Vector2Int softness; public Vector4 padding; }
 public class Shadow:BaseMeshEffect{ public override void ModifyMesh(VertexHelper vh){} public Color effectColor; public Vector2 effectDistance; public bool useGraphicAlpha; }
 public class Outline:Shadow{}
 public abstract class BaseMeshEffect:UIBehaviour{ public abstract void ModifyMesh(VertexHelper vh); protected Graphic graphic; }

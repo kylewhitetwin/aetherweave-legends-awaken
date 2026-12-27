@@ -18,7 +18,9 @@ namespace Aetherweave
         public const int PairBond = 60;
 
         /// <summary>need: a later stage this scene waits for than the pair does (null: the pair's).</summary>
-        class PairScene { public string title, place, need; public bool day, dusk, night; public HangLine[] lines; }
+        class PairScene { public string title, place, need; public bool day, dusk, night; public HangLine[] lines;
+            /// <summary>Someone who isn't seen until a line of narration (else each comes on when he first speaks): his card id, and how the line starts.</summary>
+            public string enterWho, enterLine; }
 
         class PairSet
         {
@@ -32,7 +34,7 @@ namespace Aetherweave
         }
 
         /// <summary>One pair scene as Spend time offers it. outing is its save key.</summary>
-        public class PairOption : InviteOption { public string partner; public int number; }
+        public class PairOption : InviteOption { public string partner, enterWho, enterLine; public int number; }
 
         /// <summary>The bond both heroes need for scenes 1, 2 and 3 (owner, 26 Dec).</summary>
         static int PairBondNeed(int number) { return number + 1; }
@@ -452,7 +454,7 @@ namespace Aetherweave
                         "D:I've been shouted at by captains. I've been bitten. ...That was worse. He said \"please\".",
                         "~He takes his feet out of the fountain. For the rest of the day he does everything he's supposed to do.",
                         "~That night the old net-mender's torch burns on the dock until morning. Nobody swims home to it.") },
-                    new PairScene { title = "Under the nets", place = "The Fishers' Dock", night = true, lines = Sc("finn",
+                    new PairScene { title = "Under the nets", enterWho = "pip", enterLine = "The thunder comes again, much nearer.", place = "The Fishers' Dock", night = true, lines = Sc("finn",
                         "~Night on the Fishers' Dock. There's thunder a long way off, over the mountains. Xook stops at the end of the planks and holds out an arm to stop you, too.",
                         "~One of the heaps of nets is shaking. There are two ears sticking out of the top.",
                         "S:...Under the nets.",
@@ -656,7 +658,7 @@ namespace Aetherweave
                         : together < n ? (n == 1 ? "(after a favour together)" : "(after " + n + " favours together)")
                         : bond < PairBondNeed(n) ? "(both at bond " + PairBondNeed(n) + ")" : "";
                     if (TestMode.On) why = "";   // TEST MODE (remove before release): every pair scene is open
-                    var o = new PairOption { partner = other.id, number = n, outing = PairKey(p, n), name = s.title, place = s.place, why = why, seen = PairSeen(p, n),
+                    var o = new PairOption { partner = other.id, enterWho = s.enterWho, enterLine = s.enterLine, number = n, outing = PairKey(p, n), name = s.title, place = s.place, why = why, seen = PairSeen(p, n),
                                              day = s.day, dusk = s.dusk, night = s.night, flashback = Hearth.Act2, lines = new List<SceneLine>() };
                     if (withLines)
                         foreach (var l in s.lines)

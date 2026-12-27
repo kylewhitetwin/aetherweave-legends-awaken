@@ -57,7 +57,35 @@ namespace Aetherweave
         }
 
         const string Tick = "<color=#ffd36a>✓</color>  ";
-        internal static string Small(string s) { return "\n<size=19>" + s + "</size>"; }
+        /// <summary>A list button with a title and a smaller line under it (none: the title alone, in the middle), clear of the carved
+        /// frame at the top and bottom.</summary>
+        internal static Button Row(Transform list, string title, string under, Action onClick, BtnStyle style)
+        {
+            var b = UI.Button(list, "", onClick, style);
+            Color top, bottom, trim, ink;
+            UI.StyleColors(style, out top, out bottom, out trim, out ink);
+            bool two = !string.IsNullOrEmpty(under);
+            var t = UI.Text(b.transform, title, 25, ink, TextAnchor.MiddleCenter, true, FontStyle.Bold); t.raycastTarget = false;
+            UI.Fill(t.rectTransform, 30, two ? 17 : 10, 30, two ? 45 : 10);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 25;
+            if (two)
+            {
+                var u = UI.Text(b.transform, under, 21, ink, TextAnchor.MiddleCenter); u.raycastTarget = false;
+                UI.Fill(u.rectTransform, 30, 52, 30, 17);
+                u.resizeTextForBestFit = true; u.resizeTextMinSize = 15; u.resizeTextMaxSize = 21;
+            }
+            UI.Size(b, -1, RowHeight);
+            return b;
+        }
+
+        internal const float RowHeight = 100f;
+
+        /// <summary>"The hot springs" under "The Hot Springs" says nothing new.</summary>
+        static bool Same(string a, string b)
+        {
+            Func<string, string> bare = s => (s ?? "").StartsWith("The ", StringComparison.OrdinalIgnoreCase) ? s.Substring(4) : s ?? "";
+            return string.Equals(bare(a), bare(b), StringComparison.OrdinalIgnoreCase);
+        }
 
         /// <summary>Spend time (once a day): pick a place he has scenes for, then a scene when the place has more than one. Open
         /// ones are gold, shut ones dark with why; in Act 2 a city scene says it's a flashback. pick plays one.</summary>
@@ -82,9 +110,8 @@ namespace Aetherweave
                     var gg = g;
                     if (g.scenes.Count == 1) { SceneButton(list, g.scenes[0], g.place, pick); continue; }
                     int seen = g.scenes.FindAll(o => o.seen).Count;
-                    var b = UI.Button(list, (g.AllSeen ? Tick : "") + g.place + Small(g.scenes.Count + " scenes" + (seen > 0 ? ", " + seen + " watched" : "")),
-                        () => { GameRoot.I.CloseModal(); ShowPlace(c, gg, load, pick, pickPair); }, g.Open ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                    UI.Size(b, -1, 78);   // a place whose scenes are all shut still opens, to show what each waits for
+                    Row(list, (g.AllSeen ? Tick : "") + g.place, g.scenes.Count + " scenes" + (seen > 0 ? ", " + seen + " watched" : ""),
+                        () => { GameRoot.I.CloseModal(); ShowPlace(c, gg, load, pick, pickPair); }, g.Open ? BtnStyle.Gold : BtnStyle.Dark);   // a place whose scenes are all shut still opens, to show what each waits for
                 }
                 // his pair scenes, under the other hero's name
                 string with = null;
@@ -119,9 +146,9 @@ namespace Aetherweave
         /// <summary>Where a window's buttons go: the window itself, or a scrolling list when there are many.</summary>
         internal static Transform ListIn(RectTransform m, int count)
         {
-            if (count <= 6) return m;
+            if (count <= 5) return m;
             var holder = UI.Node("List", m);
-            UI.Size(holder, -1, 6 * 86);
+            UI.Size(holder, -1, 5.3f * (RowHeight + 6f));   // a bit of the next one shows that there's more
             return UI.Scroll(holder, 6, 0);
         }
 
@@ -129,11 +156,10 @@ namespace Aetherweave
         internal static void SceneButton(Transform list, LodgeCityScreen.InviteOption o, string place, Action<LodgeCityScreen.InviteOption> pick)
         {
             bool ok = string.IsNullOrEmpty(o.why);
-            string under = place != null ? o.name : "";
+            string under = place != null && !Same(place, o.name) ? o.name : "";
             if (o.flashback) under += (under == "" ? "" : "  ·  ") + "Flashback";
             if (!ok) under += (under == "" ? "" : "  ") + o.why;
-            var b = UI.Button(list, (o.seen ? Tick : "") + (place ?? o.name) + (under == "" ? "" : Small(under)), () => { GameRoot.I.CloseModal(); pick(o); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Size(b, -1, 78); b.interactable = ok;
+            Row(list, (o.seen ? Tick : "") + (place ?? o.name), under, () => { GameRoot.I.CloseModal(); pick(o); }, ok ? BtnStyle.Gold : BtnStyle.Dark).interactable = ok;
         }
 
         void BuildUI()
@@ -253,14 +279,17 @@ namespace Aetherweave
             var own = Game.Owned(c.id);
             var side = Resources.Load<Sprite>("Sides/" + Game.Card(c.id) + "_full_l");
             var pic = side != null ? side : c.GetPortrait(own != null ? own.costume : 0);
-            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(sceneBody, pic); }
+            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(sceneBody, pic, Beside(c, partner)); }
             if (partner != null)
             {
                 var powned = Game.Owned(partner.id);
                 var pside = Resources.Load<Sprite>("Sides/" + Game.Card(partner.id) + "_full_r");
                 var ppic = pside != null ? pside : partner.GetPortrait(powned != null ? powned.costume : 0);
-                if (ppic != null) { sceneBody2.texture = ppic.texture; SetUv(sceneBody2, ppic); sceneBody2.enabled = true; FitBody(sceneBody2, ppic); }
+                if (ppic != null) { sceneBody2.texture = ppic.texture; SetUv(sceneBody2, ppic); sceneBody2.enabled = true; FitBody(sceneBody2, ppic, Beside(partner, c)); }
             }
+            // in a pair scene each of them comes on when he first speaks (or at the line the scene says)
+            var pair = o as LodgeCityScreen.PairOption;
+            if (pair != null) sceneBody.enabled = sceneBody2.enabled = false;
             yield return Fade(0.96f, 0.82f, 0.3f);   // the dark under the backdrop (it shows where there is none)
             if (!Alive) { Playing = false; yield break; }
             SetBoxVisible(true);
@@ -274,6 +303,15 @@ namespace Aetherweave
                 {
                     // whoever is talking stands in the light
                     var quiet = new Color(0.6f, 0.58f, 0.62f, 1f);
+                    if (pair != null)
+                    {
+                        bool now = pair.enterWho != null && l.text.StartsWith(pair.enterLine, StringComparison.Ordinal);
+                        foreach (var who in new[] { c, partner })
+                        {
+                            bool waits = pair.enterWho == Game.Card(who.id);
+                            if (waits ? now : !narration && (who == partner ? l.guest && l.who == partner.id : !l.guest)) Enter(who == partner ? sceneBody2 : sceneBody);
+                        }
+                    }
                     sceneBody.color = narration || !l.guest ? Color.white : quiet;
                     sceneBody2.color = narration || (l.guest && l.who == partner.id) ? Color.white : quiet;
                 }
@@ -352,9 +390,34 @@ namespace Aetherweave
             r.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
         }
 
-        static void FitBody(RawImage body, Sprite s)
+        /// <summary>He comes on: fades in, once.</summary>
+        void Enter(RawImage body)
         {
-            float h = 900f, w = h * s.rect.width / Mathf.Max(1f, s.rect.height);
+            if (body.enabled || body.texture == null) return;
+            body.enabled = true;
+            UI.Tween(0.35f, t => { if (body != null) { var k = body.color; k.a = Mathf.Clamp01(t); body.color = k; } });
+        }
+
+        /// <summary>How tall he stands next to the other one: 1 for the taller of the two, less for the shorter, from their profiles
+        /// (Tochin comes up to Xook's chest). Alone he fills the stage.</summary>
+        public static float Beside(CharacterData who, CharacterData other)
+        {
+            if (who == null || other == null) return 1f;
+            float a = Tall(who), b = Tall(other);
+            return a <= 0f || b <= 0f || a >= b ? 1f : Mathf.Max(0.66f, a / b);
+        }
+
+        /// <summary>His height in cm, from his profile ("4'3\" (130 cm)"), or 0.</summary>
+        static float Tall(CharacterData c)
+        {
+            var p = HeroProfiles.Get(c.id);
+            int cm, i = p != null && p.height != null ? p.height.IndexOf('(') : -1;
+            return i >= 0 && int.TryParse(p.height.Substring(i + 1).Split(' ')[0], out cm) ? cm : 0f;
+        }
+
+        static void FitBody(RawImage body, Sprite s, float scale = 1f)
+        {
+            float h = 900f * scale, w = h * s.rect.width / Mathf.Max(1f, s.rect.height);
             body.rectTransform.sizeDelta = new Vector2(w, h);
         }
 

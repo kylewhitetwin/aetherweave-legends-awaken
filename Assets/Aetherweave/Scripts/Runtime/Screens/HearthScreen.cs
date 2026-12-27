@@ -74,11 +74,15 @@ namespace Aetherweave
             int costume = h != null ? h.costume : 0;
             var portrait = c.GetPortrait(costume);
             var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
-            var art = cut != null ? HomeScreen.CutoutArt(root, cut, c.GetTint(costume)) : UI.FadedArt(root, portrait, c.GetTint(costume));
             float size = Mathf.Min(820f, H * 0.78f) * (spot == 0 ? 1f : 0.9f);
-            UI.Place(art.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(SpotX[spot] * W, 0), new Vector2(size, size));
+            // his picture stops at its own edges (a cape, a sword): both sides fade out, so there's no straight cut beside the next hero
+            var stand = UI.Node("Stand_" + c.id, root);
+            stand.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(Mathf.RoundToInt(size * 0.09f), 0);
+            var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
+            UI.Fill(art.rectTransform);
+            UI.Place(stand, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(SpotX[spot] * W, 0), new Vector2(size, size));
             UI.Click(art, () => HeroMenu(c));
-            standing.Add(new Standing { c = c, art = art.rectTransform, x = SpotX[spot] * W, phase = spot * 1.9f });
+            standing.Add(new Standing { c = c, art = stand, x = SpotX[spot] * W, phase = spot * 1.9f });
         }
 
         void Nameplate(CharacterData c, float x)
@@ -186,7 +190,7 @@ namespace Aetherweave
             UI.BubblePaper(img, 124);
             UI.NameTag(img, name);
             var text = UI.Text(bubble, "", 27, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
-            UI.Fill(text.rectTransform, 24, 26, 24, 10);
+            UI.Fill(text.rectTransform, 42, 28, 42, 16);   // clear of the carved frame
             text.resizeTextForBestFit = true; text.resizeTextMinSize = 18; text.resizeTextMaxSize = 27;
             UI.Click(img, () => skip = true, false);
             skip = false;
@@ -219,7 +223,7 @@ namespace Aetherweave
             UI.Hearts(hearts, Mathf.Min(h.bond, cap), cap, 34);
             GameRoot.ModalText(m, Game.BondStage(Mathf.Min(h.bond, cap)), 24, UI.GoldLight);
             var news = HearthDay.For(c);
-            UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  <color=#ffd36a>(new)</color>" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 28), -1, 72);
+            UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 28), -1, 72);
             UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 28), -1, 72);
             bool pinned = HearthDay.Pinned(c);
             UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 28), -1, 72);
@@ -341,7 +345,7 @@ namespace Aetherweave
                 foreach (var p in places)
                 {
                     var at = p;
-                    UI.Size(UI.Button(list, p.place + HearthScene.Small(Names(p)), () => { GameRoot.I.CloseModal(); ShowPlace(at); }, BtnStyle.Gold, 24), -1, 78);
+                    HearthScene.Row(list, p.place, Names(p), () => { GameRoot.I.CloseModal(); ShowPlace(at); }, BtnStyle.Gold);
                 }
             }
             var row = GameRoot.ButtonRow(m);
