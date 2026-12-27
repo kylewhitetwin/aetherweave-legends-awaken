@@ -702,7 +702,7 @@ namespace Aetherweave
             ended = false; finished = false;
             if (fresh)
             {
-                eng = new BattleEngine(stageData, Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
+                eng = new BattleEngine(stageData, Real ? outcome.Team() : Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
                 eng.NextWave();
                 if (fx != null) fx.Clear();
                 PlaceAll();

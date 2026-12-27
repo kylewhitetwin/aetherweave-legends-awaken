@@ -17,6 +17,7 @@ namespace Aetherweave
             public CharacterData c; public int costume, level;
             public float fill = -1f;   // EXP toward the next level; below 0 hides the bar (guests)
             public bool max, levelUp, bondUp;
+            public bool loan;          // lent for the fight (level is the level he fought at)
         }
 
         public struct Reward
@@ -255,7 +256,7 @@ namespace Aetherweave
                     var bar = Widgets.Bar(barHolder, pr.fill, UI.JadeBright, 16);
                     UI.Fill((RectTransform)bar.transform.parent);
                 }
-                string lvl = pr.level > 0 ? "Lv " + pr.level + (pr.max ? "  ·  MAX" : "") + (pr.fill < 0 ? "  ·  guest" : "") : "";
+                string lvl = pr.level > 0 ? "Lv " + pr.level + (pr.max ? "  ·  MAX" : "") + (pr.loan ? "  ·  On loan" : "") : "";
                 // a level or bond gained shows on the level line (green or pink), clear of the hero's face
                 string up = pr.levelUp ? "<color=#35c48d>LEVEL UP</color>" : pr.bondUp ? "<color=#ff6a8a>BOND UP</color>" : "";
                 if (up.Length > 0) lvl = lvl.Length > 0 ? lvl + "  " + up : up;

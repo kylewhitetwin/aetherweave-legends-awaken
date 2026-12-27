@@ -41,9 +41,24 @@ namespace Aetherweave
             foreach (var c in Team(b))
             {
                 if (!IsGuest(b, c)) { list.Add(Game.Entry(c)); continue; }
-                list.Add(StageRules.LoanEntry(c, Level, MoveLevel));   // shared with Chapter XI's duels
+                list.Add(GuestEntry(c, Level, MoveLevel));
             }
             return list;
+        }
+
+        /// <summary>A banner's guest: a set level and move level, with his signature weapon. (The campaign's trial fighters,
+        /// the lent heroes, are StageRules.LoanEntry: built like an everyday hero of the chapter.)</summary>
+        public static HeroEntry GuestEntry(CharacterData c, int level, int moveLv)
+        {
+            var e = new HeroEntry { character = c, stats = Game.BaseStats(c, Game.DB.battle, level, 0, 0), atkLv = moveLv, skillLv = moveLv, ultLv = moveLv, loan = true, level = level };
+            var sig = Game.DB.Signature(c);
+            if (sig != null && sig.CanEquip(c))
+            {
+                e.stats.atk += sig.Atk(0);
+                foreach (var m in sig.mods) e.mods.Add(m, sig.Scale(0));
+                StageRules.Fold(e);
+            }
+            return e;
         }
 
         public static void Start(BannerData b)

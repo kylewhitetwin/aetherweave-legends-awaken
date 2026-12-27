@@ -91,7 +91,7 @@ namespace Aetherweave
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
                 int threads = first ? BeyondShop.OnStageCleared(stage) : 0;   // Bound from Beyond: a chapter's last stage pays once
-                StageRules.RecordWin(stage, eng.heroes.ConvertAll(u => u != null && u.hero != null ? u.hero.id : null));   // a split team's pair remembers who fought
+                StageRules.RecordWin(stage, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
                 // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
                 bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
@@ -107,15 +107,7 @@ namespace Aetherweave
                 Game.Save.gems += gems; Game.Save.gold += gold;
                 var levelled = new List<string>();
                 var bonds = new List<string>();
-                foreach (var hu in eng.heroes)
-                {
-                    var h = Game.Owned(hu.hero.id);
-                    if (h == null) continue;
-                    int before = h.level;
-                    Game.AddXp(h, xp);
-                    if (h.level > before) levelled.Add(hu.hero.ShortName);
-                    if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
-                }
+                HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
                 Game.Commit();
                 AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
@@ -161,7 +153,11 @@ namespace Aetherweave
                 else if (idx >= 0 && idx + 1 < Game.DB.stages.Count && Game.DB.stages[idx + 1] != null && Game.DB.stages[idx + 1].InCampaign)
                 {
                     var next = Game.DB.stages[idx + 1];
-                    nextBtn = new ResultsUI.Btn("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));
+                    nextBtn = new ResultsUI.Btn("Next", () =>
+                    {
+                        if (StageRules.Required(next) != null) CampaignScreen.ShowCard(next);   // the story picks a fighter there: say so before the fight
+                        else CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id));
+                    });
                 }
                 else nextBtn = new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
@@ -176,6 +172,21 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>EXP and bond for everyone who fought. A lent hero's go to the player's own copy (Kyle, 27 Dec), so a weak one
+        /// catches up; one the player doesn't own earns nothing and doesn't join.</summary>
+        public static void HeroesEarn(List<BattleUnit> heroes, int xp, int bond, List<string> levelled, List<string> bonds)
+        {
+            foreach (var hu in heroes)
+            {
+                var h = Game.Owned(hu.hero.id);
+                if (h == null) continue;
+                int before = h.level;
+                Game.AddXp(h, xp);
+                if (h.level > before) levelled.Add(hu.hero.ShortName);
+                if (Game.AddBond(hu.hero.id, bond)) bonds.Add(hu.hero.ShortName);
+            }
+        }
+
         /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
         void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
         {
@@ -183,15 +194,7 @@ namespace Aetherweave
             gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
             xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
             Game.Save.gold += gold;
-            foreach (var hu in eng.heroes)
-            {
-                var h = Game.Owned(hu.hero.id);
-                if (h == null) continue;
-                int before = h.level;
-                Game.AddXp(h, xp);
-                if (h.level > before) levelled.Add(hu.hero.ShortName);
-                if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
-            }
+            HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
         }
 
         IEnumerator EndEvent()
@@ -295,7 +298,7 @@ namespace Aetherweave
 
             // ---------- results (shared layout in ResultsUI) ----------
 
-        List<ResultsUI.Hero> Party(List<string> levelled, List<string> bonds)
+        public List<ResultsUI.Hero> Party(List<string> levelled, List<string> bonds)
         {
             var list = new List<ResultsUI.Hero>();
             var cfg = Cfg;
@@ -305,14 +308,15 @@ namespace Aetherweave
                 var h = Game.Owned(hu.hero.id);
                 if (h == null)
                 {
-                    // a guest (trials): shown at its battle level, without an EXP bar
-                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : StageRules.GuestLevel(stage), fill = -1f });
+                    // lent, and not owned: shown at his battle level, without an EXP bar
+                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = hu.level, fill = -1f, loan = true });
                     continue;
                 }
+                // a loan standing in for your own copy: the level is the loan's, the bar your copy's (who earned the EXP)
                 bool cap = h.level >= Game.LevelCap;
                 list.Add(new ResultsUI.Hero
                 {
-                    c = hu.hero, costume = h.costume, level = h.level, max = cap,
+                    c = hu.hero, costume = h.costume, level = hu.loan ? hu.level : h.level, max = cap && !hu.loan, loan = hu.loan,
                     fill = cap ? 1f : h.xp / (float)Mathf.Max(1, cfg.XpNeed(h.level)),
                     levelUp = levelled != null && levelled.Contains(hu.hero.ShortName),
                     bondUp = bonds != null && bonds.Contains(hu.hero.ShortName)

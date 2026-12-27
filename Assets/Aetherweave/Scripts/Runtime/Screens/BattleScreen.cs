@@ -78,11 +78,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            var team = new List<HeroEntry>();
-            if (IsTrial) team = Trials.Entries(trial);
-            else if (IsDungeon) team = DungeonSys.Entries();
-            else if (ev == null && tower == null) team = Game.StageEntries(stage);   // campaign: with the stage's guests (1-1)
-            else team = Game.TeamEntries();
+            var team = outcome.Team();   // trials, the Depths, the campaign's guests, duels and trial fighters, or your team
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, IsTrial ? Formation.ShieldWall : Game.Formation);
             outcome.eng = eng; outcome.root = root;
             ults = new UltimateShow(() => Speed, () => ended);

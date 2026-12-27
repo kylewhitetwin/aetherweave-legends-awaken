@@ -291,9 +291,11 @@ namespace Aetherweave
             // Chapter XI: a duel is one hero alone (his own copy or a loan); a split team leaves out who fought its pair
             var solo = StageRules.SoloEntry(st);
             if (solo != null) return new List<HeroEntry> { solo };
-            var list = TeamEntries();
+            // with the story's required hero or the borrowed trial fighter in his place
+            CharacterData sitsOut;
+            var list = StageRules.Lineup(st, out sitsOut);
             var rested = StageRules.Rested(st);
-            if (rested.Count > 0) list.RemoveAll(e => e.character != null && rested.Contains(e.character.id));
+            if (rested.Count > 0) list.RemoveAll(e => !e.loan && e.character != null && rested.Contains(e.character.id));
             var guests = StageGuests(st);
             if (guests.Count == 0) return list;
             var cfg = DB.battle;
@@ -301,7 +303,7 @@ namespace Aetherweave
             foreach (var c in guests)
             {
                 if (list.Count >= 5) break;
-                list.Add(new HeroEntry { character = c, stats = BaseStats(c, cfg, lv, 0, 0), atkLv = 1, skillLv = 1, ultLv = 1 });
+                list.Add(new HeroEntry { character = c, stats = BaseStats(c, cfg, lv, 0, 0), atkLv = 1, skillLv = 1, ultLv = 1, loan = true, level = lv });
             }
             // rows by class, as Auto does: front-line classes in the front slots (list order otherwise kept)
             var order = new List<int>();

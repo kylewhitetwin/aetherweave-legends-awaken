@@ -24,8 +24,12 @@ namespace Aetherweave
         public bool OnRoad { get { return place == "road"; } }
         public bool AtSea { get { return place == "sea"; } }
         public bool AtHome { get { return place == "home"; } }
-        [Tooltip("A duel (Chapter XI): only this hero fights (a hero id). The team is not used; a loaned copy fights if the player doesn't own him. Empty = the team.")]
+        [Tooltip("A duel (Chapter XI): only this hero fights (a hero id). The team is not used; he fights as the player's own copy or a loan, whichever is stronger. Empty = the team.")]
         public string soloHero = "";
+        [Tooltip("This hero must fight here, with the team (a hero id): the player's own copy or a loan, whichever is stronger. Empty = no rule.")]
+        public string requiredHero = "";
+        [Tooltip("Trial fighters on offer here (hero ids): the player may borrow one of them for this fight.")]
+        public List<string> loans = new List<string>();
         [Tooltip("Back-to-back fights with separate teams (Chapter XI): heroes who fought the last clear of this stage (a stage id) can't fight here. Empty = no rule.")]
         public string excludeTeamOf = "";
         public Sprite background;

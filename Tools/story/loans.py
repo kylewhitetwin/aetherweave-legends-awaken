@@ -1,0 +1,85 @@
+"""Trial fighters (Kyle, 27 Dec 2026): which campaign fights the story puts a hero in, and who may be borrowed elsewhere.
+The chapter scripts call apply() on each stage they write, so a rerun keeps the rules. Run this file on its own to write
+them into default_content.json as it stands (nothing else in it changes)."""
+import json, os
+
+# the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
+RULES = {
+    "4-19": {"requiredHero": "tezca_prince"},
+    "6-17": {"soloHero": "bram"},
+    "10-11": {"requiredHero": "bram"},
+    "11-26": {"requiredHero": "kael"},
+}
+
+# hector = Tlachi, kael = Mateo, marrek = Kanek. Only heroes who are on the crew and in that scene, never one who is the enemy there.
+LOANS = {}
+
+
+def _set(ch, first, last, *heroes):
+    for n in range(first, last + 1): LOANS["%d-%d" % (ch, n)] = list(heroes)
+
+
+_set(1, 4, 15, "hector", "reyn", "bram")
+_set(2, 2, 2, "hector", "reyn", "pizo")            # Pizo poles the canoe
+_set(2, 3, 5, "hector", "reyn")
+_set(2, 6, 16, "hector", "reyn", "hildergrant")    # he travels with them from 2-5's end to the gates of Tetzcatlan
+_set(3, 5, 10, "hector", "reyn")
+_set(3, 11, 14, "hector", "reyn", "tzayul")        # he jumps into the canoe at 3-10's end
+_set(4, 1, 7, "hector", "bram", "tzayul")          # Reyn stays in the east
+_set(4, 9, 15, "hector", "bram", "ollin")          # the tunnel; Tzayul is at the feast
+_set(4, 16, 18, "hector", "bram", "tzayul")
+_set(4, 20, 21, "hector", "bram", "xico")          # he follows them once 4-19 is won
+_set(5, 3, 8, "ari", "tavi", "nilo")
+_set(5, 13, 16, "tavi", "nilo")                    # Ari stays with the canoe
+_set(6, 2, 3, "xico", "bram", "tzayul")            # Tlachi stays home
+_set(6, 4, 5, "xico", "bram", "pizo")
+_set(6, 7, 7, "xico", "bram", "marrek")
+_set(6, 8, 11, "xico", "bram", "pizo")             # Kanek keeps the boat
+_set(6, 12, 12, "marrek", "pizo", "xico")
+_set(6, 13, 13, "marrek", "xico", "bram")          # Pizo is on the channel floor
+_set(6, 14, 14, "marrek", "xico", "pizo")
+_set(6, 15, 16, "xico", "bram", "marrek")
+_set(7, 2, 2, "xico", "pizo", "marrek")            # Bram goes home; Kanek waits with the boat after this
+_set(7, 3, 15, "xico", "pizo", "tzayul")
+_set(8, 2, 2, "hector", "reyn", "marrek")
+_set(8, 3, 7, "hector", "reyn")
+_set(8, 9, 18, "hector", "reyn", "kusi")
+_set(9, 1, 7, "hector", "reyn", "kusi")
+_set(9, 9, 12, "hector", "kusi", "kael")           # Mateo changes sides at 9-8
+_set(9, 13, 13, "kael", "hector", "reyn")
+_set(9, 15, 15, "ari", "kusi", "kael")
+_set(10, 2, 15, "bram", "kael", "hector")
+_set(11, 2, 2, "hector", "reyn", "bram")
+_set(11, 5, 5, "reyn", "xico", "kael")
+_set(11, 6, 6, "ari", "xico", "kael")
+_set(11, 8, 8, "hector", "xico", "bram")
+_set(11, 9, 12, "hector", "reyn", "bram")
+_set(11, 14, 15, "ari", "marrek", "xico")          # 11-13 splits the crew: the lake...
+_set(11, 16, 16, "hector", "bram", "kael")         # ...and the south causeway
+_set(11, 17, 17, "reyn", "xico", "kael")
+_set(11, 19, 19, "pizo", "kusi", "ari")
+_set(11, 20, 20, "hector", "bram", "xico")
+_set(11, 21, 21, "kusi", "hector", "reyn")
+_set(11, 22, 22, "xico", "bram", "hector")
+_set(11, 25, 25, "hector", "kael", "bram")
+
+
+def apply(st):
+    """Adds a stage's rule and its trial fighters. Stages without a battle, and those where the story picks the fighter, get none."""
+    for k, v in RULES.get(st["id"], {}).items(): st[k] = v
+    st.pop("loans", None)
+    if st["waves"] and not st.get("soloHero") and not st.get("requiredHero") and st["id"] in LOANS:
+        st["loans"] = list(LOANS[st["id"]])
+    return st
+
+
+if __name__ == "__main__":
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets", "Aetherweave", "Content", "default_content.json")
+    raw = open(path, encoding="utf-8").read()
+    d = json.loads(raw)
+    for s in d["stages"]: apply(s)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    fights = [s for s in d["stages"] if s["waves"] and s["chapter"] >= 0]
+    print("fights", len(fights), "with trial fighters", sum(1 for s in fights if s.get("loans")),
+          "without:", [s["id"] for s in fights if not s.get("loans")])

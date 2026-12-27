@@ -488,8 +488,10 @@ namespace Aetherweave
         /// <summary>
         /// A compact team strip for menus before battle: the current team plus preset shortcuts (two pages of five),
         /// so the team can be swapped without leaving. check (optional) marks heroes that break a rule (badLabel: what their mark says).
+        /// stage (optional, the campaign): shows the team as it fights there, with the story's hero or the trial fighter in his place;
+        /// when someone sits out for him, tapping another hero sits that one out instead.
         /// </summary>
-        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null)
+        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null, StageData stage = null)
         {
             var box = UI.Panel(parent, new Color(0, 0, 0, 0.35f));
             UI.Size(box, -1, 214);
@@ -497,9 +499,15 @@ namespace Aetherweave
             UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(660, 190));
             UI.HLayout(team, 10);
             var t = Game.Save.team;
+            CharacterData sitsOut = null;
+            var extra = stage != null ? StageRules.Extra(stage) : null;
+            var lineup = extra != null ? StageRules.Lineup(stage, out sitsOut) : null;
             for (int i = 0; i < 5; i++)
             {
                 var c = string.IsNullOrEmpty(t[i]) ? null : Game.DB.Character(t[i]);
+                var fighter = lineup != null ? lineup.Find(e => e.slot == i) : null;
+                bool added = fighter != null && fighter.character == extra.character;   // the lent or required hero stands here
+                if (added) c = fighter.character;
                 var cell = UI.Node("Slot" + i, team);
                 UI.Size(cell, 120, 186);
                 if (c == null)
@@ -508,7 +516,7 @@ namespace Aetherweave
                     UI.Place(e.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
                     continue;
                 }
-                bool ok = check == null || check(c);
+                bool ok = added || check == null || check(c);
                 var fr = UI.Image(cell, ok ? UI.RarityColor(c.rarity) : (Color)UI.Red, UI.Rounded, "Frame");
                 UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
                 var h = Game.Owned(c.id);
@@ -523,7 +531,14 @@ namespace Aetherweave
                     var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(xt.rectTransform);
                 }
-                var lv = UI.Text(cell, c.ShortName + (h != null ? "  Lv " + h.level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                if (added)
+                {
+                    var tag = UI.Tag(cell, fighter.loan ? "On loan" : "Story", UI.Gold);
+                    UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(112, 32));
+                }
+                else if (sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
+                int level = added && fighter.loan ? fighter.level : h != null ? h.level : 0;
+                var lv = UI.Text(cell, c.ShortName + (level > 0 ? "  Lv " + level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(130, 32));
             }
 

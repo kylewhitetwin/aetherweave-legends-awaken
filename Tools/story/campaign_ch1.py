@@ -11,6 +11,7 @@ for a named person with Story/Cast art); ("C", asker, [(choice, reply), ...]) a 
 [(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change.
 """
 import json, os, sys
+import loans   # trial fighters: who the story puts in a fight, and who may be borrowed
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 CONTENT = os.path.join(ROOT, "Assets", "Aetherweave", "Content", "default_content.json")
@@ -314,7 +315,7 @@ def main():
               "waves": [{"enemies": w} for w in waves]}
         if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
         if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
-        new_stages.append(st)
+        new_stages.append(loans.apply(st))
     # the banner trials fight a fixed level-28 set of waves: kept as a hidden stage outside the campaign (chapter -1)
     if trial:
         t = dict(trial); t["id"] = "trial"; t["name"] = "Trial"; t["chapter"] = -1; t["intro"] = ""; t["outro"] = ""; t["boss"] = False

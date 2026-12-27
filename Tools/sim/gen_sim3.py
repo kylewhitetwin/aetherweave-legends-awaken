@@ -25,20 +25,28 @@ for m in d['events'][0]['missions']:
     if m.get('kind')=='Trial':
         w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in m['waves'])
         o.append(f'{{var x=new StageData(); x.level={m["level"]}; {w} trials.Add(x); trialN.Add("{m["id"]}");}}')
+# a campaign stage's own rules: who fights there (StageRules)
+def rules(st):
+    if 'chapter' not in st: return ''
+    r=f'x.id="{st["id"]}"; x.chapter={st["chapter"]}; x.isBoss={str(st["boss"]).lower()}; '
+    for k in ('soloHero','requiredHero','excludeTeamOf'):
+        if st.get(k): r+=f'x.{k}="{st[k]}"; '
+    return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
 for st in d['stages']+[m for m in d['events'][0]['missions'] if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
-    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; x.enemyAttack={st.get("attack",1)}f; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
+    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; x.enemyAttack={st.get("attack",1)}f; {rules(st)}{w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
 dg=d['dungeon']
 o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')
 for f in dg['floors']:
     o.append(f'dfl.Add(new[]{{{f["level"]},{f["tierMin"]},{f["tierMax"]},{f["waves"]},{f["enemies"]}}}); dboss.Add({("EN[\""+f["boss"]+"\"]") if f.get("boss") else "null"});')
-# the scorecard (score_body.cs): the player's path by chapter, and the campaign's duels
+# the scorecard (score_body.cs): the player's path by chapter, the campaign's duels, and the fights where a hero must be in the team
 if 'PATH[' in open(BODY).read():
     pj=json.load(open('Tools/sim/path.json'))['chapters']
     o.append('var PATH=new float[][]{'+','.join('new[]{'+','.join(str(float(c[k]))+'f' for k in ('asc','weapon','weaponAsc','relic','moves'))+'}' for c in pj)+'};')
     o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages'] if s.get('soloHero') or s.get('solo'))+'};')
+    o.append('var REQ=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s['requiredHero']) for s in d['stages'] if s.get('requiredHero'))+'};')
 o.append(open(BODY).read())
 o.append('}}')
 open(OUT,'w').write('\n'.join(o))
