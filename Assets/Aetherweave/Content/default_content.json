@@ -4893,7 +4893,7 @@
    "intro": "stage_4-19",
    "outro": "stage_4-19_after",
    "place": "",
-   "power": 2.06,
+   "power": 1.95,
    "attack": 0.752,
    "waves": [
     {
@@ -5834,8 +5834,8 @@
    "intro": "stage_6-17",
    "outro": "stage_6-17_after",
    "place": "",
-   "power": 1.56,
-   "attack": 0.885,
+   "power": 0.34,
+   "attack": 0.121,
    "waves": [
     {
      "enemies": [
@@ -7463,7 +7463,7 @@
    "outro": "stage_10-11_after",
    "place": "",
    "power": 1.0,
-   "attack": 0.688,
+   "attack": 0.648,
    "waves": [
     {
      "enemies": [
