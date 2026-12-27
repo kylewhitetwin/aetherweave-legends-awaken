@@ -22,7 +22,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - **Step 4 is built** (`Core/Keepsakes.cs`, `UI/KeepsakesUI.cs`, `Game.BondStage`; details in `HANDOFF.md`): the bond stages' names and the Keepsakes page. Not yet seen in Unity.
 - **Step 5 is built** (`Core/Favours.cs`, `UI/FavoursUI.cs`; details in `HANDOFF.md`): the favour board with the first twelve. Not yet seen in Unity. Still to write: one for Xook and Tochin, more for variety, and the camp's set (step 7). **Next: step 6** (pair scenes and banter). For Muse: 43 keepsake pictures.
 - **Left for the scene sort (step 8):** the 35 scenes that open only in Act 2 but happen in the city (`DurganFreed` / `BartholomewFreed` in `StoryNeed`), and camp versions of the stars, bath and room scenes (only `noct/stars` and `bartholomew/bath` fit as written).
-- **For Muse:** 25 place-and-hour pairs have scenes but no painting at that hour in the plan (for example the reeds at dawn, the West Gate at sundown, the temple steps at night). Those scenes use the place's plain painting.
+- **Backgrounds are in** (74 of Muse's 86; the cuts, their stand-ins and Muse's fix list are in `HANDOFF.md`, "The Hearth's paintings"). A scene set at an hour its place isn't painted at is tinted.
 
 ## Where things are
 

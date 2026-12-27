@@ -7,8 +7,11 @@ namespace Aetherweave
     /// exile camp), each with its painted background, the times of day Muse paints it at, and the campaign background that
     /// stands in until the painting arrives. The file names and times are the plan's "Backgrounds for Muse" list.
     ///
-    /// Paintings go in Resources/Hearth as bg_&lt;name&gt;.png. The first time listed for a place is the plain file
-    /// (bg_tavern.png by day, bg_lookout.png by night); the others add their time (bg_tavern_night.png, bg_canals_dusk.png).
+    /// Paintings are Resources/Hearth/bg_&lt;name&gt;.jpg (Muse's PNGs saved as high-quality JPEGs to keep the project small). 74 of
+    /// Muse's 86 are in: the rest looked too much like others (owner, 26 Dec), so a few places share one or use a campaign
+    /// background (Your Room, the homes of Mapach and Nsaku, Reyn's camp, Renzo's clinic). The first time listed for a place is the plain file
+    /// (bg_tavern by day, bg_lookout by night); the others add their time (bg_tavern_night, bg_reeds_dusk). Light() tints a
+    /// painting toward an hour it wasn't painted at.
     /// They are loaded by name when a scene opens, not held by the database, so 72 big paintings never sit in memory.
     ///
     /// In Act 2 a city scene plays as a flashback in its city place; a scene listed in CampReady plays at the camp instead.
@@ -32,7 +35,7 @@ namespace Aetherweave
         }
 
         static readonly Time[] AtDay = { Time.Day }, AtDawn = { Time.Dawn }, AtDusk = { Time.Dusk }, AtNight = { Time.Night },
-            DayNight = { Time.Day, Time.Night }, DayDusk = { Time.Day, Time.Dusk }, DawnDay = { Time.Dawn, Time.Day };
+            DayNight = { Time.Day, Time.Night }, NightDay = { Time.Night, Time.Day }, DayDusk = { Time.Day, Time.Dusk }, DawnDay = { Time.Dawn, Time.Day };
 
         static readonly Dictionary<string, Place> all = Build();
 
@@ -57,7 +60,7 @@ namespace Aetherweave
             Add(d, "The Palace Roof", "lookout", AtNight, "sky");
             Add(d, "Bathhouse", "bathhouse", AtDay, "sanctum", true);
             Add(d, "The Great Bathhouse", "bathhouse", AtDay, "sanctum", true);
-            Add(d, "Your Room", "room", DayNight, "palace", true);
+            Add(d, "Your Room", "palace", NightDay, "palace", true);   // the campaign's bg_palace, a night painting; Muse's day one will be bg_palace_day
             Add(d, "Palace Courtyard", "courtyard", AtDay, "council");
             Add(d, "Palace Garden", "garden", DayNight, "ruins");
             Add(d, "The Night Garden", "garden", DayNight, "camp");
@@ -81,8 +84,8 @@ namespace Aetherweave
             // ---- Act 1: heroes' own places ----
             Add(d, "The Dawn Mural", "place_nilo", AtDay, "market");
             Add(d, "Kanek's Home", "place_kanek", AtDay, "home", true);
-            Add(d, "Mapach's Home", "place_mapach", AtDay, "home", true);
-            Add(d, "Nsaku's Home", "place_nsaku", AtDay, "home", true);
+            Add(d, "Mapach's Home", "home", AtNight, "home", true);
+            Add(d, "Nsaku's Home", "home", AtNight, "home", true);
             Add(d, "Tochin's Loft", "place_tochin", AtDay, "palace", true);
             Add(d, "Tezca's Room", "place_tezca", AtDay, "palace", true);
             Add(d, "Mazātl's Herb Garden", "place_mazatl", AtDay, "ruins");
@@ -105,12 +108,12 @@ namespace Aetherweave
             Add(d, "Huo's Clinic", "place_huo", AtDay, "home", true);
             Add(d, "Suamo's Guest House", "place_suamo", AtDay, "home", true);
             Add(d, "Acoatl's Home", "place_acoatl", AtDay, "home", true);
-            Add(d, "Reyn's Camp", "place_reyn", AtNight, "camp");
-            Add(d, "Renzo's Clinic", "place_renzo_clinic", AtDay, "home", true);
+            Add(d, "Reyn's Camp", "camp", AtNight, "camp");
+            Add(d, "Renzo's Clinic", "place_huo", AtDay, "home", true);
             Add(d, "The Carving Yard", "place_carving", AtDay, "council");
             // ---- Act 2: the exile camp ----
             Add(d, "The Camp Kitchen", "camp_kitchen", DayNight, "camp", false, true);
-            Add(d, "The River", "river", DayDusk, "sky", false, true);
+            Add(d, "The River", "river", AtDay, "sky", false, true);
             Add(d, "The Lookout Rock", "lookout_rock", AtNight, "night", false, true);
             Add(d, "The Hot Springs", "hot_springs", AtDay, "ruins", false, true);
             Add(d, "Your Tent", "tent", DayNight, "camp", false, true);
@@ -171,14 +174,50 @@ namespace Aetherweave
             var p = Get(place);
             if (p == null) return l;
             string art = p.art;
-            if (outing == "canoe") { art = "canals"; if (t == Time.Dusk) l.Add("canals_dusk"); }   // the canoe scenes are painted from the canoe, on the canals
+            if (outing == "canoe") art = "canals";   // the canoe scenes are painted from the canoe, on the canals
             else
             {
-                if (outing == "nilo_final1" || outing == "nilo_final2") l.Add("market_gate_murals");   // both murals are up by his final scene
+                if (outing == "nilo_final1" || outing == "nilo_final2") l.Add("market_gate_final");   // both murals are up by his final scene
                 if (p.times[0] != t && System.Array.IndexOf(p.times, t) >= 0) l.Add(art + "_" + t.ToString().ToLowerInvariant());
             }
             l.Add(art);
             return l;
+        }
+
+        /// <summary>The hour a painting shows, from its file name.</summary>
+        public static Time Shown(string place, string art)
+        {
+            if (art == "canals" || art == "market_gate_final") return Time.Day;
+            if (art.EndsWith("_night", System.StringComparison.Ordinal)) return Time.Night;
+            if (art.EndsWith("_dusk", System.StringComparison.Ordinal)) return Time.Dusk;
+            if (art.EndsWith("_day", System.StringComparison.Ordinal)) return Time.Day;
+            var p = Get(place);
+            return p != null ? p.times[0] : Time.Day;
+        }
+
+        /// <summary>The hour a stand-in shows: some campaign backgrounds are night or firelit pictures.</summary>
+        public static Time ShownStandIn(string key)
+        {
+            switch (key)
+            {
+                case "night": case "palace": case "home": case "camp": case "sanctum": return Time.Night;
+                case "dusk": case "festival": case "market_eve": return Time.Dusk;
+                case "dawn": return Time.Dawn;
+            }
+            return Time.Day;
+        }
+
+        /// <summary>The tint that takes a picture from the hour it shows to the scene's: blue for night (softer indoors, by the
+        /// fire), warm at sundown, a pale rose at dawn. A picture already darker than the scene stays as it is.</summary>
+        public static UnityEngine.Color Light(string place, Time shown, Time want)
+        {
+            var p = Get(place);
+            bool indoor = p != null && p.indoor;
+            if (want == shown || want == Time.Any || shown == Time.Night) return UnityEngine.Color.white;
+            if (want == Time.Night) return indoor ? new UnityEngine.Color(0.66f, 0.6f, 0.68f, 1f) : new UnityEngine.Color(0.42f, 0.48f, 0.74f, 1f);
+            if (indoor || want == Time.Day) return UnityEngine.Color.white;
+            if (want == Time.Dusk) return new UnityEngine.Color(1f, 0.78f, 0.64f, 1f);
+            return shown == Time.Dusk ? UnityEngine.Color.white : new UnityEngine.Color(1f, 0.9f, 0.84f, 1f);
         }
 
         /// <summary>The campaign background (Art/Backgrounds/bg_&lt;key&gt;) that stands in for a place: indoor places keep theirs;

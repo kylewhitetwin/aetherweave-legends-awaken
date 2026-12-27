@@ -55,7 +55,7 @@ namespace Aetherweave.EditorTools
         public const string Lodge2DRoot = "Assets/Aetherweave/Resources/Lodge2D";
         /// <summary>The Keepsakes page's pictures (one per hero, &lt;hero id&gt;.png): sprites.</summary>
         public const string KeepsakeRoot = "Assets/Aetherweave/Resources/Keepsakes/";
-        /// <summary>The Hearth's painted places (bg_&lt;name&gt;.png, HearthPlaces): textures loaded by name when a scene opens.</summary>
+        /// <summary>The Hearth's painted places (bg_&lt;name&gt;.jpg, HearthPlaces): textures loaded by name when a scene opens.</summary>
         public const string HearthRoot = "Assets/Aetherweave/Resources/Hearth/";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
         /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
@@ -241,6 +241,12 @@ namespace Aetherweave.EditorTools
                 ti.isReadable = false;
                 ti.textureCompression = TextureImporterCompression.Compressed;
                 ti.maxTextureSize = 4096;
+                if (path.StartsWith(HearthRoot))
+                {
+                    // always about full screen, so no mipmaps; and keep 2560x1440 (Unity would squeeze it to a power of two)
+                    ti.mipmapEnabled = false;
+                    ti.npotScale = TextureImporterNPOTScale.None;
+                }
                 AndroidAstc(ti, AndroidBlock(path));
                 return;
             }
