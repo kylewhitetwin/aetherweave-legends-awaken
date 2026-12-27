@@ -23087,7 +23087,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Wait! Ollin, the lamp oil!",
+     "text": "Wait! Ollin, the chia oil!",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
@@ -23096,7 +23096,7 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "text": "That's for the lamp!",
+     "text": "That's for the torches!",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
@@ -23105,7 +23105,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "He's the lamp now!",
+     "text": "He's the torch now!",
      "choices": [],
      "emotion": "happy"
     },
@@ -23277,7 +23277,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Up the rope and into the storerooms' lower passages. The lamps are out down here, on purpose.",
+     "text": "Up the rope and into the storerooms' lower passages. The torches are out down here, on purpose.",
      "choices": []
     }
    ]
@@ -23292,13 +23292,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Total dark. Ollin's lamp is empty; its oil went on Bram.",
+     "text": "Total dark. Ollin's oil pot is empty; it went on Bram.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "ollin",
-     "text": "I packed four spare wicks. Two flints. A blanket. Honey rolls. And not one drop of extra oil.",
+     "text": "I packed four spare torches. A fire drill. A blanket. Honey rolls. And not one drop of extra oil.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -23316,7 +23316,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the wall, a patch of moss glows the palest green. Mazātl scrapes it gently into the lamp's bowl, murmuring to it, and it glows brighter.",
+     "text": "On the wall, a patch of moss glows the palest green. Mazātl scrapes it gently into the clay pot, murmuring to it, and it glows brighter.",
      "choices": []
     },
     {
@@ -23510,7 +23510,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The floor bursts. Up through the planks comes an alligator covered in lamp oil and grain dust, with everyone else behind him.",
+     "text": "The floor bursts. Up through the planks comes an alligator covered in chia oil and grain dust, with everyone else behind him.",
      "choices": []
     },
     {
