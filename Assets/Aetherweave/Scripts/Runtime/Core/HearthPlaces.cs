@@ -7,8 +7,8 @@ namespace Aetherweave
     /// exile camp), each with its painted background, the times of day Muse paints it at, and the campaign background that
     /// stands in until the painting arrives. The file names and times are the plan's "Backgrounds for Muse" list.
     ///
-    /// Paintings are Resources/Hearth/bg_&lt;name&gt;.jpg (Muse's PNGs saved as high-quality JPEGs to keep the project small). 74 of
-    /// Muse's 86 are in: the rest looked too much like others (owner, 26 Dec), so a few places share one or use a campaign
+    /// Paintings are Resources/Hearth/bg_&lt;name&gt;.jpg (Muse's PNGs saved as high-quality JPEGs to keep the project small). 75 are
+    /// in: twelve of Muse's first 86 looked too much like others (owner, 26 Dec), so a few places share one or use a campaign
     /// background (Your Room, the homes of Mapach and Nsaku, Reyn's camp, Renzo's clinic). The first time listed for a place is the plain file
     /// (bg_tavern by day, bg_lookout by night); the others add their time (bg_tavern_night, bg_reeds_dusk). Light() tints a
     /// painting toward an hour it wasn't painted at.
@@ -60,7 +60,7 @@ namespace Aetherweave
             Add(d, "The Palace Roof", "lookout", AtNight, "sky");
             Add(d, "Bathhouse", "bathhouse", AtDay, "sanctum", true);
             Add(d, "The Great Bathhouse", "bathhouse", AtDay, "sanctum", true);
-            Add(d, "Your Room", "palace", NightDay, "palace", true);   // the campaign's bg_palace, a night painting; Muse's day one will be bg_palace_day
+            Add(d, "Your Room", "palace", NightDay, "palace", true);   // the campaign's bg_palace is its night painting; by day it's Muse's bg_palace_day
             Add(d, "Palace Courtyard", "courtyard", AtDay, "council");
             Add(d, "Palace Garden", "garden", DayNight, "ruins");
             Add(d, "The Night Garden", "garden", DayNight, "camp");

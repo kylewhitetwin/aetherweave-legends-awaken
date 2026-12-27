@@ -1140,7 +1140,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       foreach(var pl in places) foreach(var t in pl.times){ var want=HearthPlaces.Art(pl.name,"",t)[0]; used.Add(want); if(!have.Contains(want) && !shared.Contains(pl.art)) lost+=" "+want; }
       foreach(var ac in new[]{false,true}) foreach(var nt in new[]{false,true}){ var n=HearthPlaces.HearthArt(ac,nt)[0]; used.Add(n); if(!have.Contains(n)) lost+=" "+n; }
       string spare=""; foreach(var n in have) if(!used.Contains(n) && !n.StartsWith("camp_") && !n.StartsWith("quarter_")) spare+=" "+n;
-      Check(lost=="","Hearth: every place has its painting"+lost); Check(spare=="" && have.Count==74,"Hearth: every painting has a place (the camp's quarters wait for step 7)"+spare); }
+      Check(lost=="","Hearth: every place has its painting"+lost); Check(spare=="" && have.Count==75,"Hearth: every painting has a place (the camp's quarters wait for step 7)"+spare); }
     Check(HearthPlaces.Light("The West Gate",HearthPlaces.Time.Day,HearthPlaces.Time.Dusk).b<0.7f && HearthPlaces.Light("Palace Courtyard",HearthPlaces.Time.Day,HearthPlaces.Time.Night).r<0.5f && HearthPlaces.Light("Your Room",HearthPlaces.ShownStandIn("palace"),HearthPlaces.Time.Night)==Color.white && HearthPlaces.Shown("The Temple Steps","temple_steps")==HearthPlaces.Time.Dawn && HearthPlaces.Shown("The Temple Steps","temple_steps_day")==HearthPlaces.Time.Day,"Hearth: a painting is tinted toward the scene's hour, and one already at that hour isn't");
     // step 2: no scene waits for an hour, and Act 2 turns city scenes into flashbacks
     string start=db.act2StartsAfter; var act=new List<string>(SL.cleared); SL.cleared.Remove(start);
