@@ -98,24 +98,37 @@ namespace Aetherweave
             routine = GameRoot.I.StartCoroutine(Run(label));
         }
 
+        /// <summary>A plain layer over the whole screen, camera hole and all. Taps go through it.</summary>
+        static Image Edge(Transform parent, Color c, string name)
+        {
+            var i = CoverScreen.On(UI.Image(parent, c, UI.White, name));
+            i.raycastTarget = false;
+            return i;
+        }
+
+        /// <summary>The strip beside the camera hole: people walk out past it, not just out of the safe area.</summary>
+        static float HoleStrip { get { var e = ScreenFit.Insets; return Mathf.Max(e.x, e.z); } }
+
         void Build(string label)
         {
             root = GameRoot.I.Overlay("Story");
-            bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), talk != null ? talk.light : Color.white);
-            var shade = UI.Image(root, Color.white, UI.White, "Shade");
-            UI.Fill(shade.rectTransform);
+            // the scene reaches the real edge of the screen, past the camera hole, on black: nothing behind it (a battlefield, the
+            // map) shows in the strip there (Kyle, 27 Dec). The cast, the text and the buttons stay in the safe area.
+            var ground = Edge(root, Color.black, "Ground");
+            bg = UI.Cover(ground.transform, scene.background != null ? scene.background : Game.DB.Background("ruins"), talk != null ? talk.light : Color.white);
+            var shade = Edge(root, Color.white, "Shade");
             var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.55f);
             UI.Hit(root, Advance);
             // the cast stands here, between the scene and the text box
             stage = UI.Fill(UI.Node("Stage", root));
             // a full-screen story picture covers the place and the cast, under the curtain and the text box
-            picture = UI.Cover(root, null, Color.white);
+            // (its own frame reaches the screen's edge; the picture slides up inside it)
+            picture = UI.Cover(CoverScreen.On(UI.Node("PictureFrame", root)), null, Color.white);
             pictureFade = picture.transform.parent.gameObject.AddComponent<CanvasGroup>();
             pictureFade.alpha = 0f; pictureFade.blocksRaycasts = false; pictureFade.interactable = false;
             pictureFade.gameObject.SetActive(false);
             // a black curtain for scene cuts
-            curtain = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Curtain");
-            UI.Fill(curtain.rectTransform);
+            curtain = Edge(root, new Color(0, 0, 0, 0), "Curtain");
             BuildBox();
 
             choiceBox = UI.Node("Choices", root);
@@ -256,9 +269,8 @@ namespace Aetherweave
         IEnumerator Run(string label)
         {
             box.gameObject.SetActive(false);
-            var card = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "TitleCard");
-            UI.Fill(card.rectTransform);
-            card.raycastTarget = false;
+            var card = UI.Fill(UI.Node("TitleCard", root));
+            Edge(card, new Color(0.026f, 0.022f, 0.018f, 0.6f), "Back");
             string cardLead = label != null && label != scene.title ? label : (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY");
             var head = UI.Text(card.transform, cardLead.ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Place(head.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1400, 40));
@@ -352,9 +364,8 @@ namespace Aetherweave
             if (string.IsNullOrEmpty(text)) yield break;
             bool boxOn = box.gameObject.activeSelf;
             box.gameObject.SetActive(false);
-            var card = UI.Image(root, new Color(0f, 0f, 0f, 1f), UI.White, "TitleCardLine");
-            UI.Fill(card.rectTransform);
-            card.raycastTarget = false;
+            var card = UI.Fill(UI.Node("TitleCardLine", root));
+            Edge(card, Color.black, "Back");
             var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0f; cg.blocksRaycasts = false;
             var rows = UI.Node("Rows", card.transform);
             UI.Place(rows, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 700));
@@ -1088,7 +1099,7 @@ namespace Aetherweave
             }
             var slots = Layout();
             float target = slots.ContainsKey(a) ? slots[a] : 0.5f;
-            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
             a.move = ParseMove(style, Move.Walk);
             a.leaving = false;
             a.toX = target;
@@ -1111,7 +1122,7 @@ namespace Aetherweave
             a.move = ParseMove(style, Move.Walk);
             string s = (side ?? "").ToLowerInvariant();
             bool toLeft = s == "left" || (s != "right" && a.x < 0.5f);
-            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
             a.fromX = a.x;
             a.toX = a.move == Move.Fade || a.move == Move.Sink ? a.x : toLeft ? -off : 1f + off;
             a.dir = Mathf.Sign(a.toX - a.fromX);
