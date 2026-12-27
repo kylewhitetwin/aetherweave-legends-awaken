@@ -127,7 +127,7 @@ namespace Aetherweave
         }
 
         /// <summary>The places that have a builder.</summary>
-        public static bool Built(StageKind k) { return k == StageKind.Courtyard; }
+        public static bool Built(StageKind k) { return k == StageKind.Courtyard || k == StageKind.Jungle || k == StageKind.Fields; }
 
         /// <summary>Builds the fight's place under root. quality: 0 low, 1 medium, 2 high.</summary>
         public static StagePlace Build(BattleOutcome outcome, StageData stage, Transform root, int quality)
@@ -137,6 +137,7 @@ namespace Aetherweave
 
         public static StagePlace Build(StageChoice c, Transform root, int quality)
         {
+            if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             return CourtyardStage.Build(root, quality, c);
         }
     }
