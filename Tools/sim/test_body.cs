@@ -1109,7 +1109,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   LodgeCityScreen.SaveSceneChoice("ozric","room",1,2); LodgeCityScreen.MarkSceneSeen("ozric","room");
   Check(LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final2") && !LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final1"),"Lodge: keeping Acoatl's curse opens the matching final scene");
   // Lucien, Noct and Ishan: each final scene waits for his room and follows your answer there
-  foreach (var hid in new[]{"lucien","noct","ishan"})
+  foreach (var hid in new[]{"lucien","noct","ishan","griff","thane","lumen","toma"})
   {
     Check(!LodgeCityScreen.AllScenes(hid).Exists(e=>e.outing!=null && e.outing.Contains("_final")),"Lodge: "+hid+"'s final scene is hidden before his room scene");
     LodgeCityScreen.SaveSceneChoice(hid,"room",1,1); LodgeCityScreen.MarkSceneSeen(hid,"room");

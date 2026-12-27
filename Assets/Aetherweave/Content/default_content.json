@@ -885,7 +885,7 @@
    "rarity": 3,
    "element": "solar",
    "role": "Support",
-   "weapon": "Paper Lantern",
+   "weapon": "Lantern",
    "personality": "Gracious",
    "quote": "Lights the way home for anyone who wanders too far.",
    "skillName": "Lantern Glow",
@@ -896,9 +896,9 @@
    "voicePitch": 1.4516129032258065,
    "tapLines": [
     "The lantern's lit. You'll always find your way back.",
-    "I made tea. Too much tea. Please help.",
+    "I made cacao. Too much cacao. Please help.",
     "Little lights add up, you know.",
-    "Grandma says a warm hearth beats a full purse. She's right."
+    "Grandmother always said a warm hearth beats a full purse. She was right."
    ],
    "outfit": "#c87a2a",
    "outfit2": "#5a3a2a",
@@ -9652,7 +9652,7 @@
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "So. One of Aldent's men found me today. Offered triple pay, if I'd come back and serve."
+     "text": "So. One of the strangers from the ships found me today. Offered triple pay, if I'd come back and serve."
     },
     {
      "kind": "Say",
@@ -9843,7 +9843,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Toma is lighting paper lanterns along the path back to camp."
+     "text": "Toma is lighting paper lanterns along the palace steps."
     },
     {
      "kind": "Say",
@@ -9853,7 +9853,7 @@
     {
      "kind": "Say",
      "speaker": "toma",
-     "text": "This one's yours, Weaver. It's got your name on it. Well, a drawing of you."
+     "text": "This one's yours, Weaver. I've painted you on it."
     },
     {
      "kind": "Choice",
@@ -9886,18 +9886,18 @@
    "id": "toma_ep2",
    "owner": "toma",
    "episode": 1,
-   "title": "Too Much Tea",
+   "title": "Too Much Cacao",
    "background": "camp",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Toma is surrounded by teapots. So many teapots."
+     "text": "Toma is surrounded by pots of cacao. So many pots."
     },
     {
      "kind": "Say",
      "speaker": "toma",
-     "text": "I wanted to make tea for everyone. I may have miscounted everyone."
+     "text": "I wanted to make cacao for everyone. I may have miscounted everyone."
     },
     {
      "kind": "Say",
@@ -9911,23 +9911,23 @@
      "choices": [
       {
        "text": "I'll drink two pots.",
-       "reply": "My hero! Here, this one's honey. That one's... I don't remember. Brave choice."
+       "reply": "My hero! Here, this one's honey. That one's chilli. That one's... I don't remember. Brave choice."
       },
       {
-       "text": "Let's invite the village.",
-       "reply": "Oh! That's brilliant! More people, more tea, fewer pots!"
+       "text": "Let's invite the street.",
+       "reply": "Oh! That's brilliant! More people, fewer pots!"
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "By evening the camp is full of neighbours and empty teapots."
+     "text": "By evening the courtyard is full of neighbours and empty pots."
     },
     {
      "kind": "Say",
      "speaker": "toma",
-     "text": "See? Little lights add up. So does tea."
+     "text": "See? Little lights add up. So does cacao."
     }
    ]
   },
@@ -9946,7 +9946,7 @@
     {
      "kind": "Say",
      "speaker": "toma",
-     "text": "Every year my village sent lanterns out for people we missed."
+     "text": "Every year my town sent lanterns out for people we missed."
     },
     {
      "kind": "Say",
@@ -9976,7 +9976,7 @@
     {
      "kind": "Say",
      "speaker": "toma",
-     "text": "Keep it lit. I'll always find you."
+     "text": "Keep it lit. Then nobody can say they couldn't find us."
     }
    ]
   },
@@ -12703,7 +12703,7 @@
    "id": "thane_ep2",
    "owner": "thane",
    "episode": 1,
-   "title": "Five Minutes",
+   "title": "Two Minutes",
    "background": "dusk",
    "lines": [
     {
@@ -12714,7 +12714,7 @@
     {
      "kind": "Say",
      "speaker": "thane",
-     "text": "Corin says I should practise setting it aside. A few minutes a day. For my shoulders."
+     "text": "I've decided to practise setting it aside. A little each day. For my shoulders."
     },
     {
      "kind": "Say",
@@ -12745,7 +12745,7 @@
     {
      "kind": "Say",
      "speaker": "thane",
-     "text": "Five minutes. Tomorrow, six. Even oaks only grow one ring a year.",
+     "text": "Two minutes. Tomorrow, three. Even oaks only grow one ring a year.",
      "emotion": "happy"
     }
    ]
@@ -12847,7 +12847,7 @@
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "At home, my village hid in the dark when the Foosa were near. I would sing loud, to draw their attention away from the children. Silence is the dangerous part."
+     "text": "At home, when the Foosa came close, I sang as loud as I could, from the wrong tree. Then they came looking for me, and not for the little ones. Silence is the dangerous part."
     },
     {
      "kind": "Say",
@@ -12878,7 +12878,7 @@
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "On nights when the Foosa raided my home village, I played so softly the raiders couldn't hear, to keep my siblings from crying. They and the crickets were the only ones who heard. My first audience."
+     "text": "When the raiders were still far off, I'd play so softly that only my little brothers and sisters could hear. Them and the crickets. My first audience."
     },
     {
      "kind": "Choice",
@@ -15309,60 +15309,6 @@
      "kind": "Say",
      "speaker": "reyn",
      "text": "The Serpent Roots are under Events. Go as far as you dare.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "bonus_griff",
-   "owner": "",
-   "episode": -1,
-   "title": "Paid in Full",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nsaku drops a heavy purse on your table. It clinks. Some of the coins are Spanish. He seems very pleased about that.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "Heh. That's your share. Nsaku pays his debts. Usually. Eventually.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "griff",
-     "text": "",
-     "choices": [
-      {
-       "text": "Keep it. Friends don't keep tabs.",
-       "reply": "Friends, huh? ...That's a new kind of contract. No coin, no exit clause. Heh. Scary."
-      },
-      {
-       "text": "Where did you even get this?",
-       "reply": "You don't want to know. Okay, you want to know. One of Aldent's scouts. A very rude scout. He won't miss it."
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "Look. Fifteen years, nobody paid me a single coin. Now I pay everyone. Most fun I've ever had with money.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "So if I'm loud in the lodge at three in the morning? That's me celebrating. Don't take it personal.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He leaves the purse anyway. Inside, under the coins, is a crooked little drawing of the whole team, Nsaku in the middle, laughing.",
      "choices": []
     }
    ]
@@ -34202,19 +34148,37 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "He sings it the way he always does, with one line tucked underneath for nobody in particular: come and help, come and help, whoever you are.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "On the twentieth verse, the stars over the canopy begin to turn, and a ring of light opens around the music itself.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "Oh no. Oh no, not mid-song...",
+     "text": "Oh. Oh! Somebody heard!",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks down once at the little ones in the branches, still half awake, and keeps playing all the way through. On the far side, the song is still going.",
+     "text": "Nobody comes out of it. He leans closer. On the far side, very faintly, somebody else is asking for help.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "...Oh. It's that way round.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks down at the little ones in the branches. The eldest nods at him, and picks up the tune where he left it. He goes through still singing. On the far side, the song is still going.",
      "choices": []
     }
    ]
@@ -38728,11 +38692,6 @@
   ]
  },
  "bonusStories": [
-  {
-   "hero": "griff",
-   "stage": "",
-   "story": "bonus_griff"
-  },
   {
    "hero": "marrek",
    "stage": "11-4",

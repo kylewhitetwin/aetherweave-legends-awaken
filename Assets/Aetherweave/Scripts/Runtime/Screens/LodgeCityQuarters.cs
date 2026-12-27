@@ -1360,8 +1360,8 @@ namespace Aetherweave
 
             public static void Nsaku(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // barrels along one wall (one with a tap), a stew pot on a brazier, mugs hung on pegs, an old Spanish shield
-                for (int k = 0; k < 3; k++) s.Round("Barrel", Lit(CityTex.Wood(), C(130, 90, 56)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.5f, 0f, 1.0f + k * 0.95f)), 0.4f, 0.9f, 12, 1f);
+                // great clay jars along one wall, a stew pot on a brazier, mugs hung on pegs, an old Spanish shield
+                for (int k = 0; k < 3; k++) s.Round("PulqueJar", Lit(CityTex.Plaster(), C(158, 92, 60)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.5f, 0f, 1.0f + k * 0.95f)), 0.4f, 0.9f, 12, 1f);
                 s.Round("Brazier", s.mStoneDark, hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 1.0f)), 0.35f, 0.5f, 10, 1f);
                 s.Round("StewPot", Lit(null, C(50, 46, 44)), hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0.5f, d - t - 1.0f)), 0.3f, 0.35f, 12, 1f, false);
                 for (int k = 0; k < 5; k++) s.Round("Mug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(-0.9f + k * 0.4f, 1.5f, d - t - 0.12f)), 0.07f, 0.14f, 8, 1f, false);
@@ -1370,7 +1370,7 @@ namespace Aetherweave
                 var dog = s.Piece("ChildsDrawing", Meshes.Quad(0.32f, 0.24f, 0f), Lit(PersonalTex.HomeDrawing(false), Color.white), hs);   // a child's drawing of a dog where the badge was
                 dog.transform.localPosition = new Vector3(hw - t - 0.13f, 1.72f, 1.6f); dog.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
                 // approved 20 Dec ("The north ring: lines for approval")
-                s.LookAt("Look at the barrels", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.0f)), "Three barrels, chalked BEST, BETTER and DON'T. The tap is on DON'T.");
+                s.LookAt("Look at the jars", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.0f)), "Three jars. One's painted with a smile, one with a bigger smile, and one with a skull. The ladle's in the one with the skull.");
                 s.LookAt("Look at the stew pot", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 2.0f)), "A black pot bubbling on a brazier. It smells of chilli, beans and something he won't name.");
                 s.LookAt("Look at the shield", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.6f)), "A battered Spanish shield, scraped clean of its old crest. A child's drawing of a dog is stuck where the crest used to be.");
             }

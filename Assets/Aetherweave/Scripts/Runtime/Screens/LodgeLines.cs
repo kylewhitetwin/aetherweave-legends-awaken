@@ -247,9 +247,9 @@ namespace Aetherweave
         // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
         [NoAutoStaticsCleanup] public static readonly Line[] LumenStage =
         {
-            L(Emotion.Happy, "Ladies, gentlemen, and that one pigeon! Welcome to the show!"),
-            L(Emotion.Happy, "A stage of my own. After all those taverns, Weaver. A stage of my OWN."),
-            L(Emotion.Happy, "Caelum dances better when I play. I play better when he dances. It's very efficient."),
+            L(Emotion.Happy, "Ladies, gentlemen, and that one dove! Welcome to the show!"),
+            L(Emotion.Happy, "A stage of my own. After all those branches, Weaver. A stage of my OWN."),
+            L(Emotion.Happy, "Cuica dances better when I play. I play better when he dances. It's very efficient."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] CaelumPavilion =
         {
@@ -292,7 +292,7 @@ namespace Aetherweave
             { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
             { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling is almost like a sky. Almost.") } },
             { "brannoc", new[] { L(Emotion.Embarrassed, "The water rose when I got in. I apologised to everyone."), L(Emotion.Neutral, "No gold tonight. Just a bear.") } },
-            { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
+            { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "One of my regulars says I talk too much in the bath. He can bathe somewhere quieter.") } },
             { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
             { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
             { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good bronze and a good bath. Both take heat and patience.") } },
@@ -388,7 +388,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] TomaWorkshop =
         {
             L(Emotion.Happy, "Morning, Weaver! Mind the paper, it's still drying. And the glue. And the other glue."),
-            L(Emotion.Neutral, "Every lantern in the market came through that door. Most of them came back through it too. Repairs."),
+            L(Emotion.Neutral, "Every lantern in the market came through that doorway. Most of them came back through it too. Repairs."),
             L(Emotion.Embarrassed, "I name them all. That one's Ember. That one's also Ember. I ran out of names in the spring."),
             L(Emotion.Serious, "Hold it up to the light. See the little fox in the corner? That's how you know it's one of mine."),
         };
@@ -570,7 +570,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Serious, "The dark is honest. It never pretends to be the day."), L(Emotion.Neutral, "Look away twice and I'm gone. Look away once and I'm curious.") } } },
             { "toma", new[] {
                 new[] { L(Emotion.Happy, "This one's for the bridge. This one's for the stairs. This one's… for you!"), L(Emotion.Happy, "Every lantern I make has a little wish folded inside.") },
-                new[] { L(Emotion.Happy, "One more street and the whole city's glowing. Want to help?"), L(Emotion.Serious, "Nobody gets lost on my watch. Not while I've got matches.") } } },
+                new[] { L(Emotion.Happy, "One more street and the whole city's glowing. Want to help?"), L(Emotion.Serious, "Nobody gets lost on my watch. Not while I've got a spark.") } } },
         };
     }
 }

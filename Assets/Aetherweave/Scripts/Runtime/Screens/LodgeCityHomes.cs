@@ -115,7 +115,7 @@ namespace Aetherweave
                 case "brannoc":   // Suamo's guest house: a maize hearth, his gold bench, the bowl of lake water, eight mats
                     QuarterProps.Suamo(this, hs, hw, d, h, t, tx);
                     break;
-                case "griff":   // barrels, a stew pot, mugs, his old shield
+                case "griff":   // Nsaku: great jars, a stew pot, mugs, his old shield
                     QuarterProps.Nsaku(this, hs, hw, d, h, t, tx);
                     break;
                 case "ishan":   // star charts, stick charts, cold tea, a pastry, a paddle

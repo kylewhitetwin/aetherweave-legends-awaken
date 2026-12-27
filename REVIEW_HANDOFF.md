@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **167**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **168**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -53,7 +53,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 - All heroes are male. No apes. No humans except the Weaver, who stays unspecified ("somebody", never "a man"). No romance (soften "ours" or "yours and mine" to crew or friendship).
 - **Minors** get no bath or your-room scenes: Tezca 15, Tlachi 16, Mazātl 14, Tochin 12, Tzayul 17.
-- **Lodge text may name only campaign heroes.** These are summoned-only: Nsaku (griff), Toma, Ishan, Suamo (brannoc), Noct, Lucien, Corin, Kesh, Thane, Lumen, Acoatl (ozric), Kemmet, Lin and Xook (finn). Use "the tavern keeper" for Nsaku.
+- **Lodge text may name only campaign heroes.** These are summoned-only: Nsaku (griff), Toma, Ishan, Suamo (brannoc), Noct, Lucien, Corin, Kesh, Thane, Lumen, Acoatl (ozric), Kemmet, Lin and Xook (finn). Use "the tavern keeper" for Nsaku (he is that keeper; the others just don't name him).
   - Aurelian, Caelum, Vesper, Ari and Mapach (jasper) speak in the campaign.
   - Durgan's lines are locked to 11-30.
 - **No Old World things in native contexts:**
@@ -77,22 +77,18 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 ## Done (review finished)
 
-Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), Lucien, Noct, Ishan, Suamo (brannoc), and the tutorial pass.
+Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), Lucien, Noct, Ishan, Suamo (brannoc), Nsaku (griff), Thane, Lumen, Toma, and the tutorial pass.
 
-## Left: 12 heroes (all summoned-only; most need a new origin)
+## Left: 8 heroes (all summoned-only; most need a new origin)
 
-1. Nsaku (id `griff`)
-2. Thane
-3. Lumen
-4. Toma
-5. Corin
-6. Kesh
-7. Vesper (5-star)
-8. Ari (5-star)
-9. Aurelian (5-star)
-10. Caelum (5-star)
-11. Kemmet (5-star)
-12. Lin (5-star)
+1. Corin
+2. Kesh
+3. Vesper (5-star)
+4. Ari (5-star)
+5. Aurelian (5-star)
+6. Caelum (5-star)
+7. Kemmet (5-star)
+8. Lin (5-star)
 
 The owner asked to save the 5-star summoned heroes for last.
 
@@ -109,8 +105,11 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
+- **Batch 2, v168:** check in Unity the final scenes' spots (Nsaku in the Tavern, Thane in his grove, Lumen in the Palace Courtyard, Toma on the Causeway; the storm, hearth and lanterns aren't modelled), Nsaku's three clay jars, and Cuica in the plaza music scene in place of Noct.
+- **Lanterns:** paper lanterns are Toma's alone in Tonatitlan; native heroes carry torches.
+- **Who came how:** Lucien, Noct, Ishan and Mateo left Aldent's company; Thane crossed on ships built from his grove. The wheel called Lumen and Toma, and they answered.
 - **Suamo, v167:** check in Unity his guest house (new hearth, gold bench and lake bowl in the old bakery), where he and you stand at the hearth, and the final scene at the Reed Shallows (Pizo's spot; the gold on the water isn't animated).
-- **Batch 1, v166:** check in Unity Noct's hanging stone (beside the window, it replaces the bell) and its new sound, and the final scenes' spots (Lucien at the West Gate and Noct on the Temple Steps reuse Kusi's and Mateo's; Ishan's star chart isn't modelled). Lumen's review should settle his plaza hangout with Noct.
+- **Batch 1, v166:** check in Unity Noct's hanging stone (beside the window, it replaces the bell) and its new sound, and the final scenes' spots (Lucien at the West Gate and Noct on the Temple Steps reuse Kusi's and Mateo's; Ishan's star chart isn't modelled).
 - **Acoatl (ozric), v165:** check in Unity where he and you stand in "The Other Half" (it uses the mossling scene's spot at the Lakeshore Reeds; Huitzil's canoe isn't modelled and she has no portrait).
 - **Nsaku and Ishan in finished heroes: done (v164).** Tezca, Bram, Reyn, Tochin and Mazātl now say "the tavern keeper" (Bram's "Hanging the belts" too), Reyn's dog is the potter's, and Tezca's stargazing names Elden. Tezca's bond story 3 gives the feather because his mother made it.
 - **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.

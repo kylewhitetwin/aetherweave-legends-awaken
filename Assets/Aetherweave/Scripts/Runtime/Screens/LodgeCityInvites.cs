@@ -116,6 +116,14 @@ namespace Aetherweave
             // owner, 26 Dec: Xook's final scene, at dawn at the end of the Fishers' Dock, after your room (it follows how the pendant went back)
             new Outing { id = "suamo_final1", name = "The First New Moon", place = "The Reed Shallows", bondNeeded = 5, nightOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
             new Outing { id = "suamo_final2", name = "The First New Moon", place = "The Reed Shallows", bondNeeded = 5, nightOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
+            new Outing { id = "griff_final1", name = "Version Three", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
+            new Outing { id = "griff_final2", name = "Version Three", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
+            new Outing { id = "thane_final1", name = "A Home Worth Lighting", place = "Thane's Grove", bondNeeded = 5, duskOnly = true, you = new Vector3(-175.6f + WestCut, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f + WestCut, 0f, 53.4f), hisFace = 180f },
+            new Outing { id = "thane_final2", name = "A Home Worth Lighting", place = "Thane's Grove", bondNeeded = 5, duskOnly = true, you = new Vector3(-175.6f + WestCut, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f + WestCut, 0f, 53.4f), hisFace = 180f },
+            new Outing { id = "lumen_final1", name = "Somebody Else's Voice", place = "Palace Courtyard", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            new Outing { id = "lumen_final2", name = "Somebody Else's Voice", place = "Palace Courtyard", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            new Outing { id = "toma_final1", name = "The Worst Lanterns in the World", place = "Causeway", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
+            new Outing { id = "toma_final2", name = "The Worst Lanterns in the World", place = "Causeway", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             new Outing { id = "lucien_final1", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "lucien_final2", name = "On Your Feet", place = "The West Gate", bondNeeded = 5, dawnOnly = true, you = new Vector3(-136.2f, 0f, -17.0f), youFace = 270f, him = new Vector3(-137.4f, 0f, -15.6f), hisFace = 150f },
             new Outing { id = "noct_final1", name = "The Naming Day", place = "The Temple Steps", bondNeeded = 5, dawnOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -241,6 +249,15 @@ namespace Aetherweave
                 // owner, 26 Dec: Suamo's (id brannoc) final scene opens after your room; it follows your answer about the rite
                 case "suamo_final1": return !(SceneSeen("brannoc", "room") && SceneChoice("brannoc", "room") == 1);
                 case "suamo_final2": return !(SceneSeen("brannoc", "room") && SceneChoice("brannoc", "room") == 2);
+                // owner, 26 Dec: the final scenes of Nsaku (id griff), Thane, Lumen and Toma open after your room; each follows your answer there
+                case "griff_final1": return !(SceneSeen("griff", "room") && SceneChoice("griff", "room") == 1);
+                case "griff_final2": return !(SceneSeen("griff", "room") && SceneChoice("griff", "room") == 2);
+                case "thane_final1": return !(SceneSeen("thane", "room") && SceneChoice("thane", "room") == 1);
+                case "thane_final2": return !(SceneSeen("thane", "room") && SceneChoice("thane", "room") == 2);
+                case "lumen_final1": return !(SceneSeen("lumen", "room") && SceneChoice("lumen", "room") == 1);
+                case "lumen_final2": return !(SceneSeen("lumen", "room") && SceneChoice("lumen", "room") == 2);
+                case "toma_final1": return !(SceneSeen("toma", "room") && SceneChoice("toma", "room") == 1);
+                case "toma_final2": return !(SceneSeen("toma", "room") && SceneChoice("toma", "room") == 2);
                 case "lucien_final1": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 1);
                 case "lucien_final2": return !(SceneSeen("lucien", "room") && SceneChoice("lucien", "room") == 2);
                 case "noct_final1": return !(SceneSeen("noct", "room") && SceneChoice("noct", "room") == 1);
