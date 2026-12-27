@@ -88,7 +88,7 @@ namespace Aetherweave
 
         GameObject world;
         Camera cam;
-        CourtyardStage stage;
+        StagePlace stage;
         BattleEngine eng;
         StageData stageData;
         RenderKit.SceneState renderState;
@@ -171,6 +171,7 @@ namespace Aetherweave
             if (post != null) Object.Destroy(post);
             if (world != null) { world.SetActive(false); Object.Destroy(world); }
             world = null;
+            if (stage != null) { stage.Dispose(); stage = null; }
             foreach (var f in figs) { if (f.mesh != null) Object.Destroy(f.mesh); if (f.mat != null) Object.Destroy(f.mat); }
             figs.Clear();
             if (cam != null)
@@ -221,7 +222,7 @@ namespace Aetherweave
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
 
             int q = ProtoSettings.Quality;
-            stage = CourtyardStage.Build(world.transform, q);
+            stage = BattleStagePlaces.Build(outcome, stageData, world.transform, q);   // the fight's own place and light
             cam.backgroundColor = stage.ClearColor;
             RenderKit.CameraFX(cam, Settings.BatterySaver ? 0 : q, false);
             if (RenderKit.Urp) RenderKit.SetAmbient(stage.AmbientSky, stage.AmbientEquator, stage.AmbientGround);

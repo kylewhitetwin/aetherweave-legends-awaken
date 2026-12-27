@@ -1,0 +1,558 @@
+using Unity.Scripting.LifecycleManagement;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
+    public enum StageKind { Courtyard, Jungle, Fields, Water, Halls, Mountains, City, Ruins }
+    public enum StageHour { Dawn, Day, Dusk, Night }
+    /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, or the siege (smoke and ash).</summary>
+    public enum StageMood { Clear, Mist, Smoke, War }
+
+    /// <summary>Where a fight happens and in what light.</summary>
+    public struct StageChoice
+    {
+        public StageKind kind; public StageHour hour; public StageMood mood;
+        public StageChoice(StageKind k, StageHour h, StageMood m = StageMood.Clear) { kind = k; hour = h; mood = m; }
+        public override string ToString() { return kind + " " + hour + " " + mood; }
+    }
+
+    /// <summary>
+    /// One HD-2D battle place (the courtyard, the jungle...): what BattleStageScreen reads (light, fog, colour grade), the
+    /// per-frame Tick, Dispose, and the pieces the places share: materials, merged meshes, braziers, banners, drifting motes,
+    /// nature models. Everything a place makes goes through Own, so Dispose can destroy it; textures, models and other
+    /// things from Resources, and the code-made textures kept between fights, are never owned.
+    /// </summary>
+    public abstract class StagePlace
+    {
+        /// <summary>The directional key light (its own GameObject under root).</summary>
+        public Light Sun;
+        /// <summary>Colour grade for RenderKit.PostFX.</summary>
+        public RenderKit.Grade Grade;
+        /// <summary>Linear fog colour and distances.</summary>
+        public Color FogColor; public float FogStart, FogEnd;
+        /// <summary>Ambient colours for RenderKit.SetAmbient.</summary>
+        public Color AmbientSky, AmbientEquator, AmbientGround;
+        /// <summary>Camera background behind everything.</summary>
+        public Color ClearColor;
+
+        // ---------------------------------------------------------------- the frame: where things may stand
+
+        // Places are laid out as the camera sees them: "side" is left-right and "depth" away from the camera, in metres
+        // from the layout's centre (0, 0, 0.7), like the fighters' rows. The camera is the owner's: tilt 19°, turned 30°,
+        // lens 30°, 19.5 m from (0, 1.4, 0.8). Its top edge points 4° below level, so nothing far and high is ever seen:
+        // the picture ends about 6 m up at depth 6, 5.4 m at 15 and 3.7 m at 40.
+
+        /// <summary>Where that camera rests; static cut-outs are turned to face it.</summary>
+        protected static readonly Vector3 RestCamera = new Vector3(-9.22f, 7.75f, -15.17f);
+
+        /// <summary>No prop stands in here: the rows of the owner's layout with every nudge (27 Dec: side -8.9 to 10.8,
+        /// depth -4.2 to 4.5), half a figure round them, and room to land behind them. StageSpacing only slides enemies
+        /// toward the heroes, so it stays inside.</summary>
+        public const float ClearLeft = -10.2f, ClearRight = 12.2f, ClearNear = -4.4f, ClearFar = 5.5f;
+
+        const float Cos30 = 0.8660254f, CentreZ = 0.7f;
+
+        /// <summary>A stage point from side, height and depth.</summary>
+        public static Vector3 At(float side, float y, float depth)
+        {
+            return new Vector3(side * Cos30 + depth * 0.5f, y, CentreZ - side * 0.5f + depth * Cos30);
+        }
+
+        /// <summary>How tall something in front of the fighters may be, so it stays below the nearest one's feet.</summary>
+        public static float FrontHeight(float depth) { return Mathf.Max(0f, (-3.6f - depth) * 0.5f); }
+
+        /// <summary>A thing a place stands somewhere (kept for the tests).</summary>
+        public struct Prop { public string what; public float side, depth, half, height; }
+
+        /// <summary>Whether a prop keeps out of the fighters' way.</summary>
+        public static bool Fits(Prop p)
+        {
+            bool beside = p.side + p.half <= ClearLeft || p.side - p.half >= ClearRight;
+            if (p.depth - p.half * 0.5f >= ClearFar) return true;
+            if (p.depth <= ClearNear) return p.height <= FrontHeight(p.depth) + 0.001f;
+            return beside;
+        }
+
+        // ---------------------------------------------------------------- what this place owns
+
+        readonly List<Object> owned = new List<Object>();
+        readonly HashSet<Object> ownedSet = new HashSet<Object>();
+
+        /// <summary>Marks a mesh or material this place made, to be destroyed with it.</summary>
+        protected T Own<T>(T o) where T : Object
+        {
+            if (!ReferenceEquals(o, null) && ownedSet.Add(o)) owned.Add(o);
+            return o;
+        }
+        /// <summary>How many things Dispose will destroy (for the tests).</summary>
+        public int OwnedCount { get { return owned.Count; } }
+
+        /// <summary>Destroys the meshes and materials this place made. The scene objects go with the screen's world.</summary>
+        public void Dispose()
+        {
+            for (int i = 0; i < owned.Count; i++) if (owned[i] != null) Object.Destroy(owned[i]);
+            owned.Clear(); ownedSet.Clear();
+            glows = fire = embers = motes = null;
+            flames.Clear(); cloths.Clear();
+            Disposed();
+        }
+        /// <summary>A place drops its own batches here, so a late Tick can't touch them.</summary>
+        protected virtual void Disposed() { }
+
+        /// <summary>Called every frame; the camera-facing quads turn toward cam.</summary>
+        public abstract void Tick(float time, float dt, Camera cam);
+
+        // ---------------------------------------------------------------- materials and meshes
+
+        protected Material Lit(Texture tex, Color c, float smooth = 0.12f, float metal = 0f) { return Own(RenderKit.Lit(tex, c, smooth, metal)); }
+        protected Material Unlit(Texture tex, Color c, int queue) { return Own(RenderKit.Unlit(tex, c, queue)); }
+
+        /// <summary>A lit material from the artist's texture (tinted), or a plain colour when the texture is missing.</summary>
+        protected Material Mat(string tex, Color fallback, Color tint, float smooth, float metal, float bump)
+        {
+            var t = CityTex.Load(tex);
+            var m = Lit(t, t != null ? tint : fallback, smooth, metal);
+            if (t != null) RenderKit.Bump(m, CityTex.LoadNormal(tex), bump);
+            return m;
+        }
+
+        /// <summary>Makes a lit material alpha-cut (cut-out foliage, the round medallion) in URP Lit and legacy Standard.</summary>
+        protected static void AlphaCut(Material m, float cutoff)
+        {
+            m.SetFloat("_AlphaClip", 1f);
+            m.SetFloat("_Mode", 1f);
+            m.SetFloat("_Cutoff", cutoff);
+            m.SetFloat("_Cull", 0f);
+            m.EnableKeyword("_ALPHATEST_ON");
+            m.SetOverrideTag("RenderType", "TransparentCutout");
+            m.renderQueue = 2450;
+        }
+
+        /// <summary>A scene object with a mesh and material that belong to this place.</summary>
+        protected GameObject Piece(string name, Mesh mesh, Material mat, Transform root, bool shadows)
+        {
+            Own(mesh); Own(mat);
+            return StageMesh.Piece(name, mesh, mat, root, shadows);
+        }
+
+        /// <summary>A batch of camera-facing quads that belongs to this place.</summary>
+        protected StageMesh.QuadBatch Batch(string name, int count, Material mat, Transform root)
+        {
+            Own(mat);
+            var q = new StageMesh.QuadBatch(name, count, mat, root);
+            Own(q.Mesh);
+            return q;
+        }
+
+        /// <summary>One mesh builder per material, for the still scenery.</summary>
+        protected class Near
+        {
+            readonly Dictionary<Material, StageMesh.Builder> near = new Dictionary<Material, StageMesh.Builder>();
+            readonly List<Material> order = new List<Material>();
+            /// <summary>Materials whose pieces cast no shadow (small plants).</summary>
+            public readonly HashSet<Material> flat = new HashSet<Material>();
+
+            /// <summary>The shared builder for a material (one merged mesh each at the end).</summary>
+            public StageMesh.Builder this[Material m]
+            {
+                get
+                {
+                    StageMesh.Builder b;
+                    if (!near.TryGetValue(m, out b)) { b = new StageMesh.Builder(); near[m] = b; order.Add(m); }
+                    return b;
+                }
+            }
+
+            /// <summary>Turns every builder into one mesh object.</summary>
+            public void Emit(StagePlace place, string name, Transform root)
+            {
+                for (int i = 0; i < order.Count; i++)
+                {
+                    var b = near[order[i]];
+                    if (b.Count == 0) continue;
+                    place.Piece("Stage_" + i, b.ToMesh(name + i), order[i], root, !flat.Contains(order[i]));
+                }
+            }
+        }
+
+        protected void MakeSun(Transform root, int quality, Color color, float intensity, float tilt, float turn, float shadow = 0.7f)
+        {
+            var go = new GameObject("Sun");
+            go.transform.SetParent(root, false);
+            go.transform.rotation = Quaternion.Euler(tilt, turn, 0f);
+            Sun = go.AddComponent<Light>();
+            Sun.type = LightType.Directional;
+            Sun.color = color;
+            Sun.intensity = intensity;
+            RenderKit.SunShadows(Sun, quality, Settings.BatterySaver, shadow);
+        }
+
+        // ---------------------------------------------------------------- nature models
+
+        /// <summary>A model's parts as plain arrays, in the model's own space.</summary>
+        class ModelPart { public Vector3[] v, n; public Vector2[] uv; public int[] t; public Material src; }
+        readonly Dictionary<string, List<ModelPart>> models = new Dictionary<string, List<ModelPart>>();
+        readonly Dictionary<Texture, Material> modelMats = new Dictionary<Texture, Material>();
+        readonly Dictionary<Color, Material> modelFlat = new Dictionary<Color, Material>();
+        /// <summary>Tints the textured nature models to suit the place.</summary>
+        protected Color modelTint = Color.white;
+        readonly HashSet<Material> casts = new HashSet<Material>();
+
+        List<ModelPart> Model(string name)
+        {
+            List<ModelPart> parts;
+            if (models.TryGetValue(name, out parts)) return parts;
+            parts = new List<ModelPart>();
+            models[name] = parts;
+            var prefab = Resources.Load<GameObject>("Models/Nature/" + name);
+            if (prefab == null) return parts;
+            var top = prefab.transform;
+            foreach (var mf in prefab.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var mesh = mf.sharedMesh; var mr = mf.GetComponent<MeshRenderer>();
+                if (mesh == null || mr == null) continue;
+                var v = mesh.vertices; var n = mesh.normals; var uv = mesh.uv;
+                if (v == null || v.Length == 0) continue;
+                // relative to the model's top object, whose own turn and size the 3D Lodge ignores too (PlaceNature)
+                for (int i = 0; i < v.Length; i++) v[i] = top.InverseTransformPoint(mf.transform.TransformPoint(v[i]));
+                for (int i = 0; n != null && i < n.Length; i++) n[i] = top.InverseTransformDirection(mf.transform.TransformDirection(n[i])).normalized;
+                var mats = mr.sharedMaterials;
+                for (int s = 0; s < mesh.subMeshCount; s++)
+                    parts.Add(new ModelPart { v = v, n = n, uv = uv, t = mesh.GetTriangles(s), src = mats != null && mats.Length > 0 ? mats[Mathf.Min(s, mats.Length - 1)] : null });
+            }
+            return parts;
+        }
+
+        /// <summary>The game's own lit material for a model's (as LodgeCityNature does it), one per texture.</summary>
+        Material ModelMat(Near k, Material src, bool shadows)
+        {
+            var tex = src != null ? src.mainTexture : null;
+            Material m;
+            if (tex == null)
+            {
+                var c = src != null ? src.color : Color.white;
+                if (!modelFlat.TryGetValue(c, out m)) modelFlat[c] = m = Lit(null, c);
+            }
+            else if (!modelMats.TryGetValue(tex, out m))
+            {
+                modelMats[tex] = m = Lit(tex, modelTint);
+                string n = (src.name + " " + tex.name).ToLowerInvariant();
+                if (n.Contains("leaf") || n.Contains("leaves") || n.Contains("flower") || n.Contains("grass") || n.Contains("fern") || n.Contains("plant")) AlphaCut(m, 0.45f);
+            }
+            // one material is one mesh: it casts as soon as one of its plants should
+            if (shadows) { casts.Add(m); k.flat.Remove(m); } else if (!casts.Contains(m)) k.flat.Add(m);
+            return m;
+        }
+
+        /// <summary>Merges a nature model in, scaled to a height (and no wider than maxWidth). False if it isn't there.</summary>
+        protected bool Nature(Near k, string name, Vector3 at, float yaw, float height, float maxWidth = 0f, bool shadows = true)
+        {
+            var parts = Model(name);
+            float top = 0f, wide = 0f;
+            foreach (var p in parts) foreach (var v in p.v) { top = Mathf.Max(top, v.y); wide = Mathf.Max(wide, Mathf.Max(Mathf.Abs(v.x), Mathf.Abs(v.z)) * 2f); }
+            if (top < 0.0001f) return false;
+            float s = height / top;
+            if (maxWidth > 0f && wide * s > maxWidth) s = maxWidth / wide;
+            foreach (var p in parts) k[ModelMat(k, p.src, shadows)].Add(p.v, p.n, p.uv, p.t, at, Quaternion.Euler(0f, yaw, 0f), s);
+            return true;
+        }
+
+        // ---------------------------------------------------------------- braziers
+
+        /// <summary>One brazier's fire: where its flames stand (in the bowl), its size, brightness, flicker phase and
+        /// its optional point light. The flames, glow halo and embers are quads in shared batches (see Tick).</summary>
+        class Flame
+        {
+            public Light light;
+            public Vector3 foot;
+            public float scale, bright, phase, baseIntensity;
+        }
+
+        /// <summary>The flame layers drawn per brazier, back to front: width, height (metres at scale 1), sideways
+        /// offset of the foot, tint (multiplies the flame texture's white core → yellow → orange gradient).</summary>
+        [NoAutoStaticsCleanup] static readonly float[] LayerW = { 0.95f, 0.5f, 0.68f, 0.36f };
+        [NoAutoStaticsCleanup] static readonly float[] LayerH = { 1.25f, 0.85f, 0.98f, 0.55f };
+        [NoAutoStaticsCleanup] static readonly float[] LayerX = { 0f, 0.24f, -0.06f, 0f };
+        [NoAutoStaticsCleanup] static readonly Color[] LayerTint =
+        {
+            new Color(1f, 0.46f, 0.16f, 0.80f),   // deep orange back
+            new Color(1f, 0.60f, 0.22f, 0.80f),   // a side tongue (swaps sides slowly)
+            new Color(1f, 0.84f, 0.42f, 0.90f),   // yellow middle
+            new Color(1f, 0.97f, 0.86f, 0.95f)    // pale hot core
+        };
+        int embersPer;
+        readonly List<Flame> flames = new List<Flame>();
+        StageMesh.QuadBatch glows, fire, embers;
+
+        /// <summary>A brazier: plinth, pillar, bronze bowl, flickering fire, glow (and a point light when asked).</summary>
+        protected void Brazier(Near k, Transform root, Vector3 at, float scale, Material stone, Material metal, Material bed, float bright, bool light, float phase, float strength = 1f)
+        {
+            float s = scale;
+            k[stone].Box(at + new Vector3(0f, 0.15f * s, 0f), new Vector3(1.2f, 0.3f, 1.2f) * s, Quaternion.identity, 1.5f);
+            k[stone].Box(at + new Vector3(0f, 0.95f * s, 0f), new Vector3(0.7f, 1.3f, 0.7f) * s, Quaternion.identity, 1.5f);
+            k[stone].Box(at + new Vector3(0f, 1.67f * s, 0f), new Vector3(1.05f, 0.15f, 1.05f) * s, Quaternion.identity, 1.5f);
+            k[metal].Frustum(at + new Vector3(0f, 1.74f * s, 0f), 0.35f * s, 0.85f * s, 0.45f * s, 12, 1f, false, Quaternion.identity);
+            k[metal].Frustum(at + new Vector3(0f, 2.13f * s, 0f), 0.86f * s, 0.92f * s, 0.08f * s, 12, 1f, false, Quaternion.identity);
+            k[bed].Frustum(at + new Vector3(0f, 2.1f * s, 0f), 0.8f * s, 0.8f * s, 0.04f * s, 12, 1f, true, Quaternion.identity);
+
+            // the flames themselves are soft camera-facing sprites in shared batches (FireEffects / TickFires); they stand
+            // a little below the ember bed so their soft feet hide in the bowl
+            var f = new Flame { foot = at + new Vector3(0f, 2.0f * s, 0f), scale = s, bright = bright, phase = phase };
+            if (light)
+            {
+                var lg = new GameObject("BrazierLight");
+                lg.transform.SetParent(root, false);
+                lg.transform.localPosition = at + new Vector3(0f, 2.8f * s, 0f);
+                f.light = lg.AddComponent<Light>();
+                f.light.type = LightType.Point;
+                f.light.color = new Color(1f, 0.62f, 0.3f);
+                f.light.range = 6f * (0.5f + 0.5f * strength);
+                f.baseIntensity = 1.6f * strength;
+                f.light.intensity = f.baseIntensity;
+            }
+            flames.Add(f);
+        }
+
+        /// <summary>The batches for the braziers' fires, once they all stand.</summary>
+        protected void FireEffects(Transform root, int quality)
+        {
+            // a warm halo behind (3050), the flame sprites (3051, back to front per brazier) and the rising embers (3052),
+            // all from textures made here so they never depend on the UI sprites
+            if (flames.Count == 0) return;
+            var dot = SoftDotTexture();
+            glows = Batch("BrazierGlows", flames.Count, Unlit(dot, Color.white, 3050), root);
+            fire = Batch("BrazierFlames", flames.Count * LayerW.Length, Unlit(FlameTexture(), Color.white, 3051), root);
+            embersPer = quality == 0 ? 3 : 6;
+            embers = Batch("BrazierEmbers", flames.Count * embersPer, Unlit(dot, Color.white, 3052), root);
+        }
+
+        // ---------------------------------------------------------------- banners
+
+        /// <summary>A hanging cloth that sways gently from its top edge.</summary>
+        class Cloth { public Transform t; public float phase; }
+        readonly List<Cloth> cloths = new List<Cloth>();
+
+        /// <summary>A banner pole with a crossbar and a hanging cloth; side -1 hangs the cloth to the left of the pole.</summary>
+        protected void Banner(Near k, Transform root, Vector3 at, float height, float side, Material stone, Material metal, Material wood, Material cloth, float phase)
+        {
+            k[stone].Box(at + new Vector3(0f, 0.3f, 0f), new Vector3(0.8f, 0.6f, 0.8f), Quaternion.identity, 1.5f);
+            k[wood].Frustum(at + new Vector3(0f, 0.6f, 0f), 0.13f, 0.1f, height - 0.6f, 8, 1f, false, Quaternion.identity);
+            k[metal].Frustum(at + new Vector3(0f, height, 0f), 0.16f, 0.01f, 0.45f, 8, 1f, false, Quaternion.identity);
+            float barX = side * 0.95f;
+            k[metal].Box(at + new Vector3(barX, height - 0.35f, 0f), new Vector3(2.1f, 0.12f, 0.12f), Quaternion.identity, 1f);
+
+            // the cloth hangs from its top edge (pivot at the crossbar) so it can sway
+            var cb = new StageMesh.Builder();
+            const float w = 1.6f, len = 3.2f;
+            cb.Box(new Vector3(0f, -len * 0.5f, 0f), new Vector3(w, len, 0.04f), Quaternion.identity, 1.6f);
+            var go = Piece("BannerCloth", cb.ToMesh("BannerCloth"), cloth, root, true);
+            go.transform.localPosition = at + new Vector3(barX, height - 0.42f, 0.02f);
+            cloths.Add(new Cloth { t = go.transform, phase = phase });
+            // a gold weight bar along the bottom hem
+            k[metal].Box(at + new Vector3(barX, height - 0.42f - len, 0.02f), new Vector3(w + 0.1f, 0.08f, 0.08f), Quaternion.identity, 1f);
+        }
+
+        // ---------------------------------------------------------------- motes
+
+        System.Random rng = new System.Random(2026);
+        protected float Rand(float a, float b) { return a + (float)rng.NextDouble() * (b - a); }
+
+        StageMesh.QuadBatch motes;
+        Vector3[] motePos;
+        float[] moteSpeed, motePhase, moteSize;
+        /// <summary>The colour of the motes over the battle floor; moteFall makes them sink (ash) instead of rise.</summary>
+        protected Color moteTint = new Color(1f, 0.85f, 0.45f);
+        protected bool moteFall;
+
+        protected void MakeMotes(Transform root, int count, Texture soft)
+        {
+            motePos = new Vector3[count]; moteSpeed = new float[count]; motePhase = new float[count]; moteSize = new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                motePos[i] = new Vector3(Rand(-14f, 14f), Rand(0f, 7f), Rand(-6f, 10f));
+                moteSpeed[i] = Rand(0.18f, 0.45f);
+                motePhase[i] = Rand(0f, 6.28f);
+                moteSize[i] = Rand(0.07f, 0.17f);
+            }
+            motes = Batch("Motes", count, Unlit(soft, Color.white, 3060), root);
+        }
+
+        // ---------------------------------------------------------------- code-made textures (kept between fights)
+
+        /// <summary>A cheap repeatable 0..1 hash (ember scatter).</summary>
+        protected static float Hash(float n)
+        {
+            float x = Mathf.Sin(n * 12.9898f + 78.233f) * 43758.5453f;
+            return x - Mathf.Floor(x);
+        }
+
+        [AutoStaticsCleanup] static Texture2D flameTex, dotTex;
+
+        /// <summary>0 below e0, 1 above e1, a smooth S between (GLSL smoothstep).</summary>
+        static float Edge(float e0, float e1, float x)
+        {
+            float u = Mathf.Clamp01((x - e0) / (e1 - e0));
+            return u * u * (3f - 2f * u);
+        }
+
+        /// <summary>A soft teardrop flame (64 × 128, made once): white-hot core → yellow → orange toward the edges,
+        /// alpha fading softly at the sides, the round foot and the pointed tip.</summary>
+        static Texture2D FlameTexture()
+        {
+            if (flameTex != null) return flameTex;
+            const int W = 64, H = 128;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            var px = new Color32[W * H];
+            var hot = new Color(1f, 0.98f, 0.90f); var yel = new Color(1f, 0.84f, 0.38f); var org = new Color(1f, 0.46f, 0.12f);
+            for (int y = 0; y < H; y++)
+            {
+                float v = (y + 0.5f) / H;   // 0 bottom .. 1 tip
+                // the half-width: a round bulb low down, tapering to a point at the top
+                const float bulb = 0.3f;
+                float r = v < bulb ? Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow((bulb - v) / bulb, 2f)))
+                                   : Mathf.Pow(Mathf.Max(0f, 1f - (v - bulb) / (1f - bulb)), 1.3f);
+                r *= 0.92f;
+                for (int x = 0; x < W; x++)
+                {
+                    float u = ((x + 0.5f) / W) * 2f - 1f;
+                    float d = r > 0.001f ? Mathf.Abs(u) / r : 9f;   // 0 centre line .. 1 the flame's edge
+                    // Edge() is the shader-style smoothstep; Unity's Mathf.SmoothStep(from, to, t) blends from..to
+                    // instead, which left the flames at about 2% alpha (owner screenshot, 22 Dec: no flames)
+                    float a = 1f - Edge(0.25f, 1f, d);
+                    a *= Edge(0f, 0.12f, v);                       // soft foot
+                    a *= 1f - Edge(0.8f, 1f, v);                  // soft tip
+                    // heat: high in the middle of the bulb, falling toward the edges and the tip
+                    float heat = Mathf.Clamp01((1f - d) * 1.3f - Mathf.Max(0f, v - 0.25f) * 0.9f);
+                    var c = heat > 0.5f ? Color.Lerp(yel, hot, (heat - 0.5f) * 2f) : Color.Lerp(org, yel, heat * 2f);
+                    c.a = Mathf.Clamp01(a);
+                    px[y * W + x] = c;
+                }
+            }
+            t.SetPixels32(px);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Bilinear;
+            t.Apply(false, true);
+            flameTex = t;
+            return t;
+        }
+
+        /// <summary>A soft round white dot (32 × 32, made once) for the fire halos and embers.</summary>
+        protected static Texture2D SoftDotTexture()
+        {
+            if (dotTex != null) return dotTex;
+            const int S = 32;
+            var t = new Texture2D(S, S, TextureFormat.RGBA32, false);
+            var px = new Color32[S * S];
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float dx = (x + 0.5f) / S * 2f - 1f, dy = (y + 0.5f) / S * 2f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01(1f - d);
+                    px[y * S + x] = new Color(1f, 1f, 1f, a * a * (3f - 2f * a));
+                }
+            t.SetPixels32(px);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Bilinear;
+            t.Apply(false, true);
+            dotTex = t;
+            return t;
+        }
+
+        // ---------------------------------------------------------------- per frame
+
+        /// <summary>The braziers, the banners and the motes.</summary>
+        protected void TickShared(float time, float dt, Vector3 camPos)
+        {
+            int layers = LayerW.Length;
+            for (int i = 0; i < flames.Count; i++)
+            {
+                var f = flames[i];
+                float s = f.scale;
+                float n1 = Mathf.PerlinNoise(time * 3.1f, f.phase * 3f) - 0.5f;
+                float n2 = Mathf.PerlinNoise(f.phase * 5f, time * 4.3f) - 0.5f;
+                if (f.light != null) f.light.intensity = f.baseIntensity * (0.85f + n2 * 0.5f + n1 * 0.2f);
+                var right = StageMesh.YawRight(f.foot, camPos);
+                // toward the camera (horizontal), to lift the front layers a hair off the back ones
+                var toCam = new Vector3(right.z, 0f, -right.x);
+
+                if (glows != null)
+                {
+                    float g = 2.9f * s * (1f + n2 * 0.15f);
+                    var gc = f.foot + new Vector3(0f, 0.55f * s, 0f);
+                    glows.Set(i, gc - new Vector3(0f, g * 0.5f, 0f) - toCam * 0.3f * s, g, g, right,
+                        new Color(f.bright, 0.58f * f.bright, 0.24f * f.bright, (0.34f + n1 * 0.12f) * f.bright));
+                }
+
+                if (fire != null)
+                {
+                    for (int L = 0; L < layers; L++)
+                    {
+                        float pl = f.phase * 3f + L * 1.37f;
+                        float nh = Mathf.PerlinNoise(time * (3.4f + L * 0.8f), pl) - 0.5f;
+                        float nw = Mathf.PerlinNoise(pl + 7.3f, time * (2.7f + L * 0.6f)) - 0.5f;
+                        float h = LayerH[L] * s * (1f + nh * (L == 3 ? 0.25f : 0.4f));
+                        float w = LayerW[L] * s * (1f + nw * 0.16f);
+                        // the side tongue drifts from one side of the bowl to the other
+                        float ox = LayerX[L] * (L == 1 ? Mathf.Sin(time * 0.45f + f.phase) : 1f);
+                        var foot = f.foot + right * (ox * s) + toCam * (0.02f * L * s);
+                        // the tip sways sideways (more for the taller, outer layers)
+                        float sway = (Mathf.Sin(time * (2.2f + L * 0.7f) + pl) * 0.07f + nw * 0.12f) * s * (L == 3 ? 0.5f : 1f);
+                        var c = LayerTint[L];
+                        c = new Color(c.r * f.bright, c.g * f.bright, c.b * f.bright, Mathf.Clamp01(c.a * (0.88f + nh * 0.3f)));
+                        fire.SetLean(i * layers + L, foot, w, h, right, right * sway, c);
+                    }
+                }
+
+                if (embers != null)
+                {
+                    for (int j = 0; j < embersPer; j++)
+                    {
+                        float rate = 0.5f + 0.3f * Hash(j * 1.91f + f.phase);
+                        float cyc = time * rate + j / (float)embersPer + f.phase;
+                        float life = cyc - Mathf.Floor(cyc);
+                        float seed = Mathf.Floor(cyc) * 7.31f + j * 3.7f + f.phase * 11f;
+                        float sx = (Hash(seed) - 0.5f) * 0.7f, sz = (Hash(seed + 1.3f) - 0.5f) * 0.5f;
+                        var p = f.foot + right * ((sx + Mathf.Sin(time * 3f + seed) * 0.08f * life) * s) + toCam * (sz * s)
+                              + new Vector3(0f, (0.35f + life * 1.1f) * s, 0f);
+                        float sz2 = (0.05f + 0.035f * Hash(seed + 2.1f)) * s * (1f - 0.45f * life);
+                        var ec = Color.Lerp(new Color(1f, 0.92f, 0.55f), new Color(1f, 0.42f, 0.12f), life);
+                        ec.a = Mathf.Clamp01(life * 8f) * (1f - life) * 1.2f * f.bright;
+                        embers.Set(i * embersPer + j, p - new Vector3(0f, sz2 * 0.5f, 0f), sz2, sz2, right, ec);
+                    }
+                }
+            }
+            if (glows != null) glows.Apply();
+            if (fire != null) fire.Apply();
+            if (embers != null) embers.Apply();
+
+            for (int i = 0; i < cloths.Count; i++)
+            {
+                var c = cloths[i];
+                c.t.localRotation = Quaternion.Euler(Mathf.Sin(time * 0.9f + c.phase) * 3f, 0f, Mathf.Sin(time * 0.6f + c.phase * 1.3f) * 1.5f);
+            }
+
+            if (motes != null)
+            {
+                for (int i = 0; i < motePos.Length; i++)
+                {
+                    var p = motePos[i];
+                    p.y += (moteFall ? -moteSpeed[i] : moteSpeed[i]) * dt;
+                    if (p.y > 7f) p = new Vector3(Rand(-14f, 14f), 0f, Rand(-6f, 10f));
+                    else if (p.y < 0f) p = new Vector3(Rand(-14f, 14f), 7f, Rand(-6f, 10f));
+                    motePos[i] = p;
+                    float ph = motePhase[i];
+                    var at = p + new Vector3(Mathf.Sin(time * 0.7f + ph) * 0.35f, 0f, Mathf.Cos(time * 0.5f + ph) * 0.2f);
+                    // fade in from the floor and out near the top
+                    float edge = Mathf.Clamp01(p.y / 0.8f) * Mathf.Clamp01((7f - p.y) / 1.2f);
+                    float a = (0.35f + 0.35f * Mathf.Sin(time * 2.1f + ph * 2f)) * edge;
+                    float sz = moteSize[i];
+                    motes.Set(i, at - new Vector3(0f, sz * 0.5f, 0f), sz, sz, StageMesh.YawRight(at, camPos), new Color(moteTint.r, moteTint.g, moteTint.b, a));
+                }
+                motes.Apply();
+            }
+        }
+    }
+}
