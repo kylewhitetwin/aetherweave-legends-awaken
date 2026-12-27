@@ -21,7 +21,7 @@ namespace Aetherweave
             "Courtyard Night Clear 3-7 5-16",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
-            "Courtyard Dusk War 11-23 11-28",
+            "Courtyard Dusk War 11-23 11-27 11-28",
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
