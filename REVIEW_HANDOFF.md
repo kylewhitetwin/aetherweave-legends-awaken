@@ -12,6 +12,12 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 - **Standing permission:** push and copy to his PC without asking, once the text is approved.
 - He wants a countdown of heroes left at each move to the next hero, and short answers.
 
+## The Hearth (replaces the lodge; owner, 26 Dec)
+
+- The 3D lodge city and the 2D city prototype are switched off for 1.0 (`Hearth.Lodge3DEnabled`, `Hearth.City2DEnabled` in `Core/Hearth.cs`); every way into them opens the Hearth. "Lodge" is "Hearth" in player text.
+- **The plan:** https://claude.ai/artifact/WjD5XLLn4TkxqSNYmGW59m (Claude Docs project `f0bdb3ea-c2e2-4e5c-9d92-828c609753c4`, body node `2368e102-eab4`). It holds the vision, every decision (screen, favours, pair scenes, bond unlocks and stage names, places, banter, camp growth, scene rewrites), the 72 backgrounds for Muse, and the eight-step build checklist.
+- **Step 1 is built** (33d8409, 018b207): Spend time in each hero's room plays every outing on a placeholder backdrop (`Screens/HearthScene.cs`). **Next: step 2** (places, the Act 1 and Act 2 place sets, flashbacks).
+
 ## Where things are
 
 - **Review doc:** https://claude.ai/artifact/4TtSECoAUmsxdPwuKAtQGs (Claude Docs project `1c0c73b1-0655-4e37-aa69-c0952700889c`, node `e205a0b6-cb25`). Each hero has a heading with a summary, canon, findings, drafts and "Built ... Review is done".
