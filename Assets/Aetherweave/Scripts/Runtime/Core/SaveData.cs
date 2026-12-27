@@ -279,5 +279,8 @@ namespace Aetherweave
         public List<string> favoursDone = new List<string>();
         public List<string> favourHelpers = new List<string>();
         public List<PurchaseCount> favourPairs = new List<PurchaseCount>();
+        /// <summary>The camp of Act 2 (Camp.cs): favours done there, the stage it has reached (0 and 1 are the first) and the day its basket was last taken.</summary>
+        public int campFavours, campStage;
+        public string campBasketDay = "";
     }
 }

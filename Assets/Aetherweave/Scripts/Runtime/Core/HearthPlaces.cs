@@ -119,6 +119,18 @@ namespace Aetherweave
             Add(d, "Your Tent", "tent", DayNight, "camp", false, true);
             Add(d, "The Olmec Ruins", "olmec_ruins", AtDay, "ruins", false, true);
             Add(d, "The Ruined Ball Court", "ballcourt_ruins", AtDay, "ruins", false, true);
+            // the camp's quarters (step 7). Two share a painting with a place that looks just like them (the cut paintings, HANDOFF.md)
+            Add(d, "The Healers' Tent", "camp_mazatl", AtDay, "camp", false, true);
+            Add(d, "The Forge Corner", "quarter_forge", AtDay, "camp", false, true);
+            Add(d, "The Scouts' Fire", "camp_reyn", AtDay, "camp", false, true);
+            Add(d, "The Training Ground", "quarter_training", AtDay, "camp", false, true);
+            Add(d, "The Herb Rows", "quarter_herbs", AtDay, "camp", false, true);
+            Add(d, "The Elders' Shelter", "quarter_elders", AtDay, "camp", false, true);
+            Add(d, "The Artists' Circle", "quarter_artists", AtDay, "camp", false, true);
+            // the main characters' own places; no scenes are set there until the Act 2 story is written
+            Add(d, "Tezca's Place", "camp_tezca", AtDay, "camp", false, true);
+            Add(d, "Tlachi's Place", "camp_tlachi", AtDay, "camp", false, true);
+            Add(d, "Ollin's Stores", "camp_ollin", AtDay, "camp", false, true);
             return d;
         }
 

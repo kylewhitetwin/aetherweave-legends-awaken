@@ -682,10 +682,18 @@ namespace Aetherweave
             return "+" + PairBond + " bond with " + Game.DB.Character(heroId).ShortName + " and " + Game.DB.Character(o.partner).ShortName;
         }
 
-        /// <summary>A written exchange for two heroes by the hearth, or null when none is written (Act 2's come with the camp).</summary>
+        /// <summary>A written exchange for two heroes by the hearth, or null when none is written. In Act 2 it's the camp's own (Camp.Banter).</summary>
         public static List<HearthDay.Said> PairBanter(CharacterData x, CharacterData y, int roll)
         {
-            var p = x == null || y == null || Hearth.Act2 ? null : PairOf(x.id, y.id);
+            if (x == null || y == null) return null;
+            if (Hearth.Act2)
+            {
+                var cb = Camp.Banter(x.id, y.id, roll);
+                if (cb == null) return null;
+                var one = Game.Card(x.id) == cb[0] ? x : y;
+                return new List<HearthDay.Said> { new HearthDay.Said { who = one, line = cb[1] }, new HearthDay.Said { who = one == x ? y : x, line = cb[2] } };
+            }
+            var p = PairOf(x.id, y.id);
             if (p == null || p.banter == null) return null;
             int watched = PairsWatched(p), after;
             var open = new List<string[]>();

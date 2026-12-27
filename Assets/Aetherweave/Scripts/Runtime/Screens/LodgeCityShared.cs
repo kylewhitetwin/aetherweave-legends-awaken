@@ -106,7 +106,7 @@ namespace Aetherweave
                 var own = Game.Owned(c.id);
                 return c.Expression(mood) ?? c.GetPortrait(own != null ? own.costume : 0);
             }
-            return string.IsNullOrEmpty(name) ? null : StoryPlayer.NpcArt(StoryPlayer.NpcKey(name), mood, false);
+            return string.IsNullOrEmpty(name) ? null : StoryPlayer.NpcArt(StoryPlayer.NpcKey(name), mood, false) ?? Camp.Face(name);
         }
 
         // ---------- scenes watched (owner, 25 Dec): a tick on outings you've seen, and "Scenes watched" in the Lodge panel ----------

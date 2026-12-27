@@ -1129,7 +1129,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     Check(unmapped.Count==0,"Hearth: every outing place is in the Act 1 set"+(unmapped.Count>0?" (missing: "+string.Join(", ",unmapped.ToArray())+")":""));
     var places=HearthPlaces.Set(false); places.AddRange(HearthPlaces.Set(true));
     bool allKeys=true; foreach(var pl in places) foreach(var t in times) allKeys&=keys.Contains(HearthPlaces.StandIn(pl.name,t));
-    Check(allKeys && HearthPlaces.Set(true).Count==7,"Hearth: every place in both sets has a campaign background to stand in, and the camp has its seven");
+    Check(allKeys && HearthPlaces.Set(true).Count==17,"Hearth: every place in both sets has a campaign background to stand in, and the camp has its seven places and ten quarters");
     Check(HearthPlaces.StandIn("Gatehouse Lookout",HearthPlaces.Time.Night)=="night" && HearthPlaces.StandIn("Renzo's Stall",HearthPlaces.Time.Night)=="market_eve" && HearthPlaces.StandIn("Your Room",HearthPlaces.Time.Night)=="palace" && HearthPlaces.StandIn("The Fishers' Dock",HearthPlaces.Time.Dawn)=="dawn","Hearth: stand-ins follow the outing's hour outdoors, not indoors");
     Func<string,string,HearthPlaces.Time,string> Art=(pl,o,t)=>string.Join(",",HearthPlaces.Art(pl,o,t).ToArray());
     Check(Art("The Tavern","tavern",HearthPlaces.Time.Night)=="tavern_night,tavern" && Art("The Tavern","tavern",HearthPlaces.Time.Dawn)=="tavern" && Art("Gatehouse Lookout","stars",HearthPlaces.Time.Night)=="lookout" && Art("The Reed Shallows","pizo_reeds",HearthPlaces.Time.Dusk)=="reeds_dusk,reeds","Hearth: a painting's time variant comes before its plain file");
@@ -1233,7 +1233,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       var fm=Favours.Get("moss"); int eld=Game.Owned("elden").bondPoints; Check(Favours.Send(fm,W(new[]{"elden","pip"}))==null && Favours.Send(fm,W(new[]{"pip","finn"}))!=null && Game.Owned("elden").bondPoints==eld+10 && Game.Owned("pip").bondPoints==15 && Favours.PairCount("pip","finn")==0,"Favours: the asker can't be sent, and gets 10 bond");
       Check(!Favours.CanHelp(Favours.Get("supper")).Contains(CH["griff"]) && !Favours.CanHelp(Favours.Get("garlands")).Contains(CH["finn"]),"Favours: Nsaku isn't sent to the tavern keeper, nor Xook to the flower-seller yet"); LodgeCityScreen.MarkSceneSeen("finn","room"); Check(Favours.CanHelp(Favours.Get("garlands")).Contains(CH["finn"]),"Favours: once the pendant is settled, Xook can go");
       SL.favourDay="2020-01-01"; Check(!Favours.Busy(CH["bram"]) && !Favours.Done(fb) && Favours.PairCount("kusi","tavi")==1,"Favours: a new day clears the board but not the pairs' count");
-      SL.cleared.Add(start); Check(Favours.Today().Count==0,"Favours: none in Act 2 until the camp's are written"); SL.cleared.Remove(start); if(wasAct2) SL.cleared.Add(start); }
+      SL.cleared.Add(start); if(!Camp.Ready) Check(Favours.Today().Count==0 && !Camp.Open && !Camp.BasketWaiting && !Camp.Grow(),"Favours: none in Act 2, and no camp, in a build without the camp's words"); SL.cleared.Remove(start); if(wasAct2) SL.cleared.Add(start); }
     Game.Owned("noct").bond=noctBond; SL.seenScenes=seen3; SL.favourDay=fdKeep; SL.favoursDone=fdoneKeep; SL.favourHelpers=fhKeep; SL.favourPairs=fpKeep; SL.gold=beansKeep; SL.hearthPin=pinKeep; SL.hearthKnown=knownKeep; SL.hearthNews=newsKeep; SL.hearthVisited=visKeep;
     // every outing a hero offers carries its scene's lines, so the Hearth can play it without the 3D city
     bool lined=true; string empty="";
