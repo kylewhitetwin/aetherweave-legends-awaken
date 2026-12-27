@@ -119,7 +119,7 @@ stage("2-5", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
           ("S", "tezca_prince", None, "We're going east too."),
           ("S", "hildergrant", "happy", "Then we travel together. You keep the boars off my cart, and I keep my prices honest. Mostly honest. And I sharpen blades in the back, if you've the coin."),
           ("N", "Tochin, in a whisper:"),
-          ("S", "pip", "surprised", "He has swords. Real ones."),
+          ("S", "pip", "awe", "He has swords. Real ones."),
           ("S", "hildergrant", "happy", "And for you, little shield-bearer, a discount. Come and look whenever we stop."),
       ]))
 

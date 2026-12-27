@@ -19759,7 +19759,7 @@
      "speaker": "pip",
      "text": "He has swords. Real ones.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -22214,7 +22214,7 @@
      "speaker": "pip",
      "text": "Why did it go quiet?",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -22651,7 +22651,7 @@
      "speaker": "hector",
      "text": "Lamps! Somebody light a lamp!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -22945,7 +22945,7 @@
      "speaker": "hector",
      "text": "Xico!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -23780,7 +23780,7 @@
      "speaker": "pip",
      "text": "You're fading.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "right"
     },
@@ -24188,7 +24188,7 @@
      "speaker": "pip",
      "text": "His name was Vesper. I'm going to remember it.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -25036,7 +25036,7 @@
      "speaker": "rowan",
      "text": "He's a teacher! He teaches children to read!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -28315,7 +28315,7 @@
      "speaker": "rowan",
      "text": "It knew you.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -30336,7 +30336,7 @@
      "speaker": "hector",
      "text": "Weaver! Behind me!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -31026,7 +31026,7 @@
      "speaker": "hector",
      "text": "We're not with him!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -31351,7 +31351,7 @@
      "speaker": "hector",
      "text": "Kusi, stay with the Weaver!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -34053,14 +34053,14 @@
      "speaker": "pip",
      "text": "It's ours, sir. That sun is ours. And you're not taking it.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "Tochin! Behind me! Now!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -34108,7 +34108,7 @@
      "speaker": "pip",
      "text": "We'll get you back, sir! I promise!",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "right"
     },
@@ -34138,7 +34138,7 @@
      "speaker": "pip",
      "text": "A shield-bearer stands in front of his warrior.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -34151,7 +34151,7 @@
      "speaker": "pip",
      "text": "He will be. When we get him back.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -34475,7 +34475,7 @@
      "speaker": "pip",
      "text": "Vesper! That's your name! You told me to remember it, and I did! I remembered!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "yelling"
     },
     {
      "kind": "Narrate",
@@ -34541,7 +34541,7 @@
      "speaker": "pip",
      "text": "I'll keep remembering! Every day! You hear me?",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     }
@@ -34629,7 +34629,7 @@
      "speaker": "hector",
      "text": "Tezca. I go where you go.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "left"
     },
@@ -35311,7 +35311,7 @@
      "speaker": "rowan",
      "text": "Get the children behind us! Kusi, with me!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -35585,7 +35585,7 @@
      "speaker": "hector",
      "text": "I always do.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -36081,7 +36081,7 @@
      "speaker": "hector",
      "text": "Tezca...",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "grieving",
      "enter": "fade",
      "at": "right"
     },
@@ -36320,7 +36320,7 @@
      "speaker": "hector",
      "text": "Then we go west!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -36334,7 +36334,7 @@
      "speaker": "pip",
      "text": "I check my list every night. Everyone came back. Every night, everyone came back...",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "center"
     },
@@ -36349,7 +36349,7 @@
      "speaker": "pip",
      "text": "...There's one missing.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "grieving"
     },
     {
      "kind": "Narrate",
@@ -36362,7 +36362,7 @@
      "speaker": "hector",
      "text": "I'll bring you back! I always do! Tezca!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "yelling"
     },
     {
      "kind": "Narrate",
