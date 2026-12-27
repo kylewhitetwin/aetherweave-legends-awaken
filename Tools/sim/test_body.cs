@@ -597,7 +597,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var e4=Ms(team,3,4); var el=H(e4,"elden"); var cae=H(e4,"caelum"); cae.sealLeft=2; el.cooldown=0; e4.HeroAct(el,ActionKind.Skill,null); Check(cae.sealLeft==0,"Verdant Annotation also clears a seal");
   Func<int,float> EldenRatio=(ms)=>{ var eg=Ms(team,ms,4); var ua=H(eg,"durgan"); var ub=H(eg,"caelum"); ua.hp=ua.maxHp*0.2f; ub.hp=ub.maxHp*0.3f; var ue=H(eg,"elden"); ue.cooldown=0; var he=eg.HeroAct(ue,ActionKind.Skill,null); var ha=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ua); var hb=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ub); return (ha.amount/ua.maxHp)/(hb.amount/ub.maxHp); };
   float r1=EldenRatio(1), r2=EldenRatio(2); Check(Math.Abs(r2/r1-1.5f)<0.05f,"Second Reading: the most hurt ally gets 50% more ("+r1.ToString("0.00")+" -> "+r2.ToString("0.00")+")");
-  el.energy=cfg.ultimateCost; e4.HeroAct(el,ActionKind.Ultimate,null); Check(e4.heroes.TrueForAll(hx=>hx.hotTurns==2),"Codex of Renewal sets 2 turns of healing over time");
+  el.energy=cfg.ultimateCost; e4.HeroAct(el,ActionKind.Ultimate,null); Check(e4.heroes.TrueForAll(hx=>hx.hotTurns==2),"Glyphs of Renewal sets 2 turns of healing over time");
   var dd=H(e4,"durgan"); dd.hp=dd.maxHp*0.5f; var hot=e4.HeroAct(dd,ActionKind.Defend,null); Check(hot.Exists(x=>x.type==BattleEventType.Heal&&x.target==dd) && dd.hotTurns==1,"the healing lands at the start of the ally's turn");
   // Durgan
   var e5=Ms(team,3,5); var du=H(e5,"durgan"); var tgt=e5.enemies[0]; du.hp=du.maxHp; int full=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt]; du.hp=du.maxHp*0.4f; int low=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt];

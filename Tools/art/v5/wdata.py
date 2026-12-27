@@ -6,7 +6,7 @@ SIG={
 'tezca':("Sunfang Obsidian Claws","claws","Claws","Built for Tezca's relentless openers: speed and skill power keep his claws first and hardest."),
 'hildergrant':("Ember-Gilt Fortune Deck","cards","Cards","Best for Hildergrant: crit chance and crit damage turn every card he draws into a jackpot."),
 'bartholomew':("Briarward Oath & Blade","swordshield","Shield","Best for Bartholomew: extra HP and damage reduction let the Briar warrior hold the line all fight."),
-'elden':("Codex of Marrowroot","tome","Tome","Best for Elden: stronger healing and a sturdier frame keep the whole team standing."),
+'elden':("Marrowroot Glyph Slab","tome","Tome","Best for Elden: stronger healing and a sturdier frame keep the whole team standing."),
 'durgan':("Ironhide Mountaincleaver","greatsword","Greatsword","Best for Durgan: heavy crits make his slow, brutal swings end fights."),
 'caelum':("Virell Starsplitter","blade","Blade","Best for Caelum: sharper crits for an arcane duelist who strikes at weak points."),
 'aurelian':("Tidecrown Rapier","rapier","Blade","Best for Aurelian: starting energy and ultimate power get his tidal ultimate out early and often."),

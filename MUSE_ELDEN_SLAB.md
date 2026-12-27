@@ -2,7 +2,7 @@
 
 Elden (game id `elden`) loses his European-style book and gets a native weapon. Kyle has approved the design and the name.
 
-**Status:** waiting for art.
+**Status:** step 1, the icon, is done and approved (27 Dec). Next: step 2, his pictures. `reference/new_slab_icon.png` is the design to copy.
 
 ## The weapon: Marrowroot Glyph Slab (5-star)
 
