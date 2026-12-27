@@ -2,7 +2,7 @@
 
 Mapach (game id `jasper`) still fights with **steel knives with gold guards**. His people have no steel. His new knives are obsidian, as in his new icon. His bag also holds paper envelopes with red wax seals, which his people don't have either, so those change in the same pass.
 
-**Status:** the knives are done and in the game (27 Dec), thank you! The notes in his bag are still to do: see `MUSE_MAPACH_NOTES.md`.
+**Status:** the knives are done and in the game (27 Dec), thank you! The notes in his bag are done too.
 
 ## The knives
 

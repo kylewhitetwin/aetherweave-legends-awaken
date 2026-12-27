@@ -2,7 +2,7 @@
 
 The obsidian knives are in the game and look excellent, thank you! One thing is left: Mapach (game id `jasper`) still carries **paper envelopes with red wax seals**. His people don't have those, so they become folded bark-paper notes.
 
-**Status:** waiting for art.
+**Status:** done and in the game (27 Dec), thank you!
 
 ## The notes
 
