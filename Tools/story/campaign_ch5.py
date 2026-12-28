@@ -87,16 +87,26 @@ stage("5-2", "Ari at the Oar", 32, 1.0, [], "home",
       ]))
 
 stage("5-3", "Jungle Cliffs", 33, 1.1, [[RW, C], [RW, C, C]], "sea",
-      ("Jungle Cliffs", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The coast rises into white cliffs wrapped in jungle. Where the crew beaches for the night, things come down out of the vines to see what smells so good.", "choices": []}),
+      ("Jungle Cliffs", "camp", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Three days out. The river became the sea, and the sea sent crabs. Now the coast has risen into white cliffs wrapped in jungle, and Ari pulls the canoe onto a narrow beach for the night.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "ari", "text": "Two more days! Tomorrow we find the river mouth. Tonight, fish!", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Everybody lies down in the sand. Everybody but Tavi. His ears are up.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tavi", "text": "Something's coming down the vines.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "nilo", "text": "I don't hear anything.", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "tavi", "text": "Lots of somethings!", "choices": [], "emotion": "frightened"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He runs straight at the cliff and blows his alarm horn so loudly that the first bat falls out of the air.", "choices": []}),
       ]),
       ("Jungle Cliffs", "camp", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Night on a narrow beach under the cliffs. Ari grills fish wrapped in leaves. The stars are out, thick as spilled maize.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "nilo", "text": "How do you steer at night, Ari? By the stars?", "choices": [], "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "ari", "text": "By feel! And by singing. The sea likes a good song.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "tavi", "text": "That's not how steering works.", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Night. Ari grills fish wrapped in leaves. The stars are out, thick as spilled maize.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Tavi, your paws are shaking.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tavi", "text": "They do that after. Never during.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You ran toward them. All the rest of us were lying down.", "choices": [], "emotion": "awe", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "tavi", "text": "An alarm's no good if it runs the other way.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "nilo", "text": "Ari, how do you steer at night? By the stars?", "choices": [], "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "ari", "text": "By singing! The sea likes a good song.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "tavi", "text": "That's not how steering works.", "choices": [], "emotion": "confused"}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "It's how my steering works. Eat your fish.", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl notices that the big otter doesn't look up at the sky once.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Later, when the others are asleep, Tavi is still on watch. So is the Weaver. Down by the canoe, Ari is singing very quietly. It isn't a rowing song. It's a list of names. Twenty of them.", "choices": []}),
       ]))
 
 stage("5-4", "Under the Canopy", 34, 1.15, [[G, DM], [G, DM, G]], "",
