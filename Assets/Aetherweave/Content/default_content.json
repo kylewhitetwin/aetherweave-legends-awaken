@@ -34380,27 +34380,78 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Caelum (freed)",
-   "background": "palace",
+   "background": "council",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The throne room. On a stone seat sits an older puma with a fringe of red wool across his brow, the royal tassel, and on his chest, on a disc of gold, a glowing shard. In front of the throne stands a snow leopard in a long dark coat, a slim sword at his hip, silver at his throat. His eyes are empty. A thread of light runs from his chest to the shard on the king's chest.",
+     "text": "The throne room. On a stone seat sits an older puma with a fringe of red wool across his brow. He looks as if he hasn't slept for a month. On his chest, set in a disc of gold, a shard is glowing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Your Majesty. It's me. You know me.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I thought I did.",
+     "choices": [],
+     "name": "Rumi",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't look at them while he talks. He looks at the window, and the road below it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You see? The stone of the sun called me a champion. He holds my city while my brother marches on it. Champion. Show them.",
+     "text": "Every night I hear them down there. My own brother's drums. My father died holding both our hands. He said, \"Look after your brother.\" And then he was gone, and I have never known which one of us he was talking to.",
      "choices": [],
-     "name": "Rumi",
+     "name": "Rumi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Great King, somebody is lying to you both...",
+     "choices": [],
+     "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Everybody is lying to me. My captains. My priests. My runners. I went to the stone, and I asked it for one person who wouldn't. And it sent me him.",
+     "choices": [],
+     "name": "Rumi"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The snow leopard bows to the crew, deep and elegant, as if they had just been introduced at a ball.",
+     "text": "In front of the throne stands a snow leopard in a long dark coat, a slim sword at his hip, and a small silver pin at his throat. He's smiling. The smile doesn't move at all, not even when he blinks. A thread of light runs from his chest to the shard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He never sleeps. He never leaves. Champion. Show them out.",
+     "choices": [],
+     "name": "Rumi"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The snow leopard bows, deep and elegant, as if he were asking them to dance.",
      "choices": []
     },
     {
@@ -34409,37 +34460,43 @@
      "text": "Forgive the rudeness. I'm not quite myself.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "This one's in a coat as well. Nobody laugh.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then he draws.",
+     "text": "He walks toward them. One, two, three. One, two, three. His boots tap it out on the stone, and his free hand is held out, as if somebody were holding it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "The stone on the king. If somebody took it off him...",
+     "text": "It's the stone on the king. If somebody took it off him...",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Can you?",
+     "text": "He's your king, Kusi. You don't have to be the one.",
      "choices": [],
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "I run. Taking things is just running with your hands.",
+     "text": "Yes, I do. He'd only be angry with a stranger. With me, he might be sorry.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "sad"
     },
     {
      "kind": "Choice",
@@ -34463,18 +34520,116 @@
    "owner": "",
    "episode": -1,
    "title": "Caelum",
-   "background": "palace",
+   "background": "council",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the last of the clash, Kusi darts behind the throne, snatches the gold disc off the king's chest and throws it, end over end, to the Weaver. It is warm, and it hums; a thread of light runs from it to the snow leopard, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a small copper bell.",
+     "text": "They aren't holding him. Reyn's blade is on the far side of the room. Mapach is on the floor, with one arm folded under him. Tezca swings, and the leopard isn't there. He's behind him. One, two, three.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The snow leopard blinks. Colour comes back into his eyes. He looks round the throne room, at the clouds drifting past the windows.",
+     "text": "Kusi is three steps from the throne when a guard's spear comes down in front of him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Finish it!",
+     "choices": [],
+     "name": "Rumi",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He closes his fist round the shard. The thread of light snaps tight, and the slim sword comes up toward Tezca's heart.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It stops on Tlachi's shield. The shield splits from top to bottom. Tlachi stays where he is, with half a shield and the point of a sword at his throat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Do move. Please. I would so hate to.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "No.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Everyone moves. When I smile at them, they always move.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He's behind me.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For the first time, the smile slips. His arm is shaking. He's holding the sword back with everything he has, and he's losing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Then whoever is going to be clever... be clever now.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi goes under the spear, on his knees, and slides. He comes up behind the throne with one hand on the gold disc. The king grabs his wrist. For a moment they look at each other.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Kusi. Don't.",
+     "choices": [],
+     "name": "Rumi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I'm sorry.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He pulls. The disc flies, end over end, to the Weaver. The Weaver presses the shard against the thread, and it breaks with a sound like a small copper bell.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sword drops. The smile goes out like a torch. What's left is a much nicer face, and a very tired one.",
      "choices": []
     },
     {
@@ -34482,42 +34637,64 @@
      "speaker": "caelum",
      "text": "...What a terribly beautiful place to have been a prisoner.",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "left"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks at Tlachi.",
+     "text": "He sits down on the steps of the throne, all at once. His fingers find the silver pin at his throat, and hold on to it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "You must be the honest one. You have the face for it.",
+     "text": "We had a house with forty windows. My father laughed at the wrong man's hat, and one by one the invitations stopped. By spring they'd carried out the chairs. My mother wore this to breakfast every morning, so that nobody would notice the rest was gone. \"Smile, darling,\" she said. \"As long as you're smiling, they can't see.\"",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "I...",
-     "choices": [],
-     "emotion": "embarrassed",
-     "enter": "fade",
-     "at": "right"
+     "text": "Did it work?",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "caelum",
-     "text": "Don't lose it.",
-     "choices": []
+     "text": "Beautifully. Nobody has seen me since I was nine.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Light rises round him like mountain mist, and he fades, still smiling.",
+     "text": "He looks up at Tlachi, at the split shield, and the scratch on his throat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "You were frightened. And you let me see it. You're the honest one. Don't lose it. You've no idea how rare it is.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Light is rising round him, like mountain mist.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Oh, I'm leaving. How rude. Would somebody hum something? Quickly?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody knows what to hum. Then Tlachi, going red to the tips of his ears, hums the rowing song that Ari sings. Badly.",
      "choices": []
     },
     {
@@ -34530,7 +34707,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The room goes quiet. The Weaver puts the gold disc in Kusi's hands, and Kusi, very slowly, walks to the throne, kneels, and holds it out to his king.",
+     "text": "The snow leopard closes his eyes, and gets up, and holds out his hand to nobody. One, two, three. One, two, three. And he's gone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's very quiet. The Weaver puts the gold disc into Kusi's hands. Kusi walks to the throne, slowly, for once in his life. He kneels, and holds it out.",
      "choices": []
     },
     {
@@ -34538,9 +34721,7 @@
      "speaker": "kusi",
      "text": "Your Majesty. Your stone. I only borrowed it.",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -34551,11 +34732,29 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You come into my city, you take my champion... Guards. All of them. The tower.",
+     "text": "Eight years you've carried my messages. I asked for one person who wouldn't lie to me. It should have been you.",
      "choices": [],
-     "name": "Rumi",
-     "enter": "fade",
-     "at": "centerright"
+     "name": "Rumi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It was. Read them again. Please. All of them.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a moment, it looks as if the king might answer. Then his face closes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Guards. The tower.",
+     "choices": [],
+     "name": "Rumi"
     }
    ]
   },
