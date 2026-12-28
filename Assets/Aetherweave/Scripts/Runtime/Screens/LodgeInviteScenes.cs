@@ -6163,7 +6163,7 @@ namespace Aetherweave
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
                 case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
-                // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-18; Lucien, Ishan and Nsaku were
+                // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-11; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
@@ -6187,7 +6187,7 @@ namespace Aetherweave
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
                 case "hector/hector_watch": return "2-6";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-6
-                case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
+                case "pizo/room": return "6-4";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-4
                 case "reyn/room": return "3-11";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29. The city is a hub, a little apart from the
                 // campaign, so their everyday scenes open as soon as you own them; only the ones that speak of the siege, the chain,

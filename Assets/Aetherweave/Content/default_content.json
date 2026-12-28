@@ -4802,76 +4802,12 @@
   },
   {
    "id": "6-2",
-   "name": "The Shore Path South",
-   "chapter": 5,
-   "level": 23,
-   "boss": false,
-   "intro": "stage_6-2",
-   "outro": "",
-   "place": "road",
-   "power": 0.62,
-   "attack": 0.849,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "direwolf",
-      "direwolf"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "6-3",
-   "name": "The Salt Flats",
-   "chapter": 5,
-   "level": 23,
-   "boss": false,
-   "intro": "stage_6-3",
-   "outro": "",
-   "place": "road",
-   "power": 0.71,
-   "attack": 1.151,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "cinderbat",
-      "stormdrake"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "6-4",
    "name": "The Fish Sheds",
    "chapter": 5,
    "level": 23,
    "boss": false,
-   "intro": "stage_6-4",
-   "outro": "stage_6-4_after",
+   "intro": "stage_6-2",
+   "outro": "stage_6-2_after",
    "place": "",
    "power": 0.56,
    "attack": 1.182,
@@ -4897,89 +4833,25 @@
    ]
   },
   {
-   "id": "6-5",
-   "name": "The Beach Patrol",
-   "chapter": 5,
-   "level": 24,
-   "boss": false,
-   "intro": "stage_6-5",
-   "outro": "",
-   "place": "",
-   "power": 0.54,
-   "attack": 1.126,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_boar",
-      "ironshod_ram"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_boar",
-      "warhound_tracker",
-      "ironshod_ram"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "pizo"
-   ]
-  },
-  {
-   "id": "6-6",
+   "id": "6-3",
    "name": "Kanek",
    "chapter": 5,
    "level": 24,
    "boss": false,
-   "intro": "stage_6-6",
+   "intro": "stage_6-3",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "6-7",
-   "name": "Under the Nets",
-   "chapter": 5,
-   "level": 24,
-   "boss": false,
-   "intro": "stage_6-7",
-   "outro": "",
-   "place": "",
-   "power": 0.66,
-   "attack": 1.294,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_badger",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_badger",
-      "ironshod_badger",
-      "reefjaw"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "marrek"
-   ]
-  },
-  {
-   "id": "6-8",
+   "id": "6-4",
    "name": "The Water Gate",
    "chapter": 5,
    "level": 24,
    "boss": false,
-   "intro": "stage_6-8",
-   "outro": "stage_6-8_after",
+   "intro": "stage_6-4",
+   "outro": "stage_6-4_after",
    "place": "",
    "power": 0.58,
    "attack": 1.16,
@@ -5005,57 +4877,25 @@
    ]
   },
   {
-   "id": "6-9",
-   "name": "The Flooded Storerooms",
-   "chapter": 5,
-   "level": 25,
-   "boss": false,
-   "intro": "stage_6-9",
-   "outro": "",
-   "place": "",
-   "power": 0.62,
-   "attack": 1.0,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_boar",
-      "ironshod_badger"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_boar",
-      "ironshod_badger",
-      "warhound_tracker"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "pizo"
-   ]
-  },
-  {
-   "id": "6-10",
+   "id": "6-5",
    "name": "Atlaco",
    "chapter": 5,
    "level": 25,
    "boss": false,
-   "intro": "stage_6-10",
+   "intro": "stage_6-5",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "6-11",
+   "id": "6-6",
    "name": "Aurelian in the Corridor",
    "chapter": 5,
    "level": 26,
    "boss": false,
-   "intro": "stage_6-11",
-   "outro": "stage_6-11_after",
+   "intro": "stage_6-6",
+   "outro": "stage_6-6_after",
    "place": "",
    "power": 0.55,
    "attack": 1.177,
@@ -5081,13 +4921,13 @@
    ]
   },
   {
-   "id": "6-12",
+   "id": "6-7",
    "name": "The Reef at Low Tide",
    "chapter": 5,
    "level": 26,
    "boss": false,
-   "intro": "stage_6-12",
-   "outro": "stage_6-12_after",
+   "intro": "stage_6-7",
+   "outro": "stage_6-7_after",
    "place": "",
    "power": 0.49,
    "attack": 1.894,
@@ -5113,45 +4953,13 @@
    ]
   },
   {
-   "id": "6-13",
-   "name": "The Deep Channel",
-   "chapter": 5,
-   "level": 26,
-   "boss": false,
-   "intro": "stage_6-13",
-   "outro": "",
-   "place": "",
-   "power": 0.48,
-   "attack": 1.632,
-   "waves": [
-    {
-     "enemies": [
-      "tidebreaker",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "tidebreaker",
-      "tidebreaker",
-      "reefjaw"
-     ]
-    }
-   ],
-   "loans": [
-    "marrek",
-    "xico",
-    "bram"
-   ]
-  },
-  {
-   "id": "6-14",
+   "id": "6-8",
    "name": "Boss: Aurelian",
    "chapter": 5,
    "level": 26,
    "boss": true,
-   "intro": "stage_6-14",
-   "outro": "stage_6-14_after",
+   "intro": "stage_6-8",
+   "outro": "stage_6-8_after",
    "place": "",
    "power": 0.47,
    "attack": 0.96,
@@ -5175,12 +4983,12 @@
    ]
   },
   {
-   "id": "6-15",
+   "id": "6-9",
    "name": "The Rising",
    "chapter": 5,
    "level": 27,
    "boss": false,
-   "intro": "stage_6-15",
+   "intro": "stage_6-9",
    "outro": "",
    "place": "",
    "power": 0.51,
@@ -5207,46 +5015,13 @@
    ]
   },
   {
-   "id": "6-16",
-   "name": "The Harbour Streets",
-   "chapter": 5,
-   "level": 27,
-   "boss": false,
-   "intro": "stage_6-16",
-   "outro": "",
-   "place": "",
-   "power": 0.42,
-   "attack": 0.888,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_boar",
-      "ironshod_ram",
-      "ironshod_badger"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_boar",
-      "warhound_tracker",
-      "ironshod_captain"
-     ]
-    }
-   ],
-   "loans": [
-    "xico",
-    "bram",
-    "marrek"
-   ]
-  },
-  {
-   "id": "6-17",
+   "id": "6-10",
    "name": "Boss: Durgan on the palace steps",
    "chapter": 5,
    "level": 27,
    "boss": true,
-   "intro": "stage_6-17",
-   "outro": "stage_6-17_after",
+   "intro": "stage_6-10",
+   "outro": "stage_6-10_after",
    "place": "",
    "power": 0.34,
    "attack": 0.121,
@@ -5260,12 +5035,12 @@
    "soloHero": "bram"
   },
   {
-   "id": "6-18",
+   "id": "6-11",
    "name": "Chalchapan Free",
    "chapter": 5,
    "level": 27,
    "boss": false,
-   "intro": "stage_6-18",
+   "intro": "stage_6-11",
    "outro": "",
    "power": 1.0,
    "place": "",
@@ -29186,36 +28961,6 @@
    "id": "stage_6-2",
    "owner": "",
    "episode": -1,
-   "title": "The Shore Path South",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The path runs south along the coast between the dunes and the sea. Bram says he can smell the boar already. It's seaweed.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Salt Flats",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "White salt pans, abandoned: the salt-rakers have fled. Their beasts haven't.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-4",
-   "owner": "",
-   "episode": -1,
    "title": "The Fish Sheds",
    "background": "sky",
    "lines": [
@@ -29289,7 +29034,7 @@
    ]
   },
   {
-   "id": "stage_6-4_after",
+   "id": "stage_6-2_after",
    "owner": "",
    "episode": -1,
    "title": "The Fish Sheds",
@@ -29322,22 +29067,7 @@
    ]
   },
   {
-   "id": "stage_6-5",
-   "owner": "",
-   "episode": -1,
-   "title": "The Beach Patrol",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "More steel on the beach. The patrol's friends have come looking for it.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-6",
+   "id": "stage_6-3",
    "owner": "",
    "episode": -1,
    "title": "Kanek",
@@ -29520,22 +29250,7 @@
    ]
   },
   {
-   "id": "stage_6-7",
-   "owner": "",
-   "episode": -1,
-   "title": "Under the Nets",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Kanek's octli doesn't work on everyone.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-8",
+   "id": "stage_6-4",
    "owner": "",
    "episode": -1,
    "title": "The Water Gate",
@@ -29636,7 +29351,7 @@
    ]
   },
   {
-   "id": "stage_6-8_after",
+   "id": "stage_6-4_after",
    "owner": "",
    "episode": -1,
    "title": "The Water Gate",
@@ -29691,22 +29406,7 @@
    ]
   },
   {
-   "id": "stage_6-9",
-   "owner": "",
-   "episode": -1,
-   "title": "The Flooded Storerooms",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Up through the storerooms: crates of steel blades stacked to the ceiling, burned with the same foreign mark Bram saw under Tlaxcatlan's feast hall. The guards don't like visitors.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-10",
+   "id": "stage_6-5",
    "owner": "",
    "episode": -1,
    "title": "Atlaco",
@@ -29860,7 +29560,7 @@
    ]
   },
   {
-   "id": "stage_6-11",
+   "id": "stage_6-6",
    "owner": "",
    "episode": -1,
    "title": "Aurelian in the Corridor",
@@ -29884,7 +29584,7 @@
    ]
   },
   {
-   "id": "stage_6-11_after",
+   "id": "stage_6-6_after",
    "owner": "",
    "episode": -1,
    "title": "Aurelian in the Corridor",
@@ -29980,7 +29680,7 @@
    ]
   },
   {
-   "id": "stage_6-12",
+   "id": "stage_6-7",
    "owner": "",
    "episode": -1,
    "title": "The Reef at Low Tide",
@@ -29995,7 +29695,7 @@
    ]
   },
   {
-   "id": "stage_6-12_after",
+   "id": "stage_6-7_after",
    "owner": "",
    "episode": -1,
    "title": "The Reef at Low Tide",
@@ -30081,22 +29781,7 @@
    ]
   },
   {
-   "id": "stage_6-13",
-   "owner": "",
-   "episode": -1,
-   "title": "The Deep Channel",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Pizo goes into the channel on Kanek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-14",
+   "id": "stage_6-8",
    "owner": "",
    "episode": -1,
    "title": "Boss: Aurelian",
@@ -30176,7 +29861,7 @@
    ]
   },
   {
-   "id": "stage_6-14_after",
+   "id": "stage_6-8_after",
    "owner": "",
    "episode": -1,
    "title": "Aurelian",
@@ -30294,7 +29979,7 @@
    ]
   },
   {
-   "id": "stage_6-15",
+   "id": "stage_6-9",
    "owner": "",
    "episode": -1,
    "title": "The Rising",
@@ -30374,22 +30059,7 @@
    ]
   },
   {
-   "id": "stage_6-16",
-   "owner": "",
-   "episode": -1,
-   "title": "The Harbour Streets",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The whole city is in the streets. The steel soldiers fall back, street by street, toward the palace steps, where the boar is waiting.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_6-17",
+   "id": "stage_6-10",
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan on the palace steps",
@@ -30472,7 +30142,7 @@
    ]
   },
   {
-   "id": "stage_6-17_after",
+   "id": "stage_6-10_after",
    "owner": "",
    "episode": -1,
    "title": "Durgan",
@@ -30569,7 +30239,7 @@
    ]
   },
   {
-   "id": "stage_6-18",
+   "id": "stage_6-11",
    "owner": "",
    "episode": -1,
    "title": "Chalchapan Free",

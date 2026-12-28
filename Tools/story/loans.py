@@ -14,7 +14,7 @@ RULES = {
     "3-7": {"joins": ["tzayul"], "joinLines": ["I've never had friends to be loud for. I'll try to be worth the noise."]},
     "3-12": {"joins": ["ollin"], "joinLines": ["I always waited at the water stairs and counted you all home. Now I can count from the boat."]},
     "4-13": {"joins": ["xico"], "joinLines": ["I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."], "requiredHero": "tezca_prince"},
-    "6-17": {"soloHero": "bram"},
+    "6-10": {"soloHero": "bram"},
     "10-11": {"requiredHero": "bram"},
     "11-26": {"requiredHero": "kael"},
 }
@@ -41,14 +41,10 @@ _set(4, 11, 12, "hector", "bram", "tzayul")
 _set(4, 14, 14, "hector", "bram", "xico")          # he follows them once 4-13 is won
 _set(5, 3, 5, "ari", "tavi", "nilo")
 _set(5, 8, 9, "tavi", "nilo")                      # Ari stays with the canoe
-_set(6, 2, 3, "xico", "bram", "tzayul")            # Tlachi stays home
-_set(6, 4, 5, "xico", "bram", "pizo")
-_set(6, 7, 7, "xico", "bram", "marrek")
-_set(6, 8, 11, "xico", "bram", "pizo")             # Kanek keeps the boat
-_set(6, 12, 12, "marrek", "pizo", "xico")
-_set(6, 13, 13, "marrek", "xico", "bram")          # Pizo is on the channel floor
-_set(6, 14, 14, "marrek", "xico", "pizo")
-_set(6, 15, 16, "xico", "bram", "marrek")
+_set(6, 2, 2, "xico", "bram", "pizo")             # Tlachi stays home; Pizo is found in the shed
+_set(6, 4, 6, "xico", "bram", "pizo")             # Kanek keeps the boat
+_set(6, 7, 8, "marrek", "xico", "pizo")
+_set(6, 9, 9, "xico", "bram", "marrek")
 _set(7, 2, 2, "xico", "pizo", "marrek")            # Bram goes home; Kanek waits with the boat after this
 _set(7, 3, 15, "xico", "pizo", "tzayul")
 _set(8, 2, 2, "hector", "reyn", "marrek")

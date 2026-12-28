@@ -31,7 +31,7 @@ namespace Aetherweave
         System.Random dice;
         float Roll(float a, float b) { return a + (float)dice.NextDouble() * (b - a); }
         bool Is(StageKind k) { return look.kind == k; }
-        /// <summary>The storeroom under water (6-8 and 6-9).</summary>
+        /// <summary>The storeroom under water (6-4).</summary>
         bool Flooded { get { return Is(StageKind.Storeroom) && (look.dress & StageDress.Flooded) != 0; } }
         bool Daylit { get { return look.hour == StageHour.Day || look.hour == StageHour.Dawn; } }
 

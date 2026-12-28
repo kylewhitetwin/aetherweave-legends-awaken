@@ -17,7 +17,7 @@ namespace Aetherweave
         /// <summary>Each line: place, hour, air, then the fights.</summary>
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
-            "Courtyard Day Clear 1-7 1-8 6-17",
+            "Courtyard Day Clear 1-7 1-8 6-10",
             "Courtyard Night Clear 3-5 5-9",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
@@ -36,16 +36,16 @@ namespace Aetherweave
             "Fields Night Clear 3-9",
 
             // the water's edge: on a stone causeway or dock with water on both sides...
-            "Causeway Dawn Clear 3-7 6-15 11-2",
+            "Causeway Dawn Clear 3-7 6-9 11-2",
             "Causeway Day Clear 5-5 11-8 11-9 11-14 11-16",
             "Causeway Dusk Clear 11-11 11-12",
             "Causeway Night War 11-6",
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
             "Shore Dawn Mist 2-2",
-            "Shore Dawn Clear 3-8 6-14",
-            "Shore Day Clear 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
+            "Shore Dawn Clear 3-8 6-8",
+            "Shore Day Clear 6-2 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
             "Shore Dusk Clear 7-15 9-5",
-            "Shore Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
+            "Shore Night Clear 6-7 10-2 11-5 11-19",
 
             // the mountains: a stone road over a drop, terraced slopes across it...
             "Mountains Dawn Clear 8-5 11-17",
@@ -62,11 +62,11 @@ namespace Aetherweave
 
             // indoors and underground: a stone hall or passage...
             "Halls Night Clear 3-4 4-5 7-9 7-11",
-            "Halls Dusk Clear 6-11 8-13",
+            "Halls Dusk Clear 6-6 8-13",
             "Halls Day Clear 7-12",                       // open to the sky through a shaft
             // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
             "Storeroom Night Clear 4-10 4-12 4-13",
-            "Storeroom Night Clear+Flooded 6-8 6-9",      // under Chalchapan's palace, half under water
+            "Storeroom Night Clear+Flooded 6-4",      // under Chalchapan's palace, half under water
             "Storeroom Dusk Clear 4-7",
             "Tomb Night Clear 5-8",
             "Throne Night Clear 3-6",
@@ -79,7 +79,6 @@ namespace Aetherweave
             "City Day Clear+Upset 1-1",
             "City Day Clear 1-9",
             "City Dusk Clear 1-10",
-            "City Day Clear+Harbour+Held 6-16",           // Chalchapan, the steel soldiers falling back
             "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
             "City Dusk War+Held+Upset 11-20 11-21 11-22",
             // ...and the garden plots on the water at the city's edge
