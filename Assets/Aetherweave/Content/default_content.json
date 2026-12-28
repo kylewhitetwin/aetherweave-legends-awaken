@@ -21379,7 +21379,50 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail.",
+     "text": "Burned bundles and broken carrying frames lie across the road. The porters are gone.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Breno said to walk the other way.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Breno's not here.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Neither are the porters. Come on.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The beasts have doubled back to guard the trail.",
      "choices": []
     }
    ]

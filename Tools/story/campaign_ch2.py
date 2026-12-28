@@ -127,7 +127,15 @@ stage("2-4", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
       card("2-4", "Empty Fields", "dusk", "No one is working these fields. Farmhouse doors hang open, and beasts have moved in."))
 
 stage("2-5", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
-      card("2-5", "Raider Tracks", "dusk", "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail."))
+      ("Raider Tracks", "dusk", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Burned bundles and broken carrying frames lie across the road. The porters are gone.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "reyn", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Breno said to walk the other way.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "Breno's not here.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Neither are the porters. Come on.", "choices": [], "emotion": "determined", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The beasts have doubled back to guard the trail.", "choices": []}),
+      ]), None)
 
 stage("2-6", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], "",
       ("Smoke on the Jungle Road", "dusk", [
