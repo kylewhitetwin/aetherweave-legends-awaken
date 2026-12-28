@@ -22875,6 +22875,14 @@
      "at": "right"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Gate guard"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Reyn, low:",
@@ -22883,7 +22891,16 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Since yesterday. The hound at the village. It ran ahead of us.",
+     "text": "Yesterday. That's when Becerro's raiders ran. Downhill. This way.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then we smile, and we count the doors.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -22909,7 +22926,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "Traders go in by the market gate, princes by the front door. Different doors, different prices. Cacamatl's steward buys blades from me. Lots of blades. Lately, more than any city needs.",
+     "text": "Traders use the market gate, princes the front door. Cacamatl's steward buys blades from me. Lots of blades. Lately, more than any city needs.",
      "choices": []
     },
     {
