@@ -4705,7 +4705,7 @@
    "level": 21,
    "boss": false,
    "intro": "stage_5-8",
-   "outro": "",
+   "outro": "stage_5-8_after",
    "place": "",
    "power": 0.55,
    "attack": 1.428,
@@ -4727,6 +4727,12 @@
    "loans": [
     "tavi",
     "nilo"
+   ],
+   "joins": [
+    "nilo"
+   ],
+   "joinLines": [
+    "One day I'll paint you on a wall. Then nobody can forget we were friends."
    ]
   },
   {
@@ -27913,7 +27919,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "palace",
+     "bg": "palace_hall_night",
      "choices": []
     },
     {
@@ -28058,12 +28064,238 @@
    "owner": "",
    "episode": -1,
    "title": "The Painted Halls",
-   "background": "night",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nilo leads by torchlight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
+     "text": "Midnight, under the star tower. Behind a painted king, exactly where Ix Kanul's map says, is a gap barely wider than a gecko. The crew squeezes through into the tombs. They have to reach Elden before the king wakes.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "One torch. A narrow room with a steep stone ceiling. Five doorways, and a painted king beside each one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Five ways. Which one goes up?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We could try them all.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tavi sniffs at the nearest doorway, and takes three steps back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Not that one. Somebody tried that one. He's still in there.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everyone looks at Nilo. For once, he isn't joking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "They're all counting stars. A dot is one, a bar is five. So this king says six. But there are only five stars over his head.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "So he's the wrong door?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "He's the right one. That's how you hide a secret in a painting. You make one mistake, and you wait for somebody who cares enough to notice.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Through that doorway is a long room. An old king lies there under a jade mask, with cups of cacao beside him for the journey. Nobody breathes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Sorry. Sorry, sir. Just passing through.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nilo takes a little pot of blue paint from his belt, and leaves it with the cups.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "For the walls. They're beautiful.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They're nearly across when the torch bends, though there's no wind. All along the wall, the painted shadows turn their heads.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I don't think it's the king who minds.",
+     "choices": [],
+     "emotion": "frightened"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-8_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Painted Halls",
+   "background": "herald_passage",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The stairs climb, and stop at a blank white wall. No king. No stars. No way on.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's a dead end.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nilo sits down in front of it. The torch is burning low.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "I got us lost. I'm not a scholar. I just paint walls. People walk past them all day, and nobody looks.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I look. There's a hummingbird behind the pillar outside my room. It's no bigger than my thumb. I say good morning to it.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "...You found the hummingbird?",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wipes his eyes, and turns back to the wall. Then he leans in very close.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Wait. This plaster's newer than the rest. Somebody covered something up.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wets his brush and wipes, gently, like washing a face. Colours come up out of the white: two kings, a jaguar and a macaw, holding one glowing stone between them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "A jaguar. That's my family. And that's the shard.",
+     "choices": [],
+     "emotion": "awe"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Look at their hands. Nobody's taking. Nobody's paying. They're friends.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Under the painting is a row of signs. Mazātl finds the same signs on the edge of Ix Kanul's map, with the meaning written beside them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "\"What is mine to hold is yours to ask for.\" ...She knew we'd find this.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then why would anyone cover it up?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Maybe they stopped being friends, and it hurt to look at.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind the painted stone, something is hollow. They put their shoulders to the slab, all of them together, and it slides. Cold air. Stars. And just above them, the sound of a chain.",
      "choices": []
     }
    ]
