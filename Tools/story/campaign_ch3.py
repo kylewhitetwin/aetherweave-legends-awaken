@@ -211,7 +211,17 @@ stage("3-7", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
       ]))
 
 stage("3-8", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
-      card("Cacamatl's Pursuit", "dawn", "War canoes slide out of the lake gate behind them, and soldiers in iron run along the shore path."))
+      ("Cacamatl's Pursuit", "jungle_river", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The canoe is halfway across the lake when long war canoes slide out of the gate behind it. On the shore path, soldiers in steel are running to cut the crew off.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "They're catching up!", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Those are the lord's war canoes. They have twenty paddlers each. We have four. And I've never paddled before.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "Then we can't win on the water. Land there, in the reeds. We'll lose them in the fields.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Something bumps the canoe from below. A wet black hand reaches up and grabs the edge.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "The lake has hands!", "choices": [], "emotion": "surprised"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "It's an ahuizotl! A water beast. It has a hand on its tail, and it pulls people under!", "choices": [], "emotion": "surprised"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Get to the shore, everyone! We fight where we can stand!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Weaver, hold on to that stone. Don't let go of it, whatever happens.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+      ]))
 
 stage("3-9", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
       card("No Time to Rest", "night", "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Tochin finds more frightening than the hounds."))

@@ -23990,13 +23990,78 @@
    "owner": "",
    "episode": -1,
    "title": "Cacamatl's Pursuit",
-   "background": "dawn",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "War canoes slide out of the lake gate behind them, and soldiers in iron run along the shore path.",
+     "text": "The canoe is halfway across the lake when long war canoes slide out of the gate behind it. On the shore path, soldiers in steel are running to cut the crew off.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "They're catching up!",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Those are the lord's war canoes. They have twenty paddlers each. We have four. And I've never paddled before.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Then we can't win on the water. Land there, in the reeds. We'll lose them in the fields.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something bumps the canoe from below. A wet black hand reaches up and grabs the edge.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "The lake has hands!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "It's an ahuizotl! A water beast. It has a hand on its tail, and it pulls people under!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Get to the shore, everyone! We fight where we can stand!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver, hold on to that stone. Don't let go of it, whatever happens.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
     }
    ]
   },
