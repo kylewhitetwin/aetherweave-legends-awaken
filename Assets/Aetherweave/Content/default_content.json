@@ -19051,14 +19051,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel does not wake alone, Great Chief. What stands in our temple is only its heart. When it was broken, long ago, eight shards were scattered, and they have slept as long as it has.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
+     "text": "The wheel in our temple is only the heart. Long ago it was broken, and eight shards were scattered. They have slept ever since. Turning the heart wakes them all.",
      "choices": []
     },
     {
@@ -19073,35 +19066,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "All of them.",
+     "text": "All of them. Whoever holds one can call warriors now, just as you did.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Yaotl",
-     "text": "And we do not know where they lie. Any one of them could be in the hands of a lord who already hates us.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Ameyal",
-     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "Our neighbours are restless. A foreign army waits on our border. And today any one of them might summon.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake, and someone would step out of it.",
+     "text": "And we don't know where they are. Our neighbours could have one. So could the invaders on our coast.",
      "choices": []
     },
     {
@@ -19336,7 +19308,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Enough. Whatever the Weaver is, the Weaver stays in the palace until we know.",
+     "text": "Enough. Whatever you are, stranger, you stay in the palace until we know.",
      "choices": []
     },
     {
