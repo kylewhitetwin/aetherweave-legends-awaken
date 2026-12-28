@@ -39,7 +39,7 @@ def card(name, bg, text):
 
 
 stage("3-1", "Under the Prince's Banner", 16, 1.0, [], "",
-      ("Under the Prince's Banner", "dawn", [
+      ("Under the Prince's Banner", "tetzcatlan_gate", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Morning. The causeway into Tetzcatlan is white stone, swept clean. Black and green banners hang from the walls, and guards in jade-scale armour watch the crew come, spears level.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi unfurls Balam's jaguar banner on his tepoztopilli.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I am Tezca, son of Balam of Tonatitlan. Raiders burned a village under my father's protection, and their trail ends at your gate. I'm here to speak with Lord Cacamatl.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -62,7 +62,7 @@ stage("3-1", "Under the Prince's Banner", 16, 1.0, [], "",
       ]))
 
 stage("3-2", "The Cold Hall", 16, 1.0, [], "",
-      ("The Cold Hall", "palace_hall_night", [
+      ("The Cold Hall", "cold_hall", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Lord Cacamatl's hall is long and cold, lit by narrow windows. At the far end, on a seat of black stone, sits an axolotl with olive skin and dark red gills, wrapped in green. He does not rise.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind his seat stands a warrior in white armour, as still as a statue. His eyes are empty.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca, in a whisper:", "choices": []}),
@@ -122,7 +122,7 @@ stage("3-3", "Tzayul's Warning", 16, 1.0, [], "",
       ]))
 
 stage("3-4", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
-      ("The Herald's Passages", "palace_hall_night", [
+      ("The Herald's Passages", "herald_passage", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tzayul pushes a painted panel in the guest room wall. It swings open. Behind it, a dark passage runs between the walls of the palace, so narrow that Tlachi has to turn sideways.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Heralds use these to get around the palace without being seen. This one goes all the way down to the temple.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "And that's where Cacamatl takes the warrior?", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -192,7 +192,7 @@ stage("3-6", "Boss: The White Warrior", 19, 1.1, [[TG, TG], [BOSS]], "",
       ]))
 
 stage("3-7", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
-      ("The Lake Gate at Dawn", "fishers_dock", [
+      ("The Lake Gate at Dawn", "lake_gate", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Every drum in Tetzcatlan is beating. The crew run through the dark streets behind Tzayul, down to the lake gate: a wide white stairway that leads down into the water. The sky is starting to turn grey.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "There! Canoes, at the bottom of the steps. The road home is on the other side of the lake.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Coyotes and soldiers in steel are standing on the steps.", "choices": []}),
@@ -203,7 +203,7 @@ stage("3-7", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "...Fair.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Talk later. We have to clear those steps!", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerright"}),
       ]),
-      ("The Lake Gate at Dawn", "fishers_dock", [
+      ("The Lake Gate at Dawn", "lake_gate", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The steps are clear. The crew pile into a canoe. Tzayul stays on the stairs, looking back at his city. Its drums are still beating.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Tzayul. Come with us.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "To Tonatitlan? I've never been further than the market.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
@@ -230,7 +230,7 @@ stage("3-8", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
       ]))
 
 stage("3-9", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
-      ("No Time to Rest", "night", [
+      ("No Time to Rest", "maize_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The crew have left the lake behind. They walk home through the maize fields all night, because Cacamatl's war hounds have their scent. Every time they stop, something finds them.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Tzayul hasn't said a word for an hour. It's scarier than the hounds.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Tzayul? Are you hurt?", "choices": [], "enter": "fade", "at": "right"}),
