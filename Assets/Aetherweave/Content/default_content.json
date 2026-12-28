@@ -5190,7 +5190,7 @@
    "level": 30,
    "boss": false,
    "intro": "stage_7-6",
-   "outro": "",
+   "outro": "stage_7-6_after",
    "place": "",
    "power": 0.38,
    "attack": 1.195,
@@ -5213,6 +5213,12 @@
     "xico",
     "pizo",
     "tzayul"
+   ],
+   "joins": [
+    "lanu"
+   ],
+   "joinLines": [
+    "I still want to be left alone. Just... not so far away."
    ]
   },
   {
@@ -32017,48 +32023,61 @@
    "owner": "",
    "episode": -1,
    "title": "The Sealed Door",
-   "background": "sanctum",
+   "background": "black_sanctuary",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the bottom of the stair stands a round door of solid jade, taller than Xico standing on Pizo's shoulders. No handle, no hinge. In its centre, a carved jaguar face.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Xico puts his shoulder to it and shoves. Nothing.",
+     "text": "A stair goes down from the last painting, into the dark. Lanu goes first.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "xico",
-     "text": "Sealed. Of course it's sealed.",
+     "speaker": "lanu",
+     "text": "Step. Step. Big step. Don't touch the wall.",
      "choices": [],
-     "emotion": "angry",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Why not?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "It's asleep.",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pizo sniffs along the seam.",
+     "text": "At the bottom stands a round door of solid jade, taller than Xico with Pizo on his shoulders. No handle. In the middle is a carved jaguar's face.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico puts his shoulder to it and shoves. Nothing happens. Pizo sniffs along the edge.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Hot stone after rain. It's behind this. Close.",
+     "text": "Hot stone after rain. It's right behind this.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca puts his hand on the jaguar's face. The jade is warm. Under his palm it hums, the way the shards hum on Itzel's cushion when they sit together, and the door rolls aside.",
+     "text": "Tezca lays his hand on the jaguar's face. The jade is warm. It hums under his palm, and the door rolls aside.",
      "choices": []
     },
     {
@@ -32068,45 +32087,104 @@
      "choices": [],
      "emotion": "awe",
      "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "It knew my blood.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
      "at": "centerright"
     },
     {
      "kind": "Say",
-     "speaker": "tzayul",
-     "text": "That's going in the copy.",
+     "speaker": "tezca_prince",
+     "text": "It knew my family. I think it's been waiting for one of us.",
      "choices": [],
-     "emotion": "happy",
+     "emotion": "serious",
      "enter": "fade",
      "at": "center"
     },
     {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "Stay close, everyone.",
-       "reply": "Close as you can."
-      },
-      {
-       "text": "Tezca, you go first.",
-       "reply": "I think I have to."
-      }
-     ]
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Beyond it, in the dark, a great many stone eyes open at once.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "...It was nicer when it was just flowers.",
+     "choices": [],
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "stage_7-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Sealed Door",
+   "background": "black_sanctuary",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last guardian falls across the stair, and the torch goes out. It's completely dark. Everybody shouts at once.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Stop. Shouting.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Beyond the door, the oldest guardians wake all at once.",
+     "text": "Silence.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "This is my tail. Hold on to it. Everybody hold on to the one in front. ...Not so tight.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He leads them through the dark, one behind the other, round holes they never see.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Lanu? Aren't you scared, living in the dark all by yourself?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "The dark's never the trouble. It's quiet, the dark.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A few more steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "...It was very quiet. These nine nights.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Far ahead, there's a green light. Nobody needs to hold his tail any more. Tzayul forgets to let go. Lanu doesn't mention it.",
      "choices": []
     }
    ]
@@ -32116,40 +32194,31 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: the Jadeheart Golem",
-   "background": "sanctum",
+   "background": "black_sanctuary",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The heart of the ruins: a round chamber open to the sky through a shaft in the hill. In its centre stands a figure of green stone twice as tall as the door, its fists like boulders. Set in its chest, like a heart, a shard glows.",
+     "text": "The heart of the ruins: a round chamber, open to the sky through a shaft in the hill. In the middle stands a figure of green stone, twice as tall as the door, with fists like boulders. A shard glows in its chest, like a heart.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "pizo",
-     "text": "There. In its chest.",
+     "speaker": "rowan",
+     "text": "It isn't a hero. There's no chain. It's just stone that never got told to stop.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Say",
-     "speaker": "rowan",
-     "text": "It isn't a summoned hero. There's no chain. It's just stone that won't stop.",
+     "speaker": "tezca_prince",
+     "text": "The shard keeps it moving. If we get it out, everything here can rest.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "The shard keeps it moving. Get it out, and everything here stops.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -32179,18 +32248,18 @@
    "owner": "",
    "episode": -1,
    "title": "The Jadeheart Golem",
-   "background": "sanctum",
+   "background": "black_sanctuary",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: the golem staggers. Xico's spear finds the crack in its chest, and Tezca reaches in and pulls the shard free.",
+     "text": "Xico's spear finds the crack in its chest. Tezca reaches in, and pulls the shard free. The golem stops in the middle of a step, one fist raised.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The golem stops mid-step, one stone fist raised. All through the ruins the hum dies. Statues freeze where they stand. Far above, through the shaft in the hill, a bird starts to sing.",
+     "text": "All through the ruins, the hum dies away. Far above, through the shaft in the hill, a bird starts to sing.",
      "choices": []
     },
     {
@@ -32205,45 +32274,43 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "They were guarding it. All this time, for nobody.",
+     "text": "It was guarding this. All that time, for nobody.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
      "at": "right"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca turns the shard over in his hand.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The one they kept. The only piece that never left. It's lighter than I thought.",
+     "text": "Not for nobody. For us. We just took a very long time to come back.",
      "choices": [],
      "enter": "fade",
      "at": "centerleft"
     },
     {
-     "kind": "Say",
-     "speaker": "xico",
-     "text": "Nothing about it feels light to me.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca wraps it in cloth beside the one from the reef. Two shards. He looks back up the stair, toward the painted walls.",
+     "text": "He puts his hand on the great stone fist for a moment.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "We take these home, both of them. And then we go south. To the mountains in the clouds.",
+     "text": "Thank you. You can stop now.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wraps the shard in cloth, beside the one from the reef.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We take these home. And then we go south, to the mountains in the last painting.",
      "choices": [],
      "emotion": "determined"
     },
@@ -32252,9 +32319,9 @@
      "speaker": "pizo",
      "text": "More water?",
      "choices": [],
-     "emotion": "confused",
+     "emotion": "sad",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -32277,24 +32344,18 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Mateo again",
-   "background": "dusk",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Kanek calls from the boat:",
+     "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between it and the crew, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "He's been standing there since noon! He didn't touch the boat. He just waited. He must have followed us down the coast. It's very unsettling.",
+     "text": "He's been standing there since noon! He didn't touch the boat! He just waited! It's very unsettling!",
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
@@ -32311,7 +32372,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You said next time, no.",
+     "text": "On the bridge you let us go. You said next time you wouldn't.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -32355,58 +32416,55 @@
    "owner": "",
    "episode": -1,
    "title": "Mateo",
-   "background": "dusk",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Mateo goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Mateo's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds.",
+     "text": "Mateo goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled. Bark-paper copies of the paintings lie all round the tiger's boots. He picks one up.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks at it for a long time. Then he holds it out to Tzayul.",
+     "text": "Heroes in chains, kneeling in rows. He looks at it for a long time. Then he picks up another: a broken wheel, and one piece flying south, to mountains in the clouds.",
      "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "kael",
-     "text": "South.",
-     "choices": [],
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "That's... mine. Thank you?",
-     "choices": [],
-     "emotion": "confused",
-     "enter": "fade",
-     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You'll tell your lord.",
+     "text": "Now you know where we're going. You'll tell your lord.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge.",
+     "text": "Mateo holds the papers out to Tzayul, carefully, by the edges.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "...I said no. I meant it.",
+     "text": "He will ask if I fought you. I did.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stands, and sheathes his sword.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He won't ask what I read.",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -32415,19 +32473,13 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "kael",
-     "text": "",
-     "exit": "walk",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "pizo",
      "text": "He knows a lot more words than one.",
      "choices": [],
+     "emotion": "surprised",
      "enter": "fade",
-     "at": "centerright"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -32435,7 +32487,7 @@
      "text": "He's starting to use them.",
      "choices": [],
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     }
    ]
   },
