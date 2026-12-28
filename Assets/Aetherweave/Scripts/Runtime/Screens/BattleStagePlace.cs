@@ -5,11 +5,11 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The places a fight can happen. The ones without a builder yet show the courtyard (BattleStagePlaces.Built).</summary>
-    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple, BlackRiver, TwoTruths }
+    public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple, BlackRiver, TwoTruths, NorthGate, CloudForest }
 
     /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the
-    /// temple's, Marigold the black river's, Below the Hall of Two Truths'.)</summary>
-    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256 }   // saved looks keep the number: add new ones at the end
+    /// temple's, Marigold the black river's, Below the Hall of Two Truths', Inside the north gate's.)</summary>
+    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256, Inside = 512 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, the siege (smoke and ash), or a storm
     /// (rain, gusts, far lightning: BattleStageStorm).</summary>

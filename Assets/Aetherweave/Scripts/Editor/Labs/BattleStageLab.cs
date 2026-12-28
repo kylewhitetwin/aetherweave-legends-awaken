@@ -19,7 +19,7 @@ namespace Aetherweave.EditorTools
         const int MaxDraws = 35, MaxTriangles = 60000, MaxLights = 4;   // the stage plan's budget for a mid-range phone
         const double Settle = 0.3;                                     // seconds without a change before the place is rebuilt
 
-        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City: market street", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass", "City: canal gardens", "Sun temple", "The black river", "Inside: Hall of Two Truths" };
+        static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City: market street", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass", "City: canal gardens", "Sun temple", "The black river", "Inside: Hall of Two Truths", "The north gate", "Cloud forest path" };
         static readonly string[] Hours = { "Dawn", "Day", "Dusk", "Night" };
         static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege", "Storm" };
         static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss" };
@@ -277,14 +277,14 @@ namespace Aetherweave.EditorTools
         /// <summary>What else the place can show: the temple's summit, the city's festival, a flooded storeroom.</summary>
         void ExtrasGUI()
         {
-            StageDress can = look.kind == StageKind.Temple ? StageDress.Summit : look.kind == StageKind.BlackRiver ? StageDress.Marigold : look.kind == StageKind.TwoTruths ? StageDress.Below : look.kind == StageKind.Storeroom ? StageDress.Flooded
+            StageDress can = look.kind == StageKind.Temple ? StageDress.Summit : look.kind == StageKind.BlackRiver ? StageDress.Marigold : look.kind == StageKind.TwoTruths ? StageDress.Below : look.kind == StageKind.NorthGate ? StageDress.Inside : look.kind == StageKind.Storeroom ? StageDress.Flooded
                 : look.kind == StageKind.City ? StageDress.Festival | StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Upset : StageDress.None;
             if (can == StageDress.None) return;
             EditorGUILayout.BeginHorizontal();
             foreach (StageDress d in System.Enum.GetValues(typeof(StageDress)))
             {
                 if (d == StageDress.None || (can & d) == 0) continue;
-                bool was = (look.dress & d) != 0, on = EditorGUILayout.ToggleLeft(Tip(d == StageDress.Summit ? "The summit" : d == StageDress.Marigold ? "Petal road" : d == StageDress.Below ? "Under the scale" : d.ToString(), "An extra this place can show."), was, GUILayout.Width(90));
+                bool was = (look.dress & d) != 0, on = EditorGUILayout.ToggleLeft(Tip(d == StageDress.Summit ? "The summit" : d == StageDress.Marigold ? "Petal road" : d == StageDress.Below ? "Under the scale" : d == StageDress.Inside ? "Burned street" : d.ToString(), "An extra this place can show."), was, GUILayout.Width(90));
                 if (on != was) { look.dress ^= d; fight = ""; Rebuild(0); }
             }
             EditorGUILayout.EndHorizontal();
