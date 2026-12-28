@@ -4950,6 +4950,12 @@
     "marrek",
     "pizo",
     "xico"
+   ],
+   "joins": [
+    "pizo"
+   ],
+   "joinLines": [
+    "Nobody needs to go deeper than their knees. Unless it's for you lot."
    ]
   },
   {
@@ -29966,12 +29972,36 @@
    "owner": "",
    "episode": -1,
    "title": "The Reef at Low Tide",
-   "background": "night",
+   "background": "lake_gate",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "An hour before dawn. The sea has drained off the outer reef, leaving black rocks, pools and coral sharp as knives. Behind them, across the bay, lanterns: Durgan's boats, coming. Things are crawling out of the rock pools.",
+     "text": "An hour before dawn. The sea has drained off the outer reef, and left black rocks, pools, and coral as sharp as knives. Somewhere under the rocks is Atlaco's cave. Behind them, across the bay, torches: Durgan's boats, coming.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Mind your feet. The reef bites.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "It's not the reef. It's what lives in it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Things are crawling out of the rock pools.",
      "choices": []
     }
    ]
@@ -29981,45 +30011,51 @@
    "owner": "",
    "episode": -1,
    "title": "The Reef at Low Tide",
-   "background": "night",
+   "background": "lake_gate",
    "lines": [
     {
      "kind": "Say",
      "speaker": "marrek",
      "text": "There. Under the black rocks. ...And there's the channel.",
      "choices": [],
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The cave mouth sits beyond a narrow channel of deep, dark water, running fast with the tide.",
+     "text": "Between them and the cave runs a strip of deep, dark water, fast with the turning tide.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "pizo",
-     "text": "...No.",
+     "speaker": "bram",
+     "text": "I'll carry him across, like before.",
      "choices": [],
-     "emotion": "sad",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
-     "speaker": "rowan",
-     "text": "Pizo...",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "speaker": "marrek",
+     "text": "You won't fit in that cave, big lad. It took a turtle to get in there. It needs somebody small, with a good nose.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everyone tries very hard not to look at Pizo.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Ten strokes. Twice. I'm not doing a river.",
+     "text": "...No. Ten strokes. Twice. I'm not doing a river.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -30030,7 +30066,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "You don't swim it. I tie this end here. You tie the other round your middle. You walk the bottom if you can, you pull if you can't, and if you let go, I pull you back.",
+     "text": "You don't swim it. I hold this end. The other goes round your middle. You walk along the bottom, and if you let go, I pull you back.",
      "choices": []
     },
     {
@@ -30050,15 +30086,68 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pizo looks at the channel. At the cave. He sniffs, and his ears go up.",
+     "text": "Pizo looks at him for a moment, to see if that was a joke. It wasn't.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the channel. He sniffs, and his ears go up.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "...It's in there. I can smell it. Like a hot stone after rain. ...Fine. FINE. Tie the rope.",
+     "text": "...It's in there. I can smell it. Like a hot stone after rain.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I'll count for you.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "It's more than ten.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Then I'll count more than ten.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo ties the knot himself, twice. He takes the biggest breath of his life, and walks into the sea. Ankles. Knees. He stops. Then he goes deeper.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The rope runs out through Kanek's paws. Mazātl counts out loud. Twenty. Forty. The rope stops moving. Nobody breathes.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then, from under the black rocks, it tugs. Twice.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "...That's my nose.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -30182,7 +30271,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The lion lowers his sword. Colour comes back into his eyes: blue, and very tired. He looks at the sea rising round his boots.",
+     "text": "The lion lowers his sword. Colour comes back into his eyes: green, and very tired. He looks at the sea rising round his boots.",
      "choices": []
     },
     {

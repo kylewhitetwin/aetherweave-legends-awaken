@@ -263,6 +263,8 @@ namespace Aetherweave
                 case "breno": return 0.75f;
                 case "tavi": return 0.65f;
                 case "nilo": return 0.75f;
+                case "pizo": return 0.85f;
+                case "marrek": return 0.95f;
                 case "elden": return 1.2f;
                 case "ollin": return 0.85f;
                 case "renzo": return 1.25f;

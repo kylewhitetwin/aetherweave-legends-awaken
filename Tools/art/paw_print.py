@@ -57,6 +57,20 @@ def nilo(c):   # a gecko's hand: five toes with wide round tips
         finger(c, x, y, a, l, 13, 11); r = math.radians(a); blob(c, x + math.sin(r) * (l + 6), y - math.cos(r) * (l + 6), 30, 24, a)
 
 
+def pizo(c):   # a coati's paw: a long narrow sole, five toes close together, very long digging claws
+    c.move_to(200, 330); c.curve_to(200, 296, 312, 296, 312, 330); c.curve_to(318, 384, 296, 440, 256, 440); c.curve_to(216, 440, 194, 384, 200, 330); c.fill()
+    for x, y, a, l in ((198, 312, -26, 40), (226, 294, -11, 54), (256, 288, 0, 58), (286, 294, 11, 54), (314, 312, 26, 40)): finger(c, x, y, a, l, 14, 14, 66)
+
+
+def marrek(c):   # an otter's paw: five round toes in a wide fan, with the web between them
+    P = ((186, 342, -64, 62), (212, 304, -33, 86), (256, 290, 0, 94), (300, 304, 33, 86), (326, 342, 64, 62)); tip = [(x + math.sin(math.radians(a)) * l * .8, y - math.cos(math.radians(a)) * l * .8) for x, y, a, l in P]
+    c.push_group(); c.move_to(256, 380); c.line_to(*tip[0])
+    for p, q in zip(tip, tip[1:]): c.curve_to((p[0] * 2 + 256) / 3, (p[1] * 2 + 360) / 3, (q[0] * 2 + 256) / 3, (q[1] * 2 + 360) / 3, *q)
+    c.close_path(); c.fill(); c.pop_group_to_source(); c.paint_with_alpha(.42); c.set_source_rgba(1, 1, 1, 1)
+    blob(c, 256, 366, 74, 58)
+    for x, y, a, l in P: finger(c, x, y, a, l, 17, 21, 16)
+
+
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
     blob(c, 256, 300, 50, 46)
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)

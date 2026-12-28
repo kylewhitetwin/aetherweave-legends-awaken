@@ -5,6 +5,7 @@ import json, os
 
 # the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
 RULES = {
+    "6-7": {"joins": ["pizo"], "joinLines": ["Nobody needs to go deeper than their knees. Unless it's for you lot."]},
     "5-9": {"joins": ["elden"], "joinLines": ["I teach children to be brave. Tonight I saw what it looks like."]},
     "5-8": {"joins": ["nilo"], "joinLines": ["One day I'll paint you on a wall. Then nobody can forget we were friends."]},
     "5-3": {"joins": ["tavi"], "joinLines": ["I'm not brave. I'm just fast. But I'll always be fast in your direction."]},
