@@ -21038,7 +21038,7 @@
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "Great Chief! Raiders! They hit a village on the jungle road, one that pays you tribute. Burned the granary. Took the young ones' food. Its chief says she'll speak only to the royal house.",
+     "text": "Great Chief! Raiders! They hit a village on the jungle road, one that pays you tribute. Broke into the granary. Took the young ones' food. Its chief says she'll speak only to the royal house.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21188,6 +21188,13 @@
      "speaker": "ollin",
      "text": "The Great Chief needs Bram here, in case the beasts come back. He says to come home safe, or he'll be very cross.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Cuauhtla. Two days' walk past the far shore. Raiders took their food, and their chief will only speak to the royal house. So Father is sending me.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -21765,25 +21772,28 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Burned bundles and broken carrying frames lie across the road. The porters are gone.",
+     "text": "Burned bundles and broken carrying frames lie across the road. These were porters from Cuauhtla, carrying maize to Tonatitlan.",
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "reyn",
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Where are they?",
+     "choices": [],
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts.",
+     "text": "Reyn crouches over the mud.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "Breno said to walk the other way.",
+     "speaker": "reyn",
+     "text": "Sandals. Running. They got away into the trees. But look at these: boots, with iron nails. And some are far too big for a coyote.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21791,24 +21801,26 @@
     },
     {
      "kind": "Say",
-     "speaker": "reyn",
-     "text": "Breno's not here.",
+     "speaker": "hector",
+     "text": "Breno told us to walk the other way if we saw those.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Neither are the porters. Come on.",
+     "text": "The village is this way. Come on.",
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The beasts have doubled back to guard the trail.",
+     "text": "The raiders' beasts have doubled back to guard the trail.",
      "choices": []
     }
    ]
@@ -21841,7 +21853,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "The coyotes are from the hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
+     "text": "They came back for the rest. The coyotes are from the hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21995,7 +22007,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "My children are in there! All three of them!",
+     "text": "My children hid in there when the raiders came! All three of them!",
      "choices": [],
      "name": "Village Woman",
      "emotion": "sad",
@@ -22062,7 +22074,7 @@
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Stage",
@@ -22618,13 +22630,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pine and cold stone. Tezca has hardly spoken since the village.",
+     "text": "Pine and cold stone. The crew climb after the white warrior's tracks, up into Tetzcatlan's hills. Tezca has hardly spoken since the village.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Weaver. Can a promise be only a price?",
+     "text": "Weaver. Chief Yaretzi said a promise unkept is only a price. Is that all we are to her?",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -22640,7 +22652,7 @@
        "reply": ""
       },
       {
-       "text": "Is that what you want it to be?",
+       "text": "Is that what you want to be?",
        "reply": ""
       }
      ]
@@ -22648,7 +22660,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "No. Then I'll keep ours.",
+     "text": "No. So we keep it.",
      "choices": [],
      "emotion": "determined"
     },
@@ -22689,7 +22701,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Say",
