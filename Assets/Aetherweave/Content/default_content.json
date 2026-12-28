@@ -20864,7 +20864,7 @@
    "owner": "",
    "episode": -1,
    "title": "Leaving at Dawn",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
@@ -20900,7 +20900,7 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "text": "And Bram came by at first light. He says if you're not home by the festival, he's coming after you. He's bringing the Pit.",
+     "text": "The Great Chief needs Bram here, in case the beasts come back. He says to come home safe, or he'll be very cross.",
      "choices": []
     },
     {
@@ -20961,6 +20961,12 @@
      "text": "That's all I ask.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "High on the temple steps, a figure in red and gold stands watching the boat. He doesn't wave. He doesn't leave, either.",
+     "choices": []
     },
     {
      "kind": "Narrate",

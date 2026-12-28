@@ -47,12 +47,12 @@ def card(sid, name, bg, text):
 
 
 stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
-      ("Leaving at Dawn", "dawn", [
+      ("Leaving at Dawn", "fishers_dock", [
           ("N", "Dawn at the East Gate's water stairs. Mist lies on the lake. The crew's packs sit on the steps; Ollin has packed far too much."),
           ("S", "ollin", "happy", "Dried fish. Maize cakes. Spare sandals. Two pairs of spare sandals. Master, you'll write?"),
           ("S", "tezca_prince", "embarrassed", "Ollin, nobody carries letters on a jungle road."),
           ("S", "ollin", "sad", "Then you'll come home and tell me. Every word."),
-          ("S", "ollin", None, "And Bram came by at first light. He says if you're not home by the festival, he's coming after you. He's bringing the Pit."),
+          ("S", "ollin", None, "The Great Chief needs Bram here, in case the beasts come back. He says to come home safe, or he'll be very cross."),
           ("N", "Tlachi checks every strap twice. Reyn stands on the bottom step, looking east across the water."),
           ("S", "reyn", "serious", "The longer we stand here, the colder those tracks get."),
           ("S", "rowan", "happy", "Tracks don't get cold. Well. They get rained on."),
@@ -60,6 +60,7 @@ stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
           ("S", "ollin", "serious", "He's never been past the far shore. Not once. Keep him... keep him sensible."),
           ("C", "ollin", [("I'll keep him safe.", ""), ("I'll try. No promises on sensible.", "")]),
           ("S", "ollin", "happy", "That's all I ask."),
+          ("N", "High on the temple steps, a figure in red and gold stands watching the boat. He doesn't wave. He doesn't leave, either."),
           ("N", "The crew go down to the boat. Ollin waves from the gate until they are small against the water, and keeps waving after that."),
           ("S", "tezca_prince", "sad", "...Is he still waving?"),
           ("S", "hector", None, "Yes."),
