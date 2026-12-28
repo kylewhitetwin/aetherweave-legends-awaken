@@ -119,7 +119,22 @@ stage("3-3", "Tzayul's Warning", 16, 1.0, [], "",
       ]))
 
 stage("3-4", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
-      card("The Herald's Passages", "night", "Narrow passages behind the painted walls. Tzayul leads; the palace guards have found the heralds' doors too."))
+      ("The Herald's Passages", "palace_hall_night", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tzayul pushes a painted panel in the guest room wall. It swings open. Behind it, a dark passage runs between the walls of the palace, so narrow that Tlachi has to turn sideways.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Heralds use these to get around the palace without being seen. This one goes all the way down to the temple.", "choices": [], "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "And that's where Cacamatl takes the warrior?", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Every night. He'll be there now, with the stone.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we take the stone from him, and the warrior goes free.", "choices": [], "emotion": "determined"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "And then we leave this city. Quickly.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "They come to a place where three passages meet.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Left goes to the kitchens. Down goes to the temple. Right goes to the lord's bath. Never go right.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Why not?", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "I went right once. Lord Cacamatl was in the bath, singing a love song. To his own reflection.", "choices": [], "emotion": "embarrassed"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "Quiet. I hear boots.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Torchlight moves on the stairs below. Guards are coming up the passage, and there's no other way down.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Guards never come in here! Somebody must have found our rooms empty.", "choices": [], "emotion": "surprised"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Then they know we're gone. Get behind me.", "choices": [], "emotion": "serious"}),
+      ]))
 
 stage("3-5", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
       card("The Temple Guards", "night", "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door."))

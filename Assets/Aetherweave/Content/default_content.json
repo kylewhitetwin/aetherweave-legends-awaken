@@ -23381,13 +23381,110 @@
    "owner": "",
    "episode": -1,
    "title": "The Herald's Passages",
-   "background": "night",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Narrow passages behind the painted walls. Tzayul leads; the palace guards have found the heralds' doors too.",
+     "text": "Tzayul pushes a painted panel in the guest room wall. It swings open. Behind it, a dark passage runs between the walls of the palace, so narrow that Tlachi has to turn sideways.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Heralds use these to get around the palace without being seen. This one goes all the way down to the temple.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And that's where Cacamatl takes the warrior?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Every night. He'll be there now, with the stone.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we take the stone from him, and the warrior goes free.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "And then we leave this city. Quickly.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They come to a place where three passages meet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Left goes to the kitchens. Down goes to the temple. Right goes to the lord's bath. Never go right.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Why not?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I went right once. Lord Cacamatl was in the bath, singing a love song. To his own reflection.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Quiet. I hear boots.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Torchlight moves on the stairs below. Guards are coming up the passage, and there's no other way down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Guards never come in here! Somebody must have found our rooms empty.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then they know we're gone. Get behind me.",
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   },
