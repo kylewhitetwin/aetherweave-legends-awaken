@@ -172,6 +172,7 @@ namespace Aetherweave
                     var en = e;
                     HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(en)); // tap: its weakness, trait and special
                 }
+            JoinLine(m, s);
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
             var solo = StageRules.SoloHero(s);   // Chapter XI's duels: one hero alone, the team isn't used
             int tp = solo != null ? StageRules.SoloPower(s) : StageRules.TeamPower(s), rp = solo != null ? StageRules.SoloRecommended(s) : s.RecommendedPower;
@@ -223,6 +224,13 @@ namespace Aetherweave
                 toggle.onClick.AddListener(() => { playIntro = !playIntro; toggle.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(s); });
             }
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
+        }
+
+        /// <summary>Who joins on the first clear (MissionHeroes), on the mission's card.</summary>
+        static void JoinLine(RectTransform m, StageData s)
+        {
+            var line = MissionHeroes.Line(s);
+            if (line != null) UI.Size(UI.Text(m, line, 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 36);
         }
 
         /// <summary>Who gives up his place to the lent or required hero, and how to change it (null: nobody has to).</summary>
@@ -287,6 +295,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(1000);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, "A story stage: no battle." + (Game.Save.cleared.Contains(s.id) ? "" : " First viewing awards " + Game.DB.battle.firstClearGems + " Aether Gems."), 24, UI.Mute);
+            JoinLine(m, s);
             var br = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(br, "Play", () => { GameRoot.I.CloseModal(); PlayStory(s); }, BtnStyle.Gold, 30), 260, 70);
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
@@ -309,10 +318,12 @@ namespace Aetherweave
                 // Bound from Beyond (26 Dec): a chapter's last stage pays Beyond Threads the first time
                 int threads = first ? BeyondShop.OnStageCleared(s) : 0;
                 if (threads > 0) GameRoot.I.Toast("Beyond Threads +" + threads);
+                var joined = first ? MissionHeroes.Grant(s) : new List<MissionHeroes.Joined>();
                 Game.SetStars(s.id, 3);
                 Game.Commit();
                 System.Action back = () => GameRoot.I.Navigate(Return3DFor == ScreenId.Campaign && Return3D != ScreenId.Campaign ? Return3D : ScreenId.Campaign);
                 if (gift) { var toCampaign = back; back = () => GachaSequence.Gift(Game.DB.Character(Act1Gift.HeroId), Act1Gift.Text, toCampaign); }
+                if (joined.Count > 0) { var after = back; back = () => GachaSequence.Joined(joined, after); }
                 if (first && s.outroScene != null) GameRoot.I.Story.Play(s.outroScene, back, -1, null, "Stage " + s.id);
                 else back();
             };

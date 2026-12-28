@@ -34,7 +34,7 @@ def rules(st):
     for k in ('soloHero','requiredHero','excludeTeamOf'):
         if st.get(k): r+=f'x.{k}="{st[k]}"; '
     if st.get('winAt'): r+=f'x.winAt={st["winAt"]}f; '
-    return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
+    return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))+''.join(f'x.joins.Add("{h}"); ' for h in st.get('joins',[]))
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
 for name,st in [(s['id'],s) for s in d['stages']]+[(n,m) for n,m in EVM if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])

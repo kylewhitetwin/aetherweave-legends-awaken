@@ -1310,6 +1310,29 @@ namespace Aetherweave
             GameRoot.I.StartCoroutine(GiftRoutine(c, note, done));
         }
 
+        /// <summary>Heroes who joined as a mission's reward (MissionHeroes): each one's splash with his quote, held until tapped.
+        /// One the player already owned isn't shown here; his Totems are on the rewards row.</summary>
+        public static void Joined(List<MissionHeroes.Joined> joined, System.Action done)
+        {
+            GameRoot.I.StartCoroutine(JoinedRoutine(joined, done));
+        }
+
+        static IEnumerator JoinedRoutine(List<MissionHeroes.Joined> joined, System.Action done)
+        {
+            var o = GameRoot.I.Overlay("Joined");
+            spoken.Clear();
+            foreach (var j in joined)
+            {
+                if (j.dupLabel != null) continue;
+                var shown = Splash(o, new PullResult { hero = j.hero, isNew = true }, "“" + j.hero.quote + "”\n\n<color=#ffc54a>" + j.hero.ShortName + " joins you!</color>");
+                while (shown.MoveNext()) yield return shown.Current;
+                AudioManager.I.FadeVoice();
+                UI.Clear(o);
+            }
+            if (o != null) Object.Destroy(o.gameObject);
+            if (done != null) done();
+        }
+
         static IEnumerator GiftRoutine(CharacterData c, string note, System.Action done)
         {
             var o = GameRoot.I.Overlay("Gift");
@@ -1381,7 +1404,7 @@ namespace Aetherweave
             var txt = UI.Node("Text", o);
             UI.Place(txt, new Vector2(0.72f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860, 600));
             UI.VLayout(txt, 14, 0, TextAnchor.MiddleLeft);
-            UI.Stars(txt, 5, 44);
+            UI.Stars(txt, c.rarity, 44);
             var n = UI.Text(txt, c.displayName, 76, Color.white, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(n, -1, 100);
             n.resizeTextForBestFit = true; n.resizeTextMaxSize = 76; n.resizeTextMinSize = 40;
             var ti = UI.Text(txt, c.title, 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic); UI.Size(ti, -1, 50);

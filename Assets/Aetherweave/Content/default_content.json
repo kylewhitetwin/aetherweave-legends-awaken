@@ -3302,7 +3302,12 @@
     }
    ],
    "intro": "stage_1-1",
-   "outro": "stage_1-1_out"
+   "outro": "stage_1-1_out",
+   "joins": [
+    "tezca_prince",
+    "pip",
+    "rowan"
+   ]
   },
   {
    "id": "1-2",
@@ -3327,6 +3332,10 @@
       "cinderbat"
      ]
     }
+   ],
+   "joins": [
+    "hector",
+    "reyn"
    ]
   },
   {
@@ -3430,6 +3439,9 @@
     "hector",
     "reyn",
     "bram"
+   ],
+   "joins": [
+    "renzo"
    ]
   },
   {
@@ -3493,6 +3505,9 @@
     "hector",
     "reyn",
     "bram"
+   ],
+   "joins": [
+    "cuica"
    ]
   },
   {

@@ -23,8 +23,17 @@ namespace Aetherweave
         public struct Reward
         {
             public Sprite icon; public Color tint; public string amount, name;
+            public CharacterData hero;   // a hero who joined: his portrait fills the ring
             public string tag;   // a small gold tag on the ring's corner ("+20 first 3★"), or null
-            public Reward(Sprite icon, Color tint, string amount, string name) { this.icon = icon; this.tint = tint; this.amount = amount; this.name = name; this.tag = null; }
+            public Reward(Sprite icon, Color tint, string amount, string name) { this.icon = icon; this.tint = tint; this.amount = amount; this.name = name; this.tag = null; this.hero = null; }
+
+            /// <summary>A hero from the mission: "Joined!", or what his duplicate gave.</summary>
+            public static Reward Of(MissionHeroes.Joined j)
+            {
+                var r = new Reward(null, UI.Gold, j.dupLabel ?? "Joined!", j.hero.ShortName);
+                r.hero = j.hero;
+                return r;
+            }
         }
 
         public struct Btn
@@ -275,11 +284,11 @@ namespace Aetherweave
         static void RewardsPanel(RectTransform layer, List<Reward> rewards, float y)
         {
             var rp = UI.Panel(layer, new Color(0.07f, 0.058f, 0.049f, 0.94f));
-            UI.Place(rp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(Mathf.Max(560, rewards.Count * 220 + 80), RewardsH));
+            UI.Place(rp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(Mathf.Clamp(rewards.Count * 220 + 80, 560, 1860), RewardsH));
             SectionTitle(rp.transform, "Rewards");
             var row = UI.Node("Rewards", rp.transform);
             UI.Fill(row, 30, 44, 30, 4);
-            UI.HLayout(row, 30, 0, TextAnchor.MiddleCenter);
+            UI.HLayout(row, rewards.Count > 8 ? 10 : 30, 0, TextAnchor.MiddleCenter);
             foreach (var r in rewards)
             {
                 var cell = UI.Node(r.name, row);
@@ -290,9 +299,17 @@ namespace Aetherweave
                 var disc = UI.Image(ring.transform, new Color(0.05f, 0.04f, 0.035f, 0.9f), UI.Circle, "Disc");
                 UI.Fill(disc.rectTransform, 16, 16, 16, 16);
                 disc.transform.SetAsFirstSibling();
-                var ic = UI.Image(ring.transform, r.icon != null ? Color.white : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
-                ic.preserveAspect = true;
-                UI.Fill(ic.rectTransform, 24, 24, 24, 24);
+                if (r.hero != null)
+                {
+                    var pb = Widgets.PortraitBox(ring.transform, r.hero.GetPortrait(0), r.hero.GetTint(0));
+                    UI.Fill(pb.rectTransform, 12, 12, 12, 12);
+                }
+                else
+                {
+                    var ic = UI.Image(ring.transform, r.icon != null ? Color.white : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
+                    ic.preserveAspect = true;
+                    UI.Fill(ic.rectTransform, 24, 24, 24, 24);
+                }
                 if (!string.IsNullOrEmpty(r.tag))
                 {
                     // a small gold tag on the ring's corner (the first-3-stars bonus is part of the gems shown)

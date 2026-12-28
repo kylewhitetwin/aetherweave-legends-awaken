@@ -184,6 +184,23 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(!CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap(null,ScreenId.Campaign) && CampaignScreen.OpensMap(null,ScreenId.Home),"a battle started from the list comes back to the list; from Home, Story is the map again");
   Settings.StoryMap=false; Check(!CampaignScreen.OpensMap(null,ScreenId.Home),"3D story map off: Story opens the mission list");
   Settings.StoryMap=mapWas; CampaignScreen.FromList=listWas; }
+// heroes who join as mission rewards (Kyle, 28 Dec: MissionHeroes)
+{ var keepMH=Game.Save; var SetMH=typeof(Game).GetProperty("Save").GetSetMethod(true); var AfterMH=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+  Func<string,StageData> St=id=>{ for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]==id) return CAMP[i]; return null; };
+  var keepStart=new List<CharacterData>(db.startingHeroes); db.startingHeroes.Clear(); foreach(var id in new[]{"tezca_prince","pip","rowan"}) db.startingHeroes.Add(CH[id]);
+  var mh=Game.NewSave(); SetMH.Invoke(null,new object[]{mh}); foreach(var h in mh.heroes) h.level=3;
+  Check(mh.heroes.Count==3 && MissionHeroes.Line(St("1-2"))=="First clear: "+CH["hector"].ShortName+" and "+CH["reyn"].ShortName+" join you" && MissionHeroes.Line(St("1-6"))=="First clear: "+CH["renzo"].ShortName+" joins you" && MissionHeroes.Line(St("1-4"))==null,"mission heroes: the card says who joins, and nothing where nobody does");
+  var g1=MissionHeroes.Grant(St("1-1")); Check(g1.Count==3 && g1.TrueForAll(j=>j.dupLabel==null) && mh.heroes.Count==3 && Ascension.Totems("pip")==0,"mission heroes: 1-1 introduces the three starters, with no duplicate Totems");
+  var g2=MissionHeroes.Grant(St("1-2")); Check(g2.Count==2 && Game.Owned("hector")!=null && Game.Owned("reyn")!=null && Game.Owned("hector").level==3 && mh.team.Contains("hector") && mh.team.Contains("reyn") && !mh.team.Contains(""),"mission heroes: Tlachi and Reyn join at the team's level and fill its two empty places");
+  Check(MissionHeroes.Grant(St("1-2")).Count==0 && mh.heroes.Count==5 && Ascension.Totems("hector")==0 && MissionHeroes.Line(St("1-2"))==null,"mission heroes: a stage pays once per save");
+  Game.AddHero("renzo"); var g6=MissionHeroes.Grant(St("1-6")); Check(g6.Count==1 && g6[0].dupLabel=="+10 Totems" && Ascension.Totems("renzo")==10 && mh.heroes.FindAll(h=>h.id=="renzo").Count==1,"mission heroes: one you already own gives 10 Totems instead");
+  MissionHeroes.Grant(St("1-8")); Check(Game.Owned("cuica")!=null && !mh.team.Contains("cuica"),"mission heroes: with a full team he joins without pushing anyone out");
+  var old2=Game.NewSave(); old2.cleared.AddRange(new[]{"1-1","1-2"}); var stagesMH=new List<StageData>(db.stages); foreach(var id in new[]{"1-1","1-2"}){ db.stages.RemoveAll(x=>x!=null&&x.id==id); db.stages.Add(St(id)); }
+  SetMH.Invoke(null,new object[]{old2}); AfterMH.Invoke(null,null); AfterMH.Invoke(null,null);
+  Check(old2.heroes.FindAll(h=>h.id=="hector").Count==1 && old2.heroes.FindAll(h=>h.id=="reyn").Count==1 && Ascension.Totems("hector")==0,"mission heroes: a save that had cleared 1-2 gets them on load, once");
+  db.stages.Clear(); db.stages.AddRange(stagesMH);
+  string badMH=""; foreach(var s in CAMP) foreach(var id in s.joins) if(!CH.ContainsKey(id)) badMH+=" "+s.id+":"+id; Check(badMH=="","mission heroes: every hero who joins exists"+badMH);
+  db.startingHeroes.Clear(); db.startingHeroes.AddRange(keepStart); SetMH.Invoke(null,new object[]{keepMH}); }
 // the new campaign (25 Dec): the old story restarts once, opened features stay open, and a thank-you mail arrives
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
   var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});

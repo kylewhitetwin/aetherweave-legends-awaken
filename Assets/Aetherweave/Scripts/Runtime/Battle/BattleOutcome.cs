@@ -108,6 +108,7 @@ namespace Aetherweave
                 var levelled = new List<string>();
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
+                var joined = first ? MissionHeroes.Grant(stage) : new List<MissionHeroes.Joined>();   // after the EXP, so he joins at the team's new level
                 Game.Commit();
                 if (!quiet) AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
@@ -117,8 +118,16 @@ namespace Aetherweave
                     GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
                     while (!done && GameRoot.I.Story.IsOpen) yield return null;
                 }
+                // who joined, one at a time, after the story and before the results
+                if (joined.Exists(j => j.dupLabel == null))
+                {
+                    bool shown = false;
+                    GachaSequence.Joined(joined, () => shown = true);
+                    while (!shown) yield return null;
+                }
                 // the results layer: banner, party EXP, rewards, then Home / Retry / Next
                 var rewards = new List<ResultsUI.Reward>();
+                foreach (var j in joined) rewards.Add(ResultsUI.Reward.Of(j));
                 if (gems > 0)
                 {
                     rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));

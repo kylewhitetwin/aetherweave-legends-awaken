@@ -166,6 +166,8 @@ namespace Aetherweave
             if (FixCostumes()) changed = true;
             if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
             if (Relics.ConvertAll(Save)) changed = true;   // relics overhaul: old relics get a type, +0
+            if (Save.heroRewards == null) Save.heroRewards = new List<string>();
+            if (MissionHeroes.BackPay()) changed = true;   // heroes from missions cleared before they were rewards (quietly)
             if (Act1Gift.Grant()) changed = true;   // a save that finished Act 1 without the gift gets Ari now (quietly: no reward screen)
             if (Save.beyondPaid == null) Save.beyondPaid = new List<int>();
             if (Save.beyondBought == null) Save.beyondBought = new List<string>();
