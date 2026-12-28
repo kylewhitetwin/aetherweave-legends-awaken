@@ -36,8 +36,8 @@ _set(4, 1, 5, "hector", "bram", "tzayul")          # Reyn stays in the east
 _set(4, 7, 10, "hector", "bram", "ollin")         # the tunnel; Tzayul is at the feast
 _set(4, 11, 12, "hector", "bram", "tzayul")
 _set(4, 14, 14, "hector", "bram", "xico")          # he follows them once 4-13 is won
-_set(5, 3, 8, "ari", "tavi", "nilo")
-_set(5, 13, 16, "tavi", "nilo")                    # Ari stays with the canoe
+_set(5, 3, 5, "ari", "tavi", "nilo")
+_set(5, 9, 10, "tavi", "nilo")                     # Ari stays with the canoe
 _set(6, 2, 3, "xico", "bram", "tzayul")            # Tlachi stays home
 _set(6, 4, 5, "xico", "bram", "pizo")
 _set(6, 7, 7, "xico", "bram", "marrek")

@@ -3478,16 +3478,16 @@
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ],
    "joins": [
     "renzo"
    ],
    "joinLines": [
     "You've been looking after everyone else. Has anyone looked after you? Come and eat."
+   ],
+   "loans": [
+    "hector",
+    "reyn",
+    "bram"
    ]
   },
   {
@@ -3547,16 +3547,16 @@
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ],
    "joins": [
     "cuica"
    ],
    "joinLines": [
     "I dance so nobody has to feel alone. You don't have to either, Weaver."
+   ],
+   "loans": [
+    "hector",
+    "reyn",
+    "bram"
    ]
   },
   {
@@ -3831,16 +3831,16 @@
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "hildergrant",
-    "thane"
-   ],
    "joins": [
     "thane"
    ],
    "joinLines": [
     "I held the line once with nobody beside me. It's better like this."
+   ],
+   "loans": [
+    "hector",
+    "hildergrant",
+    "thane"
    ]
   },
   {
@@ -4052,15 +4052,15 @@
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "reyn"
-   ],
    "joins": [
     "tzayul"
    ],
    "joinLines": [
     "I've never had friends to be loud for. I'll try to be worth the noise."
+   ],
+   "loans": [
+    "hector",
+    "reyn"
    ]
   },
   {
@@ -4574,44 +4574,12 @@
   },
   {
    "id": "5-3",
-   "name": "Down the Coast",
-   "chapter": 4,
-   "level": 18,
-   "boss": false,
-   "intro": "stage_5-3",
-   "outro": "",
-   "place": "sea",
-   "power": 0.59,
-   "attack": 1.758,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "tidebreaker",
-      "reefjaw"
-     ]
-    }
-   ],
-   "loans": [
-    "ari",
-    "tavi",
-    "nilo"
-   ]
-  },
-  {
-   "id": "5-4",
    "name": "Jungle Cliffs",
    "chapter": 4,
    "level": 18,
    "boss": false,
-   "intro": "stage_5-4",
-   "outro": "stage_5-4_after",
+   "intro": "stage_5-3",
+   "outro": "stage_5-3_after",
    "place": "sea",
    "power": 0.96,
    "attack": 1.071,
@@ -4637,75 +4605,12 @@
    ]
   },
   {
-   "id": "5-5",
-   "name": "The River Mouth",
-   "chapter": 4,
-   "level": 18,
-   "boss": false,
-   "intro": "stage_5-5",
-   "outro": "",
-   "place": "sea",
-   "power": 0.73,
-   "attack": 1.632,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "stormdrake"
-     ]
-    }
-   ],
-   "loans": [
-    "ari",
-    "tavi",
-    "nilo"
-   ]
-  },
-  {
-   "id": "5-6",
-   "name": "Up the River",
-   "chapter": 4,
-   "level": 19,
-   "boss": false,
-   "intro": "stage_5-6",
-   "outro": "",
-   "place": "",
-   "power": 0.7,
-   "attack": 1.046,
-   "waves": [
-    {
-     "enemies": [
-      "ahuizotl",
-      "mossling",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "ahuizotl",
-      "rootwyrm"
-     ]
-    }
-   ],
-   "loans": [
-    "ari",
-    "tavi",
-    "nilo"
-   ]
-  },
-  {
-   "id": "5-7",
+   "id": "5-4",
    "name": "Under the Canopy",
    "chapter": 4,
    "level": 19,
    "boss": false,
-   "intro": "stage_5-7",
+   "intro": "stage_5-4",
    "outro": "",
    "place": "",
    "power": 0.75,
@@ -4732,13 +4637,13 @@
    ]
   },
   {
-   "id": "5-8",
+   "id": "5-5",
    "name": "The Docks of Lakamtun",
    "chapter": 4,
    "level": 20,
    "boss": false,
-   "intro": "stage_5-8",
-   "outro": "stage_5-8_after",
+   "intro": "stage_5-5",
+   "outro": "stage_5-5_after",
    "place": "",
    "power": 0.5,
    "attack": 1.11,
@@ -4764,90 +4669,48 @@
    ]
   },
   {
-   "id": "5-9",
-   "name": "The Owl in the Sky-House",
-   "chapter": 4,
-   "level": 20,
-   "boss": false,
-   "intro": "stage_5-9",
-   "outro": "",
-   "power": 1.0,
-   "place": "",
-   "waves": []
-  },
-  {
-   "id": "5-10",
+   "id": "5-6",
    "name": "King K'inich",
    "chapter": 4,
    "level": 20,
    "boss": false,
-   "intro": "stage_5-10",
+   "intro": "stage_5-6",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "5-11",
+   "id": "5-7",
    "name": "Gonzalo",
    "chapter": 4,
    "level": 20,
    "boss": false,
-   "intro": "stage_5-11",
+   "intro": "stage_5-7",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "5-12",
+   "id": "5-8",
    "name": "Neli's Teacher",
    "chapter": 4,
    "level": 21,
    "boss": false,
-   "intro": "stage_5-12",
+   "intro": "stage_5-8",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "5-13",
-   "name": "Into the Tombs",
-   "chapter": 4,
-   "level": 21,
-   "boss": false,
-   "intro": "stage_5-13",
-   "outro": "",
-   "place": "",
-   "power": 0.67,
-   "attack": 1.346,
-   "waves": [
-    {
-     "enemies": [
-      "gravemoth",
-      "weeping_mask"
-     ]
-    },
-    {
-     "enemies": [
-      "weeping_mask",
-      "hollow_golem"
-     ]
-    }
-   ],
-   "loans": [
-    "tavi",
-    "nilo"
-   ]
-  },
-  {
-   "id": "5-14",
+   "id": "5-9",
    "name": "The Painted Halls",
    "chapter": 4,
    "level": 21,
    "boss": false,
-   "intro": "stage_5-14",
+   "intro": "stage_5-9",
    "outro": "",
    "place": "",
    "power": 0.55,
@@ -4873,44 +4736,13 @@
    ]
   },
   {
-   "id": "5-15",
-   "name": "The Upper Tombs",
-   "chapter": 4,
-   "level": 21,
-   "boss": false,
-   "intro": "stage_5-15",
-   "outro": "",
-   "place": "",
-   "power": 0.47,
-   "attack": 0.755,
-   "waves": [
-    {
-     "enemies": [
-      "nightmaw",
-      "weeping_mask"
-     ]
-    },
-    {
-     "enemies": [
-      "nightmaw",
-      "hollow_golem",
-      "weeping_mask"
-     ]
-    }
-   ],
-   "loans": [
-    "tavi",
-    "nilo"
-   ]
-  },
-  {
-   "id": "5-16",
+   "id": "5-10",
    "name": "Boss: Elden on the observatory roof",
    "chapter": 4,
    "level": 22,
    "boss": true,
-   "intro": "stage_5-16",
-   "outro": "stage_5-16_after",
+   "intro": "stage_5-10",
+   "outro": "stage_5-10_after",
    "place": "",
    "power": 0.87,
    "attack": 1.089,
@@ -4927,24 +4759,24 @@
    ]
   },
   {
-   "id": "5-17",
+   "id": "5-11",
    "name": "Friendship Between Nations",
    "chapter": 4,
    "level": 22,
    "boss": false,
-   "intro": "stage_5-17",
+   "intro": "stage_5-11",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "5-18",
+   "id": "5-12",
    "name": "Home Again",
    "chapter": 4,
    "level": 22,
    "boss": false,
-   "intro": "stage_5-18",
+   "intro": "stage_5-12",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -27545,21 +27377,6 @@
    "id": "stage_5-3",
    "owner": "",
    "episode": -1,
-   "title": "Down the Coast",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The rivers widen, then open onto the sea. Ari keeps close to the shore, singing to the waves, and the waves send crabs back.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-4",
-   "owner": "",
-   "episode": -1,
    "title": "Jungle Cliffs",
    "background": "dusk",
    "lines": [
@@ -27572,7 +27389,7 @@
    ]
   },
   {
-   "id": "stage_5-4_after",
+   "id": "stage_5-3_after",
    "owner": "",
    "episode": -1,
    "title": "Jungle Cliffs",
@@ -27626,37 +27443,7 @@
    ]
   },
   {
-   "id": "stage_5-5",
-   "owner": "",
-   "episode": -1,
-   "title": "The River Mouth",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A brown river pours into the sea through a maze of sandbars. Something large is waiting where the fresh water meets the salt.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-6",
-   "owner": "",
-   "episode": -1,
-   "title": "Up the River",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Under the trees, Ari poles against the current. Tavi runs ahead along the bank to scout, and comes back a lot faster than he left.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-7",
+   "id": "stage_5-4",
    "owner": "",
    "episode": -1,
    "title": "Under the Canopy",
@@ -27671,7 +27458,7 @@
    ]
   },
   {
-   "id": "stage_5-8",
+   "id": "stage_5-5",
    "owner": "",
    "episode": -1,
    "title": "The Docks of Lakamtun",
@@ -27725,7 +27512,7 @@
    ]
   },
   {
-   "id": "stage_5-8_after",
+   "id": "stage_5-5_after",
    "owner": "",
    "episode": -1,
    "title": "The Docks of Lakamtun",
@@ -27808,10 +27595,10 @@
    ]
   },
   {
-   "id": "stage_5-9",
+   "id": "stage_5-6",
    "owner": "",
    "episode": -1,
-   "title": "The Owl in the Sky-House",
+   "title": "King K'inich",
    "background": "steps",
    "lines": [
     {
@@ -27883,16 +27670,14 @@
      "speaker": "tezca_prince",
      "text": "Then we ask the king. Politely. First.",
      "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-10",
-   "owner": "",
-   "episode": -1,
-   "title": "King K'inich",
-   "background": "palace",
-   "lines": [
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace",
+     "choices": []
+    },
     {
      "kind": "Narrate",
      "speaker": "",
@@ -28020,7 +27805,7 @@
    ]
   },
   {
-   "id": "stage_5-11",
+   "id": "stage_5-7",
    "owner": "",
    "episode": -1,
    "title": "Gonzalo",
@@ -28156,7 +27941,7 @@
    ]
   },
   {
-   "id": "stage_5-12",
+   "id": "stage_5-8",
    "owner": "",
    "episode": -1,
    "title": "Neli's Teacher",
@@ -28320,22 +28105,7 @@
    ]
   },
   {
-   "id": "stage_5-13",
-   "owner": "",
-   "episode": -1,
-   "title": "Into the Tombs",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Behind a painted king, a door no wider than a gecko. Down into the dark, where the old kings sleep, and the things that live in the dark don't.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-14",
+   "id": "stage_5-9",
    "owner": "",
    "episode": -1,
    "title": "The Painted Halls",
@@ -28350,22 +28120,7 @@
    ]
   },
   {
-   "id": "stage_5-15",
-   "owner": "",
-   "episode": -1,
-   "title": "The Upper Tombs",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The stairs climb through the pyramid's heart. Far above, faint through the stone, comes the sound of a chain.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-16",
+   "id": "stage_5-10",
    "owner": "",
    "episode": -1,
    "title": "Boss: Elden on the observatory roof",
@@ -28470,7 +28225,7 @@
    ]
   },
   {
-   "id": "stage_5-16_after",
+   "id": "stage_5-10_after",
    "owner": "",
    "episode": -1,
    "title": "Elden",
@@ -28569,7 +28324,7 @@
    ]
   },
   {
-   "id": "stage_5-17",
+   "id": "stage_5-11",
    "owner": "",
    "episode": -1,
    "title": "Friendship Between Nations",
@@ -28768,7 +28523,7 @@
    ]
   },
   {
-   "id": "stage_5-18",
+   "id": "stage_5-12",
    "owner": "",
    "episode": -1,
    "title": "Home Again",

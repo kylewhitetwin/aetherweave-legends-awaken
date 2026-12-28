@@ -11,7 +11,7 @@ PLACES = [
  ("stage_3-6_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
  ("stage_4-5", "cg_10_tochin_waves", "Tochin sits up, half asleep", "The shadow freezes."),
  ("stage_4-11", "cg_11_floor_bursts", "The floor bursts.", "Sorry! Wrong room!"),
- ("stage_5-16", "cg_12_star_calendar", "Chained to the calendar is", "You asked for us."),
+ ("stage_5-10", "cg_12_star_calendar", "Chained to the calendar is", "You asked for us."),
  ("stage_6-15", "cg_13_drum_tower", "He climbs. At the top", "For a heartbeat, nothing."),
  ("stage_7-8", "cg_14_last_mural", "The last wall: one priest alone", "Tezca stops. The torch shakes."),
  ("stage_7-17", "cg_04_blanket", "At dawn he opens the door.", None),

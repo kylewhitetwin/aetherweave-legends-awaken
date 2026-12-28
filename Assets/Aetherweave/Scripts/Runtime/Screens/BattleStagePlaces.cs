@@ -18,17 +18,17 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
             "Courtyard Day Clear 1-7 1-8 6-17",
-            "Courtyard Night Clear 3-5 5-16",
+            "Courtyard Night Clear 3-5 5-10",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
             "Courtyard Dusk War 11-23",
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
-            "Jungle Day Clear 2-3 5-6 5-7 7-2 7-3 8-3 9-11",
+            "Jungle Day Clear 2-3 5-4 7-2 7-3 8-3 9-11",
             "Jungle Dawn Mist 9-2",
             "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-5 5-4 7-14 8-4 9-3",
+            "Jungle Dusk Clear 2-5 5-3 7-14 8-4 9-3",
             "Jungle Dusk Smoke 2-6 2-7 9-6 9-7",
 
             "Fields Day Clear 4-1 4-3",
@@ -37,13 +37,13 @@ namespace Aetherweave
 
             // the water's edge: on a stone causeway or dock with water on both sides...
             "Causeway Dawn Clear 3-7 6-15 11-2",
-            "Causeway Day Clear 5-8 11-8 11-9 11-14 11-16",
+            "Causeway Day Clear 5-5 11-8 11-9 11-14 11-16",
             "Causeway Dusk Clear 11-11 11-12",
             "Causeway Night War 11-6",
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
             "Shore Dawn Mist 2-2",
             "Shore Dawn Clear 3-8 6-14",
-            "Shore Day Clear 5-3 5-5 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
+            "Shore Day Clear 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
             "Shore Dusk Clear 7-15 9-5",
             "Shore Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
 
@@ -68,7 +68,7 @@ namespace Aetherweave
             "Storeroom Night Clear 4-10 4-12 4-13",
             "Storeroom Night Clear+Flooded 6-8 6-9",      // under Chalchapan's palace, half under water
             "Storeroom Dusk Clear 4-7",
-            "Tomb Night Clear 5-13 5-14 5-15",
+            "Tomb Night Clear 5-9",
             "Throne Night Clear 3-6",
             "Throne Dusk Clear 4-11 8-14",
             "Roots Night Clear 4-8 4-9",
