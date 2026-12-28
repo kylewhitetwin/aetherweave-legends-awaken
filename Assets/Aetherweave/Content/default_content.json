@@ -5277,7 +5277,7 @@
   },
   {
    "id": "7-9",
-   "name": "Third Homecoming",
+   "name": "Who Pays",
    "chapter": 6,
    "level": 32,
    "boss": false,
@@ -32495,13 +32495,13 @@
    "id": "stage_7-9",
    "owner": "",
    "episode": -1,
-   "title": "Third Homecoming",
+   "title": "Who Pays",
    "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Kanek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard.",
+     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Kanek's boat, with the salt still on them. Bram is waiting at the top, with Tlachi beside him.",
      "choices": []
     },
     {
@@ -32523,13 +32523,28 @@
      "at": "right"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them come a shark, trying hard not to smile, and an opossum with a cloak over his head.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're late. The guards can almost fight steel now.",
+     "text": "...You found more people.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They found us.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Background",
@@ -32541,7 +32556,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca doesn't stop to change. He walks into the council chamber, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
+     "text": "Tezca doesn't stop to change. He sets two shards on Itzel's cushion, beside the three already there.",
      "choices": []
     },
     {
@@ -32566,29 +32581,16 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Father. Before anything else, before the ruins, I need to speak to the council. About Chalchapan.",
+     "text": "Father. Before anything else, I need to speak to the council. About Chalchapan. Lord Atlaco gave us his shard. He asked for one thing back. An end to the tribute.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A pause. Balam lifts a hand: speak.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Chalchapan has paid us tribute for sixty years. Lord Atlaco gave us his stone for nothing. He asked one thing back: an end to the tribute.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
      "kind": "Say",
      "speaker": "",
-     "text": "Tribute pays for spears, prince. The foreign lord is still out there, and we will need every spear we can buy.",
+     "text": "Tribute pays for spears, prince. We will need every spear we can buy.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -32598,22 +32600,64 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And tribute is not only salt. It is an offering. The gods keep the sun rising because the people keep giving.",
+     "text": "And it is not only salt. It is an offering. The sun rises because the people keep giving.",
      "choices": [],
-     "name": "Itzel"
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who pays it?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Chalchapan pays it.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "No. Who?",
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca doesn't argue with Itzel. He tells them what he saw.",
+     "text": "He pulls something out of his bag, and lays it on the floor in front of them all. It's a fishing net, mended everywhere with thread.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I saw children on the docks so thin you could count their ribs. Fishing boats taxed until they rot at their moorings. Nets mended with thread, because the rope comes here. And I saw those same people bleeding beside me on the reef, for our stone.",
+     "text": "That's the best net on their dock. The rope comes here. The list asks for the same baskets, good year or bad. When the sea is empty, they fill them with what their children would have eaten. I met three of those children. They came out of the rocks for one dried fish.",
      "choices": [],
-     "emotion": "teary"
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody speaks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I've eaten from those baskets all my life. I never asked. Did any of you?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Yaotl looks at the net, and then away from it.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -32626,14 +32670,14 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "No. In mine.",
+     "text": "No. In mine. I promised I'd come and look, every time the list is painted.",
      "choices": [],
      "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The chamber goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
+     "text": "Balam is silent for a long time. When he was a boy chief, others made a promise in his name, and broke it in his name too. Forty years of war came out of it.",
      "choices": []
     },
     {
@@ -32679,7 +32723,7 @@
      "text": "",
      "choices": [
       {
-       "text": "You did the right thing, Tezca.",
+       "text": "You did the right thing.",
        "reply": "I hope so."
       },
       {
@@ -32689,159 +32733,34 @@
      ]
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "As the council breaks up, Kanek leans against a pillar.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I'll carry the news to Atlaco myself. For a small fee.",
+     "text": "I'll carry the news to Atlaco myself.",
      "choices": [],
-     "emotion": "happy",
      "enter": "fade",
      "at": "center"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, the council leaves. Only father and son are left in the chamber.",
+     "text": "He thinks about it.",
      "choices": []
     },
     {
-     "kind": "Stage",
+     "kind": "Say",
      "speaker": "marrek",
-     "text": "",
-     "exit": "fade",
-     "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "text": "",
-     "exit": "fade",
+     "text": "...No fee.",
      "choices": [],
-     "name": "Yaotl"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "text": "",
-     "exit": "fade",
-     "choices": [],
-     "name": "Itzel"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "You've grown.",
+     "speaker": "pizo",
+     "text": "Are you ill?",
      "choices": [],
-     "name": "Balam"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Father, the ruins. There's something you have to see.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He unrolls Tzayul's copies across the floor: the Sunstone, the heroes, the chains, the burning, the eight pieces, and last of all a jaguar priest carrying the heart north, with a jade sword in his hand. Balam looks at the drawing, then at the sword across his own knees.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "This came from my father, and his, and his. Nobody ever told me where it began.",
-     "choices": [],
-     "name": "Balam",
-     "emotion": "surprised"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "It began there. And the law, never wake the Sunstone. You always told me it was the law. You never told me why.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Because nobody ever told me.",
-     "choices": [],
-     "name": "Balam",
-     "emotion": "sad"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "This is why. Not because the Sunstone is evil. Because of what we become when we use it. They called heroes to help them, and then they couldn't stop. They chained them. And it tore them apart.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam is quiet for a long time. For the first time, the son is teaching the father.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "...And you woke it.",
-     "choices": [],
-     "name": "Balam"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I know.",
-     "choices": [],
-     "emotion": "sad"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "You woke it, and you've carried it across half the world, and you are still carrying it.",
-     "choices": [],
-     "name": "Balam",
-     "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "His eye stops on one last drawing: a single piece carried across the sea, to mountains in the clouds.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "And this one?",
-     "choices": [],
-     "name": "Balam"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "That's where we go next.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He looks at the five shards on the cushion, and his pride turns, slowly, into something closer to fear.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Go to bed, Tezca.",
-     "choices": [],
-     "name": "Balam",
-     "emotion": "sad"
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
     }
    ]
   },
