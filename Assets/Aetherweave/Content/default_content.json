@@ -27072,7 +27072,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the terrace wall, a weasel with a dark mask is eating a guava. A cloth bundle lands in Tlachi's lap.",
+     "text": "On the terrace wall, a weasel with a dark mask is eating a guava. Nobody saw him arrive. A cloth bundle lands in Tlachi's lap.",
      "choices": []
     },
     {
@@ -27089,26 +27089,53 @@
      "speaker": "hector",
      "text": "That was three weeks ago.",
      "choices": [],
+     "emotion": "confused",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "breno",
-     "text": "Interest takes time. Listen. I know every rooftop in this city. Somebody with nails in his boots has been up there too, counting your guards.",
+     "text": "Interest takes time.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "This is the palace. There are guards on every stair. How did you get up here?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Your guards look down. Nobody ever looks up. That's what I came to tell you.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops smiling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I know every rooftop in this city. Somebody else has been up there. He has nails in his boots, and he's been counting your guards. Three nights now.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody is smiling now.",
+     "text": "Nobody on the terrace is laughing anymore.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Can you find him?",
+     "text": "Why bring this to us?",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -27117,8 +27144,85 @@
     {
      "kind": "Say",
      "speaker": "breno",
-     "text": "If I'm on your side? Probably.",
+     "text": "Because it's my city too. People forget that when they see the mask.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And why should we believe a thief?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Breno holds up a carved armband. Xico looks at his own bare arm.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "...When did you do that?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "While you were losing to the alligator.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tosses it back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I can open what's shut, hear what's whispered, and be gone before anyone counts the spoons. Right now I do it for guavas. I'd like to do it for something better.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram laughs so hard he has to sit down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Can you find the one with the nailed boots?",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Alone? Maybe. With you? Yes.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "If anything goes missing...",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Then you'll know exactly who to ask. That's more than most people can say.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -35998,14 +36102,67 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something heavy drops through the roof opening and lands on the council floor: a soldier, tied up in his own bootlaces. His boots have nails in them. Breno climbs down after him, eating a guava.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Sorry I'm late. He runs.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The one with the nailed boots!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the soldier's pouch is a drawing of the city: every guard, every stair, and five red marks.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "Five ways into this city. Three causeways. The water. And the aqueduct. He will try all five.",
+     "text": "Three causeways. The water. The aqueduct. So that's how he'll come. He will try all five.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "There's a sixth mark, Great Chief. Under the temple. I know every way into this city, and I don't know that one. Somebody told him.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Leave him to me. I'll get the answer.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Yaotl's guards carry the soldier out. Balam turns back to the map.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -36013,9 +36170,7 @@
      "text": "The causeways have their cuts, with wooden bridges over them. We lift the bridges at night and drop them by day where we choose. Let them come along the causeway. Then lift the bridge behind them.",
      "choices": [],
      "name": "Yaotl",
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36024,7 +36179,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -36033,7 +36188,7 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "centerright"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -36042,7 +36197,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -36073,7 +36228,7 @@
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -36082,7 +36237,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Narrate",
@@ -36098,7 +36253,7 @@
      "name": "Balam",
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -36107,7 +36262,7 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -36126,7 +36281,7 @@
      "name": "Itzel",
      "emotion": "serious",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -36136,7 +36291,7 @@
      "name": "Yaotl",
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -36152,7 +36307,7 @@
      "choices": [],
      "emotion": "embarrassed",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -36176,7 +36331,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -36185,7 +36340,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -36201,7 +36356,7 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "centerright"
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -36232,7 +36387,7 @@
      "name": "Balam",
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     }
    ]
   },
@@ -36534,6 +36689,35 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Breno drops down from the watchtower roof.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "The spy's gone. Yaotl says he got loose in the night and ran.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He escaped?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Not with those knots, he didn't.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Out on the water, on the deck of Aldent's flagship, a light rises: gold, then many colours at once, like sun through a crowd of shards. On the far shore of the lake, six shapes stand up in the light where nobody was standing before.",
      "choices": []
     },
@@ -36554,7 +36738,7 @@
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Picture"
@@ -36574,7 +36758,7 @@
      "name": "Itzel",
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -36598,7 +36782,7 @@
      "name": "Yaotl",
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -36613,7 +36797,7 @@
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -36649,7 +36833,7 @@
      "name": "Balam",
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -36658,7 +36842,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -38435,6 +38619,51 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Breno comes up the steps at a run. For once, he isn't smiling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "The vault's empty. The stones are gone.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Breno...",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "You said you'd ask me. So ask me.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...Was it you?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "No. And nobody picked that lock. It was opened with a key.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Then light, from the very top of the temple: gold, then every colour at once, pouring out of the wheel chamber into the morning sky.",
      "choices": []
     },
@@ -38445,7 +38674,7 @@
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     }
    ]
   },
@@ -39092,6 +39321,12 @@
      "name": "Yaotl",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "High in the roof beams, a weasel with a dark mask holds his breath. Nobody ever looks up.",
+     "choices": []
     },
     {
      "kind": "Background",

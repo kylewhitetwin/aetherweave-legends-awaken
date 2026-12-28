@@ -57,9 +57,9 @@ def nilo(c):   # a gecko's hand: five toes with wide round tips
         finger(c, x, y, a, l, 13, 11); r = math.radians(a); blob(c, x + math.sin(r) * (l + 6), y - math.cos(r) * (l + 6), 30, 24, a)
 
 
-def elden(c):   # an owl's foot: two long toes forward, two back, great hooked talons
-    blob(c, 256, 262, 46, 44)
-    for x, y, a, l in ((236, 238, -24, 120), (276, 238, 24, 120), (232, 286, -140, 104), (280, 286, 140, 104)): finger(c, x, y, a, l, 27, 21, 58)
+def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
+    blob(c, 256, 300, 50, 46)
+    for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
 
 
 def paint(hero, out):
