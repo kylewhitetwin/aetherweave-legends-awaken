@@ -26152,12 +26152,12 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan at the feast",
-   "background": "palace",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Mateo stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
+     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. The enormous boar eats like three people. The tiger in black-and-steel armour stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
      "choices": []
     },
     {
@@ -26312,7 +26312,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Durgan stands. He is enormous. He is delighted.",
+     "text": "The boar stands. He is enormous. He is delighted.",
      "choices": []
     },
     {
@@ -26366,7 +26366,7 @@
    "owner": "",
    "episode": -1,
    "title": "Durgan",
-   "background": "palace",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -26433,7 +26433,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She is already gone, out into the night with Durgan and Mateo. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
+     "text": "She is already gone, out into the night with Durgan and the tiger. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
      "choices": []
     },
     {
@@ -26466,7 +26466,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Shadow Panther",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
@@ -26495,26 +26495,39 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He didn't choose it. The chain did.",
+     "text": "He didn't choose it. The chain did. And now we have the stone.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
     {
-     "kind": "Say",
-     "speaker": "xico",
-     "text": "...Fine. We free him. Then I hate the chain.",
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He throws the shard to the Weaver.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Get close, and press it to his chain. We'll keep him busy.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
      "speaker": "hector",
-     "text": "Weaver. What do we do?",
+     "text": "And if he's angry when he wakes up?",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I would be.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -26522,11 +26535,11 @@
      "text": "",
      "choices": [
       {
-       "text": "Hold him off.",
+       "text": "I'll break the chain.",
        "reply": ""
       },
       {
-       "text": "Get me to his chain.",
+       "text": "Just hold him off.",
        "reply": ""
       }
      ]
@@ -26538,12 +26551,12 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Shadow Panther",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Twice the panther came at them. First with empty eyes; then, when Tezca threw the Weaver the shard and the Weaver pressed it to the chain of light and it snapped, with wild ones. The second time was worse. Now he stops. Blinks.",
+     "text": "The chain snapped, but he kept fighting. He was wild and terrified, because he thought everyone in the room had been holding the leash. Now, at last, he stops. He blinks.",
      "choices": []
     },
     {
