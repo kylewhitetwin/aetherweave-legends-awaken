@@ -6141,7 +6141,7 @@ namespace Aetherweave
         /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
         /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
-        public const string BartholomewFreed = "11-30";   // owner, 26 Dec: he fades when freed in 3-8 and again in 11-29, so his lodge waits for Act 2 (after 11-30); was "3-8"   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
+        public const string BartholomewFreed = "11-30";   // owner, 26 Dec: he fades when freed in 3-6 and again in 11-29, so his lodge waits for Act 2 (after 11-30); was "3-8"   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
@@ -6188,7 +6188,7 @@ namespace Aetherweave
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
                 case "hector/hector_watch": return "2-6";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-6
                 case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
-                case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
+                case "reyn/room": return "3-11";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29. The city is a hub, a little apart from the
                 // campaign, so their everyday scenes open as soon as you own them; only the ones that speak of the siege, the chain,
                 // Tezca's leaving or a hero who is still locked (Bartholomew, Durgan) wait for Act 2

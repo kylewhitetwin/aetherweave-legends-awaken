@@ -3938,23 +3938,11 @@
   },
   {
    "id": "3-4",
-   "name": "Tzayul's Warning",
-   "chapter": 2,
-   "level": 9,
-   "boss": false,
-   "intro": "stage_3-4",
-   "outro": "",
-   "power": 1.0,
-   "place": "",
-   "waves": []
-  },
-  {
-   "id": "3-5",
    "name": "The Herald's Passages",
    "chapter": 2,
    "level": 10,
    "boss": false,
-   "intro": "stage_3-5",
+   "intro": "stage_3-4",
    "outro": "",
    "place": "",
    "power": 0.73,
@@ -3980,43 +3968,12 @@
    ]
   },
   {
-   "id": "3-6",
-   "name": "The Lower Stair",
-   "chapter": 2,
-   "level": 10,
-   "boss": false,
-   "intro": "stage_3-6",
-   "outro": "",
-   "place": "",
-   "power": 0.77,
-   "attack": 1.16,
-   "waves": [
-    {
-     "enemies": [
-      "coyote_raider",
-      "tetzcatlan_guard"
-     ]
-    },
-    {
-     "enemies": [
-      "coyote_raider",
-      "coyote_raider",
-      "tetzcatlan_guard"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "3-7",
+   "id": "3-5",
    "name": "The Temple Guards",
    "chapter": 2,
    "level": 10,
    "boss": false,
-   "intro": "stage_3-7",
+   "intro": "stage_3-5",
    "outro": "",
    "place": "",
    "power": 0.62,
@@ -4042,13 +3999,13 @@
    ]
   },
   {
-   "id": "3-8",
+   "id": "3-6",
    "name": "Boss: Bartholomew",
    "chapter": 2,
    "level": 11,
    "boss": true,
-   "intro": "stage_3-8",
-   "outro": "stage_3-8_after",
+   "intro": "stage_3-6",
+   "outro": "stage_3-6_after",
    "place": "",
    "power": 0.83,
    "attack": 1.258,
@@ -4071,44 +4028,13 @@
    ]
   },
   {
-   "id": "3-9",
-   "name": "The Drums",
-   "chapter": 2,
-   "level": 11,
-   "boss": false,
-   "intro": "stage_3-9",
-   "outro": "",
-   "place": "",
-   "power": 0.73,
-   "attack": 1.061,
-   "waves": [
-    {
-     "enemies": [
-      "tetzcatlan_guard",
-      "coyote_raider"
-     ]
-    },
-    {
-     "enemies": [
-      "tetzcatlan_guard",
-      "warhound_tracker",
-      "coyote_raider"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "3-10",
+   "id": "3-7",
    "name": "The Lake Gate at Dawn",
    "chapter": 2,
    "level": 11,
    "boss": false,
-   "intro": "stage_3-10",
-   "outro": "stage_3-10_after",
+   "intro": "stage_3-7",
+   "outro": "stage_3-7_after",
    "place": "",
    "power": 0.7,
    "attack": 1.0,
@@ -4133,12 +4059,12 @@
    ]
   },
   {
-   "id": "3-11",
+   "id": "3-8",
    "name": "Cacamatl's Pursuit",
    "chapter": 2,
    "level": 11,
    "boss": false,
-   "intro": "stage_3-11",
+   "intro": "stage_3-8",
    "outro": "",
    "place": "",
    "power": 0.69,
@@ -4165,44 +4091,12 @@
    ]
   },
   {
-   "id": "3-12",
-   "name": "The Road Home, Dusk",
-   "chapter": 2,
-   "level": 12,
-   "boss": false,
-   "intro": "stage_3-12",
-   "outro": "",
-   "place": "",
-   "power": 0.67,
-   "attack": 0.915,
-   "waves": [
-    {
-     "enemies": [
-      "warhound_tracker",
-      "coyote_raider"
-     ]
-    },
-    {
-     "enemies": [
-      "warhound_tracker",
-      "direwolf",
-      "coyote_raider"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "3-13",
+   "id": "3-9",
    "name": "No Time to Rest",
    "chapter": 2,
    "level": 12,
    "boss": false,
-   "intro": "stage_3-13",
+   "intro": "stage_3-9",
    "outro": "",
    "place": "",
    "power": 0.63,
@@ -4229,68 +4123,36 @@
    ]
   },
   {
-   "id": "3-14",
-   "name": "The Causeway in Sight",
-   "chapter": 2,
-   "level": 12,
-   "boss": false,
-   "intro": "stage_3-14",
-   "outro": "",
-   "place": "",
-   "power": 0.54,
-   "attack": 1.126,
-   "waves": [
-    {
-     "enemies": [
-      "warhound_tracker",
-      "ironshod_ram"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_ram",
-      "ironshod_captain",
-      "warhound_tracker"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "3-15",
+   "id": "3-10",
    "name": "Homecoming",
    "chapter": 2,
    "level": 12,
    "boss": false,
-   "intro": "stage_3-15",
+   "intro": "stage_3-10",
    "outro": "",
    "power": 1.0,
    "place": "home",
    "waves": []
   },
   {
-   "id": "3-16",
+   "id": "3-11",
    "name": "The Envoy",
    "chapter": 2,
    "level": 12,
    "boss": false,
-   "intro": "stage_3-16",
+   "intro": "stage_3-11",
    "outro": "",
    "power": 1.0,
    "place": "home",
    "waves": []
   },
   {
-   "id": "3-17",
+   "id": "3-12",
    "name": "Setting Out",
    "chapter": 2,
    "level": 12,
    "boss": false,
-   "intro": "stage_3-17",
+   "intro": "stage_3-12",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -23374,128 +23236,6 @@
    "id": "stage_3-4",
    "owner": "",
    "episode": -1,
-   "title": "Tzayul's Warning",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "The warrior came with them, three moons ago. He doesn't eat. He doesn't sleep. The lord says a word and he moves. Every night they take him down to the temple, and the lord holds that stone up to the old sun carving, and the stone burns brighter.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "He's hurting him. Whatever that stone is, it's hurting him.",
-     "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Weaver, you felt it in the hall. What is it?",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "It's a piece of the Sunwheel.",
-       "reply": ""
-      },
-      {
-       "text": "It's calling to me.",
-       "reply": ""
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Elden said the wheel was broken once. And here's a piece of it on a lord's wrist, holding a man on a chain.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "We're not leaving it here. Or him.",
-     "choices": [],
-     "emotion": "determined"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "Young lord, there are guards at both ends of this corridor.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "That's why heralds have their own passages. Behind the walls, so we can be everywhere at once and never in the way. I know every one of them.",
-     "choices": [],
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Why help us?",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "Because your father's tribute is heavy, but nobody in Tetzcatlan agreed to sell a prince to strangers in iron. And because someone has to say it out loud.",
-     "choices": [],
-     "emotion": "determined"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A beat.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "That was my first proclamation. How was it?",
-     "choices": [],
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "Loud.",
-     "choices": [],
-     "enter": "fade",
-     "at": "center"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "Thank you!",
-     "choices": [],
-     "emotion": "happy"
-    }
-   ]
-  },
-  {
-   "id": "stage_3-5",
-   "owner": "",
-   "episode": -1,
    "title": "The Herald's Passages",
    "background": "night",
    "lines": [
@@ -23508,22 +23248,7 @@
    ]
   },
   {
-   "id": "stage_3-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Lower Stair",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Down the old stair toward the temple, where the lake air comes up cold. Coyotes on every landing.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-7",
+   "id": "stage_3-5",
    "owner": "",
    "episode": -1,
    "title": "The Temple Guards",
@@ -23538,7 +23263,7 @@
    ]
   },
   {
-   "id": "stage_3-8",
+   "id": "stage_3-6",
    "owner": "",
    "episode": -1,
    "title": "Boss: Bartholomew",
@@ -23625,7 +23350,7 @@
    ]
   },
   {
-   "id": "stage_3-8_after",
+   "id": "stage_3-6_after",
    "owner": "",
    "episode": -1,
    "title": "Bartholomew",
@@ -23742,22 +23467,7 @@
    ]
   },
   {
-   "id": "stage_3-9",
-   "owner": "",
-   "episode": -1,
-   "title": "The Drums",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-10",
+   "id": "stage_3-7",
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
@@ -23811,7 +23521,7 @@
    ]
   },
   {
-   "id": "stage_3-10_after",
+   "id": "stage_3-7_after",
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
@@ -23892,7 +23602,7 @@
    ]
   },
   {
-   "id": "stage_3-11",
+   "id": "stage_3-8",
    "owner": "",
    "episode": -1,
    "title": "Cacamatl's Pursuit",
@@ -23907,22 +23617,7 @@
    ]
   },
   {
-   "id": "stage_3-12",
-   "owner": "",
-   "episode": -1,
-   "title": "The Road Home, Dusk",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Ashore at dusk, on the road home. The hounds have the scent.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-13",
+   "id": "stage_3-9",
    "owner": "",
    "episode": -1,
    "title": "No Time to Rest",
@@ -23937,22 +23632,7 @@
    ]
   },
   {
-   "id": "stage_3-14",
-   "owner": "",
-   "episode": -1,
-   "title": "The Causeway in Sight",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Morning, and Tonatitlan's causeways across the water. One last ambush where the road meets the lake.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-15",
+   "id": "stage_3-10",
    "owner": "",
    "episode": -1,
    "title": "Homecoming",
@@ -24248,7 +23928,7 @@
    ]
   },
   {
-   "id": "stage_3-16",
+   "id": "stage_3-11",
    "owner": "",
    "episode": -1,
    "title": "The Envoy",
@@ -24387,7 +24067,7 @@
    ]
   },
   {
-   "id": "stage_3-17",
+   "id": "stage_3-12",
    "owner": "",
    "episode": -1,
    "title": "Setting Out",

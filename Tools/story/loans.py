@@ -27,8 +27,8 @@ _set(2, 3, 3, "hector", "reyn")
 _set(2, 4, 10, "hector", "reyn", "hildergrant")    # he travels with them from 2-3's end to the gates of Tetzcatlan
 _set(2, 7, 7, "hector", "hildergrant", "thane")    # Reyn is in the granary; Thane holds up its roof, then joins
 _set(2, 10, 10, "hector", "hildergrant", "thane")
-_set(3, 5, 10, "hector", "reyn")
-_set(3, 11, 14, "hector", "reyn", "tzayul")        # he jumps into the canoe at 3-10's end
+_set(3, 4, 7, "hector", "reyn")
+_set(3, 8, 9, "hector", "reyn", "tzayul")          # he jumps into the canoe at 3-7's end
 _set(4, 1, 7, "hector", "bram", "tzayul")          # Reyn stays in the east
 _set(4, 9, 15, "hector", "bram", "ollin")          # the tunnel; Tzayul is at the feast
 _set(4, 16, 18, "hector", "bram", "tzayul")

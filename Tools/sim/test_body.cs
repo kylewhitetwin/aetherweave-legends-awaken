@@ -221,6 +221,9 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var re2=Game.NewSave(); re2.campaign=3; re2.cleared.AddRange(new[]{"1-8","1-11","2-1","2-2","2-3","2-4","2-5","2-6","2-7","2-8","2-9","2-10","2-11"}); re2.stageStars.Add(new PurchaseCount{id="2-11",count=3}); re2.stageStars.Add(new PurchaseCount{id="2-7",count=3});
   SetSave.Invoke(null,new object[]{re2}); After.Invoke(null,null);
   Check(re2.campaign==Game.CampaignVersion && string.Join(" ",re2.cleared.ToArray())=="1-8 1-11 2-1 2-2 2-3 2-4 2-5 2-6" && re2.stageStars.Count==1 && re2.stageStars[0].id=="2-6","Chapter II's new numbers: the same, and Chapter I isn't renumbered twice");
+  var re3=Game.NewSave(); re3.campaign=4; re3.cleared.AddRange(new[]{"2-10","3-1","3-2","3-3","3-4","3-5","3-6","3-7","3-8","3-9","3-10"}); re3.stageStars.Add(new PurchaseCount{id="3-8",count=3});
+  SetSave.Invoke(null,new object[]{re3}); After.Invoke(null,null);
+  Check(string.Join(" ",re3.cleared.ToArray())=="2-10 3-1 3-2 3-3 3-4 3-5 3-6 3-7" && re3.stageStars.Count==1 && re3.stageStars[0].id=="3-6","Chapter III's new numbers: the same");
   var fresh=Game.NewSave(); SetSave.Invoke(null,new object[]{fresh}); After.Invoke(null,null);
   Check(fresh.campaign==Game.CampaignVersion && !fresh.mail.Exists(m=>m.id=="campaign-restart-1"),"a new save starts in the new campaign with no restart mail");
   SetSave.Invoke(null,new object[]{keep}); }
@@ -1468,7 +1471,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     if(st.waves.Count==0){ if(ids.Count>0) bad8+=" story:"+st.id; continue; } fights++; if(st.loans.Count>0) offers++; if(st.loans.Count>3||(st.loans.Count>0&&StageRules.Required(st)!=null)) bad8+=" list:"+st.id;
     if(new HashSet<string>(ids).Count!=ids.Count) bad8+=" twice:"+st.id;
     foreach(var id in ids){ if(id=="balam"&&st.id=="11-27") continue; if(!CH.ContainsKey(id)||CH[id].lendOnly){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
-  Check(bad8==""&&fights==136&&offers==126,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's eight"+bad8);
+  Check(bad8==""&&fights==132&&offers==122,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's eight"+bad8);
 
   // 9. what stays as it was
   Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));
@@ -1563,8 +1566,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<string,int,StageData> St=(id,ch)=>new StageData{id=id,chapter=ch}; Func<BattleRequest,StageChoice> Pl=r=>BattleStagePlaces.For(BattleStagePlaces.ModeOf(new BattleOutcome(r)),r.stage);
   var tw=new TowerData(); var dn=new DungeonData(); var ev=new EventData(); var ms=new EventMission(); var bn=new BannerData();
   int named=0, fights=0; string lost=""; for(int i=0;i<CAMP.Count;i++){ int ch; var pt=CAMPN[i].Split('-'); if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; fights++; var q=St(CAMPN[i],ch-1); if(BattleStagePlaces.Named(q.id)) named++; else lost+=" "+q.id; Pl(new BattleRequest{stage=q}); }
-  Check(fights==136&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
-  Check(Pl(new BattleRequest{stage=St("2-3",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-7",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-13",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-3",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
+  Check(fights==132&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
+  Check(Pl(new BattleRequest{stage=St("2-3",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-7",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-9",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-3",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
   // events, towers and the Depths all carry chapter 9, Chapter X's number: what the fight is for comes first
   var smoky=Pl(new BattleRequest{stage=St("10-11",9)}); bool trap=smoky.mood==StageMood.Smoke; foreach(var t in new[]{"starlit","prism"}){ int n=t=="starlit"?starlit.Count:prism.Count; for(int i=1;i<=n;i++){ var c=Pl(new BattleRequest{stage=St(t+"-"+i,9),tower=tw,floor=i-1}); if(c.kind!=StageKind.HighPass||c.mood!=StageMood.Clear||c.hour!=(t=="starlit"?StageHour.Night:StageHour.Day)) trap=false; } }
   for(int i=1;i<=dfl.Count;i++) if(Pl(new BattleRequest{stage=St("wyrmroot-"+i,9),dungeon=dn}).kind!=StageKind.Roots) trap=false;
@@ -1667,13 +1670,13 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 { // the cities, the canal gardens, the flooded storerooms; and no fight left without its place (27 Dec)
   Func<string,int,StageChoice> C=(id,ch)=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=ch});
   // the fights that are meant to be in the temple courtyard; any other that lands there fell back by accident
-  var yard=new HashSet<string>("1-7 1-8 6-17 3-7 5-16 10-7 10-8 10-9 10-10 10-11 10-12 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
+  var yard=new HashSet<string>("1-7 1-8 6-17 3-5 5-16 10-7 10-8 10-9 10-10 10-11 10-12 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
   for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; seen++; var c=C(CAMPN[i],ch-1); if(c.kind==StageKind.City) streets++; if(c.kind==StageKind.Gardens) plots++;
     if(!BattleStagePlaces.Built(c.kind)) unbuilt+=" "+CAMPN[i]; if(BattleStagePlaces.Shown(c).kind==StageKind.Courtyard){ if(!yard.Contains(CAMPN[i])||!BattleStagePlaces.Named(CAMPN[i])) stray+=" "+CAMPN[i]; else met.Add(CAMPN[i]); } }
   foreach(var y in yard) if(!met.Contains(y)) gone+=" "+y;
-  Check(seen==136&&stray==""&&unbuilt==""&&gone=="","Stages: all "+seen+" campaign fights have a built place of their own, the courtyard only where it is meant"+(stray!=""?"; courtyard by accident:"+stray:"")+(unbuilt!=""?"; not built:"+unbuilt:"")+(gone!=""?"; no longer in the courtyard:"+gone:""));
+  Check(seen==132&&stray==""&&unbuilt==""&&gone=="","Stages: all "+seen+" campaign fights have a built place of their own, the courtyard only where it is meant"+(stray!=""?"; courtyard by accident:"+stray:"")+(unbuilt!=""?"; not built:"+unbuilt:"")+(gone!=""?"; no longer in the courtyard:"+gone:""));
   bool all=true; foreach(StageKind k in Enum.GetValues(typeof(StageKind))) if(!BattleStagePlaces.Built(k)) all=false; Check(all&&(int)StageKind.City==6&&(int)StageKind.Gardens==16,"Stages: every place in the list is built, and older places keep their numbers");
-  Check(streets==9&&plots==4&&C("1-1",0).dress==StageDress.Upset&&C("3-9",2).dress==StageDress.Drums&&C("6-16",5).dress==(StageDress.Harbour|StageDress.Held)&&C("11-21",10).dress==(StageDress.Held|StageDress.Upset)&&C("11-21",10).mood==StageMood.War&&C("1-9",0).dress==StageDress.None&&C("6-8",5).dress==StageDress.Flooded&&C("6-9",5).kind==StageKind.Storeroom&&C("6-9",5).dress==StageDress.Flooded&&C("4-13",3).dress==StageDress.None,"City: 9 fights in the streets and 4 in the gardens, dressed for who holds them; only 6-8 and 6-9 are flooded");
+  Check(streets==8&&plots==4&&C("1-1",0).dress==StageDress.Upset&&C("6-16",5).dress==(StageDress.Harbour|StageDress.Held)&&C("11-21",10).dress==(StageDress.Held|StageDress.Upset)&&C("11-21",10).mood==StageMood.War&&C("1-9",0).dress==StageDress.None&&C("6-8",5).dress==StageDress.Flooded&&C("6-9",5).kind==StageKind.Storeroom&&C("6-9",5).dress==StageDress.Flooded&&C("4-13",3).dress==StageDress.None,"City: 9 fights in the streets and 4 in the gardens, dressed for who holds them; only 6-8 and 6-9 are flooded");
   Check(BattleStagePlaces.For(BattleStagePlaces.Mode.Event,new StageData{id="dawnfeather-b02",chapter=9,battlePlace=EVPLACE["b02"]}).dress==StageDress.Festival,"City: the festival's market is dressed for it");
   string bad=""; int n=0; foreach(var k in new[]{StageKind.City,StageKind.Gardens}) foreach(var d in new[]{StageDress.None,StageDress.Festival,StageDress.Drums,StageDress.Harbour|StageDress.Held,StageDress.Held|StageDress.Upset}) for(int f=0;f<2;f++) for(int dt=0;dt<3;dt++) foreach(var pr in CityStage.Props(k,d,f==1,dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+k+":"+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
   Check(n>1000&&bad=="","City: "+n+" props stand clear of the fighters"+bad);

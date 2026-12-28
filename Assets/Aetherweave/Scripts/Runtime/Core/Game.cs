@@ -78,7 +78,7 @@ namespace Aetherweave
         public const int EconomyVersion = 1;
 
         /// <summary>The campaign version new saves start in (SaveData.campaign).</summary>
-        public const int CampaignVersion = 4;   // 3: Chapter I has 11 missions, not 16; 4: Chapter II has 10, not 16
+        public const int CampaignVersion = 5;   // 3: Chapter I has 11 missions, not 16; 4: Chapter II has 10, not 16; 5: Chapter III has 12, not 17
 
         /// <summary>The story restarts in the new campaign (owner, 25 Dec): old stage clears, stars and seen intros go, the features
         /// they had opened stay open, and a player who had got anywhere gets a thank-you mail. Heroes, gear and currency are kept.</summary>
@@ -96,12 +96,13 @@ namespace Aetherweave
             if (played) MailSys.DeliverOnce(MailSys.CampaignRestart);
         }
 
-        /// <summary>Chapters I and II lost their filler missions (Kyle, 28 Dec) and the ones after them moved up. A save keeps its
+        /// <summary>Chapters I to III lost their filler missions (Kyle, 28 Dec) and the ones after them moved up. A save keeps its
         /// clears, stars and seen intros under the new numbers. Each chapter runs once, for saves from before its cut.</summary>
         static void RenumberChapters()
         {
             if (Save.campaign < 3) Renumber("1-8 1-10 1-11 1-12 1-14", "1-9>1-8 1-13>1-9 1-15>1-10 1-16>1-11");
             if (Save.campaign < 4) Renumber("2-3 2-4 2-6 2-7 2-9 2-15", "2-5>2-3 2-8>2-4 2-10>2-5 2-11>2-6 2-12>2-7 2-13>2-8 2-14>2-9 2-16>2-10");
+            if (Save.campaign < 5) Renumber("3-4 3-6 3-9 3-12 3-14", "3-5>3-4 3-7>3-5 3-8>3-6 3-10>3-7 3-11>3-8 3-13>3-9 3-15>3-10 3-16>3-11 3-17>3-12");
             Save.campaign = CampaignVersion;
         }
 

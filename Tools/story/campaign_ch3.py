@@ -99,34 +99,13 @@ stage("3-3", "The Corridor", 16, 1.0, [], "",
           ("S", "tzayul", "serious", "The ones in steel. They come at night by the lake gate. They bring him iron, and things to pay the coyotes with. And they brought him the warrior."),
       ]))
 
-stage("3-4", "Tzayul's Warning", 16, 1.0, [], "",
-      ("Tzayul's Warning", "night", [
-          ("S", "tzayul", "serious", "The warrior came with them, three moons ago. He doesn't eat. He doesn't sleep. The lord says a word and he moves. Every night they take him down to the temple, and the lord holds that stone up to the old sun carving, and the stone burns brighter."),
-          ("S", "rowan", "sad", "He's hurting him. Whatever that stone is, it's hurting him."),
-          ("S", "tezca_prince", "serious", "Weaver, you felt it in the hall. What is it?"),
-          ("C", "tezca_prince", [("It's a piece of the Sunwheel.", ""), ("It's calling to me.", "")]),
-          ("S", "tezca_prince", "serious", "Elden said the wheel was broken once. And here's a piece of it on a lord's wrist, holding a man on a chain."),
-          ("S", "tezca_prince", "determined", "We're not leaving it here. Or him."),
-          ("S", "hector", "serious", "Young lord, there are guards at both ends of this corridor."),
-          ("S", "tzayul", "happy", "That's why heralds have their own passages. Behind the walls, so we can be everywhere at once and never in the way. I know every one of them."),
-          ("S", "tezca_prince", None, "Why help us?"),
-          ("S", "tzayul", "determined", "Because your father's tribute is heavy, but nobody in Tetzcatlan agreed to sell a prince to strangers in iron. And because someone has to say it out loud."),
-          ("N", "A beat."),
-          ("S", "tzayul", "happy", "That was my first proclamation. How was it?"),
-          ("S", "pip", None, "Loud."),
-          ("S", "tzayul", "happy", "Thank you!"),
-      ]))
-
-stage("3-5", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
+stage("3-4", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
       card("The Herald's Passages", "night", "Narrow passages behind the painted walls. Tzayul leads; the palace guards have found the heralds' doors too."))
 
-stage("3-6", "The Lower Stair", 17, 1.05, [[CO, TG], [CO, CO, TG]], "",
-      card("The Lower Stair", "night", "Down the old stair toward the temple, where the lake air comes up cold. Coyotes on every landing."))
-
-stage("3-7", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
+stage("3-5", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
       card("The Temple Guards", "night", "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door."))
 
-stage("3-8", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
+stage("3-6", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
       ("Boss: Bartholomew", "night", [
           ("N", "The sanctuary. A great sun carved in black stone fills the far wall. Before it Lord Cacamatl holds up the shard, and the warrior in white kneels in its light."),
           ("S", "Cacamatl", "serious", "Guests should stay in their rooms."),
@@ -154,10 +133,7 @@ stage("3-8", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
           ("S", "Cacamatl", "angry", "Thieves! Guards! Sound the conches!"),
       ]), boss=True)
 
-stage("3-9", "The Drums", 19, 1.1, [[TG, CO], [TG, HD, CO]], "",
-      card("The Drums", "night", "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate."))
-
-stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
+stage("3-7", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
       ("The Lake Gate at Dawn", "dawn", [
           ("N", "Grey dawn. The lake gate's water stairs, canoes tied below, and coyotes and soldiers in iron holding the steps."),
           ("S", "tzayul", "serious", "That's the lake gate. Canoes on the other side. Get through, and the lake takes you halfway home."),
@@ -179,19 +155,13 @@ stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
           ("S", "tzayul", "happy", "Forever."),
       ]))
 
-stage("3-11", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
+stage("3-8", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
       card("Cacamatl's Pursuit", "dawn", "War canoes slide out of the lake gate behind them, and soldiers in iron run along the shore path."))
 
-stage("3-12", "The Road Home, Dusk", 21, 1.1, [[HD, CO], [HD, W, CO]], "",
-      card("The Road Home, Dusk", "dusk", "Ashore at dusk, on the road home. The hounds have the scent."))
-
-stage("3-13", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
+stage("3-9", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
       card("No Time to Rest", "night", "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Tochin finds more frightening than the hounds."))
 
-stage("3-14", "The Causeway in Sight", 22, 1.15, [[HD, IR], [IR, CP, HD]], "",
-      card("The Causeway in Sight", "dawn", "Morning, and Tonatitlan's causeways across the water. One last ambush where the road meets the lake."))
-
-stage("3-15", "Homecoming", 22, 1.0, [], "home",
+stage("3-10", "Homecoming", 22, 1.0, [], "home",
       ("Homecoming", "council", [
           ("N", "The council chamber. Balam stands as they come in, and so does everyone else. Ollin is by the pillars, trying very hard not to cry, and failing."),
           ("S", "tezca_prince", "serious", "Father. The raiders came back to the village while we were there. We drove them off. They were Cacamatl's coyotes, with soldiers in iron from across the sea."),
@@ -231,7 +201,7 @@ stage("3-15", "Homecoming", 22, 1.0, [], "home",
           ("S", "Balam", "happy", "Yes. He did. Get some sleep, rising sun. Tomorrow we decide what to do about Tetzcatlan, and about friends from across the sea."),
       ]))
 
-stage("3-16", "The Envoy", 22, 1.0, [], "home",
+stage("3-11", "The Envoy", 22, 1.0, [], "home",
       ("The Envoy", "council", [
           ("N", "Morning. The council again. The shard rests on a cushion before the Sunwheel's sketch."),
           ("S", "Balam", "serious", "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws, the iron is a story and the warrior was never his. He pays us no tribute, so we cannot call him to account before the other cities. Not yet."),
@@ -250,7 +220,7 @@ stage("3-16", "The Envoy", 22, 1.0, [], "home",
           ("S", "tezca_prince", "happy", "Envoy. ...Ollin is going to need a bigger pack."),
       ]))
 
-stage("3-17", "Setting Out", 22, 1.0, [], "home",
+stage("3-12", "Setting Out", 22, 1.0, [], "home",
       ("Setting Out", "dawn", [
           ("N", "The East Gate's water stairs again. Ollin is there with a pack bigger than he is."),
           ("S", "ollin", "serious", "I'm coming."),
