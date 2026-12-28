@@ -5050,7 +5050,13 @@
    "outro": "",
    "power": 1.0,
    "place": "",
-   "waves": []
+   "waves": [],
+   "joins": [
+    "marrek"
+   ],
+   "joinLines": [
+    "Everyone I know owes me something. You're the first I'd just like to know."
+   ]
   },
   {
    "id": "7-1",
@@ -30568,12 +30574,12 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan on the palace steps",
-   "background": "sky",
+   "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The palace steps. Durgan sits at the top, a roast fish in one hand and his claymore across his knees, laughing at the crowd.",
+     "text": "The palace steps. Durgan sits at the top with a roast fish in one hand and his great sword across his knees, laughing at the crowd.",
      "choices": []
     },
     {
@@ -30603,22 +30609,22 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "No. He's mine. You and me, boar. Round two. No weapons.",
+     "text": "No. You and me, boar. Round two. No weapons.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Durgan drops the claymore with a clang, delighted.",
+     "text": "Durgan drops the sword with a clang, delighted.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "HA! No weapons! Finally, someone civilised!",
+     "text": "HA! No weapons! Finally, somebody civilised!",
      "choices": [],
      "emotion": "happy"
     },
@@ -30651,12 +30657,12 @@
    "owner": "",
    "episode": -1,
    "title": "Durgan",
-   "background": "sky",
+   "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Bram and Durgan go down the palace steps locked together, bellowing, and land in the fountain at the bottom. Durgan comes up laughing. Bram comes up laughing. Then Durgan staggers, and for the first time, he gives ground.",
+     "text": "They go down the steps locked together, bellowing, and land in the fountain at the bottom. Durgan comes up laughing. Bram comes up laughing. Then Durgan staggers, and for the first time, he gives ground.",
      "choices": []
     },
     {
@@ -30671,7 +30677,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A horn sounds from the harbour. On the deck of the largest ship, a slim grey figure stands at the rail. When she speaks, the voice that comes across the water is not hers: deep, slow and cold, a voice none of them has ever heard. Every steel soldier in the square goes still.",
+     "text": "A horn sounds from the harbour. On the deck of the largest ship stands a slim grey figure. But the voice that comes across the water isn't hers. It's deep, slow and cold, and every steel soldier in the square goes still.",
      "choices": []
     },
     {
@@ -30687,7 +30693,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Durgan's grin fades. He looks at the ship, at Bram, at the crowd.",
+     "text": "Durgan's grin fades.",
      "choices": []
     },
     {
@@ -30698,32 +30704,44 @@
      "emotion": "serious"
     },
     {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "You don't sound happy about it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "I like the fighting, crocodile. I like the dinners. The other part...",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He picks up his claymore and backs away down the steps.",
+     "text": "He looks at the thin children on the harbour wall, and picks up his sword.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "I owe you a mead, crocodile. I'll pay it on the next battlefield.",
-     "choices": [],
-     "emotion": "happy",
-     "exit": "stride"
+     "text": "I owe you a drink. I'll pay it on the next battlefield.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "bram",
      "text": "Alligator!",
      "choices": [],
-     "emotion": "yelling",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "yelling"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As the ship begins to turn, Tezca runs to the edge of the harbour wall.",
+     "text": "The ship begins to turn. Tezca runs to the edge of the harbour wall.",
      "choices": []
     },
     {
@@ -30738,7 +30756,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the rail, the grey figure goes very still. For one beat she doesn't move at all. Then she turns away, and the ship sails out through the broken chain into the morning.",
+     "text": "At the rail, the grey figure goes very still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You can come HOME! Ix Kanul kept your brushes!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For one beat, she puts her hand on the rail as if the deck had moved. Then she turns away. The ship sails out past the broken chain. She doesn't look back. But she has stopped giving orders.",
      "choices": []
     }
    ]
@@ -30748,53 +30779,69 @@
    "owner": "",
    "episode": -1,
    "title": "Chalchapan Free",
-   "background": "palace",
+   "background": "council_eve",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The throne room, that evening. Atlaco is back on his wave-carved seat, and the room is full of fishers, salt-rakers and smugglers, all very loud. The old turtle raises one flipper, and the room goes quiet. Pizo steps forward and puts the glowing shard in it.",
+     "text": "That evening, the throne room is full of fishers, salt-rakers and smugglers, all very loud. Atlaco lifts one flipper, and the room goes quiet. Pizo steps up and puts the glowing shard in it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The boy who came to help. Sixty years we paid you in salt. Now I give you this for nothing.",
+     "text": "Sixty years we paid you in salt. Now I give you this for nothing.",
      "choices": [],
      "name": "Atlaco",
-     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
     {
-     "kind": "Say",
-     "speaker": "",
-     "text": "...No. Not for nothing. I want one thing back. An end to the tribute. Chalchapan's salt for Chalchapan's children.",
-     "choices": [],
-     "name": "Atlaco",
-     "emotion": "serious"
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca is quiet for a moment.",
+     "text": "He holds it out. He doesn't let go.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "",
+     "text": "...No. Not for nothing. I want an end to the tribute.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I can't promise that for my father. It isn't mine to give. But I'll ask him, in front of his whole council, with your salt still on my hands. You have my word.",
+     "text": "I can't give you that. It's my father's to give. But I'll ask him, in front of his whole council. And I won't talk about salt. I'll tell him about three children on the rocks who ran for a dried fish.",
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old turtle looks at him for a long time.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "Your word again. It held up well last time. Take the stone.",
+     "text": "You looked.",
      "choices": [],
      "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You told me to.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Atlaco lets go of the stone.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -30802,12 +30849,12 @@
      "text": "",
      "choices": [
       {
-       "text": "He'll keep it.",
-       "reply": "I'll hold him to it."
+       "text": "He'll keep his word.",
+       "reply": "I believe he will. That's new."
       },
       {
-       "text": "Tezca keeps his word.",
-       "reply": "So I've noticed."
+       "text": "I'll remind him.",
+       "reply": "Good. Every chief needs somebody who will."
       }
      ],
      "name": "Atlaco"
@@ -30821,27 +30868,15 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "And one favour, still owed. I haven't forgotten, prince.",
+     "text": "One favour, still owed. I haven't forgotten, prince. ...Now. Who wants the best boat on the coast? Because I find, suddenly, that I'd like to see where you go next.",
      "choices": [],
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I didn't think you would.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "marrek",
-     "text": "Good. Now. Who wants the best boat on the coast? Because I find, suddenly, that I'd like to see where you go next.",
-     "choices": [],
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "xico",
+     "speaker": "pizo",
      "text": "He wants to come.",
      "choices": [],
      "enter": "fade",
@@ -30850,24 +30885,28 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I want to come.",
-     "choices": [],
-     "emotion": "happy"
+     "text": "I'm offering a service.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "He always wants to come. He just makes you pay for it.",
+     "text": "He wants to come. He just makes you pay for it, so nobody notices.",
      "choices": [],
-     "enter": "fade",
-     "at": "center"
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kanek glances down at the older pages of his book. He shuts it quickly.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "If it's adventure you want, smuggler... Stay tonight, all of you. In the morning, I'll tell you a story my grandmother told me.",
+     "speaker": "marrek",
+     "text": "...Fine. I want to come.",
      "choices": [],
-     "name": "Atlaco"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -30876,34 +30915,25 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "right"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "You got Durgan. You got Durgan, and I got a corridor.",
+     "text": "You got the boar. Again. I got a corridor.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
-     "speaker": "bram",
-     "text": "Next time, little cat.",
-     "choices": [],
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "xico",
-     "text": "Next time, I get him.",
-     "choices": [],
-     "emotion": "determined"
-    },
-    {
-     "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek glances at his tally book, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages.",
-     "choices": []
+     "text": "Stay tonight, all of you. In the morning, I'll tell you a story my grandmother told me. It's about a city that sank into the jungle, and what it took down with it.",
+     "choices": [],
+     "name": "Atlaco",
+     "enter": "fade",
+     "at": "right"
     }
    ]
   },
