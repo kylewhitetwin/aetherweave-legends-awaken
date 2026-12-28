@@ -95,7 +95,7 @@ stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
           ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
           ("S", "Itzel", "serious", "No fur. No feathers. No scales. And the wheel chose this."),
           ("S", "tezca_prince", "embarrassed", "The wheel chose them. I just turned it."),
-          ("S", "Itzel", "angry", "You turned what no one has turned in fifty years, against your father's law. Pray the sun forgives you before he does."),
+          ("S", "Itzel", "angry", "You turned what no one has turned in fifty years. Your father has forgiven you. The sun may take longer."),
           ("N", "A drum sounds from the palace. Itzel turns away."),
           ("S", "Itzel", "serious", "The council sits. You will stay inside the palace, Prince, both of you, until it is decided what this stranger is."),
           ("N", "She sweeps out. Tezca lets out a long breath."),
@@ -196,7 +196,11 @@ stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
       ]), None)
 
 stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
-      ("Among the Herb Plots", "chinampas", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]),
+      ("Among the Herb Plots", "chinampas", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The herb plots, early afternoon. The Weaver holds an empty basket.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Marigold first, to clean the wounds. Then feverleaf, for the fevers. Renzo has twenty-three people waiting.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Um. Something's eating the marigolds.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
+      ]),
       ("Among the Herb Plots", "chinampas", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, Mazātl gathers the marigolds that are left and lays them in the Weaver's basket.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "That's the marigold. Now the feverleaf. It likes the shade.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -230,9 +234,9 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
 stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
       ("The Empty Schoolroom", "school", [
           ("N", "A small schoolroom off the temple plaza. Rows of practice boards, and no children. Elden, an old owl with ink on his fingers, stands at the front lecturing to empty mats."),
-          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning."),
+          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all day."),
           ("S", "tezca_prince", "confused", "Where is everyone?"),
-          ("S", "elden", "sad", "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them."),
+          ("S", "elden", "sad", "At home, and their parents won't let them out. The beasts came through the schoolyard yesterday. Frankly, I can't blame them."),
           ("N", "He smooths the feathers over his brow."),
           ("S", "elden", None, "If someone were to walk them in, and clear the yard first, I might even get to teach."),
           ("S", "tezca_prince", "serious", "Then we'll do it. The Weaver and I."),
@@ -278,7 +282,7 @@ stage("1-9", "Ore for the Forge", 8, 0.9, [[T, C], [T, C, "glassfang_viper"]],
           ("L", {"kind": "Narrate", "speaker": "", "text": "He's gone before anyone can thank him. So is Tlachi's lunch.", "choices": []}),
       ]))
 
-stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],   # the Iron-Stung Boar (Kyle, 28 Dec); Bram fights and joins
+stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],
       ("Mapach's Orders", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -288,7 +292,8 @@ stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],   # the Iron-
           ("L", {"kind": "Say", "speaker": "jasper", "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The quarry gate shudders. Something huge hits it from the other side.", "choices": []}),
           ("L", {"kind": "Stage", "react": "quake"}),
-          ("L", {"kind": "Say", "speaker": "bram", "text": "Stand back, Weaver! This one's mine!", "choices": [], "emotion": "happy", "enter": "run", "from": "right", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Bram comes running up the lane, rolling his bad shoulder.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "I heard something big was loose! Stand back, Weaver. This one's mine!", "choices": [], "emotion": "happy", "enter": "run", "from": "right", "at": "centerleft"}),
           ("L", {"kind": "Stage", "react": "quake"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The gate bursts. A boar the size of a house stands in the dust, foreign iron buried in its side.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "...All right. This one's ours.", "choices": [], "emotion": "surprised"}),
@@ -296,9 +301,10 @@ stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],   # the Iron-
       ("Mapach's Orders", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The boar sinks to its knees, breathing hard.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "There, in its side. Hold him steady.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "pip", "text": "Easy. Easy. It's nearly out.", "choices": [], "emotion": "sad", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Easy. Easy. It's nearly out.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The iron comes free. The boar looks at Tochin for a long moment, then walks off toward the trees.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "bram", "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "Iron. The same as the arrowhead. Somebody's hurting them on purpose, to drive them at the city.", "choices": [], "emotion": "angry", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.", "choices": []}),
       ]))
 

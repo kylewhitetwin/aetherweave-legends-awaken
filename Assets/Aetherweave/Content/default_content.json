@@ -19613,7 +19613,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You turned what no one has turned in fifty years, against your father's law. Pray the sun forgives you before he does.",
+     "text": "You turned what no one has turned in fifty years. Your father has forgiven you. The sun may take longer.",
      "choices": [],
      "name": "Itzel",
      "emotion": "angry"
@@ -20372,8 +20372,26 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The herb plots, midmorning. Something is chewing the marigolds.",
+     "text": "The herb plots, early afternoon. The Weaver holds an empty basket.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Marigold first, to clean the wounds. Then feverleaf, for the fevers. Renzo has twenty-three people waiting.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Um. Something's eating the marigolds.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
     }
    ]
   },
@@ -20576,7 +20594,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning.",
+     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all day.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -20593,7 +20611,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them.",
+     "text": "At home, and their parents won't let them out. The beasts came through the schoolyard yesterday. Frankly, I can't blame them.",
      "choices": [],
      "emotion": "sad"
     },
@@ -20912,14 +20930,20 @@
      "react": "quake"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram comes running up the lane, rolling his bad shoulder.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
-     "text": "Stand back, Weaver! This one's mine!",
+     "text": "I heard something big was loose! Stand back, Weaver. This one's mine!",
      "choices": [],
      "emotion": "happy",
      "enter": "run",
      "from": "right",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Stage",
@@ -20969,7 +20993,7 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "center"
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -20979,12 +21003,21 @@
     },
     {
      "kind": "Say",
+     "speaker": "reyn",
+     "text": "Iron. The same as the arrowhead. Somebody's hurting them on purpose, to drive them at the city.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
      "speaker": "bram",
      "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
