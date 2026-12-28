@@ -65,11 +65,11 @@ for(int f=0;f<10;f++){ var st=DungeonSys.Floor(DungeonSys.State.cleared); var en
 var ds=DungeonSys.State; var rel=Relics.Item(ds.relicUid);
 Check(ds.finished,"run finished after "+floors+" floors");
 Check(floors==0 ? rel==null : rel!=null,"relic given for progress"+(rel!=null?" ("+rel.rarity+"★ "+rel.name+", "+rel.mods.Count+" effects)":""));
-if(rel!=null){ Check(floors>=10? rel.rarity==5 : floors<=5 ? rel.rarity==3 : rel.rarity>=3,"relic rarity matches floors"); Check(rel.mods.Count==rel.rarity-1,"relic has rarity-1 random effects"); int hp0=Game.Stats("kael").hp; Relics.Equip(kk,rel); Check(Game.Mods("kael").hpPct+Game.Mods("kael").atkPct+Game.Mods("kael").critRate+Game.Mods("kael").spd+Game.Mods("kael").defPct+Game.Mods("kael").startEnergy+Game.Mods("kael").critDamage+Game.Mods("kael").skillPower+Game.Mods("kael").ultPower+Game.Mods("kael").healing+Game.Mods("kael").damageReduction>0,"relic effects apply"); }
+if(rel!=null){ Check(floors>=10? rel.rarity==5 : floors<=2 ? rel.rarity==3 : rel.rarity>=3,"relic rarity matches floors"); Check(rel.mods.Count==rel.rarity-1,"relic has rarity-1 random effects"); int hp0=Game.Stats("kael").hp; Relics.Equip(kk,rel); Check(Game.Mods("kael").hpPct+Game.Mods("kael").atkPct+Game.Mods("kael").critRate+Game.Mods("kael").spd+Game.Mods("kael").defPct+Game.Mods("kael").startEnergy+Game.Mods("kael").critDamage+Game.Mods("kael").skillPower+Game.Mods("kael").ultPower+Game.Mods("kael").healing+Game.Mods("kael").damageReduction>0,"relic effects apply"); }
 int counts=0; for(int k=0;k<300;k++){ var rr=Relics.Make(4,new System.Random(k)); if(rr.mods.Count==3) counts++; } Check(counts==300,"4-star relics roll 3 effects");
 int r5=0,r4=0; var rg=new System.Random(3); for(int k=0;k<2000;k++){ int q=DungeonSys.RelicRarity(9,rg); if(q==5) r5++; if(q==4) r4++; }
-Check(r5>400 && r4>900,"floor-9 odds about 28% 5-star / 55% 4-star ("+r5/20+"% / "+r4/20+"%)");
-Check(DungeonSys.RelicRarity(5,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && DungeonSys.RelicRarity(0,rg)==0,"floors 1-5 give 3-star, full clear gives 5-star, none gives nothing");
+Check(r5>700 && r5<900 && r4>900 && r4<1100,"floor-9 odds about 40% 5-star / 50% 4-star ("+r5/20+"% / "+r4/20+"%)");
+Check(DungeonSys.RelicRarity(2,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && DungeonSys.RelicRarity(0,rg)==0,"floors 1-2 give 3-star, full clear gives 5-star, none gives nothing");
 // login
 S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S.fangCrystals==f0+db.loginFangs[0],"login day 1 gives Fang Crystals"); Check(Login.Check()==0,"login only once a day");
 // migration
@@ -126,12 +126,20 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{keep}); }
 // tutorial: unlocks by stage, the beginner banner, the free forging, older saves
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
-  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","1-9","1-13","1-16","2-1","2-2","2-4","2-5","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","1-8","1-9","1-11","2-1","2-2","2-3","2-4","2-5","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
   var ns=Game.NewSave(); SetSave.Invoke(null,new object[]{ns}); After.Invoke(null,null);
   Check(Game.Save.tutorialVersion==Tutorial.Version && !Game.Save.allUnlocked && !Unlocks.Has(Feature.Summon) && !Unlocks.Has(Feature.Depths) && Tutorial.Active,"a new save starts with the tutorial and features locked");
   Game.Save.cleared.Add("1-1"); Game.Save.cleared.Add("1-2");
-  Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-2 opens Summon, Build Team and the beginner banner");
+  Check(Unlocks.Has(Feature.LevelUp) && !Unlocks.Has(Feature.Summon) && !Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Login),"after 1-2 summoning still waits for the council (1-3)");
+  Game.Save.unlockSeen.AddRange(new[]{"Summon","BuildTeam","Login"}); After.Invoke(null,null);
+  Check(Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && Unlocks.Has(Feature.Login),"a save that had opened summoning at 1-2 keeps it");
+  Game.Save.keptUnlocks.Clear(); Game.Save.unlockSeen.Clear(); Game.Save.cleared.Add("1-3");
+  Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-3 opens Summon, Build Team and the beginner banner");
   Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  foreach(var sid in new[]{"1-5","1-7"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  { bool f3=Unlocks.Has(Feature.Farm); Game.Save.cleared.Add("1-4"); Game.Save.cleared.Add("1-5"); bool f5=Unlocks.Has(Feature.Farm), a5=Unlocks.Has(Feature.Ascend); Game.Save.unlockSeen.Add("Ascend"); After.Invoke(null,null); bool kept=Unlocks.Has(Feature.Ascend); Game.Save.keptUnlocks.Remove("Ascend"); Game.Save.cleared.Add("1-7"); bool a7=Unlocks.Has(Feature.Ascend);
+    Check(!f3&&f5&&!a5&&kept&&a7,"the farm opens at 1-5 and Ascension at 1-7; a save that had already met Ascension keeps it");
+    Game.Save.cleared.Remove("1-4"); Game.Save.cleared.Remove("1-5"); Game.Save.cleared.Remove("1-7"); Game.Save.unlockSeen.Remove("Ascend"); Game.Save.keptUnlocks.Clear(); }
   var opts=Tutorial.PickOptions(); bool noOwned=true; foreach(var o in opts) if(o.rarity!=4||Game.Owned(o.id)!=null) noOwned=false;
   int want4=0; foreach(var c4 in db.characters) if(c4.rarity==4&&c4.inGachaPool&&!c4.limited&&Game.Owned(c4.id)==null) want4++;
   Check(opts.Count==want4 && want4>=7 && noOwned,"the beginner pick offers every 4-star you don't own ("+opts.Count+")");
@@ -139,8 +147,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(pulls.Count==10 && threes==9 && pulls[9].hero.id=="kael" && Game.Owned("kael")!=null && !Tutorial.BeginnerAvailable,"the beginner ten-summon gives nine 3-stars, then the chosen 4-star, once");
   int top=1; foreach(var h in Game.Save.heroes) if(h.id!="kael") top=Math.Max(top,h.level);
   Check(Game.Owned("kael").level>=top && Game.Save.gems==db.startingGems,"the pick joins at the team's level and the summon is free");
-  Check(!Tutorial.FreeForge,"the free forging waits for stage 1-13 (Garrick's Ore for the Forge; owner, 26 Dec)");
-  Game.Save.cleared.Add("1-13"); var fr=Tutorial.FreeForgePull();
+  Check(!Tutorial.FreeForge,"the free forging waits for stage 1-9 (Garrick's Ore for the Forge; owner, 26 Dec)");
+  Game.Save.cleared.Add("1-9"); var fr=Tutorial.FreeForgePull();
   Check(fr.Count==1 && fr[0].weapon!=null && fr[0].weapon.signatureOwner==CH["kael"] && !Tutorial.FreeForge,"the free forging gives the pick's signature ("+(fr.Count>0&&fr[0].weapon!=null?fr[0].weapon.id:"none")+")");
   string got=null; Action<string> h1=x=>got=x; Tutorial.Signalled+=h1; WeaponItem kw=null; foreach(var it in Game.Save.weapons) if(it.id==fr[0].weapon.id) kw=it; Weapons.Equip(CH["kael"],kw); Tutorial.Signalled-=h1;
   var blade=Tutorial.ClassWeaponFor(CH["bram"]);
@@ -148,12 +156,74 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var legacy=Game.NewSave(); legacy.tutorialVersion=0; SetSave.Invoke(null,new object[]{legacy}); After.Invoke(null,null);
   Check(Game.Save.allUnlocked && Unlocks.Has(Feature.Depths) && !Tutorial.Active && !Tutorial.BeginnerAvailable && Unlocks.Unseen().Count==0,"an older save keeps every feature open and skips the tutorial");
   SetSave.Invoke(null,new object[]{keep}); }
+// the first fight (owner, 27 Dec): one wave, long enough for the lesson, and nobody falls; the 3D map is the Story screen
+{ StageData f1=null; for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]=="1-1") f1=CAMP[i];
+  Func<List<HeroEntry>> five=()=>{ var l=new List<HeroEntry>(); int k=0; foreach(var id in new[]{"hector","bram","pip","tezca_prince","rowan"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1,slot=k++}); return l; };
+  int kos=0, wins=0, shortest=99; for(int k=0;k<400;k++){ var r=BattleEngine.Simulate(f1,five(),cfg,k,600); if(r.won) wins++; kos+=r.heroDeaths; shortest=Math.Min(shortest,r.rounds); }
+  Check(f1!=null && f1.waves.Count==1 && wins==400 && kos==0 && shortest>=1,"1-1: one wave, 400 of 400 won with nobody knocked out, never under "+shortest+" rounds");
+  // the lesson as it is played: Attack, aim and Attack, Skill, a lent Ultimate, Guard, then the word on Auto (Kyle, 27 Dec)
+  int cut=0, spare=99; for(int k=0;k<400;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=true; e.lastFoeHolds=true; e.NextWave(); int step=0, turns=0;
+    while(!e.over && turns<400){ var s1=e.Advance(); if(s1==BattleStep.Victory||s1==BattleStep.Defeat) break; if(s1==BattleStep.WaveCleared){ e.NextWave(); continue; } var u=e.current; turns++;
+      if(s1==BattleStep.HeroTurn){ BattleUnit t; var act=e.AutoAction(u,out t); if(step==3) u.energy=u.ultCost;
+        if(step<5){ act=step<2?ActionKind.Attack:step==2?ActionKind.Skill:step==3?ActionKind.Ultimate:ActionKind.Defend; if(!e.CanUse(u,act)) act=ActionKind.Attack; t=e.DefaultTarget(u,act); }
+        e.HeroAct(u,act,t); step++; if(step>=5) e.lastFoeHolds=false; } else e.EnemyAct(u); e.EndTurn(u); }
+    if(step<6) cut++; spare=Math.Min(spare,step); }
+  Check(cut==0,"1-1's lesson has time for all six steps before the last beast runs (fewest hero turns: "+spare+", cut short in "+cut+" of 400)");
+  // 1-2 before the levelling lesson (Kyle, 27 Dec: "we need to be able to beat the stages before the leveling tutorial"): a brand-new
+  // team at level 1, with Tlachi and Reyn beside it as in the scene
+  StageData f2=null; for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]=="1-2") f2=CAMP[i];
+  int w2=0, ko2=0; for(int k=0;k<400;k++){ var l=new List<HeroEntry>(); foreach(var id in new[]{"tezca_prince","pip","rowan","hector","reyn"}) l.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,1,0,0),atkLv=1,skillLv=1,ultLv=1,level=1}); var r=BattleEngine.Simulate(f2,l,cfg,k,3000); if(r.won) w2++; ko2+=r.heroDeaths; }
+  Check(w2>=396,"1-2: a new level 1 team wins "+w2+" of 400 ("+(ko2/400f).ToString("0.00")+" knocked out a fight)");
+  Check(!VoiceLines.Recordings && VoiceLines.Clip(CH["pip"],"tap1")==null,"the December recordings stay silent, wherever their files still are");
+  Check(System.IO.File.ReadAllText("Assets/Aetherweave/Resources/Render/AW_LitEmit.mat").Contains("- _EMISSION"),"a sample material keeps glows in phone builds");
+  Check(System.IO.File.ReadAllText("Assets/Aetherweave/Resources/Render/AW_LitCut.mat").Contains("- _ALPHATEST_ON"),"a sample material keeps leaf cut-outs in phone builds");
+  float keepAtk=f1.enemyAttack; f1.enemyAttack=60f; int fell=0, low=99; bool plainFalls=false;
+  for(int pass=0;pass<2;pass++) for(int k=0;k<20;k++){ var e=new BattleEngine(f1,five(),cfg,k); e.heroesHold=pass==0; e.NextWave(); for(int t=0;t<40;t++) foreach(var en in e.enemies.ToArray()) if(!en.dead) e.EnemyAct(en);
+    foreach(var h in e.heroes){ if(pass==0){ if(h.dead) fell++; low=Math.Min(low,Mathf.RoundToInt(h.hp)); } else if(h.dead) plainFalls=true; } }
+  f1.enemyAttack=keepAtk;
+  Check(fell==0 && low==1 && plainFalls,"1-1's safety rule: hit forty times over, no hero drops below 1 HP (and without the rule they fall)"); }
+{ bool mapWas=Settings.StoryMap, listWas=CampaignScreen.FromList; Settings.StoryMap=true; CampaignScreen.FromList=false;
+  Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");
+  CampaignScreen.FromList=true;
+  Check(!CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap(null,ScreenId.Campaign) && CampaignScreen.OpensMap(null,ScreenId.Home),"a battle started from the list comes back to the list; from Home, Story is the map again");
+  Settings.StoryMap=false; Check(!CampaignScreen.OpensMap(null,ScreenId.Home),"3D story map off: Story opens the mission list");
+  Settings.StoryMap=mapWas; CampaignScreen.FromList=listWas; }
+// heroes who join as mission rewards (Kyle, 28 Dec: MissionHeroes)
+{ var keepMH=Game.Save; var SetMH=typeof(Game).GetProperty("Save").GetSetMethod(true); var AfterMH=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+  Func<string,StageData> St=id=>{ for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]==id) return CAMP[i]; return null; };
+  var keepStart=new List<CharacterData>(db.startingHeroes); db.startingHeroes.Clear(); foreach(var id in new[]{"tezca_prince","pip","rowan"}) db.startingHeroes.Add(CH[id]);
+  var mh=Game.NewSave(); SetMH.Invoke(null,new object[]{mh}); foreach(var h in mh.heroes) h.level=3;
+  Check(mh.heroes.Count==3 && MissionHeroes.Line(St("1-2"))=="First clear: "+CH["hector"].ShortName+" and "+CH["reyn"].ShortName+" join you" && MissionHeroes.Line(St("1-6"))=="First clear: "+CH["renzo"].ShortName+" joins you" && MissionHeroes.Line(St("1-4"))==null,"mission heroes: the card says who joins, and nothing where nobody does");
+  var g1=MissionHeroes.Grant(St("1-1")); Check(g1.Count==3 && g1.TrueForAll(j=>j.dupLabel==null) && mh.heroes.Count==3 && Ascension.Totems("pip")==0,"mission heroes: 1-1 introduces the three starters, with no duplicate Totems");
+  var g2=MissionHeroes.Grant(St("1-2")); Check(g2.Count==2 && Game.Owned("hector")!=null && Game.Owned("reyn")!=null && Game.Owned("hector").level==1 && mh.team.Contains("hector") && mh.team.Contains("reyn") && !mh.team.Contains(""),"mission heroes: Tlachi and Reyn join at level 1 and fill the team's two empty places");
+  Check(MissionHeroes.Grant(St("1-2")).Count==0 && mh.heroes.Count==5 && Ascension.Totems("hector")==0 && MissionHeroes.Line(St("1-2"))==null,"mission heroes: a stage pays once per save");
+  Game.AddHero("renzo"); var g6=MissionHeroes.Grant(St("1-6")); Check(g6.Count==1 && g6[0].dupLabel=="+10 Totems" && Ascension.Totems("renzo")==10 && mh.heroes.FindAll(h=>h.id=="renzo").Count==1,"mission heroes: one you already own gives 10 Totems instead");
+  MissionHeroes.Grant(St("1-8")); Check(Game.Owned("cuica")!=null && !mh.team.Contains("cuica"),"mission heroes: with a full team he joins without pushing anyone out");
+  var old2=Game.NewSave(); old2.cleared.AddRange(new[]{"1-1","1-2"}); var stagesMH=new List<StageData>(db.stages); foreach(var id in new[]{"1-1","1-2"}){ db.stages.RemoveAll(x=>x!=null&&x.id==id); db.stages.Add(St(id)); }
+  SetMH.Invoke(null,new object[]{old2}); AfterMH.Invoke(null,null); AfterMH.Invoke(null,null);
+  Check(old2.heroes.FindAll(h=>h.id=="hector").Count==1 && old2.heroes.FindAll(h=>h.id=="reyn").Count==1 && Ascension.Totems("hector")==0,"mission heroes: a save that had cleared 1-2 gets them on load, once");
+  db.stages.Clear(); db.stages.AddRange(stagesMH);
+  string badMH=""; foreach(var s in CAMP) foreach(var id in s.joins) if(!CH.ContainsKey(id)) badMH+=" "+s.id+":"+id; Check(badMH=="","mission heroes: every hero who joins exists"+badMH);
+  db.startingHeroes.Clear(); db.startingHeroes.AddRange(keepStart); SetMH.Invoke(null,new object[]{keepMH}); }
+// the results screen's drop bar (Kyle, 28 Dec): every reward a battle can show has something to say
+{ string ti, none=""; foreach(var n in new[]{"Aether Gems","Beans","Hero EXP each","Bond each","Account EXP","Beyond Threads","Kept"}){ var tx=ResultsUI.Info(new ResultsUI.Reward(null,Color.white,"x",n),out ti); if(string.IsNullOrEmpty(tx)||string.IsNullOrEmpty(ti)||tx.Length>140) none+=" "+n; }
+  var ja=ResultsUI.Info(ResultsUI.Reward.Of(new MissionHeroes.Joined{hero=CH["bram"]}),out ti); var jb=ResultsUI.Info(ResultsUI.Reward.Of(new MissionHeroes.Joined{hero=CH["bram"],dupLabel="+10 Totems"}),out ti);
+  Check(none==""&&ti==CH["bram"].displayName&&ja.Contains("joined you")&&jb.Contains("Totems"),"results: every reward explains itself on a tap, in 140 letters or fewer"+none); }
 // the new campaign (25 Dec): the old story restarts once, opened features stay open, and a thank-you mail arrives
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
-  var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});
+  var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","1-7","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});
   SetSave.Invoke(null,new object[]{oldc}); After.Invoke(null,null);
   Check(Game.Save.campaign==Game.CampaignVersion && !Game.Save.cleared.Contains("1-1") && Game.Save.cleared.Contains("ev_dawn_1") && Game.Save.seenIntros.Count==0 && Game.Save.stageStars.Count==0,"an old save's campaign progress restarts once (other progress stays)");
   Check(Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.Ascend) && Game.Save.mail.Exists(m=>m.id=="campaign-restart-1"),"features it had opened stay open, and the thank-you mail arrives");
+  var ren=Game.NewSave(); ren.campaign=2; for(int q=1;q<=14;q++) ren.cleared.Add("1-"+q); ren.seenIntros.AddRange(new[]{"1-9","1-15"}); ren.stageStars.Add(new PurchaseCount{id="1-8",count=1}); ren.stageStars.Add(new PurchaseCount{id="1-9",count=2}); ren.stageStars.Add(new PurchaseCount{id="1-13",count=3});
+  SetSave.Invoke(null,new object[]{ren}); After.Invoke(null,null);
+  Check(ren.campaign==Game.CampaignVersion && string.Join(" ",ren.cleared.ToArray())=="1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9" && string.Join(" ",ren.seenIntros.ToArray())=="1-8 1-10" && ren.stageStars.Count==2 && ren.stageStars[0].id=="1-8" && ren.stageStars[0].count==2 && ren.stageStars[1].id=="1-9" && !ren.mail.Exists(m=>m.id=="campaign-restart-1"),"Chapter I's new numbers: a save keeps its clears, stars and seen intros under them, with no restart");
+  var re2=Game.NewSave(); re2.campaign=3; re2.cleared.AddRange(new[]{"1-8","1-11","2-1","2-2","2-3","2-4","2-5","2-6","2-7","2-8","2-9","2-10","2-11"}); re2.stageStars.Add(new PurchaseCount{id="2-11",count=3}); re2.stageStars.Add(new PurchaseCount{id="2-7",count=3});
+  SetSave.Invoke(null,new object[]{re2}); After.Invoke(null,null);
+  Check(re2.campaign==Game.CampaignVersion && string.Join(" ",re2.cleared.ToArray())=="1-8 1-11 2-1 2-2 2-3 2-4 2-5 2-6" && re2.stageStars.Count==1 && re2.stageStars[0].id=="2-6","Chapter II's new numbers: the same, and Chapter I isn't renumbered twice");
+  var re3=Game.NewSave(); re3.campaign=4; re3.cleared.AddRange(new[]{"2-10","3-1","3-2","3-3","3-4","3-5","3-6","3-7","3-8","3-9","3-10"}); re3.stageStars.Add(new PurchaseCount{id="3-8",count=3});
+  SetSave.Invoke(null,new object[]{re3}); After.Invoke(null,null);
+  Check(string.Join(" ",re3.cleared.ToArray())=="2-10 3-1 3-2 3-3 3-4 3-5 3-6 3-7" && re3.stageStars.Count==1 && re3.stageStars[0].id=="3-6","Chapter III's new numbers: the same");
   var fresh=Game.NewSave(); SetSave.Invoke(null,new object[]{fresh}); After.Invoke(null,null);
   Check(fresh.campaign==Game.CampaignVersion && !fresh.mail.Exists(m=>m.id=="campaign-restart-1"),"a new save starts in the new campaign with no restart mail");
   SetSave.Invoke(null,new object[]{keep}); }
@@ -569,7 +639,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var e4=Ms(team,3,4); var el=H(e4,"elden"); var cae=H(e4,"caelum"); cae.sealLeft=2; el.cooldown=0; e4.HeroAct(el,ActionKind.Skill,null); Check(cae.sealLeft==0,"Verdant Annotation also clears a seal");
   Func<int,float> EldenRatio=(ms)=>{ var eg=Ms(team,ms,4); var ua=H(eg,"durgan"); var ub=H(eg,"caelum"); ua.hp=ua.maxHp*0.2f; ub.hp=ub.maxHp*0.3f; var ue=H(eg,"elden"); ue.cooldown=0; var he=eg.HeroAct(ue,ActionKind.Skill,null); var ha=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ua); var hb=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ub); return (ha.amount/ua.maxHp)/(hb.amount/ub.maxHp); };
   float r1=EldenRatio(1), r2=EldenRatio(2); Check(Math.Abs(r2/r1-1.5f)<0.05f,"Second Reading: the most hurt ally gets 50% more ("+r1.ToString("0.00")+" -> "+r2.ToString("0.00")+")");
-  el.energy=cfg.ultimateCost; e4.HeroAct(el,ActionKind.Ultimate,null); Check(e4.heroes.TrueForAll(hx=>hx.hotTurns==2),"Codex of Renewal sets 2 turns of healing over time");
+  el.energy=cfg.ultimateCost; e4.HeroAct(el,ActionKind.Ultimate,null); Check(e4.heroes.TrueForAll(hx=>hx.hotTurns==2),"Glyphs of Renewal sets 2 turns of healing over time");
   var dd=H(e4,"durgan"); dd.hp=dd.maxHp*0.5f; var hot=e4.HeroAct(dd,ActionKind.Defend,null); Check(hot.Exists(x=>x.type==BattleEventType.Heal&&x.target==dd) && dd.hotTurns==1,"the healing lands at the start of the ally's turn");
   // Durgan
   var e5=Ms(team,3,5); var du=H(e5,"durgan"); var tgt=e5.enemies[0]; du.hp=du.maxHp; int full=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt]; du.hp=du.maxHp*0.4f; int low=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt];
@@ -635,7 +705,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Game.Card("tezca_prince")=="tezca" && Game.Card("pip")=="pip" && Game.ActiveForm("tezca")==CH["tezca_prince"],"the prince is Tezca's card, shown as the prince");
   var s11=new StageData{id="1-1",level=1}; var g=Game.StageGuests(s11);
   Check(g.Count==2 && g[0].id=="hector" && g[1].id=="bram","Hector and Bram are guests in 1-1");
-  Check(Game.StageGuests(new StageData{id="1-2",level=2}).Count==0,"no guests after 1-1");
+  { var g2=Game.StageGuests(new StageData{id="1-2",level=2}); Check(g2.Count==2 && g2[0].id=="hector" && g2[1].id=="reyn" && Game.StageGuests(new StageData{id="1-4",level=2}).Count==0,"Tlachi and Reyn come along in 1-2, as the scene says; no guests after it"); }
   Game.Owned("pip").level=4; var en=Game.StageEntries(s11);
   Check(en.Count==5 && en.TrueForAll(x=>x.slot>=0) && en.Exists(x=>x.character.id=="hector" && Game.Owned("hector")==null),"1-1 fights with five: your three and the two guests, rows set by class");
   Check(Game.GuestLevel()==4 && en.Find(x=>x.character.id=="bram").stats.hp==Game.BaseStats(CH["bram"],cfg,4,0,0).hp,"guests fight at the team's highest level");
@@ -1303,8 +1373,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<int,string[],SaveData> Fresh=(lv,ids)=>{ var sv=new SaveData(); foreach(var id in ids) sv.heroes.Add(new HeroSave{id=id,level=lv}); sv.team=new List<string>(ids); while(sv.team.Count<5) sv.team.Add(""); Use(sv); StageRules.Focus(null); return sv; };
   Func<SaveData,string> Json=sv=>string.Join(",",sv.team.ToArray())+"|"+string.Join(",",sv.heroes.ConvertAll(h=>h.id+h.level+"/"+h.xp+"/"+h.bond+"/"+h.bondPoints).ToArray())+"|"+string.Join(",",sv.presets.ConvertAll(q=>string.Join("+",q.members.ToArray())).ToArray());
   Func<List<HeroEntry>,string> Ids=l=>string.Join(",",l.ConvertAll(e=>e.character.id+(e.loan?"*":"")).ToArray());
-  StageData s419=db.Stage("4-19"), s617=db.Stage("6-17"), s1011=db.Stage("10-11"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-4"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
-  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==7,"loans: the story picks the fighter in Kyle's six fights and Balam's, and no others");
+  StageData s419=db.Stage("4-19"), s617=db.Stage("6-17"), s1011=db.Stage("10-11"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-3"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
+  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==8,"loans: the story picks the fighter in Kyle's seven fights and Balam's, and no others");
+  { var s110=db.Stage("1-10"); Fresh(5,new[]{"tezca_prince","pip","rowan","hector","reyn"}); var e110=Game.StageEntries(s110); var b110=e110.Find(x=>x.character.id=="bram"); int w110=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s110,Game.StageEntries(s110),cfg,k,3000).won) w110++;
+    Check(s110.isBoss&&s110.requiredHero=="bram"&&s110.joins.Count==1&&s110.joins[0]=="bram"&&s110.waves[1].enemies[0].id=="iron_boar"&&e110.Count==5&&b110!=null&&b110.loan&&w110>=240,"1-10: Bram takes one of the five places against the Iron-Stung Boar (level "+b110.level+"), then joins; a level 5 team wins "+w110+" of 300"); }
+  { var s210=db.Stage("2-10"); Fresh(8,new[]{"tezca_prince","pip","rowan","hector","reyn"}); int w210=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s210,Game.StageEntries(s210),cfg,k,3000).won) w210++;
+    Check(s210.isBoss&&s210.waves.Count==2&&s210.waves[1].enemies.Exists(e=>e.id=="boss_becerro"&&e.isBoss)&&s210.loans.Contains("thane")&&w210>=255,"2-10: Captain Becerro, with Thane to borrow; a level 8 team wins "+w210+" of 300"); }
 
   // 1. the stronger of the two
   var f5=new[]{"pip","hector","reyn","rowan","renzo"};
@@ -1350,9 +1424,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 
   // 6. optional loans
   var sv6=Fresh(6,new[]{"tezca_prince","pip","","rowan"}); sv6.heroes.RemoveAll(h=>h.id==""); was=Json(sv6);
-  Check(Ids(Game.StageEntries(s24))=="tezca_prince,pip,rowan"&&StageRules.Offers(s24).Count==2,"loans 6: nobody joins until you ask; 2-4 offers two");
+  Check(Ids(Game.StageEntries(s24))=="tezca_prince,pip,rowan"&&StageRules.Offers(s24).Count==2,"loans 6: nobody joins until you ask; 2-3 offers two");
   StageRules.Pick(s24,CH["hector"]); fl=Game.StageEntries(s24); Check(fl.Count==4&&fl.FindAll(e=>e.loan).Count==1&&fl.Find(e=>e.loan).character.id=="hector"&&fl.Find(e=>e.loan).level==7&&fl.Find(e=>e.loan).slot==2,"loans 6: a borrowed Tlachi fights in the empty front slot, one level above the stage");
-  StageRules.Pick(s24,CH["reyn"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==1&&fl.Exists(e=>e.loan&&e.character.id=="reyn"),"loans 6: one a fight: the next choice replaces the first");
+  StageRules.Pick(s24,CH["reyn"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==2&&fl.Count==5&&StageRules.AllPicked(s24).Count==2,"loans 6: two may be borrowed at once ("+Ids(fl)+")");
+  StageRules.Unpick(s24,CH["hector"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==1&&fl.Exists(e=>e.loan&&e.character.id=="reyn"),"loans 6: one sent back, the other stays"); StageRules.Pick(s24,null); Check(StageRules.Picked(s24)==null,"loans 6: all sent back");
   StageRules.Pick(s24,CH["durgan"]); Check(StageRules.Picked(s24)==null&&Game.StageEntries(s24).Count==3,"loans 6: a hero not on the stage's list can't be borrowed");
   StageRules.Pick(s24,CH["hector"]); StageRules.Focus(db.Stage("2-6")); Check(StageRules.Picked(s24)==null,"loans 6: opening another stage forgets the choice"); Check(Json(sv6)==was,"loans 6: a loan is never saved");
   var odd=new StageData{id="odd",chapter=3,level=12}; odd.loans.Add("nobody"); odd.loans.Add("bram"); Check(StageRules.Offers(odd).Count==1&&StageRules.Offers(odd)[0].id=="bram","loans 6: an unknown id is ignored");
@@ -1363,6 +1438,24 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(!StageRules.Offers(s1116).Contains(CH["bram"])&&StageRules.TeamProblem(s1116)!=null,"loans 6: a hero resting after 11-15 can't come back as a loan");
   StageRules.Pick(s1116,CH["kael"]); fl=Game.StageEntries(s1116); Check(StageRules.TeamProblem(s1116)==null&&Ids(fl)=="kael*,hector,pip,rowan,reyn","loans 6: a loan may take the resting hero's place");
 
+  { // dragging (Kyle, 28 Dec): borrowed heroes and your own, onto the small team row
+    var s27=db.Stage("2-7"); var own5=new[]{"tezca_prince","pip","rowan","renzo","cuica"}; var svd=Fresh(6,own5); string was0=Json(svd); var outs=new List<CharacterData>(); Func<string> Show=()=>{ outs.Clear(); return Ids(StageRules.Lineup(s27,outs)); };
+    StageRules.PlaceLoan(s27,CH["thane"],0); Check(Show()=="thane*,pip,rowan,renzo,cuica"&&outs.Count==1&&outs[0].id=="tezca_prince","drag: dropped on a hero of a full team, that hero sits out");
+    StageRules.PlaceLoan(s27,CH["hector"],1); StageRules.PlaceLoan(s27,CH["hildergrant"],4); Check(Show()=="thane*,hector*,rowan,renzo,hildergrant*"&&outs.Count==3&&Game.StageEntries(s27).Count==5,"drag: three at once");
+    StageRules.PlaceLoan(s27,CH["thane"],4); Check(Show()=="hildergrant*,hector*,rowan,renzo,thane*","drag: two borrowed heroes trade places");
+    StageRules.PlaceLoan(s27,CH["thane"],2); Check(Show()=="hildergrant*,hector*,thane*,renzo,cuica","drag: moved on, the hero he covered is back");
+    StageRules.Unpick(s27,CH["hector"]); StageRules.PlaceLoan(s27,CH["hector"],0); Check(Show()=="hector*,pip,thane*,renzo,cuica","drag: from the list onto a borrowed hero, that one goes back");
+    StageRules.PlaceLoan(s27,CH["durgan"],1); StageRules.PlaceLoan(s27,CH["thane"],7); Check(Show()=="hector*,pip,thane*,renzo,cuica"&&Json(svd)==was0,"drag: not on offer or off the row does nothing, and the saved team never changes");
+    Check(StageRules.MoveOwn(s27,"renzo",4)&&Show()=="hector*,pip,thane*,cuica,renzo"&&svd.team[4]=="renzo"&&svd.team[3]=="cuica","drag: your own two trade places, in the saved team too");
+    Check(StageRules.MoveOwn(s27,"pip",2)&&Show()=="hector*,thane*,pip,cuica,renzo","drag: your own and a borrowed one trade places ("+Show()+")"); Check(!StageRules.MoveOwn(s27,"pip",2)&&!StageRules.MoveOwn(s27,"bram",1),"drag: back where he was, or not in the team: nothing");
+    svd=Fresh(6,new[]{"tezca_prince","pip","hector"}); StageRules.PlaceLoan(s27,CH["thane"],0); Check(StageRules.Lineup(s27,outs).Count==4&&Show().Contains("tezca_prince")&&outs.Count==0,"drag: with an empty place the hero he lands on moves over instead ("+Show()+")");
+    StageRules.PlaceLoan(s27,CH["hector"],1); Check(Show().Split(',').Length==4&&Show().Contains("pip")&&!Show().Contains("hector,")&&outs.Count==0,"drag: a borrowed hero stands in for your own copy ("+Show()+")");
+    Check(StageRules.MoveOwn(null,"pip",0)&&svd.team[0]=="pip"&&svd.team[1]=="tezca_prince","drag: works on a card with no trial fighters");
+    bool okd=true; var rd=new System.Random(5); for(int k=0;k<4000;k++){ if(k%40==0){ var pool=new List<string>{"tezca_prince","pip","rowan","renzo","cuica","hector","reyn","bram"}; var tm=new List<string>(); int nn=1+rd.Next(5); while(tm.Count<nn){ var q=pool[rd.Next(pool.Count)]; pool.Remove(q); tm.Add(q);} svd=Fresh(6,tm.ToArray()); }
+      int act=rd.Next(4); var ln=s27.loans[rd.Next(3)]; if(act==0) StageRules.Pick(s27,CH[ln]); else if(act==1) StageRules.PlaceLoan(s27,CH[ln],rd.Next(5)); else if(act==2) StageRules.Unpick(s27,CH[ln]); else { var ow=svd.team.FindAll(x=>x!=""); StageRules.MoveOwn(s27,ow[rd.Next(ow.Count)],rd.Next(5)); }
+      outs.Clear(); var lu2=StageRules.Lineup(s27,outs); var sls=new HashSet<int>(); var who=new HashSet<string>(); foreach(var e in lu2){ sls.Add(e.slot); who.Add(e.character.FormGroup); } int cop=0; foreach(var e in lu2) if(e.loan&&svd.team.Contains(e.character.id)) cop++; int own=svd.team.FindAll(x=>x!="").Count, ln2=lu2.FindAll(e=>e.loan).Count;
+      if(sls.Count!=lu2.Count||who.Count!=lu2.Count||lu2.Exists(e=>e.slot<0||e.slot>4)||lu2.Count!=Math.Min(5,own-cop+ln2)||ln2!=StageRules.AllPicked(s27).Count||lu2.Count+outs.Count!=own-cop+ln2) okd=false; }
+    Check(okd,"drag: 4,000 random taps and drags: never two in a place, nobody lost, nobody out while there is room"); }
   // 7. after a win
   var sv7=Fresh(20,new[]{"pip","hector","bram","rowan","renzo"}); var eb=new BattleEngine(s1011,Game.StageEntries(s1011),cfg,5,Formation.ShieldWall); var lu=new List<string>(); var bu=new List<string>(); var ob=Game.Owned("bram");
   var o7=new BattleOutcome(new BattleRequest{stage=s1011}); o7.eng=eb; var pt=o7.Party(null,null).Find(h=>h.c.id=="bram");
@@ -1378,7 +1471,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     if(st.waves.Count==0){ if(ids.Count>0) bad8+=" story:"+st.id; continue; } fights++; if(st.loans.Count>0) offers++; if(st.loans.Count>3||(st.loans.Count>0&&StageRules.Required(st)!=null)) bad8+=" list:"+st.id;
     if(new HashSet<string>(ids).Count!=ids.Count) bad8+=" twice:"+st.id;
     foreach(var id in ids){ if(id=="balam"&&st.id=="11-27") continue; if(!CH.ContainsKey(id)||CH[id].lendOnly){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
-  Check(bad8==""&&fights==147&&offers==138,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's seven"+bad8);
+  Check(bad8==""&&fights==132&&offers==122,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's eight"+bad8);
 
   // 9. what stays as it was
   Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));
@@ -1401,7 +1494,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Ehe's sneeze: a hero loses one turn, never two running
   var eb=new BattleEngine(Fs("ev_ehe_big",80f,0.01f),Tm("bram hector"),cfg,3); eb.NextWave(); int stun=0,twice=0; var last=new Dictionary<int,int>(); var turnsOf=new Dictionary<int,int>(); while(!eb.over&&eb.round<40){ eb.Advance(); foreach(var x in eb.turnStart) if(x.text=="Stunned!"){ stun++; int lr; if(last.TryGetValue(x.target.uid,out lr)&&eb.round-lr<2) twice++; last[x.target.uid]=eb.round; } var u=eb.current; if(u.isHero) eb.HeroAct(u,ActionKind.Defend,null); else eb.EnemyAct(u); eb.EndTurn(u); }
   Check(stun>3&&twice==0,"Festival: Ehe's sneeze costs a hero a turn ("+stun+"), never two running");
-  string gb=""; foreach(var kv in GOALS) if(EventGoals.Problem(kv.Value,h=>CH.ContainsKey(h))!=null||EventGoals.Text(kv.Value).Length<5||EventGoals.Text(kv.Value).Length>30) gb+=" "+kv.Key; Check(GOALS.Count==30&&gb=="","Events: all 30 fights have a goal the game can read, short enough for its star"+gb);
+  string gb=""; foreach(var kv in GOALS) if(EventGoals.Problem(kv.Value,h=>CH.ContainsKey(h))!=null||EventGoals.Text(kv.Value).Length<5||EventGoals.Text(kv.Value).Length>30) gb+=" "+kv.Key; Check(GOALS.Count==45&&gb=="","Events: all 45 fights have a goal the game can read, short enough for its star"+gb);
   Check(EventGoals.Problem("rounds")!=null&&EventGoals.Problem("element:cheese")!=null&&EventGoals.Problem("without:Healer")==null&&EventGoals.Problem("")==null&&EventGoals.TeamFits("rounds:3",new List<CharacterData>())==null,"Festival: a goal typed wrong is caught");
   // each goal pays once
   var evd=new EventData{id="goaltest"}; var gm=new EventMission{id="b9",goal="catch:1",goalReward=20,currencyReward=30}; evd.missions.Add(gm); int had=Game.Save.gems; EventSys.Win(evd,gm,fr); int c1=EventSys.Currency(evd); EventSys.Win(evd,gm,fr); int c2=EventSys.Currency(evd); int all; Check(c1==30+60+EventSys.SnatcherReward&&c2-c1==30+EventSys.SnatcherReward&&EventGoals.Done(evd,out all)==3&&all==3,"Festival: three goals pay once, a caught Snatcher pays every time"); Game.Save.events.RemoveAll(x=>x.id=="goaltest"); Check(Game.Save.gems==had,"Festival: goals pay no gems");
@@ -1448,12 +1541,46 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Console.WriteLine("Balance the Scales scores (worst, middle, best, floors in 60 rounds): idle "+string.Join(" ",idle)+"; slow "+string.Join(" ",slow)+"; fair "+string.Join(" ",fair)+"; quick "+string.Join(" ",quick));
   Check(idle[0]>=0&&idle[1]<20&&slow[1]>=20&&slow[1]<45&&fair[1]>=40&&fair[1]<75&&quick[1]>=78,"Balance the Scales: a slow hand reaches the first prize, a fair one the middle, a quick one the last, and doing nothing none");
 }
+{ // Fast Water: hands of three skills, one that only taps, and one that does nothing (27 Dec)
+  int lvl=1; Func<float,float,float,float,int,int[]> Play=(steer,see,late,beat,seed)=>{ var g=new RapidsGame(seed,lvl); var rn=new System.Random(seed*13+5); float want=0f,think=0f,tapAt=-1f; int guard=0; while(!g.Over&&guard++<20000){ think-=1f/60f; if(steer>0f&&think<=0f){ think=late; float first=999f; foreach(var t in g.things) if(t.kind!=RapidsGame.Kind.Fruit&&t.z>-1f) first=Mathf.Min(first,t.z); float best=-9f; for(float c=-0.85f;c<=0.86f;c+=0.05f){ float r1=0.2f,r2=0.2f; foreach(var t in g.things){ if(t.kind==RapidsGame.Kind.Fruit||t.z<-1f||t.z>see) continue; float d=Mathf.Abs(t.x+t.vx*Mathf.Min(0.5f,t.z/Mathf.Max(1f,g.speed))-c)-t.half-RapidsGame.CanoeHalf; if(t.z<first+9f) r1=Mathf.Min(r1,d); else r2=Mathf.Min(r2,d); } float room=r1*4f+r2-Mathf.Abs(c-g.x)*0.15f; if(room>best){ best=room; want=c; } } want+=(float)(rn.NextDouble()*2-1)*(late*0.12f); }
+    float b0=g.beatIn; if(beat>0f&&tapAt<0f&&b0<0.3f&&b0>0.27f) tapAt=0.285f+(float)(rn.NextDouble()*2-1)*beat; if(tapAt>=0f){ tapAt-=1f/60f; if(tapAt<0f){ g.Tap(); tapAt=-1f; } }
+    g.Step(1f/60f,steer>0f?Mathf.Clamp(want-g.goal,-steer/60f,steer/60f):0f); } return new[]{guard>=20000?-1:g.Score,g.Finished?1:0,Mathf.RoundToInt(guard/60f),g.Clean?1:0}; };
+  Func<float,float,float,float,int[]> Mid=(st,se,la,be)=>{ var l=new List<int>(); int fin=0,tm=0,cl=0; for(int k=0;k<200;k++){ var r=Play(st,se,la,be,k); l.Add(r[0]); fin+=r[1]; cl+=r[3]; tm+=r[1]>0?r[2]:0; } l.Sort(); return new[]{l[0],l[100],l[199],fin*100/200,cl*100/200,fin>0?tm/fin:0}; };
+  Console.WriteLine("Fast Water, 200 runs each (worst, middle, best score; % that reach the lake; % with one bump or none; seconds)"); var got=new int[3][][];
+  for(lvl=0;lvl<3;lvl++){ got[lvl]=new[]{Mid(0f,0f,1f,0f),Mid(0.9f,26f,0.55f,0.26f),Mid(1.6f,38f,0.3f,0.15f),Mid(3f,50f,0.1f,0.06f)}; for(int h=0;h<4;h++) Console.WriteLine("  "+RapidsGame.Levels[lvl].name+", "+new[]{"idle","slow","fair","quick"}[h]+": "+string.Join(" ",got[lvl][h])); }
+  bool sane=true; for(int v=0;v<3;v++){ sane&=got[v][0][0]>=0&&got[v][0][3]<=5; sane&=got[v][3][3]>=got[v][2][3]&&got[v][1][3]>got[v][0][3]&&got[v][2][3]>got[v][0][3]; }
+  Check(sane&&got[0][2][3]>=82&&got[1][2][3]>=50&&got[1][2][3]<=72&&got[2][2][3]>=22&&got[2][2][3]<=45,"Fast Water: a fair hand reaches the lake about 9 in 10 times on Easy, 6 in 10 on Medium and 1 in 3 on Hard; doing nothing gets nowhere");
+}
+{ // One Cut: hands of three skills and one that taps all the time (28 Dec). err: how far off the tap is; bite: how often a feint fools him; nod: how often he misses one altogether
+  int lvl=0; Func<float,float,float,float,int,int[]> Play=(err,react,bite,nod,seed)=>{ var g=new OneCutGame(seed,lvl); var rn=new System.Random(seed*31+7); Func<float> N=()=>(float)(Math.Sqrt(-2*Math.Log(1-rn.NextDouble()))*Math.Cos(2*Math.PI*rn.NextDouble())); var plan=new Dictionary<OneCutGame.Bat,float>(); float fool=-1f; int guard=0; while(!g.Over&&guard++<30000){ float dt=1f/60f; bool tap=false;
+      if(err<0f) tap=guard%12==0; else { var due=new List<OneCutGame.Bat>(); foreach(var k in plan) if(k.Value>=-0.5f&&g.bats.Contains(k.Key)&&k.Key.Left<=k.Value) due.Add(k.Key); if(due.Count>0){ tap=true; foreach(var d in due) plan[d]=-1f; } if(fool>=0f&&(fool-=dt)<0f) tap=true; }
+      if(tap) g.Tap(); g.Step(dt); foreach(var ev in g.events){ if(ev.what==OneCutGame.What.Drum&&err>=0f){ float aim=0.105f+N()*err; aim=Mathf.Min(aim,ev.bat.strike-Mathf.Max(0.15f,react+N()*0.04f)); plan[ev.bat]=rn.NextDouble()<nod?-1f:aim; } if(ev.what==OneCutGame.What.Lunge&&rn.NextDouble()<bite) fool=react; } }
+    return new[]{guard>=30000?-1:g.Score,g.Won?1:0,g.Clean?1:0,Mathf.RoundToInt(guard/60f),g.perfects}; };
+  Func<float,float,float,float,int[]> Mid=(er,re,bi,no)=>{ var l=new List<int>(); int w=0,c=0,t=0,p=0; for(int k=0;k<400;k++){ var r=Play(er,re,bi,no,k); l.Add(r[0]); w+=r[1]; c+=r[2]; t+=r[1]>0?r[3]:0; p+=r[1]>0?r[4]:0; } l.Sort(); return new[]{l[200],w*100/400,c*100/400,w>0?t/w:0,w>0?p/w:0}; };
+  Console.WriteLine("One Cut, 400 watches each (middle score; % won; % won with the perfect cuts; seconds; perfect cuts)"); var got=new int[3][][];
+  for(lvl=0;lvl<3;lvl++){ got[lvl]=new[]{Mid(-1f,0f,0f,0f),Mid(0.085f,0.33f,0.3f,0.012f),Mid(0.06f,0.27f,0.15f,0.006f),Mid(0.035f,0.22f,0.05f,0.001f)}; for(int h=0;h<4;h++) Console.WriteLine("  "+OneCutGame.Levels[lvl].name+", "+new[]{"tapping wildly","slow","fair","quick"}[h]+": "+string.Join(" ",got[lvl][h])); }
+  bool sane=true; for(int v=0;v<3;v++) sane&=got[v][0][0]>=0&&got[v][0][1]<=5&&got[v][3][1]>=got[v][2][1]&&got[v][2][1]>=got[v][1][1];
+  Check(sane&&got[0][2][1]>=82&&got[1][2][1]>=48&&got[1][2][1]<=72&&got[2][2][1]>=22&&got[2][2][1]<=45,"One Cut: a fair hand wins about 9 in 10 on Easy, 6 in 10 on Medium and 1 in 3 on Hard; tapping wildly wins nothing");
+  var on=new OneCutGame(3,0); int gd=0; while(!on.Over&&gd++<9000){ foreach(var b in new List<OneCutGame.Bat>(on.bats)) if(b.struck&&b.Left<0.1f) on.Tap(); on.Step(1f/60f); } bool w1=on.Won&&on.cuts==12&&on.Clean; on.KeepOn(); int more=0; while(!on.Over&&gd++<90000&&more<200){ foreach(var b in new List<OneCutGame.Bat>(on.bats)) if(b.struck&&b.Left<0.1f) on.Tap(); on.Step(1f/60f); more=on.cuts-12; }
+  Check(w1&&on.Beyond&&more>=200,"One Cut: a perfect hand wins, and can keep cutting for ever ("+more+")");
+}
+{ // The Great Regatta: a small event. Scene 2 waits for the lake or three tries; it pays once; it never becomes the event whose currency others pay out (28 Dec)
+  var ev=new EventData{id="t_small",active=true,miniGame=MiniGameKind.FastWater}; ev.missions=new List<EventMission>{new EventMission{id="s1",kind=EventMissionKind.Story},new EventMission{id="s2",kind=EventMissionKind.Story,afterGame=true}}; ev.miniGameRewards=new List<MiniGameReward>{new MiniGameReward{score=40,kind=ShopItemKind.Gems,amount=100}};
+  bool small=ev.IsSmall; int gems=Game.Save.gems; var s1=ev.missions[0]; var s2=ev.missions[1]; bool shut=!EventSys.Unlocked(ev,s2); EventSys.Save(ev).cleared.Add("s1"); shut&=!EventSys.Unlocked(ev,s2)&&EventSys.WaitingStory(ev)==s2;
+  EventSys.SubmitScore(ev,45); int one=Game.Save.gems-gems; EventSys.SubmitScore(ev,50); bool still=!EventSys.Unlocked(ev,s2)&&Game.Save.gems-gems==one; EventSys.SubmitScore(ev,10); bool third=EventSys.Unlocked(ev,s2);
+  var sv=EventSys.Save(ev); sv.miniPlays=0; bool again=!EventSys.Unlocked(ev,s2); EventSys.SubmitScore(ev,10,true); bool lake=EventSys.Unlocked(ev,s2); sv.cleared.Add("s2"); bool done=EventSys.WaitingStory(ev)==null&&sv.bestScore==50;
+  ev.miniGameRewards=new List<MiniGameReward>{new MiniGameReward{level=1,kind=ShopItemKind.Gems,amount=50},new MiniGameReward{level=1,clean=true,kind=ShopItemKind.Gems,amount=7},new MiniGameReward{level=2,kind=ShopItemKind.Gems,amount=1000}}; int g0=Game.Save.gems;
+  bool lv=EventSys.LevelOpen(ev,0)&&!EventSys.LevelOpen(ev,1); EventSys.SubmitRun(ev,0,30,false,false); lv&=Game.Save.gems==g0&&!EventSys.LevelOpen(ev,1); EventSys.SubmitRun(ev,0,70,true,false); lv&=Game.Save.gems==g0+50&&EventSys.LevelOpen(ev,1)&&!EventSys.LevelOpen(ev,2); EventSys.SubmitRun(ev,0,60,true,true); EventSys.SubmitRun(ev,0,60,true,true); lv&=Game.Save.gems==g0+57&&EventSys.LevelBest(ev,0)==70&&EventSys.LevelBest(ev,1)==0;
+  Check(lv,"Fast Water levels: the lake opens the next one, each prize is given once, each level keeps its best");
+  Game.Save.events.Remove(sv); Game.Save.gems=gems;
+  Check(small&&shut&&one==100&&still&&third&&again&&lake&&done,"Small event: scene 2 opens at the lake or after three tries, prizes once "+small+shut+one+still+third+again+lake+done);
+}
 { // a battle stage per region (27 Dec): every fight finds its place, and what stands there keeps out of the way
   Func<string,int,StageData> St=(id,ch)=>new StageData{id=id,chapter=ch}; Func<BattleRequest,StageChoice> Pl=r=>BattleStagePlaces.For(BattleStagePlaces.ModeOf(new BattleOutcome(r)),r.stage);
   var tw=new TowerData(); var dn=new DungeonData(); var ev=new EventData(); var ms=new EventMission(); var bn=new BannerData();
   int named=0, fights=0; string lost=""; for(int i=0;i<CAMP.Count;i++){ int ch; var pt=CAMPN[i].Split('-'); if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; fights++; var q=St(CAMPN[i],ch-1); if(BattleStagePlaces.Named(q.id)) named++; else lost+=" "+q.id; Pl(new BattleRequest{stage=q}); }
-  Check(fights==147&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
-  Check(Pl(new BattleRequest{stage=St("2-4",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-12",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-13",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-4",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
+  Check(fights==132&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
+  Check(Pl(new BattleRequest{stage=St("2-3",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-7",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-9",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-3",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
   // events, towers and the Depths all carry chapter 9, Chapter X's number: what the fight is for comes first
   var smoky=Pl(new BattleRequest{stage=St("10-11",9)}); bool trap=smoky.mood==StageMood.Smoke; foreach(var t in new[]{"starlit","prism"}){ int n=t=="starlit"?starlit.Count:prism.Count; for(int i=1;i<=n;i++){ var c=Pl(new BattleRequest{stage=St(t+"-"+i,9),tower=tw,floor=i-1}); if(c.kind!=StageKind.HighPass||c.mood!=StageMood.Clear||c.hour!=(t=="starlit"?StageHour.Night:StageHour.Day)) trap=false; } }
   for(int i=1;i<=dfl.Count;i++) if(Pl(new BattleRequest{stage=St("wyrmroot-"+i,9),dungeon=dn}).kind!=StageKind.Roots) trap=false;
@@ -1485,7 +1612,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 }
 { // the water's edge (27 Dec): a causeway or a shore for each of its fights
   int cw=0, sh=0; bool strays=false; for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; var k=BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=CAMPN[i],chapter=ch-1}).kind; if(k==StageKind.Causeway) cw++; else if(k==StageKind.Shore) sh++; if((int)k==3&&k!=StageKind.Causeway) strays=true; }
-  Check(cw==12&&sh==26&&!strays&&BattleStagePlaces.Built(StageKind.Causeway)&&BattleStagePlaces.Built(StageKind.Shore),"Water: "+cw+" fights on a causeway, "+sh+" on a shore, both built");
+  Check(cw==11&&sh==25&&!strays&&BattleStagePlaces.Built(StageKind.Causeway)&&BattleStagePlaces.Built(StageKind.Shore),"Water: "+cw+" fights on a causeway, "+sh+" on a shore, both built");
   Func<string,StageChoice> Wh=id=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=5}); Check(Wh("11-11").Equals(new StageChoice(StageKind.Causeway,StageHour.Dusk))&&Wh("11-6").Equals(new StageChoice(StageKind.Causeway,StageHour.Night,StageMood.War))&&Wh("6-5").Equals(new StageChoice(StageKind.Shore,StageHour.Day))&&Wh("2-2").mood==StageMood.Mist,"Water: the west causeway at dusk, the burning lake, the beach, the misty far shore");
   string bad=""; int n=0, torch=0; foreach(bool dk in new[]{true,false}) foreach(bool tc in new[]{true,false}) for(int dt=0;dt<3;dt++) foreach(var pr in WaterStage.Props(dk,tc,dt)){ n++; if(pr.what=="Torch"){ torch++; if(!dk||!tc) bad+=" torch"; } if(!StagePlace.Fits(pr)) bad+=" "+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
   Check(n>400&&torch>0&&bad=="","Water: "+n+" props stand clear of the fighters, torches only on the dark causeway"+bad);
@@ -1523,14 +1650,14 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   StageRules.Focus(null); db.stages.Clear(); db.stages.AddRange(oldStages); Use(save0); }
 { // halls and tunnels (27 Dec)
   var inside=new Dictionary<StageKind,int>(); foreach(var k in new[]{StageKind.Halls,StageKind.Storeroom,StageKind.Tomb,StageKind.Throne,StageKind.Roots,StageKind.Sunwheel}) inside[k]=0; for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; var k=BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=CAMPN[i],chapter=ch-1}).kind; if(inside.ContainsKey(k)) inside[k]++; }
-  Check(inside[StageKind.Halls]==8&&inside[StageKind.Storeroom]==8&&inside[StageKind.Tomb]==3&&inside[StageKind.Throne]==3&&inside[StageKind.Roots]==4&&inside[StageKind.Sunwheel]==2,"Inside: 26 fights in halls, storerooms, tombs, throne halls and tunnels, and both last duels in the wheel chamber");
+  Check(inside[StageKind.Halls]==7&&inside[StageKind.Storeroom]==8&&inside[StageKind.Tomb]==3&&inside[StageKind.Throne]==3&&inside[StageKind.Roots]==4&&inside[StageKind.Sunwheel]==2,"Inside: 25 fights in halls, storerooms, tombs, throne halls and tunnels, and both last duels in the wheel chamber");
   bool built=true; foreach(var k in inside.Keys) if(!BattleStagePlaces.Built(k)||!HallStage.Mine(k)) built=false; Check(built&&(int)StageKind.Halls==4&&(int)StageKind.Shore==8&&(int)StageKind.Sunwheel==13&&BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id="11-27",chapter=10}).kind==StageKind.Sunwheel,"Inside: all six built, the older places keep their numbers, 11-27 is ready");
   string bad=""; int n=0; foreach(var k in inside.Keys) for(int dt=0;dt<3;dt++) foreach(var pr in HallStage.Props(k,dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+k+":"+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); } Check(n>300&&bad=="","Inside: "+n+" props stand clear of the fighters"+bad);
 }
 { // the mountains and the towers' summit (27 Dec)
   var hills=new Dictionary<StageKind,int>(); foreach(var k in new[]{StageKind.Mountains,StageKind.RopeBridge,StageKind.HighPass}) hills[k]=0;
   for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; var k=BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=CAMPN[i],chapter=ch-1}).kind; if(hills.ContainsKey(k)) hills[k]++; }
-  Check(hills[StageKind.Mountains]==10&&hills[StageKind.RopeBridge]==4&&hills[StageKind.HighPass]==3&&(int)StageKind.Sunwheel==13&&(int)StageKind.RopeBridge==14&&(int)StageKind.HighPass==15,"Mountains: 10 fights on the road, 4 on the rope bridge, 3 on the high pass, and older places keep their numbers");
+  Check(hills[StageKind.Mountains]==9&&hills[StageKind.RopeBridge]==4&&hills[StageKind.HighPass]==3&&(int)StageKind.Sunwheel==13&&(int)StageKind.RopeBridge==14&&(int)StageKind.HighPass==15,"Mountains: 9 fights on the road, 4 on the rope bridge, 3 on the high pass, and older places keep their numbers");
   bool up=true; foreach(var k in hills.Keys) if(!BattleStagePlaces.Built(k)||!MountainStage.Mine(k)) up=false; Check(up,"Mountains: all three are built");
   string bad=""; int n=0; foreach(var k in hills.Keys) for(int dark=0;dark<2;dark++) for(int dt=0;dt<3;dt++) foreach(var pr in MountainStage.Props(k,dark==1,dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+k+":"+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
   Check(n>200&&bad=="","Mountains: "+n+" props stand clear of the fighters"+bad);
@@ -1546,19 +1673,23 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   string bad=""; int n=0; for(int dt=0;dt<3;dt++) foreach(var pr in RuinsStage.Props(dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); } Check(n>200&&bad=="","Ruins: "+n+" props stand clear of the fighters"+bad);
   // what shows of each head keeps off the battle screen's own boxes, 16:9 to a wide phone
   bool clear=true; string where=""; double tp=19*Math.PI/180; var spots=RuinsStage.HeadSpots; foreach(float W in new[]{1920f,2160f,2400f,2510f}) foreach(var h in spots){ double[] X=new double[4], Y=new double[4]; for(int i=0;i<4;i++){ double sd=h[0]+(i%2==0?-h[3]:h[3]), y=h[1]+(i<2?0:h[4])-1.4, d=h[2]-0.0866, up=y*Math.Cos(tp)+d*Math.Sin(tp), z=19.5+d*Math.Cos(tp)-y*Math.Sin(tp), f=540/Math.Tan(15*Math.PI/180)/z; X[i]=W/2+sd*f; Y[i]=540-up*f; }
-    double x0=Math.Min(X[0],X[2]), x1=Math.Max(X[1],X[3]), y0=Math.Min(Y[2],Y[3]), y1=Math.Max(Y[0],Y[1]); Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,527,97)||over(W/2-201,0,W/2+201,238)||over(W/2+217,108,W,248)||y0<0||y1>480) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
+    double x0=Math.Min(X[0],X[2]), x1=Math.Max(X[1],X[3]), y0=Math.Min(Y[2],Y[3]), y1=Math.Max(Y[0],Y[1]); Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,438,120)||over(W-612,0,W,120)||over(W/2-201,0,W/2+201,238)||over(W/2+217,125,W,253)||y0<0||y1>480) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
   Check(spots.Count==3&&clear,"Ruins: the three heads keep clear of the buttons, the turn order and the boss bar, at 1920 x 1080:"+where);
+}
+{ // the side menu (27 Dec: the only menu): every tile a thumb's size, and all of them on a 1080 screen
+  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+GameRoot.GearH+(GameRoot.Tiles+2)*GameRoot.TileGap;
+  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.GearH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" and the gear take "+tall+" of 1080");
 }
 { // the cities, the canal gardens, the flooded storerooms; and no fight left without its place (27 Dec)
   Func<string,int,StageChoice> C=(id,ch)=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=ch});
   // the fights that are meant to be in the temple courtyard; any other that lands there fell back by accident
-  var yard=new HashSet<string>("1-7 1-8 1-9 6-17 3-7 5-16 10-7 10-8 10-9 10-10 10-11 10-12 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
+  var yard=new HashSet<string>("1-7 1-8 6-17 3-5 5-16 10-7 10-8 10-9 10-10 10-11 10-12 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
   for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; seen++; var c=C(CAMPN[i],ch-1); if(c.kind==StageKind.City) streets++; if(c.kind==StageKind.Gardens) plots++;
     if(!BattleStagePlaces.Built(c.kind)) unbuilt+=" "+CAMPN[i]; if(BattleStagePlaces.Shown(c).kind==StageKind.Courtyard){ if(!yard.Contains(CAMPN[i])||!BattleStagePlaces.Named(CAMPN[i])) stray+=" "+CAMPN[i]; else met.Add(CAMPN[i]); } }
   foreach(var y in yard) if(!met.Contains(y)) gone+=" "+y;
-  Check(seen==147&&stray==""&&unbuilt==""&&gone=="","Stages: all "+seen+" campaign fights have a built place of their own, the courtyard only where it is meant"+(stray!=""?"; courtyard by accident:"+stray:"")+(unbuilt!=""?"; not built:"+unbuilt:"")+(gone!=""?"; no longer in the courtyard:"+gone:""));
+  Check(seen==132&&stray==""&&unbuilt==""&&gone=="","Stages: all "+seen+" campaign fights have a built place of their own, the courtyard only where it is meant"+(stray!=""?"; courtyard by accident:"+stray:"")+(unbuilt!=""?"; not built:"+unbuilt:"")+(gone!=""?"; no longer in the courtyard:"+gone:""));
   bool all=true; foreach(StageKind k in Enum.GetValues(typeof(StageKind))) if(!BattleStagePlaces.Built(k)) all=false; Check(all&&(int)StageKind.City==6&&(int)StageKind.Gardens==16,"Stages: every place in the list is built, and older places keep their numbers");
-  Check(streets==13&&plots==4&&C("1-1",0).dress==StageDress.Upset&&C("3-9",2).dress==StageDress.Drums&&C("6-16",5).dress==(StageDress.Harbour|StageDress.Held)&&C("11-21",10).dress==(StageDress.Held|StageDress.Upset)&&C("11-21",10).mood==StageMood.War&&C("1-13",0).dress==StageDress.None&&C("6-8",5).dress==StageDress.Flooded&&C("6-9",5).kind==StageKind.Storeroom&&C("6-9",5).dress==StageDress.Flooded&&C("4-13",3).dress==StageDress.None,"City: 13 fights in the streets and 4 in the gardens, dressed for who holds them; only 6-8 and 6-9 are flooded");
+  Check(streets==8&&plots==4&&C("1-1",0).dress==StageDress.Upset&&C("6-16",5).dress==(StageDress.Harbour|StageDress.Held)&&C("11-21",10).dress==(StageDress.Held|StageDress.Upset)&&C("11-21",10).mood==StageMood.War&&C("1-9",0).dress==StageDress.None&&C("6-8",5).dress==StageDress.Flooded&&C("6-9",5).kind==StageKind.Storeroom&&C("6-9",5).dress==StageDress.Flooded&&C("4-13",3).dress==StageDress.None,"City: 9 fights in the streets and 4 in the gardens, dressed for who holds them; only 6-8 and 6-9 are flooded");
   Check(BattleStagePlaces.For(BattleStagePlaces.Mode.Event,new StageData{id="dawnfeather-b02",chapter=9,battlePlace=EVPLACE["b02"]}).dress==StageDress.Festival,"City: the festival's market is dressed for it");
   string bad=""; int n=0; foreach(var k in new[]{StageKind.City,StageKind.Gardens}) foreach(var d in new[]{StageDress.None,StageDress.Festival,StageDress.Drums,StageDress.Harbour|StageDress.Held,StageDress.Held|StageDress.Upset}) for(int f=0;f<2;f++) for(int dt=0;dt<3;dt++) foreach(var pr in CityStage.Props(k,d,f==1,dt)){ n++; if(!StagePlace.Fits(pr)) bad+=" "+k+":"+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
   Check(n>1000&&bad=="","City: "+n+" props stand clear of the fighters"+bad);
@@ -1578,12 +1709,17 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(n>200&&bad=="","Weighing: "+n+" props stand clear of the fighters"+bad);
   // the feather's pan and the empty one are never under the turn order, the boss bar or the buttons
   bool clear=true; string where=""; double tp=19*Math.PI/180; foreach(float W in new[]{1920f,2160f,2400f,2510f}) foreach(var h in TruthsStage.Pans){ double x0=9e9,x1=-9e9,y0=9e9,y1=-9e9; for(int i=0;i<4;i++){ double sd=h[0]+(i%2==0?-h[3]:h[3]), y=h[1]+(i<2?0:h[4])-1.4, d=h[2]-0.0866, up=y*Math.Cos(tp)+d*Math.Sin(tp), z=19.5+d*Math.Cos(tp)-y*Math.Sin(tp), f=540/Math.Tan(15*Math.PI/180)/z; x0=Math.Min(x0,W/2+sd*f); x1=Math.Max(x1,W/2+sd*f); y0=Math.Min(y0,540-up*f); y1=Math.Max(y1,540-up*f); }
-    Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,527,97)||over(W/2-201,0,W/2+201,238)||over(W/2+217,108,W,248)||y1>400) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
+    Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,438,120)||over(W-612,0,W,120)||over(W/2-201,0,W/2+201,238)||over(W/2+217,125,W,253)||y1>400) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
   Check(clear,"Two Truths: both pans keep clear of the battle screen's boxes, at 1920 x 1080:"+where);
 }
 { // the Sunwheel stays in full view in a duel: no part of the battle screen lies over it, from 16:9 to a wide phone (seen covered in Unity, 27 Dec)
   var w=HallStage.WheelSpot; bool clear=true; string where=""; double t19=19*Math.PI/180; foreach(float W in new[]{1920f,2160f,2400f,2510f}){ double x0=9e9,x1=-9e9,y0=9e9,y1=-9e9; bool corner=false; for(int i=0;i<360;i++){ double an=i*Math.PI/180, sd=w[0]+0.05+w[3]*Math.Sin(an), y=w[1]-1.4+w[3]*Math.Cos(an), d=w[2]-0.0866, up=y*Math.Cos(t19)+d*Math.Sin(t19), z=19.5+d*Math.Cos(t19)-y*Math.Sin(t19), k=540/Math.Tan(15*Math.PI/180)/z, px=W/2+sd*k, py=540-up*k; x0=Math.Min(x0,px); x1=Math.Max(x1,px); y0=Math.Min(y0,py); y1=Math.Max(y1,py); if(px<527&&py<97) corner=true; }
     where+=" "+W+":"+(100*x0/W).ToString("0")+"-"+(100*x1/W).ToString("0")+"%"; if(corner||y0<0||x1>W/2-201||y1>395) clear=false; }   // buttons 527 x 97 at the left, the turn order 402 wide in the middle, a lone hero's head from 395 down
   Check(clear,"Sunwheel: whole and uncovered in a duel, across the screen at"+where);
+}
+{ // Settings > Display > Mobile layout: the phone's screen sits whole and centred in any window (Kyle, 27 Dec)
+  bool ok=true; string at=""; foreach(var z in new[]{new Vector2(1920,1080),new Vector2(2560,1440),new Vector2(3440,1440),new Vector2(1280,800)}){ var r=ScreenFit.PhoneIn(z.x,z.y); at+=" "+z.x+"x"+z.y+":"+r.width.ToString("0")+"x"+r.height.ToString("0");
+    if(r.x<-0.5f||r.y<-0.5f||r.x*2+r.width>z.x+0.5f||r.y*2+r.height>z.y+0.5f||Mathf.Abs(r.width/r.height-20f/9f)>0.01f||(r.width<z.x-1&&r.height<z.y-1)) ok=false; }
+  Check(ok,"Mobile layout on a computer: a 20:9 screen fits"+at);
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

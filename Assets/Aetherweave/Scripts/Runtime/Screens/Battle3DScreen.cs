@@ -915,7 +915,7 @@ namespace Aetherweave
             actionsRow = UI.Node("Actions", root);
             UI.Place(actionsRow, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-34, 14), new Vector2(700, 250));
             UI.HLayout(actionsRow, 30, 0, TextAnchor.LowerRight);
-            string[] names = { "Attack", "Skill", "Ultimate", "Defend" };
+            string[] names = { "Attack", "Skill", "Ultimate", "Guard" };
             float[] sizes = { 112, 112, 150, 100 };
             Color[] colors = { new Color32(200, 168, 255, 255), UI.Gold, new Color32(255, 208, 96, 255), new Color32(150, 205, 255, 255) };
             for (int i = 0; i < 4; i++)
@@ -1004,7 +1004,7 @@ namespace Aetherweave
                 actionBtns[i].interactable = ok;
                 var img = actionBtns[i].GetComponent<Image>();
                 img.color = ok ? Color.white : new Color(0.45f, 0.45f, 0.45f, 1f);
-                string label = i == 0 ? "Attack" : i == 1 ? (u.sealLeft > 0 ? "Sealed (" + u.sealLeft + ")" : u.cooldown > 0 ? "Skill (" + u.cooldown + ")" : "Skill") : i == 2 ? (u.ultSealed > 0 ? "Sealed (" + u.ultSealed + ")" : ok ? "Ultimate!" : "Ultimate") : "Defend";
+                string label = i == 0 ? "Attack" : i == 1 ? (u.sealLeft > 0 ? "Sealed (" + u.sealLeft + ")" : u.cooldown > 0 ? "Skill (" + u.cooldown + ")" : "Skill") : i == 2 ? (u.ultSealed > 0 ? "Sealed (" + u.ultSealed + ")" : ok ? "Ultimate!" : "Ultimate") : "Guard";
                 actionLabels[i].text = label;
             }
         }
@@ -1219,7 +1219,7 @@ namespace Aetherweave
                         if (tv == null) break;
                         Ward(tv, new Color(0.75f, 0.88f, 1f, 1f));
                         ChibiAct(tv, "guard");
-                        Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
+                        Popup(tv, "Guard  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.3f);
                         break;
                     case BattleEventType.Taunt:

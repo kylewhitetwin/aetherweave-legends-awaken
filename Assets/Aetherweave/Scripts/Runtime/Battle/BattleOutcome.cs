@@ -33,7 +33,7 @@ namespace Aetherweave
         public string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
         /// <summary>The label on the battle's small tablet: an event fight goes by its own name, without the event's.</summary>
         public string ShortLabel { get { return IsEvent ? mission.displayName : StageLabel; } }
-        public AudioClip MusicClip { get { return IsTrial ? Game.DB.bossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
+        public AudioClip MusicClip { get { return IsTrial ? Game.DB.BossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
 
         /// <summary>The fighters: a trial's guests, the Depths' run, or your team.</summary>
         public List<HeroEntry> Team()
@@ -108,6 +108,7 @@ namespace Aetherweave
                 var levelled = new List<string>();
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
+                var joined = first ? MissionHeroes.Grant(stage) : new List<MissionHeroes.Joined>();
                 Game.Commit();
                 if (!quiet) AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
@@ -117,8 +118,16 @@ namespace Aetherweave
                     GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
                     while (!done && GameRoot.I.Story.IsOpen) yield return null;
                 }
+                // who joined, one at a time, after the story and before the results
+                if (joined.Exists(j => j.dupLabel == null))
+                {
+                    bool shown = false;
+                    MissionHeroes.Show(stage, joined, () => shown = true);
+                    while (!shown) yield return null;
+                }
                 // the results layer: banner, party EXP, rewards, then Home / Retry / Next
                 var rewards = new List<ResultsUI.Reward>();
+                foreach (var j in joined) rewards.Add(ResultsUI.Reward.Of(j));
                 if (gems > 0)
                 {
                     rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));

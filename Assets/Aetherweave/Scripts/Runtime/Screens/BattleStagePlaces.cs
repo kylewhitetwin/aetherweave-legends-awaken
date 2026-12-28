@@ -17,42 +17,41 @@ namespace Aetherweave
         /// <summary>Each line: place, hour, air, then the fights.</summary>
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
-            "Courtyard Day Clear 1-7 1-8 1-9 6-17",
-            "Courtyard Night Clear 3-7 5-16",
+            "Courtyard Day Clear 1-7 1-8 6-17",
+            "Courtyard Night Clear 3-5 5-16",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
             "Courtyard Dusk War 11-23",
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
-            "Jungle Day Clear 2-4 2-5 5-6 5-7 7-2 7-3 8-3 9-11",
-            "Jungle Dawn Mist 2-6 9-2",
+            "Jungle Day Clear 2-3 5-6 5-7 7-2 7-3 8-3 9-11",
+            "Jungle Dawn Mist 9-2",
             "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-9 2-10 5-4 7-14 8-4 9-3",
-            "Jungle Dusk Smoke 2-11 2-12 9-6 9-7",
+            "Jungle Dusk Clear 2-5 5-4 7-14 8-4 9-3",
+            "Jungle Dusk Smoke 2-6 2-7 9-6 9-7",
 
-            "Fields Day Clear 2-7 4-1 4-5",
-            "Fields Dusk Clear 2-8 3-12",
-            "Fields Night Clear 3-13",
+            "Fields Day Clear 4-1 4-5",
+            "Fields Dusk Clear 2-4",
+            "Fields Night Clear 3-9",
             "Fields Dawn Clear 4-20",
 
             // the water's edge: on a stone causeway or dock with water on both sides...
-            "Causeway Dawn Clear 3-10 3-14 6-15 11-2",
+            "Causeway Dawn Clear 3-7 6-15 11-2",
             "Causeway Day Clear 5-8 11-8 11-9 11-14 11-16",
             "Causeway Dusk Clear 11-11 11-12",
             "Causeway Night War 11-6",
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
             "Shore Dawn Mist 2-2",
-            "Shore Dawn Clear 2-3 3-11 6-14",
+            "Shore Dawn Clear 3-8 6-14",
             "Shore Day Clear 4-2 5-3 5-5 6-2 6-3 6-4 6-5 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
             "Shore Dusk Clear 7-15 9-5",
             "Shore Night Clear 6-7 6-12 6-13 10-2 11-5 11-19",
 
             // the mountains: a stone road over a drop, terraced slopes across it...
-            "Mountains Dawn Mist 2-15",
             "Mountains Dawn Clear 8-5 11-17",
             "Mountains Day Clear 8-9 8-12",
-            "Mountains Dusk Clear 2-16 4-3 8-11 10-15",
+            "Mountains Dusk Clear 2-10 4-3 8-11 10-15",
             "Mountains Night Clear 8-7",
             // ...a rope bridge over a gorge, fought on the bridge itself...
             "RopeBridge Dawn Clear 4-21 8-16 8-18",
@@ -63,7 +62,7 @@ namespace Aetherweave
             "HighPass Dusk Clear 10-14",
 
             // indoors and underground: a stone hall or passage...
-            "Halls Night Clear 3-5 3-6 4-7 7-9 7-11",
+            "Halls Night Clear 3-4 4-7 7-9 7-11",
             "Halls Dusk Clear 6-11 8-13",
             "Halls Day Clear 7-12",                       // open to the sky through a shaft
             // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
@@ -71,7 +70,7 @@ namespace Aetherweave
             "Storeroom Night Clear+Flooded 6-8 6-9",      // under Chalchapan's palace, half under water
             "Storeroom Dusk Clear 4-9",
             "Tomb Night Clear 5-13 5-14 5-15",
-            "Throne Night Clear 3-8",
+            "Throne Night Clear 3-6",
             "Throne Dusk Clear 4-16 8-14",
             "Roots Night Clear 4-10 4-11 4-12 4-18",
             // the wheel chamber, where Act 1 ends (11-27 has no fight yet)
@@ -79,10 +78,8 @@ namespace Aetherweave
 
             // the cities: a market street along a canal. After the air, "+" and what else shows (StageDress)
             "City Day Clear+Upset 1-1",
-            "City Day Clear 1-13",
-            "City Dawn Clear 1-10 1-11 1-12",
-            "City Dusk Clear 1-14 1-15",
-            "City Night Clear+Drums 3-9",                 // Tetzcatlan, drums beating
+            "City Day Clear 1-9",
+            "City Dusk Clear 1-10",
             "City Day Clear+Harbour+Held 6-16",           // Chalchapan, the steel soldiers falling back
             "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
             "City Dusk War+Held+Upset 11-20 11-21 11-22",

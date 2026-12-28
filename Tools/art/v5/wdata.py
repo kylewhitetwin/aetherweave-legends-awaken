@@ -6,7 +6,7 @@ SIG={
 'tezca':("Sunfang Obsidian Claws","claws","Claws","Built for Tezca's relentless openers: speed and skill power keep his claws first and hardest."),
 'hildergrant':("Ember-Gilt Fortune Deck","cards","Cards","Best for Hildergrant: crit chance and crit damage turn every card he draws into a jackpot."),
 'bartholomew':("Briarward Oath & Blade","swordshield","Shield","Best for Bartholomew: extra HP and damage reduction let the Briar warrior hold the line all fight."),
-'elden':("Codex of Marrowroot","tome","Tome","Best for Elden: stronger healing and a sturdier frame keep the whole team standing."),
+'elden':("Marrowroot Glyph Slab","tome","Tome","Best for Elden: stronger healing and a sturdier frame keep the whole team standing."),
 'durgan':("Ironhide Mountaincleaver","greatsword","Greatsword","Best for Durgan: heavy crits make his slow, brutal swings end fights."),
 'caelum':("Virell Starsplitter","blade","Blade","Best for Caelum: sharper crits for an arcane duelist who strikes at weak points."),
 'aurelian':("Tidecrown Rapier","rapier","Blade","Best for Aurelian: starting energy and ultimate power get his tidal ultimate out early and often."),
@@ -42,10 +42,10 @@ for hid,(name,shape,typ,best) in SIG.items():
               'desc':"%s's signature %s."%(h['name'].split(' ')[0],h['weapon'].lower())})
 # general weapons anyone can use
 GEN=[
- ('g_oakheart',"Oakheart Aegis",4,'Shield','shield','verdant','Tank',[('HPPct',0.12),('DEFPct',0.12)],"Guardian weapon: more HP and DEF to hold the line."),
- ('g_hidebuckler',"Hide Buckler",3,'Shield','shield','none','Tank',[('HPPct',0.10)],"Guardian weapon: extra HP."),
- ('g_runehammer',"Runebound Maul",4,'Hammer','hammer','arcane','DPS',[('ATKPct',0.12),('CritDamage',0.15)],"Striker weapon: heavier hits."),
- ('g_ironfang',"Ironfang Greatblade",3,'Greatsword','greatsword','none','DPS',[('ATKPct',0.08)],"Striker weapon: a plain heavy blade."),
+ ('g_oakheart',"Ceiba-Heart Shield",4,'Shield','shield','verdant','Tank',[('HPPct',0.12),('DEFPct',0.12)],"Guardian weapon: more HP and DEF to hold the line."),
+ ('g_hidebuckler',"Hide Shield",3,'Shield','shield','none','Tank',[('HPPct',0.10)],"Guardian weapon: extra HP."),
+ ('g_runehammer',"Glyphbound Maul",4,'Hammer','hammer','arcane','DPS',[('ATKPct',0.12),('CritDamage',0.15)],"Striker weapon: heavier hits."),
+ ('g_ironfang',"Obsidian-Fang Greatblade",3,'Greatsword','greatsword','none','DPS',[('ATKPct',0.08)],"Striker weapon: a plain heavy blade."),
  ('g_nightshade',"Nightshade Fangs",4,'Dagger','daggers','arcane','Afflictor',[('StatusChance',0.12),('SkillPower',0.10)],"Afflictor weapon: more poison and longer paralysis."),
  ('g_flintknives',"Flint Knives",3,'Dagger','knives','none','Afflictor',[('StatusChance',0.08)],"Afflictor weapon: a little more poison."),
  ('g_galebow',"Galewind Bow",4,'Bow','bow','verdant','Controller',[('SPD',6),('SkillPower',0.10)],"Controller weapon: act first and slow harder."),
@@ -54,10 +54,10 @@ GEN=[
  ('g_bonecharm',"Bone Rattle",3,'Staff','totem','arcane','Support',[('StartEnergy',8)],"Support weapon: an energy head start."),
  ('g_moonwell',"Moonwell Staff",4,'Staff','staff','tide','Healer',[('Healing',0.18),('HPPct',0.08)],"Healer weapon: stronger heals."),
  ('g_reedstaff',"Reed Staff",3,'Staff','staff','verdant','Healer',[('Healing',0.12)],"Healer weapon: a small boost to heals."),
- ('g_wolfsteel',"Wolfsteel Saber",4,'Blade','blade','none','Vanguard',[('CritRate',0.08),('SPD',4)],"Duelist weapon: sharper crits and quicker feet."),
- ('g_ashspear',"Ash Rapier",3,'Blade','rapier','ember','Vanguard',[('CritRate',0.06)],"Duelist weapon: a little crit."),
- ('g_trickster',"Trickster's Deck",4,'Cards','cards','solar','Specialist',[('ATKPct',0.06),('CritRate',0.05),('Healing',0.08)],"Specialist weapon: a bit of everything. Specialists can also use any class weapon."),
- ('g_hatchet',"Tinker's Hatchet",3,'Axe','halberd','none','Specialist',[('ATKPct',0.05),('HPPct',0.05)],"Specialist weapon: balanced. Specialists can also use any class weapon."),
+ ('g_wolfsteel',"Wolf-Tooth Blade",4,'Blade','blade','none','Vanguard',[('CritRate',0.08),('SPD',4)],"Duelist weapon: sharper crits and quicker feet."),
+ ('g_ashspear',"Ashwood Tooth-Blade",3,'Blade','rapier','ember','Vanguard',[('CritRate',0.06)],"Duelist weapon: a little crit."),
+ ('g_trickster',"Trickster's Patolli Beans",4,'Cards','cards','solar','Specialist',[('ATKPct',0.06),('CritRate',0.05),('Healing',0.08)],"Specialist weapon: a bit of everything. Specialists can also use any class weapon."),
+ ('g_hatchet',"Copper Hatchet",3,'Axe','halberd','none','Specialist',[('ATKPct',0.05),('HPPct',0.05)],"Specialist weapon: balanced. Specialists can also use any class weapon."),
 ]
 for gid,name,r,typ,shape,el,cls,m,best in GEN:
     W.append({'id':gid,'name':name,'rarity':r,'type':typ,'shape':shape,'el':el,'atk':ATK[r],'mods':[{'kind':k,'value':v} for k,v in m],

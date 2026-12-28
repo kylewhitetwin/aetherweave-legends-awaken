@@ -190,7 +190,7 @@ namespace Aetherweave
             { "elden", new Entry { passive = "Second Reading", text = new[] {
                 "Verdant Annotation also removes one debuff from each ally.",
                 "The most hurt ally gets 50% more from his heals.",
-                "Codex of Renewal also heals 8% max HP at the start of each ally's next 2 turns." } } },
+                "Glyphs of Renewal also heals 8% max HP at the start of each ally's next 2 turns." } } },
             { "durgan", new Entry { passive = "Worse the Odds", text = new[] {
                 "Ironhide Cleave hits 30% harder while Durgan is below half HP.",
                 "+5% ATK each time he's hit, up to +30%.",

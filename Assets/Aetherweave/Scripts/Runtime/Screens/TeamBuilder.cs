@@ -125,6 +125,8 @@ namespace Aetherweave
         public Action<TeamDrag, int> onDrop; // dropped: the slot, or -1 (off the bar)
         public Action onHoldRelease;
         public float hold = 0.25f;
+        public RectTransform lift;          // only this part lifts and follows the finger (null: the whole card)
+        public float liftScale = 1.12f;
 
         ScrollRect sr;
         bool down, picked, dragging, scrolling;
@@ -150,15 +152,16 @@ namespace Aetherweave
             Haptics.Tick();
             if (layer == null) return;
             // the lifted copy: this card, a little bigger, following the finger
-            var copy = Instantiate(gameObject, layer, false);
+            var what = lift != null ? lift : (RectTransform)transform;
+            var copy = Instantiate(what.gameObject, layer, false);
             foreach (var d in copy.GetComponentsInChildren<TeamDrag>(true)) Destroy(d);
             foreach (var b in copy.GetComponentsInChildren<Button>(true)) Destroy(b);
             foreach (var g in copy.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
             var le = copy.GetComponent<LayoutElement>(); if (le == null) le = copy.AddComponent<LayoutElement>(); le.ignoreLayout = true;
             ghost = copy.GetComponent<RectTransform>();
             ghost.anchorMin = ghost.anchorMax = new Vector2(0.5f, 0.5f); ghost.pivot = new Vector2(0.5f, 0.5f);
-            ghost.sizeDelta = ((RectTransform)transform).rect.size;
-            ghost.localScale = Vector3.one * 1.12f;
+            ghost.sizeDelta = what.rect.size;
+            ghost.localScale = Vector3.one * liftScale;
             var cg = copy.AddComponent<CanvasGroup>(); cg.alpha = 0.92f; cg.blocksRaycasts = false;
             ghost.SetAsLastSibling();
             Follow(at);

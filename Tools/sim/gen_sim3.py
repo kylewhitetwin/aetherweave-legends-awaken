@@ -19,7 +19,7 @@ for t in d['towers']:
     o.append(f'var {t["id"]}=new List<StageData>(); var {t["id"]}E=new List<string>();')
     for f in t['floors']:
         w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in f['waves'])
-        o.append(f'{{var x=new StageData(); x.level={f["level"]}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
+        o.append(f'{{var x=new StageData(); x.level={f["level"]}; x.enemyPower={f.get("power",1)}f; x.enemyAttack={f.get("attack",1)}f; x.isBoss={str(len(t["floors"])>0 and (t["floors"].index(f)+1)%5==0).lower()}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
 o.append('var trials=new List<StageData>(); var trialN=new List<string>();')
 # every event's fights; the first event's go by their mission id (b01), the others' by event and id (weighing:b01)
 EVM=[(m['id'] if i==0 else e['id']+':'+m['id'],m) for i,e in enumerate(d['events']) for m in e['missions']]
@@ -34,7 +34,7 @@ def rules(st):
     for k in ('soloHero','requiredHero','excludeTeamOf'):
         if st.get(k): r+=f'x.{k}="{st[k]}"; '
     if st.get('winAt'): r+=f'x.winAt={st["winAt"]}f; '
-    return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))
+    return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))+''.join(f'x.joins.Add("{h}"); ' for h in st.get('joins',[]))
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
 for name,st in [(s['id'],s) for s in d['stages']]+[(n,m) for n,m in EVM if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
@@ -42,10 +42,10 @@ for name,st in [(s['id'],s) for s in d['stages']]+[(n,m) for n,m in EVM if m.get
 o.append('var GOALS=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(n,m['goal']) for n,m in EVM if m.get('goal'))+'};')
 o.append('var EVPLACE=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(n,m['place']) for n,m in EVM if m.get('place'))+'};')
 dg=d['dungeon']
-o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
+o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>(); var dpa=new List<float[]>();')
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')
 for f in dg['floors']:
-    o.append(f'dfl.Add(new[]{{{f["level"]},{f["tierMin"]},{f["tierMax"]},{f["waves"]},{f["enemies"]}}}); dboss.Add({("EN[\""+f["boss"]+"\"]") if f.get("boss") else "null"});')
+    o.append(f'dfl.Add(new[]{{{f["level"]},{f["tierMin"]},{f["tierMax"]},{f["waves"]},{f["enemies"]}}}); dboss.Add({("EN[\""+f["boss"]+"\"]") if f.get("boss") else "null"}); dpa.Add(new[]{{{f.get("power",1)}f,{f.get("attack",1)}f}});')
 # the scorecard (score_body.cs): the player's path by chapter, the campaign's duels, and the fights where a hero must be in the team
 if 'PATH[' in open(BODY).read():
     pj=json.load(open('Tools/sim/path.json'))['chapters']

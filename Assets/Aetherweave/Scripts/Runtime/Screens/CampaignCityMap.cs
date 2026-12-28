@@ -63,19 +63,14 @@ namespace Aetherweave
             { "1-5",  new Vector2(-168f, -27f) },    // the herb plots
             { "1-6",  new Vector2(-157f, -38f) },    // Lanu's patch, at the plots' end
             { "1-7",  new Vector2(-44f, -56f) },     // the schoolroom off the temple plaza
-            { "1-8",  new Vector2(-58f, -68f) },     // the schoolyard
-            { "1-9",  new Vector2(-76f, -50f) },     // the lane
-            { "1-10", new Vector2(26f, -29f) },      // the market gate
-            { "1-11", new Vector2(-190f, -16f) },    // the road in: the causeway
-            { "1-12", new Vector2(-240f, 24f) },     // Breno's trail on the west shore
-            { "1-13", new Vector2(49f, -24f) },      // Garrick's forge, at the market's edge
-            { "1-14", new Vector2(84f, -84f) },      // the rough quarter
-            { "1-15", new Vector2(96f, -138f) },     // the quarry gate
-            { "1-16", new Vector2(0f, 28f) },        // outside the council doors
+            { "1-8",  new Vector2(-76f, -50f) },     // the lane
+            { "1-9", new Vector2(49f, -24f) },      // Garrick's forge, at the market's edge
+            { "1-10", new Vector2(96f, -138f) },     // the quarry gate
+            { "1-11", new Vector2(0f, 28f) },        // outside the council doors
             { "2-1",  new Vector2(128f, -10f) },     // Chapter II sets out from the East Gate's water stairs
-            { "3-15", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
-            { "3-16", new Vector2(-14f, 74f) },      // the envoy named before the council
-            { "3-17", new Vector2(138f, 4f) },       // setting out again from the East Gate
+            { "3-10", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
+            { "3-11", new Vector2(-14f, 74f) },      // the envoy named before the council
+            { "3-12", new Vector2(138f, 4f) },       // setting out again from the East Gate
             { "4-22", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
             { "5-1",  new Vector2(-60f, 84f) },      // Elden's desk in the palace archive
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing

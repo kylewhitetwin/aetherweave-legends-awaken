@@ -9,7 +9,7 @@ namespace Aetherweave
     /// <summary>
     /// Campaign menu 3D beta (owner, 21 Dec 2026): the war room. A candle-lit table; a parchment map unrolls across it
     /// as the camera rises above, and the land lifts out of the paper. Later steps put the stages on carved hexes and
-    /// Tezca's jade game piece on the board. The old Campaign screen stays as it is; this is reached from its top.
+    /// Tezca's jade game piece on the board. The Story screen since 27 Dec (owner); the old Campaign screen is its "Mission list" button.
     /// Owner's choices: one big map for all five chapters round Tonatitlan; a carved jade Tezca; unreached land
     /// inks itself in; the full unroll the first time each session, then a quick one.
     /// Step 1 (this file and CampaignMapArt): the room, the table, the unroll, the inked map, the camera.
@@ -58,7 +58,9 @@ namespace Aetherweave
             BuildBadges();
             BuildLoreButton();
             // the full unroll the first time this session (tap Skip to cut it short), then a quick one
-            unrollLen = unrolledThisSession ? 0.55f : 2.8f;
+            CampaignScreen.FromList = false;
+            bool newPlayer = Tutorial.Active && Game.Save.cleared.Count == 0;   // the quick one too for a new player's first look (owner, 27 Dec)
+            unrollLen = unrolledThisSession || newPlayer ? 0.55f : 2.8f;
             unrolledThisSession = true;
             unrollTime = 0f; unrolling = true;
             ApplyUnroll(0f); landWave = contactR; ApplyLand(landWave);
@@ -128,14 +130,30 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = city != null ? UI.Button(root, "‹ World map", () => LeaveCity(false), BtnStyle.Dark, 26) : UI.Button(root, "‹ Story", LeaveToCampaign, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(city != null ? 260 : 230, 70));
-            var title = UI.Text(root, city != null ? city.name : "War Room  ·  3D beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(700, 60));
+            var back = UI.Button(root, "‹ Home", Leave, BtnStyle.Dark, 30);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 100));
+            TutorialCoach.Mark("map_home", back);
+            if (city != null)
+            {
+                var world = UI.Button(root, "World map", () => LeaveCity(false), BtnStyle.Dark, 28);
+                UI.Place(world.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(260, 100));
+            }
+            // the mission list and the events, always in reach (owner, 27 Dec)
+            var missions = UI.Button(root, "Mission list", CampaignScreen.OpenList, BtnStyle.Dark, 30);
+            UI.Place(missions.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(290, 100));
+            var ev = UI.Button(root, "Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Banner, 30);
+            UI.Place(ev.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-328, -20), new Vector2(230, 100));
+            var evText = ev.GetComponentInChildren<UnityEngine.UI.Text>(true);
+            if (evText != null) evText.color = UI.Parchment;   // light on the red banner
+            Unlocks.Badge(ev, Feature.Events);
+            var title = UI.Text(root, city != null ? city.name : "World map", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(560, 60));
             UI.Shadow(title, 2);
             skipBtn = UI.Button(root, "Skip ›", () => { unrollTime = unrollLen; }, BtnStyle.Dark, 26);
-            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(170, 70));
+            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 136), new Vector2(200, 100));
             // for testing the opening: roll it up and do it again
+            if (TestMode.On)
+            {
             var again = UI.Button(root, "Unroll again", () =>
             {
                 unrollLen = 2.8f; unrollTime = 0f; unrolling = true; ApplyUnroll(0f);
@@ -144,7 +162,8 @@ namespace Aetherweave
                 landWave = contactR; ApplyLand(landWave);
                 skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
             }, BtnStyle.Dark, 22);
-            UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 60));
+            UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 100));
+            }
             if (TestMode.On && city == null)
             {
                 // testing only: forget the furthest chapter reached, so it inks itself in again
@@ -155,10 +174,10 @@ namespace Aetherweave
                     PlayerPrefs.SetInt(SeenKey, open & ~(1 << top)); PlayerPrefs.Save();
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
-                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 60));
+                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 100));
                 // testing only: Tezca travels the next leg between chapters (walk, harbour, boat), one leg per tap
                 var trip = UI.Button(root, "Test: journey", () => TestJourney(), BtnStyle.Dark, 22);
-                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 60));
+                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 100));
                 // testing only: put the hidden finds back on the map (their rewards can be found again)
                 var refind = UI.Button(root, "Test: finds", () =>
                 {
@@ -166,10 +185,10 @@ namespace Aetherweave
                     Game.Commit();
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
-                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 60));
+                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 100));
                 // testing only: the whole Act 1 map with stand-in stones for Chapters II to X (nothing is saved)
                 var prevw = UI.Button(root, previewAll ? "Preview: off" : "Test: preview", TogglePreview, BtnStyle.Dark, 22);
-                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 60));
+                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 100));
             }
         }
 

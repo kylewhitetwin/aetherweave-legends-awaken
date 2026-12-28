@@ -212,7 +212,7 @@ namespace Aetherweave.EditorTools
             foreach (var s in problems) EditorGUILayout.LabelField("•  " + s, LabUtil.Wrap);
 
             LabUtil.Header("Rewards and stamina");
-            var r = EventPlan.Add(x); string cur = x.currencyName + "s";
+            var r = EventPlan.Add(x); string cur = x.CurrencyNames + "";
             Line("Clearing everything once", r.clearStamina + " stamina, " + r.clearCurrency.ToString("N0") + " " + cur + ", " + r.clearTickets + " tickets" + (r.clearGems > 0 ? ", " + r.clearGems + " gems" : ""));
             if (r.goalCurrency > 0) Line("All the goals, once", r.goalCurrency.ToString("N0") + " " + cur);
             Line("Everything limited in the store", r.storeCost.ToString("N0") + " " + cur);

@@ -385,7 +385,7 @@ namespace Aetherweave.EditorTools
         void StoreGUI()
         {
             var arr = so.FindProperty("store");
-            EditorGUILayout.HelpBox("Prices are in " + ev.currencyName + "s. Lifetime Limit is the limit for the whole event (0 = no limit). Kind decides what the item gives; Gear uses the gear fields; Costume gives the costume named in Costume (hero id/costume id, e.g. kael/ronin-ashwalker) and shows its portrait when there is no icon.", MessageType.None);
+            EditorGUILayout.HelpBox("Prices are in " + ev.CurrencyNames + ". Lifetime Limit is the limit for the whole event (0 = no limit). Kind decides what the item gives; Gear uses the gear fields; Costume gives the costume named in Costume (hero id/costume id, e.g. kael/ronin-ashwalker) and shows its portrait when there is no icon.", MessageType.None);
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.BeginVertical(GUILayout.Width(300));
             listScroll = EditorGUILayout.BeginScrollView(listScroll);
@@ -450,6 +450,20 @@ namespace Aetherweave.EditorTools
                 EditorGUILayout.EndScrollView();
                 return;
             }
+            if (ev.miniGame == MiniGameKind.OneCut)
+            {
+                EditorGUILayout.HelpBox("One Cut, full screen: tap to cut each bat just before it reaches Lin. One life. Three levels (OneCutGame.Levels); lasting until first light opens the next one. A prize with Level 1 to 3 is given once for winning it, or with Clean for enough perfect cuts as well. After winning Hard, players can keep cutting for the score.", MessageType.Info);
+                foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "miniGameRewards" }) EditorGUILayout.PropertyField(so.FindProperty(n), true);
+                EditorGUILayout.EndScrollView();
+                return;
+            }
+            if (ev.miniGame == MiniGameKind.FastWater)
+            {
+                EditorGUILayout.HelpBox("Fast Water, full screen: steer the canoe down the rapids and tap on the beat. Three levels (RapidsGame.Levels); reaching the lake opens the next one. A prize with Level 1 to 3 is given once for reaching the lake there, or with Clean for doing it with one bump or none. Missions with After Game wait until the lake is reached on any level, or three tries.", MessageType.Info);
+                foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "miniGameRewards" }) EditorGUILayout.PropertyField(so.FindProperty(n), true);
+                EditorGUILayout.EndScrollView();
+                return;
+            }
             EditorGUILayout.HelpBox("Feather Catch, full screen: feathers +1, long feathers +3, wasps -3, a caught Snatcher +5, the golden feather +10. Six in a row bring the drums (every 4th feather counts double), twelve bring Ehe. Reaching each score gives its reward once. A small event can have no mini-game: pick None.", MessageType.Info);
             foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "spawnRate", "fallSpeed", "thornChance", "rainbowChance", "miniGameRewards" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
@@ -485,7 +499,7 @@ namespace Aetherweave.EditorTools
         {
             EditorGUILayout.HelpBox("Play Mode helpers for this event. They change the save on this computer only.", MessageType.None);
             EditorGUI.BeginDisabledGroup(!Application.isPlaying || Game.Save == null);
-            if (GUILayout.Button("+1,000 " + ev.currencyName + "s", GUILayout.Height(28))) { EventSys.Save(ev).currency += 1000; Done(); }
+            if (GUILayout.Button("+1,000 " + ev.CurrencyNames + "", GUILayout.Height(28))) { EventSys.Save(ev).currency += 1000; Done(); }
             if (GUILayout.Button("Fill stamina", GUILayout.Height(28))) { Account.Add(Account.MaxStamina); Done(); }
             if (GUILayout.Button("Unlock every mission (mark all but the last cleared)", GUILayout.Height(28)))
             {

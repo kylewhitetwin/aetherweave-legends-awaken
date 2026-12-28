@@ -38,7 +38,20 @@ namespace Aetherweave
             if (!Open(e)) return false;
             int i = e.missions.IndexOf(m);
             if (i <= 0 || TestMode.On) return true;
-            return Cleared(e, e.missions[i - 1]);
+            return Cleared(e, e.missions[i - 1]) && (!m.afterGame || GameHeard(e));
+        }
+
+        /// <summary>Rounds of the event's game after which its next scene opens anyway.</summary>
+        public const int Tries = 3;
+
+        /// <summary>The event's game was finished once, or tried often enough.</summary>
+        public static bool GameHeard(EventData e) { var s = Save(e); return s.miniDone || s.miniPlays >= Tries; }
+
+        /// <summary>The scene that waits for the event's game and hasn't been seen yet, else null.</summary>
+        public static EventMission WaitingStory(EventData e)
+        {
+            foreach (var m in e.missions) if (m != null && m.afterGame && !Cleared(e, m)) return m;
+            return null;
         }
 
         public static int ClearedCount(EventData e)
@@ -54,7 +67,7 @@ namespace Aetherweave
         public static void Start(EventData e, EventMission m)
         {
             if (!Open(e)) { GameRoot.I.Toast(Opens(e)); return; }
-            if (!Unlocked(e, m)) { GameRoot.I.Toast("Clear the previous mission first"); return; }
+            if (!Unlocked(e, m)) { GameRoot.I.Toast(m.afterGame ? "Play " + e.miniGameName + " first" : "Clear the previous mission first"); return; }
             GameRoot.I.CloseAllModals();
             if (m.kind == EventMissionKind.Story)
             {
@@ -79,6 +92,14 @@ namespace Aetherweave
         {
             var s = Save(e);
             if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
+            // a scene's own reward, once
+            if ((m.firstClearGems > 0 || m.firstClearTickets > 0) && !s.firstClaimed.Contains(m.id))
+            {
+                s.firstClaimed.Add(m.id);
+                Game.Save.gems += m.firstClearGems; Game.Save.tickets += m.firstClearTickets;
+                AudioManager.I.Sfx("coin");
+                GameRoot.I.Toast((m.firstClearGems > 0 ? "+" + m.firstClearGems + " Aether Gems" : "") + (m.firstClearTickets > 0 ? "  +" + m.firstClearTickets + " Summon Tickets" : ""));
+            }
             Game.Commit();
         }
 
@@ -93,11 +114,11 @@ namespace Aetherweave
             if (fight != null)
             {
                 int goals = EventGoals.Claim(e, m, EventGoals.Check(m, fight));
-                if (goals > 0 && m.goalReward > 0) lines.Add("<color=#ffc54a>" + goals + (goals == 1 ? " new goal" : " new goals") + "</color>  " + e.currencyName + "s  <b>+" + goals * m.goalReward + "</b>");
-                if (fight.Freed > 0) { int back = fight.Freed * SnatcherReward; s.currency += back; lines.Add((fight.Freed == 1 ? "A heart" : fight.Freed + " hearts") + " freed: " + e.currencyName + "s  <b>+" + back + "</b>"); }
-                if (fight.Caught > 0) { int back = fight.Caught * SnatcherReward; s.currency += back; lines.Add((fight.Caught == 1 ? "A Snatcher" : fight.Caught + " Snatchers") + " caught: " + e.currencyName + "s  <b>+" + back + "</b>"); }
+                if (goals > 0 && m.goalReward > 0) lines.Add("<color=#ffc54a>" + goals + (goals == 1 ? " new goal" : " new goals") + "</color>  " + e.CurrencyNames + "  <b>+" + goals * m.goalReward + "</b>");
+                if (fight.Freed > 0) { int back = fight.Freed * SnatcherReward; s.currency += back; lines.Add((fight.Freed == 1 ? "A heart" : fight.Freed + " hearts") + " freed: " + e.CurrencyNames + "  <b>+" + back + "</b>"); }
+                if (fight.Caught > 0) { int back = fight.Caught * SnatcherReward; s.currency += back; lines.Add((fight.Caught == 1 ? "A Snatcher" : fight.Caught + " Snatchers") + " caught: " + e.CurrencyNames + "  <b>+" + back + "</b>"); }
             }
-            if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.currencyName + "s  <b>+" + m.currencyReward + "</b>"); }
+            if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.CurrencyNames + "  <b>+" + m.currencyReward + "</b>"); }
             if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
             if (!s.firstClaimed.Contains(m.id))
             {
@@ -145,7 +166,7 @@ namespace Aetherweave
                 if (h.level > before) levelled.Add(c.ShortName + " " + h.level);
             }
             Game.Commit();
-            if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
+            if (cur > 0) lines.Add(e.CurrencyNames + "  <b>+" + cur + "</b>");
             lines.Add("Beans  <b>+" + gold.ToString("N0") + "</b>");
             lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
             if (levelled.Count > 0) lines.Add("<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
@@ -189,17 +210,55 @@ namespace Aetherweave
         // ---------- mini-game ----------
 
         /// <summary>Records a score and claims any new milestone rewards. Returns the reward lines.</summary>
-        public static List<string> SubmitScore(EventData e, int score)
+        public static List<string> SubmitScore(EventData e, int score, bool finished = false)
         {
             var s = Save(e);
+            s.miniPlays++; if (finished) s.miniDone = true;
             if (score > s.bestScore) s.bestScore = score;
             var lines = new List<string>();
             foreach (var r in e.miniGameRewards)
             {
-                if (r == null || score < r.score || s.miniClaimed.Contains(r.score)) continue;
+                if (r == null || r.level > 0 || score < r.score || s.miniClaimed.Contains(r.score)) continue;
                 s.miniClaimed.Add(r.score);
                 lines.Add(Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, e));
             }
+            Game.Commit();
+            return lines;
+        }
+
+        // a game with levels (Fast Water)
+
+        public static bool LevelOpen(EventData e, int level) { return level <= 0 || TestMode.On || Save(e).miniLevel >= level; }
+        public static int LevelBest(EventData e, int level) { var b = Save(e).miniBest; return b != null && level < b.Count ? b[level] : 0; }
+        /// <summary>How a level's prize is remembered among the claimed scores.</summary>
+        static int PrizeCode(int level, bool clean) { return 1000 + level * 10 + (clean ? 1 : 0); }
+        public static bool PrizeTaken(EventData e, int level, bool clean) { return Save(e).miniClaimed.Contains(PrizeCode(level, clean)); }
+
+        /// <summary>What a level pays, in words: for finishing it, or for finishing it cleanly.</summary>
+        public static string PrizeText(EventData e, int level, bool clean)
+        {
+            var l = new List<string>();
+            foreach (var r in e.miniGameRewards) if (r != null && r.level == level + 1 && r.clean == clean) l.Add(RewardText(e, r.kind, r.amount));
+            return string.Join(" + ", l.ToArray());
+        }
+
+        /// <summary>Records a run on a level (0 to 2): its best score, the next level opened, and its prizes once each. Returns the prize lines.</summary>
+        public static List<string> SubmitRun(EventData e, int level, int score, bool finished, bool clean)
+        {
+            var s = Save(e);
+            if (s.miniBest == null) s.miniBest = new List<int>();
+            while (s.miniBest.Count <= level) s.miniBest.Add(0);
+            s.miniBest[level] = Mathf.Max(s.miniBest[level], score);
+            if (finished) s.miniLevel = Mathf.Max(s.miniLevel, level + 1);
+            var lines = SubmitScore(e, score, finished);
+            if (finished)
+                foreach (var hard in new[] { false, true })
+                {
+                    if ((hard && !clean) || PrizeTaken(e, level, hard)) continue;
+                    s.miniClaimed.Add(PrizeCode(level, hard));
+                    foreach (var r in e.miniGameRewards)
+                        if (r != null && r.level == level + 1 && r.clean == hard) lines.Add(Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, e));
+                }
             Game.Commit();
             return lines;
         }
@@ -208,7 +267,7 @@ namespace Aetherweave
         {
             switch (kind)
             {
-                case ShopItemKind.EventCurrency: return amount + " " + (e != null ? e.currencyName : "event coin") + "s";
+                case ShopItemKind.EventCurrency: return amount + " " + (e == null ? "event coins" : amount == 1 ? e.currencyName : e.CurrencyNames);
                 case ShopItemKind.Gems: return amount + " Aether Gems";
                 case ShopItemKind.Gold: return amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");

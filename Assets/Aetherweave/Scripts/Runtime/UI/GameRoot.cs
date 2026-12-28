@@ -14,6 +14,7 @@ namespace Aetherweave
     public abstract class GameScreen
     {
         public RectTransform root;
+        /// <summary>Whether the side menu and the currencies show on this screen (the name is from the old top bar).</summary>
         public virtual bool ShowTopBar { get { return true; } }
         public virtual MusicTrack Music { get { return MusicTrack.Home; } }
         /// <summary>A screen's own music clip (events, towers). When set it plays in place of Music.</summary>
@@ -43,7 +44,7 @@ namespace Aetherweave
         /// <summary>Battle Sprite Test lab: the sprite set id under Resources/BattleSprites opens the test screen.</summary>
         public const string PreviewSpriteKey = "aw.preview.sprite";
 
-        RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer, loadLayer;
+        RectTransform canvasRoot, screenLayer, sideMenu, overlayLayer, modalLayer, toastLayer, loadLayer;
         GameScreen current;
         public ScreenId CurrentId { get; private set; }
         public StoryPlayer Story { get; private set; }
@@ -88,7 +89,7 @@ namespace Aetherweave
             {
                 var t = UI.Text(screenLayer, "No game content found.\n\nIn the Unity Editor, choose <b>Aetherweave > Setup > Generate Default Content</b>, then press Play again.", 36, UI.Ink, TextAnchor.MiddleCenter);
                 UI.Fill(t.rectTransform, 200, 200, 200, 200);
-                topBar.gameObject.SetActive(false);
+                PlaceScreens(false);
                 return;
             }
             Story = new StoryPlayer();
@@ -200,148 +201,24 @@ namespace Aetherweave
             fit.content = canvasRoot;
             fit.Apply();
 
-            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), FrameLeft, FrameTop, 0, 0);
-            BuildChrome();   // the top bar, or the side rail with Layout Beta on (GameRootRail)
+            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), FrameLeft, 0, 0, 0);
+            BuildChrome();   // the side menu and the currencies (GameRootRail)
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
-            loadLayer = UI.Fill(UI.Node("Loading", canvasRoot));   // the loading card covers everything, top bar too
+            loadLayer = UI.Fill(UI.Node("Loading", canvasRoot));   // the loading card covers everything, the side menu too
             // the tutorial's spotlight and guide sit above everything except tap ripples
             go.AddComponent<TutorialCoach>().Build(canvasRoot);
 
             // tap ripples sit above everything, on the whole screen
             var tapLayer = UI.Fill(UI.Node("TapFX", canvasRect));
             go.AddComponent<TapFX>().layer = tapLayer;
+            go.AddComponent<TapAssist>().canvas = go.GetComponent<Canvas>();
         }
 
-        // ---------- top bar ----------
+        // ---------- the menu frame (the side menu itself is in GameRootRail) ----------
 
-        /// <summary>The top bar's height: taller on phones, for thumb-sized tabs.</summary>
-        public static float BarH { get { return UI.Phone ? 148 : 112; } }
-
-        void BuildTopBar()
-        {
-            topBar = UI.Node("TopBar", canvasRoot);
-            topBar.anchorMin = new Vector2(0, 1); topBar.anchorMax = new Vector2(1, 1); topBar.pivot = new Vector2(0.5f, 1);
-            topBar.sizeDelta = new Vector2(0, BarH); topBar.anchoredPosition = Vector2.zero;
-            // the temple frieze: carved stone across the top, a gold meander running along its foot
-            var bg = UI.Image(topBar, Color.white, UI.TopBar != null ? UI.TopBar : UI.StoneTile != null ? UI.StoneTile : UI.White, "Bar");
-            UI.Fill(bg.rectTransform);
-            var gr = bg.gameObject.AddComponent<UIGradient>();
-            if (UI.TopBar != null) { gr.top = Color.white; gr.bottom = new Color(0.78f, 0.78f, 0.78f, 1f); } // the painted frieze, darkening toward its foot
-            else { gr.top = new Color(UI.Panel2.r, UI.Panel2.g, UI.Panel2.b, 0.98f); gr.bottom = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f); }
-            var line = UI.Image(topBar, UI.Meander != null ? Color.white : UI.SandstoneDark, UI.Meander != null ? UI.Meander : UI.White, "Line");
-            float lh = UI.Meander != null ? 16 : 2;
-            line.rectTransform.anchorMin = new Vector2(0, 0); line.rectTransform.anchorMax = new Vector2(1, 0);
-            line.rectTransform.pivot = new Vector2(0.5f, 1f); line.rectTransform.sizeDelta = new Vector2(0, lh); line.rectTransform.anchoredPosition = new Vector2(0, lh * 0.5f);
-
-            var row = UI.Node("Row", topBar);
-            bool phone = UI.Phone;
-            UI.Fill(row, phone ? 20 : 28, phone ? 10 : 0, phone ? 20 : 28, 0);   // phones: clear of the meander at the foot
-            UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
-            // account chip: companion avatar, player name and level
-            var chip = UI.Button(row, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
-            UI.Size(chip, phone ? 300 : 250, phone ? 122 : 80).minWidth = phone ? 230 : 250;
-            float rs = phone ? 96 : 64;
-            var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
-            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(rs, rs));
-            var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
-            UI.Fill(avMask.rectTransform, 3, 3, 3, 3);
-            avMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            avatar = UI.Image(avMask.transform, Color.white, null, "Avatar");
-            avatar.preserveAspect = true;
-            UI.Fill(avatar.rectTransform, -4, -10, -4, 2);
-            playerText = UI.Text(chip.transform, "", phone ? 29 : 23, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Fill(playerText.rectTransform, rs + 18, 6, 8, 6);
-            playerText.resizeTextForBestFit = true; playerText.resizeTextMinSize = 14; playerText.resizeTextMaxSize = playerText.fontSize;
-            navButtons[ScreenId.Account] = chip;
-            chip.gameObject.AddComponent<PressedLook>();
-            // Home: a drawn house next to the account chip, styled like the settings gear
-            var home = UI.Button(row, null, () => NavTap(ScreenId.Home), BtnStyle.Dark);
-            UI.Size(home, phone ? 122 : 70, phone ? 122 : 70);
-            var house = UI.Image(home.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
-            house.preserveAspect = true; house.raycastTarget = false;
-            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 82 : 44, phone ? 82 : 44));
-            if (house.sprite == null) house.sprite = UI.Diamond;
-            home.gameObject.AddComponent<PressedLook>();
-            navButtons[ScreenId.Home] = home;
-            // the Armory joined the tabs once the currencies became one slim strip (owner, 18 Dec)
-            // Events moved into the Story screen, a button at its top (owner, 23 Dec)
-            var navs = new[] { ScreenId.Campaign, ScreenId.Heroes, ScreenId.Armory, ScreenId.Summon, ScreenId.Shop };   // owner, 23 Dec: play, your team, then spending
-            var icons = new[] { "nav_campaign", "nav_heroes", "shop_armory", "nav_summon", "nav_shop" };
-            for (int n = 0; n < navs.Length; n++)
-            {
-                var sid = navs[n];
-                // phones get taller, thumb-sized tabs; the bar is 96 tall either way
-                // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
-                var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
-                var b = UI.Button(row, sid == ScreenId.Shop ? "Market" : sid == ScreenId.Campaign ? "Story" : sid.ToString(), () => NavTap(sid), style, NavLabelSize);   // the Shop tab reads Market, the Campaign tab Story (owner, 22 Dec)
-                // the label sits under the icon (owner, 21 Dec): narrower tabs, one label size for all six
-                UI.Size(b, phone ? 156 : 116, phone ? 122 : 70).minWidth = phone ? 130 : 104;
-                StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
-                b.gameObject.AddComponent<PressedLook>();
-                navButtons[sid] = b;
-                TutorialCoach.Mark("nav_" + sid, b);
-                if (sid == ScreenId.Heroes)
-                {
-                    // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
-                    heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
-                    UI.Badge(heroesDot, false);
-                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
-                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-34, -10), new Vector2(18, 18));
-                    UI.Badge(interactDot, true);
-                }
-            }
-            var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
-            // currencies: one slim strip (stamina | gems | gold) instead of three wide counters (owner, 18 Dec)
-            var strip = UI.Image(row, UI.Panel1, UI.Pill, "Currencies");
-            UI.Trim(strip, UI.Sandstone);
-            UI.Size(strip, -1, phone ? 90 : 54);
-            bool carved = UI.SkinFrame(strip, "currency_bar", phone ? 90 : 54, 0.5f);   // Muse's carved bar, when it comes
-            var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = carved ? new RectOffset(phone ? 52 : 34, phone ? 54 : 36, 0, 0) : new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);   // clear of the carved ends
-            shl.spacing = phone ? 10 : 8;
-            shl.childAlignment = TextAnchor.MiddleCenter;
-            shl.childControlWidth = true; shl.childControlHeight = true;
-            shl.childForceExpandWidth = false; shl.childForceExpandHeight = false;
-            RectTransform stSeg;
-            staminaText = Segment(strip.transform, UI.StaminaIcon, UI.JadeBright, out stSeg);
-            var stBtn = stSeg.gameObject.AddComponent<Button>();
-            stBtn.transition = Selectable.Transition.None;
-            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
-            if (phone) UI.TouchPad(stSeg, 6);
-            LongPress.Add(stSeg, () => ItemInfo.ShowCurrency("Stamina", UI.StaminaIcon, Account.Stamina + " / " + Account.MaxStamina)); // hold: the inventory's details card (owner, 22 Dec)
-            // the stamina number carries a small second line (Full, or the time to the next point)
-            staminaText.verticalOverflow = VerticalWrapMode.Overflow;
-            staminaText.lineSpacing = 0.8f;
-            staminaText.fontSize = phone ? 29 : 21;
-            Divider(strip.transform);
-            RectTransform gemSeg;
-            gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
-            var gBtn = gemSeg.gameObject.AddComponent<Button>();
-            gBtn.transition = Selectable.Transition.None;
-            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gems > 99999) Toast("Aether Gems  " + Game.Save.gems.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(gemSeg, () => ItemInfo.ShowCurrency("Aether Gems", UI.GemIcon, Game.Save.gems.ToString("N0")));
-            Divider(strip.transform);
-            RectTransform goldSeg;
-            goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
-            var gdBtn = goldSeg.gameObject.AddComponent<Button>();
-            gdBtn.transition = Selectable.Transition.None;
-            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Cacao Beans  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Cacao Beans", UI.GoldIcon, Game.Save.gold.ToString("N0")));
-            // settings (sound lives inside): a drawn gear, in the old sound button's spot
-            var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
-            UI.Size(gear, phone ? 122 : 70, phone ? 122 : 70);
-            if (UI.SettingsIcon != null)
-            {
-                var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 90 : 52, phone ? 90 : 52));
-            }
-            else UI.Gear(gear.transform, phone ? 74 : 44, UI.Gold);
-        }
-
-        /// <summary>One currency in the top bar's slim strip: its painted mark and the number, sized to fit.</summary>
+        /// <summary>One currency in the slim strip at the top right: its painted mark and the number, sized to fit.</summary>
         Text Segment(Transform strip, Sprite icon, Color dot, out RectTransform seg)
         {
             bool phone = UI.Phone;
@@ -424,14 +301,14 @@ namespace Aetherweave
 
         static int NavLabelSize { get { return UI.Phone ? 28 : 19; } }
 
-        /// <summary>A top-bar tab with its icon on top and its label underneath.</summary>
+        /// <summary>A side menu tile with its icon on top and its label underneath.</summary>
         static void StackLabel(Button b, Sprite icon, bool phone)
         {
             var t = b.GetComponentInChildren<Text>(true);
             var ic = UI.Image(b.transform, Color.white, icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             if (icon == null) ic.color = Color.clear;
-            float isz = phone ? 60 : 32;
+            float isz = phone ? 66 : 32;
             UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -8 : -4), new Vector2(isz, isz));
             if (t == null) return;
             t.alignment = TextAnchor.MiddleCenter;
@@ -457,7 +334,7 @@ namespace Aetherweave
             else UI.Size(line, 2, UI.Phone ? 52 : 32);
         }
 
-        /// <summary>Owner screenshot: big amounts ran out of the top bar. Up to 99,999 in full; then 123.4K, 1.2M (tap for the full amount).</summary>
+        /// <summary>Owner screenshot: big amounts ran out of the strip. Up to 99,999 in full; then 123.4K, 1.2M (tap for the full amount).</summary>
         public static string Short(int n)
         {
             if (n <= 99999) return n.ToString("N0");
@@ -465,35 +342,24 @@ namespace Aetherweave
             return (Mathf.Floor(n / 100000f) / 10f).ToString("0.0") + "M";
         }
 
-        /// <summary>Owner screenshot: "Campaign" broke into "Campaig / n" (best fit shrinks text only to fit the height,
-        /// so a long word wraps). Each tab's label now stays on one line, made smaller until it fits the tab's width.</summary>
+        /// <summary>The side menu's names on one line, all at the largest size the longest of them fits (27 Dec: it measured the
+        /// tiles before they had their size, so the names came out a third too small).</summary>
         bool navFitted;
         void FitNavLabels()
         {
-            bool all = navButtons.Count > 0;
-            int shared = NavLabelSize;
-            foreach (var kv in navButtons)
-            {
-                if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home || kv.Value == null) continue;
-                var bt = kv.Value.GetComponentInChildren<Text>(true);
-                if (bt == null) continue;
-                float w = bt.rectTransform.rect.width;
-                if (w < 20f) { all = false; continue; }   // not laid out yet
-                bt.resizeTextForBestFit = false;
-                bt.horizontalOverflow = HorizontalWrapMode.Overflow;
-                bt.fontSize = NavLabelSize;
-                while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
-                shared = Mathf.Min(shared, bt.fontSize);
-            }
-            // every tab uses the smallest size any of them needed, so the six labels match (owner, 21 Dec)
-            if (all)
+            int shared = NavLabelSize; float w = RailW - 22f - 26f;   // inside the carved border
+            for (int pass = 0; pass < 2; pass++)
                 foreach (var kv in navButtons)
                 {
-                    if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home || kv.Value == null) continue;
+                    if (kv.Key == ScreenId.Account || kv.Value == null) continue;
                     var bt = kv.Value.GetComponentInChildren<Text>(true);
-                    if (bt != null) bt.fontSize = shared;
+                    if (bt == null) continue;
+                    if (pass == 1) { bt.fontSize = shared; continue; }
+                    bt.fontSize = NavLabelSize;
+                    while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
+                    shared = Mathf.Min(shared, bt.fontSize);
                 }
-            navFitted = all;
+            navFitted = navButtons.Count > 0;
         }
 
         public void RefreshTopBar()
@@ -509,15 +375,12 @@ namespace Aetherweave
             goldText.text = Short(Game.Save.gold);
             Pin(gemsText); Pin(goldText);
             FitNavLabels();
-            // TEST MODE (remove before release): a red badge just under the top bar while it's on
-            if (testBadge == null && topBar != null)
+            // TEST MODE (remove before release): a red tag across the foot of the portrait while it's on
+            if (testBadge == null && sideMenu != null)
             {
-                var tb = UI.Image(topBar, new Color(0.78f, 0.12f, 0.1f, 0.95f), UI.Pill, "TestBadge");
+                var tb = UI.Image(sideMenu, new Color(0.78f, 0.12f, 0.1f, 0.95f), UI.Pill, "TestBadge");
                 testBadge = tb.rectTransform;
-                // owner screenshot: in the middle it covered the home speech bubble; now a small tag under the player plate
-                UI.Place(testBadge, new Vector2(0, 0), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(150, 28));
-                // the side rail (Layout Beta): across the foot of the avatar tile, at the top of the rail
-                if (LayoutBeta) UI.Place(testBadge, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, UI.Phone ? -114 : -82), new Vector2(RailW - 16, 26));
+                UI.Place(testBadge, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -(RailPad + TileH - 4f)), new Vector2(RailW - 16, 26));
                 tb.raycastTarget = false;
                 var tt = UI.Text(tb.transform, "TEST MODE", 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(tt.rectTransform); tt.raycastTarget = false;
@@ -549,7 +412,7 @@ namespace Aetherweave
 
         // ---------- navigation ----------
 
-        /// <summary>The top bar tab a screen belongs to (the hero page, Build Team and Interact live under Heroes).</summary>
+        /// <summary>The side menu tile a screen belongs to (the hero page, Build Team and Interact live under Heroes).</summary>
         public static ScreenId NavGroup(ScreenId id)
         {
             switch (id)
@@ -560,7 +423,7 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>A top bar tab: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
+        /// <summary>A side menu tile: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
         void NavTap(ScreenId id)
         {
             if (CurrentId == id) return;
@@ -575,8 +438,11 @@ namespace Aetherweave
             if (Game.Save != null && Game.DB != null && Game.DB.battle != null) { DailyMissions.Tick(); WeeklyQuests.Tick(); }   // a new day or week starts before anything counts toward it
             // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
-            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
+            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor && arg as string != "list") id = CampaignScreen.Return3D;
             else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
+            // the Story screen is the 3D map (owner, 27 Dec); the mission list is a button on it
+            if (id == ScreenId.Campaign && CampaignScreen.OpensMap(arg, CurrentId)) id = ScreenId.CampaignMap3D;
+            if (id == ScreenId.CampaignMap3D && CurrentId != ScreenId.CampaignMap3D && CurrentId != ScreenId.Battle) CampaignMapScreen.Arrive();
             // the 3D lodge city and the 2D city prototype are switched off (Hearth.Lodge3DEnabled, City2DEnabled, owner 26 Dec): every way into them opens the Hearth instead,
             // the hero's room when a hero is given (the hero page, an invitation), else the hero list
             if ((id == ScreenId.Lodge3D && !Hearth.Lodge3DEnabled) || (id == ScreenId.Lodge2D && !Hearth.City2DEnabled))
@@ -616,7 +482,7 @@ namespace Aetherweave
                 }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
-                case ScreenId.EventGame: { var gev = (EventData)arg ?? Game.DB.ActiveEvent; current = gev != null && gev.miniGame == MiniGameKind.Scales ? (GameScreen)new ScalesScreen(gev) : new FeatherCatchScreen(gev); break; }
+                case ScreenId.EventGame: { var gev = (EventData)arg ?? Game.DB.ActiveEvent; current = gev != null && gev.miniGame == MiniGameKind.Scales ? (GameScreen)new ScalesScreen(gev) : gev != null && gev.miniGame == MiniGameKind.FastWater ? (GameScreen)new RapidsScreen(gev) : gev != null && gev.miniGame == MiniGameKind.OneCut ? (GameScreen)new OneCutScreen(gev) : new FeatherCatchScreen(gev); break; }
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new HearthScreen(); break;
@@ -716,6 +582,7 @@ namespace Aetherweave
             crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.VLayout(panel, 18, 40, TextAnchor.UpperCenter);
             UI.FitHeight(panel);
+            panel.gameObject.AddComponent<FitPanel>();
             modals.Push(o.gameObject);
             panel.transform.localScale = Vector3.one * 0.92f;
             UI.Tween(0.18f, t => { if (panel != null) panel.transform.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, UI.EaseOutBack(t)); });
@@ -744,7 +611,7 @@ namespace Aetherweave
             return o;
         }
 
-        /// <summary>A dropdown panel hanging under a top bar element. It grows to fit what you add; tapping outside closes it.</summary>
+        /// <summary>A dropdown panel hanging under a currency. It grows to fit what you add; tapping outside closes it.</summary>
         public RectTransform Dropdown(RectTransform anchor, float width)
         {
             var root = Popup();
@@ -803,9 +670,9 @@ namespace Aetherweave
 
         public static RectTransform ButtonRow(RectTransform m)
         {
-            var row = UI.Node("Buttons", m);
+            var row = UI.Node(UI.PopupRow, m);
             UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
-            UI.Size(row, -1, 70);
+            UI.Size(row, -1, UI.Phone ? UI.PopupButtonH + 4f : 70);
             return row;
         }
 
@@ -815,8 +682,8 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }), 240, 64);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark), 240, 64);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 260, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 260, 104);
         }
 
         public void Toast(string s)
@@ -862,7 +729,7 @@ namespace Aetherweave
 
         public void ShowSoundSettings() { ShowSettings(); }
 
-        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear in the top bar.</summary>
+        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear at the foot of the side menu.</summary>
         public void ShowSettings()
         {
             var a = AudioManager.I;
@@ -878,7 +745,7 @@ namespace Aetherweave
             };
             var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 30);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(100, 100));
 
             const float pageH = 700f;
             var body = UI.Node("Body", m);
@@ -922,6 +789,15 @@ namespace Aetherweave
             // Display
             pg = pages[1];
             SettingsHeader(pg, "Display");
+            if (!Application.isMobilePlatform)
+                ToggleRow(pg, "Mobile layout", "Shows the game on this computer inside a phone-shaped screen, camera hole and all.", Settings.PhoneView, v =>
+                {
+                    Settings.PhoneView = v;
+                    var fit = FindAnyObjectByType<ScreenFit>();
+                    if (fit != null) fit.Apply();
+                    RefreshScreen();   // the page behind lays itself out for the new width
+                });
+            ToggleRow(pg, "3D story map", "Story opens on the 3D map. Off: the mission list first (lighter on older phones).", Settings.StoryMap, v => Settings.StoryMap = v);
             ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
             ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
@@ -975,9 +851,9 @@ namespace Aetherweave
             var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
             var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(info, 900, 104);
-            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
-            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
-            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
+            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 100);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 28), 380, 100);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 28), 400, 100);
 
             // the tabs: the open one in gold; it opens on Sound every time
             Action<int> show = null;
@@ -989,7 +865,7 @@ namespace Aetherweave
                 {
                     int k = i;
                     var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
-                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 26), 300, 76);
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 28), 300, 100);
                 }
             };
             show(0);
@@ -1024,9 +900,9 @@ namespace Aetherweave
         static void CycleRow(Transform parent, string label, string sub, string[] names, int value, Action<int> set)
         {
             var row = UI.Node(label, parent);
-            UI.Size(row, -1, 72);
+            UI.Size(row, -1, 100);
             var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            UI.Fill(t.rectTransform, 0, 0, 230, 0);
             int cur = Mathf.Clamp(value, 0, names.Length - 1);
             Button b = null;
             b = UI.Button(row, names[cur], () =>
@@ -1035,16 +911,16 @@ namespace Aetherweave
                 set(cur);
                 var lbl = b.GetComponentsInChildren<Text>(true);
                 if (lbl.Length > 0) lbl[0].text = names[cur];
-            }, BtnStyle.Gold, 24);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            }, BtnStyle.Gold, 28);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
         }
 
         static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
         {
             var row = UI.Node(label, parent);
-            UI.Size(row, -1, 72);
+            UI.Size(row, -1, 100);
             var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            UI.Fill(t.rectTransform, 0, 0, 230, 0);
             bool on = value;
             Button b = null;
             RectTransform glyph = null;
@@ -1059,15 +935,15 @@ namespace Aetherweave
                 if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
                 if (glyph != null) glyph.gameObject.SetActive(on);
                 if (disc != null) disc.sprite = on ? UI.ToggleOn : UI.ToggleOff;
-            }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            }, on ? BtnStyle.Gold : BtnStyle.Dark, 30);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
             if (painted)
             {
                 // the painted sun disc: lit gold for On, dark bronze for Off
                 disc = UI.Image(b.transform, Color.white, on ? UI.ToggleOn : UI.ToggleOff, "Disc"); disc.preserveAspect = true; disc.raycastTarget = false;
-                UI.Place(disc.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(50, 50));
+                UI.Place(disc.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(46, 0), new Vector2(64, 64));
                 var lt = b.GetComponentsInChildren<Text>(true);
-                if (lt.Length > 0) lt[0].rectTransform.offsetMin = new Vector2(52, lt[0].rectTransform.offsetMin.y);
+                if (lt.Length > 0) lt[0].rectTransform.offsetMin = new Vector2(76, lt[0].rectTransform.offsetMin.y);
             }
             else
             {
@@ -1137,11 +1013,11 @@ namespace Aetherweave
         {
             var row = UI.Node(label, parent);
             UI.HLayout(row, 20, 0);
-            UI.Size(row, -1, 56);
+            UI.Size(row, -1, 96);
             var l = UI.Text(row, label, 28, UI.Ink);
-            UI.Size(l, 160, 56);
+            UI.Size(l, 200, 56);
             var holder = UI.Node("Slider", row);
-            UI.Size(holder, 460, 40);
+            UI.Size(holder, 460, 40, 1).minWidth = 280;   // as long as its row allows
             // carved groove, gold fill, sun-disc thumb
             var track = UI.Image(holder, UI.Obsidian, UI.Pill, "Track");
             UI.Trim(track, UI.SandstoneDark);
@@ -1152,12 +1028,12 @@ namespace Aetherweave
             UI.Fill(fill.rectTransform);
             var handleArea = UI.Fill(UI.Node("HandleArea", holder), 18, 0, 18, 0);
             var handle = UI.Image(handleArea, UI.SliderThumb != null ? Color.white : UI.GoldDeep, UI.SliderThumb != null ? UI.SliderThumb : UI.Circle, "Handle");
-            handle.rectTransform.sizeDelta = UI.SliderThumb != null ? new Vector2(60, 60) : new Vector2(46, 46);
+            handle.rectTransform.sizeDelta = UI.SliderThumb != null ? new Vector2(92, 92) : new Vector2(80, 80);
             handle.raycastTarget = true;
             handle.preserveAspect = true;
             if (UI.SliderThumb == null)
             {
-                var thumb = Relic.Sun(handle.transform, 56);
+                var thumb = Relic.Sun(handle.transform, 88);
                 thumb.anchoredPosition = Vector2.zero;
             }
             var s = holder.gameObject.AddComponent<Slider>();
@@ -1170,7 +1046,7 @@ namespace Aetherweave
             // the value on a stepped obsidian plaque, updated live
             var plaque = UI.Image(row, UI.Obsidian, UI.Pill, "ValuePlaque");
             UI.Trim(plaque, UI.GoldDeep);
-            UI.Size(plaque, 74, 46);
+            UI.Size(plaque, 96, 60);
             var valText = UI.Text(plaque.transform, Mathf.RoundToInt(value * 100).ToString(), 24, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(valText.rectTransform);
             s.onValueChanged.AddListener(v => { valText.text = Mathf.RoundToInt(v * 100).ToString(); onChange(v); });
@@ -1204,7 +1080,7 @@ namespace Aetherweave
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
-                case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.CampaignMap3D: CampaignMapScreen.Leave(); return true;
                 case ScreenId.Tactics: TacticsScreen.Leave(); return true;
                 case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;
@@ -1220,7 +1096,7 @@ namespace Aetherweave
                 else if (Pad.B) Story.OnKey(KeyCode.Escape);
             }
             TestMode.TopUp();   // TEST MODE (remove before release)
-            if (!navFitted) FitNavLabels();   // once the top bar has its size
+            if (!navFitted) FitNavLabels();   // once the side menu has its size
             if (current != null) current.Update();
             staminaTick -= Time.unscaledDeltaTime;
             if (staminaTick <= 0 && staminaText != null && Game.Save != null)

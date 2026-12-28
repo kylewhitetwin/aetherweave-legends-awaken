@@ -190,7 +190,7 @@ namespace Aetherweave
                     "N:This was Father's. He wore it the day he became Great Chief. When I was little I used to hide inside it at feasts.",
                     "S:One day it's supposed to fit me. I keep checking. It doesn't yet.",
                     "~He crosses to the mirror and squares his shoulders.",
-                    "S:People of Tonatitlan. I, Tezca, rising sun of the Jade Canopy, stand before you to... to...",
+                    "S:People of Tonatitlan. I, Tezca, rising sun of Tonatitlan, stand before you to... to...",
                     "E:I always get stuck there. What does a ruler say after \"stand before you\"? Father always knows.",
                     "~He sits on the edge of the bed and pulls a crumpled sheet from the desk drawer.",
                     "D:I write him a letter every night. Saying sorry for the wheel. I never get past the first line.",
@@ -4863,7 +4863,7 @@ namespace Aetherweave
                     "D:I didn't paint for a year after that. I didn't see the point. You paint something, and someone paints over it.",
                     "~He touches the edge of the paper where your face is.",
                     "N:Then I thought, all right. I'll paint everywhere. So many walls they can't whitewash them all. If they paint over one, there'll be ten more.",
-                    "H:That's why I'm on every wall in the Jade Canopy. Mostly yellow. It's not showing off. Well, it is. But mostly it's that.",
+                    "H:That's why I'm on every wall in Tonatitlan. Mostly yellow. It's not showing off. Well, it is. But mostly it's that.",
                     "?He's watching you look at the sketches.|\"These are wonderful.\"|\"I'm not going anywhere.\"",
                     "1>~His face flushes a bright green.",
                     "1>U:They're... You think so? Really? ...Don't say it again, I'll fall off something.",
@@ -6141,7 +6141,7 @@ namespace Aetherweave
         /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
         /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
-        public const string BartholomewFreed = "11-30";   // owner, 26 Dec: he fades when freed in 3-8 and again in 11-29, so his lodge waits for Act 2 (after 11-30); was "3-8"   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
+        public const string BartholomewFreed = "11-30";   // owner, 26 Dec: he fades when freed in 3-6 and again in 11-29, so his lodge waits for Act 2 (after 11-30); was "3-8"   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
@@ -6163,20 +6163,20 @@ namespace Aetherweave
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
                 case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
-                // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Kanek at 6-18; Lucien, Ishan and Nsaku were
+                // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
                 case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
                 case "kael/kael_final1": case "kael/kael_final2": return "9-16";
                 case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Mateo is there, and first appears at 4-21
-                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-11, and Aldent is first named at 8-6
-                case "lucien/lucien_terrace": case "lucien/bath": return "2-11";
+                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-6
+                case "lucien/lucien_terrace": case "lucien/bath": return "2-6";
                 case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-6";
                 case "noct/room": case "noct/noct_final1": case "noct/noct_final2": return "8-6";
                 case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-6";
-                // owner, 26 Dec: Thane crossed on the company's ships, first met at 2-11
-                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-11";
+                // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
+                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
                 // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
                 case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";
@@ -6186,9 +6186,9 @@ namespace Aetherweave
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
-                case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
+                case "hector/hector_watch": return "2-6";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-6
                 case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
-                case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
+                case "reyn/room": return "3-11";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29. The city is a hub, a little apart from the
                 // campaign, so their everyday scenes open as soon as you own them; only the ones that speak of the siege, the chain,
                 // Tezca's leaving or a hero who is still locked (Bartholomew, Durgan) wait for Act 2

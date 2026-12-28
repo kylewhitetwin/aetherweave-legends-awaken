@@ -5,6 +5,10 @@ import json, os
 
 # the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
 RULES = {
+    "1-10": {"requiredHero": "bram"},   # the Iron-Stung Boar (Kyle, 28 Dec): he fights beside you, then joins
+    "2-7": {"joins": ["thane"], "joinLines": ["I held the line once with nobody beside me. It's better like this."]},   # Kyle, 28 Dec
+    "3-7": {"joins": ["tzayul"], "joinLines": ["I've never had friends to be loud for. I'll try to be worth the noise."]},
+    "3-12": {"joins": ["ollin"], "joinLines": ["I always waited at the water stairs and counted you all home. Now I can count from the boat."]},
     "4-19": {"requiredHero": "tezca_prince"},
     "6-17": {"soloHero": "bram"},
     "10-11": {"requiredHero": "bram"},
@@ -19,12 +23,14 @@ def _set(ch, first, last, *heroes):
     for n in range(first, last + 1): LOANS["%d-%d" % (ch, n)] = list(heroes)
 
 
-_set(1, 4, 15, "hector", "reyn", "bram")
+_set(1, 4, 9, "hector", "reyn", "bram")
 _set(2, 2, 2, "hector", "reyn", "pizo")            # Pizo poles the canoe
-_set(2, 3, 5, "hector", "reyn")
-_set(2, 6, 16, "hector", "reyn", "hildergrant")    # he travels with them from 2-5's end to the gates of Tetzcatlan
-_set(3, 5, 10, "hector", "reyn")
-_set(3, 11, 14, "hector", "reyn", "tzayul")        # he jumps into the canoe at 3-10's end
+_set(2, 3, 3, "hector", "reyn")
+_set(2, 4, 10, "hector", "reyn", "hildergrant")    # he travels with them from 2-3's end to the gates of Tetzcatlan
+_set(2, 7, 7, "hector", "hildergrant", "thane")    # Reyn is in the granary; Thane holds up its roof, then joins
+_set(2, 10, 10, "hector", "hildergrant", "thane")
+_set(3, 4, 7, "hector", "reyn")
+_set(3, 8, 9, "hector", "reyn", "tzayul")          # he jumps into the canoe at 3-7's end
 _set(4, 1, 7, "hector", "bram", "tzayul")          # Reyn stays in the east
 _set(4, 9, 15, "hector", "bram", "ollin")          # the tunnel; Tzayul is at the feast
 _set(4, 16, 18, "hector", "bram", "tzayul")

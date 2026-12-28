@@ -98,7 +98,7 @@ public static class BuildPipeline{ public static bool isBuildingPlayer; public s
 public enum MobileTextureSubtarget{Generic,DXT,PVRTC,ETC,ETC2,ASTC}
 public static class EditorUserBuildSettings{ public static MobileTextureSubtarget androidBuildSubtarget; public static BuildTarget activeBuildTarget; public static bool buildAppBundle; public static bool SwitchActiveBuildTarget(BuildTargetGroup g,BuildTarget t){return true;} }
 }
-namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone, Unknown; } }
+namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone, Unknown; }  public interface IOrderedCallback{ int callbackOrder{get;} } public interface IPreprocessBuildWithReport : IOrderedCallback { void OnPreprocessBuild(UnityEditor.Build.Reporting.BuildReport report); } }
 namespace UnityEditor.Build.Reporting {
 public enum BuildResult{Unknown,Succeeded,Failed,Cancelled}
 public struct BuildSummary{ public BuildResult result; public ulong totalSize; public int totalErrors; }

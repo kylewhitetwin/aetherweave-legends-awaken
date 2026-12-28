@@ -7,8 +7,8 @@ namespace Aetherweave
     /// <summary>
     /// Home's Beta Features menu (owner, 23 Dec 2026): one button in the bottom-right corner gathers every work-in-progress
     /// feature; pressing it slides a panel up from the bottom. Shown to everyone while the game is unreleased. The
-    /// features' own buttons elsewhere stay where they are (Story Menu 3D and Tactics on the Story screen, the 3D Lodge, while
-    /// Hearth.Lodge3DEnabled is on, in each hero's room); these are copies. Layout Beta is a switch: the side rail in place of the top bar (GameRootRail).
+    /// features' own buttons elsewhere stay where they are (the 3D Lodge, while
+    /// Hearth.Lodge3DEnabled is on, in each hero's room); these are copies.
     /// </summary>
     public static class BetaMenu
     {
@@ -24,7 +24,6 @@ namespace Aetherweave
             // the 3D Lodge only while its switch is on (Hearth.Lodge3DEnabled; retired for 1.0, owner 26 Dec)
             if (Hearth.Lodge3DEnabled) list.Add(new Entry { name = "3D Lodge", line = "Walk the palace of Tonatitlan.", open = () => GameRoot.I.Navigate(ScreenId.Lodge3D) });
             if (Hearth.City2DEnabled) list.Add(new Entry { name = "2D City (prototype)", line = "The palace courtyard, top-down: walk it and talk to the heroes there now.", open = () => GameRoot.I.Navigate(ScreenId.Lodge2D) });
-            list.Add(new Entry { name = "Story Menu 3D", line = "The 3D campaign map.", open = () => GameRoot.I.Navigate(ScreenId.CampaignMap3D) });
             list.Add(new Entry { name = "Tactics", line = "The Fire Emblem-style test map.", open = () => GameRoot.I.Navigate(ScreenId.Tactics) });
             return list.ToArray();
         }
@@ -34,10 +33,10 @@ namespace Aetherweave
         {
             bool phone = UI.Phone;
             // owner, 23 Dec (option B): small, bottom left (it's a developer drawer; the right side holds the summon card's banners)
-            float bw = phone ? 210 : 170, bh = phone ? 64 : 52;
+            float bw = phone ? 210 : 170, bh = phone ? 100 : 52;
             var b = UI.Button(root, "Beta", null, BtnStyle.Dark, phone ? 24 : 20);
             var brt = b.GetComponent<RectTransform>();
-            UI.Place(brt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 24), new Vector2(bw, bh));
+            UI.Place(brt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, phone ? 140 : 24), new Vector2(bw, bh));
             var t = b.GetComponentInChildren<Text>(true);
             if (t != null) { t.text = "Beta  \u25B2"; t.color = UI.GoldLight; t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
             UI.Trim(b.GetComponent<Image>(), UI.Gold);
@@ -45,7 +44,7 @@ namespace Aetherweave
             var badge = UI.Image(b.transform, new Color(0.88f, 0.33f, 0.24f, 1f), UI.Pill, "Count");
             badge.raycastTarget = false;
             UI.Place(badge.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-6, -6), new Vector2(phone ? 44 : 36, phone ? 32 : 26));
-            var bt = UI.Text(badge.transform, (Entries().Length + 1).ToString(), phone ? 20 : 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            var bt = UI.Text(badge.transform, (Entries().Length + (TestMode.On ? 1 : 0)).ToString(), phone ? 20 : 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(bt.rectTransform); bt.raycastTarget = false;
 
             var panel = BuildPanel(root);
@@ -62,8 +61,8 @@ namespace Aetherweave
             shadeBtn.transition = Selectable.Transition.None;
 
             var entries = Entries();
-            float pw = phone ? 760 : 620, row = phone ? 104 : 84, head = phone ? 84 : 68, foot = phone ? 44 : 36;
-            float ph = head + row * (entries.Length + 1 + (TestMode.On ? 1 : 0)) + foot;
+            float pw = phone ? 760 : 620, row = phone ? 104 : 84, head = phone ? 112 : 68, foot = phone ? 44 : 36;
+            float ph = head + row * (entries.Length + (TestMode.On ? 1 : 0)) + foot;
             var bg = UI.Image(root, new Color(0.11f, 0.08f, 0.05f, 0.97f), UI.Rounded, "BetaPanel");
             UI.Trim(bg, UI.Gold);
             var prt = bg.rectTransform;
@@ -81,20 +80,6 @@ namespace Aetherweave
             slide.shade = shade.gameObject;
 
             float y = -head;
-            // Layout Beta: a switch, not a screen
-            Text state = null;
-            Row(prt, ref y, row, pw, "Layout Beta", "The side rail in place of the top bar. Switch it on, try it, switch it off.", phone,
-                out state, true);
-            Action showState = () => { if (state != null) state.text = GameRoot.LayoutBeta ? "On" : "Off"; };
-            showState();
-            var toggle = state.transform.parent.GetComponent<Button>();
-            toggle.onClick.AddListener(() =>
-            {
-                AudioManager.I.Sfx("click");
-                bool on = !GameRoot.LayoutBeta;
-                slide.CloseNow();
-                GameRoot.I.SetLayoutBeta(on);   // rebuilds the frame and this screen
-            });
             // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
             if (TestMode.On)
             {

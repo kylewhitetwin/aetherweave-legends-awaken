@@ -405,6 +405,10 @@ namespace Aetherweave
             return r;
         }
 
+        /// <summary>How many columns of cells fit a menu screen, given the margins the screen keeps (27 Dec: more on long phones,
+        /// one fewer where the side menu leaves less room).</summary>
+        public static int Across(float cell, float gap, float margins) { return Mathf.Max(1, Mathf.FloorToInt((GameRoot.Room(margins) + gap) / (cell + gap))); }
+
         /// <summary>A grid with a fixed number of columns.</summary>
         public static RectTransform GridCols(Transform parent, Vector2 cell, int count, int cols, float spacing = 16)
         {
@@ -444,9 +448,9 @@ namespace Aetherweave
         /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
         /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.
         /// </summary>
-        public static void HeroTabs(Transform parent, int active)
+        public static RectTransform HeroTabs(Transform parent, int active)
         {
-            var row = Row(parent, 74, 12);
+            var row = Row(parent, 100, 12);
             string[] names = { "Heroes", "Build Team", "Hearth" };   // the Hearth, once "Interact" (owner, 26 Dec: Lodge is renamed the Hearth)
             string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
@@ -459,7 +463,7 @@ namespace Aetherweave
                     else if (k == 1) { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }
                     else GameRoot.I.Navigate(ScreenId.Interact);
                 }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Size(b, i == 1 ? 260 : 220, 66);
+                UI.Size(b, i == 1 ? 270 : 224, 100);
                 // owner, 23 Dec: Muse's painted tab family (Resources/Rail/nav_heroes, nav_team, nav_interact), else the old icons
                 string[] painted = { "nav_heroes", "nav_team", "nav_interact" };
                 var tabArt = Resources.Load<Sprite>("Rail/" + painted[i]);
@@ -483,6 +487,7 @@ namespace Aetherweave
                     UI.Badge(dot, true);
                 }
             }
+            return row;
         }
 
         /// <summary>
@@ -499,17 +504,22 @@ namespace Aetherweave
             UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(660, 190));
             UI.HLayout(team, 10);
             var t = Game.Save.team;
+            // hold a hero and drag him to another place (Kyle, 28 Dec); the trial fighters below are dropped here too
+            var drop = box.gameObject.AddComponent<MiniTeamDrop>();
             CharacterData sitsOut = null;
-            var extra = stage != null ? StageRules.Extra(stage) : null;
-            var lineup = extra != null ? StageRules.Lineup(stage, out sitsOut) : null;
+            var story = stage != null ? StageRules.Extra(stage) : null;
+            var loans = stage != null ? StageRules.AllPicked(stage) : null;
+            var lineup = story != null || loans != null && loans.Count > 0 ? StageRules.Lineup(stage, out sitsOut) : null;
             for (int i = 0; i < 5; i++)
             {
                 var c = string.IsNullOrEmpty(t[i]) ? null : Game.DB.Character(t[i]);
                 var fighter = lineup != null ? lineup.Find(e => e.slot == i) : null;
-                bool added = fighter != null && fighter.character == extra.character;   // the lent or required hero stands here
-                if (added) c = fighter.character;
+                bool lent = fighter != null && story == null && loans.Contains(fighter.character);   // a borrowed hero stands here
+                bool added = lent || fighter != null && story != null && fighter.character == story.character;   // or the story's own
+                if (lineup != null) c = fighter != null ? fighter.character : null;   // someone may have moved to an empty place
                 var cell = UI.Node("Slot" + i, team);
                 UI.Size(cell, 120, 186);
+                drop.cells.Add(cell);
                 if (c == null)
                 {
                     var e = UI.Image(cell, new Color(1, 1, 1, 0.06f), UI.Rounded, "Empty");
@@ -536,7 +546,17 @@ namespace Aetherweave
                     var tag = UI.Tag(cell, fighter.loan ? "On loan" : "Story", UI.Gold);
                     UI.Place((RectTransform)tag.transform.parent, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(92, 28));   // the plaque (Tag returns its text), low, so his face shows
                 }
-                else if (sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
+                else if (story != null && sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
+                if (lent)
+                {
+                    var g = c;   // to another place, or off the team: back he goes
+                    drop.Drag(fr.gameObject, g.id, i, null, 1f, to => { if (to >= 0) StageRules.PlaceLoan(stage, g, to); else StageRules.Unpick(stage, g); AudioManager.I.Sfx("click"); if (onChanged != null) onChanged(); });
+                }
+                else if (!added)
+                {
+                    var own = c.id;
+                    drop.Drag(fr.gameObject, own, i, null, 1f, to => { if (to < 0 || !StageRules.MoveOwn(stage, own, to)) return; Game.Commit(); AudioManager.I.Sfx("click"); if (onChanged != null) onChanged(); });
+                }
                 int level = added && fighter.loan ? fighter.level : h != null ? h.level : 0;
                 var lv = UI.Text(cell, c.ShortName + (level > 0 ? "  Lv " + level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(130, 32));
@@ -549,58 +569,53 @@ namespace Aetherweave
             {
                 // before presets open: Auto and Edit team (once Build Team is open), and when presets arrive
                 UI.VLayout(right, 10);
-                if (Unlocks.Has(Feature.BuildTeam))
-                {
-                    var r0 = Row(right, 60, 10);
-                    UI.Size(UI.Button(r0, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); if (onChanged != null) onChanged(); }, BtnStyle.Gold, 22), 150, 56);
-                    UI.Size(UI.Button(r0, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 22), 180, 56);
-                }
+                if (Unlocks.Has(Feature.BuildTeam)) TeamButtons(right, onChanged, false);
                 var lt = UI.Text(right, "Team presets: " + Unlocks.LockText(Feature.Presets).Replace("Clear", "clear") + ".", 20, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
                 UI.Size(lt, -1, 60);
                 return box.rectTransform;
             }
-            UI.VLayout(right, 8);
-            var head = Row(right, 44, 8);
-            var hl = UI.Text(head, "Presets", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(hl, 86, 44);
-            int page = Mathf.Clamp(Game.Save.presetPage, 0, 1);
-            for (int p = 0; p < 2; p++)
+            // three thumb-sized buttons (Kyle, 27 Dec); the ten presets were 3.5 mm chips here, and are a window of their own now
+            UI.VLayout(right, 10);
+            TeamButtons(right, onChanged, true);
+            return box.rectTransform;
+        }
+
+        static void TeamButtons(RectTransform right, Action onChanged, bool presets)
+        {
+            var row = Row(right, 88, 12);
+            Action<Button> wide = b => UI.Size(b, 0, 88, 1);
+            wide(UI.Button(row, "Auto", () =>
             {
-                int pp = p;
-                var pb = UI.Button(head, (p * 5 + 1) + "-" + (p * 5 + 5), () => { Game.Save.presetPage = pp; Game.Commit(); if (onChanged != null) onChanged(); }, p == page ? BtnStyle.ChipOn : BtnStyle.Chip, 18);
-                UI.Size(pb, 66, 40);
-            }
-            var edit = UI.Button(head, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Ghost, 18);
-            UI.Size(edit, 112, 40);
-            var presets = Game.Presets();
-            var grid = UI.Node("Shortcuts", right);
-            UI.Size(grid, -1, 120);
-            var gl = UI.Grid(grid, new Vector2(118, 56), new Vector2(8, 8));
-            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3;
-            for (int i = page * 5; i < page * 5 + 5; i++)
-            {
-                int idx = i;
-                bool empty = Game.PresetEmpty(i);
-                string nm = presets[i].name;
-                if (nm.Length > 10) nm = nm.Substring(0, 10);
-                var b = UI.Button(grid, (i + 1) + ". " + nm, () =>
-                {
-                    if (empty) { GameRoot.I.Toast("Preset " + (idx + 1) + " is empty. Save one in Team > Presets."); return; }
-                    if (!Game.LoadPreset(idx)) { GameRoot.I.Toast("None of that preset's heroes are owned"); return; }
-                    AudioManager.I.Sfx("click");
-                    if (onChanged != null) onChanged();
-                }, empty ? BtnStyle.Dark : BtnStyle.Chip, 17);
-                if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
-            }
-            // the sixth cell: auto party (the five strongest heroes)
-            UI.Button(grid, "Auto", () =>
-            {
-                Game.AutoTeam();
-                AudioManager.I.Sfx("buff");
+                Game.AutoTeam(); AudioManager.I.Sfx("buff");
                 GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0"));
                 if (onChanged != null) onChanged();
-            }, BtnStyle.Gold, 18);
-            return box.rectTransform;
+            }, BtnStyle.Gold, 28));
+            if (presets) { wide(UI.Button(row, "Presets", () => PresetWindow(onChanged), BtnStyle.Dark, 28)); row = Row(right, 88, 12); }
+            wide(UI.Button(row, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 28));
+        }
+
+        /// <summary>The ten presets as big buttons: tap one and it is the team.</summary>
+        static void PresetWindow(Action onChanged)
+        {
+            var m = GameRoot.I.Modal(1340);
+            GameRoot.ModalTitle(m, "Team presets");
+            var presets = Game.Presets();
+            var grid = GridCols(m, new Vector2(622, 100), 10, 2, 12);
+            for (int i = 0; i < 10; i++)
+            {
+                int idx = i; bool empty = Game.PresetEmpty(i); int power = 0;
+                foreach (var id in presets[i].members) if (!string.IsNullOrEmpty(id) && Game.Owned(id) != null) power += Game.Power(id);
+                var b = UI.Button(grid, (i + 1) + ".  " + presets[i].name + (empty ? "   <size=24>empty</size>" : "   <size=24>power " + power.ToString("N0") + "</size>"), () =>
+                {
+                    if (empty) { GameRoot.I.Toast("Preset " + (idx + 1) + " is empty. Save one in Build Team > Presets."); return; }
+                    if (!Game.LoadPreset(idx)) { GameRoot.I.Toast("None of that preset's heroes are owned"); return; }
+                    AudioManager.I.Sfx("click");
+                    GameRoot.I.CloseModal();
+                    if (onChanged != null) onChanged();
+                }, BtnStyle.Dark, 28);
+                if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }
 
         public static RectTransform GridOf(Transform parent, Vector2 cell, int count, float width = 1760)
@@ -614,6 +629,42 @@ namespace Aetherweave
             int rows = Mathf.CeilToInt(count / (float)cols);
             UI.Size(g, -1, Mathf.Max(0, rows * (cell.y + 16) - 16));
             return g;
+        }
+    }
+
+    /// <summary>The small team row's places as somewhere to drop a held portrait (Kyle, 28 Dec). The place under the finger lights up.</summary>
+    public class MiniTeamDrop : MonoBehaviour
+    {
+        public readonly System.Collections.Generic.List<RectTransform> cells = new System.Collections.Generic.List<RectTransform>();
+        Image glow;
+
+        int SlotAt(Vector2 at)
+        {
+            for (int i = 0; i < cells.Count; i++) if (cells[i] != null && RectTransformUtility.RectangleContainsScreenPoint(cells[i], at, null)) return i;
+            return -1;
+        }
+
+        void Light(int slot, int from)
+        {
+            if (slot < 0 || slot == from) { if (glow != null) glow.gameObject.SetActive(false); return; }
+            if (glow == null) { glow = UI.Image(cells[slot], new Color(1f, 0.82f, 0.36f, 0.42f), UI.Rounded, "Glow"); glow.raycastTarget = false; }
+            glow.gameObject.SetActive(true);
+            glow.transform.SetParent(cells[slot], false); glow.transform.SetAsLastSibling();
+            UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+        }
+
+        /// <summary>Makes something draggable onto the row. lift: the part that follows the finger (null: all of it).
+        /// done: the place he was dropped on, -1 off the team; not called when he is put back where he was.</summary>
+        public void Drag(GameObject what, string heroId, int from, RectTransform lift, float scale, Action<int> done)
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+            var g = what.GetComponent<Graphic>(); if (g != null) g.raycastTarget = true;
+            var d = what.AddComponent<TeamDrag>();
+            d.heroId = heroId; d.fromSlot = from; d.layer = (RectTransform)canvas.rootCanvas.transform; d.lift = lift; d.liftScale = scale * 1.12f;
+            d.slotAt = SlotAt;
+            d.onHover = slot => Light(slot, from);
+            d.onDrop = (x, slot) => { if (slot != from || from < 0) done(slot); };
         }
     }
 

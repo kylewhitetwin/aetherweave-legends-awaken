@@ -404,7 +404,7 @@ namespace Aetherweave
         public Emotion emotion = Emotion.Neutral;
         public List<StoryChoice> choices = new List<StoryChoice>();
         [Header("Staging")]
-        [Tooltip("How the speaker comes on stage if they are not there yet: walk, run, leap, stride, fade, drop, rise. Empty walks in.")]
+        [Tooltip("How the speaker comes on stage if they are not there yet: walk, run, leap, stride, fade, drop, rise. Empty walks in. On a Stage line, pass runs them right across the stage and away.")]
         public string enter;
         [Tooltip("After this line the speaker leaves: walk, run, flee, leap, stride, fade, sink. \"stay\" keeps them on stage to the end of the scene.")]
         public string exit;

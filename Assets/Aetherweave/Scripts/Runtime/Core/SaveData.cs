@@ -97,6 +97,12 @@ namespace Aetherweave
     {
         public string id;
         public int currency, bestScore;
+        /// <summary>The event's game: rounds played, and whether one was ever finished (scenes that wait for it).</summary>
+        public int miniPlays;
+        public bool miniDone;
+        /// <summary>A game with levels: how many were finished in order, and the best score on each.</summary>
+        public int miniLevel;
+        public List<int> miniBest = new List<int>();
         public List<string> cleared = new List<string>();
         public List<string> firstClaimed = new List<string>();
         public List<PurchaseCount> bought = new List<PurchaseCount>();
@@ -260,6 +266,8 @@ namespace Aetherweave
         public bool farmSeen;
         /// <summary>Ari, the gift for finishing Act 1 (Lin until 27 Dec), has been given (Act1Gift; once per save).</summary>
         public bool act1Gift;
+        /// <summary>The stages whose hero rewards have been given (MissionHeroes; once per save).</summary>
+        public List<string> heroRewards = new List<string>();
         /// <summary>Bound from Beyond (BeyondShop, 26 Dec): Beyond Threads, the Act 1 chapters (indices) that have paid theirs,
         /// whether the one-time back pay ran, the shop items bought (ids, once each) and whether the title was given.</summary>
         public int beyondThreads;

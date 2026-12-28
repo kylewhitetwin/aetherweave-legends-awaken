@@ -14,6 +14,8 @@ namespace Aetherweave
         public int tierMin = 1, tierMax = 3;
         public int waves = 2;
         public int enemiesPerWave = 3;
+        [Tooltip("Monster HP (power) and ATK (attack) multipliers, fitted by Tools/sim (fittowers).")]
+        public float power = 1f, attack = 1f;
         [Tooltip("Optional boss in the last wave.")]
         public EnemyData boss;
     }
@@ -33,9 +35,9 @@ namespace Aetherweave
         [Tooltip("Monsters drawn for floors, by tier.")]
         public List<EnemyData> pool = new List<EnemyData>();
         public List<DungeonFloor> floors = new List<DungeonFloor>();
-        [Tooltip("Relic rarity odds by floors cleared (index 0-10): chance of 4-star and of 5-star. The rest is 3-star.")]
-        public float[] chance4 = { 0, 0, 0, 0, 0, 0, 0.30f, 0.40f, 0.50f, 0.55f, 0f };
-        public float[] chance5 = { 0, 0, 0, 0, 0, 0, 0.05f, 0.10f, 0.18f, 0.28f, 1f };
+        [Tooltip("Relic rarity odds by floors cleared (index 0-10): chance of 4-star and of 5-star. The rest is 3-star. 1-2 floors always give 3-star.")]
+        public float[] chance4 = { 0, 0, 0, 0.30f, 0.40f, 0.50f, 0.55f, 0.55f, 0.55f, 0.50f, 0f };   // owner, 27 Dec: from 3 floors (level 31), as floors now run to level 100
+        public float[] chance5 = { 0, 0, 0, 0.02f, 0.05f, 0.08f, 0.12f, 0.18f, 0.28f, 0.40f, 1f };
         [Tooltip("Blessings offered after each floor.")]
         public int choices = 3;
     }

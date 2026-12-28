@@ -236,6 +236,13 @@ namespace Aetherweave.EditorTools
                     m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
                     m.EnableKeyword("_EMISSION");
                 });
+                // cut-out leaves: nothing else in the project uses URP Lit's alpha clip, so without this material a build drops it
+                // and every plant shows as a black square on the phone (Kyle, 27 Dec)
+                Template("AW_LitCut", lit, m =>
+                {
+                    m.SetFloat("_AlphaClip", 1f); m.SetFloat("_Cutoff", 0.45f); m.SetFloat("_Cull", 0f);
+                    m.EnableKeyword("_ALPHATEST_ON"); m.SetOverrideTag("RenderType", "TransparentCutout"); m.renderQueue = 2450;
+                });
                 var water = Shader.Find("Aetherweave/WaterURP");
                 if (water == null) notes.Add("Aetherweave/WaterURP shader didn't import");
                 refs.water = water != null ? Template("AW_Water", water, null) : null;

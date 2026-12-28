@@ -105,7 +105,7 @@ namespace Aetherweave
                 case ShopItemKind.EventCurrency:
                     if (ev == null) return null;
                     EventSys.Save(ev).currency += i.amount;
-                    return "+" + i.amount + " " + ev.currencyName + "s";
+                    return "+" + i.amount + " " + ev.CurrencyNames + "";
                 case ShopItemKind.Gems: s.gems += i.amount; return "+" + i.amount.ToString("N0") + " Aether Gems";
                 case ShopItemKind.Gold: s.gold += i.amount; return "+" + i.amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");

@@ -441,7 +441,7 @@ namespace Aetherweave
                     var md = GameRoot.I.Modal(860);
                     GameRoot.ModalTitle(md, Event.displayName);
                     if (!string.IsNullOrEmpty(Event.subtitle)) GameRoot.ModalText(md, Event.subtitle, 24, UI.Mute);
-                    GameRoot.ModalText(md, "Missions cleared  <b>" + EventSys.ClearedCount(Event) + " / " + Event.missions.Count + "</b>\n" + Event.currencyName + "s  <b>" + EventSys.Currency(Event).ToString("N0") + "</b>" + (string.IsNullOrEmpty(Event.endDate) ? "" : "\nEnds " + Event.endDate), 28);
+                    GameRoot.ModalText(md, "Missions cleared  <b>" + EventSys.ClearedCount(Event) + " / " + Event.missions.Count + "</b>\n" + Event.CurrencyNames + "  <b>" + EventSys.Currency(Event).ToString("N0") + "</b>" + (string.IsNullOrEmpty(Event.endDate) ? "" : "\nEnds " + Event.endDate), 28);
                     var row = GameRoot.ButtonRow(md);
                     UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 64);
                     AudioManager.I.Sfx("choice");

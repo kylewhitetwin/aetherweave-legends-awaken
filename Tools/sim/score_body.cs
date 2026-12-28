@@ -54,12 +54,38 @@ if(mode=="heroes"){
    line+="\t"+(sum/fights.Count).ToString("0.0000",inv); }
   c.statModifiers=was; Console.WriteLine(line); }
 }
+// towers and the Depths (owner, 27 Dec: "the whole game", "a real climb"): each floor is fought at its own level by the build a
+// player has there. Levels past the campaign (Act 2, to 100) use a guessed build that keeps growing at the Act 1 pace.
+Func<int,float[]> PathAt=L=>{ int ch=Math.Max(1,(L+4)/5); if(ch<=PATH.Length) return PATH[ch-1]; var q=PATH[PATH.Length-1]; int x=ch-PATH.Length;
+  return new[]{Math.Min(1f,q[0]+0.04f*x),q[1],Math.Min(5f,q[2]+x/4),x>=4?5f:q[3],Math.Min(10f,q[4]+x/2)}; };
+var TWEL=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","corin","garrick"}},{"verdant",new[]{"thane","rowan","pip","reyn","xico"}},{"tide",new[]{"marrek","ishan","hector","finn","pizo"}},{"solar",new[]{"lucien","toma","tavi","renzo","kesh"}},{"arcane",new[]{"noct","lumen","jasper","ozric","ollin"}}};
+// every floor: [name, kind, stage samples, teams]. A Depths floor is drawn fresh each day, so it is six days' draws.
+var TF=new List<object[]>();
+foreach(var tw in new[]{"starlit","prism"}){ var fl=tw=="starlit"?starlit:prism; var fe=tw=="starlit"?starlitE:prismE; for(int i=0;i<fl.Count;i++){
+  var tms=tw=="prism"&&TWEL.ContainsKey(fe[i])?new[]{TWEL[fe[i]]}:new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]};
+  TF.Add(new object[]{tw+" "+(i+1),(i+1)%5==0?"boss":"normal",new[]{fl[i]},tms}); } }
+for(int f=0;f<dfl.Count;f++){ var q=dfl[f]; var days=new List<StageData>(); for(int day=0;day<6;day++){ var rng=new System.Random(1000*f+day);
+  var pool=new List<EnemyData>(); foreach(var e in dpool) if(!e.isBoss&&e.tier>=q[1]&&e.tier<=q[2]) pool.Add(e); if(pool.Count==0) foreach(var e in dpool) if(!e.isBoss) pool.Add(e);
+  var st=new StageData(); st.level=q[0]; st.enemyPower=dpa[f][0]; st.enemyAttack=dpa[f][1]; st.waves=new List<EnemyWave>();
+  for(int w=0;w<Math.Max(1,q[3]);w++){ var wave=new EnemyWave(); for(int k=0;k<Mathf.Clamp(q[4],1,4);k++) wave.enemies.Add(pool[rng.Next(pool.Count)]); st.waves.Add(wave); }
+  if(dboss[f]!=null){ var last=st.waves[st.waves.Count-1].enemies; if(last.Count>=3) last[1]=dboss[f]; else last.Add(dboss[f]); } days.Add(st); }
+  TF.Add(new object[]{"depths "+(f+1),dboss[f]!=null?"boss":"normal",days.ToArray(),new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]}}); }
+// [win %, rounds, heroes lost, lowest team's win %] over every sample and team, heroes at level L
+Func<StageData[],string[][],int,int,float[]> TAvg=(sts,tms,L,runs)=>{ var p=PathAt(L); float w=0,r=0,d=0,lo=100; int c=0; foreach(var st in sts) foreach(var ids in tms){ var q=Fight(st,()=>Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),runs,900); w+=q[0]; r+=q[1]; d+=q[2]; lo=Math.Min(lo,q[0]); c++; } return new[]{w/c,r/c,d/c,lo}; };
 if(mode=="towers"){
- // [level, climb, weapon, weapon rank, relic, moves] of three stages of a player's growth
- var gr=new Dictionary<string,float[]>{{"growing",new[]{0.8f,0.25f,2,1,3,6}},{"strong",new[]{1f,0.6f,2,3,4,8}},{"best",new[]{1f,1f,1,5,5,10}}};
- var el=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","corin","garrick"}},{"verdant",new[]{"thane","rowan","pip","reyn","xico"}},{"tide",new[]{"marrek","ishan","hector","finn","pizo"}},{"solar",new[]{"lucien","toma","tavi","renzo","kesh"}},{"arcane",new[]{"noct","lumen","jasper","ozric","ollin"}}};
- int n=-1; foreach(var tw in new[]{"starlit","prism"}){ var fl=tw=="starlit"?starlit:prism; var fe=tw=="starlit"?starlitE:prismE; for(int i=0;i<fl.Count;i++){ n++; if(n%parts!=part) continue; var st=fl[i];
-   var ids=tw=="prism"&&el.ContainsKey(fe[i])?el[fe[i]]:TEAMS[3]; var line="T\t"+tw+" "+(i+1)+"\t"+fe[i]+"\t"+st.level; foreach(var g in gr){ var q=g.Value; int L=Mathf.RoundToInt(cfg.maxLevel*q[0]); var r=Fight(st,()=>Squad(ids,L,q[1],(int)q[2],(int)q[3],(int)q[4],(int)q[5]),40,300); line+="\t"+g.Key+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); } }
+ for(int i=0;i<TF.Count;i++){ if(i%parts!=part) continue; var f=TF[i]; var sts=(StageData[])f[2]; var tms=(string[][])f[3]; int lv=sts[0].level;
+  var line="T\t"+(string)f[0]+"\t"+(string)f[1]+"\t"+lv+"\t"+F(sts[0].enemyPower)+"\t"+F(sts[0].enemyAttack);
+  foreach(var up in new[]{0,5,10}){ var q=TAvg(sts,tms,Math.Min(cfg.maxLevel,lv+1+up),sts.Length>1?10:24); line+="\t"+(up==0?"same":"plus"+up)+"="+F(q[0])+","+F(q[1])+","+F(q[2])+","+F(q[3]); }
+  Console.WriteLine(line); }
+}
+// fittowers: each floor's enemy HP (length) and ATK (danger) for GOAL="rounds,win,boss rounds,boss win" at the floor's own level
+if(mode=="fittowers"){
+ var gs=(Environment.GetEnvironmentVariable("GOAL")??"10,75,14,75").Split(','); float GR=float.Parse(gs[0],inv),GW=float.Parse(gs[1],inv),BR=float.Parse(gs[2],inv),BW=float.Parse(gs[3],inv);
+ for(int i=0;i<TF.Count;i++){ if(i%parts!=part) continue; var f=TF[i]; var sts=(StageData[])f[2]; var tms=(string[][])f[3]; bool boss=(string)f[1]=="boss"; int L=Math.Min(cfg.maxLevel,sts[0].level+1);
+  float gw=boss?BW:GW, gr=boss?BR:GR; int k=sts.Length>1?8:24; Action<float,float> Set=(xp,xa)=>{ foreach(var st in sts){ st.enemyPower=xp; st.enemyAttack=xa; } };
+  float ph=1f,pa=1f; for(int it=0;it<12;it++){ float lo2=0.01f,hi2=30f; for(int b=0;b<10;b++){ float mm=Mathf.Sqrt(lo2*hi2); Set(ph,mm); if(TAvg(sts,tms,L,k*2)[0]>=gw) lo2=mm; else hi2=mm; } pa=lo2; Set(ph,pa); var q=TAvg(sts,tms,L,k*3); if(Math.Abs(q[1]-gr)<0.6f) break; ph*=Mathf.Clamp(Mathf.Pow(gr/Mathf.Max(1f,q[1]),1.15f),0.6f,1.7f); }
+  Set(ph,pa); var r0=TAvg(sts,tms,L,k*6); var r5=TAvg(sts,tms,Math.Min(cfg.maxLevel,L+5),k*6);
+  Console.WriteLine("F\t"+(string)f[0]+"\t"+(string)f[1]+"\t"+sts[0].level+"\t"+ph.ToString("0.000",inv)+"\t"+pa.ToString("0.000",inv)+"\t"+F(r0[0])+"\t"+F(r0[1])+"\t"+F(r0[2])+"\t"+F(r0[3])+"\t"+F(r5[0])); }
 }
 if(mode=="events"){
  int n=-1; for(int i=0;i<CAMP.Count;i++){ var st=CAMP[i]; int ch; if(st.waves.Count==0 || int.TryParse(CAMPN[i].Split('-')[0],out ch)) continue; n++; if(n%parts!=part) continue; int L=Math.Min(cfg.maxLevel,st.level+1); var line="E\t"+CAMPN[i]+"\t"+(HasBoss(st)?"boss":"normal")+"\t"+st.level+"\t"+L;

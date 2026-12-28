@@ -33,7 +33,7 @@ namespace Aetherweave
         readonly BattleOutcome outcome;
         bool Real { get { return outcome != null; } }
         bool finished;   // the fight is over and the results are on their way
-        public BattleStageScreen() { }
+        public BattleStageScreen() { practice = PracticeNext; PracticeNext = false; }
         public BattleStageScreen(BattleRequest r) { outcome = new BattleOutcome(r); }
 
         /// <summary>The build step shown in the title (doc, "Build order").</summary>
@@ -137,8 +137,9 @@ namespace Aetherweave
         public override void Build()
         {
             pitch = Pref("pitch", DefPitch); yaw = Pref("yaw", DefYaw); fov = Pref("fov", DefFov); dist = Pref("dist", DefDist); if (Mathf.Approximately(dist, 17f)) dist = DefDist;   // a saved old default follows the new one
-            var team = Real ? outcome.Team() : Game.TeamEntries();
-            stageData = Real ? outcome.Stage : Game.DB.stages.Find(s => s != null && s.id == "1-4" && s.waves.Count > 0);   // the new campaign: 1-3 is a story stage (25 Dec)
+            if (practice) stageData = Game.DB.stages.Find(s => s != null && s.id == "1-1");   // the battle lesson from the Codex
+            var team = Real ? outcome.Team() : practice && stageData != null ? Game.StageEntries(stageData) : Game.TeamEntries();
+            if (!practice || stageData == null) stageData = Real ? outcome.Stage : Game.DB.stages.Find(s => s != null && s.id == "1-4" && s.waves.Count > 0);   // the new campaign: 1-3 is a story stage (25 Dec)
             if (stageData == null && !Real) stageData = Game.DB.stages.Find(s => s != null && s.waves.Count > 0);
             if (stageData == null || team.Count == 0)
             {
@@ -148,7 +149,8 @@ namespace Aetherweave
                 return;
             }
             eng = new BattleEngine(stageData, team, Game.DB.battle, Real ? System.Environment.TickCount : 7, Real ? outcome.Formation : Game.Formation);
-            if (Real) { outcome.eng = eng; outcome.root = root; if (outcome.NeedsCoach) coachStep = 0; }   // Tezca's lesson in the first fight
+            if (Real) { outcome.eng = eng; outcome.root = root; eng.heroesHold = outcome.StoryOpeningBattle; if (outcome.NeedsCoach) StartLesson(false); }   // Tezca's lesson in the first fight
+            else if (practice) { eng.heroesHold = true; StartLesson(false); }
             eng.NextWave();   // the first wave's enemies
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
@@ -161,6 +163,7 @@ namespace Aetherweave
         public override void OnClose()
         {
             ended = true;
+            if (TutorialCoach.I != null) TutorialCoach.I.ClearHint();
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
             loop = null;
             if (fx != null) { fx.Clear(); fx = null; }
@@ -197,8 +200,21 @@ namespace Aetherweave
         /// <summary>Retreat (Escape, Android's Back): a real fight asks first; there is none in the story's opening battle.</summary>
         void Leave()
         {
-            if (!Real) { GameRoot.I.Navigate(ScreenId.Home); return; }
-            if (!finished && !outcome.StoryOpeningBattle) outcome.AskRetreat();
+            if (!Real) { GameRoot.I.Navigate(practice ? ScreenId.Account : ScreenId.Home); return; }
+            if (!finished && !outcome.StoryOpeningBattle) { paused = true; outcome.AskRetreat(); }
+        }
+
+        /// <summary>Pause: the fight waits behind a card with Continue and Retreat (Kyle, 27 Dec: fewer, bigger buttons in the
+        /// fight itself). It goes on when the card closes, however it closes (see Update).</summary>
+        void PauseMenu()
+        {
+            if (paused || finished || GameRoot.I.ModalOpen) return;
+            paused = true;
+            var m = GameRoot.I.Modal(760);
+            GameRoot.ModalTitle(m, "Paused");
+            UI.Size(UI.Button(m, "Continue", GameRoot.I.CloseModal, BtnStyle.Gold, 34), 520, 112);
+            if (Real && !teaching) UI.Size(UI.Button(m, "Battle lesson", () => { GameRoot.I.CloseModal(); ReplayLesson(); }, BtnStyle.Dark, 34), 520, 112);
+            if (practice || (Real && !outcome.StoryOpeningBattle)) UI.Size(UI.Button(m, "Retreat", () => { GameRoot.I.CloseModal(); Leave(); }, BtnStyle.Dark, 34), 520, 112);
         }
 
         // =====================================================================
@@ -681,6 +697,8 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || cam == null) return;
+            if (paused && !GameRoot.I.ModalOpen) paused = false;
+            if (targeting) TapAssist.Rest();   // the stage reads its own taps then
             // the layout asset was edited (Inspector, Play mode): everyone standing at home moves to the new spots
             if (layoutSeen != BattleStageLayout.Version) { bool first = layoutSeen < 0; layoutSeen = BattleStageLayout.Version; if (!first) Relayout(); }
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
@@ -732,6 +750,7 @@ namespace Aetherweave
             if (fresh)
             {
                 eng = new BattleEngine(stageData, Real ? outcome.Team() : Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
+                eng.heroesHold = Real && outcome.StoryOpeningBattle;
                 eng.NextWave();
                 if (fx != null) fx.Clear();
                 PlaceAll();
@@ -785,7 +804,8 @@ namespace Aetherweave
                 if (step == BattleStep.Victory || step == BattleStep.Defeat)
                 {
                     bool won = step == BattleStep.Victory, quiet = won && eng.Yielded;   // the story takes over (11-27): no fanfare
-                    if (coachStep >= 0 || (Real && outcome.NeedsCoach)) CoachDone(true);
+                    if (Real && outcome.NeedsCoach && !teaching) Tutorial.Finish("battle");
+                    EndLesson();
                     finished = true;
                     if (!quiet) AudioManager.I.Sfx(won ? "victory" : "defeat");
                     if (!quiet) foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
@@ -813,6 +833,7 @@ namespace Aetherweave
                         yield break;
                     }
                     ended = true;
+                    if (practice) { yield return new WaitForSecondsRealtime(1.6f); if (GameRoot.I.Current == this) Leave(); }
                     yield break;
                 }
                 var u = eng.current;
@@ -824,7 +845,6 @@ namespace Aetherweave
                     BattleUnit target = null;
                     ActionKind kind = ActionKind.Attack;
                     committed = false;
-                    if (coachStep >= 0 && Tutorial.Active && !AutoNow) CoachTurn(u); else required = -1;
                     if (!AutoNow)
                     {
                         // your move: the 2x2 commands, then tap an enemy (or the same command again for the glowing one)
@@ -837,10 +857,12 @@ namespace Aetherweave
                         if (selected == null || selected.dead || !legal.Contains(selected)) selected = eng.DefaultTarget(u, ActionKind.Attack);
                         targeting = true;
                         ShowTargets(true);
+                        TeachTurn(u);   // after the targets are known: the aim step points at one
+                        hud.ShowCommands(u, eng);   // and after the lent energy
                         while (!committed && !AutoNow && !ended) yield return null;
                         acting = null; targeting = false;
                         hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
-                        if (coachStep >= 0) CoachDone(false);
+                        TeachDone();
                         if (committed) { kind = pickedKind; target = pickedTarget; }
                     }
                     if (!committed)
@@ -858,6 +880,7 @@ namespace Aetherweave
                     events = eng.EnemyAct(u);
                 }
                 yield return Play(events);
+                yield return TellWeak();
                 eng.EndTurn(u);
                 yield return Wait(0.2f);
             }
@@ -1113,6 +1136,7 @@ namespace Aetherweave
                         fx.Impact(Chest(tf), col, big);
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
+                        if (e.weak) TeachWeak(e.source, e.target);
                         if (e.weak) fx.Number(Head(tf) + Vector3.up * 0.8f, "WEAK", Color.Lerp(col, Color.white, 0.25f), false);
                         if (!tf.u.dead) Act(tf, e.guarded ? "guard" : "hurt");
                         hitStop = big || ultLanding ? 0.12f : 0.05f;
@@ -1233,7 +1257,7 @@ namespace Aetherweave
         {
             var u = acting;
             if (u == null || committed || paused || !eng.CanUse(u, k)) return;
-            if (required >= 0 && (int)k != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
+            if (Refused(k)) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
             if (k == ActionKind.Defend) { Commit(k, null); return; }
             var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
             Commit(k, aim);   // one tap (owner, 23 Dec): on the picked enemy if this move can reach him, else its usual target
@@ -1259,6 +1283,7 @@ namespace Aetherweave
                 if (d < reach * f.scale * 1.6f && d < bestD) { bestD = d; best = f; }
             }
             if (best == null) return;
+            TeachAimed();
             selected = best.u;   // picks the target; the next command goes to him (owner, 23 Dec: one tap per command)
             Haptics.Tick();
         }
@@ -1406,9 +1431,9 @@ namespace Aetherweave
 
         void BackButton(RectTransform parent)
         {
-            var b = UI.Button(parent, Real ? "Retreat" : "Back", Leave, BtnStyle.Dark, 26);
-            if (Real && outcome.StoryOpeningBattle) b.gameObject.SetActive(false);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(196, 76));
+            if (Real || practice) return;   // Retreat is on the Pause card
+            var b = UI.Button(parent, "Back", Leave, BtnStyle.Dark, 26);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(17, -7), new Vector2(150, 78));
         }
 
         void BuildHud()
@@ -1419,7 +1444,7 @@ namespace Aetherweave
             BackButton(topLeft);
             // owner, 23 Dec: the beta title line is gone; the stage and wave sit on a dark tablet beside Back
             var waveTab = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
-            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(232, -20), new Vector2(300, 76));
+            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(Real || practice ? 17 : 175, -7), new Vector2(Real || practice ? 295 : 230, 78));
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
@@ -1434,7 +1459,7 @@ namespace Aetherweave
             UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(170, 64));
             var reB = UI.Button(topLeft, "Restart", () => StartFight(true), BtnStyle.Dark, 22);
             UI.Place(reB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(206, -108), new Vector2(170, 64));
-            camB.gameObject.SetActive(!Real); reB.gameObject.SetActive(!Real);   // the camera tools belong to the test fight
+            camB.gameObject.SetActive(!Real && !practice); reB.gameObject.SetActive(!Real && !practice);   // the camera tools belong to the test fight
             Row(pt, 0, "Tilt", () => { pitch = Mathf.Clamp(pitch - 1f, 0f, 40f); Save(); }, () => { pitch = Mathf.Clamp(pitch + 1f, 0f, 40f); Save(); });
             Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); Relayout(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); Relayout(); });
             Row(pt, 2, "Lens", () => { fov = Mathf.Clamp(fov - 2f, 12f, 60f); Save(); }, () => { fov = Mathf.Clamp(fov + 2f, 12f, 60f); Save(); });
@@ -1454,18 +1479,17 @@ namespace Aetherweave
             // the battle screen (step 4): turn order, party, commands, speed / auto / pause, enemy bars
             hud = new StageHud(root);
             hud.TopLeft = topLeft;
-            hud.TopLeftWidth = 24 + 170 + 18 + 300;
             hud.TargetScale = BattleStageLayout.Current.hudScale;
             hud.OnCommand = OnCommand;
             hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
             hud.OnAuto = () =>
             {
-                if (coachStep >= 0 && coachStep < 5 && Tutorial.Active) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
-                if (coachStep >= 0) { CoachDone(true); Auto = true; } else Auto = !Auto;
+                if (teaching && !review && (practice || Tutorial.Active) && !(stepOn && step == Teach.Auto)) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
+                if (teaching) { EndLesson(); Auto = true; } else Auto = !Auto;
                 hud.SetAuto(AutoNow);
             };
-            hud.OnPause = () => { paused = !paused; Banner(paused ? "Paused" : "", UI.GoldLight); if (paused) bannerT = 9999f; else bannerT = 0f; };
+            hud.OnPause = PauseMenu;
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
             UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);

@@ -28,9 +28,9 @@ namespace Aetherweave
             UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, -24), new Vector2(420, 72));
             var count = UI.Text(o, have + " / " + heroes.Count, 30, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Place(count.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(490, -28), new Vector2(240, 68));
-            var close = UI.Button(o, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 26);
-            UI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -28), new Vector2(210, 66));
-            var body = UI.Fill(UI.Node("Shelf", o), 40, 116, 40, 20);
+            var close = UI.Button(o, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
+            UI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -20), new Vector2(240, 104));
+            var body = UI.Fill(UI.Node("Shelf", o), 40, 140, 40, 20);
             var content = UI.Scroll(body, 0, 12);
             UI.AddScrollBar(content);
             var grid = Widgets.GridOf(content, new Vector2(270, 290), heroes.Count, w - 180f);

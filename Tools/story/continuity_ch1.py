@@ -42,7 +42,7 @@ def main():
     # 1-1: Ollin looks the same in every scene (the young hero, not the adult cast art)
     for l in sc["stage_1-1_out"]["lines"]:
         if l.get("speaker") == "ollin" and l.get("name") == "Ollin": del l["name"]; n += 1
-    # 1-3: Balam gives the arrowhead back, so Tezca still has it for Garrick (1-13) and Tochi (2-14)
+    # 1-3: Balam gives the arrowhead back, so Tezca still has it for Garrick (1-13) and Tochi (2-9)
     lines = sc["stage_1-3"]["lines"]
     if not any("Keep it. Show it" in l.get("text", "") for l in lines):
         at = next(i for i, l in enumerate(lines) if l.get("text", "").startswith("The city needs calming"))

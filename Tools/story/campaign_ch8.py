@@ -50,7 +50,7 @@ def card(name, bg, text):
 
 stage("8-1", "South by Sea", 59, 1.0, [], "home",
       ("South by Sea", "council", [
-          ("N", "The council hall, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor."),
+          ("N", "The council chamber, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor."),
           ("S", "tezca_prince", "serious", "Father. The next piece is there. South, across the sea, in the mountains."),
           ("N", "Balam looks at the drawing for a long time. Since the night by the door, he has said nothing about the wheel."),
           ("S", "Balam", None, "...Go."),
@@ -65,7 +65,7 @@ stage("8-1", "South by Sea", 59, 1.0, [], "home",
           ("N", "Mazātl opens his mouth, then closes it."),
           ("S", "rowan", "sad", "...Then come back with all your fingers. I'm counting."),
           ("S", "xico", "serious", "If you meet the one who sells the steel, bring me back his name."),
-          ("N", "Kanek leans in the doorway, as if he's always been there."),
+          ("N", "Kanek leans against a pillar, as if he's always been there."),
           ("S", "marrek", "happy", "I'll take you as far as the land narrows. After that you walk. Boats don't climb mountains. Small fee."),
           ("C", "marrek", [("What's the fee this time?", "I'll think of one. I always do."),
                            ("Thank you, Kanek.", "Don't thank me. It makes me nervous.")]),

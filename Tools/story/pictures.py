@@ -6,9 +6,9 @@ import json, os, sys
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets/Aetherweave/Content/default_content.json")
 PLACES = [
  ("tut_prologue", "cg_01_first_sight", "You lie at the foot of a great stone wheel", "You're not what I asked for."),
- ("tut_prologue", "cg_02_father_kneels", "I'm sorry. I'm so sorry.", "We will make this right, together."),
- ("stage_2-13", "cg_09_yaretzi", "An old tamandua sits on the step", "His son. Not his warriors."),
- ("stage_3-8_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
+ ("stage_1-1_out", "cg_02_father_kneels", "I'm sorry. I'm so sorry.", "We will make this right, together."),
+ ("stage_2-8", "cg_09_yaretzi", "An old tamandua sits on the step", "His son. Not his warriors."),
+ ("stage_3-6_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
  ("stage_4-7", "cg_10_tochin_waves", "Tochin sits up, half asleep", "The shadow freezes."),
  ("stage_4-16", "cg_11_floor_bursts", "The floor bursts.", "Sorry! Wrong room!"),
  ("stage_5-16", "cg_12_star_calendar", "Chained to the calendar is", "You asked for us."),

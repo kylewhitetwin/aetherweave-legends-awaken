@@ -8,7 +8,7 @@ come in (1-1 and its scenes are kept as they were). Run once from the repo root:
 
 Script lines: ("N", text) narration; ("S", speaker, emotion, text) a line (speaker = hero id, or "Name" with a capital
 for a named person with Story/Cast art); ("C", asker, [(choice, reply), ...]) a Weaver choice; ("CB", asker,
-[(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change.
+[(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change; ("L", {...}) a line written out in full.
 """
 import json, os, sys
 import loans   # trial fighters: who the story puts in a fight, and who may be borrowed
@@ -53,6 +53,8 @@ def scene(sid, title, bg, script):
             elif k == "X":   # somebody leaves the stage
                 hero, name = who(it[1]); on.pop(it[1], None)
                 lines.append(dict({"kind": "Stage", "speaker": hero, "text": "", "exit": "fade", "choices": []}, **({"name": name} if name else {})))
+            elif k == "L":   # a line written out in full (staging and all)
+                lines.append(dict(it[1]))
             elif k == "BG":
                 lines.append({"kind": "Background", "speaker": "", "text": "", "bg": it[1], "choices": []}); on.clear()
             elif k == "C":
@@ -90,35 +92,47 @@ def stage(sid, name, level, power, waves, intro=None, outro=None):
 
 stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
       ("The Canal Gardens", "sanctum", [
-          ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
+          ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
           ("S", "Itzel", "serious", "No fur. No feathers. No scales. And the wheel chose this."),
           ("S", "tezca_prince", "embarrassed", "The wheel chose them. I just turned it."),
           ("S", "Itzel", "angry", "You turned what no one has turned in fifty years, against your father's law. Pray the sun forgives you before he does."),
           ("N", "A drum sounds from the palace. Itzel turns away."),
-          ("S", "Itzel", "serious", "The council sits. You will stay inside these walls, Prince, both of you, until it is decided what this stranger is."),
+          ("S", "Itzel", "serious", "The council sits. You will stay inside the palace, Prince, both of you, until it is decided what this stranger is."),
           ("N", "She sweeps out. Tezca lets out a long breath."),
-          ("BG", "home"),
-          ("N", "Later, in the guest loft. A pebble clicks against the shutter. Below the window, Reyn crouches on the canal wall."),
+          ("BG", "palace_day"),
+          ("N", "Later that morning, in the guest loft. A pebble skips across the floor. Reyn is crouched on the ledge outside the open window."),
           ("S", "reyn", "serious", "More tracks at the canal gardens. Beasts again. Fresh ones."),
           ("S", "tezca_prince", "sad", "I'm not allowed out."),
           ("S", "reyn", None, "I didn't ask you. I'm telling Tlachi. You can do what you like."),
           ("N", "He drops out of sight. Tezca looks at the Weaver, then at the door."),
           ("S", "tezca_prince", "happy", "...The council always takes all morning."),
           ("C", "tezca_prince", [("Let's go.", ""), ("(Nod.)", "")]),
+          ("BG", "palace_court"),
           ("N", "In the corridor, Ollin is folding linens. He looks at them. He looks at the window. He sighs."),
           ("S", "ollin", "sad", "I didn't see anything. Be back before the council ends, master. Please."),
-          ("BG", "dawn"),
+          ("BG", "chinampas"),
           ("N", "At the garden gate, Mazātl is waiting with his satchel, as if he'd been invited."),
-          ("S", "rowan", "happy", "Reyn said beasts. Beasts means bites. Bites means you need me."),
+          ("S", "rowan", "happy", "Beasts means bites. Bites means you need me."),
           ("S", "tezca_prince", "surprised", "How did you even know?"),
           ("S", "rowan", "happy", "The flowers told me. ...And Reyn walked past the clinic muttering."),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tochin pops up behind him, broom in hand.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "And me!", "choices": [], "emotion": "happy", "enter": "run", "from": "left", "at": "centerright"}),
           ("N", "Tlachi is already there, tepoztopilli on his shoulder, Reyn beside him."),
           ("S", "hector", "serious", "Young lord. You're meant to be in the palace."),
           ("S", "tezca_prince", "happy", "Then you'd better come with us, so I'm safe."),
           ("N", "Tlachi closes his eyes, just for a moment."),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Shouts from the gardens.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "", "react": "quake"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Deer Servant Woman", "enter": "pass", "from": "right", "react": "flip"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Opossum Girl", "enter": "pass", "from": "right", "react": "flip"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Beasts in the rows! Run!", "choices": [], "emotion": "surprised", "name": "Farmer"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "exit": "fade"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "You're bleeding! Go to Renzo's, he'll see to you!", "choices": [], "emotion": "surprised"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Stay close, young lord.", "choices": [], "emotion": "serious"}),
       ]),
-      ("The Arrowhead in the Reeds", "dawn", [
-          ("N", "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp."),
+      ("The Arrowhead in the Reeds", "chinampas", [
+          ("N", "Afterwards, Mazātl kneels by a wounded Mossling, one hand on its moss. Reyn eases something from its side: a black arrowhead, heavy and sharp."),
           ("S", "reyn", "serious", "Iron. Nobody here works iron."),
           ("S", "hector", "serious", "Then who does?"),
           ("S", "reyn", "serious", "And look at the tracks. They didn't wander in. Something was behind them, pushing. They weren't fleeing. They were driven."),
@@ -129,11 +143,11 @@ stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
 
 stage("1-3", "The Arrowhead", 3, 0.8, [],
       ("The Arrowhead", "council", [
-          ("N", "The council hall. Balam sits at the head of the table, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market."),
+          ("N", "The council chamber, open to the sky. Balam sits at the head of the ring of stone seats, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market."),
           ("S", "Yaotl", "serious", "Double the watch on the causeways. Whatever is coming, it comes from the east."),
           ("S", "Ameyal", None, "And the stranger in the guest loft? Do we double the watch on them too?"),
-          ("N", "The doors open. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The hall goes silent."),
-          ("N", "Tezca walks to the table and lays the black arrowhead in front of his father."),
+          ("N", "Footsteps on the stone. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl, Tochin and the Weaver behind him. The chamber goes silent."),
+          ("N", "Tezca crosses the floor and lays the black arrowhead at his father's feet."),
           ("S", "tezca_prince", "serious", "I went out. I took the Weaver. The others came because I asked. Blame me."),
           ("N", "The councillors murmur. Tezca stands very straight and waits for the storm. It doesn't come. Balam picks up the arrowhead and turns it over."),
           ("S", "Balam", "serious", "Where?"),
@@ -145,34 +159,53 @@ stage("1-3", "The Arrowhead", 3, 0.8, [],
           ("CB", "tezca_prince", [
               ("Then I'll stay close to him.", [("S", "tezca_prince", "embarrassed", "...You don't have to sound so sure.")]),
               ("Then let's find who's driving the beasts.", [("S", "Balam", "happy", "At least one of you is thinking ahead.")]),
-              ("(Nod in silence.)", [("S", "Yaotl", "serious", "It doesn't even speak."), ("S", "tezca_prince", "serious", "It speaks when it has something to say.")]),
+              ("(Nod in silence.)", [("S", "Yaotl", "serious", "It doesn't even speak."), ("S", "tezca_prince", "serious", "They speak when they have something to say.")]),
           ]),
           ("N", "Balam holds the arrowhead out to his son."),
           ("S", "Balam", "serious", "Keep it. Show it to anyone who might know where it was made."),
           ("S", "Balam", "serious", "The city needs calming, and you need to learn it. Help where you're needed. Take the Weaver with you. And come back before dark."),
           ("S", "tezca_prince", "serious", "Yes, Father."),
-          ("N", "As they leave, Tlachi lets out a breath he has been holding since the doors."),
+          ("N", "As they leave, Tlachi lets out a breath he has been holding since they walked in."),
           ("S", "hector", "surprised", "He didn't shout."),
           ("S", "tezca_prince", "sad", "I know. That was worse."),
       ]))
 
 stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
-      ("Herbs for the Clinic", "market", [
-          ("N", "Behind Renzo's market stall, the awnings have become a clinic. Every mat is taken by farmers hurt in the canal attack. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient and wraps another's leg with the same calm hands."),
-          ("S", "renzo", "serious", "Mind your feet. If you're not bleeding, sit down and I'll feed you. If you are, sit down and I'll feed you after."),
-          ("S", "tezca_prince", "serious", "My father sent us to help. All of us, the Weaver too."),
-          ("S", "renzo", "serious", "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway."),
-          ("S", "rowan", "happy", "I know the plots! I know which leaves are which!"),
-          ("S", "renzo", "serious", "Then go. And mind the beasts. They've been nosing round out there since yesterday."),
-          ("N", "He marks a tally on a post of the stall."),
-          ("S", "renzo", "happy", "That's twenty-three today. Twenty-three fed, too."),
+      ("Herbs for the Clinic", "renzo_stall", [
+          ("L", {"kind": "Stage", "speaker": "rowan", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Behind Renzo's market stall, every mat in the clinic is taken by people hurt in the market and the canal gardens. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient. Beside him, Mazātl wraps a farmer's leg.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Mind your feet. If you're not bleeding, sit down and I'll feed you. If you are, sit down and I'll feed you after.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left", "exit": "stay"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "I can walk. The maize won't wait.", "choices": [], "emotion": "serious", "name": "Farmer"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "It'll have to. That bite's as big as my hand. Hold still.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "They came through the rows like a flood. Didn't even stop to eat. They just ran.", "choices": [], "emotion": "serious", "name": "Farmer"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "And there was a horn, out past the trees. Not one of ours.", "choices": [], "emotion": "serious", "name": "Farmer"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl ties off the bandage. The farmer tests his leg, then sets an ear of maize beside Renzo's pot.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "For the next one.", "choices": [], "emotion": "happy", "name": "Farmer"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "exit": "fade"}),
+          ("L", {"kind": "Stage", "speaker": "hector", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Stage", "speaker": "reyn", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn, Tochin and the Weaver too.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft", "exit": "stay"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "The Weaver can carry a basket? Good. We're out of feverleaf and marigold. They grow on the herb plots out by the west causeway.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "I'll take you! I know which leaves are which!", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Then go. And mind the beasts. They've been nosing round out there since yesterday.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He marks a tally on a post of the stall.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "That's twenty-three patched up so far. Twenty-three fed, too.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "chinampas", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "On the path to the herb plots, the reeds shake. Mosslings push out and block the way.", "choices": []}),
       ]), None)
 
 stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
-      ("Among the Herb Plots", "dawn", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]), None)
+      ("Among the Herb Plots", "chinampas", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]),
+      ("Among the Herb Plots", "chinampas", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, Mazātl gathers the marigolds that are left and lays them in the Weaver's basket.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "That's the marigold. Now the feverleaf. It likes the shade.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Can I carry it? I won't drop it.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "You'll drop it.", "choices": [], "enter": "fade", "at": "right"}),
+      ]))
 
 stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
-      ("Lanu's Patch", "dawn", [
+      ("Lanu's Patch", "chinampas", [
           ("N", "In the shade at the end of the plots, a woolly possum hangs by his tail from a branch, glaring at them upside down."),
           ("S", "lanu", "angry", "Off. My. Plants."),
           ("S", "tezca_prince", "embarrassed", "We only need some feverleaf, for the clinic..."),
@@ -184,16 +217,20 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
           ("N", "A rustle in the brush. Beasts."),
           ("S", "lanu", "angry", "And get THOSE off my plants too."),
       ]),
-      ("Lanu's Patch", "dawn", [
+      ("Lanu's Patch", "chinampas", [
           ("N", "Afterwards, Lanu has gone back up his tree. A fourth stem of feverleaf lies on the path, neatly cut."),
           ("S", "rowan", "happy", "He likes us."),
           ("S", "reyn", None, "He tolerates us."),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "renzo_stall", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Back at the clinic, Renzo counts the stems and sets the water to boil.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Four stems. He only ever gives three.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Sit. Eat. Then there's an owl up by the temple with an empty schoolroom, and he could use some help.", "choices": [], "emotion": "happy"}),
       ]))
 
 stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
-      ("The Empty Schoolroom", "steps", [
+      ("The Empty Schoolroom", "school", [
           ("N", "A small schoolroom off the temple plaza. Rows of practice boards, and no children. Elden, an old owl with ink on his fingers, stands at the front lecturing to empty mats."),
-          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning."),
+          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning."),
           ("S", "tezca_prince", "confused", "Where is everyone?"),
           ("S", "elden", "sad", "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them."),
           ("N", "He smooths the feathers over his brow."),
@@ -202,12 +239,11 @@ stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
           ("S", "elden", "happy", "Splendid. I'll prepare a lesson on bravery. Short, I think. They'll have just seen some."),
       ]), None)
 
-stage("1-8", "The Schoolyard", 5, 0.85, [[T, M], [C, T, M]],
-      ("The Schoolyard", "steps", [("N", "The schoolyard, noon. The beasts don't want to leave either.")]), None)
-
-stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
-      ("Cuica's Dance", "steps", [
+stage("1-8", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
+      ("Cuica's Dance", "school", [
           ("N", "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them."),
+          ("L", {"kind": "Say", "speaker": "", "text": "I saw a light on the water last night. It was too big for a canoe.", "choices": [], "emotion": "sad", "name": "Opossum Girl", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Stage", "speaker": "", "name": "Opossum Girl", "exit": "fade"}),
           ("N", "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing."),
           ("S", "cuica", "happy", "Twelve sad faces? On my street? Absolutely not."),
           ("N", "He stamps a rhythm, claps twice, and fans out a step even the smallest child can copy. One giggles. Then they're all dancing behind him in a line, through the yard and into the schoolroom."),
@@ -215,74 +251,69 @@ stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("S", "cuica", "happy", "Nobody stays scared while they're dancing, Prince. They're too busy watching their feet."),
           ("N", "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door."),
           ("S", "elden", "serious", "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings."),
-          ("S", "tezca_prince", "awe", "Broken? The wheel was broken?"),
+          ("S", "tezca_prince", "awe", "A gift? Itzel said the shards were scattered."),
           ("S", "elden", None, "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then."),
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
-stage("1-10", "The Dawn Flour Porters", 6, 0.9, [[M, B, M], [C, B]],
-      ("The Dawn Flour Porters", "dawn", [
-          ("N", "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him."),
-          ("S", "renzo", "serious", "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there."),
-          ("N", "He presses warm tamales into everyone's hands."),
-          ("S", "renzo", None, "The stallholders say it's the masked one. The weasel. They always say it's the masked one."),
-      ]), None)
-
-stage("1-11", "The Road In", 7, 0.9, [[B, C], [B, M, C]],
-      ("The Road In", "dawn", [("N", "The road in, dawn. Flour on the stones.")]), None)
-
-stage("1-12", "Breno's Mask", 7, 0.9, [[B, T], [T, B, C]],
-      ("Breno's Mask", "dawn", [
-          ("N", "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple."),
-          ("S", "breno", None, "Before you say anything: no."),
-          ("S", "hector", "serious", "You're the one with the mask."),
-          ("S", "breno", "embarrassed", "I was born with the mask. Nobody ever believes that."),
-          ("N", "He points the apple at the trail."),
-          ("S", "breno", None, "Those prints have four toes. I have five. Your thief has fur, fangs and no manners."),
-          ("N", "Something snarls in the ditch."),
-          ("S", "breno", "happy", "See? For once, it wasn't me."),
-      ]),
-      ("Breno's Mask", "market", [
-          ("N", "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket."),
-          ("S", "renzo", "happy", "Well. He earned that one."),
-      ]))
-
-stage("1-13", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
-      ("Ore for the Forge", "market", [
+# the Glassfang Viper comes last, alone (Kyle, 28 Dec)
+stage("1-9", "Ore for the Forge", 8, 0.9, [[T, C], [T, C, "glassfang_viper"]],
+      ("Ore for the Forge", "garrick_forge", [
           ("N", "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead."),
           ("S", "garrick", "serious", "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate."),
           ("S", "tezca_prince", "serious", "We'll bring it."),
           ("S", "garrick", "happy", "Through the rough quarter? Beasts and worse. Mind your feet, Prince, and bring it back in one piece."),
           ("N", "Tezca shows him the arrowhead. Garrick stops humming."),
           ("S", "garrick", "serious", "Iron. I couldn't make that if I tried. That came off a ship."),
-      ]), None)
-
-stage("1-14", "The Rough Quarter", 8, 0.9, [[B, G], [T, B, G]],
-      ("The Rough Quarter", "market_eve", [("N", "The rough quarter, afternoon. Narrow lanes, too many shadows.")]), None)
-
-stage("1-15", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
-      ("Mapach's Orders", "dusk", [
-          ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters."),
-          ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
-          ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
-          ("S", "jasper", "happy", "I read everything I carry. How else would I know which ones are urgent?"),
-          ("N", "He hands Tezca a letter."),
-          ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
       ]),
-      ("Mapach's Orders", "dusk", [("N", "The porters head back to the forge. Garrick hums the whole way.")]))
+      ("Breno's Mask", "market_rooftops", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "On a wall above the rough quarter, a weasel with a dark mask across his eyes is eating a guava.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Before you say anything: no.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "You're the one with the mask.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "I was born with the mask. Nobody ever believes that.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He points the guava down the lane.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Quarry gate's that way. Go right at the well. The beasts like the left.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "And if you see boot prints with nails in them, walk the other way.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Stage", "speaker": "breno", "exit": "fade"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He's gone before anyone can thank him. So is Tlachi's lunch.", "choices": []}),
+      ]))
 
-stage("1-16", "The Runner", 9, 0.95, [],
-      ("The Runner", "palace", [
-          ("N", "Evening. The council is sitting late, and Tezca and the Weaver are outside the doors, reporting the day to Ollin, who is mostly relieved they're home."),
+stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],   # the Iron-Stung Boar (Kyle, 28 Dec); Bram fights and joins
+      ("Mapach's Orders", "dusk", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You read the chief's orders?", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "I read everything I carry. How else would I know which ones are urgent?", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He hands Tezca a letter.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The quarry gate shudders. Something huge hits it from the other side.", "choices": []}),
+          ("L", {"kind": "Stage", "react": "quake"}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Stand back, Weaver! This one's mine!", "choices": [], "emotion": "happy", "enter": "run", "from": "right", "at": "center"}),
+          ("L", {"kind": "Stage", "react": "quake"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The gate bursts. A boar the size of a house stands in the dust, foreign iron buried in its side.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "...All right. This one's ours.", "choices": [], "emotion": "surprised"}),
+      ]),
+      ("Mapach's Orders", "dusk", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The boar sinks to its knees, breathing hard.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "There, in its side. Hold him steady.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Easy. Easy. It's nearly out.", "choices": [], "emotion": "sad", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The iron comes free. The boar looks at Tochin for a long moment, then walks off toward the trees.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.", "choices": []}),
+      ]))
+
+stage("1-11", "The Runner", 9, 0.95, [],
+      ("The Runner", "palace_hall_night", [
+          ("N", "Evening. The council is sitting late, and Tezca and the Weaver are waiting beyond the pillars, reporting the day to Ollin, who is mostly relieved they're home."),
           ("N", "Feet slap on stone. A small mouse in a runner's sash comes flying up the corridor and nearly crashes into them."),
           ("S", "tavi", "surprised", "The Chief! I have to... the Chief!"),
           ("BG", "council"),
-          ("N", "He bursts through the council doors. Tezca and the Weaver follow him in."),
+          ("N", "He bursts in between the pillars. Tezca and the Weaver follow him."),
           ("S", "tavi", "serious", "Great Chief! Raiders! They hit a village on the jungle road, one that pays you tribute. Burned the granary. Took the young ones' food. Its chief says she'll speak only to the royal house."),
           ("N", "The council erupts."),
           ("S", "Yaotl", "angry", "The east again. I said so."),
           ("S", "Balam", "serious", "I cannot leave the council. Not now."),
-          ("N", "He looks down the table at his son. Something passes over his face: the chief and the father arguing, and the chief winning."),
+          ("N", "He looks across the ring of seats at his son. Something passes over his face: the chief and the father arguing, and the chief winning."),
           ("S", "Balam", "serious", "Tezca. You will go, in my name. Tlachi goes with you. Reyn. Mazātl, to heal. And the Weaver, since you are their keeper and they are yours."),
           ("S", "tezca_prince", "surprised", "Me? You're sending me?"),
           ("S", "Balam", None, "You carried the Weaver through a whole day without losing them. Carry this."),
@@ -327,7 +358,7 @@ def main():
     d["stories"] = [s for s in d["stories"] if not (s["id"] in old_scenes and s["id"] not in keep_ids)] + new_scenes
     d["chapters"] = CHAPTERS
     d["recaps"] = []
-    gates = {"hildergrant": "2-5", "marrek": "11-4"}
+    gates = {"hildergrant": "2-3", "marrek": "11-4"}
     for b in d["bonusStories"]:
         b["stage"] = gates.get(b["hero"], "")
     with open(CONTENT, "w", encoding="utf-8") as f:

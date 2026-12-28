@@ -395,7 +395,7 @@ namespace Aetherweave.EditorTools
                 if (string.IsNullOrEmpty(m.goal)) l.Add(n + ": no special goal, so its three goals aren't shown."); else if (EventGoals.Problem(m.goal) != null) l.Add(n + ": its goal doesn't work: " + EventGoals.Problem(m.goal) + ".");
                 StageChoice place; if (!BattleStagePlaces.Parse(m.stage.battlePlace, out place)) l.Add(n + ": no battle place picked, so it plays in the courtyard.");
                 if (m.staminaCost <= 0) l.Add(n + ": costs no stamina, so it can be farmed for free.");
-                if (m.currencyReward <= 0) l.Add(n + ": gives no " + e.currencyName + "s.");
+                if (m.currencyReward <= 0) l.Add(n + ": gives no " + e.CurrencyNames + ".");
                 if (m.stage.introScene != null) CheckScene(m.stage.introScene, n + " (before)", l);
                 if (m.stage.outroScene != null) CheckScene(m.stage.outroScene, n + " (after)", l);
             }

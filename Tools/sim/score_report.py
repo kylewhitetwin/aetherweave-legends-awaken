@@ -43,9 +43,10 @@ def heroes():
 def towers():
     R = rows('towers')
     if not R: return
-    print('\n== Towers: wins for a growing, a strong and the best team =='); R.sort(key=lambda r: (r[1].split()[0], int(r[1].split()[1])))
+    print('\n== Towers and the Depths: wins at the floor\'s own level, 5 and 10 levels up ==')
+    order = {'starlit': 0, 'prism': 1, 'depths': 2}; R.sort(key=lambda r: (order.get(r[1].split()[0], 9), int(r[1].split()[1])))
     for r in R:
-        t = res(r[4:]); print('%-11s %-8s lv%-3s  growing %3.0f%%  strong %3.0f%%  best %3.0f%%  (%.0f rounds)' % (r[1], r[2], r[3], t['growing'][0], t['strong'][0], t['best'][0], t['best'][1]))
+        t = res(r[6:]); print('%-11s %-6s lv%-3s  same %3.0f%% (%4.1f rounds, worst team %3.0f%%)  +5 %3.0f%%  +10 %3.0f%%' % (r[1], r[2], r[3], t['same'][0], t['same'][1], t['same'][3], t['plus5'][0], t['plus10'][0]))
 W = sys.argv[1:] or ['campaign', 'heroes', 'towers', 'events']
 if 'campaign' in W: fights('campaign', 'Campaign')
 if 'events' in W: fights('events', 'Event missions')

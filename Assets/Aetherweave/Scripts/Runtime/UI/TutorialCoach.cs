@@ -80,6 +80,7 @@ namespace Aetherweave
         static bool On(params ScreenId[] ids)
         {
             var cur = GameRoot.I.CurrentId;
+            if (cur == ScreenId.CampaignMap3D) cur = ScreenId.Campaign;   // the Story screen, as a map
             foreach (var id in ids) if (cur == id) return true;
             return false;
         }
@@ -96,9 +97,9 @@ namespace Aetherweave
                 beats =
                 {
                     Scene("tut_prologue"),
-                    Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open Story."),
-                    Tap("stage_1-1", "Every stage you clear pushes them back and opens something new. The market first!"),
-                    Tap("stage_battle", "Bram and Tlachi are fighting with us today. I'm right behind you. Into battle!"),
+                    Tap("nav_Campaign", "Frightened beasts are loose in the market. Open Story."),
+                    Tap("stage_1-1", "Every stage you clear moves the story on and can open something new. The market first!"),
+                    Tap("stage_battle", "We won't be alone down there. I'm right beside you. Let's go!"),
                 }
             });
             // 2. after 1-1: levelling
@@ -117,7 +118,7 @@ namespace Aetherweave
                     Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Atole with the team whenever you like."),
                 }
             });
-            // 3. after 1-2: the beginner banner, the open banners, then Build Team
+            // 3. after 1-3: the beginner banner, the open banners, then Build Team
             l.Add(new Lesson
             {
                 id = "summon",
@@ -184,6 +185,7 @@ namespace Aetherweave
         }
 
         Lesson lesson;
+        SaveData guidedSave;   // whose lesson this is
         int beat;
         float lessonCheck;
         string lastSignal;
@@ -234,7 +236,7 @@ namespace Aetherweave
         {
             Tutorial.Skip();
             lesson = null;
-            hintKey = null;
+            ClearHint();
             Hide();
             GameRoot.I.Toast("Tutorial skipped. The Weaver's Codex in Account explains everything.");
         }
@@ -244,13 +246,21 @@ namespace Aetherweave
         void Update()
         {
             if (Game.Save == null || GameRoot.I == null) return;
+            // another save (Reset progress, a restored backup): start fresh. A lesson left half done kept the opening scene from
+            // playing after a reset (Kyle, 27 Dec)
+            if (!ReferenceEquals(Game.Save, guidedSave))
+            {
+                if (guidedSave != null) { lesson = null; beat = 0; sceneStarted = false; fanfareShown = false; ClearHint(); }
+                guidedSave = Game.Save;
+            }
+            // a battle's own lesson comes before any other (Kyle, 27 Dec: a leftover prologue step hid it)
+            if (hintText != null) { DrawHint(); return; }
             if (lesson == null)
             {
-                if (hintKey != null || hintText != null) { DrawHint(); return; }
                 lessonCheck -= Time.unscaledDeltaTime;
                 if (lessonCheck > 0) return;
                 lessonCheck = 0.4f;
-                if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen || GameRoot.I.CurrentId == ScreenId.Battle || GameRoot.I.CurrentId == ScreenId.Title) return;
+                if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen || GameRoot.I.CurrentId == ScreenId.Battle || GameRoot.I.CurrentId == ScreenId.BattleStage || GameRoot.I.CurrentId == ScreenId.Title) return;
                 if (Tutorial.Active)
                 {
                     foreach (var ls in Lessons())
@@ -310,6 +320,12 @@ namespace Aetherweave
                         if (b.text != null && !GameRoot.I.OverlayOpen) DrawTip(b.text); else Hide();
                         return;
                     }
+                    // the 3D map has no side menu: the way to it is the Home button
+                    if (t == null && b.key != null && b.key.StartsWith("nav_") && GameRoot.I.CurrentId == ScreenId.CampaignMap3D)
+                    {
+                        var home = Find("map_home");
+                        if (home != null && !GameRoot.I.Blocked(home)) { Draw(home, "First, back to Home. The menu is there.", false); return; }
+                    }
                     if (t == null || GameRoot.I.Blocked(t)) { Hide(); return; }
                     Draw(t, b.text, false);
                     return;
@@ -357,6 +373,8 @@ namespace Aetherweave
             foreach (var r in Unlocks.Rules) if (r.stage == rule.stage && Unlocks.Has(r.feature) && (r.feature == f || !Game.Save.unlockSeen.Contains(r.feature.ToString()))) group.Add(r);
             // lesson features in the same group keep their own announcement
             group.RemoveAll(r => r.feature != f && Tutorial.Active && ((r.feature == Feature.Weapons && Tutorial.FreeForge) || (r.feature == Feature.Summon && Tutorial.BeginnerAvailable)));
+            // a feature with its own story scene keeps its own window, or the scene would never play (the farm, when it shared 1-3 with summoning)
+            group.RemoveAll(r => r.feature != f && Tutorial.Active && !string.IsNullOrEmpty(r.scene) && !Game.Save.tutDone.Contains("scene_" + r.scene));
             foreach (var r in group) Unlocks.MarkSeen(r.feature);
             var m = GameRoot.I.Modal(1000);
             AudioManager.I.Sfx("reveal4");
@@ -386,11 +404,47 @@ namespace Aetherweave
             hintKey = key; hintText = text; hintBlock = block;
         }
 
-        public void ClearHint() { hintKey = null; hintText = null; Hide(); }
+        public void ClearHint()
+        {
+            if (hintKey == null && hintText == null && hintSpot == null) return;   // nothing of the battle's: a lesson's panel stays
+            hintKey = null; hintText = null; hintSpot = null; bigHint = false; HintShowing = false;
+            Look(false); Hide();
+        }
+
+        /// <summary>The hint was drawn on this frame or the last (the battle locks its other buttons only then).</summary>
+        public bool HintShowing { get; private set; }
+        Func<Rect?> hintSpot;    // a spot in screen pixels instead of a button (an enemy on the stage)
+        bool bigHint;            // the battle lesson's larger panel and round ring
+
+        /// <summary>The battle lesson: a button to press (block) or to point at, with the larger panel.</summary>
+        public void BattleHint(string key, string text, bool block) { Hint(key, text, block); hintSpot = null; bigHint = true; }
+        /// <summary>The battle lesson: something on the stage to tap.</summary>
+        public void BattleHint(Func<Rect?> where, string text) { Hint(null, text, true); hintSpot = where; bigHint = true; }
+
+        /// <summary>A battle with a lesson begins: the way into it is behind us, however the player got here.</summary>
+        public void BattleBegins()
+        {
+            if (lesson != null && lesson.id == "prologue") EndLesson();
+        }
 
         void DrawHint()
         {
+            Look(bigHint);
+            HintShowing = false;
+            if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen) { Hide(); return; }
+            if (hintSpot != null)
+            {
+                var r = hintSpot();
+                if (!r.HasValue) { DrawTip(hintText); return; }
+                Vector2 a, b;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(layer, r.Value.position, null, out a);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(layer, r.Value.position + r.Value.size, null, out b);
+                DrawHole(Rect.MinMaxRect(a.x, a.y, b.x, b.y), hintText, false);
+                HintShowing = true;
+                return;
+            }
             var t = Find(hintKey);
+            if (hintBlock && t != null) HintShowing = true;
             if (hintBlock && t != null && !GameRoot.I.Blocked(t)) { Draw(t, hintText, false); return; }
             if (hintText != null && !GameRoot.I.ModalOpen) DrawTip(hintText, t); else Hide();
         }
@@ -429,6 +483,11 @@ namespace Aetherweave
                 if (side == "L") { r.anchorMin = new Vector2(0, 0); r.anchorMax = new Vector2(0, 1); r.offsetMin = new Vector2(-6, 0); r.offsetMax = new Vector2(0, 0); }
                 if (side == "R") { r.anchorMin = new Vector2(1, 0); r.anchorMax = new Vector2(1, 1); r.offsetMin = new Vector2(0, 0); r.offsetMax = new Vector2(6, 0); }
             }
+            // the battle lesson's round gold ring, in place of the square frame
+            var round = UI.Image(spot, UI.Gold, UI.Ring, "Round");
+            round.raycastTarget = false; round.preserveAspect = true;
+            roundRing = round.rectTransform;
+            round.gameObject.SetActive(false);
             var pimg = UI.Image(layer, Color.white, Game.DB != null ? Game.DB.MenuIcon("pointer") : null, "Pointer");
             pimg.preserveAspect = true; pimg.raycastTarget = false;
             if (pimg.sprite == null) { pimg.sprite = UI.Diamond; pimg.color = UI.Gold; }
@@ -442,6 +501,7 @@ namespace Aetherweave
             panel.sizeDelta = new Vector2(1000, 190);
             var ring = UI.Image(panel, UI.Gold, UI.Circle, "Ring");
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(140, 140));
+            guideRing = ring.rectTransform;
             var mask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
@@ -460,21 +520,49 @@ namespace Aetherweave
 
         void Hide() { if (layer != null) layer.gameObject.SetActive(false); }
 
+        /// <summary>How far down the battle's panel sits: under the turn order (canvas units, set by the battle).</summary>
+        [NonSerialized] public float BattleTop = 190f;
+        bool bigNow;
+
+        /// <summary>The battle lesson's look: larger words and face, and a darker surround. Everything else keeps the usual one.</summary>
+        void Look(bool big)
+        {
+            if (panel == null || big == bigNow) return;
+            bigNow = big;
+            panel.sizeDelta = big ? new Vector2(1180, 220) : new Vector2(1000, 190);
+            panelText.fontSize = big ? 38 : 26;
+            UI.Fill(panelText.rectTransform, big ? 216 : 180, 16, 30, big && Tutorial.Active ? 44 : 16);
+            guideRing.sizeDelta = big ? new Vector2(178, 178) : new Vector2(140, 140);
+            foreach (var d in dims) d.color = new Color(0.026f, 0.022f, 0.018f, big ? 0.72f : 0.62f);
+            foreach (Transform e in spot) if (e.name.StartsWith("Edge")) e.gameObject.SetActive(!big);
+            roundRing.gameObject.SetActive(big);
+            pointer.sizeDelta = big ? new Vector2(130, 130) : new Vector2(90, 90);
+        }
+        RectTransform guideRing, roundRing;
+
         /// <summary>Spotlight on a target (or a full dim with no target) and the guide's panel.</summary>
         void Draw(RectTransform target, string text, bool withNext)
         {
             if (layer == null) return;
-            layer.gameObject.SetActive(true);
-            layer.SetAsLastSibling();
-            var half = layer.rect.size * 0.5f;
-            Rect hole = new Rect(0, 0, 0, 0);
+            Rect? at = null;
             if (target != null)
             {
+                // a battle command: light the whole of it, its carved rim and its name plate
+                if (bigHint && target.parent is RectTransform && target.parent.parent != null && target.parent.parent.name == "Commands") target = (RectTransform)target.parent;
                 var c = new Vector3[4];
                 target.GetWorldCorners(c);
                 Vector2 bl = layer.InverseTransformPoint(c[0]), tr = layer.InverseTransformPoint(c[2]);
-                hole = Rect.MinMaxRect(bl.x - 8, bl.y - 8, tr.x + 8, tr.y + 8);
+                at = Rect.MinMaxRect(bl.x - 8, bl.y - 8, tr.x + 8, tr.y + 8);
             }
+            DrawHole(at, text, withNext);
+        }
+
+        void DrawHole(Rect? target, string text, bool withNext)
+        {
+            layer.gameObject.SetActive(true);
+            layer.SetAsLastSibling();
+            var half = layer.rect.size * 0.5f;
+            Rect hole = target ?? new Rect(0, 0, 0, 0);
             // four dims around the hole (a zero hole means the whole screen is dimmed)
             Rect full = new Rect(-half.x, -half.y, half.x * 2, half.y * 2);
             if (target == null) { SetDim(0, full); SetDim(1, Rect.zero); SetDim(2, Rect.zero); SetDim(3, Rect.zero); }
@@ -490,6 +578,7 @@ namespace Aetherweave
             if (target != null)
             {
                 spot.anchoredPosition = hole.center; spot.sizeDelta = hole.size;
+                if (bigNow) UI.Place(roundRing, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 6), new Vector2(hole.width + 12, hole.width + 12));   // round the disc, above its name plate
                 float bob = Mathf.Sin(Time.unscaledTime * 6f) * 10f;
                 bool fromAbove = hole.yMax + 110 < half.y;
                 pointer.localEulerAngles = new Vector3(0, 0, fromAbove ? 0 : 180);
@@ -532,6 +621,8 @@ namespace Aetherweave
             nextBtn.gameObject.SetActive(withNext);
             skipBtn.gameObject.SetActive(Tutorial.Active);
             // the panel sits at the bottom, unless the target is down there
+            float tall = panel.sizeDelta.y * 0.5f;
+            if (bigHint) { panel.anchoredPosition = new Vector2(0, half.y - BattleTop - tall); return; }
             bool top = (avoid.HasValue && avoid.Value.center.y < 0) || GameRoot.I.CurrentId == ScreenId.Battle || GameRoot.I.ModalOpen;
             panel.anchoredPosition = new Vector2(0, top ? half.y - 130 - 100 : -half.y + 130);
         }
@@ -605,10 +696,10 @@ namespace Aetherweave
 
         static readonly string[][] Basics =
         {
-            new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Defend halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
+            new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Guard halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
             new[] { "Elements", "Ember beats Verdant, Verdant beats Tide, Tide beats Ember. Solar and Arcane beat each other. A WEAK hit deals 150% damage; a resisted hit deals 75%." },
             new[] { "Classes", "Guardians protect, Strikers hit hard, Afflictors poison and paralyze, Controllers slow, Supports boost, Healers heal, Duelists crit and counter, and Specialists adapt to the fight." },
-            new[] { "Story", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
+            new[] { "Story", "Each stage you clear moves the story on and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
             new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends beans for a level. Heroes go up to level 60 in Act 1, and higher once the story goes on." },
@@ -646,6 +737,9 @@ namespace Aetherweave
             if (Tutorial.Active && I != null) UI.Size(UI.Button(br, "Skip tutorial", () => { GameRoot.I.CloseModal(); I.SkipAll(); }, BtnStyle.Dark, 22), 240, 60);
             if (!Tutorial.Active && Game.Save.tutorialVersion >= 1 && Game.Save.tutorialSkipped && !Game.Save.allUnlocked)
                 UI.Size(UI.Button(br, "Turn guidance back on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Tezca will guide you again"); }, BtnStyle.Dark, 22), 340, 60);
+            // the battle lesson again, as a practice fight without rewards (not while a fight or a lesson is on)
+            if (GameRoot.I.CurrentId == ScreenId.Account && (!Tutorial.Active || Tutorial.Done("battle")) && (I == null || I.lesson == null) && Game.DB.Stage("1-1") != null)
+                UI.Size(UI.Button(br, "Battle lesson", () => { GameRoot.I.CloseModal(); BattleStageScreen.PracticeNext = true; GameRoot.I.Navigate(ScreenId.BattleStage); }, BtnStyle.Dark, 22), 240, 60);
             UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
         }
 

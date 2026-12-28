@@ -48,9 +48,11 @@ EVENT = {
 }
 MUSIC = "music_starlit"
 
-MINI = {"name": "One Cut", "kind": "OneCut", "seconds": 60,
-        "rewards": [{"score": 10, "kind": "EventCurrency", "amount": 200}, {"score": 20, "kind": "Gems", "amount": 200},
-                    {"score": 35, "kind": "SummonTicket", "amount": 2}, {"score": 50, "kind": "SummonTicket", "amount": 3}]}
+# three levels (Kyle, 28 Dec 2026; OneCutGame.Levels): a prize for lasting until first light, and one for enough perfect cuts as well
+MINI = {"name": "One Cut", "kind": "OneCut", "seconds": 40, "rewards": [
+    {"level": 1, "kind": "EventCurrency", "amount": 200}, {"level": 1, "clean": True, "kind": "Gems", "amount": 50},
+    {"level": 2, "kind": "Gems", "amount": 150}, {"level": 2, "clean": True, "kind": "SummonTicket", "amount": 1},
+    {"level": 3, "kind": "SummonTicket", "amount": 1}, {"level": 3, "clean": True, "kind": "SummonTicket", "amount": 3}]}
 
 OUT, IN, CLOUD = "NorthGate Night Mist", "NorthGate Night Smoke+Inside", "CloudForest Night Mist"
 PLACES = {"b01": "Causeway Night Mist", "b02": "City Night Mist", "b03": "Causeway Night Mist", "b04": OUT, "b05": CLOUD, "b06": CLOUD, "b07": CLOUD, "b08": OUT,
