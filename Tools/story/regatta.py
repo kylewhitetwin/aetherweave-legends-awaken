@@ -22,10 +22,11 @@ EVENT = {
         {"id": "s2", "name": "The Part He Left Out", "kind": "Story", "desc": "Tlachi saw the real race.", "scene": "ev_regatta_2", "stamina": 0, "currency": 0, "gems": 100, "afterGame": True, "waves": []},
     ],
     "store": [],
-    # test players, middle score: slow 127, fair 133, quick 142; two in three fair runs reach the lake (Tools/sim/test_body.cs)
+    # three levels (Kyle, 28 Dec 2026; RapidsGame.Levels): a prize for reaching the lake, and one for doing it with one bump or none
     "minigame": {"name": "Fast Water", "kind": "FastWater", "seconds": 75, "rewards": [
-        {"score": 40, "kind": "Gems", "amount": 100}, {"score": 80, "kind": "Gems", "amount": 200},
-        {"score": 115, "kind": "SummonTicket", "amount": 2}, {"score": 135, "kind": "SummonTicket", "amount": 3}]},
+        {"level": 1, "kind": "Gems", "amount": 50}, {"level": 1, "clean": True, "kind": "Gems", "amount": 50},
+        {"level": 2, "kind": "Gems", "amount": 100}, {"level": 2, "clean": True, "kind": "SummonTicket", "amount": 1},
+        {"level": 3, "kind": "Gems", "amount": 100}, {"level": 3, "kind": "SummonTicket", "amount": 1}, {"level": 3, "clean": True, "kind": "SummonTicket", "amount": 3}]},
     "music": "music_dawnfeather",
 }
 

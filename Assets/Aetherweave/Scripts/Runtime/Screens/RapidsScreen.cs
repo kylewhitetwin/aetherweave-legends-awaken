@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -25,6 +26,9 @@ namespace Aetherweave
     /// </summary>
     public class RapidsScreen : GameScreen
     {
+        /// <summary>The level to play next (0 to 2), set by the event's page.</summary>
+        [AutoStaticsCleanup] public static int Level;
+        RapidsGame.Level L { get { return RapidsGame.Levels[Mathf.Clamp(Level, 0, RapidsGame.Levels.Length - 1)]; } }
         readonly EventData e;
         public EventData Event { get { return e; } }
         RapidsGame game;
@@ -111,7 +115,7 @@ namespace Aetherweave
             streakText = UI.Text(root, "", 28, UI.Parchment, TextAnchor.UpperCenter, true, FontStyle.Bold); streakText.raycastTarget = false; UI.Shadow(streakText, 3);
             UI.Place(streakText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -108), new Vector2(700, 40));
             // who still believes him: three bowls, one goes over at every bump
-            for (int i = 0; i < RapidsGame.Bumps; i++)
+            for (int i = 0; i < L.bumps; i++)
             {
                 var h = UI.Image(root, Color.white, UI.Heart != null ? UI.Heart : UI.Circle, "Believe"); h.preserveAspect = true; h.raycastTarget = false;
                 UI.Place(h.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30 - i * 62, -24), new Vector2(54, 54));
@@ -134,20 +138,20 @@ namespace Aetherweave
             start = panel.rectTransform;
             UI.Place(start, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(1180, 540));
             UI.VLayout(panel, 14, 34, TextAnchor.UpperCenter);
-            UI.Size(UI.Text(start, e.miniGameName, 56, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold), -1, 72);
+            UI.Size(UI.Text(start, e.miniGameName + "  ·  " + L.name, 56, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold), -1, 72);
             bool again = EventSys.Save(e).miniDone && EventSys.WaitingStory(e) == null;
-            UI.Size(UI.Text(start, (again ? "Ari's telling it again. He's added a bit.\n" : "") + "Slide a finger left or right to steer. The canoe takes a moment to come round.\nTap when the ring closes on the bow. Four in a row are a Full Stroke!\nHit three things and nobody believes him any more.", 30, UI.Parchment, TextAnchor.MiddleCenter), -1, 240);
+            UI.Size(UI.Text(start, (again ? "Ari's telling it again. He's added a bit.\n" : "") + "Slide a finger left or right to steer. The canoe takes a moment to come round.\nTap when the ring closes on the bow. Four in a row are a Full Stroke!\nHit " + (L.bumps == 4 ? "four" : "three") + " things and nobody believes him any more.", 30, UI.Parchment, TextAnchor.MiddleCenter), -1, 240);
             var row = UI.Node("Row", start); UI.Size(row, -1, 112); UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
             UI.Size(UI.Button(row, "Start", Begin, BtnStyle.Gold, 38), 340, 112);
         }
 
         void Leave() { if (finished || game == null) { Go(); return; } GameRoot.I.Confirm("Stop here?", "This run's score won't count.", "Stop", Go, "Keep rowing"); }
-        void Go() { EventScreen.StartTab = 2; GameRoot.I.Navigate(ScreenId.Event, e); }
+        void Go() { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); }
 
         void Begin()
         {
             if (start != null) { Object.Destroy(start.gameObject); start = null; }
-            game = new RapidsGame(System.Environment.TickCount);
+            game = new RapidsGame(System.Environment.TickCount, Level);
             pad.TakeSlide(); pad.TakeTaps();
             count = 1.6f; Note("All hands...", 0.8f); AudioManager.I.Sfx("page");
         }
@@ -190,7 +194,7 @@ namespace Aetherweave
 
         void Light(float share)
         {
-            float p = Mathf.Clamp(share * RapidsGame.Parts, 0f, RapidsGame.Parts - 0.001f); int a = (int)p, b = Mathf.Min(RapidsGame.Parts - 1, a + 1);
+            float p = Mathf.Clamp(share * L.parts, 0f, L.parts - 0.001f); int a = (int)p, b = Mathf.Min(L.parts - 1, a + 1);
             float k = Mathf.Clamp01((p - a - 0.75f) * 4f);   // each part turns into the next near its end
             System.Func<int, Color> c = i => Color.Lerp(Lights[a][i], Lights[b][i], k);
             sky.top = c(0); sky.bottom = c(1); skyTop.SetVerticesDirty();
@@ -204,7 +208,7 @@ namespace Aetherweave
             lookX = Mathf.Lerp(lookX, x, Mathf.Min(1f, dt * 5f));
             if (shake > 0f) shake = Mathf.Max(0f, shake - dt * 2.4f);
             // the waterfall that goes up: the whole view tips back for a few seconds
-            tip = Mathf.MoveTowards(tip, game != null && game.Share >= 0.8f && game.Share < 0.9f ? 1f : 0f, dt * 0.8f);
+            tip = Mathf.MoveTowards(tip, game != null && game.Upfall ? 1f : 0f, dt * 0.8f);
             float look = lookX * RiverGraphic.Half * 0.45f;
             stage.anchoredPosition = new Vector2(-look + Mathf.Sin(shake * 40f) * 22f * shake, Mathf.Cos(shake * 33f) * 14f * shake);
             river.curve = game != null ? game.curve : Mathf.Sin(idle * 0.05f) * 0.5f; river.tip = tip; river.Redraw();
@@ -305,13 +309,13 @@ namespace Aetherweave
                 case RapidsGame.What.FullStroke: Note("FULL STROKE!", 1f); AudioManager.I.Sfx("buff"); break;
                 case RapidsGame.What.Bump:
                     flashNow = 1f; shake = 1f; AudioManager.I.Sfx("hurt"); Pad.Rumble(0.4f, 0.3f, 0.18f);
-                    Note(game.Left == 2 ? "We MISSED that one!" : game.Left == 1 ? "That one, too!" : "", 1.2f);
+                    Note(game.Left == 0 ? "" : game.bumps == 1 ? "We MISSED that one!" : game.bumps == 2 ? "That one, too!" : "That was the CAIMAN'S fault!", 1.2f);
                     break;
                 case RapidsGame.What.Fruit: Pop("+2", UI.Gold, 54); AudioManager.I.Sfx("heart"); break;
                 case RapidsGame.What.Close: Pop("Ha!", UI.Parchment, 38); break;
                 case RapidsGame.What.Part:
-                    Note(ev.part == 1 ? "...and the rocks were like HOUSES!" : ev.part == 2 ? "...and the caiman had a CROWN!" : "...and it was THIS BIG!", 2f); AudioManager.I.Sfx("reveal");
-                    Say(Remarks[ev.part][game.bumps % 2]); break;
+                    Note(Level == 0 ? "...and there was a CAIMAN!" : ev.part == 1 ? "...and the rocks were like HOUSES!" : ev.part == 2 ? "...and the caiman had a CROWN!" : "...and it was THIS BIG!", 2f); AudioManager.I.Sfx("reveal");
+                    Say(Remarks[ev.part][Level == 0 ? 0 : game.bumps % 2]); break;
                 case RapidsGame.What.Upfall: Note("...and the waterfall went UP!", 2f); AudioManager.I.Sfx("reveal"); Say(Remarks[3][1]); break;
             }
             if (ev.what == RapidsGame.What.Beat && saysLeft <= 0f && game.Part == 0 && game.dist > 90f && game.dist < 110f) Say(Remarks[0][0]);
@@ -327,20 +331,24 @@ namespace Aetherweave
         void End()
         {
             finished = true;
-            bool home = game.Finished; var save = EventSys.Save(e); int before = save.bestScore;
+            bool home = game.Finished; int before = EventSys.LevelBest(e, Level); bool nextShut = Level < RapidsGame.Levels.Length - 1 && EventSys.Save(e).miniLevel <= Level;
             var next = EventSys.WaitingStory(e);   // the scene that waits for this game
-            var lines = EventSys.SubmitScore(e, game.Score, home);
+            var lines = EventSys.SubmitRun(e, Level, game.Score, home, game.Clean);
             bool opens = next != null && EventSys.Unlocked(e, next) && !EventSys.Cleared(e, next);
             AudioManager.I.Sfx(home || lines.Count > 0 ? "victory" : "defeat");
-            var m = GameRoot.I.Modal(860);
+            var m = GameRoot.I.Modal(1200);
             GameRoot.ModalTitle(m, home ? "And THAT is how I got my canoe!" : "\"That isn't how it went.\"");
-            GameRoot.ModalText(m, "Score  <b>" + game.Score + "</b>" + (game.Score > before ? "   New best!" : "   Best " + save.bestScore) + "\nStrokes on the beat  <b>" + game.strokes + "</b>" + (home ? "   ·   Bumps  <b>" + game.bumps + "</b>" : ""), 30, UI.Ink);
+            GameRoot.ModalText(m, L.name + "   ·   Score  <b>" + game.Score + "</b>" + (game.Score > before ? "   New best!" : "   Best " + before) + "\nStrokes on the beat  <b>" + game.strokes + "</b>" + (home ? "   ·   Bumps  <b>" + game.bumps + "</b>" : ""), 30, UI.Ink);
             if (lines.Count > 0) GameRoot.ModalText(m, "<b>Prizes</b>\n" + string.Join("\n", lines.ToArray()), 26, UI.Green);
+            if (home && nextShut) GameRoot.ModalText(m, "<b>" + RapidsGame.Levels[Level + 1].name + " is open!</b>  \"" + RapidsGame.Levels[Level + 1].line + "\"", 28, UI.GoldLight);
+            if (home && !game.Clean && !EventSys.PrizeTaken(e, Level, true)) GameRoot.ModalText(m, "Next prize: reach the lake with one bump or none.", 24, UI.Parchment);
             if (opens && !home) GameRoot.ModalText(m, "Ari skips to the end. Nobody minds.", 24, UI.Parchment);
             else if (!opens && next != null && !EventSys.Unlocked(e, next)) GameRoot.ModalText(m, "Reach the lake to hear how the story ends.", 24, UI.Parchment);
             var row = GameRoot.ButtonRow(m);
             if (opens) UI.Size(UI.Button(row, "Go on", () => { GameRoot.I.CloseModal(); EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); EventSys.Start(e, next); }), 240, 66);
-            UI.Size(UI.Button(row, "Again!", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }, opens ? BtnStyle.Dark : BtnStyle.Gold), 220, 66);
+            bool onward = home && Level < RapidsGame.Levels.Length - 1;
+            if (onward) UI.Size(UI.Button(row, RapidsGame.Levels[Level + 1].name, () => { GameRoot.I.CloseModal(); Level++; Rebuild(); }, opens ? BtnStyle.Dark : BtnStyle.Gold), 240, 66);
+            UI.Size(UI.Button(row, "Again!", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }, opens || onward ? BtnStyle.Dark : BtnStyle.Gold), 220, 66);
             UI.Size(UI.Button(row, "Done", () => { GameRoot.I.CloseModal(); Go(); }, BtnStyle.Dark), 200, 66);
         }
 

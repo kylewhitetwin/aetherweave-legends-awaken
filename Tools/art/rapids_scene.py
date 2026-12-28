@@ -1,5 +1,5 @@
 """Draws a moment of Fast Water with the game's own numbers (UI/RiverGraphic.cs, Screens/RapidsScreen.cs), and its stand-in poster
-into Resources/EventGame/rapids_poster.png. Used for the poster and for mock-ups.   python3 Tools/art/rapids_scene.py"""
+into Resources/EventGame/rapids_poster.png and the three level cards, rapids_level1-3.png. Used for the poster and for mock-ups.   python3 Tools/art/rapids_scene.py"""
 import math, os
 import cairocffi as c
 from PIL import Image
@@ -71,3 +71,10 @@ def draw(W, H, part, things, dist=60., x=0., curve=.3, lean=0., thump=False, tip
 if __name__ == '__main__':
     im, _ = draw(1920, 1080, 1, [('caiman', -.62, 13), ('bigrock', .72, 24), ('bigrock', -.5, 46), ('log', .1, 62), ('fruit', .15, 20)], x=.12, curve=.45, lean=-7)
     im.convert('RGB').quantize(255).save(os.path.join(OUT, 'rapids_poster.png'))
+    # the level cards: the scene at the top, plain water below (the card's words cover it)
+    for n, part, things, kw in ((1, 0, [('rock', -.55, 12), ('log', .5, 30), ('rock', .1, 55)], dict(x=0, curve=.1, lean=0)),
+                                (2, 1, [('bigrock', -.55, 12), ('king', .5, 17), ('bigrock', .7, 40)], dict(x=-.05, curve=.2, lean=5)),
+                                (3, 3, [('moon', -.35, 16), ('stone', .62, 9), ('fruit', .3, 14), ('king', .5, 34)], dict(x=.12, curve=-.1, lean=-9, dist=88))):
+        im, (cx, _) = draw(1920, 1080, part, things, thump=n == 3, **kw); l = int(max(0, min(920, 960 - 500 + (cx - 960) * .5)))
+        o = Image.new('RGB', (600, 1100), tuple(int(v * 255) for v in LIGHTS[part][2])); o.paste(im.convert('RGB').crop((l, 250, l + 1000, 1080)).resize((600, 498), 1), (0, 0))
+        o.save(os.path.join(OUT, 'rapids_level%d.png' % n))

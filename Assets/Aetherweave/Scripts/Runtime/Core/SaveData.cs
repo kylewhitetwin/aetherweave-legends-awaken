@@ -100,6 +100,9 @@ namespace Aetherweave
         /// <summary>The event's game: rounds played, and whether one was ever finished (scenes that wait for it).</summary>
         public int miniPlays;
         public bool miniDone;
+        /// <summary>A game with levels: how many were finished in order, and the best score on each.</summary>
+        public int miniLevel;
+        public List<int> miniBest = new List<int>();
         public List<string> cleared = new List<string>();
         public List<string> firstClaimed = new List<string>();
         public List<PurchaseCount> bought = new List<PurchaseCount>();

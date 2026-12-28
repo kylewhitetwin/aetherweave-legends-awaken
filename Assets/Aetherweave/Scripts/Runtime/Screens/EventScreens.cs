@@ -100,7 +100,7 @@ namespace Aetherweave
         static string Progress(EventData e)
         {
             int all, done = EventGoals.Done(e, out all);
-            if (e.IsSmall) return "Scenes " + EventSys.ClearedCount(e) + " / " + e.missions.Count + "   ·   " + e.miniGameName + " best " + EventSys.Save(e).bestScore;
+            if (e.IsSmall) return "Scenes " + EventSys.ClearedCount(e) + " / " + e.missions.Count + "   ·   " + e.miniGameName + (e.HasLevels ? " " + Mathf.Min(3, EventSys.Save(e).miniLevel) + " / 3" : " best " + EventSys.Save(e).bestScore);
             return "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count + (all > 0 ? "   ·   Goals " + done + " / " + all : "") + "   ·   " + EventSys.Currency(e).ToString("N0") + " " + e.currencyName + "s";
         }
 
@@ -594,7 +594,70 @@ namespace Aetherweave
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
             area.offsetMin = new Vector2(30, 20); area.offsetMax = new Vector2(-30, -126);
-            MiniGameTab(area);
+            if (e.HasLevels) LevelsPage(area); else MiniGameTab(area);
+        }
+
+        /// <summary>A game with levels: a tall card for each, and the event's scenes beside them.</summary>
+        void LevelsPage(RectTransform area)
+        {
+            const float side = 560f;
+            var first = e.missions.Count > 0 && !EventSys.Cleared(e, e.missions[0]) ? e.missions[0] : null;   // the scene that explains the game
+            var cards = UI.Node("Levels", area); UI.Fill(cards, 0, 0, side + 20, 0);
+            for (int i = 0; i < RapidsGame.Levels.Length; i++)
+            {
+                var slot = UI.Node("Level" + i, cards);
+                slot.anchorMin = new Vector2(i / 3f, 0); slot.anchorMax = new Vector2((i + 1) / 3f, 1);
+                slot.offsetMin = new Vector2(i == 0 ? 0 : 8, 0); slot.offsetMax = new Vector2(i == 2 ? 0 : -8, 0);
+                LevelCard(slot, i, first);
+            }
+            var panel = UI.Panel(area);
+            var rt = panel.rectTransform;
+            rt.anchorMin = new Vector2(1, 0); rt.anchorMax = Vector2.one; rt.pivot = new Vector2(1, 0.5f); rt.sizeDelta = new Vector2(side, 0); rt.anchoredPosition = Vector2.zero;
+            UI.VLayout(panel, 14, 28);
+            UI.Size(UI.Text(panel.transform, "The story", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 44);
+            int n = 0;
+            foreach (var m in e.missions) if (m != null) SceneRow(panel.transform, m, ++n);
+            UI.Size(UI.Text(panel.transform, e.miniGameName, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 60);
+            UI.Size(UI.Text(panel.transform, "Slide to steer, and tap on the beat.\nReach the lake to open the next level.\nPlay as often as you like: it's free.\nEach prize is given once.", 26, UI.Parchment, TextAnchor.UpperLeft), -1, 170);
+        }
+
+        void LevelCard(RectTransform slot, int i, EventMission first)
+        {
+            var l = RapidsGame.Levels[i];
+            bool open = EventSys.LevelOpen(e, i);
+            var card = UI.Image(slot, new Color32(25, 20, 17, 255), UI.Rounded, "Card"); UI.Fill(card.rectTransform);
+            UI.Outline(card, open ? UI.Gold : UI.Line, 3); card.gameObject.AddComponent<Mask>();
+            var art = Resources.Load<Sprite>("EventGame/rapids_level" + (i + 1));
+            if (art != null)
+            {
+                var bg = UI.Image(card.transform, open ? Color.white : new Color(0.4f, 0.4f, 0.42f, 1f), art, "Bg"); UI.Fill(bg.rectTransform);
+                var fit = bg.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = art.rect.height > 0 ? art.rect.width / art.rect.height : 0.6f;
+            }
+            var foot = UI.Image(card.transform, new Color(0.04f, 0.032f, 0.027f, 0.84f), UI.White, "Foot"); var f = foot.rectTransform;
+            f.anchorMin = Vector2.zero; f.anchorMax = new Vector2(1, 0); f.pivot = new Vector2(0.5f, 0); f.sizeDelta = new Vector2(0, 540); f.anchoredPosition = Vector2.zero;
+            UI.VLayout(foot, 10, 22, TextAnchor.UpperCenter);
+            var nm = UI.Text(f, l.name, 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Shadow(nm, 3); UI.Size(nm, -1, 56);
+            UI.Size(UI.Text(f, "\"" + l.line + "\"", 28, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Italic), -1, 36);
+            int best = EventSys.LevelBest(e, i);
+            UI.Size(UI.Text(f, "About " + l.seconds + " seconds   ·   Best " + (best > 0 ? best.ToString() : "-"), 24, UI.Parchment, TextAnchor.MiddleCenter), -1, 34);
+            PrizeRow(f, i, false, "Reach the lake"); PrizeRow(f, i, true, "One bump or none");
+            Action play = () =>
+            {
+                if (!open) { GameRoot.I.Toast("Reach the lake on " + RapidsGame.Levels[i - 1].name + " first"); return; }
+                if (first != null) { EventSys.Start(e, first); return; }
+                RapidsScreen.Level = i; GameRoot.I.Navigate(ScreenId.EventGame, e);
+            };
+            var b = UI.Button(f, !open ? "Locked" : first != null ? "Begin" : "Play", () => play(), open ? BtnStyle.Gold : BtnStyle.Dark, 34);
+            UI.Size(b, -1, 108);
+            UI.Click(card, () => play());
+        }
+
+        void PrizeRow(Transform parent, int level, bool clean, string what)
+        {
+            bool got = EventSys.PrizeTaken(e, level, clean);
+            var row = UI.Image(parent, got ? new Color(0.2f, 0.45f, 0.3f, 0.5f) : new Color(0, 0, 0, 0.4f), UI.RoundedSmall, "Prize"); UI.Size(row, -1, 92); row.raycastTarget = false;
+            var t = UI.Text(row.transform, (got ? "<color=#ffd36a>✓</color>  " : "") + what + "\n<b>" + EventSys.PrizeText(e, level, clean) + "</b>", 25, got ? UI.Green : UI.Ink, TextAnchor.MiddleCenter);
+            UI.Fill(t.rectTransform, 12, 4, 12, 4); t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 27; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         /// <summary>One scene of a small event: play it, or why it's still shut.</summary>

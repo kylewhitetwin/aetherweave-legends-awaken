@@ -40505,22 +40505,40 @@
     "seconds": 75,
     "rewards": [
      {
-      "score": 40,
+      "level": 1,
+      "kind": "Gems",
+      "amount": 50
+     },
+     {
+      "level": 1,
+      "clean": true,
+      "kind": "Gems",
+      "amount": 50
+     },
+     {
+      "level": 2,
       "kind": "Gems",
       "amount": 100
      },
      {
-      "score": 80,
-      "kind": "Gems",
-      "amount": 200
-     },
-     {
-      "score": 115,
+      "level": 2,
+      "clean": true,
       "kind": "SummonTicket",
-      "amount": 2
+      "amount": 1
      },
      {
-      "score": 135,
+      "level": 3,
+      "kind": "Gems",
+      "amount": 100
+     },
+     {
+      "level": 3,
+      "kind": "SummonTicket",
+      "amount": 1
+     },
+     {
+      "level": 3,
+      "clean": true,
       "kind": "SummonTicket",
       "amount": 3
      }

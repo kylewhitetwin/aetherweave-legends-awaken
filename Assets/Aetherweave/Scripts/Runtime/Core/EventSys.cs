@@ -218,10 +218,47 @@ namespace Aetherweave
             var lines = new List<string>();
             foreach (var r in e.miniGameRewards)
             {
-                if (r == null || score < r.score || s.miniClaimed.Contains(r.score)) continue;
+                if (r == null || r.level > 0 || score < r.score || s.miniClaimed.Contains(r.score)) continue;
                 s.miniClaimed.Add(r.score);
                 lines.Add(Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, e));
             }
+            Game.Commit();
+            return lines;
+        }
+
+        // a game with levels (Fast Water)
+
+        public static bool LevelOpen(EventData e, int level) { return level <= 0 || TestMode.On || Save(e).miniLevel >= level; }
+        public static int LevelBest(EventData e, int level) { var b = Save(e).miniBest; return b != null && level < b.Count ? b[level] : 0; }
+        /// <summary>How a level's prize is remembered among the claimed scores.</summary>
+        static int PrizeCode(int level, bool clean) { return 1000 + level * 10 + (clean ? 1 : 0); }
+        public static bool PrizeTaken(EventData e, int level, bool clean) { return Save(e).miniClaimed.Contains(PrizeCode(level, clean)); }
+
+        /// <summary>What a level pays, in words: for finishing it, or for finishing it cleanly.</summary>
+        public static string PrizeText(EventData e, int level, bool clean)
+        {
+            var l = new List<string>();
+            foreach (var r in e.miniGameRewards) if (r != null && r.level == level + 1 && r.clean == clean) l.Add(RewardText(e, r.kind, r.amount));
+            return string.Join(" + ", l.ToArray());
+        }
+
+        /// <summary>Records a run on a level (0 to 2): its best score, the next level opened, and its prizes once each. Returns the prize lines.</summary>
+        public static List<string> SubmitRun(EventData e, int level, int score, bool finished, bool clean)
+        {
+            var s = Save(e);
+            if (s.miniBest == null) s.miniBest = new List<int>();
+            while (s.miniBest.Count <= level) s.miniBest.Add(0);
+            s.miniBest[level] = Mathf.Max(s.miniBest[level], score);
+            if (finished) s.miniLevel = Mathf.Max(s.miniLevel, level + 1);
+            var lines = SubmitScore(e, score, finished);
+            if (finished)
+                foreach (var hard in new[] { false, true })
+                {
+                    if ((hard && !clean) || PrizeTaken(e, level, hard)) continue;
+                    s.miniClaimed.Add(PrizeCode(level, hard));
+                    foreach (var r in e.miniGameRewards)
+                        if (r != null && r.level == level + 1 && r.clean == hard) lines.Add(Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, e));
+                }
             Game.Commit();
             return lines;
         }
