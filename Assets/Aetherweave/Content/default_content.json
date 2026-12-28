@@ -27687,13 +27687,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The road up to the palace climbs between painted walls: kings in feathered headdresses, gods with star-eyes, rows of carved glyphs. Nilo keeps stopping. Tavi keeps pulling him on. From the doorways, people watch them and whisper.",
+     "text": "The road to the palace climbs between painted walls. Nilo keeps stopping to look. Tavi keeps pulling him on. From the doorways, people watch them and whisper.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "More from the north. And the guardian still up there.",
+     "text": "More strangers from the north. And the guardian still up there.",
      "choices": [],
      "name": "Fruit Seller",
      "enter": "fade",
@@ -27711,7 +27711,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The priests called down a spirit from the stars, six nights ago. It sits on the sky-house and never sleeps. Owl-faced, eyes like two moons. It turned its head right round and looked at my cousin.",
+     "text": "The priests called down a spirit from the stars, six nights ago. It sits on the star tower and never sleeps. Face like an owl, eyes like two moons. It turned its head all the way round and looked at my cousin.",
      "choices": [],
      "name": "Fruit Seller"
     },
@@ -27727,7 +27727,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks up. High on the sky-house roof, small against the white sky, a figure sits motionless beside a great ring of carved stone, wings half open. A thin glint runs from it to the stone: a chain.",
+     "text": "Tezca looks up. High on the roof of the star tower, a small figure sits beside a ring of carved stone. Something thin glints between them. A chain.",
      "choices": []
     },
     {
@@ -27742,7 +27742,7 @@
     {
      "kind": "Say",
      "speaker": "nilo",
-     "text": "They've chained him up there like a weathervane.",
+     "text": "They've chained him up there like a scarecrow!",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
@@ -27751,26 +27751,27 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then we ask the king. Politely. First.",
-     "choices": []
+     "text": "Then we ask the king to let him go. Politely. First.",
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "palace",
+     "bg": "council",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A throne room open to the sky, its ceiling painted with stars. On a stone bench sits an old scarlet macaw, his feathers faded at the edges, his eyes sharp. Priests in blue stand behind him.",
+     "text": "A throne room open to the sky. On a stone bench sits an old scarlet macaw, his feathers faded at the edges, his eyes sharp. Priests in blue stand behind him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The son of Balam. Our houses spoke once, long ago, when yours sent us a gift. Never since. Why has Tonatitlan remembered Ek'chan?",
+     "text": "The son of Balam. My captain says you've come to ask for someone.",
      "choices": [],
      "name": "K'inich",
      "enter": "fade",
@@ -27779,29 +27780,23 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Great King, the guardian on your sky-house is called Elden Marrow. He's a teacher in my city. Six nights ago he vanished from his desk.",
+     "text": "The guardian on your tower is a teacher from my city. His name is Elden. Six nights ago, your stone pulled him out of his own chair.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Murmurs among the priests. K'inich does not blink.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "",
-     "text": "We asked the stars for a protector. The stars chose. I did not ask whose he was.",
+     "text": "We asked the stars for a protector, and one came. I did not ask whose he was.",
      "choices": [],
      "name": "K'inich"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Now you know. Let him go.",
+     "text": "Now you know. Please let him go.",
      "choices": [],
      "emotion": "serious"
     },
@@ -27815,7 +27810,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "He's a teacher! He teaches children to read!",
+     "text": "He teaches children to read!",
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
@@ -27824,7 +27819,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And now he teaches my city to sleep at night. The ships came back, prince. Three of them, a moon ago. They sat off my coast for two days, watching, and then they left. My priests waited for the right night under the stars. When the ships come again, they will find something on my roof that frightens them.",
+     "text": "And now he lets my city sleep at night. A moon ago the white ships came back. They sat off my coast for two days, watching us. When they come again, they will see something on my roof that frightens them.",
      "choices": [],
      "name": "K'inich"
     },
@@ -27839,7 +27834,7 @@
       },
       {
        "text": "We can help you against the ships.",
-       "reply": "Help from the north? Tonatitlan's help has always come with a tribute basket."
+       "reply": "Tonatitlan's help has always come with a tribute basket."
       }
      ],
      "name": "K'inich"
@@ -27847,26 +27842,27 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The ships have an envoy. A mockingbird called Neli. She...",
-     "choices": []
+     "text": "We've met the one who speaks for those ships. A mockingbird called Neli. She...",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The old macaw goes very still. Something passes behind his eyes.",
+     "text": "The old king goes very still.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "This audience is over. Sleep in the guest house tonight and sail in the morning. Do not go near the sky-house.",
+     "text": "This audience is over. Sleep in the guest house tonight, and sail in the morning. Do not go near the tower.",
      "choices": [],
      "name": "K'inich"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The guards close in, polite and immovable.",
+     "text": "The guards walk them out.",
      "choices": []
     },
     {
