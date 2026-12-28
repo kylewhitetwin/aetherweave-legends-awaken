@@ -20170,6 +20170,14 @@
      "name": "Farmer"
     },
     {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And there was a horn, out past the trees. Not one of ours.",
+     "choices": [],
+     "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Mazātl ties off the bandage. The farmer tests his leg, then sets an ear of maize beside Renzo's pot.",
@@ -20537,6 +20545,22 @@
      "choices": []
     },
     {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I saw a light on the water last night. It was too big for a canoe.",
+     "choices": [],
+     "emotion": "sad",
+     "name": "Opossum Girl",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Opossum Girl",
+     "exit": "fade"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing.",
@@ -20712,6 +20736,13 @@
      "text": "Quarry gate's that way. Go right at the well. The beasts like the left.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "And if you see boot prints with nails in them, walk the other way.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Stage",
