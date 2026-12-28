@@ -3325,6 +3325,11 @@
     "tezca_prince",
     "pip",
     "rowan"
+   ],
+   "joinLines": [
+    "I pulled you here without asking, and you stood by me anyway. I trust you, Weaver.",
+    "You were scared too, right? But you stayed. So I'm staying with you!",
+    "You kept everyone standing today. I trust you with my friends."
    ]
   },
   {
@@ -3354,6 +3359,10 @@
    "joins": [
     "hector",
     "reyn"
+   ],
+   "joinLines": [
+    "I said I'd follow your call, for now. Forget the 'for now'.",
+    "I don't take orders. I'll take yours."
    ]
   },
   {
