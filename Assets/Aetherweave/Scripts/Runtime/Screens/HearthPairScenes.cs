@@ -45,7 +45,7 @@ namespace Aetherweave
         {
             var kusiTavi = new PairSet
             {
-                a = "kusi", b = "tavi", need = "9-16",   // Kusi first sees Tonatitlan at 9-16
+                a = "kusi", b = "tavi", need = "9-11",   // Kusi first sees Tonatitlan at 9-11
                 scenes = new[]
                 {
                     new PairScene { title = "Eleven to nothing", place = "The Palace Stair", day = true, lines = Sc("kusi",
@@ -341,7 +341,7 @@ namespace Aetherweave
                         "~Tezca stands up. He doesn't talk. He looks at the road. He lasts for nearly a hundred breaths, and then he's asleep standing up, with his chin on the parapet.",
                         "~Tlachi puts his father's cloak round him. Then, when he thinks you're not looking, he picks up the shell and puts it on his ear.",
                         "~In the morning there's a line through all the scratches, from one end to the other.") },
-                    new PairScene { title = "Half a length", place = "The Racing Reach", need = "9-16", day = true, lines = Sc("tezca",
+                    new PairScene { title = "Half a length", place = "The Racing Reach", need = "9-11", day = true, lines = Sc("tezca",
                         "~Early morning on the Racing Reach. Two narrow canoes. Tlachi is kneeling in one of them, very straight. The other one is going round in a slow circle with Tezca in it.",
                         "E:The lake's crooked again!",
                         "@hector|S:Pull from the hip. Not the arms. The HIP.",

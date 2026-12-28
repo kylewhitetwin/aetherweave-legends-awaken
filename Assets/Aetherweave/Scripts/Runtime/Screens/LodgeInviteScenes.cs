@@ -6158,9 +6158,9 @@ namespace Aetherweave
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-11; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-3";   // owner, 26 Dec: they name Aldent, first named at 8-3
-                // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
+                // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-11, and his scenes speak of his first weeks in the city
                 case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
-                case "kael/kael_final1": case "kael/kael_final2": return "9-16";
+                case "kael/kael_final1": case "kael/kael_final2": return "9-11";
                 case "hildergrant/tavern": return "4-14";   // owner, 26 Dec: Mateo is there, and first appears at 4-14
                 // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-3
                 case "lucien/lucien_terrace": case "lucien/bath": return "2-6";
@@ -6170,8 +6170,8 @@ namespace Aetherweave
                 // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
                 case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-9); his room after the siege's lake battle (11-15)
-                // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
-                case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";
+                // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-11); his room and final scene after the Spring Run (11-19)
+                case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-11";
                 case "garrick/room": return "11-10";   // Kyle, 28 Dec: after the night at the forge
                 case "kusi/room": case "kusi/kusi_final1": case "kusi/kusi_final2": return "11-19";
                 case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-15";
@@ -6188,9 +6188,9 @@ namespace Aetherweave
                 case "vesper/vesper_nook": case "vesper/tavern": case "vesper/room": case "vesper/vesper_final1": case "vesper/vesper_final2":
                 case "aurelian/aurelian_steps": case "aurelian/stars": case "aurelian/bath": case "aurelian/room": case "aurelian/aurelian_final1": case "aurelian/aurelian_final2":
                 case "caelum/room": case "caelum/caelum_final1": case "caelum/caelum_final2": return DurganFreed;
-                // owner, 26 Dec: you first meet Ari at 5-2; his room and final scene come after he finds his crew (9-14) and brings them to the lake
+                // owner, 26 Dec: you first meet Ari at 5-2; his room and final scene come after he finds his crew (9-9) and brings them to the lake
                 case "ari/ari_reach": case "ari/tavern": case "ari/canoe": case "ari/ball": case "ari/stars": case "ari/bath": return "5-2";
-                case "ari/room": case "ari/ari_final1": case "ari/ari_final2": return "9-16";
+                case "ari/room": case "ari/ari_final1": case "ari/ari_final2": return "9-11";
                 // 27 Dec: Lin can be summoned before the city burns now, so the scenes that speak of the fire wait for it
                 case "lin/stars": case "lin/room": case "lin/lin_final1": case "lin/lin_final2": return "11-30";
                 // owner, 25 Dec: Aurelian's coronation scene (Tezca crowned) waits for the end of Act 2

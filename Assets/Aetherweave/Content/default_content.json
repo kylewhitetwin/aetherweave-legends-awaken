@@ -5636,75 +5636,11 @@
   },
   {
    "id": "9-2",
-   "name": "Mist and Moss",
-   "chapter": 8,
-   "level": 38,
-   "boss": false,
-   "intro": "stage_9-2",
-   "outro": "",
-   "place": "road",
-   "power": 0.39,
-   "attack": 0.56,
-   "waves": [
-    {
-     "enemies": [
-      "duskmoss",
-      "nightmaw"
-     ]
-    },
-    {
-     "enemies": [
-      "glassfang_viper",
-      "nightmaw",
-      "duskmoss"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "9-3",
-   "name": "The River's Head",
-   "chapter": 8,
-   "level": 39,
-   "boss": false,
-   "intro": "stage_9-3",
-   "outro": "",
-   "place": "road",
-   "power": 0.6,
-   "attack": 0.922,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "rootwyrm"
-     ]
-    },
-    {
-     "enemies": [
-      "glassfang_viper",
-      "direwolf",
-      "rootwyrm"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "9-4",
    "name": "Down the River",
    "chapter": 8,
    "level": 39,
    "boss": false,
-   "intro": "stage_9-4",
+   "intro": "stage_9-2",
    "outro": "",
    "place": "road",
    "power": 0.49,
@@ -5731,44 +5667,13 @@
    ]
   },
   {
-   "id": "9-5",
-   "name": "The Rapids",
-   "chapter": 8,
-   "level": 39,
-   "boss": false,
-   "intro": "stage_9-5",
-   "outro": "",
-   "place": "road",
-   "power": 0.58,
-   "attack": 1.177,
-   "waves": [
-    {
-     "enemies": [
-      "tidebreaker",
-      "ahuizotl"
-     ]
-    },
-    {
-     "enemies": [
-      "ahuizotl",
-      "stormdrake"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "9-6",
+   "id": "9-3",
    "name": "The Burned Village",
    "chapter": 8,
    "level": 39,
    "boss": false,
-   "intro": "stage_9-6",
-   "outro": "stage_9-6_after",
+   "intro": "stage_9-3",
+   "outro": "stage_9-3_after",
    "place": "",
    "power": 0.37,
    "attack": 0.788,
@@ -5794,58 +5699,25 @@
    ]
   },
   {
-   "id": "9-7",
-   "name": "Carrasco's Men",
-   "chapter": 8,
-   "level": 40,
-   "boss": false,
-   "intro": "stage_9-7",
-   "outro": "",
-   "place": "",
-   "power": 0.25,
-   "attack": 0.728,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_soldier",
-      "warhound_tracker",
-      "ironshod_crossbow"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_soldier",
-      "ironshod_soldier",
-      "ironshod_shieldman"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "9-8",
+   "id": "9-4",
    "name": "Mateo Turns",
    "chapter": 8,
    "level": 40,
    "boss": false,
-   "intro": "stage_9-8",
+   "intro": "stage_9-4",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "9-9",
+   "id": "9-5",
    "name": "Warriors of the River",
    "chapter": 8,
    "level": 40,
    "boss": false,
-   "intro": "stage_9-9",
-   "outro": "stage_9-9_after",
+   "intro": "stage_9-5",
+   "outro": "stage_9-5_after",
    "place": "",
    "power": 0.3,
    "attack": 0.66,
@@ -5871,56 +5743,24 @@
    ]
   },
   {
-   "id": "9-10",
+   "id": "9-6",
    "name": "Queen Jaci",
    "chapter": 8,
    "level": 40,
    "boss": false,
-   "intro": "stage_9-10",
+   "intro": "stage_9-6",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "9-11",
-   "name": "The Deep Forest",
-   "chapter": 8,
-   "level": 41,
-   "boss": false,
-   "intro": "stage_9-11",
-   "outro": "",
-   "place": "",
-   "power": 0.43,
-   "attack": 0.69,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_soldier",
-      "glassfang_viper"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_soldier",
-      "rootwyrm",
-      "ironshod_crossbow"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "kusi",
-    "kael"
-   ]
-  },
-  {
-   "id": "9-12",
+   "id": "9-7",
    "name": "The Sacred Lagoon",
    "chapter": 8,
    "level": 41,
    "boss": false,
-   "intro": "stage_9-12",
+   "intro": "stage_9-7",
    "outro": "",
    "place": "",
    "power": 0.34,
@@ -5947,13 +5787,13 @@
    ]
   },
   {
-   "id": "9-13",
+   "id": "9-8",
    "name": "Boss: Captain Carrasco",
    "chapter": 8,
    "level": 42,
    "boss": true,
-   "intro": "stage_9-13",
-   "outro": "stage_9-13_after",
+   "intro": "stage_9-8",
+   "outro": "stage_9-8_after",
    "place": "",
    "power": 0.4,
    "attack": 0.839,
@@ -5977,24 +5817,24 @@
    ]
   },
   {
-   "id": "9-14",
+   "id": "9-9",
    "name": "Ari Comes Upriver",
    "chapter": 8,
    "level": 42,
    "boss": false,
-   "intro": "stage_9-14",
+   "intro": "stage_9-9",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "9-15",
+   "id": "9-10",
    "name": "The Long Sail Home",
    "chapter": 8,
    "level": 42,
    "boss": false,
-   "intro": "stage_9-15",
+   "intro": "stage_9-10",
    "outro": "",
    "place": "sea",
    "power": 0.45,
@@ -6021,12 +5861,12 @@
    ]
   },
   {
-   "id": "9-16",
+   "id": "9-11",
    "name": "Home Waters",
    "chapter": 8,
    "level": 42,
    "boss": false,
-   "intro": "stage_9-16",
+   "intro": "stage_9-11",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -35779,36 +35619,6 @@
    "id": "stage_9-2",
    "owner": "",
    "episode": -1,
-   "title": "Mist and Moss",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Trees bearded with moss, orchids on every branch, mist so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_9-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The River's Head",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Mateo.\" Someone is going down this river ahead of them.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_9-4",
-   "owner": "",
-   "episode": -1,
    "title": "Down the River",
    "background": "sky",
    "lines": [
@@ -35821,22 +35631,7 @@
    ]
   },
   {
-   "id": "stage_9-5",
-   "owner": "",
-   "episode": -1,
-   "title": "The Rapids",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "White water. The raft comes apart on the rocks and spits them out one by one onto a sandbank. Nobody is lost; Kusi counts twice to be sure. Downstream, above the trees, smoke is rising.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_9-6",
+   "id": "stage_9-3",
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
@@ -35980,7 +35775,7 @@
    ]
   },
   {
-   "id": "stage_9-6_after",
+   "id": "stage_9-3_after",
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
@@ -36003,22 +35798,7 @@
    ]
   },
   {
-   "id": "stage_9-7",
-   "owner": "",
-   "episode": -1,
-   "title": "Carrasco's Men",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Mateo stands on the bank beside Tlachi and doesn't say a word. He doesn't need to.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_9-8",
+   "id": "stage_9-4",
    "owner": "",
    "episode": -1,
    "title": "Mateo Turns",
@@ -36238,7 +36018,7 @@
    ]
   },
   {
-   "id": "stage_9-9",
+   "id": "stage_9-5",
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
@@ -36284,7 +36064,7 @@
    ]
   },
   {
-   "id": "stage_9-9_after",
+   "id": "stage_9-5_after",
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
@@ -36339,7 +36119,7 @@
    ]
   },
   {
-   "id": "stage_9-10",
+   "id": "stage_9-6",
    "owner": "",
    "episode": -1,
    "title": "Queen Jaci",
@@ -36513,22 +36293,7 @@
    ]
   },
   {
-   "id": "stage_9-11",
-   "owner": "",
-   "episode": -1,
-   "title": "The Deep Forest",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Jaci's warriors lead them through forest so deep that noon is a green dusk, on paths only the harpy eagles can see from above. Carrasco's men have cut their own road through it with steel: a scar of stumps that points straight at the lagoon.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_9-12",
+   "id": "stage_9-7",
    "owner": "",
    "episode": -1,
    "title": "The Sacred Lagoon",
@@ -36543,7 +36308,7 @@
    ]
   },
   {
-   "id": "stage_9-13",
+   "id": "stage_9-8",
    "owner": "",
    "episode": -1,
    "title": "Boss: Captain Carrasco",
@@ -36617,7 +36382,7 @@
    ]
   },
   {
-   "id": "stage_9-13_after",
+   "id": "stage_9-8_after",
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
@@ -36692,7 +36457,7 @@
    ]
   },
   {
-   "id": "stage_9-14",
+   "id": "stage_9-9",
    "owner": "",
    "episode": -1,
    "title": "Ari Comes Upriver",
@@ -36867,7 +36632,7 @@
    ]
   },
   {
-   "id": "stage_9-15",
+   "id": "stage_9-10",
    "owner": "",
    "episode": -1,
    "title": "The Long Sail Home",
@@ -36882,7 +36647,7 @@
    ]
   },
   {
-   "id": "stage_9-16",
+   "id": "stage_9-11",
    "owner": "",
    "episode": -1,
    "title": "Home Waters",

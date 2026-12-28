@@ -16,7 +16,7 @@ PLACES = [
  ("stage_7-5", "cg_14_last_mural", "The last wall: one priest, alone", "The last wall: one priest, alone"),
  ("stage_7-10", "cg_04_blanket", "At dawn, Tezca looks out.", None),
  ("stage_8-10_after", "cg_15_great_bridge", "Six people walk out onto the bridge", "I'm in your way. Both of you."),
- ("stage_9-13_after", "cg_16_lagoon_shard", "Queen Jaci sets down her spear", "For longer than anyone remembers"),
+ ("stage_9-8_after", "cg_16_lagoon_shard", "Queen Jaci sets down her spear", "For longer than anyone remembers"),
  ("stage_10-5", "cg_17_empty_plaza", "Bram has gone ahead, alone", "This is the boar's."),
  ("stage_10-13", "cg_05_ring_of_spears", "Aldent walks through the ring", "My lord says: you carried his stones"),
  ("stage_11-7", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),

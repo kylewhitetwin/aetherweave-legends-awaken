@@ -25,11 +25,10 @@ namespace Aetherweave
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
-            "Jungle Day Clear 2-3 5-4 7-2 9-11",
-            "Jungle Dawn Mist 9-2",
+            "Jungle Day Clear 2-3 5-4 7-2",
             "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-5 5-3 8-2 9-3",
-            "Jungle Dusk Smoke 2-6 2-7 9-6 9-7",
+            "Jungle Dusk Clear 2-5 5-3 8-2",
+            "Jungle Dusk Smoke 2-6 2-7 9-3",
 
             "Fields Day Clear 4-1 4-3",
             "Fields Dusk Clear 2-4",
@@ -43,8 +42,8 @@ namespace Aetherweave
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
             "Shore Dawn Mist 2-2",
             "Shore Dawn Clear 3-8 6-8",
-            "Shore Day Clear 6-2 9-4 9-9 9-12 9-13 9-15 11-15",
-            "Shore Dusk Clear 7-8 9-5",
+            "Shore Day Clear 6-2 9-2 9-5 9-7 9-8 9-10 11-15",
+            "Shore Dusk Clear 7-8",
             "Shore Night Clear 6-7 10-2 11-5 11-19",
 
             // the mountains: a stone road over a drop, terraced slopes across it...

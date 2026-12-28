@@ -51,27 +51,12 @@ stage("9-1", "The Cloud Forest", 69, 1.35, [[G, C], [G, G, C]], "road",
           ("L", {"kind": "Narrate", "speaker": "", "text": "East from the capital, and down, and down. The great road ends at a last way station; past it, a path of mossy steps drops into cloud. Kusi has never been beyond the station. He mentions this twelve times.", "choices": []}),
       ]))
 
-stage("9-2", "Mist and Moss", 69, 1.35, [[DM, NM], [DM, NM, NM]], "road",
-      ("Mist and Moss", "dawn", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Trees bearded with moss, orchids on every branch, mist so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds.", "choices": []}),
-      ]))
-
-stage("9-3", "The River's Head", 70, 1.35, [[W, RW], [W, W, RW]], "road",
-      ("The River's Head", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Mateo.\" Someone is going down this river ahead of them.", "choices": []}),
-      ]))
-
-stage("9-4", "Down the River", 70, 1.35, [[RJ, TB], [RJ, TB, TB]], "road",
+stage("9-2", "Down the River", 70, 1.35, [[RJ, TB], [RJ, TB, TB]], "road",
       ("Down the River", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Kusi lashes balsa logs together with his knot-cord. \"I've never tied a boat,\" he says. \"It's only a very big knot.\" It floats. Mostly. The river carries them east, and the trees close over it like a roof.", "choices": []}),
       ]))
 
-stage("9-5", "The Rapids", 71, 1.4, [[TB, TB], [TB, SD]], "road",
-      ("The Rapids", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "White water. The raft comes apart on the rocks and spits them out one by one onto a sandbank. Nobody is lost; Kusi counts twice to be sure. Downstream, above the trees, smoke is rising.", "choices": []}),
-      ]))
-
-stage("9-6", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
+stage("9-3", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
       ("The Burned Village", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The village stood on stilts over the river. Now it is black posts in the water, still smoking. Burned nets hang from the poles. On the bank sit the survivors: giant otters, a pair of old river turtles, children wrapped in leaves.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In the middle of the ash, a tiger in a dark coat is carrying river water in a clay pot from the ruins and pouring it over the last hut that still has a roof.", "choices": []}),
@@ -97,12 +82,7 @@ stage("9-6", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Hold still, little one. A good knot fixes almost anything.", "choices": [], "enter": "fade", "at": "left"}),
       ]))
 
-stage("9-7", "Carrasco's Men", 72, 1.4, [[IS, IS, HD], [IS, IS, IS]], "",
-      ("Carrasco's Men", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Mateo stands on the bank beside Tlachi and doesn't say a word. He doesn't need to.", "choices": []}),
-      ]))
-
-stage("9-8", "Mateo Turns", 72, 1.0, [], "",
+stage("9-4", "Mateo Turns", 72, 1.0, [], "",
       ("Mateo Turns", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night. A fire on the bank. The survivors sleep under the one roof left. Moema has given the crew a canoe, one of three the looters didn't take. Mateo sits apart from the fire, sharpening his sword. Tezca sits down next to him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You could have gone back to him. You didn't.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -137,7 +117,7 @@ stage("9-8", "Mateo Turns", 72, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "kael", "text": "Good.", "choices": []}),
       ]))
 
-stage("9-9", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
+stage("9-5", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
       ("Warriors of the River", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Day. The river spreads out into a forest that stands in water to its knees, black and still as glass. No birds. No wind. Kusi stops talking, which has never happened before.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then canoes slide out of the trees on every side: giant otters with spears, river dolphins rising pink out of the black water round the canoe, harpy eagles silent on the branches overhead. Every spear turns toward the tiger in the dark coat.", "choices": []}),
@@ -154,7 +134,7 @@ stage("9-9", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
           ("L", {"kind": "Say", "speaker": "", "text": "Take them to the Queen.", "choices": [], "name": "River Warrior"}),
       ]))
 
-stage("9-10", "Queen Jaci", 73, 1.0, [], "",
+stage("9-6", "Queen Jaci", 73, 1.0, [], "",
       ("Queen Jaci", "palace", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Deep in the flooded forest, the trees open on a black lake, and on the lake there is a city: houses on great rafts lashed together, bridges of vine between them, carved poles where harpy eagles sit like guards, dolphins sliding under the boardwalks. A city outsiders swear isn't there.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Tlachi.", "choices": []}),
@@ -181,17 +161,12 @@ stage("9-10", "Queen Jaci", 73, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "", "text": "Outsiders say my city doesn't exist. Good. Let the vulture find out it does.", "choices": [], "name": "Queen Jaci"}),
       ]))
 
-stage("9-11", "The Deep Forest", 74, 1.45, [[IS, RW], [IS, IS, RW]], "",
-      ("The Deep Forest", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Jaci's warriors lead them through forest so deep that noon is a green dusk, on paths only the harpy eagles can see from above. Carrasco's men have cut their own road through it with steel: a scar of stumps that points straight at the lagoon.", "choices": []}),
-      ]))
-
-stage("9-12", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
+stage("9-7", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
       ("The Sacred Lagoon", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "A round lagoon so still it holds the whole sky. Far down in its centre, something glows like a sunken sun. On the shore, Carrasco's men are lashing rafts together and lowering ropes and iron hooks into the water.", "choices": []}),
       ]))
 
-stage("9-13", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
+stage("9-8", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
       ("Boss: Captain Carrasco", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Mateo translates.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says thank you for coming. It saves him hunting us.", "choices": [], "enter": "fade", "at": "left"}),
@@ -215,7 +190,7 @@ stage("9-13", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I will, Queen Jaci. I promise.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerright"}),
       ]))
 
-stage("9-14", "Ari Comes Upriver", 76, 1.0, [], "",
+stage("9-9", "Ari Comes Upriver", 76, 1.0, [], "",
       ("Ari Comes Upriver", "dawn", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Next morning, drums from downriver. Then singing, a lot of it, very loud. Round the bend comes a canoe so big it has its own painted eyes, twenty paddlers driving it, and in the stern, steering and roaring the song louder than all of them put together, a giant otter.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "WEAVER! Little prince! There you are!", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -242,12 +217,12 @@ stage("9-14", "Ari Comes Upriver", 76, 1.0, [], "",
           ("L", {"kind": "Choice", "speaker": "ari", "text": "", "choices": [{"text": "How long to home?", "reply": "Down to the sea, up the coast, up the rivers. A moon, if we sing."}, {"text": "Welcome home, Ari.", "reply": "Home's a big word, Weaver. I've got two now."}]}),
       ]))
 
-stage("9-15", "The Long Sail Home", 77, 1.5, [[RJ, TB], [TB, TB, SD]], "sea",
+stage("9-10", "The Long Sail Home", 77, 1.5, [[RJ, TB], [TB, TB, SD]], "sea",
       ("The Long Sail Home", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Mateo learns to row. Badly.", "choices": []}),
       ]))
 
-stage("9-16", "Home Waters", 77, 1.0, [], "home",
+stage("9-11", "Home Waters", 77, 1.0, [], "home",
       ("Home Waters", "dawn", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Mazātl pushes to the front.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Hands. Now.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
