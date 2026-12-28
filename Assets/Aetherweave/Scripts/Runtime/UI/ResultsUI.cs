@@ -293,6 +293,8 @@ namespace Aetherweave
             {
                 var cell = UI.Node(r.name, row);
                 UI.Size(cell, 190, 156);
+                var item = r;
+                HeroInfoPopups.TapArea(cell, () => ShowInfo(layer, cell, item, y - RewardsH));   // what it is, on a tap (Kyle, 28 Dec)
                 var ringSprite = UI.RewardRing != null ? UI.RewardRing : UI.GlyphRing;
                 var ring = UI.Image(cell, ringSprite != null ? Color.white : UI.GoldDeep, ringSprite != null ? ringSprite : UI.Ring, "Ring");
                 UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(98, 98));
@@ -326,6 +328,66 @@ namespace Aetherweave
                 UI.Place(nm.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(190, 26));
                 nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 22;
             }
+        }
+
+        /// <summary>What a reward is, in a sentence or two: its title and text for the drop bar. Null text: nothing to say.</summary>
+        public static string Info(Reward r, out string title)
+        {
+            title = r.name;
+            if (r.hero != null)
+            {
+                title = r.hero.displayName;
+                if (r.amount != "Joined!") return "You already had " + r.hero.ShortName + ", so you got his Totems instead. Spend them on his Ascend tab to raise his rank.";
+                return ElementInfo.Name(r.hero.element) + " " + ClassInfo.Name(r.hero.Class) + ". He's joined you for good. Open Heroes to train him and add him to your team.";
+            }
+            switch (r.name)
+            {
+                case "Aether Gems": return "Spend these on summons. The first clear of a stage gives the most.";
+                case "Beans": title = "Cacao Beans"; return "The city's money. Use them to train heroes and level up their moves.";
+                case "Hero EXP each": title = "Hero EXP"; return "Every hero of yours who fought earns this much. Enough EXP raises a hero's level and makes him stronger.";
+                case "Bond each": title = "Bond"; return "Every hero of yours who fought grows closer to you. Higher bonds open his stories and raise his stats a little.";
+                case "Account EXP": return "Raises your own level. Each new level gives you more stamina and refills it.";
+                case "Beyond Threads": return "You get these for finishing a chapter. Trade them in the Bound from Beyond shop.";
+                case "Kept": title = r.amount; return "A relic from the Depths, yours to keep. Equip it on a hero's Stats tab to make him stronger.";
+            }
+            return null;
+        }
+
+        /// <summary>The drop bar under a tapped reward: its name and what it's for. Nothing in it can be pressed; a tap anywhere
+        /// outside it puts it away.</summary>
+        static void ShowInfo(RectTransform layer, RectTransform cell, Reward r, float top)
+        {
+            string title, text = Info(r, out title);
+            if (text == null || layer == null || cell == null) return;
+            var old = layer.Find("RewardInfo");
+            if (old != null) UnityEngine.Object.Destroy(old.gameObject);
+            const float W = 720f, H = 156f;
+            float x = layer.InverseTransformPoint(cell.TransformPoint(cell.rect.center)).x;
+            float bx = Mathf.Clamp(x, -(DesignW - W) * 0.5f + 20f, (DesignW - W) * 0.5f - 20f);
+            var root = UI.Node("RewardInfo", layer);
+            UI.Fill(root);
+            root.SetAsLastSibling();
+            AudioManager.I.Sfx("open");
+            // everywhere outside the bar: far wider than the frame, which is narrower than a phone's screen
+            var outside = UI.Hit(root, () => { if (root != null) UnityEngine.Object.Destroy(root.gameObject); });
+            UI.Place(outside.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(DesignW * 3f, DesignH * 3f));
+            var bar = UI.Node("Bar", root);
+            UI.Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(bx, top + 4f), new Vector2(W, H + 16f));
+            var tip = UI.Image(bar, UI.Gold, UI.Diamond, "Pointer"); tip.raycastTarget = false;
+            UI.Place(tip.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(Mathf.Clamp(x - bx, -W * 0.5f + 40f, W * 0.5f - 40f), -16f), new Vector2(34, 34));
+            var box = UI.Image(bar, new Color(0.07f, 0.058f, 0.049f, 0.99f), UI.RoundedSmall, "Box");
+            UI.Fill(box.rectTransform, 0, 16, 0, 0);
+            box.raycastTarget = true;   // a tap on the bar itself does nothing
+            UI.Trim(box, UI.Gold, true);
+            var tt = UI.Text(box.transform, title, 32, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Fill(tt.rectTransform, 28, 12, 28, 106); tt.raycastTarget = false;
+            tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 22; tt.resizeTextMaxSize = 32;
+            var bt = UI.Text(box.transform, text, 26, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(bt.rectTransform, 28, 54, 28, 10); bt.raycastTarget = false;
+            bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 20; bt.resizeTextMaxSize = 26;
+            var g = bar.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0f;
+            bar.localScale = new Vector3(1f, 0.2f, 1f);
+            UI.Tween(0.16f, k => { if (bar == null) return; g.alpha = k; bar.localScale = new Vector3(1f, Mathf.Lerp(0.2f, 1f, UI.EaseOut(k)), 1f); });
         }
 
         static void SectionTitle(Transform panel, string title)

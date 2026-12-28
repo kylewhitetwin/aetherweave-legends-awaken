@@ -205,6 +205,10 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   db.stages.Clear(); db.stages.AddRange(stagesMH);
   string badMH=""; foreach(var s in CAMP) foreach(var id in s.joins) if(!CH.ContainsKey(id)) badMH+=" "+s.id+":"+id; Check(badMH=="","mission heroes: every hero who joins exists"+badMH);
   db.startingHeroes.Clear(); db.startingHeroes.AddRange(keepStart); SetMH.Invoke(null,new object[]{keepMH}); }
+// the results screen's drop bar (Kyle, 28 Dec): every reward a battle can show has something to say
+{ string ti, none=""; foreach(var n in new[]{"Aether Gems","Beans","Hero EXP each","Bond each","Account EXP","Beyond Threads","Kept"}){ var tx=ResultsUI.Info(new ResultsUI.Reward(null,Color.white,"x",n),out ti); if(string.IsNullOrEmpty(tx)||string.IsNullOrEmpty(ti)||tx.Length>140) none+=" "+n; }
+  var ja=ResultsUI.Info(ResultsUI.Reward.Of(new MissionHeroes.Joined{hero=CH["bram"]}),out ti); var jb=ResultsUI.Info(ResultsUI.Reward.Of(new MissionHeroes.Joined{hero=CH["bram"],dupLabel="+10 Totems"}),out ti);
+  Check(none==""&&ti==CH["bram"].displayName&&ja.Contains("joined you")&&jb.Contains("Totems"),"results: every reward explains itself on a tap, in 140 letters or fewer"+none); }
 // the new campaign (25 Dec): the old story restarts once, opened features stay open, and a thank-you mail arrives
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
   var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","1-7","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});
