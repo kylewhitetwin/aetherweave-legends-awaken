@@ -5077,7 +5077,7 @@
    "level": 28,
    "boss": false,
    "intro": "stage_7-2",
-   "outro": "",
+   "outro": "stage_7-2_after",
    "place": "road",
    "power": 0.67,
    "attack": 1.092,
@@ -5147,7 +5147,7 @@
    "level": 29,
    "boss": false,
    "intro": "stage_7-4",
-   "outro": "",
+   "outro": "stage_7-4_after",
    "place": "",
    "power": 0.35,
    "attack": 1.407,
@@ -31327,13 +31327,221 @@
    "owner": "",
    "episode": -1,
    "title": "Into the Mangroves",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek's flat boat slides between roots like grey fingers. The water is the colour of cacao, and something under it is following.",
+     "text": "Two days later. The shore has dissolved into grey roots like fingers, and water the colour of cacao. Somewhere in the middle of it, if Atlaco's grandmother was right, is a sunken city.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "This is as far as she goes. I'll wait at the river mouth. From here, you wade.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's waist-deep for most of them. It's chest-deep for Pizo, who says nothing at all, very loudly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Pizo? Are you all right?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I'm counting.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An hour in, the birds stop.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Something just went past my leg.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "It's a root.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Roots don't go past.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them, a grey fin cuts the water, as tall as a child. It sinks without a sound.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "That's not a fish. I know every smell in the sea. That's what the fish are afraid of.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Stay close together. Nobody splash.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then, on both sides, the roots begin to move.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-2_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Into the Mangroves",
+   "background": "jungle_river",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The beasts are gone. But they didn't run from the crew. Something pulled the last one under, and it never came up.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fin goes round them in a circle. Once. Twice. Closer. Pizo climbs up onto Xico's shoulders, shaking, and Xico lets him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It stops. The water goes flat. Then a shark rises out of it, an arm's length from Tezca: grey, scarred, and full of teeth. Nobody breathes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "I've been behind you since the river mouth. If I wanted to eat you, you'd be eaten.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Is that supposed to help?",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shark thinks about it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "...I'm out of practice. At talking.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who are you?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Xook Chak, from the reef coast. I had a crew. We took what we wanted from fishing villages. One night I looked at what I was carrying, and who I'd taken it from. So I swam. This is as far as I got.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "And now?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Now there are worse things in this swamp than me. I know where they sleep. Let me go in front.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "finn",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why should we trust you?",
+       "reply": "You shouldn't. Watch me. That's what I'd do."
+      },
+      {
+       "text": "Go in front, then.",
+       "reply": "Stay close. Step where I swim."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I'm watching him.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Can you do it from the ground?",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
     }
    ]
   },
@@ -31499,13 +31707,145 @@
    "owner": "",
    "episode": -1,
    "title": "The Guardians Wake",
-   "background": "dusk",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A low hum rises from the ground, like the Sunwheel's. Stone figures in jaguar helmets, statues a moment ago, turn their heads.",
+     "text": "Evening. Past the heads lie courtyards of fallen stone, choked with roots. Every pillar carries Tezca's jaguar. As the light goes, pale flowers open between the stones, one by one, and begin to glow.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Oh, they're beautiful.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bends down to pick one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Off. My. Plants.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "drop",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Two enormous eyes are looking at them from a branch. They're upside down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "...Lanu?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "I came six days through a swamp to get away from people. And here you are. Standing on them.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The ground hums, the way the Sunwheel hums.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Now look what you've done. They were asleep.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "All round the courtyard, stone figures in jaguar helmets turn their heads.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-4_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Guardians Wake",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Nine nights I've been here. They never looked at me once. They woke up for him.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He points at Tezca.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They know me?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "There's a hall under the hill, with paintings. There's a jaguar in them with your nose. ...It's dark down there. You'll walk into things. You'll step on things.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops out of the tree with a long, unhappy sigh.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "I'll show you.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lanu",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you, Lanu.",
+       "reply": "Don't."
+      },
+      {
+       "text": "Why are you helping us?",
+       "reply": "So you'll leave sooner."
+      }
+     ]
     }
    ]
   },
@@ -31519,19 +31859,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, torch held high. Tzayul copies each wall onto bark paper as fast as he can.",
+     "text": "A long hall under the hill. Lanu walks ahead without a torch, and doesn't bump into anything. The walls are painted from floor to roof, still bright after more years than anyone can count. Tzayul copies each one onto bark paper as fast as he can.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The first wall: a great stone wheel carved with rings of days, and people in jaguar helmets kneeling before it. Out of the wheel, figures step from the light.",
+     "text": "The first wall: people in jaguar helmets, building a great stone wheel. Figures step out of it, made of light.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "They built it. The Sunwheel. These people built it.",
+     "text": "They built it. These people built the Sunwheel.",
      "choices": [],
      "emotion": "awe",
      "enter": "fade",
@@ -31540,7 +31880,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next wall: the wheel's heroes building cities, driving back monsters, standing between the people and the storms.",
+     "text": "The next wall: the wheel's heroes raise cities, drive back monsters, and stand between the people and the storm.",
      "choices": []
     },
     {
@@ -31554,7 +31894,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next: more heroes, then more, then rows of them in chains of light, kneeling before rulers on thrones. The rulers' faces are hungry.",
+     "text": "The next: more heroes. Then rows and rows of them, in chains, kneeling before rulers with hungry faces.",
      "choices": []
     },
     {
@@ -31569,7 +31909,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next: cities burning, heroes turned on heroes, the wheel glowing red. Then a handful of priests in jaguar helmets smashing the wheel with stone hammers. Eight pieces fly from it. One stays behind, set into the chest of a great stone guardian to keep the temple; the other seven are carried away in seven directions. One goes across the sea, south, to mountains so high they touch the clouds.",
+     "text": "The next: cities burning, hero against hero, and the wheel glowing red. A handful of priests in jaguar helmets smash it with stone hammers. Eight pieces fly from it. One stays here, in the chest of a stone guardian. One goes south across the sea, to mountains that touch the clouds.",
      "choices": []
     },
     {
@@ -31588,13 +31928,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last wall: one priest alone, carrying the wheel's heart north toward a lake. He wears a jaguar helmet. In his hand is a jade sword.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca stops. The torch shakes.",
+     "text": "The last wall: one priest, alone, carries the heart of the wheel north, toward a lake. In his hand is a jade sword.",
      "choices": []
     },
     {
@@ -31603,23 +31937,36 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "That's my father's sword. Mazātl, that's my father's sword.",
+     "text": "That sword. It looks like my father's. It's jade. It's the same green, like deep water.",
      "choices": [],
      "emotion": "awe"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Are you sure?",
+     "text": "Then your family were the last priests. The ones who broke it.",
      "choices": [],
-     "emotion": "confused"
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I've seen it every day of my life. The green, like deep water. The chip in the third blade. That's it.",
+     "text": "They broke it so nobody could ever do this again. And then I turned it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the painted heroes in their chains. Then, slowly, he looks at the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I pulled you out of your home. I never asked. How am I any different from them?",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Choice",
@@ -31627,50 +31974,41 @@
      "text": "",
      "choices": [
       {
-       "text": "Your family were the last priests.",
-       "reply": "Then the heart came to us from them."
+       "text": "You never put a chain on me.",
+       "reply": "...No. And I never will."
       },
       {
-       "text": "This is why the wheel is forbidden.",
-       "reply": "Then my father has been guarding this his whole life without knowing why."
+       "text": "I chose to stay.",
+       "reply": "...I know. I think that's the difference."
       }
      ]
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "They broke it so nobody could do this again. And now the envoy's lord is doing it. Chains on every hero he can find. Exactly what they did.",
+     "speaker": "xico",
+     "text": "The man with the ships is painting this wall all over again. Chains on every hero he can find.",
      "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "pizo",
-     "text": "Then he ends like them?",
-     "choices": [],
-     "emotion": "confused",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "angry"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "...Not if we finish this first.",
+     "text": "Then we don't let him finish it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tzayul holds up the last copy, ink still wet.",
+     "text": "Tzayul holds up the last copy, the ink still wet.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "I got all of it. Every wall. Your father should see this.",
+     "text": "I got all of it. Your father has to see this.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "serious"
     }
    ]
   },
