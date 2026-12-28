@@ -3232,7 +3232,7 @@
    "trait": "Drain",
    "traitChance": 0.45,
    "traitPower": 0.2,
-   "desc": "The lion with the coral crown, bound again, at the bow of Aldent's first boat."
+   "desc": "The lion with the gold crown, bound again, at the bow of Aldent's first boat."
   },
   {
    "id": "boss_caelum_returned",
@@ -29539,18 +29539,24 @@
    "owner": "",
    "episode": -1,
    "title": "Atlaco",
-   "background": "palace",
+   "background": "cold_hall",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The throne room of Chalchapan: shell-white walls, a floor of blue tile like water. On a great seat carved like a breaking wave sits an old sea turtle, very still. Two steel guards stand outside his door, facing out. The crew comes in by the servants' door behind the throne. The old turtle doesn't turn his head.",
+     "text": "The throne room of Chalchapan: shell-white walls, and a floor of blue tile like water. On a great seat carved like a breaking wave sits an old sea turtle, very still. Two steel guards stand outside his door, facing the wrong way. The crew slips in behind the throne.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old turtle doesn't turn his head.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "More of the boar's men? I've told you. I don't know. I'm very old and very forgetful.",
+     "text": "More of the boar's men? I've told you. I don't know where it is. I'm very old, and very forgetful.",
      "choices": [],
      "name": "Atlaco",
      "enter": "fade",
@@ -29568,106 +29574,194 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Now Atlaco turns, slowly. His eyes are sharp.",
+     "text": "Now Atlaco turns, slowly. His eyes are not forgetful at all.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Balam's boy. Tonatitlan. Come to make sure your father's salt still arrives?",
+     "text": "Balam's boy. Come to make sure your father's salt still arrives?",
      "choices": [],
-     "name": "Atlaco",
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I've come to help.",
+     "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Come to help.",
-     "choices": []
+     "speaker": "",
+     "text": "With sixty years of my salt in your belly.",
+     "choices": [],
+     "name": "Atlaco"
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "Tonatitlan has taken my city's salt and fish and shell for sixty years. My people mend their nets with thread, because the rope goes north to you. And now the son comes to help. What will Tonatitlan take for helping?",
+     "speaker": "tezca_prince",
+     "text": "...Then tell me how it works. Please. I've eaten from those baskets all my life, and I never asked.",
      "choices": [],
-     "name": "Atlaco",
-     "emotion": "angry"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca opens his mouth, and closes it. He heard the same thing on the jungle road, from a chief who wouldn't bow.",
+     "text": "The old turtle looks at him properly for the first time.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "",
+     "text": "Every eighty days a collector comes with a painted list. So many jars of salt. So many baskets of fish. If the sea was kind, we fill them. If the sea was cruel, the list doesn't change. Then we fill them with what our children would have eaten.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You're right. We took. My father, and his father. I can't give it back, and I can't promise for my father.",
+     "text": "And if you can't?",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Then what can you promise?",
+     "text": "Then your father sends soldiers instead of a collector. He has never needed to. We can count.",
      "choices": [],
      "name": "Atlaco"
     },
     {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "Only what's yours, Tezca.",
-       "reply": "Only what's mine, then."
-      },
-      {
-       "text": "Promise him the tribute ends.",
-       "reply": "I can't. That isn't mine to give. But this is."
-      }
-     ]
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody speaks. Tezca looks at the floor.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "My word. As long as I have any say, Chalchapan won't be traded away again. Not to the boar, not to his lord, not to anyone.",
+     "text": "When I'm chief, I'll make it fair.",
      "choices": [],
      "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long silence. Then the old turtle laughs, a dry sound like sand.",
+     "text": "Atlaco laughs, a dry sound like sand.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "An honest prince. The sea must be boiling.",
-     "choices": [],
-     "name": "Atlaco",
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Listen, then. The night the boar's ships came, I swam the stone out myself, the way I swam as a boy. There's a cave on the outer reef, under the black rocks. Its mouth only shows at the lowest tide, an hour before dawn, past a deep channel. I hid the stone at the back, in the dark.",
+     "text": "Every cub dreams of fair. Your grandfather stood on that same blue tile and said those same words. He meant them, too. Then came a hungry year in Tonatitlan, and the list got longer.",
      "choices": [],
      "name": "Atlaco"
     },
     {
      "kind": "Say",
-     "speaker": "xico",
-     "text": "A cave only a turtle can reach.",
+     "speaker": "tezca_prince",
+     "text": "I'm not my grandfather.",
      "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No. You are your grandfather before the hungry year. Fair is easy to dream, boy. It is never that way in practice.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "So is he wrong to try?",
+       "reply": "No. Only wrong to think that meaning it is enough."
+      },
+      {
+       "text": "Then what should he do?",
+       "reply": "Stop asking me to trust his heart. I can't eat it."
+      }
+     ],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then what would be enough?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Ask who pays. Every time, before you say yes to anything. Then go and look at their faces. Most chiefs stop looking. It's easier.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca thinks about it for a long moment. When he speaks again, he sounds older.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then I won't promise you fair. I'll promise you I'll come and look. Every time the list is painted, hungry year or not. And you can tell me to my face when I'm wrong.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long silence.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Sixty years, and nobody has offered me that. An honest prince. The sea must be boiling. Come closer.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The night the ships came, I swam the stone out myself, the way I swam as a boy. There is a cave in the outer reef, under the black rocks. You can only see its mouth at the lowest tide, past a deep channel.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "How deep?",
+     "choices": [],
+     "emotion": "frightened",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "A turtle, or a fool. Tonight's tide is the lowest of the moon. An hour before dawn. Go, before the boar's champion finds you.",
+     "text": "Deep.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...Of course it is.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tonight's tide is the lowest of the moon. You have until an hour before dawn. Go, before the boar's champion finds you.",
      "choices": [],
      "name": "Atlaco"
     },
@@ -29683,7 +29777,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Steel boots in the corridor outside, and a voice: soft, polite, and empty.",
+     "text": "Footsteps in the corridor. Not steel boots this time. Lighter ones, tapping on the stone. Unhurried.",
      "choices": []
     }
    ]
@@ -29693,12 +29787,12 @@
    "owner": "",
    "episode": -1,
    "title": "Aurelian in the Corridor",
-   "background": "palace",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The crew slips out by the servants' door. The corridor runs back toward the storerooms, and steel guards are coming up it, fast.",
+     "text": "The crew runs for the storerooms. Steel guards are coming up the corridor, fast, between them and the water gate.",
      "choices": []
     },
     {
@@ -29717,19 +29811,79 @@
    "owner": "",
    "episode": -1,
    "title": "Aurelian in the Corridor",
-   "background": "palace",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the corridor goes quiet. Then the torches along the wall flicker, one by one.",
+     "text": "The corridor goes quiet. Then the torches go out along the wall, one by one. Tap. Tap. Tap.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A young lion in a sea-blue coat walks out of the shadows, a slim sword in his hand and a thin crown of coral in his mane. His eyes are empty. A chain of light runs from his chest back down the corridor, to a scarred war-hound in steel who holds a glowing stone on a cord wrapped round his fist.",
+     "text": "A young lion walks out of the dark. He wears a long blue coat stitched all over with gold, white fur at his throat, and a small gold crown. His sword is as thin as a reed. His eyes are empty.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "What is he wearing? Is something asleep on his neck?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "There isn't one knot in it. What's holding it shut?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "His feet are wrapped in hide up to the knee. How does he feel the ground?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "He smells like flowers. There aren't any flowers. I don't like it.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I've fought everything that walks. I don't know what that is.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A chain of light runs from the lion's chest to a scarred war-hound in steel, who holds a glowing stone in his fist.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He's not from any city I've ever heard of. And he's in chains.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -29738,38 +29892,37 @@
      "choices": [],
      "name": "Chain-Keeper",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The lion bows to them, beautifully, the way a prince bows. Then he moves. Xico's spear goes flying. Bram hits the wall. Tezca's blow cuts nothing but air.",
+     "text": "The lion bows, beautifully, the way a prince bows. Then he moves. Xico's spear goes flying. Bram hits the wall. Tezca's blow cuts nothing but air. The slim sword stops a finger's width from Mazātl's throat, and shakes there.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "Forgive me. I am not permitted to lose.",
+     "text": "Forgive me. I am not permitted to lose. ...Run.",
      "choices": [],
+     "emotion": "sad",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "We can't beat him here. Back to the water gate!",
      "choices": [],
-     "emotion": "yelling",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "yelling"
     },
     {
      "kind": "Choice",
-     "speaker": "bram",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
-       "text": "Run for the water gate!",
+       "text": "Run!",
        "reply": "Running!"
       },
       {
@@ -29781,7 +29934,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Kanek's boat, which is already moving.",
+     "text": "Down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Kanek's boat, which is already moving.",
      "choices": []
     },
     {
@@ -29796,13 +29949,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the water gate's steps, the lion stands and watches them go. Behind him, the war-hound is shouting for boats.",
+     "text": "On the steps of the water gate, the lion stands and watches them go. Behind him the war-hound is shouting for boats.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The tide. We have to reach the reef before they do.",
+     "text": "They know where we're going. We have to reach the reef first.",
      "choices": [],
      "emotion": "serious"
     }
@@ -36590,7 +36743,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl with ink-stained fingers. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
+     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a gold crown. A snow leopard in a long dark coat. An owl with ink-stained fingers. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
      "choices": []
     },
     {
@@ -37285,7 +37438,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Two attacks! The new boats are coming across the lake, and the lion with the coral crown is on the first one! And the south causeway, the snow leopard!",
+     "text": "Two attacks! The new boats are coming across the lake, and the lion with the gold crown is on the first one! And the south causeway, the snow leopard!",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
@@ -37433,7 +37586,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Team one. The lead boat is stuck fast on the shallows. On its bow stands a young lion with a crown of coral in his mane and a slim sword in his hand. His eyes are empty.",
+     "text": "Team one. The lead boat is stuck fast on the shallows. On its bow stands a young lion with a gold crown in his mane and a slim sword in his hand. His eyes are empty.",
      "choices": []
     },
     {
@@ -38793,7 +38946,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the mud of the shallows, the lion with the coral crown bows toward the palace.",
+     "text": "On the mud of the shallows, the lion with the gold crown bows toward the palace.",
      "choices": []
     },
     {
