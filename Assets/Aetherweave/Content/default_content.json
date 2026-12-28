@@ -28762,7 +28762,7 @@
    "owner": "",
    "episode": -1,
    "title": "Home Again",
-   "background": "palace",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
@@ -28773,13 +28773,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Elden is at his desk, sorting his notes, a fresh cup of cacao at his elbow. He looks up, one great eye at a time.",
+     "text": "Elden is at his desk, with a fresh cup of cacao at his elbow. He looks up.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "There you are! Five days! I've been home for five days, worried sick. I couldn't mark a single board.",
+     "text": "There you are! Five days! I've been worried sick.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -28797,22 +28797,58 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Of course I was worried. You were in a canoe, on the open sea, with an otter who sings at it.",
+     "text": "You were on the open sea, with an otter who sings at it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "nilo",
-     "text": "How do you know about Ari?",
+     "text": "You still owe me for the ceiling.",
      "choices": [],
-     "emotion": "confused",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Every boatman on the lake knows Ari. I asked.",
+     "text": "I owe you for rather more than that, dear.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi is standing by the door. He has been waiting since the lookouts first saw the canoe. He counts them. Then he counts them again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You brought the owl back.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And myself.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...I noticed.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His tail won't stay still.",
      "choices": []
     },
     {
@@ -28825,7 +28861,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, in the council chamber, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
+     "text": "Later, in the council chamber, a third shard joins the other two on Itzel's cushion. They hum together, a little louder than before.",
      "choices": []
     },
     {
@@ -28840,7 +28876,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Elden didn't fade, though. The warrior did. The panther did. Elden just... went home.",
+     "text": "When we freed the White Warrior and Vesper, they faded away. Elden didn't. Why?",
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
@@ -28849,7 +28885,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Your warrior and your panther were pulled from beyond the world. The wheel holds them until it can call them again. Elden was only pulled from across the sea. All the stone had to do was let him go home.",
+     "text": "They were pulled from beyond the world. The wheel holds them until it can call them again. Elden was only pulled across the sea. He could simply go home.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -28857,38 +28893,68 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "K'inich of Ek'chan, calling us friends. My grandfather would have fallen off his seat.",
+     "text": "K'inich of Ek'chan calls us friends. What did you promise him?",
      "choices": [],
      "name": "Balam",
-     "emotion": "happy",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Will you take it, Father? The friendship?",
+     "text": "No more tribute baskets.",
      "choices": [],
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long pause. Then Balam laughs.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "...I'll take it. I'll even mean it. Don't tell Yaotl I said so.",
+     "text": "I'll keep that promise. I'll even mean it. Don't tell Yaotl I said so.",
      "choices": [],
-     "name": "Balam"
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There's something else, Father. Neli, the one who speaks for the ships. She was born here, in our country. Somebody sold her when she was small. Then a king gave her away.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then she has every reason to hate us.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "When I see her again, I don't want to beat her. I want to tell her she can come home.",
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The curtain sweeps aside. Xico comes in fast, still dusty from the south gate, a trader's painted message in his hand. Bram is right behind him.",
+     "text": "The curtain sweeps aside. Xico comes in fast, still dusty from the road. Bram is right behind him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "You're back. Good. My people's traders came through the south gate this morning. The steel my lord got, the new blades? It didn't come overland. It came off ships. At Chalchapan.",
+     "text": "You're back. Good. We've found out where the steel comes from. It didn't come by road. It came off the white ships, at Chalchapan.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -28897,7 +28963,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Chalchapan pays us tribute. Its harbour is ours.",
+     "text": "Chalchapan is our harbour. It pays us tribute.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -28906,9 +28972,9 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Not any more. The traders say the harbour's sealed with chains, and there's a boar sitting on Lord Atlaco's palace steps eating Lord Atlaco's dinners. A big one. Loud.",
+     "text": "Not any more. They've stretched chains across the water. And there's a boar sitting in Lord Atlaco's palace, eating Lord Atlaco's dinners. A big one. Loud.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -28929,7 +28995,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They grin at each other, then glare at each other.",
+     "text": "They grin at each other. Then they remember to glare.",
      "choices": []
     },
     {
@@ -28941,9 +29007,16 @@
      "emotion": "serious"
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "school",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, Tavi takes the long way round the archive. Then, after a moment, he turns back and takes the short way.",
+     "text": "That evening, Tavi takes the long way round the archive, as always. Then he stops, turns round, and takes the short way. Elden has left the curtain open, and there are two cups of cacao on the desk.",
      "choices": []
     }
    ]
