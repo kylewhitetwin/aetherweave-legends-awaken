@@ -19709,7 +19709,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Reyn said beasts. Beasts means bites. Bites means you need me.",
+     "text": "Beasts means bites. Bites means you need me.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -19730,6 +19730,22 @@
      "text": "The flowers told me. ...And Reyn walked past the clinic muttering.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin pops up behind him, broom in hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "And me!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "run",
+     "from": "left",
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
@@ -19834,7 +19850,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp.",
+     "text": "Afterwards, Mazātl kneels by a wounded Mossling, one hand on its moss. Reyn eases something from its side: a black arrowhead, heavy and sharp.",
      "choices": []
     },
     {
@@ -19923,7 +19939,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Footsteps on the stone. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The chamber goes silent.",
+     "text": "Footsteps on the stone. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl, Tochin and the Weaver behind him. The chamber goes silent.",
      "choices": []
     },
     {
