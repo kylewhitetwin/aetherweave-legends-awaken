@@ -22119,7 +22119,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking.",
+     "text": "Night. Tezca can't sleep. He sits on the rocks above the village, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking.",
      "choices": []
     },
     {
@@ -22207,7 +22207,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks up at the ridge: dark rocks, and the hills rising behind them toward Tetzcatlan. The Weaver climbs the ladder to join them.",
+     "text": "Tezca looks up at the ridge: dark rocks, and the hills rising behind them toward Tetzcatlan. The Weaver climbs up to join them.",
      "choices": []
     },
     {
@@ -22241,7 +22241,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "There was. I found the tracks at dusk. Heavy, iron-shod, walking alone. Up into the hills, toward Tetzcatlan.",
+     "text": "There was. I found the tracks at dusk. Heavy, iron-shod, walking alone. Up into the hills, toward Tetzcatlan. I was letting you sleep first.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -22253,6 +22253,15 @@
      "text": "Then that's where we go. At first light.",
      "choices": [],
      "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I'm coming too. I've followed boots like those across a sea. I can follow them up a hill.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Narrate",
@@ -22279,7 +22288,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Tochi, at first light, ask your chief to send her fastest runner to my father, with her words. And tell him I've gone to find out who's making her pay.",
+     "text": "Tochi, ask your chief to send her fastest runner to my father. He should hear her words, and where I've gone.",
      "choices": []
     },
     {
