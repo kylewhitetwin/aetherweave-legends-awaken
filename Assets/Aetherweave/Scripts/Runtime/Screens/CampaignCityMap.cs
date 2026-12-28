@@ -79,7 +79,7 @@ namespace Aetherweave
             { "7-9", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
             { "7-10", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
-            { "9-16", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
+            { "9-11", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
             { "10-1", new Vector2(-14f, 66f) },      // Kanek's confession at the palace steps, then the council
             { "11-1", new Vector2(4f, 64f) },   // home over the south causeway; Balam forgives Tezca on the palace steps
             { "11-2", new Vector2(30f, -175f) }, // scouts on the south causeway
