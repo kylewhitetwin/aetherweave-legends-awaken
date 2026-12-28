@@ -124,7 +124,7 @@ stage("2-3", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
       ]))
 
 stage("2-4", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
-      ("Empty Fields", "dusk", [
+      ("Empty Fields", "empty_fields", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Maize fields east of the forest. No one is working them. Farmhouse doors hang open.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "No cooking fires. They've been gone two days, maybe three.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Stage", "speaker": "reyn", "text": "", "exit": "fade", "choices": []}),
@@ -144,7 +144,7 @@ stage("2-4", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
       None)
 
 stage("2-5", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
-      ("Raider Tracks", "dusk", [
+      ("Raider Tracks", "jungle_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Burned bundles and broken carrying frames lie across the road. The porters are gone.", "choices": []}),
           ("L", {"kind": "Stage", "speaker": "reyn", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts.", "choices": []}),
@@ -239,7 +239,7 @@ stage("2-8", "The Chief", 14, 1.0, [], "",
       ]))
 
 stage("2-9", "The White Warrior", 14, 1.0, [], "",
-      ("The White Warrior", "night", [
+      ("The White Warrior", "night_ridge", [
           ("N", "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking."),
           ("S", "Tochi", None, "You're the prince."),
           ("S", "tezca_prince", None, "I'm the prince."),

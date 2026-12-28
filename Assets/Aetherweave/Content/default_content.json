@@ -21365,7 +21365,7 @@
    "owner": "",
    "episode": -1,
    "title": "Empty Fields",
-   "background": "dusk",
+   "background": "empty_fields",
    "lines": [
     {
      "kind": "Narrate",
@@ -21480,7 +21480,7 @@
    "owner": "",
    "episode": -1,
    "title": "Raider Tracks",
-   "background": "dusk",
+   "background": "jungle_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -22114,7 +22114,7 @@
    "owner": "",
    "episode": -1,
    "title": "The White Warrior",
-   "background": "night",
+   "background": "night_ridge",
    "lines": [
     {
      "kind": "Narrate",
