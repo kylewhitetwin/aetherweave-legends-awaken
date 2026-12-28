@@ -42,22 +42,19 @@ def card(name, bg, text):
 
 
 stage("7-1", "Atlaco's Legend", 50, 1.0, [], "",
-      ("Atlaco's Legend", "palace", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Morning in Chalchapan. The harbour rings with hammers: boats being mended, the chain boom hauled out of the water in pieces. Bram left at first light on the shore road north. In the throne room, old Atlaco has the crew sit on the blue tiles like children at a story.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "My grandmother told me this, and her grandmother told her. Down the coast, past where the fishing boats go, the land turns to water and the water turns to trees. In those swamps there are ruins older than any city. Stone heads as tall as houses, half sunk in the mud. A people so old nobody remembers their name.", "choices": [], "name": "Atlaco", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "pizo", "text": "Sunk in mud. Wonderful.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "And they say those people kept a piece of the sun.", "choices": [], "name": "Atlaco"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "A shard.", "choices": [], "emotion": "awe", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Maybe. Maybe just a story. My grandmother also said turtles could fly.", "choices": [], "name": "Atlaco", "emotion": "happy"}),
-          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Could they?", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Once. Badly.", "choices": [], "name": "Atlaco"}),
-          ("L", {"kind": "Say", "speaker": "marrek", "text": "The mangroves. Nobody goes into the mangroves. Or rather, nobody comes out. ...I know a way in.", "choices": [], "enter": "fade", "at": "center"}),
-          ("L", {"kind": "Say", "speaker": "xico", "text": "Of course you do.", "choices": [], "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "marrek", "text": "Flat bottom, shallow draft and a smuggler's memory. Two days down the coast.", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Does the boar's lord know about it?", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Nobody knows about it. That's what makes it a legend.", "choices": [], "name": "Atlaco"}),
-          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "We'll find it.", "reply": "I believe you will. That's what worries me."}, {"text": "Is it dangerous?", "reply": "Everything old is dangerous, Weaver. That's how it got old."}], "name": "Atlaco"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we bring both shards home together. This one and that one.", "choices": []}),
+      ("Atlaco's Legend", "council", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Morning in Chalchapan. The harbour rings with hammers. Bram left at first light. In the throne room, old Atlaco has the crew sit on the blue tiles, like children at a story.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "My grandmother told me this, and her grandmother told her. Down the coast, the land turns to water, and the water turns to trees. In there lies a city older than any other. Stone heads as tall as houses. A people so old that nobody remembers their name.", "choices": [], "name": "Atlaco", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pizo", "text": "And it sank.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Into the mud.", "choices": [], "name": "Atlaco"}),
+          ("L", {"kind": "Say", "speaker": "pizo", "text": "Wonderful.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "They say it took a piece of the sun down with it.", "choices": [], "name": "Atlaco"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "A shard!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Maybe. Maybe just a story.", "choices": [], "name": "Atlaco"}),
+          ("L", {"kind": "Say", "speaker": "marrek", "text": "The mangroves. Nobody goes in there. Or rather, nobody comes out. ...I know a way in. Two days down the coast.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "xico", "text": "Of course you do.", "choices": [], "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we go now, before Neli's lord hears the same story.", "choices": [], "emotion": "determined"}),
+          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "We'll find it.", "reply": "I believe you will. That's what worries me."}, {"text": "Is it dangerous?", "reply": "Everything old is dangerous. That's how it got old."}], "name": "Atlaco"}),
       ]))
 
 stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
@@ -66,16 +63,29 @@ stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
       ]))
 
 stage("7-3", "The Stone Heads", 52, 1.2, [[RJ, DM], [RW, DM, RJ]], "",
-      ("The Stone Heads", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The trees open. In a clearing of black water stand giant jaguar heads of dark stone, taller than houses, sunk to the chin in the mud, with carved bands across their brows. Their blank eyes stare over the water.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Tzayul whispers:", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Who were they?", "choices": [], "enter": "fade", "at": "left", "emotion": "awe"}),
-          ("L", {"kind": "Say", "speaker": "rowan", "text": "Someone who wanted to be remembered.", "choices": [], "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca wades to the nearest head. On its helmet, worn almost smooth, is a carving he knows: a jaguar's face, the same one on his father's banner.", "choices": []}),
+      ("The Stone Heads", "jungle_river", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Xook swims in front, and the crew wades behind. By noon there's cut stone under their feet, just below the water. Somebody built a road here, a very long time ago.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Then the trees open. In a clearing of black water stand giant heads of dark stone, taller than houses, sunk to the chin in the mud. Their blank eyes stare over the water.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Who were they?", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Somebody who wanted to be remembered.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca wades to the nearest one. On its stone helmet, worn almost smooth, is a jaguar's face. He knows it. It's on his father's banner.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "...That's ours. That's my family's jaguar.", "choices": [], "emotion": "awe", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Your family had time to carve mountains?", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My family has never been here. Nobody's been here.", "choices": [], "emotion": "confused"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Behind them the water stirs. Something with too many legs climbs onto a stone chin.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Behind them, the water stirs. Something with too many legs climbs onto a stone chin.", "choices": []}),
+      ]),
+      ("The Stone Heads", "jungle_river", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The last beast goes under, and takes Pizo with it. There isn't even time to shout. A grey fin goes past like a thrown spear.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Then Xook comes up with Pizo under one arm, like a parcel, and sets him down on a stone chin, very gently.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pizo", "text": "...You've got a lot of teeth.", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Xook shuts his mouth at once, and talks without opening it.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "finn", "text": "Shorry. People don't like them.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "pizo", "text": "Show me.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Xook opens his mouth, slowly. Pizo leans in, and sniffs.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pizo", "text": "You've eaten nothing but mud for days.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Pizo digs in his net bag. At the very bottom is one last dried fish. He looks at it for a long time. Then he holds it out.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Everybody who knows Pizo stops talking.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Xook takes it in both hands, as if it were made of gold.", "choices": []}),
       ]))
 
 stage("7-4", "The Guardians Wake", 53, 1.2, [[ST, ST], [ST, SG]], "",

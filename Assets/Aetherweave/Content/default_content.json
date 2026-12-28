@@ -5109,7 +5109,7 @@
    "level": 29,
    "boss": false,
    "intro": "stage_7-3",
-   "outro": "",
+   "outro": "stage_7-3_after",
    "place": "",
    "power": 0.48,
    "attack": 1.03,
@@ -5132,6 +5132,12 @@
     "xico",
     "pizo",
     "tzayul"
+   ],
+   "joins": [
+    "finn"
+   ],
+   "joinLines": [
+    "I'll swim in front. Always. That way it gets me first."
    ]
   },
   {
@@ -31211,18 +31217,18 @@
    "owner": "",
    "episode": -1,
    "title": "Atlaco's Legend",
-   "background": "palace",
+   "background": "council",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning in Chalchapan. The harbour rings with hammers: boats being mended, the chain boom hauled out of the water in pieces. Bram left at first light on the shore road north. In the throne room, old Atlaco has the crew sit on the blue tiles like children at a story.",
+     "text": "Morning in Chalchapan. The harbour rings with hammers. Bram left at first light. In the throne room, old Atlaco has the crew sit on the blue tiles, like children at a story.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "My grandmother told me this, and her grandmother told her. Down the coast, past where the fishing boats go, the land turns to water and the water turns to trees. In those swamps there are ruins older than any city. Stone heads as tall as houses, half sunk in the mud. A people so old nobody remembers their name.",
+     "text": "My grandmother told me this, and her grandmother told her. Down the coast, the land turns to water, and the water turns to trees. In there lies a city older than any other. Stone heads as tall as houses. A people so old that nobody remembers their name.",
      "choices": [],
      "name": "Atlaco",
      "enter": "fade",
@@ -31231,7 +31237,7 @@
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Sunk in mud. Wonderful.",
+     "text": "And it sank.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -31240,50 +31246,48 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And they say those people kept a piece of the sun.",
+     "text": "Into the mud.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Wonderful.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They say it took a piece of the sun down with it.",
      "choices": [],
      "name": "Atlaco"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "A shard.",
+     "text": "A shard!",
      "choices": [],
-     "emotion": "awe",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Maybe. Maybe just a story. My grandmother also said turtles could fly.",
-     "choices": [],
-     "name": "Atlaco",
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "Could they?",
-     "choices": [],
-     "emotion": "confused",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Once. Badly.",
+     "text": "Maybe. Maybe just a story.",
      "choices": [],
      "name": "Atlaco"
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "The mangroves. Nobody goes into the mangroves. Or rather, nobody comes out. ...I know a way in.",
+     "text": "The mangroves. Nobody goes in there. Or rather, nobody comes out. ...I know a way in. Two days down the coast.",
      "choices": [],
+     "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -31291,28 +31295,14 @@
      "text": "Of course you do.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "marrek",
-     "text": "Flat bottom, shallow draft and a smuggler's memory. Two days down the coast.",
-     "choices": [],
-     "emotion": "happy"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Does the boar's lord know about it?",
+     "text": "Then we go now, before Neli's lord hears the same story.",
      "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Nobody knows about it. That's what makes it a legend.",
-     "choices": [],
-     "name": "Atlaco"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -31325,16 +31315,10 @@
       },
       {
        "text": "Is it dangerous?",
-       "reply": "Everything old is dangerous, Weaver. That's how it got old."
+       "reply": "Everything old is dangerous. That's how it got old."
       }
      ],
      "name": "Atlaco"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Then we bring both shards home together. This one and that one.",
-     "choices": []
     }
    ]
   },
@@ -31358,18 +31342,18 @@
    "owner": "",
    "episode": -1,
    "title": "The Stone Heads",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The trees open. In a clearing of black water stand giant jaguar heads of dark stone, taller than houses, sunk to the chin in the mud, with carved bands across their brows. Their blank eyes stare over the water.",
+     "text": "Xook swims in front, and the crew wades behind. By noon there's cut stone under their feet, just below the water. Somebody built a road here, a very long time ago.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tzayul whispers:",
+     "text": "Then the trees open. In a clearing of black water stand giant heads of dark stone, taller than houses, sunk to the chin in the mud. Their blank eyes stare over the water.",
      "choices": []
     },
     {
@@ -31377,14 +31361,14 @@
      "speaker": "tzayul",
      "text": "Who were they?",
      "choices": [],
+     "emotion": "awe",
      "enter": "fade",
-     "at": "left",
-     "emotion": "awe"
+     "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Someone who wanted to be remembered.",
+     "text": "Somebody who wanted to be remembered.",
      "choices": [],
      "enter": "fade",
      "at": "right"
@@ -31392,7 +31376,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca wades to the nearest head. On its helmet, worn almost smooth, is a carving he knows: a jaguar's face, the same one on his father's banner.",
+     "text": "Tezca wades to the nearest one. On its stone helmet, worn almost smooth, is a jaguar's face. He knows it. It's on his father's banner.",
      "choices": []
     },
     {
@@ -31423,7 +31407,89 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind them the water stirs. Something with too many legs climbs onto a stone chin.",
+     "text": "Behind them, the water stirs. Something with too many legs climbs onto a stone chin.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Stone Heads",
+   "background": "jungle_river",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last beast goes under, and takes Pizo with it. There isn't even time to shout. A grey fin goes past like a thrown spear.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then Xook comes up with Pizo under one arm, like a parcel, and sets him down on a stone chin, very gently.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...You've got a lot of teeth.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xook shuts his mouth at once, and talks without opening it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Shorry. People don't like them.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Show me.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xook opens his mouth, slowly. Pizo leans in, and sniffs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "You've eaten nothing but mud for days.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo digs in his net bag. At the very bottom is one last dried fish. He looks at it for a long time. Then he holds it out.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody who knows Pizo stops talking.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xook takes it in both hands, as if it were made of gold.",
      "choices": []
     }
    ]

@@ -5,6 +5,7 @@ import json, os
 
 # the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
 RULES = {
+    "7-3": {"joins": ["finn"], "joinLines": ["I'll swim in front. Always. That way it gets me first."]},
     "6-11": {"joins": ["marrek"], "joinLines": ["Everyone I know owes me something. You're the first I'd just like to know."]},
     "6-7": {"joins": ["pizo"], "joinLines": ["Nobody needs to go deeper than their knees. Unless it's for you lot."]},
     "5-9": {"joins": ["elden"], "joinLines": ["I teach children to be brave. Tonight I saw what it looks like."]},
@@ -48,7 +49,9 @@ _set(6, 4, 6, "xico", "bram", "pizo")             # Kanek keeps the boat
 _set(6, 7, 8, "marrek", "xico", "pizo")
 _set(6, 9, 9, "xico", "bram", "marrek")
 _set(7, 2, 2, "xico", "pizo", "marrek")            # Bram goes home; Kanek waits with the boat after this
-_set(7, 3, 8, "xico", "pizo", "tzayul")
+_set(7, 3, 5, "xico", "pizo", "finn")              # Xook swims in front from 7-2
+_set(7, 6, 6, "xico", "finn", "lanu")              # Lanu sees in the dark
+_set(7, 7, 8, "xico", "pizo", "finn")
 _set(8, 2, 2, "hector", "reyn", "marrek")
 _set(8, 3, 7, "hector", "reyn")
 _set(8, 9, 18, "hector", "reyn", "kusi")

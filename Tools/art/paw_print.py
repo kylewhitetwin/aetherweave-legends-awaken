@@ -71,6 +71,18 @@ def marrek(c):   # an otter's paw: five round toes in a wide fan, with the web b
     for x, y, a, l in P: finger(c, x, y, a, l, 17, 21, 16)
 
 
+def finn(c):   # a shark's hand: a broad smooth palm, four thick fingers held close and a thumb, no claws
+    c.move_to(176, 300); c.curve_to(190, 268, 322, 268, 336, 300); c.curve_to(350, 380, 330, 440, 256, 442); c.curve_to(182, 440, 162, 380, 176, 300); c.fill()
+    for x, y, a, l in ((200, 296, -15, 116), (238, 286, -5, 142), (276, 286, 5, 138), (312, 296, 15, 108)): finger(c, x, y, a, l, 22, 13)
+    finger(c, 184, 372, -58, 92, 24, 15)
+
+
+def lanu(c):   # an opossum's hand: small, five thin fingers spread like a star, the thumb far out to one side
+    blob(c, 256, 340, 52, 46); blob(c, 226, 366, 24, 22); blob(c, 288, 366, 24, 22)
+    for x, y, a, l in ((220, 316, -48, 84), (240, 300, -17, 102), (270, 298, 13, 104), (292, 314, 43, 88)): finger(c, x, y, a, l, 11, 13, 18)
+    finger(c, 294, 360, 108, 82, 15, 17)
+
+
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
     blob(c, 256, 300, 50, 46)
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
