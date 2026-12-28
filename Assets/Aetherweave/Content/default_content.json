@@ -28515,12 +28515,12 @@
    "owner": "",
    "episode": -1,
    "title": "Friendship Between Nations",
-   "background": "night",
+   "background": "night_ridge",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian sits free, smoothing his ruffled feathers. The shard glows in the northern prince's hand.",
+     "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian is free, smoothing his ruffled feathers. The shard glows in Tezca's hand.",
      "choices": []
     },
     {
@@ -28535,7 +28535,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Don't punish her.",
+     "text": "Please don't punish her.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -28544,7 +28544,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Punish her? She has punished me for four moons. Every day she does not speak to me.",
+     "text": "Punish her? She has punished me. Four moons, and not one word.",
      "choices": [],
      "name": "K'inich"
     },
@@ -28557,48 +28557,49 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "So. Now you have my city's stone and my city's guardian. When the ships come back, what do I have?",
+     "text": "So. You have my city's stone and my city's guardian. When the ships come back, what do I have?",
      "choices": [],
      "name": "K'inich"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The same thing you had before you chained a teacher to your roof. Great King, the ships will come back whether he's up here or not. You gave them jade. You gave them Neli. They still came back.",
+     "text": "The same as before. You gave them jade, and they came back. You gave them Neli, and they came back.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The old macaw flinches at the name.",
+     "text": "The old king flinches at the name.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I told myself she would be a voice between us. That they would not burn a city whose words they needed.",
+     "text": "I told myself she would be our voice among them. That nobody burns a city whose words they need.",
      "choices": [],
      "name": "K'inich"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "She's their voice now. Not yours.",
-     "choices": []
+     "text": "She's their voice now.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca holds out the shard.",
+     "text": "Tezca looks at the shard for a long moment. Then he holds it out to the king.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "It's yours. I won't take it from you like this.",
+     "text": "This is yours. I won't take it from you.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -28616,22 +28617,49 @@
      ]
     },
     {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We found the painting, Great King. Behind the white wall.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "K'inich looks at the shard for a long time. Then he closes Tezca's fingers over it with his old claws.",
+     "text": "K'inich is silent for a long time.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Our records say it came from your house long ago, a gift between kings. Let it go back the same way. And take a word to your father. If the ships come for Tonatitlan, Ek'chan will remember who climbed our pyramid for a friend.",
+     "text": "My grandfather had it covered. The stone came to us as a gift. Then one year, instead of a gift, your city sent a tribute basket, and told us to fill it.",
      "choices": [],
      "name": "K'inich"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "And if they come for Ek'chan, Tonatitlan will remember who gave the stone back. Friends, Great King. Not tribute. Friends.",
+     "text": "\"What is mine to hold is yours to ask for.\" That's what it says. So I'm not taking, and I'm not paying. I'm asking.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old king closes Tezca's fingers over the shard with his own claws.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then the answer is the old answer. Take it. And tell your father this. If the ships come for Tonatitlan, Ek'chan will remember who climbed our pyramid for a friend.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And if they come for Ek'chan, we'll remember who said yes. No baskets. Friends.",
      "choices": [],
      "emotion": "happy"
     },
@@ -28645,16 +28673,38 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "He turns to Nilo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Painter. Can that wall be mended?",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "It was never broken. It only needed washing.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Elden clears his throat.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Now. If nobody minds, I would very much like to go home. I have a class on the second day of the week, and they will have forgotten everything.",
+     "text": "If nobody minds, I would very much like to go home. I have a class on market day, and they will have forgotten everything.",
      "choices": [],
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -28662,18 +28712,12 @@
      "text": "Ari's canoe takes six.",
      "choices": [],
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "elden",
      "text": "Five days in a canoe with a singing otter? Thank you, no.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The shard in Tezca's hand flares white, the same white as the archive. When they can see again, the old owl is gone. Far to the north, an archive chair is not empty any more.",
      "choices": []
     },
     {
@@ -28684,13 +28728,17 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shard flares white, the same white as in the archive. When they can see again, the old owl is gone. Far to the north, a chair is not empty any more.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "nilo",
      "text": "...Did he just leave us to row home?",
      "choices": [],
-     "emotion": "surprised",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -28699,7 +28747,7 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Say",
