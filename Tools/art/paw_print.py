@@ -30,6 +30,16 @@ def ollin(c):   # an axolotl's hand: four short round fingers, no claws
     for x, y, a, l, w in ((196, 316, -42, 78, 25), (234, 292, -13, 104, 26), (280, 292, 14, 104, 26), (318, 318, 44, 76, 25)): finger(c, x, y, a, l, w - 3, w + 2)
 
 
+def cat(c, pad=1.0, toe=1.0):   # a big cat's paw: a three-lobed pad and four round toes, claws in
+    c.move_to(256, 262); c.curve_to(330, 262, 372, 330, 372, 384); c.curve_to(372, 432, 320, 436, 300, 418); c.curve_to(280, 436, 232, 436, 212, 418)
+    c.curve_to(192, 436, 140, 432, 140, 384); c.curve_to(140, 330, 182, 262, 256, 262); c.fill()
+    for x, y, a in ((132, 262, -22), (206, 186, -8), (306, 186, 8), (380, 262, 22)): blob(c, x, y, 38 * toe, 54 * toe, a)
+
+
+def xico(c):   # an ocelot's paw, with an old cut across the pad
+    cat(c); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(13); c.set_line_cap(cairo.LINE_CAP_ROUND); c.move_to(196, 392); c.curve_to(238, 368, 276, 340, 330, 318); c.stroke(); c.set_operator(cairo.OPERATOR_OVER)
+
+
 def paint(hero, out):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, N, N); c = cairo.Context(s); c.set_source_rgba(1, 1, 1, 1); globals()[hero](c)
     a = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(N, N, 4)[:, :, 3].astype(np.float32) / 255
