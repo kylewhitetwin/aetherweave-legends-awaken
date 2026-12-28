@@ -3349,7 +3349,7 @@
    "intro": "stage_1-4",
    "outro": "",
    "power": 1.62,
-   "attack": 1.832,
+   "attack": 1.3,
    "waves": [
     {
      "enemies": [
@@ -20203,7 +20203,7 @@
    "owner": "",
    "episode": -1,
    "title": "Herbs for the Clinic",
-   "background": "market",
+   "background": "renzo_stall",
    "lines": [
     {
      "kind": "Stage",
@@ -20292,11 +20292,11 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn and the Weaver too.",
+     "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn, Tochin and the Weaver too.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright",
+     "at": "centerleft",
      "exit": "stay"
     },
     {

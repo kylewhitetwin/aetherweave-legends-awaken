@@ -171,7 +171,7 @@ stage("1-3", "The Arrowhead", 3, 0.8, [],
       ]))
 
 stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
-      ("Herbs for the Clinic", "market", [
+      ("Herbs for the Clinic", "renzo_stall", [
           ("L", {"kind": "Stage", "speaker": "rowan", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind Renzo's market stall, every mat in the clinic is taken by people hurt in the market and the canal gardens. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient. Beside him, Mazātl wraps a farmer's leg.", "choices": []}),
@@ -184,7 +184,7 @@ stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
           ("L", {"kind": "Stage", "speaker": "", "name": "Farmer", "exit": "fade"}),
           ("L", {"kind": "Stage", "speaker": "hector", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Stage", "speaker": "reyn", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn and the Weaver too.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright", "exit": "stay"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn, Tochin and the Weaver too.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft", "exit": "stay"}),
           ("L", {"kind": "Say", "speaker": "renzo", "text": "The Weaver can carry a basket? Good. We're out of feverleaf and marigold. They grow on the herb plots out by the west causeway.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "I'll take you! I know which leaves are which!", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Say", "speaker": "renzo", "text": "Then go. And mind the beasts. They've been nosing round out there since yesterday.", "choices": [], "emotion": "serious"}),
