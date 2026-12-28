@@ -224,7 +224,25 @@ stage("3-8", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
       ]))
 
 stage("3-9", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
-      card("No Time to Rest", "night", "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Tochin finds more frightening than the hounds."))
+      ("No Time to Rest", "night", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The crew have left the lake behind. They walk home through the maize fields all night, because Cacamatl's war hounds have their scent. Every time they stop, something finds them.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Tzayul hasn't said a word for an hour. It's scarier than the hounds.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Tzayul? Are you hurt?", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "No. I just worked it out. I can't ever go home.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody says anything for a while.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "I can't either. You get new people. It's not the same. But it's good.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "...Are they always this tired?", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Only when they're saving somebody.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Behind them, a hound howls. Then another, much closer.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "That's the last pack. If we stop them here, nobody follows us home.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Then we stop them here.", "choices": [], "emotion": "determined", "enter": "fade", "at": "center"}),
+      ]),
+      ("No Time to Rest", "dawn", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The howling has stopped. At sunrise the road comes out of the maize. Across the water are the causeways of Tonatitlan.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "We're home.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "It's so bright. Is it always this bright?", "choices": [], "emotion": "awe", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Every morning.", "choices": [], "emotion": "happy"}),
+      ]))
 
 stage("3-10", "Homecoming", 22, 1.0, [], "home",
       ("Homecoming", "council", [

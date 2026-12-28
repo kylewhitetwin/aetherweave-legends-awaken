@@ -4103,7 +4103,7 @@
    "level": 12,
    "boss": false,
    "intro": "stage_3-9",
-   "outro": "",
+   "outro": "stage_3-9_after",
    "place": "",
    "power": 0.63,
    "attack": 0.95,
@@ -24075,8 +24075,123 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Tochin finds more frightening than the hounds.",
+     "text": "The crew have left the lake behind. They walk home through the maize fields all night, because Cacamatl's war hounds have their scent. Every time they stop, something finds them.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Tzayul hasn't said a word for an hour. It's scarier than the hounds.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Tzayul? Are you hurt?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "No. I just worked it out. I can't ever go home.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything for a while.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I can't either. You get new people. It's not the same. But it's good.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "...Are they always this tired?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Only when they're saving somebody.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them, a hound howls. Then another, much closer.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That's the last pack. If we stop them here, nobody follows us home.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then we stop them here.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "center"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-9_after",
+   "owner": "",
+   "episode": -1,
+   "title": "No Time to Rest",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The howling has stopped. At sunrise the road comes out of the maize. Across the water are the causeways of Tonatitlan.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're home.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "It's so bright. Is it always this bright?",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Every morning.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
