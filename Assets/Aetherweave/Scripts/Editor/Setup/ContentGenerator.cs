@@ -56,7 +56,7 @@ namespace Aetherweave.EditorTools
         {
             var notes = new SortedDictionary<int, string>
             {
-                { 290, "Stage 6-8: Mazātl comforts the lion who spared her." },
+                { 290, "Stage 6-8: Mazātl comforts the lion who spared him." },
                 { 289, "Pizo joins you after stage 6-7." },
                 { 288, "Stage 6-5: Atlaco teaches Tezca how tribute works. Stage 6-6: a prince like nobody they have seen." },
                 { 287, "Stage 6-3: Kanek shows what he can do, and what he doesn't write down." },
