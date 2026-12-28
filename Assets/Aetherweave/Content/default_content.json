@@ -5488,7 +5488,7 @@
   },
   {
    "id": "8-8",
-   "name": "Boss: Caelum (freed)",
+   "name": "Boss: Caelum",
    "chapter": 7,
    "level": 36,
    "boss": true,
@@ -5594,7 +5594,13 @@
    "outro": "",
    "power": 1.0,
    "place": "",
-   "waves": []
+   "waves": [],
+   "joins": [
+    "kusi"
+   ],
+   "joinLines": [
+    "I was always afraid of getting there too late. This time I'll be there already."
+   ]
   },
   {
    "id": "9-1",
@@ -34379,7 +34385,7 @@
    "id": "stage_8-8",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Caelum (freed)",
+   "title": "Boss: Caelum",
    "background": "council",
    "lines": [
     {
@@ -34877,6 +34883,27 @@
      "speaker": "",
      "text": "He takes it back, kindly, and runs it through his claws.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The jaguar people carved the Sunstone. But they didn't make what it's carved from. The cord says it was cut out of the sun itself, and that the gods gave it.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why? What was it for?",
+     "choices": [],
+     "emotion": "awe"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "There is a knot there that I have never been able to open. Sixty years I've tried. Why it was given, and what for, is beyond my understanding. I only know what came after.",
+     "choices": [],
+     "name": "Yupanqui"
     },
     {
      "kind": "Say",
@@ -35379,13 +35406,22 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Leoncio",
-   "background": "dawn",
+   "background": "sky",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The mastiff throws back his head and howls, and war-hounds pour onto the bridge from both ends, hitting both armies at once.",
+     "text": "The mastiff throws back his head and howls. War-hounds pour onto the bridge from both ends, and into both armies at once.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Two halves, or nothing. It's all the same to my lord.",
+     "choices": [],
+     "name": "Leoncio",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -35394,7 +35430,7 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -35403,15 +35439,15 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Choice",
-     "speaker": "hector",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
-       "text": "Stop Leoncio, stop the hounds!",
+       "text": "Stop Leoncio, and we stop the hounds!",
        "reply": "Together, then!"
       },
       {
@@ -35426,13 +35462,118 @@
    "id": "stage_8-11_after",
    "owner": "",
    "episode": -1,
-   "title": "Leoncio",
-   "background": "dawn",
+   "title": "Boss: Leoncio",
+   "background": "sky",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: the mastiff goes down on the planks, his armour split, and the hounds turn tail. Rumi's warriors and Wayra's soldiers, on the same side for the first time, drive them off the bridge together. Leoncio is dragged away in chains. Real ones.",
+     "text": "The mastiff goes down on one knee, his armour split open. He looks up at Tezca, and grins. Then he brings his axe down on the great rope beside him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The rope goes with a crack like thunder. The whole bridge drops on one side. Planks spin away into the cloud, and nobody hears them land.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the king's side, the broken end is whipping across the stones. Rumi throws himself on it. It drags him toward the edge, on his knees, with his crown gone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Another pair of hands closes over his.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You always let GO!",
+     "choices": [],
+     "name": "Wayra",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I LET you WIN!",
+     "choices": [],
+     "name": "Rumi",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And then there are more hands. The baker. The teacher. A spearman with a bad back. Farmers and old men and soldiers, one behind the other, all the way back to the gate, on one rope.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi runs out along the last cable with nothing under him but sky. He catches the other end. His fingers fly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It's only a very! Big! KNOT!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It holds.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Under the bridge, something growls. Leoncio is hanging over the drop by one paw. Tlachi is flat on the planks with both hands on his collar. The mastiff weighs three of him, and he's sliding.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Let go, boy. I would.",
+     "choices": [],
+     "name": "Leoncio",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I know you would.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn grabs Tlachi's legs. It isn't enough. They're all sliding now.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then somebody kneels down beside them, slowly, because it hurts. It's Tupo's father. He looks at the hound who had him whipped. He looks for quite a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He reaches down, and takes hold, and pulls.",
      "choices": []
     }
    ]
@@ -35442,49 +35583,70 @@
    "owner": "",
    "episode": -1,
    "title": "Peace",
-   "background": "palace",
+   "background": "council_eve",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Noon, in the throne room, with the clouds drifting past the windows. Rumi sits on the stone seat. Wayra stands beside it, not in front of it. They are not quite looking at each other, but they are both in the room.",
+     "text": "That evening the throne room is full, and nobody is standing in the right place. Bakers are sitting with captains. Rumi is on the steps, not on the seat, with his hands bandaged. So are Wayra's.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Our father left one crown and two sons. We have spent three years deciding which of us deserved it.",
+     "text": "Our father died holding both our hands. He said, \"Look after your brother.\" I never knew which one of us he meant.",
      "choices": [],
      "name": "Rumi",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Wayra looks at his bandages.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "And neither of us noticed the dog under the table.",
+     "text": "...He said it to me, too.",
      "choices": [],
      "name": "Wayra",
      "enter": "fade",
      "at": "right"
     },
     {
-     "kind": "Say",
-     "speaker": "",
-     "text": "I keep the crown. My brother keeps the army. Together, we keep the kingdom.",
-     "choices": [],
-     "name": "Rumi"
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He lifts the gold disc from his chest, the shard glowing in it, and holds it out to Tezca.",
+     "text": "It takes a while before either of them can say anything else.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And this is yours. It brought me a champion and nearly cost me a brother. I think it is safer in the hands of a prince who stands in the middle of bridges.",
+     "text": "I keep the crown. He keeps the army. Together, we keep the kingdom. ...Little prince. How did you know to stand in the middle?",
+     "choices": [],
+     "name": "Rumi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My father says a ruler keeps his people safe. I think it's more than that. I think a ruler keeps them together.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rumi lifts the gold disc from his chest, and holds it out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I asked this stone for one honest friend. I had a whole road full of them, and I never looked. Take it, before it gives anybody else what they ask for.",
      "choices": [],
      "name": "Rumi"
     },
@@ -35493,76 +35655,94 @@
      "speaker": "tezca_prince",
      "text": "Thank you, Great King.",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "What did you learn, Tezca?",
-       "reply": "My father always says a ruler keeps people safe. I think it's more than that. A ruler keeps people together."
-      },
-      {
-       "text": "You did well.",
-       "reply": "I just stood in the middle. They did the hard part."
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "If you ever need an army, little prince, send a runner. The great road runs both ways.",
-     "choices": [],
-     "name": "Wayra"
-    },
-    {
-     "kind": "Say",
-     "speaker": "kusi",
-     "text": "I'll run it.",
-     "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Everyone looks at him.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "kusi",
-     "text": "What? I will. And you need a guide home. The fastest way back to the north isn't the way you came. It's down: east, through the cloud forest, to the rivers, and the rivers go to the sea. I've never been. I'd love to.",
-     "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
-     "speaker": "reyn",
-     "text": "He's coming, isn't he.",
+     "speaker": "",
+     "text": "If you ever need an army, send a runner. The great road runs both ways.",
      "choices": [],
+     "name": "Wayra"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's shouting at the door. A small, round llama with a pot under one arm is pushing past two guards.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "EIGHT YEARS! Eight years you run past my door, and you never once STOP!",
+     "choices": [],
+     "name": "Kusi's Mother",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Mama! I was carrying messages!",
+     "choices": [],
+     "emotion": "embarrassed",
      "enter": "fade",
      "at": "center"
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "He's already packed.",
+     "speaker": "",
+     "text": "Carry this.",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
+     "name": "Kusi's Mother"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kusi holds up a bag. He is.",
+     "text": "It's soup. She looks at his torn fingers, and at the crew, and at the bag he has already packed and tried to hide behind a pillar. She sighs.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The harvest's coming in. All of them, the soldiers too. They're hopeless. ...Where is it this time?",
+     "choices": [],
+     "name": "Kusi's Mother"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "East. Down the rivers. All the way to the big water. Nobody's run it in a hundred years.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She pulls his tunic straight, and ties one small red knot in the end of his cord.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "That one says \"come home\". You can read that one, I hope.",
+     "choices": [],
+     "name": "Kusi's Mother"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "We'll look after him.",
+       "reply": "He'll talk. Let him. It means he's happy."
+      },
+      {
+       "text": "Thank you for the soup.",
+       "reply": "You're too thin. All of you. Even the raccoon."
+      }
+     ],
+     "name": "Kusi's Mother"
     }
    ]
   },
