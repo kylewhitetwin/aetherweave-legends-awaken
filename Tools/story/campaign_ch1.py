@@ -273,16 +273,29 @@ stage("1-9", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
           ("L", {"kind": "Narrate", "speaker": "", "text": "He's gone before anyone can thank him. So is Tlachi's lunch.", "choices": []}),
       ]))
 
-stage("1-10", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
+stage("1-10", "Mapach's Orders", 9, 0.95, [[G, B], ["iron_boar"]],   # the Iron-Stung Boar (Kyle, 28 Dec); Bram fights and joins
       ("Mapach's Orders", "dusk", [
-          ("N", "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters."),
-          ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
-          ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
-          ("S", "jasper", "happy", "I read everything I carry. How else would I know which ones are urgent?"),
-          ("N", "He hands Tezca a letter."),
-          ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You read the chief's orders?", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "I read everything I carry. How else would I know which ones are urgent?", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He hands Tezca a letter.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The quarry gate shudders. Something huge hits it from the other side.", "choices": []}),
+          ("L", {"kind": "Stage", "react": "quake"}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Stand back, Weaver! This one's mine!", "choices": [], "emotion": "happy", "enter": "run", "from": "right", "at": "center"}),
+          ("L", {"kind": "Stage", "react": "quake"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The gate bursts. A boar the size of a house stands in the dust, foreign iron buried in its side.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "...All right. This one's ours.", "choices": [], "emotion": "surprised"}),
       ]),
-      ("Mapach's Orders", "dusk", [("N", "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.")]))
+      ("Mapach's Orders", "dusk", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The boar sinks to its knees, breathing hard.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "There, in its side. Hold him steady.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Easy. Easy. It's nearly out.", "choices": [], "emotion": "sad", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The iron comes free. The boar looks at Tochin for a long moment, then walks off toward the trees.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.", "choices": []}),
+      ]))
 
 stage("1-11", "The Runner", 9, 0.95, [],
       ("The Runner", "palace_hall_night", [

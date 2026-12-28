@@ -1360,7 +1360,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<SaveData,string> Json=sv=>string.Join(",",sv.team.ToArray())+"|"+string.Join(",",sv.heroes.ConvertAll(h=>h.id+h.level+"/"+h.xp+"/"+h.bond+"/"+h.bondPoints).ToArray())+"|"+string.Join(",",sv.presets.ConvertAll(q=>string.Join("+",q.members.ToArray())).ToArray());
   Func<List<HeroEntry>,string> Ids=l=>string.Join(",",l.ConvertAll(e=>e.character.id+(e.loan?"*":"")).ToArray());
   StageData s419=db.Stage("4-19"), s617=db.Stage("6-17"), s1011=db.Stage("10-11"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-4"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
-  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==7,"loans: the story picks the fighter in Kyle's six fights and Balam's, and no others");
+  Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==8,"loans: the story picks the fighter in Kyle's seven fights and Balam's, and no others");
+  { var s110=db.Stage("1-10"); Fresh(5,new[]{"tezca_prince","pip","rowan","hector","reyn"}); var e110=Game.StageEntries(s110); var b110=e110.Find(x=>x.character.id=="bram"); int w110=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s110,Game.StageEntries(s110),cfg,k,3000).won) w110++;
+    Check(s110.isBoss&&s110.requiredHero=="bram"&&s110.joins.Count==1&&s110.joins[0]=="bram"&&s110.waves[1].enemies[0].id=="iron_boar"&&e110.Count==5&&b110!=null&&b110.loan&&w110>=240,"1-10: Bram takes one of the five places against the Iron-Stung Boar (level "+b110.level+"), then joins; a level 5 team wins "+w110+" of 300"); }
 
   // 1. the stronger of the two
   var f5=new[]{"pip","hector","reyn","rowan","renzo"};
@@ -1434,7 +1436,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     if(st.waves.Count==0){ if(ids.Count>0) bad8+=" story:"+st.id; continue; } fights++; if(st.loans.Count>0) offers++; if(st.loans.Count>3||(st.loans.Count>0&&StageRules.Required(st)!=null)) bad8+=" list:"+st.id;
     if(new HashSet<string>(ids).Count!=ids.Count) bad8+=" twice:"+st.id;
     foreach(var id in ids){ if(id=="balam"&&st.id=="11-27") continue; if(!CH.ContainsKey(id)||CH[id].lendOnly){ bad8+=" "+st.id+"?"+id; continue; } foreach(var w in st.waves) foreach(var e in w.enemies) if(e.bossHero!=null&&e.bossHero.FormGroup==CH[id].FormGroup) bad8+=" enemy:"+st.id+":"+id; } }
-  Check(bad8==""&&fights==142&&offers==133,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's seven"+bad8);
+  Check(bad8==""&&fights==142&&offers==132,"loans 8: every lent hero exists and is never the enemy; trial fighters in all fights but 1-1, 1-2 and the story's eight"+bad8);
 
   // 9. what stays as it was
   Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));

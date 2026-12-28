@@ -21,7 +21,7 @@ Three pictures: two repaints and one new time of day. Please start from the fini
 - **Start from:** `bg_council.png`. The same chamber, the same angle, still open to the sky.
 - **Change:** it's late evening. Deep blue and violet sky with the last light low behind the pillars and the first stars out. Lit braziers and torches give warm light on the stone seats and the jade pillars.
 - **Keep:** the ring of stone seats, the red banners, the jade pillars and the great carved wheel behind the high seat.
-- **Used in:** 1-11, when the council sits late and the runner bursts in.
+- **Used in:** the evening council after 1-1, and 1-11, when the runner bursts in.
 
 ## Sending them back
 

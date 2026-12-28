@@ -1835,6 +1835,24 @@
    "cutout": true
   },
   {
+   "id": "iron_boar",
+   "name": "Iron-Stung Boar",
+   "element": "verdant",
+   "hpMul": 4.0,
+   "atkMul": 1.45,
+   "defMul": 1.1,
+   "speed": 92,
+   "tier": 5,
+   "boss": true,
+   "trait": "Sunder",
+   "traitChance": 0.35,
+   "traitPower": 0.25,
+   "art": "thornboar",
+   "cutout": true,
+   "special": "Stampede",
+   "desc": "A Thornback the size of a house, with foreign iron buried in its side. It isn't angry. It hurts."
+  },
+  {
    "id": "gloommoth",
    "name": "Gloomwing Moth",
    "element": "arcane",
@@ -3442,6 +3460,9 @@
    ],
    "joins": [
     "renzo"
+   ],
+   "joinLines": [
+    "You said you'd bring the herbs, and you did. That's all I need to know about you."
    ]
   },
   {
@@ -3508,6 +3529,9 @@
    ],
    "joins": [
     "cuica"
+   ],
+   "joinLines": [
+    "You kept them safe while I danced. Lead on, Weaver! I'll bring the music."
    ]
   },
   {
@@ -3546,31 +3570,30 @@
    "name": "Mapach's Orders",
    "chapter": 0,
    "level": 5,
-   "boss": false,
+   "boss": true,
    "intro": "stage_1-10",
    "outro": "stage_1-10_after",
-   "power": 0.44,
-   "attack": 0.847,
+   "power": 0.95,
+   "attack": 0.85,
    "waves": [
     {
      "enemies": [
       "gloommoth",
-      "thornboar",
       "reefjaw"
      ]
     },
     {
      "enemies": [
-      "gloommoth",
-      "gloommoth",
-      "thornboar"
+      "iron_boar"
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "reyn",
+   "requiredHero": "bram",
+   "joins": [
     "bram"
+   ],
+   "joinLines": [
+    "I've had trainers and rivals. Never had anyone I'd follow. Till now."
    ]
   },
   {
@@ -18142,330 +18165,6 @@
      "choices": []
     },
     {
-     "kind": "Background",
-     "speaker": "",
-     "text": "",
-     "bg": "council",
-     "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The council chamber stands open to the sky: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam takes the seat at its head. He does not invite his son to sit.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "The wheel does not wake alone, Great Chief. What stands in our temple is only its heart. When it was broken, long ago, eight shards were scattered, and they have slept as long as it has.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "All of them?",
-     "choices": [],
-     "emotion": "surprised",
-     "react": "recoil"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "All of them.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "And we do not know where they lie. Any one of them could be in the hands of a lord who already hates us.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Ameyal",
-     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "Our neighbours are restless. A foreign army waits on our border. And today any one of them might summon.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake, and someone would step out of it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "The young lord did not light one fire, Great Chief. He lit eight.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca's shoulders fold in. His hands are shaking again, and this time he cannot make them stop.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "His voice breaks on the last word. The chamber goes quiet.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "And you, stranger. You were there. Have you anything to say for him?",
-     "choices": [
-      {
-       "text": "He was trying to protect his people.",
-       "reply": "Good intentions have burned more cities than cruelty ever has, stranger.",
-       "jump": "defended"
-      },
-      {
-       "text": "(Stay silent.)",
-       "reply": "",
-       "jump": "silent"
-      }
-     ]
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "defended",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca looks up at you, surprised.",
-     "choices": []
-    },
-    {
-     "kind": "Jump",
-     "speaker": "",
-     "text": "",
-     "label": "council_on",
-     "choices": []
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "silent",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "You hold your tongue. Tezca glances at you, then back at the floor.",
-     "choices": []
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "council_on",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Look at me, rising sun.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
-     "choices": [],
-     "emotion": "sad"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam lets out a tired breath, almost a laugh.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "The day they came, I put the whole city on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "No one asked me either, at your age. I swore I would do better by you.",
-     "choices": []
-    },
-    {
-     "kind": "Picture",
-     "label": "cg_02_father_kneels",
-     "at": "nudge"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I'm sorry. I'm so sorry.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He rests a hand on his son's head.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "I know. What is done is done. No one can unturn the wheel.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
-     "choices": []
-    },
-    {
-     "kind": "Picture"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
-     "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "react": "nod"
-    },
-    {
-     "kind": "Choice",
-     "speaker": "",
-     "name": "Balam",
-     "text": "And you, stranger. My son pulled you into this. What are you?",
-     "choices": [
-      {
-       "text": "I don't know. I was just here.",
-       "reply": "An honest answer. Rarer in this chamber than you would think."
-      },
-      {
-       "text": "Your son says I'm the Weaver.",
-       "reply": "My son says a great many things."
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "The walls also have a missing panel, Priestess. Ask yourself why.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Enough. Whatever the Weaver is, the Weaver stays where I can see...",
-     "choices": []
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
      "text": "A conch horn sounds. Then another. Then drums from the lower city, fast and ragged.",
@@ -18474,7 +18173,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A runner stumbles into the chamber, scratched and breathless.",
+     "text": "A runner stumbles into the sanctum, scratched and breathless.",
      "choices": []
     },
     {
@@ -18488,7 +18187,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Yaotl",
+     "name": "Itzel",
      "text": "Beasts? The jungle keeps to itself. It always has.",
      "choices": []
     },
@@ -18503,14 +18202,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Yaotl, close the eastern gate before more come through. Every spear you have. Itzel, open the temple to anyone who needs shelter.",
+     "text": "Yaotl will close the eastern gate before more come through. Every spear we have. Itzel, open the temple to anyone who needs shelter.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Tezca. Stay in the temple with the Weaver. Please. Today of all days, let me know where you are.",
+     "text": "Tezca. Stay in the temple with the stranger. Please. Today of all days, let me know where you are.",
      "choices": []
     },
     {
@@ -19197,13 +18896,357 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening. The council is already waiting when you reach the palace: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam sits at its head. He does not invite his son to sit.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I asked you to stay inside.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know. But they needed help, and nobody was coming.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at the dust on his son's clothes, and says nothing for a long moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel does not wake alone, Great Chief. What stands in our temple is only its heart. When it was broken, long ago, eight shards were scattered, and they have slept as long as it has.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "All of them?",
+     "choices": [],
+     "emotion": "surprised",
+     "react": "recoil"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "All of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And we do not know where they lie. Any one of them could be in the hands of a lord who already hates us.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ameyal",
+     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "Our neighbours are restless. A foreign army waits on our border. And today any one of them might summon.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake, and someone would step out of it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The young lord did not light one fire, Great Chief. He lit eight.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca's shoulders fold in. His hands are shaking again, and this time he cannot make them stop.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His voice breaks on the last word. The chamber goes quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And you, stranger. You were there. Have you anything to say for him?",
+     "choices": [
+      {
+       "text": "He was trying to protect his people.",
+       "reply": "Good intentions have burned more cities than cruelty ever has, stranger.",
+       "jump": "defended"
+      },
+      {
+       "text": "(Stay silent.)",
+       "reply": "",
+       "jump": "silent"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "defended",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up at you, surprised.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "silent",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You hold your tongue. Tezca glances at you, then back at the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Look at me, rising sun.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam lets out a tired breath, almost a laugh.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "The day they came, I put the whole city on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "No one asked me either, at your age. I swore I would do better by you.",
+     "choices": []
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_02_father_kneels",
+     "at": "nudge"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm sorry. I'm so sorry.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He rests a hand on his son's head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I know. What is done is done. No one can unturn the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
+     "choices": []
+    },
+    {
+     "kind": "Picture"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "react": "nod"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Balam",
+     "text": "And you, stranger. My son pulled you into this. What are you?",
+     "choices": [
+      {
+       "text": "I don't know. I was just here.",
+       "reply": "An honest answer. Rarer in this chamber than you would think."
+      },
+      {
+       "text": "Your son says I'm the Weaver.",
+       "reply": "My son says a great many things."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The walls also have a missing panel, Priestess. Ask yourself why.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Enough. Whatever the Weaver is, the Weaver stays in the palace until we know.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
      "bg": "palace_hall_night",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Evening falls over Tonatitlan. Torches flicker along the palace terraces as Tezca leads you through halls of painted stone.",
+     "text": "Later, torches flicker along the palace terraces as Tezca leads you through halls of painted stone.",
      "choices": []
     },
     {
@@ -20723,6 +20766,43 @@
      "speaker": "jasper",
      "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The quarry gate shudders. Something huge hits it from the other side.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "react": "quake"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Stand back, Weaver! This one's mine!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "run",
+     "from": "right",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "react": "quake"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The gate bursts. A boar the size of a house stands in the dust, foreign iron buried in its side.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "...All right. This one's ours.",
+     "choices": [],
+     "emotion": "surprised"
     }
    ]
   },
@@ -20733,6 +20813,45 @@
    "title": "Mapach's Orders",
    "background": "dusk",
    "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The boar sinks to its knees, breathing hard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "There, in its side. Hold him steady.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Easy. Easy. It's nearly out.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The iron comes free. The boar looks at Tochin for a long moment, then walks off toward the trees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
     {
      "kind": "Narrate",
      "speaker": "",
