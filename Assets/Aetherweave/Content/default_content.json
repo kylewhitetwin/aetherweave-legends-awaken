@@ -21850,7 +21850,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "I know that steel. Where I come from, every lord's guard wears it. I didn't think it had crossed the sea.",
+     "text": "I know that armour. Where I come from, every lord's guard wears it. I sell blades here. I never thought the soldiers would come too.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21863,7 +21863,7 @@
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
-     "at": "centerright"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -21872,7 +21872,7 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -21881,7 +21881,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Narrate",
@@ -22870,7 +22870,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I am Tezca, son of Balam of Tonatitlan. I come in my father's name to speak with Lord Cacamatl.",
+     "text": "I am Tezca, son of Balam of Tonatitlan. Raiders burned a village under my father's protection, and their trail ends at your gate. I'm here to speak with Lord Cacamatl.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -23032,7 +23032,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Weaver. The warrior.",
+     "text": "Weaver, that's him. The white warrior Tochi saw.",
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
@@ -23169,6 +23169,32 @@
      ]
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi leans close and whispers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord, this is a trap.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know. But the warrior is here, and so is that stone. If we leave now, we'll never get this close again.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He raises his voice.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Thank you, Lord Cacamatl. We accept.",
@@ -23268,7 +23294,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "The ones in steel. They come at night, by the lake gate. Three moons ago they brought him the warrior.",
+     "text": "The ones in steel. They come at night, by the lake gate. Three moons ago they brought him the warrior. And the stone.",
      "choices": [],
      "emotion": "serious"
     },
@@ -23715,14 +23741,38 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the warrior staggers. Tezca vaults a fallen bench and strikes Cacamatl's wrist; the shard spins across the floor, and the Weaver reaches it first.",
+     "text": "The warrior staggers. For one moment, nobody stands between Tezca and Cacamatl.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Now!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He leaps over a fallen bench and strikes Cacamatl's wrist. The cord snaps. The stone spins across the floor, and the Weaver gets to it first.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It is warm. It hums. A thread of light runs from it to the warrior, pulled tight like a chain.",
+     "text": "It's warm. It hums. A thread of light runs from the stone to the warrior, pulled tight like a chain.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That's what's holding him! Break it, Weaver!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Choice",
@@ -23752,7 +23802,7 @@
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
-     "at": "left",
+     "at": "centerleft",
      "name": "White Warrior"
     },
     {
@@ -23775,7 +23825,7 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Picture",
@@ -23802,9 +23852,7 @@
      "speaker": "rowan",
      "text": "Not dead. He went somewhere. Like a candle carried into another room.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -23820,7 +23868,14 @@
      "name": "Cacamatl",
      "emotion": "angry",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -23829,7 +23884,7 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "center"
+     "at": "left"
     }
    ]
   },
