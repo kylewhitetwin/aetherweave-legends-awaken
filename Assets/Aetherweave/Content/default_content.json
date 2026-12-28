@@ -25004,8 +25004,15 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca and Tlachi exchange a look. Across the sea. Again.",
+     "text": "Tezca looks at Tlachi.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "From across the sea. They're here already.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Choice",
@@ -25034,8 +25041,73 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Between the rows, a Tlaxcatlan patrol with new blades that catch the sun won't take Xico's word that the strangers are guests. Xico steps back and lets them find out. \"Steel,\" he mutters. \"My lord's new toys.\"",
+     "text": "Xico leads the crew along the terraces toward the city. A patrol steps out of the maize and blocks the path. Their blades are bright and new. One of them isn't from here at all: a badger in steel.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Lower those. They're with me.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The soldiers don't move. They look at the badger. The badger shakes his head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I'm your captain. Since when do you look at him first?",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Are those swords steel?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Steel. My lord's new toys. They came with new teachers.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "So you don't like it either.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I didn't say that.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He steps out of the way.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "But I'd love to see how good the toys are. After you, envoy.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
