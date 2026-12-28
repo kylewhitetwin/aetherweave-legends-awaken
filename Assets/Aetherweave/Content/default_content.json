@@ -24829,6 +24829,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Garrick comes down after him, a long bundle under each arm, humming.",
@@ -24888,11 +24895,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "reyn",
-     "exit": "fade"
     },
     {
      "kind": "Say",
