@@ -20,10 +20,10 @@ def _set(ch, first, last, *heroes):
     for n in range(first, last + 1): LOANS["%d-%d" % (ch, n)] = list(heroes)
 
 
-_set(1, 4, 15, "hector", "reyn", "bram")
+_set(1, 4, 9, "hector", "reyn", "bram")
 _set(2, 2, 2, "hector", "reyn", "pizo")            # Pizo poles the canoe
-_set(2, 3, 5, "hector", "reyn")
-_set(2, 6, 16, "hector", "reyn", "hildergrant")    # he travels with them from 2-5's end to the gates of Tetzcatlan
+_set(2, 3, 3, "hector", "reyn")
+_set(2, 4, 10, "hector", "reyn", "hildergrant")    # he travels with them from 2-3's end to the gates of Tetzcatlan
 _set(3, 5, 10, "hector", "reyn")
 _set(3, 11, 14, "hector", "reyn", "tzayul")        # he jumps into the canoe at 3-10's end
 _set(4, 1, 7, "hector", "bram", "tzayul")          # Reyn stays in the east

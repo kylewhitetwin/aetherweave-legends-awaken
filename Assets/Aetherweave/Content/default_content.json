@@ -3637,7 +3637,7 @@
    "intro": "stage_2-2",
    "outro": "stage_2-2_after",
    "place": "road",
-   "power": 1.0,
+   "power": 0.5,
    "attack": 1.58,
    "waves": [
     {
@@ -3662,26 +3662,26 @@
   },
   {
    "id": "2-3",
-   "name": "The Shore Path",
+   "name": "Hildergrant's Cart",
    "chapter": 1,
    "level": 6,
    "boss": false,
    "intro": "stage_2-3",
-   "outro": "",
+   "outro": "stage_2-3_after",
    "place": "road",
-   "power": 1.12,
-   "attack": 1.488,
+   "power": 0.77,
+   "attack": 1.19,
    "waves": [
     {
      "enemies": [
-      "reefjaw",
-      "reefjaw"
+      "thornboar",
+      "mossling"
      ]
     },
     {
      "enemies": [
-      "ahuizotl",
-      "reefjaw",
+      "thornboar",
+      "thornboar",
       "mossling"
      ]
     }
@@ -3693,142 +3693,15 @@
   },
   {
    "id": "2-4",
-   "name": "Into the Trees",
-   "chapter": 1,
-   "level": 6,
-   "boss": false,
-   "intro": "stage_2-4",
-   "outro": "",
-   "place": "road",
-   "power": 1.5,
-   "attack": 0.939,
-   "waves": [
-    {
-     "enemies": [
-      "glassfang_viper",
-      "gloommoth"
-     ]
-    },
-    {
-     "enemies": [
-      "cinderbat",
-      "glassfang_viper",
-      "gloommoth"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "2-5",
-   "name": "Hildergrant's Cart",
-   "chapter": 1,
-   "level": 6,
-   "boss": false,
-   "intro": "stage_2-5",
-   "outro": "stage_2-5_after",
-   "place": "road",
-   "power": 1.53,
-   "attack": 1.227,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "thornboar",
-      "mossling"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "2-6",
-   "name": "Mud and Mosslings",
-   "chapter": 1,
-   "level": 6,
-   "boss": false,
-   "intro": "stage_2-6",
-   "outro": "",
-   "place": "road",
-   "power": 1.26,
-   "attack": 1.342,
-   "waves": [
-    {
-     "enemies": [
-      "mossling",
-      "mossling",
-      "thornboar"
-     ]
-    },
-    {
-     "enemies": [
-      "mossling",
-      "thornboar",
-      "mossling"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "hildergrant"
-   ]
-  },
-  {
-   "id": "2-7",
-   "name": "The Farm Fields",
-   "chapter": 1,
-   "level": 6,
-   "boss": false,
-   "intro": "stage_2-7",
-   "outro": "",
-   "place": "road",
-   "power": 1.23,
-   "attack": 1.106,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "thornboar"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "gloommoth",
-      "thornboar"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "hildergrant"
-   ]
-  },
-  {
-   "id": "2-8",
    "name": "Empty Fields",
    "chapter": 1,
    "level": 7,
    "boss": false,
-   "intro": "stage_2-8",
+   "intro": "stage_2-4",
    "outro": "",
    "place": "road",
-   "power": 1.17,
-   "attack": 0.81,
+   "power": 0.58,
+   "attack": 0.58,
    "waves": [
     {
      "enemies": [
@@ -3851,48 +3724,16 @@
    ]
   },
   {
-   "id": "2-9",
-   "name": "The Jungle's Edge",
-   "chapter": 1,
-   "level": 7,
-   "boss": false,
-   "intro": "stage_2-9",
-   "outro": "",
-   "place": "road",
-   "power": 1.23,
-   "attack": 0.73,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "glassfang_viper"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "glassfang_viper",
-      "thornboar"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "hildergrant"
-   ]
-  },
-  {
-   "id": "2-10",
+   "id": "2-5",
    "name": "Raider Tracks",
    "chapter": 1,
    "level": 8,
    "boss": false,
-   "intro": "stage_2-10",
+   "intro": "stage_2-5",
    "outro": "",
    "place": "road",
-   "power": 1.0,
-   "attack": 0.775,
+   "power": 0.5,
+   "attack": 0.56,
    "waves": [
     {
      "enemies": [
@@ -3915,16 +3756,16 @@
    ]
   },
   {
-   "id": "2-11",
+   "id": "2-6",
    "name": "Smoke on the Jungle Road",
    "chapter": 1,
    "level": 8,
    "boss": false,
-   "intro": "stage_2-11",
-   "outro": "stage_2-11_after",
+   "intro": "stage_2-6",
+   "outro": "stage_2-6_after",
    "place": "",
-   "power": 0.92,
-   "attack": 0.741,
+   "power": 0.46,
+   "attack": 0.57,
    "waves": [
     {
      "enemies": [
@@ -3948,16 +3789,16 @@
    ]
   },
   {
-   "id": "2-12",
+   "id": "2-7",
    "name": "The Village Burns",
    "chapter": 1,
    "level": 8,
    "boss": false,
-   "intro": "stage_2-12",
+   "intro": "stage_2-7",
    "outro": "",
    "place": "",
-   "power": 0.83,
-   "attack": 0.775,
+   "power": 0.41,
+   "attack": 0.65,
    "waves": [
     {
      "enemies": [
@@ -3981,73 +3822,40 @@
    ]
   },
   {
-   "id": "2-13",
+   "id": "2-8",
    "name": "The Chief",
    "chapter": 1,
    "level": 8,
    "boss": false,
-   "intro": "stage_2-13",
+   "intro": "stage_2-8",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "2-14",
+   "id": "2-9",
    "name": "The White Warrior",
    "chapter": 1,
    "level": 8,
    "boss": false,
-   "intro": "stage_2-14",
+   "intro": "stage_2-9",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "2-15",
-   "name": "Day Two, Rain Coming In",
-   "chapter": 1,
-   "level": 9,
-   "boss": false,
-   "intro": "stage_2-15",
-   "outro": "",
-   "place": "",
-   "power": 0.88,
-   "attack": 0.678,
-   "waves": [
-    {
-     "enemies": [
-      "coyote_raider",
-      "ironshod_boar",
-      "coyote_raider"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_ram",
-      "warhound_tracker",
-      "ironshod_badger"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "hildergrant"
-   ]
-  },
-  {
-   "id": "2-16",
+   "id": "2-10",
    "name": "The Hills of Tetzcatlan",
    "chapter": 1,
    "level": 9,
    "boss": false,
-   "intro": "stage_2-16",
-   "outro": "stage_2-16_after",
+   "intro": "stage_2-10",
+   "outro": "stage_2-10_after",
    "place": "",
-   "power": 0.44,
-   "attack": 0.73,
+   "power": 0.22,
+   "attack": 0.6,
    "waves": [
     {
      "enemies": [
@@ -21383,36 +21191,6 @@
    "id": "stage_2-3",
    "owner": "",
    "episode": -1,
-   "title": "The Shore Path",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mud flats and reed beds along the far shore. The crabs followed them.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Into the Trees",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The shore path climbs into the jungle. Things in the canopy are watching the newcomers.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-5",
-   "owner": "",
-   "episode": -1,
    "title": "Hildergrant's Cart",
    "background": "sky",
    "lines": [
@@ -21472,7 +21250,7 @@
    ]
   },
   {
-   "id": "stage_2-5_after",
+   "id": "stage_2-3_after",
    "owner": "",
    "episode": -1,
    "title": "Hildergrant's Cart",
@@ -21533,37 +21311,7 @@
    ]
   },
   {
-   "id": "stage_2-6",
-   "owner": "",
-   "episode": -1,
-   "title": "Mud and Mosslings",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Rain in the night. The road has turned to soup, and the Mosslings love it.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-7",
-   "owner": "",
-   "episode": -1,
-   "title": "The Farm Fields",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Maize fields east of the forest. Boars come crashing out of the rows, running straight at the crew, not away from them.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-8",
+   "id": "stage_2-4",
    "owner": "",
    "episode": -1,
    "title": "Empty Fields",
@@ -21578,22 +21326,7 @@
    ]
   },
   {
-   "id": "stage_2-9",
-   "owner": "",
-   "episode": -1,
-   "title": "The Jungle's Edge",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Burned bundles and broken carrying frames lie across the road where the jungle closes in again. The porters are gone. Something is nesting in the wreck.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-10",
+   "id": "stage_2-5",
    "owner": "",
    "episode": -1,
    "title": "Raider Tracks",
@@ -21608,7 +21341,7 @@
    ]
   },
   {
-   "id": "stage_2-11",
+   "id": "stage_2-6",
    "owner": "",
    "episode": -1,
    "title": "Smoke on the Jungle Road",
@@ -21748,7 +21481,7 @@
    ]
   },
   {
-   "id": "stage_2-11_after",
+   "id": "stage_2-6_after",
    "owner": "",
    "episode": -1,
    "title": "Smoke on the Jungle Road",
@@ -21781,7 +21514,7 @@
    ]
   },
   {
-   "id": "stage_2-12",
+   "id": "stage_2-7",
    "owner": "",
    "episode": -1,
    "title": "The Village Burns",
@@ -21796,7 +21529,7 @@
    ]
   },
   {
-   "id": "stage_2-13",
+   "id": "stage_2-8",
    "owner": "",
    "episode": -1,
    "title": "The Chief",
@@ -21988,7 +21721,7 @@
    ]
   },
   {
-   "id": "stage_2-14",
+   "id": "stage_2-9",
    "owner": "",
    "episode": -1,
    "title": "The White Warrior",
@@ -22191,22 +21924,7 @@
    ]
   },
   {
-   "id": "stage_2-15",
-   "owner": "",
-   "episode": -1,
-   "title": "Day Two, Rain Coming In",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The warrior's trail climbs out of the village, and the raiders are waiting for whoever follows it.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-16",
+   "id": "stage_2-10",
    "owner": "",
    "episode": -1,
    "title": "The Hills of Tetzcatlan",
@@ -22221,7 +21939,7 @@
    ]
   },
   {
-   "id": "stage_2-16_after",
+   "id": "stage_2-10_after",
    "owner": "",
    "episode": -1,
    "title": "Tetzcatlan Below",
@@ -43768,7 +43486,7 @@
   },
   {
    "hero": "hildergrant",
-   "stage": "2-5",
+   "stage": "2-3",
    "story": "bonus_hildergrant"
   }
  ],

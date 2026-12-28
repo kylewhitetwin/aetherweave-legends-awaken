@@ -358,7 +358,7 @@ def main():
     d["stories"] = [s for s in d["stories"] if not (s["id"] in old_scenes and s["id"] not in keep_ids)] + new_scenes
     d["chapters"] = CHAPTERS
     d["recaps"] = []
-    gates = {"hildergrant": "2-5", "marrek": "11-4"}
+    gates = {"hildergrant": "2-3", "marrek": "11-4"}
     for b in d["bonusStories"]:
         b["stage"] = gates.get(b["hero"], "")
     with open(CONTENT, "w", encoding="utf-8") as f:

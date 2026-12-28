@@ -6163,20 +6163,20 @@ namespace Aetherweave
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
                 case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
-                // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Kanek at 6-18; Lucien, Ishan and Nsaku were
+                // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
                 case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
                 case "kael/kael_final1": case "kael/kael_final2": return "9-16";
                 case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Mateo is there, and first appears at 4-21
-                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-11, and Aldent is first named at 8-6
-                case "lucien/lucien_terrace": case "lucien/bath": return "2-11";
+                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-6
+                case "lucien/lucien_terrace": case "lucien/bath": return "2-6";
                 case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-6";
                 case "noct/room": case "noct/noct_final1": case "noct/noct_final2": return "8-6";
                 case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-6";
-                // owner, 26 Dec: Thane crossed on the company's ships, first met at 2-11
-                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-11";
+                // owner, 26 Dec: Thane crossed on the company's ships, first met at 2-6
+                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-6";
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
                 // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
                 case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";
@@ -6186,7 +6186,7 @@ namespace Aetherweave
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
-                case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
+                case "hector/hector_watch": return "2-6";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-6
                 case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 26 Dec: Vesper, Aurelian and Caelum fade when freed and again in 11-29. The city is a hub, a little apart from the

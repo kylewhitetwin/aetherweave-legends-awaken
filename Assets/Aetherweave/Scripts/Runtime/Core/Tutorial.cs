@@ -21,7 +21,7 @@ namespace Aetherweave
         /// explains it, introduced by a hero the player has met (owner, 26 Dec): summoning, Build Team and the login the morning after
         /// the council makes Tezca the Weaver's keeper (1-3; owner, 27 Dec), the farm once the marigolds are picked (1-5; owner, 28 Dec), Ascension at 1-7, the festival at
         /// Cuica's Dance (1-8), the Fangforge at Ore for the Forge (1-9, Garrick), the Starlit Ascent at the end of Chapter 1 (1-11, Elden),
-        /// team presets when the crew leaves (2-1), the market with Hildergrant (2-5).</summary>
+        /// team presets when the crew leaves (2-1), the market with Hildergrant (2-3).</summary>
         [NoAutoStaticsCleanup] public static readonly Rule[] Rules =
         {
             new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with cacao beans, on the hero page's Stats tab." },
@@ -29,7 +29,7 @@ namespace Aetherweave
             new Rule { feature = Feature.BuildTeam, stage = "1-3", name = "Build Team", icon = "team", desc = "Choose your five heroes under Heroes > Build Team, or let Auto pick the strongest." },
             new Rule { feature = Feature.Weapons, stage = "1-9", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },
             new Rule { feature = Feature.Skills, stage = "1-4", name = "Move levels", icon = "ev_story", scene = "tut_skills", desc = "Level Attack, Skill and Ultimate with Painted Codices on the hero page's Skills tab." },
-            new Rule { feature = Feature.Shop, stage = "2-5", name = "Market", scene = "tut_market", icon = "nav_shop", desc = "Tickets, Atole and seeds, codices, Totems and daily deals." }, // 1-3 with the farm (owner, 22 Dec); its camp scene stays with 1-6
+            new Rule { feature = Feature.Shop, stage = "2-3", name = "Market", scene = "tut_market", icon = "nav_shop", desc = "Tickets, Atole and seeds, codices, Totems and daily deals." }, // 1-3 with the farm (owner, 22 Dec); its camp scene stays with 1-6
             new Rule { feature = Feature.Farm, stage = "1-5", name = "Chinampa Fields", scene = "tut_farm", icon = "ui_farm", desc = "Grow crops with your heroes and cook dishes that level them." },   // the Home button (owner, 22 Dec)
             new Rule { feature = Feature.Login, stage = "1-3", name = "Daily login", icon = "login", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Hearth", icon = "nav_heroes", scene = "tut_camp", desc = "Visit your heroes at the Hearth (Heroes > Hearth) to raise their bond." },

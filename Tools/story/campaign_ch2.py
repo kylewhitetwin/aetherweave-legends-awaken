@@ -97,13 +97,7 @@ stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
           ("N", "He poles away, already watching the water for fish."),
       ]))
 
-stage("2-3", "The Shore Path", 10, 0.95, [[B, M], [B, B, M]], "road",
-      card("2-3", "The Shore Path", "dawn", "Mud flats and reed beds along the far shore. The crabs followed them."))
-
-stage("2-4", "Into the Trees", 10, 0.95, [[C, G], [C, C, G]], "road",
-      card("2-4", "Into the Trees", "sky", "The shore path climbs into the jungle. Things in the canopy are watching the newcomers."))
-
-stage("2-5", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
+stage("2-3", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
       ("Hildergrant's Cart", "sky", [
           ("N", "A handcart sunk to its axles in red mud, and a fox in a fine coat sitting on top of it, shuffling a deck of cards."),
           ("S", "hildergrant", "happy", "Travellers! Wonderful. I'll wager you a silver piece you can't get my handcart out of that mud."),
@@ -123,22 +117,13 @@ stage("2-5", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
           ("S", "hildergrant", "happy", "And for you, little shield-bearer, a discount. Come and look whenever we stop."),
       ]))
 
-stage("2-6", "Mud and Mosslings", 11, 1.0, [[M, M, T], [M, T, M]], "road",
-      card("2-6", "Mud and Mosslings", "dawn", "Rain in the night. The road has turned to soup, and the Mosslings love it."))
+stage("2-4", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
+      card("2-4", "Empty Fields", "dusk", "No one is working these fields. Farmhouse doors hang open, and beasts have moved in."))
 
-stage("2-7", "The Farm Fields", 11, 1.0, [[T, T], [T, G, T]], "road",
-      card("2-7", "The Farm Fields", "sky", "Maize fields east of the forest. Boars come crashing out of the rows, running straight at the crew, not away from them."))
+stage("2-5", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
+      card("2-5", "Raider Tracks", "dusk", "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail."))
 
-stage("2-8", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
-      card("2-8", "Empty Fields", "dusk", "No one is working these fields. Farmhouse doors hang open, and beasts have moved in."))
-
-stage("2-9", "The Jungle's Edge", 12, 1.0, [[C, W], [W, C, T]], "road",
-      card("2-9", "The Jungle's Edge", "dusk", "Burned bundles and broken carrying frames lie across the road where the jungle closes in again. The porters are gone. Something is nesting in the wreck."))
-
-stage("2-10", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
-      card("2-10", "Raider Tracks", "dusk", "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail."))
-
-stage("2-11", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], "",
+stage("2-6", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], "",
       ("Smoke on the Jungle Road", "dusk", [
           ("N", "Smoke over the treetops. Then voices, and the crack of a goad on hide."),
           ("N", "From the ridge the crew look down on the village of Cuauhtla. Coyote raiders carry sacks out of the granary while their beasts circle the square, kept in line with long goads. Among them march foreign soldiers in iron, boars, rams and badgers, and three huge hounds in steel helmets and breastplates give the orders."),
@@ -164,10 +149,10 @@ stage("2-11", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]],
           ("S", "rowan", "surprised", "Then we have until they do. The granary's on fire!"),
       ]))
 
-stage("2-12", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
-      card("2-12", "The Village Burns", "dusk", "Fire runs along the granary roof. While the village passes water hand to hand, the raiders' beasts come back for what's left."))
+stage("2-7", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
+      card("2-7", "The Village Burns", "dusk", "Fire runs along the granary roof. While the village passes water hand to hand, the raiders' beasts come back for what's left."))
 
-stage("2-13", "The Chief", 14, 1.0, [], "",
+stage("2-8", "The Chief", 14, 1.0, [], "",
       ("The Chief", "camp", [
           ("N", "Evening. The granary is a black shell. Villagers sit among what they saved: a few sacks, scorched baskets, children asleep on the bundles."),
           ("N", "An old tamandua sits on the step of the council house, straight-backed, a carved staff across her knees. She does not stand when Tezca comes."),
@@ -194,7 +179,7 @@ stage("2-13", "The Chief", 14, 1.0, [], "",
           ("S", "hildergrant", None, "I've sat at a lot of tables. She's the first to beat me without cards."),
       ]))
 
-stage("2-14", "The White Warrior", 14, 1.0, [], "",
+stage("2-9", "The White Warrior", 14, 1.0, [], "",
       ("The White Warrior", "night", [
           ("N", "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking."),
           ("S", "Tochi", None, "You're the prince."),
@@ -224,11 +209,8 @@ stage("2-14", "The White Warrior", 14, 1.0, [], "",
           ("S", "pip", None, "She can have my helmet."),
       ]))
 
-stage("2-15", "Day Two, Rain Coming In", 15, 1.05, [[CO, IB, CO], [IR, HD, IG]], "",
-      card("2-15", "Day Two, Rain Coming In", "sky", "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The warrior's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
-
-stage("2-16", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
-      card("2-16", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."),
+stage("2-10", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
+      card("2-10", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."),
       ("Tetzcatlan Below", "dusk", [
           ("N", "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan."),
           ("S", "reyn", "serious", "The warrior's tracks go straight down. To the gate."),
