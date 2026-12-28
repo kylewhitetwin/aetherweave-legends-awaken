@@ -22997,7 +22997,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Cold Hall",
-   "background": "palace",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -23062,14 +23062,21 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Raiders. Coyotes. Hill trash. They come down from everyone's hills, boy. Am I to chase every coyote in the forest because your father takes a fifth of a village's maize? Let your father protect what he taxes.",
+     "text": "Raiders. Coyotes. Hill trash. They come down from everyone's hills, boy.",
+     "choices": [],
+     "name": "Cacamatl"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Am I to chase every coyote because your father takes a fifth of a village's maize? Let him protect what he taxes.",
      "choices": [],
      "name": "Cacamatl"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "They weren't only coyotes. There were soldiers in iron, and they came from your hills.",
+     "text": "They weren't only coyotes. There were soldiers in steel. We caught their captain.",
      "choices": [],
      "emotion": "angry"
     },
@@ -23090,11 +23097,17 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "The shadows bled, my lord.",
+     "text": "This shadow has a name, my lord. Captain Becerro.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something moves behind Cacamatl's smile, and is gone.",
+     "choices": []
     },
     {
      "kind": "Say",
