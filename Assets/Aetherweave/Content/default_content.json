@@ -4756,6 +4756,12 @@
    "loans": [
     "tavi",
     "nilo"
+   ],
+   "joins": [
+    "elden"
+   ],
+   "joinLines": [
+    "I teach children to be brave. Tonight I saw what it looks like."
    ]
   },
   {
@@ -28305,12 +28311,12 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Elden on the observatory roof",
-   "background": "night",
+   "background": "night_ridge",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. The crew climbs through a hatch onto the roof of the sky-house. Stars everywhere, close enough to touch. In the middle stands the great star calendar, a ring of carved stone with a glowing shard set at its centre.",
+     "text": "The crew climbs out onto the roof of the star tower. Stars everywhere, close enough to touch. In the middle stands the great star calendar, a ring of carved stone with a glowing shard at its heart.",
      "choices": []
     },
     {
@@ -28366,7 +28372,7 @@
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "That's an owl. That is a very large, very angry owl.",
+     "text": "That is a very large, very angry owl.",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
@@ -28375,9 +28381,9 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Nilo! While he's on us, get the shard out of that stone. Weaver, be ready.",
+     "text": "Nilo! While he's busy with us, get the shard out of that stone!",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "yelling"
     },
     {
      "kind": "Say",
@@ -28410,12 +28416,12 @@
    "owner": "",
    "episode": -1,
    "title": "Elden",
-   "background": "night",
+   "background": "night_ridge",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a small copper bell. Then the Weaver puts the shard in Tezca's hand.",
+     "text": "Nilo pulls the shard free and throws it down to the Weaver. A thread of light runs from it to the old owl, tight as a chain. The Weaver presses the shard against it, and the thread breaks with a sound like a small copper bell.",
      "choices": []
     },
     {
@@ -28435,7 +28441,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks down at Tavi. Tavi looks up at him. Neither of them moves.",
+     "text": "He looks down at Tavi. Tavi looks up at him.",
      "choices": []
     },
     {
@@ -28443,13 +28449,14 @@
      "speaker": "tavi",
      "text": "Hello.",
      "choices": [],
+     "emotion": "embarrassed",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Hello. You're the runner who always takes the long way round the archive.",
+     "text": "You're the runner who always takes the long way round the archive.",
      "choices": []
     },
     {
@@ -28468,38 +28475,37 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Elden, how did you get here?",
+     "text": "Are you hurt?",
      "choices": [],
-     "emotion": "confused",
+     "emotion": "sad",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "I haven't the faintest idea. One moment I was at my desk, correcting a very bad book. Then a light, and a pull, as if someone had hooked me under the ribs, and I was standing in front of strangers in blue robes. They chained me before I'd finished my sentence. Most rude.",
+     "text": "Only my pride. One moment I was at my desk, correcting a very badly painted book. The next, I was standing in front of strangers in blue robes, and they chained me before I'd finished my sentence. Most rude.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Someone summoned you. The way I summoned the Weaver.",
+     "text": "We came as fast as we could.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "sad",
      "enter": "fade",
      "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Then one day you and I will have a very long talk about that, young man.",
-     "choices": [],
-     "emotion": "serious"
+     "text": "Five days by sea. With an otter who sings, if I know the harbour. For one old teacher.",
+     "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The shard is warm in Tezca's hand. He could tell the old owl anything now. He doesn't.",
+     "text": "He looks at each of them in turn for a long moment. His eyes are very bright.",
      "choices": []
     }
    ]
