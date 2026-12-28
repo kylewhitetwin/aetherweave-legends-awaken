@@ -11,7 +11,7 @@ namespace Aetherweave
         float pending; int taps;
         public void OnPointerDown(PointerEventData e) { taps++; }
         public void OnBeginDrag(PointerEventData e) { }
-        public void OnDrag(PointerEventData e) { pending += e.delta.x / Mathf.Max(1f, Screen.width); }
+        public void OnDrag(PointerEventData e) { pending += e.delta.x / Mathf.Max(1f, ScreenFit.Area.width); }
         /// <summary>How far the fingers slid since the last call, in screen widths.</summary>
         public float TakeSlide() { float d = pending; pending = 0f; return d; }
         public int TakeTaps() { int n = taps; taps = 0; return n; }
@@ -104,8 +104,8 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(170, 66));
+            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 30);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(210, 100));
             scoreText = UI.Text(root, "", 76, UI.Gold, TextAnchor.UpperCenter, true, FontStyle.Bold); scoreText.raycastTarget = false; UI.Shadow(scoreText, 4);
             UI.Place(scoreText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(500, 92));
             streakText = UI.Text(root, "", 28, UI.Parchment, TextAnchor.UpperCenter, true, FontStyle.Bold); streakText.raycastTarget = false; UI.Shadow(streakText, 3);
@@ -123,8 +123,8 @@ namespace Aetherweave
             note = UI.Text(root, "", 54, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold); note.raycastTarget = false; UI.Shadow(note, 4);
             UI.Place(note.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 200), new Vector2(1500, 90));
             var box = UI.Image(root, new Color(0.07f, 0.055f, 0.045f, 0.84f), UI.RoundedSmall, "Says"); box.raycastTarget = false; saysBox = box.rectTransform;
-            UI.Place(saysBox, new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -106), new Vector2(520, 62));
-            says = UI.Text(saysBox, "", 24, UI.Parchment, TextAnchor.MiddleLeft); says.raycastTarget = false; UI.Fill(says.rectTransform, 18, 4, 14, 4);
+            UI.Place(saysBox, new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -138), new Vector2(600, 70));
+            says = UI.Text(saysBox, "", 27, UI.Parchment, TextAnchor.MiddleLeft); says.raycastTarget = false; UI.Fill(says.rectTransform, 18, 4, 14, 4);
             saysBox.gameObject.SetActive(false);
         }
 
@@ -132,13 +132,13 @@ namespace Aetherweave
         {
             var panel = UI.Panel(root, new Color32(25, 20, 17, 235));
             start = panel.rectTransform;
-            UI.Place(start, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(1020, 460));
+            UI.Place(start, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(1180, 540));
             UI.VLayout(panel, 14, 34, TextAnchor.UpperCenter);
             UI.Size(UI.Text(start, e.miniGameName, 56, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold), -1, 72);
-            bool again = EventSys.Save(e).miniDone;
-            UI.Size(UI.Text(start, (again ? "Ari's telling it again. He's added a bit.\n" : "") + "Slide a finger left or right to steer. The canoe takes a moment to come round.\nTap when the ring closes on the bow. Four in a row are a Full Stroke!\nHit three things and nobody believes him any more.", 26, UI.Parchment, TextAnchor.MiddleCenter), -1, 210);
-            var row = UI.Node("Row", start); UI.Size(row, -1, 76); UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
-            UI.Size(UI.Button(row, "Start", Begin, BtnStyle.Gold, 34), 300, 76);
+            bool again = EventSys.Save(e).miniDone && EventSys.WaitingStory(e) == null;
+            UI.Size(UI.Text(start, (again ? "Ari's telling it again. He's added a bit.\n" : "") + "Slide a finger left or right to steer. The canoe takes a moment to come round.\nTap when the ring closes on the bow. Four in a row are a Full Stroke!\nHit three things and nobody believes him any more.", 30, UI.Parchment, TextAnchor.MiddleCenter), -1, 240);
+            var row = UI.Node("Row", start); UI.Size(row, -1, 112); UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
+            UI.Size(UI.Button(row, "Start", Begin, BtnStyle.Gold, 38), 340, 112);
         }
 
         void Leave() { if (finished || game == null) { Go(); return; } GameRoot.I.Confirm("Stop here?", "This run's score won't count.", "Stop", Go, "Keep rowing"); }
@@ -254,7 +254,8 @@ namespace Aetherweave
             ring.gameObject.SetActive(beat); bowDot.gameObject.SetActive(beat);
             if (beat)
             {
-                var bow = canoe.anchoredPosition + new Vector2(0f, 372f); float k = Mathf.Clamp01(game.beatIn / game.beatLen);
+                float lean = canoe.localEulerAngles.z * Mathf.Deg2Rad; var bow = canoe.anchoredPosition + new Vector2(-Mathf.Sin(lean), Mathf.Cos(lean)) * 372f;   // it stays on the bow as the canoe leans
+                float k = Mathf.Clamp01(game.beatIn / game.beatLen);
                 bowDot.rectTransform.anchoredPosition = bow; ring.anchoredPosition = bow;
                 float size = 40f + 190f * k; ring.sizeDelta = new Vector2(size, size);
                 bool now = game.beatIn <= RapidsGame.Window; ringImg.color = now ? Color.white : new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.35f + 0.65f * (1f - k));
@@ -299,7 +300,7 @@ namespace Aetherweave
         {
             switch (ev.what)
             {
-                case RapidsGame.What.Beat: thump = 1f; AudioManager.I.Sfx("impact", 0.75f, 0.7f); break;
+                case RapidsGame.What.Beat: thump = 1f; AudioManager.I.Sfx("impact", 0.75f); break;
                 case RapidsGame.What.Stroke: Pop("Pull!", UI.GoldLight, 40); AudioManager.I.Sfx("coin", 1f + game.streak % 4 * 0.12f); Pad.Rumble(0.1f, 0.15f, 0.05f); break;
                 case RapidsGame.What.FullStroke: Note("FULL STROKE!", 1f); AudioManager.I.Sfx("buff"); break;
                 case RapidsGame.What.Bump:

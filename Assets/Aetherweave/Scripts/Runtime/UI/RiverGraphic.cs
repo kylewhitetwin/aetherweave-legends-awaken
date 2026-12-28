@@ -28,8 +28,8 @@ namespace Aetherweave
         void Quad(VertexHelper vh, Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color32 low, Color32 high)
         {
             int i = vh.currentVertCount; var r = rectTransform.rect; var o = new Vector3(r.center.x, r.yMin, 0f);
-            vh.AddVert(o + (Vector3)a, low, Vector2.zero); vh.AddVert(o + (Vector3)b, low, Vector2.zero);
-            vh.AddVert(o + (Vector3)c, high, Vector2.zero); vh.AddVert(o + (Vector3)d, high, Vector2.zero);
+            vh.AddVert(o + (Vector3)a, low, Vector4.zero); vh.AddVert(o + (Vector3)b, low, Vector4.zero);
+            vh.AddVert(o + (Vector3)c, high, Vector4.zero); vh.AddVert(o + (Vector3)d, high, Vector4.zero);
             vh.AddTriangle(i, i + 1, i + 2); vh.AddTriangle(i, i + 2, i + 3);
         }
 

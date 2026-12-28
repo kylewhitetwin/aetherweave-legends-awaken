@@ -450,6 +450,13 @@ namespace Aetherweave.EditorTools
                 EditorGUILayout.EndScrollView();
                 return;
             }
+            if (ev.miniGame == MiniGameKind.FastWater)
+            {
+                EditorGUILayout.HelpBox("Fast Water, full screen: steer the canoe down the rapids and tap on the beat. Up to 60 points for the distance, 1 a stroke, 2 a fruit, 5 for each bump you didn't have at the lake. Four strokes in a row are a Full Stroke; three bumps end the run. In tests a careful slow hand scores about 127, a fair one 133 and a quick one 142. A round takes about 75 seconds (the seconds here are only shown). Missions with After Game wait until the lake is reached, or three tries.", MessageType.Info);
+                foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "miniGameRewards" }) EditorGUILayout.PropertyField(so.FindProperty(n), true);
+                EditorGUILayout.EndScrollView();
+                return;
+            }
             EditorGUILayout.HelpBox("Feather Catch, full screen: feathers +1, long feathers +3, wasps -3, a caught Snatcher +5, the golden feather +10. Six in a row bring the drums (every 4th feather counts double), twelve bring Ehe. Reaching each score gives its reward once. A small event can have no mini-game: pick None.", MessageType.Info);
             foreach (var n in new[] { "miniGame", "miniGameName", "miniGameSeconds", "spawnRate", "fallSpeed", "thornChance", "rainbowChance", "miniGameRewards" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);

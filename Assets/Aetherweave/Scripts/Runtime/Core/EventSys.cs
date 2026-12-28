@@ -38,7 +38,20 @@ namespace Aetherweave
             if (!Open(e)) return false;
             int i = e.missions.IndexOf(m);
             if (i <= 0 || TestMode.On) return true;
-            return Cleared(e, e.missions[i - 1]);
+            return Cleared(e, e.missions[i - 1]) && (!m.afterGame || GameHeard(e));
+        }
+
+        /// <summary>Rounds of the event's game after which its next scene opens anyway.</summary>
+        public const int Tries = 3;
+
+        /// <summary>The event's game was finished once, or tried often enough.</summary>
+        public static bool GameHeard(EventData e) { var s = Save(e); return s.miniDone || s.miniPlays >= Tries; }
+
+        /// <summary>The scene that waits for the event's game and hasn't been seen yet, else null.</summary>
+        public static EventMission WaitingStory(EventData e)
+        {
+            foreach (var m in e.missions) if (m != null && m.afterGame && !Cleared(e, m)) return m;
+            return null;
         }
 
         public static int ClearedCount(EventData e)
@@ -54,7 +67,7 @@ namespace Aetherweave
         public static void Start(EventData e, EventMission m)
         {
             if (!Open(e)) { GameRoot.I.Toast(Opens(e)); return; }
-            if (!Unlocked(e, m)) { GameRoot.I.Toast("Clear the previous mission first"); return; }
+            if (!Unlocked(e, m)) { GameRoot.I.Toast(m.afterGame ? "Play " + e.miniGameName + " first" : "Clear the previous mission first"); return; }
             GameRoot.I.CloseAllModals();
             if (m.kind == EventMissionKind.Story)
             {
@@ -79,6 +92,14 @@ namespace Aetherweave
         {
             var s = Save(e);
             if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
+            // a scene's own reward, once
+            if ((m.firstClearGems > 0 || m.firstClearTickets > 0) && !s.firstClaimed.Contains(m.id))
+            {
+                s.firstClaimed.Add(m.id);
+                Game.Save.gems += m.firstClearGems; Game.Save.tickets += m.firstClearTickets;
+                AudioManager.I.Sfx("coin");
+                GameRoot.I.Toast((m.firstClearGems > 0 ? "+" + m.firstClearGems + " Aether Gems" : "") + (m.firstClearTickets > 0 ? "  +" + m.firstClearTickets + " Summon Tickets" : ""));
+            }
             Game.Commit();
         }
 
@@ -189,9 +210,10 @@ namespace Aetherweave
         // ---------- mini-game ----------
 
         /// <summary>Records a score and claims any new milestone rewards. Returns the reward lines.</summary>
-        public static List<string> SubmitScore(EventData e, int score)
+        public static List<string> SubmitScore(EventData e, int score, bool finished = false)
         {
             var s = Save(e);
+            s.miniPlays++; if (finished) s.miniDone = true;
             if (score > s.bestScore) s.bestScore = score;
             var lines = new List<string>();
             foreach (var r in e.miniGameRewards)

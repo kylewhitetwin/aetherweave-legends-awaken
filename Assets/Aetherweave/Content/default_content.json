@@ -17743,6 +17743,403 @@
    ]
   },
   {
+   "id": "ev_regatta_1",
+   "owner": "",
+   "episode": -1,
+   "title": "One Race",
+   "background": "tavern_night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rain on the thatch. The tavern's full, and most of it is full of Ari. There are nine empty bowls in front of him. He's got the tenth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Ari? Where did you GET your canoe?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The keeper puts down his ladle. Two old men turn their stools round. Ari puts down his bowl, very slowly, and looks at Tochin as if he'd been given a present.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Nobody's ever asked me that!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I have. Twice. You were asleep.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "So! There was a merchant prince. He had a very big net and very small ears. And he carried me north, for moons and moons, to win his bets for him. And he said to me, one race, otter. From the high springs down to the lake. You win it, and you can go.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "And did you win it?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Little shield! I've only just STARTED!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stands up. The bench on the other side goes down like a drawbridge, with three people on it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Now. They gave me a canoe. Seats for twenty. And how many did they give me to put in it?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Twenty?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "None.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's only one word, and he says it at an ordinary size. Then he claps his hands together, and the soup jumps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "But a story can't have an empty canoe in it! It's bad luck! Weaver! Front seat!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "I wasn't there.",
+       "reply": "You are now! That's how a story works! Somebody give the Weaver a paddle!"
+      },
+      {
+       "text": "(Sit in front of him.)",
+       "reply": "Ha! There's my crew! Straight back! Not THAT straight, you're rowing, not posing!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The keeper gives you a wooden spoon. It's quite a big spoon.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "When I thump, you pull. When I don't, you don't. And mind the rocks. There were a LOT of rocks.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "There were four.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "There were four HUNDRED! Ready? All hands...",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He thumps his oar on the floor. Somewhere in the rafters, a pot falls off a shelf. And you could swear that the bench has started to move.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_regatta_2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Part He Left Out",
+   "background": "tavern_night",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "...and we came over the TOP of the moon, and down into the lake, and the wave put out every cooking fire from here to the palace! And THAT is how I got my canoe!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The whole tavern's on its feet. Tochin is standing on the table. The keeper is crying into his ladle.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Again! AGAIN!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Ha! After I've seen a man about some more soup!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "ari",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He goes off towards the kitchen, singing. It takes a while for the floor to stop shaking. Tlachi hasn't stood up. He's turning his cup round and round.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I was on the bank that day. I had the end of the rope.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "So it wasn't true? There wasn't a moon?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He won by half the lake. By himself, in a canoe for twenty. I've never seen anything like it. He doesn't need the moon.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the kitchen doorway, and drops his voice.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I'll tell you what he leaves out. Everyone was cheering. They were throwing flowers. And he didn't turn round and wave. He'd sat down in the stern, with his back to all of us, and he was looking at the seats.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He was singing. One word, and then a stop. Another word, and a stop. I thought that it was some song from the south. I only counted it afterwards. There were twenty.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The singing in the kitchen has stopped, too.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "...You weren't supposed to see that bit.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's in the doorway with a bowl in each hand. He takes up all of it. He doesn't look very big.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Was it their names?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "They're FINE! Best crew on the river! They'll be sat round a fire somewhere, eating my share! They'll be fine!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He says it very loudly. Nobody argues. It's a while before anybody hears the rain again.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "What are they called?",
+       "reply": "...You really want to know? It's twenty names. Nobody ever wants all twenty."
+      },
+      {
+       "text": "(Hold up the spoon.)",
+       "reply": "What's that for? The race is over, little Weaver. We won."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You go back to the bench, and you sit down in the front seat.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin looks at you. He climbs down off the table, drags a stool across, and sits down behind you. Then Tlachi gets up, and carries his own stool over without a word. Then the keeper does. The two old men come, and the woman who sells the peppers, and a porter who only came in to get out of the rain.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The potter puts his head round the doorway to ask if anybody's seen his hat. He looks at nineteen people sitting in a row, in the middle of the tavern, holding spoons.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Shove up, then.",
+     "choices": [],
+     "name": "The potter",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "The potter"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ari looks at them for a long time. His mouth opens. It's the first time that you've ever seen nothing come out of it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "You've got it all wrong. You're all leaning to the left.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "...It isn't them.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "No.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "No. It's very good, though. It's very, very good. Don't anybody move.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He puts the bowls down. He goes and stands behind the last stool, and picks up his oar, and thumps it. Not hard. You hardly feel it in the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sings the first name. He waits. And twenty people who don't know it sing it back to him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Ha! Terrible! AGAIN!",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
    "id": "tut_prologue",
    "owner": "",
    "episode": -1,
@@ -40058,6 +40455,78 @@
     ]
    },
    "music": "music_depths"
+  },
+  {
+   "id": "regatta",
+   "name": "The Great Regatta",
+   "subtitle": "It Was THIS Big",
+   "desc": "A wet evening in the tavern, and somebody has finally asked Ari how he won his freedom. He needs a crew to tell it properly. You're the crew. The story gets a bit bigger every time he looks up.",
+   "startDate": "2027-02-18",
+   "endDate": "",
+   "hero": "ari",
+   "background": "tavern_night",
+   "currencyName": "",
+   "currencyIcon": "",
+   "talk": [
+    "Weaver! Front seat!",
+    "When I thump, you pull!",
+    "Ari's telling it again. He's added a bit.",
+    "Ari's telling it again. He's added a bit."
+   ],
+   "missions": [
+    {
+     "id": "s1",
+     "name": "One Race",
+     "kind": "Story",
+     "desc": "Somebody asks Ari where he got his canoe.",
+     "scene": "ev_regatta_1",
+     "stamina": 0,
+     "currency": 0,
+     "gems": 100,
+     "waves": []
+    },
+    {
+     "id": "s2",
+     "name": "The Part He Left Out",
+     "kind": "Story",
+     "desc": "Tlachi saw the real race.",
+     "scene": "ev_regatta_2",
+     "stamina": 0,
+     "currency": 0,
+     "gems": 100,
+     "afterGame": true,
+     "waves": []
+    }
+   ],
+   "store": [],
+   "minigame": {
+    "name": "Fast Water",
+    "kind": "FastWater",
+    "seconds": 75,
+    "rewards": [
+     {
+      "score": 40,
+      "kind": "Gems",
+      "amount": 100
+     },
+     {
+      "score": 80,
+      "kind": "Gems",
+      "amount": 200
+     },
+     {
+      "score": 115,
+      "kind": "SummonTicket",
+      "amount": 2
+     },
+     {
+      "score": 135,
+      "kind": "SummonTicket",
+      "amount": 3
+     }
+    ]
+   },
+   "music": "music_dawnfeather"
   }
  ],
  "redeemCodes": [

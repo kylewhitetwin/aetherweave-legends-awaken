@@ -97,6 +97,9 @@ namespace Aetherweave
     {
         public string id;
         public int currency, bestScore;
+        /// <summary>The event's game: rounds played, and whether one was ever finished (scenes that wait for it).</summary>
+        public int miniPlays;
+        public bool miniDone;
         public List<string> cleared = new List<string>();
         public List<string> firstClaimed = new List<string>();
         public List<PurchaseCount> bought = new List<PurchaseCount>();

@@ -1523,6 +1523,14 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Console.WriteLine("Fast Water (worst, middle, best score; % that reach the lake; seconds): idle "+string.Join(" ",idle)+"; taps only "+string.Join(" ",tapper)+"; slow "+string.Join(" ",slow)+"; fair "+string.Join(" ",fair)+"; quick "+string.Join(" ",quick));
   Check(idle[0]>=0&&idle[1]<20&&slow[1]>idle[1]&&fair[1]>slow[1]&&quick[1]>=100&&quick[3]>=85&&fair[3]>=25&&fair[3]<=80&&quick[4]>=55&&quick[4]<=85,"Fast Water: doing nothing gets nowhere, a fair hand reaches the lake about half the time, a quick one nearly always, in 55 to 85 seconds");
 }
+{ // The Great Regatta: a small event. Scene 2 waits for the lake or three tries; it pays once; it never becomes the event whose currency others pay out (28 Dec)
+  var ev=new EventData{id="t_small",active=true,miniGame=MiniGameKind.FastWater}; ev.missions=new List<EventMission>{new EventMission{id="s1",kind=EventMissionKind.Story},new EventMission{id="s2",kind=EventMissionKind.Story,afterGame=true}}; ev.miniGameRewards=new List<MiniGameReward>{new MiniGameReward{score=40,kind=ShopItemKind.Gems,amount=100}};
+  bool small=ev.IsSmall; int gems=Game.Save.gems; var s1=ev.missions[0]; var s2=ev.missions[1]; bool shut=!EventSys.Unlocked(ev,s2); EventSys.Save(ev).cleared.Add("s1"); shut&=!EventSys.Unlocked(ev,s2)&&EventSys.WaitingStory(ev)==s2;
+  EventSys.SubmitScore(ev,45); int one=Game.Save.gems-gems; EventSys.SubmitScore(ev,50); bool still=!EventSys.Unlocked(ev,s2)&&Game.Save.gems-gems==one; EventSys.SubmitScore(ev,10); bool third=EventSys.Unlocked(ev,s2);
+  var sv=EventSys.Save(ev); sv.miniPlays=0; bool again=!EventSys.Unlocked(ev,s2); EventSys.SubmitScore(ev,10,true); bool lake=EventSys.Unlocked(ev,s2); sv.cleared.Add("s2"); bool done=EventSys.WaitingStory(ev)==null&&sv.bestScore==50;
+  Game.Save.events.Remove(sv); Game.Save.gems=gems;
+  Check(small&&shut&&one==100&&still&&third&&again&&lake&&done,"Small event: scene 2 opens at the lake or after three tries, prizes once "+small+shut+one+still+third+again+lake+done);
+}
 { // a battle stage per region (27 Dec): every fight finds its place, and what stands there keeps out of the way
   Func<string,int,StageData> St=(id,ch)=>new StageData{id=id,chapter=ch}; Func<BattleRequest,StageChoice> Pl=r=>BattleStagePlaces.For(BattleStagePlaces.ModeOf(new BattleOutcome(r)),r.stage);
   var tw=new TowerData(); var dn=new DungeonData(); var ev=new EventData(); var ms=new EventMission(); var bn=new BannerData();

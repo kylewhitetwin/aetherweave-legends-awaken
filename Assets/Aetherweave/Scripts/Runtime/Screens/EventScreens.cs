@@ -100,6 +100,7 @@ namespace Aetherweave
         static string Progress(EventData e)
         {
             int all, done = EventGoals.Done(e, out all);
+            if (e.IsSmall) return "Scenes " + EventSys.ClearedCount(e) + " / " + e.missions.Count + "   ·   " + e.miniGameName + " best " + EventSys.Save(e).bestScore;
             return "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count + (all > 0 ? "   ·   Goals " + done + " / " + all : "") + "   ·   " + EventSys.Currency(e).ToString("N0") + " " + e.currencyName + "s";
         }
 
@@ -165,7 +166,7 @@ namespace Aetherweave
             UI.Shadow(t, 2);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
             UI.Fill(t.rectTransform, 22, 38, 176, 44);
-            UI.Fill(UI.Text(card.transform, open ? "Missions " + EventSys.ClearedCount(e) + " / " + e.missions.Count : EventSys.Opens(e), 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 100, 180, 14);
+            UI.Fill(UI.Text(card.transform, open ? (e.IsSmall ? "Scenes " : "Missions ") + EventSys.ClearedCount(e) + " / " + e.missions.Count : EventSys.Opens(e), 21, UI.Ink, TextAnchor.LowerLeft).rectTransform, 22, 100, 180, 14);
             UI.Click(card, () => { shown = e.id; AudioManager.I.Sfx("click"); GameRoot.I.RefreshScreen(); });
         }
 
@@ -226,6 +227,7 @@ namespace Aetherweave
             var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
             UI.Fill(dim.rectTransform);
             BuildHeader();
+            if (e.IsSmall) { SmallPage(); return; }
             var tabsRow = UI.Node("Tabs", root);
             UI.Place(tabsRow, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -126), new Vector2(1000, 100));
             UI.HLayout(tabsRow, 12);
@@ -258,6 +260,7 @@ namespace Aetherweave
             UI.Place(st.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(236, -66), new Vector2(GameRoot.Room(60 + 236 + 580), 36));
             var back = UI.Button(head, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 28);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(214, 100));
+            if (e.IsSmall) return;   // no currency
             var chip = UI.Image(head, new Color(0, 0, 0, 0.55f), UI.Pill, "Currency");
             UI.Outline(chip, UI.Gold, 2);
             UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -112), new Vector2(430, 100));
@@ -585,8 +588,27 @@ namespace Aetherweave
 
         // ---------- mini-game ----------
 
+        /// <summary>A small event's one page.</summary>
+        void SmallPage()
+        {
+            var area = UI.Node("Content", root);
+            area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
+            area.offsetMin = new Vector2(30, 20); area.offsetMax = new Vector2(-30, -126);
+            MiniGameTab(area);
+        }
+
+        /// <summary>One scene of a small event: play it, or why it's still shut.</summary>
+        void SceneRow(Transform parent, EventMission m, int number)
+        {
+            bool open = EventSys.Unlocked(e, m), seen = EventSys.Cleared(e, m);
+            string under = seen ? "Watch it again" : !open ? (m.afterGame ? "Reach the lake, or try " + EventSys.Tries + " times" : "Watch the scene before it") : m.firstClearGems > 0 ? "+" + m.firstClearGems + " Aether Gems" : "New";
+            var b = UI.Button(parent, "Scene " + number + "  ·  " + m.displayName + "\n<size=24>" + under + "</size>", () => EventSys.Start(e, m), open && !seen ? BtnStyle.Gold : BtnStyle.Dark, 30);
+            UI.Size(b, -1, 112);
+            b.interactable = open;
+        }
+
         /// <summary>The mini-game's page: a picture with Play on the left, the prizes on the right. The game itself is a full
-        /// screen of its own (FeatherCatchScreen, ScalesScreen).</summary>
+        /// screen of its own (FeatherCatchScreen, ScalesScreen, RapidsScreen). A small event has this page only, with its scenes over the prizes.</summary>
         void MiniGameTab(RectTransform area)
         {
             const float side = 640f;
@@ -595,9 +617,9 @@ namespace Aetherweave
             UI.Fill(box.rectTransform, 0, 0, side + 20, 0);
             UI.Outline(box, UI.Gold, 3);
             box.gameObject.AddComponent<Mask>();
-            bool scales = e.miniGame == MiniGameKind.Scales;
-            var art = Resources.Load<Sprite>(scales ? "EventGame/scales_poster" : "EventGame/poster");
-            var sky = scales ? null : Game.DB.Background("dawn");
+            bool other = e.miniGame != MiniGameKind.FeatherCatch;
+            var art = Resources.Load<Sprite>(e.miniGame == MiniGameKind.Scales ? "EventGame/scales_poster" : e.miniGame == MiniGameKind.FastWater ? "EventGame/rapids_poster" : "EventGame/poster");
+            var sky = other ? null : Game.DB.Background("dawn");
             var bg = UI.Image(box.transform, Color.white, art != null ? art : sky != null ? sky : e.background, "Bg");
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
@@ -614,8 +636,10 @@ namespace Aetherweave
             UI.Shadow(title, 3);
             UI.Fill(title.rectTransform, 30, 16, 340, 66);
             UI.Fill(UI.Text(foot.transform, Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play as often as you like.", 24, UI.Parchment, TextAnchor.LowerLeft).rectTransform, 30, 80, 340, 22);
-            Action play = () => GameRoot.I.Navigate(ScreenId.EventGame, e);
-            var go = UI.Button(foot.transform, "Play", () => play(), BtnStyle.Gold, 38);
+            // a small event starts with its first scene: that is where the game is explained
+            var first = e.IsSmall && e.missions.Count > 0 && !EventSys.Cleared(e, e.missions[0]) ? e.missions[0] : null;
+            Action play = () => { if (first != null) EventSys.Start(e, first); else GameRoot.I.Navigate(ScreenId.EventGame, e); };
+            var go = UI.Button(foot.transform, first != null ? "Begin" : "Play", () => play(), BtnStyle.Gold, 38);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-28, 0), new Vector2(290, 110));
             UI.Click(box, () => play());
 
@@ -624,6 +648,7 @@ namespace Aetherweave
             srt.anchorMin = new Vector2(1, 0); srt.anchorMax = Vector2.one; srt.pivot = new Vector2(1, 0.5f);
             srt.sizeDelta = new Vector2(side, 0); srt.anchoredPosition = Vector2.zero;
             UI.VLayout(panel, 12, 26);
+            if (e.IsSmall) { int n = 0; foreach (var m in e.missions) if (m != null) SceneRow(panel.transform, m, ++n); }
             UI.Size(UI.Text(panel.transform, "Best score  <b>" + s.bestScore + "</b>", 34, UI.Ink), -1, 48);
             UI.Size(UI.Text(panel.transform, "Prizes, one time each", 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 36);
             foreach (var r in e.miniGameRewards)
