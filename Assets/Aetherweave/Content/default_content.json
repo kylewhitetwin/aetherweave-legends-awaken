@@ -24462,17 +24462,34 @@
      "emotion": "happy"
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Later. The chamber has emptied. Balam stays in his seat, with only Tezca and the Weaver before him.",
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "enter": "fade",
+     "choices": [],
+     "at": "left"
+    },
+    {
      "kind": "Say",
      "speaker": "",
      "text": "I sent a boy to that village.",
      "choices": [],
-     "name": "Balam"
+     "name": "Balam",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -24536,7 +24553,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws, the iron is a story and the warrior was never his. He pays us no tribute, so we cannot call him to account before the other cities. Not yet.",
+     "text": "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws and the captain is a liar. He pays us no tribute, so I can't punish him alone. The other cities would have to agree.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious",
@@ -24573,17 +24590,34 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "And whoever gathers them gathers what? Armies?",
+     "speaker": "tezca_prince",
+     "text": "Cacamatl's friends gave him this shard. You don't give away your only one.",
      "choices": [],
-     "name": "Ameyal",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Heroes. From beyond the world. Bound, or free.",
+     "text": "Then they have more. And they're looking for the rest.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And if they find all eight?",
+     "choices": [],
+     "name": "Ameyal",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then they can call every hero there is, and put a chain on each one. No city could stand against that.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -24591,11 +24625,9 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then let me find them. The shards. Before anyone else puts more chains on people.",
+     "text": "Then let me find the shards first. Before anyone else ends up on a chain.",
      "choices": [],
-     "emotion": "determined",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
