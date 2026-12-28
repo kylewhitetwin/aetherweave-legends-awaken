@@ -1,6 +1,6 @@
 # For Muse: Chapter 1 backgrounds
 
-Three pictures: two repaints and one new time of day. Please start from the finished paintings in `Assets/Aetherweave/Art/Backgrounds/`, so everything else stays the same.
+Three pictures: two repaints and one new time of day. Please start from the finished paintings in `reference/backgrounds/`, so everything else stays the same.
 
 **For every file:** PNG, 2560x1440, the same framing and style as the original. No characters, no text. Keep the lower middle of the picture open, because heroes stand there.
 

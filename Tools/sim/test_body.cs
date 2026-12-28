@@ -136,6 +136,10 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Game.Save.keptUnlocks.Clear(); Game.Save.unlockSeen.Clear(); Game.Save.cleared.Add("1-3");
   Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-3 opens Summon, Build Team and the beginner banner");
   Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  foreach(var sid in new[]{"1-5","1-7"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  { bool f3=Unlocks.Has(Feature.Farm); Game.Save.cleared.Add("1-4"); Game.Save.cleared.Add("1-5"); bool f5=Unlocks.Has(Feature.Farm), a5=Unlocks.Has(Feature.Ascend); Game.Save.unlockSeen.Add("Ascend"); After.Invoke(null,null); bool kept=Unlocks.Has(Feature.Ascend); Game.Save.keptUnlocks.Remove("Ascend"); Game.Save.cleared.Add("1-7"); bool a7=Unlocks.Has(Feature.Ascend);
+    Check(!f3&&f5&&!a5&&kept&&a7,"the farm opens at 1-5 and Ascension at 1-7; a save that had already met Ascension keeps it");
+    Game.Save.cleared.Remove("1-4"); Game.Save.cleared.Remove("1-5"); Game.Save.cleared.Remove("1-7"); Game.Save.unlockSeen.Remove("Ascend"); Game.Save.keptUnlocks.Clear(); }
   var opts=Tutorial.PickOptions(); bool noOwned=true; foreach(var o in opts) if(o.rarity!=4||Game.Owned(o.id)!=null) noOwned=false;
   int want4=0; foreach(var c4 in db.characters) if(c4.rarity==4&&c4.inGachaPool&&!c4.limited&&Game.Owned(c4.id)==null) want4++;
   Check(opts.Count==want4 && want4>=7 && noOwned,"the beginner pick offers every 4-star you don't own ("+opts.Count+")");
@@ -203,7 +207,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   db.startingHeroes.Clear(); db.startingHeroes.AddRange(keepStart); SetMH.Invoke(null,new object[]{keepMH}); }
 // the new campaign (25 Dec): the old story restarts once, opened features stay open, and a thank-you mail arrives
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
-  var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});
+  var oldc=Game.NewSave(); oldc.campaign=0; oldc.cleared.AddRange(new[]{"1-1","1-2","1-3","1-4","1-5","1-6","1-7","2-1","ev_dawn_1"}); oldc.seenIntros.Add("1-4"); oldc.stageStars.Add(new PurchaseCount{id="1-2",count=3});
   SetSave.Invoke(null,new object[]{oldc}); After.Invoke(null,null);
   Check(Game.Save.campaign==Game.CampaignVersion && !Game.Save.cleared.Contains("1-1") && Game.Save.cleared.Contains("ev_dawn_1") && Game.Save.seenIntros.Count==0 && Game.Save.stageStars.Count==0,"an old save's campaign progress restarts once (other progress stays)");
   Check(Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.Ascend) && Game.Save.mail.Exists(m=>m.id=="campaign-restart-1"),"features it had opened stay open, and the thank-you mail arrives");

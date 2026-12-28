@@ -62,7 +62,7 @@ namespace Aetherweave
         }
 
         /// <summary>The farm's button in the left column (owner, 23 Dec: just the icon with "Farm" under it), a red gem
-        /// when harvests are ready. Null while the farm is locked (it opens at stage 1-3; test mode shows it at once).</summary>
+        /// when harvests are ready. Null while the farm is locked (it opens at stage 1-5; test mode shows it at once).</summary>
         Button FarmIcon(Transform parent)
         {
             if (!Unlocks.Has(Feature.Farm) && !TestMode.On) return null;

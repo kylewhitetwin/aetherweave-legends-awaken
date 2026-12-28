@@ -256,7 +256,8 @@ stage("1-8", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
-stage("1-9", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
+# the Glassfang Viper comes last, alone (Kyle, 28 Dec)
+stage("1-9", "Ore for the Forge", 8, 0.9, [[T, C], [T, C, "glassfang_viper"]],
       ("Ore for the Forge", "garrick_forge", [
           ("N", "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead."),
           ("S", "garrick", "serious", "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate."),

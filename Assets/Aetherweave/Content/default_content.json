@@ -3552,19 +3552,19 @@
    "intro": "stage_1-9",
    "outro": "stage_1-9_after",
    "power": 0.5,
-   "attack": 1.123,
+   "attack": 0.9,
    "waves": [
     {
      "enemies": [
       "thornboar",
-      "reefjaw"
+      "cinderbat"
      ]
     },
     {
      "enemies": [
       "thornboar",
       "cinderbat",
-      "reefjaw"
+      "glassfang_viper"
      ]
     }
    ],

@@ -8,8 +8,9 @@ namespace Aetherweave
     /// <summary>
     /// A hero joins from a mission (Kyle, 28 Dec: MissionHeroes): he is painted onto the temple's wall (Kyle chose a plain wall,
     /// not the mural's chiselled panel). Carved outlines, colour sweeping up like fresh paint, a step out of the
-    /// wall, his name and a line; the player's tap presses his handprint into the stone. Heroes from one mission come together.
-    /// A tap before that hurries it. Earned, so it looks nothing like a summon.
+    /// wall. Then each hero has his own turn (Kyle, 28 Dec): the others fall back into shadow, he says his line, and the player's
+    /// tap presses his own print into the stone (Resources/Mural/print_<id>; a plain hand until he has one). Heroes from one
+    /// mission come together. A tap before the prints hurries it. Earned, so it looks nothing like a summon.
     /// </summary>
     public static class MuralReveal
     {
@@ -20,7 +21,7 @@ namespace Aetherweave
             public Image carved, painted;
             public RawImage print;
             public CanvasGroup words;
-            public float x;
+            public float x, weight = 1f;
         }
 
         static readonly Color Carved = new Color(0.30f, 0.21f, 0.15f, 0.88f);
@@ -83,7 +84,7 @@ namespace Aetherweave
             head.resizeTextForBestFit = true; head.resizeTextMinSize = 34; head.resizeTextMaxSize = one ? 58 : 60;
             UI.Shadow(head, 4);
             var headGroup = head.gameObject.AddComponent<CanvasGroup>(); headGroup.alpha = 0;
-            var hint = UI.Text(o, one ? "Tap to add his handprint" : "Tap to add their handprints", 28, UI.Ink, TextAnchor.MiddleCenter);
+            var hint = UI.Text(o, "", 28, UI.Ink, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(900, 40));
             UI.Shadow(hint, 3);
             var hintGroup = hint.gameObject.AddComponent<CanvasGroup>(); hintGroup.alpha = 0;
@@ -125,28 +126,75 @@ namespace Aetherweave
                     f.root.localScale = Vector3.one * Mathf.Lerp(0.88f, 1f, k);
                     // the carved shape stays behind on the stone as he leaves it
                     f.carved.rectTransform.localScale = Vector3.one * (0.88f / f.root.localScale.x);
-                    f.words.alpha = k;
+                    if (one) f.words.alpha = k;
                 }
-                headGroup.alpha = k;
+                if (one) headGroup.alpha = k;
                 wall.color = Color.Lerp(lit, back, k);
                 yield return null; if (o == null) yield break;
             }
-            foreach (var f in figs) { f.root.localScale = Vector3.one; f.words.alpha = 1f; }
-            headGroup.alpha = 1f;
+            foreach (var f in figs) f.root.localScale = Vector3.one;
+            if (one) { figs[0].words.alpha = 1f; headGroup.alpha = 1f; }
 
-            // 5. the player presses the handprint
-            pressed = false;
-            float w = 0;
-            while (!pressed) { w += Time.unscaledDeltaTime; hintGroup.alpha = Mathf.Clamp01(w * 3f) * (0.75f + 0.25f * Mathf.Sin(w * 3f)); yield return null; if (o == null) yield break; }
-            hintGroup.alpha = 0;
-            AudioManager.I.Sfx("impact"); Haptics.Big();
-            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.22f)
+            // 5. each hero's own turn: he comes forward and speaks, and the player presses his print into the wall
+            for (int i = 0; i < n; i++)
             {
-                foreach (var f in figs) { Alpha(f.print, t); f.print.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.7f, 1f, UI.EaseOut(t)); }
-                yield return null; if (o == null) yield break;
+                var f = figs[i];
+                if (!one)
+                {
+                    AudioManager.I.Sfx("whoosh");
+                    for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.3f)
+                    {
+                        float k = UI.EaseOut(t);
+                        for (int j = 0; j < n; j++) Focus(figs[j], j == i, k);
+                        yield return null; if (o == null) yield break;
+                    }
+                    for (int j = 0; j < n; j++) Focus(figs[j], j == i, 1f);
+                }
+                hint.text = "Tap to add " + f.hero.ShortName + "'s print";
+                pressed = false;
+                float w = 0;
+                while (!pressed) { w += Time.unscaledDeltaTime; hintGroup.alpha = Mathf.Clamp01(w * 3f) * (0.75f + 0.25f * Mathf.Sin(w * 3f)); yield return null; if (o == null) yield break; }
+                hintGroup.alpha = 0;
+
+                // a heavier hero lands harder: a deeper drum, a bigger print, the wall shakes
+                AudioManager.I.Sfx("impact", Mathf.Lerp(1.25f, 0.65f, Mathf.InverseLerp(0.7f, 1.5f, f.weight)));
+                if (f.weight >= 1.2f) Haptics.Big(); else Haptics.Hit(true);
+                float lean = f.x < 0.5f ? 1f : -1f;
+                for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.24f)
+                {
+                    Alpha(f.print, t); f.print.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.8f, 1f, UI.EaseOut(t));
+                    wall.rectTransform.anchoredPosition = f.weight >= 1.2f ? new Vector2(Mathf.Sin(t * 40f), Mathf.Cos(t * 33f)) * (14f * (1f - t)) : Vector2.zero;
+                    yield return null; if (o == null) yield break;
+                }
+                Alpha(f.print, 1f); f.print.rectTransform.localScale = Vector3.one; wall.rectTransform.anchoredPosition = Vector2.zero;
+                // and he answers it: light ones hop, heavy ones nod
+                var home = f.root.anchoredPosition;
+                float hop = f.weight >= 1.2f ? 8f : f.weight <= 0.9f ? 38f : 22f;
+                for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.45f)
+                {
+                    float up = Mathf.Sin(t * Mathf.PI);
+                    f.root.anchoredPosition = home + new Vector2(0, hop * up); f.root.localRotation = Quaternion.Euler(0, 0, lean * 2.5f * Mathf.Sin(t * Mathf.PI * 2f));
+                    yield return null; if (o == null) yield break;
+                }
+                f.root.anchoredPosition = home; f.root.localRotation = Quaternion.identity;
+                for (float t = 0; t < (one ? 0.6f : 0.3f); t += Time.unscaledDeltaTime) { yield return null; if (o == null) yield break; }
             }
-            foreach (var f in figs) { Alpha(f.print, 1f); f.print.rectTransform.localScale = Vector3.one; }
-            for (float t = 0; t < 0.8f; t += Time.unscaledDeltaTime) { yield return null; if (o == null) yield break; }
+
+            // 6. together at the end, all in the light, with their prints beside them
+            if (!one)
+            {
+                AudioManager.I.Sfx("reveal4"); Haptics.Hit(true);
+                for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.4f)
+                {
+                    foreach (var f in figs) Shade(f, Mathf.Lerp(f.painted.color.r, 1f, t));
+                    foreach (var f in figs) { f.words.alpha = Mathf.Max(f.words.alpha, t); f.root.localScale = Vector3.one * Mathf.Lerp(f.root.localScale.x, 1f, t); }
+                    headGroup.alpha = t;
+                    yield return null; if (o == null) yield break;
+                }
+                foreach (var f in figs) { Shade(f, 1f); f.words.alpha = 1f; f.root.localScale = Vector3.one; }
+                headGroup.alpha = 1f; pressed = false; hint.text = "";
+                for (float t = 0; t < 2.2f && !pressed; t += Time.unscaledDeltaTime) { hintGroup.alpha = 0.02f; yield return null; if (o == null) yield break; }
+            }
             AudioManager.I.Duck(1f, 0.6f);
             Object.Destroy(o.gameObject);
             if (done != null) done();
@@ -165,11 +213,13 @@ namespace Aetherweave
 
             // the handprint sits on the stone beside him, under his figure
             f.print = UI.Node("Handprint", o).gameObject.AddComponent<RawImage>();
-            f.print.texture = print; f.print.raycastTarget = false;
+            var own = Resources.Load<Texture2D>("Mural/print_" + c.id);
+            f.weight = Weight(c.id);
+            f.print.texture = own != null ? own : print; f.print.raycastTarget = false;
             var paint = Color.Lerp(ElementInfo.Color(c.element), Color.white, 0.15f); paint.a = 0f;
             f.print.color = paint;
             float px = one ? -430f : -Mathf.Min(width * 0.5f + 40f, n == 2 ? 300f : 235f);
-            UI.Place(f.print.rectTransform, new Vector2(f.x, 0), new Vector2(0.5f, 0.5f), new Vector2(px, foot + height * 0.72f), one ? new Vector2(230, 230) : new Vector2(150, 150));
+            UI.Place(f.print.rectTransform, new Vector2(f.x, 0), new Vector2(0.5f, 0.5f), new Vector2(px, foot + height * 0.72f), (one ? new Vector2(230, 230) : new Vector2(150, 150)) * Mathf.Lerp(1f, f.weight, 0.7f));
             f.print.rectTransform.localRotation = Quaternion.Euler(0, 0, 12f - 9f * (i % 3));
 
             f.root = UI.Node("Figure " + c.id, o);
@@ -199,6 +249,31 @@ namespace Aetherweave
             UI.Size(say, -1, one ? 200 : 84); say.resizeTextForBestFit = true; say.resizeTextMinSize = 20; say.resizeTextMaxSize = one ? 34 : 26;
             return f;
         }
+
+        /// <summary>How big and heavy a hero's print is: 1 is a grown wolf's.</summary>
+        static float Weight(string id)
+        {
+            switch (id)
+            {
+                case "pip": return 0.7f;
+                case "rowan": return 0.8f;
+                case "tezca_prince": return 0.9f;
+                case "cuica": return 0.9f;
+                case "renzo": return 1.25f;
+                case "bram": return 1.5f;
+            }
+            return 1f;
+        }
+
+        /// <summary>One hero's turn: he stands in the light, a little forward, with his words; the others wait in shadow.</summary>
+        static void Focus(Figure f, bool his, float k)
+        {
+            Shade(f, Mathf.Lerp(f.painted.color.r, his ? 1f : 0.42f, k));
+            f.root.localScale = Vector3.one * Mathf.Lerp(f.root.localScale.x, his ? 1.07f : 0.96f, k);
+            f.words.alpha = Mathf.Lerp(f.words.alpha, his ? 1f : 0f, k);
+        }
+
+        static void Shade(Figure f, float v) { f.painted.color = new Color(v, v, v, 1f); }
 
         /// <summary>This frame's share of a step that lasts so many seconds; a tap makes the rest run four times as fast.</summary>
         static float Step(float seconds) { return Time.unscaledDeltaTime * (hurry ? 4f : 1f) / seconds; }

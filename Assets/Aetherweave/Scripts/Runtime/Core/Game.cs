@@ -119,6 +119,9 @@ namespace Aetherweave
             if (Save.cleared.Contains("1-2") && !Save.cleared.Contains("1-3"))
                 foreach (var f in new[] { "Summon", "BuildTeam", "Login" })
                     if (Save.unlockSeen.Contains(f) && !Save.keptUnlocks.Contains(f)) { Save.keptUnlocks.Add(f); changed = true; }
+            // the farm moved from 1-3 to 1-5 and Ascension from 1-5 to 1-7 (owner, 28 Dec): the same
+            if (Save.cleared.Contains("1-3") && !Save.cleared.Contains("1-5") && Save.unlockSeen.Contains("Farm") && !Save.keptUnlocks.Contains("Farm")) { Save.keptUnlocks.Add("Farm"); changed = true; }
+            if (Save.cleared.Contains("1-5") && !Save.cleared.Contains("1-7") && Save.unlockSeen.Contains("Ascend") && !Save.keptUnlocks.Contains("Ascend")) { Save.keptUnlocks.Add("Ascend"); changed = true; }
             // shifts: saves from before the prince joined gain him (his card keeps its bond)
             if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();
