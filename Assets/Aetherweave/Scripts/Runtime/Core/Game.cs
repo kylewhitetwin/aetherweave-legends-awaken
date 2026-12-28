@@ -78,7 +78,7 @@ namespace Aetherweave
         public const int EconomyVersion = 1;
 
         /// <summary>The campaign version new saves start in (SaveData.campaign).</summary>
-        public const int CampaignVersion = 2;
+        public const int CampaignVersion = 3;   // 3: Chapter I has 11 missions, not 16
 
         /// <summary>The story restarts in the new campaign (owner, 25 Dec): old stage clears, stars and seen intros go, the features
         /// they had opened stay open, and a player who had got anywhere gets a thank-you mail. Heroes, gear and currency are kept.</summary>
@@ -94,6 +94,20 @@ namespace Aetherweave
             Save.stageStars.RemoveAll(p => p == null || campaignId(p.id));
             Save.campaign = CampaignVersion;
             if (played) MailSys.DeliverOnce(MailSys.CampaignRestart);
+        }
+
+        /// <summary>Chapter I lost five missions (Kyle, 28 Dec: 1-8, 1-10, 1-11, 1-12 and 1-14) and the ones after them moved up.
+        /// A save keeps its clears, stars and seen intros under the new numbers.</summary>
+        static void RenumberChapterOne()
+        {
+            var moved = new Dictionary<string, string> { { "1-9", "1-8" }, { "1-13", "1-9" }, { "1-15", "1-10" }, { "1-16", "1-11" } };
+            var gone = new HashSet<string> { "1-8", "1-10", "1-11", "1-12", "1-14" };
+            System.Func<string, string> now = id => { string to; return id != null && moved.TryGetValue(id, out to) ? to : id != null && gone.Contains(id) ? null : id; };
+            foreach (var l in new[] { Save.cleared, Save.seenIntros })
+                for (int i = l.Count - 1; i >= 0; i--) { var to = now(l[i]); if (to == null) l.RemoveAt(i); else l[i] = to; }
+            Save.stageStars.RemoveAll(p => p == null || now(p.id) == null);
+            foreach (var p in Save.stageStars) p.id = now(p.id);
+            Save.campaign = CampaignVersion;
         }
 
         /// <summary>Small fix-ups for saves made by earlier builds. Safe to run on every load.</summary>
@@ -118,7 +132,8 @@ namespace Aetherweave
                 changed = true;
             }
             // the new two-act campaign (owner, 25 Dec): progress in the old campaign restarts at 1-1, once
-            if (Save.campaign < CampaignVersion) { RestartCampaign(); changed = true; }
+            if (Save.campaign < 2) { RestartCampaign(); changed = true; }
+            else if (Save.campaign < 3) { RenumberChapterOne(); changed = true; }
             // weapons now climb to +10 at half the step: double old ranks once, so every weapon keeps its power
             if (Save.weaponScale < 1)
             {

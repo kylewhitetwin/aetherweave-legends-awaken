@@ -195,7 +195,13 @@ stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
       ]), None)
 
 stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
-      ("Among the Herb Plots", "chinampas", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]), None)
+      ("Among the Herb Plots", "chinampas", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]),
+      ("Among the Herb Plots", "chinampas", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, Mazātl gathers the marigolds that are left and lays them in the Weaver's basket.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "That's the marigold. Now the feverleaf. It likes the shade.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Can I carry it? I won't drop it.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "You'll drop it.", "choices": [], "enter": "fade", "at": "right"}),
+      ]))
 
 stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
       ("Lanu's Patch", "chinampas", [
@@ -228,10 +234,7 @@ stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
           ("S", "elden", "happy", "Splendid. I'll prepare a lesson on bravery. Short, I think. They'll have just seen some."),
       ]), None)
 
-stage("1-8", "The Schoolyard", 5, 0.85, [[T, M], [C, T, M]],
-      ("The Schoolyard", "steps", [("N", "The schoolyard, noon. The beasts don't want to leave either.")]), None)
-
-stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
+stage("1-8", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
       ("Cuica's Dance", "steps", [
           ("N", "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them."),
           ("N", "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing."),
@@ -246,34 +249,7 @@ stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
-stage("1-10", "The Dawn Flour Porters", 6, 0.9, [[M, B, M], [C, B]],
-      ("The Dawn Flour Porters", "dawn", [
-          ("N", "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him."),
-          ("S", "renzo", "serious", "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there."),
-          ("N", "He presses warm tamales into everyone's hands."),
-          ("S", "renzo", None, "The stallholders say it's the masked one. The weasel. They always say it's the masked one."),
-      ]), None)
-
-stage("1-11", "The Road In", 7, 0.9, [[B, C], [B, M, C]],
-      ("The Road In", "dawn", [("N", "The road in, dawn. Flour on the stones.")]), None)
-
-stage("1-12", "Breno's Mask", 7, 0.9, [[B, T], [T, B, C]],
-      ("Breno's Mask", "dawn", [
-          ("N", "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple."),
-          ("S", "breno", None, "Before you say anything: no."),
-          ("S", "hector", "serious", "You're the one with the mask."),
-          ("S", "breno", "embarrassed", "I was born with the mask. Nobody ever believes that."),
-          ("N", "He points the apple at the trail."),
-          ("S", "breno", None, "Those prints have four toes. I have five. Your thief has fur, fangs and no manners."),
-          ("N", "Something snarls in the ditch."),
-          ("S", "breno", "happy", "See? For once, it wasn't me."),
-      ]),
-      ("Breno's Mask", "market", [
-          ("N", "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket."),
-          ("S", "renzo", "happy", "Well. He earned that one."),
-      ]))
-
-stage("1-13", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
+stage("1-9", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
       ("Ore for the Forge", "market", [
           ("N", "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead."),
           ("S", "garrick", "serious", "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate."),
@@ -283,10 +259,7 @@ stage("1-13", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
           ("S", "garrick", "serious", "Iron. I couldn't make that if I tried. That came off a ship."),
       ]), None)
 
-stage("1-14", "The Rough Quarter", 8, 0.9, [[B, G], [T, B, G]],
-      ("The Rough Quarter", "market_eve", [("N", "The rough quarter, afternoon. Narrow lanes, too many shadows.")]), None)
-
-stage("1-15", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
+stage("1-10", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
       ("Mapach's Orders", "dusk", [
           ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters."),
           ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
@@ -297,7 +270,7 @@ stage("1-15", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
       ]),
       ("Mapach's Orders", "dusk", [("N", "The porters head back to the forge. Garrick hums the whole way.")]))
 
-stage("1-16", "The Runner", 9, 0.95, [],
+stage("1-11", "The Runner", 9, 0.95, [],
       ("The Runner", "palace", [
           ("N", "Evening. The council is sitting late, and Tezca and the Weaver are waiting beyond the pillars, reporting the day to Ollin, who is mostly relieved they're home."),
           ("N", "Feet slap on stone. A small mouse in a runner's sash comes flying up the corridor and nearly crashes into them."),

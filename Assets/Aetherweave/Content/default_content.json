@@ -3377,9 +3377,9 @@
    "level": 3,
    "boss": false,
    "intro": "stage_1-5",
-   "outro": "",
+   "outro": "stage_1-5_after",
    "power": 1.6,
-   "attack": 1.1,
+   "attack": 0.95,
    "waves": [
     {
      "enemies": [
@@ -3465,42 +3465,11 @@
   },
   {
    "id": "1-8",
-   "name": "The Schoolyard",
-   "chapter": 0,
-   "level": 3,
-   "boss": false,
-   "intro": "stage_1-8",
-   "outro": "",
-   "power": 1.5,
-   "attack": 1.123,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
-      "cinderbat",
-      "thornboar",
-      "mossling"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-9",
    "name": "Cuica's Dance",
    "chapter": 0,
    "level": 4,
    "boss": false,
-   "intro": "stage_1-9",
+   "intro": "stage_1-8",
    "outro": "",
    "power": 1.11,
    "attack": 0.939,
@@ -3527,105 +3496,12 @@
    ]
   },
   {
-   "id": "1-10",
-   "name": "The Dawn Flour Porters",
-   "chapter": 0,
-   "level": 4,
-   "boss": false,
-   "intro": "stage_1-10",
-   "outro": "",
-   "power": 1.17,
-   "attack": 1.342,
-   "waves": [
-    {
-     "enemies": [
-      "mossling",
-      "reefjaw",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
-      "cinderbat",
-      "reefjaw"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-11",
-   "name": "The Road In",
-   "chapter": 0,
-   "level": 4,
-   "boss": false,
-   "intro": "stage_1-11",
-   "outro": "",
-   "power": 1.22,
-   "attack": 1.106,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "mossling",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-12",
-   "name": "Breno's Mask",
-   "chapter": 0,
-   "level": 4,
-   "boss": false,
-   "intro": "stage_1-12",
-   "outro": "stage_1-12_after",
-   "power": 1.08,
-   "attack": 1.09,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "thornboar"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "reefjaw",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-13",
+   "id": "1-9",
    "name": "Ore for the Forge",
    "chapter": 0,
    "level": 5,
    "boss": false,
-   "intro": "stage_1-13",
+   "intro": "stage_1-9",
    "outro": "",
    "power": 1.0,
    "attack": 1.123,
@@ -3651,44 +3527,13 @@
    ]
   },
   {
-   "id": "1-14",
-   "name": "The Rough Quarter",
-   "chapter": 0,
-   "level": 5,
-   "boss": false,
-   "intro": "stage_1-14",
-   "outro": "",
-   "power": 1.0,
-   "attack": 0.939,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "gloommoth"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "reefjaw",
-      "gloommoth"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-15",
+   "id": "1-10",
    "name": "Mapach's Orders",
    "chapter": 0,
    "level": 5,
    "boss": false,
-   "intro": "stage_1-15",
-   "outro": "stage_1-15_after",
+   "intro": "stage_1-10",
+   "outro": "stage_1-10_after",
    "power": 0.89,
    "attack": 0.847,
    "waves": [
@@ -3714,12 +3559,12 @@
    ]
   },
   {
-   "id": "1-16",
+   "id": "1-11",
    "name": "The Runner",
    "chapter": 0,
    "level": 5,
    "boss": false,
-   "intro": "stage_1-16",
+   "intro": "stage_1-11",
    "outro": "",
    "power": 0.95,
    "waves": []
@@ -20364,6 +20209,47 @@
    ]
   },
   {
+   "id": "stage_1-5_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Among the Herb Plots",
+   "background": "chinampas",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Mazātl gathers the marigolds that are left and lays them in the Weaver's basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That's the marigold. Now the feverleaf. It likes the shade.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Can I carry it? I won't drop it.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "You'll drop it.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
    "id": "stage_1-6",
    "owner": "",
    "episode": -1,
@@ -20545,21 +20431,6 @@
    "id": "stage_1-8",
    "owner": "",
    "episode": -1,
-   "title": "The Schoolyard",
-   "background": "steps",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The schoolyard, noon. The beasts don't want to leave either.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-9",
-   "owner": "",
-   "episode": -1,
    "title": "Cuica's Dance",
    "background": "steps",
    "lines": [
@@ -20643,146 +20514,7 @@
    ]
   },
   {
-   "id": "stage_1-10",
-   "owner": "",
-   "episode": -1,
-   "title": "The Dawn Flour Porters",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He presses warm tamales into everyone's hands.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "The stallholders say it's the masked one. The weasel. They always say it's the masked one.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-11",
-   "owner": "",
-   "episode": -1,
-   "title": "The Road In",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The road in, dawn. Flour on the stones.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-12",
-   "owner": "",
-   "episode": -1,
-   "title": "Breno's Mask",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "Before you say anything: no.",
-     "choices": [],
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "You're the one with the mask.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "I was born with the mask. Nobody ever believes that.",
-     "choices": [],
-     "emotion": "embarrassed"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He points the apple at the trail.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "Those prints have four toes. I have five. Your thief has fur, fangs and no manners.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Something snarls in the ditch.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "See? For once, it wasn't me.",
-     "choices": [],
-     "emotion": "happy"
-    }
-   ]
-  },
-  {
-   "id": "stage_1-12_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Breno's Mask",
-   "background": "market",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "Well. He earned that one.",
-     "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
-    }
-   ]
-  },
-  {
-   "id": "stage_1-13",
+   "id": "stage_1-9",
    "owner": "",
    "episode": -1,
    "title": "Ore for the Forge",
@@ -20835,22 +20567,7 @@
    ]
   },
   {
-   "id": "stage_1-14",
-   "owner": "",
-   "episode": -1,
-   "title": "The Rough Quarter",
-   "background": "market_eve",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The rough quarter, afternoon. Narrow lanes, too many shadows.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-15",
+   "id": "stage_1-10",
    "owner": "",
    "episode": -1,
    "title": "Mapach's Orders",
@@ -20902,7 +20619,7 @@
    ]
   },
   {
-   "id": "stage_1-15_after",
+   "id": "stage_1-10_after",
    "owner": "",
    "episode": -1,
    "title": "Mapach's Orders",
@@ -20917,7 +20634,7 @@
    ]
   },
   {
-   "id": "stage_1-16",
+   "id": "stage_1-11",
    "owner": "",
    "episode": -1,
    "title": "The Runner",

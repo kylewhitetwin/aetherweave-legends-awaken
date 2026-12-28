@@ -17,7 +17,7 @@ namespace Aetherweave
         /// <summary>Each line: place, hour, air, then the fights.</summary>
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
-            "Courtyard Day Clear 1-7 1-8 1-9 6-17",
+            "Courtyard Day Clear 1-7 1-8 6-17",
             "Courtyard Night Clear 3-7 5-16",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
@@ -79,9 +79,8 @@ namespace Aetherweave
 
             // the cities: a market street along a canal. After the air, "+" and what else shows (StageDress)
             "City Day Clear+Upset 1-1",
-            "City Day Clear 1-13",
-            "City Dawn Clear 1-10 1-11 1-12",
-            "City Dusk Clear 1-14 1-15",
+            "City Day Clear 1-9",
+            "City Dusk Clear 1-10",
             "City Night Clear+Drums 3-9",                 // Tetzcatlan, drums beating
             "City Day Clear+Harbour+Held 6-16",           // Chalchapan, the steel soldiers falling back
             "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
