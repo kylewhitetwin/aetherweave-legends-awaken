@@ -40,6 +40,28 @@ def xico(c):   # an ocelot's paw, with an old cut across the pad
     cat(c); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.move_to(214, 404); c.curve_to(222, 372, 262, 352, 268, 300); c.stroke(); c.set_operator(cairo.OPERATOR_OVER)
 
 
+def breno(c):   # a weasel's paw: a small pad, five toes in a fan, short sharp claws
+    blob(c, 256, 352, 66, 52); blob(c, 214, 372, 30, 30); blob(c, 298, 372, 30, 30)
+    for x, y, a, l in ((186, 330, -52, 34), (214, 288, -24, 42), (256, 272, 0, 46), (298, 288, 24, 42), (326, 330, 52, 34)): finger(c, x, y, a, l, 19, 17, 32)
+
+
+def tavi(c):   # a mouse's paw: tiny, four thin toes and a dot of a thumb
+    blob(c, 256, 348, 50, 44)
+    for x, y, a, l in ((212, 312, -36, 74), (240, 294, -11, 92), (274, 294, 11, 92), (302, 312, 36, 74)): finger(c, x, y, a, l, 11, 13, 14)
+    blob(c, 196, 362, 15, 15)
+
+
+def nilo(c):   # a gecko's hand: five toes with wide round tips
+    blob(c, 256, 340, 50, 46)
+    for x, y, a, l in ((214, 332, -76, 92), (222, 306, -38, 118), (256, 296, 0, 126), (290, 306, 38, 118), (298, 332, 76, 92)):
+        finger(c, x, y, a, l, 13, 11); r = math.radians(a); blob(c, x + math.sin(r) * (l + 6), y - math.cos(r) * (l + 6), 30, 24, a)
+
+
+def elden(c):   # an owl's foot: two long toes forward, two back, great hooked talons
+    blob(c, 256, 262, 46, 44)
+    for x, y, a, l in ((236, 238, -24, 120), (276, 238, 24, 120), (232, 286, -140, 104), (280, 286, 140, 104)): finger(c, x, y, a, l, 27, 21, 58)
+
+
 def paint(hero, out):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, N, N); c = cairo.Context(s); c.set_source_rgba(1, 1, 1, 1); globals()[hero](c)
     a = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(N, N, 4)[:, :, 3].astype(np.float32) / 255

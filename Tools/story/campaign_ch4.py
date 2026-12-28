@@ -404,7 +404,15 @@ stage("4-15", "Second Homecoming", 31, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "", "text": "Then he already knows your face.", "choices": [], "name": "Balam", "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "", "text": "And Elden has been asking for you. He has found something in the palace archive, about the shard that went south.", "choices": [], "name": "Itzel"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Rest first. Both of you. Envoy. ...Captain.", "choices": [], "name": "Balam", "emotion": "happy"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "palace_court", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Later, on the palace terrace, Xico and Bram arm-wrestle across a stone bench while Ollin hovers with a cloth. Neither of them wins. Both of them say they did.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "On the terrace wall, a weasel with a dark mask is eating a guava. A cloth bundle lands in Tlachi's lap.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Your lunch. Well, a lunch. I'm even now.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "That was three weeks ago.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Interest takes time. Listen. I know every rooftop in this city. Somebody with nails in his boots has been up there too, counting your guards.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody is smiling now.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Can you find him?", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "If I'm on your side? Probably.", "choices": []}),
       ]))
 
 def main():

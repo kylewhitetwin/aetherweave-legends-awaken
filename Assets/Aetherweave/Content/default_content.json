@@ -4540,7 +4540,13 @@
    "outro": "",
    "power": 1.0,
    "place": "home",
-   "waves": []
+   "waves": [],
+   "joins": [
+    "breno"
+   ],
+   "joinLines": [
+    "Everybody checks their pockets when I walk in. You didn't. I noticed."
+   ]
   },
   {
    "id": "5-1",
@@ -27051,9 +27057,67 @@
      "emotion": "happy"
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace_court",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Later, on the palace terrace, Xico and Bram arm-wrestle across a stone bench while Ollin hovers with a cloth. Neither of them wins. Both of them say they did.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the terrace wall, a weasel with a dark mask is eating a guava. A cloth bundle lands in Tlachi's lap.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Your lunch. Well, a lunch. I'm even now.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "That was three weeks ago.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Interest takes time. Listen. I know every rooftop in this city. Somebody with nails in his boots has been up there too, counting your guards.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody is smiling now.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Can you find him?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "If I'm on your side? Probably.",
      "choices": []
     }
    ]
