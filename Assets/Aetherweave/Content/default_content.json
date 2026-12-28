@@ -22312,6 +22312,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "thane",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "She can have my helmet.",

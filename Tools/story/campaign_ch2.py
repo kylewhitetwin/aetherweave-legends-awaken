@@ -266,6 +266,7 @@ stage("2-9", "The White Warrior", 14, 1.0, [], "",
           ("S", "Tochi", "happy", "I can do that. Can I come?"),
           ("N", "Every voice within earshot, at once: No."),
           ("N", "Tochin, half asleep:"),
+          ("X", "thane"),
           ("S", "pip", None, "She can have my helmet."),
       ]))
 
