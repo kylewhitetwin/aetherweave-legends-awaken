@@ -6175,8 +6175,8 @@ namespace Aetherweave
                 case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-6";
                 case "noct/room": case "noct/noct_final1": case "noct/noct_final2": return "8-6";
                 case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-6";
-                // owner, 26 Dec: Thane crossed on the company's ships, first met at 2-6
-                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-6";
+                // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
+                case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
                 // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
                 case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";

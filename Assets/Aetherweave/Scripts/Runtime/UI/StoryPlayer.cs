@@ -864,6 +864,7 @@ namespace Aetherweave
         {
             { "atlaco", "coralgate_lord" },
             { "farmer", "farmer_deer" },   // the hurt farmer of 1-2 and 1-4: the chinampa farmer from the townsfolk
+            { "village_woman", "adult_coati_woman" },   // the mother at the burning granary (2-7)
         };
 
         /// <summary>The stage key of a line's character: hero id, "enemy:" id, or "npc:" name (named people with art in Resources/Story/Cast).</summary>

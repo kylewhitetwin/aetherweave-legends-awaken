@@ -3795,7 +3795,7 @@
    "level": 8,
    "boss": false,
    "intro": "stage_2-7",
-   "outro": "",
+   "outro": "stage_2-7_after",
    "place": "",
    "power": 0.41,
    "attack": 0.65,
@@ -3817,8 +3817,14 @@
    ],
    "loans": [
     "hector",
-    "reyn",
-    "hildergrant"
+    "hildergrant",
+    "thane"
+   ],
+   "joins": [
+    "thane"
+   ],
+   "joinLines": [
+    "I held the line once with nobody beside me. It's better like this."
    ]
   },
   {
@@ -21364,7 +21370,107 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "No one is working these fields. Farmhouse doors hang open, and beasts have moved in.",
+     "text": "Maize fields east of the forest. No one is working them. Farmhouse doors hang open.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "No cooking fires. They've been gone two days, maybe three.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin has stopped at a bean patch, its poles knocked flat. He starts standing them back up, one by one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We grew these in my village. My father said beans are stubborn. They grow anywhere.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Then the raiders burned it. All of it. I walked for two days, and Lord Tlachi found me in a ditch.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I remember.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl kneels down beside Tochin and holds the next pole steady.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "They burned our glade too. It was the dry season. They came at night, with torches.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Did it grow back?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Not yet. I planted a tree there last year.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Then we should fix these. For when the farmers come home.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi sets the last pole straight.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Beside me today, Tochin. Not behind.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The maize shakes. Boars come crashing out of the rows, running straight at the crew, not away from them.",
      "choices": []
     }
    ]
@@ -21610,8 +21716,186 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Fire runs along the granary roof. While the village passes water hand to hand, the raiders' beasts come back for what's left.",
+     "text": "The village granary is on fire. Villagers pass jars of water from hand to hand, but it isn't enough.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My children are in there! All three of them!",
+     "choices": [],
+     "name": "Village Woman",
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Above the doorway, the main roof beam cracks. If it falls, nobody gets out.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Village Woman"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A huge old badger strides out of the smoke with a wooden shield as tall as Tochin. The villagers back away. Some of the raiders in steel are badgers too.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Stop there! Are you with them?",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "No. Move. That beam's coming down.",
+     "choices": [],
+     "name": "Old Badger",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the flames, and his paws start to shake. He goes in anyway. He gets his shield under the cracked beam and holds the whole roof up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I've got the roof. Somebody get the children.",
+     "choices": [],
+     "name": "Old Badger",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I'm fastest.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn runs in under the badger's arm. Behind the crew, the raiders' beasts come back for the last of the maize.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Keep them away from that door!",
+     "choices": [],
+     "emotion": "yelling"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-7_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Village Burns",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The beasts are gone. Reyn comes out of the smoke with a child under each arm and a third on his back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "One, two, three. That's everyone. You can let go!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The badger steps back. The roof comes down with a roar, and nobody is under it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Show me your paws. Are you burned?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "No. They're only shaking. I'm afraid of fire.",
+     "choices": [],
+     "name": "Old Badger",
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Then why did you go in?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "The children were more afraid.",
+     "choices": [],
+     "name": "Old Badger"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who are you?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Thane. The soldiers in steel burned my forest, across the sea. I've followed them ever since. I always get there too late.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You weren't too late today.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },

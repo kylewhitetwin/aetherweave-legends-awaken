@@ -260,6 +260,7 @@ namespace Aetherweave
                 case "tezca_prince": return 0.9f;
                 case "cuica": return 0.9f;
                 case "renzo": return 1.25f;
+                case "thane": return 1.35f;
                 case "bram": return 1.5f;
             }
             return 1f;
