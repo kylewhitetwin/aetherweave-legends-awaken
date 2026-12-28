@@ -68,16 +68,17 @@ stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
       ]))
 
 stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
-      ("The Far Shore", "dawn", [
+      ("The Far Shore", "fishers_dock", [
           ("N", "A long canoe rocks below the stairs. A coatimundi with a pole across his shoulders is sniffing the wind."),
           ("S", "pizo", None, "Wind's from the south. Fish are low. Good day to cross, bad day to fish. I'll take you."),
           ("S", "hector", "serious", "The palace sent for a boatman."),
           ("S", "pizo", "happy", "Palace boatmen go round the reeds. I go through them. You want to be there by noon or by supper?"),
+          ("BG", "reeds"),
           ("N", "Halfway across, the canoe sits low. Lower than it should."),
           ("S", "pizo", "serious", "Five of you, a pile of packs... and something that smells like honey and amaranth cakes."),
           ("N", "He flips back a fishing net. A small rabbit in a pot-lid helmet blinks up at them."),
           ("S", "pip", "embarrassed", "...I can explain."),
-          ("S", "hector", "angry", "Tochin."),
+          ("S", "hector", "angry", "Tochin. The Great Chief told you to stay home."),
           ("S", "pip", "happy", "You need a shield-bearer! Every eagle warrior has a shield-bearer. I can polish things. I can carry things. I'm very good at carrying things."),
           ("S", "hector", "serious", "Tochin, you're twelve."),
           ("S", "pip", "happy", "Not for long!"),
@@ -89,7 +90,7 @@ stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
           ("N", "He salutes with the wrong hand. The far shore rises out of the mist: mud flats, reeds, and something big moving in them."),
           ("S", "pizo", "surprised", "Ah. That's why the fish are low."),
       ]),
-      ("The Far Shore", "dawn", [
+      ("The Far Shore", "reeds", [
           ("N", "Afterwards, the last crab scuttles off. Pizo pushes the canoe back out."),
           ("S", "pizo", None, "The road starts past the old stone marker. Follow it east and don't eat the red berries."),
           ("S", "rowan", "surprised", "The red berries are fine!"),

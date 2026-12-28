@@ -21003,7 +21003,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Far Shore",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
@@ -21036,6 +21036,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "reeds",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Halfway across, the canoe sits low. Lower than it should.",
@@ -21046,7 +21053,9 @@
      "speaker": "pizo",
      "text": "Five of you, a pile of packs... and something that smells like honey and amaranth cakes.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Narrate",
@@ -21066,9 +21075,11 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Tochin.",
+     "text": "Tochin. The Great Chief told you to stay home.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -21147,7 +21158,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Far Shore",
-   "background": "dawn",
+   "background": "reeds",
    "lines": [
     {
      "kind": "Narrate",
