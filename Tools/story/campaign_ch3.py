@@ -137,7 +137,19 @@ stage("3-4", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
       ]))
 
 stage("3-5", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
-      card("The Temple Guards", "night", "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door."))
+      ("The Temple Guards", "temple_court", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The passage ends behind a stone carving. The crew step out into the temple court. It's midnight. Across the court is the doorway to the sanctuary, and a golden light shines out of it, the same light that glowed at Cacamatl's wrist.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "That's the sanctuary. The lord is in there with the warrior and the stone.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The light flares. From inside comes a low, tired groan.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "That's him. He's hurting him right now.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Guards stand in front of the doorway. Some wear Tetzcatlan's green. The others wear steel.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Why are steel soldiers guarding a temple?", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "They don't care about the temple. They're guarding the stone. They gave it to him.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "I know the two in green. They save me honey cakes on feast days.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we won't hurt them more than we have to. We only need to get through that doorway.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Stage", "speaker": "rowan", "text": "", "exit": "fade", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Stay together. Go!", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
+      ]))
 
 stage("3-6", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
       ("Boss: Bartholomew", "night", [

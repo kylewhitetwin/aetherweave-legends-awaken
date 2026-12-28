@@ -23493,13 +23493,93 @@
    "owner": "",
    "episode": -1,
    "title": "The Temple Guards",
-   "background": "night",
+   "background": "temple_court",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door.",
+     "text": "The passage ends behind a stone carving. The crew step out into the temple court. It's midnight. Across the court is the doorway to the sanctuary, and a golden light shines out of it, the same light that glowed at Cacamatl's wrist.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's the sanctuary. The lord is in there with the warrior and the stone.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The light flares. From inside comes a low, tired groan.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That's him. He's hurting him right now.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Guards stand in front of the doorway. Some wear Tetzcatlan's green. The others wear steel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Why are steel soldiers guarding a temple?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "They don't care about the temple. They're guarding the stone. They gave it to him.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I know the two in green. They save me honey cakes on feast days.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we won't hurt them more than we have to. We only need to get through that doorway.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Stay together. Go!",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "right"
     }
    ]
   },
