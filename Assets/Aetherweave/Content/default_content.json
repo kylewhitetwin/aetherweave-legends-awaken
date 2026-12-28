@@ -24211,7 +24211,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Father. The raiders came back to the village while we were there. We drove them off. They were Cacamatl's coyotes, with soldiers in iron from across the sea.",
+     "text": "Father. The raiders attacked Cuauhtla while we were there. They work for Lord Cacamatl. So do soldiers in steel, from across the sea. We caught their captain, and Chief Yaretzi has him.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -24261,7 +24261,21 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Yaotl. Grain and seed to Cuauhtla before the next moon. And fifty warriors to build her walls. Stone, not reeds.",
+     "text": "Yaotl. Grain and seed to Cuauhtla before the next moon. And build her walls. Stone, not reeds.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Somebody's already started. A badger named Thane. He held up a burning roof so three children could get out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then send him fifty pairs of hands.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -24307,7 +24321,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "From Lord Cacamatl's wrist. He used it to chain a warrior. The Weaver broke the chain, and the warrior... faded.",
+     "text": "From Lord Cacamatl's wrist. The soldiers in steel gave it to him. He used it to chain a warrior and make him obey. The Weaver broke the chain, and the warrior... faded.",
      "choices": [],
      "emotion": "serious"
     },
@@ -24327,7 +24341,15 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "This is a shard of the Sunwheel, one of eight. Whoever holds one can call a soul through from beyond the world, and if they are cruel enough, hold it there on a chain.",
+     "text": "This is a shard of the Sunwheel. There are eight.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Whoever holds one can call a hero here from another world. And if they're cruel enough, they can keep him on a chain.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -24378,11 +24400,18 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is. I copied the proclamation that would have made him a hostage. For the record, I didn't agree with it.",
+     "text": "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I copied the proclamation that would have made him a hostage, to be traded for your eastern villages. For the record, I didn't agree with it.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
