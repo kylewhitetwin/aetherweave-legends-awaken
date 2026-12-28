@@ -154,7 +154,7 @@ stage("10-10", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
 
 stage("10-11", "Boss: Durgan", 83, 1.6, [[DB]], "",
       ("Boss: Durgan", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The summit. The temple of the wind is round, open to the sky, and the wind tears at everything. Lord Aldent stands at its door in black and silver, watching the plain below. Neli is at his shoulder. At his belt, on a silver chain, hangs Ehecatepec's shard, and a thread of light runs from it to the great boar standing between them and the crew. Durgan's sword is in his hands. His eyes are empty.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The summit. The temple of the wind is round, open to the sky, and the wind tears at everything. Lord Aldent stands at its door in black and red, watching the plain below. Neli is at his shoulder. At his belt, on a silver chain, hangs Ehecatepec's shard, and a thread of light runs from it to the great boar standing between them and the crew. Durgan's sword is in his hands. His eyes are empty.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "Boar.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Something moves in Durgan's face. His jaw works, as if every word costs him a tooth.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "Croc... odile. Run.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),

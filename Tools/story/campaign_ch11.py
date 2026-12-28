@@ -541,7 +541,7 @@ stage("11-28", "Boss: Aldent, one on one", 100, 2.1, [[AF]],
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My father said a chief keeps his people safe. I'm keeping them safe from you.", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
       ]),
       ("Aldent", "sanctum", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards: the jade sword goes in under the black and silver. Aldent looks down at it, surprised, as if it were the first thing in his whole life he hadn't expected.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards: the jade sword goes in under the black and red. Aldent looks down at it, surprised, as if it were the first thing in his whole life he hadn't expected.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "...Early.", "choices": [], "name": "Aldent", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Picture", "label": "cg_20_wheel_breaks"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He falls. And the Sunstone, burning with every shard at once and no hand to hold it, cracks. The crack runs round its rim with a sound like the sky tearing. Half of the Sunstone vanishes into light, the way the Weaver went. The other half crashes to the floor, and most of the shards fly out of it like sparks, out of the windows, over the city, over the lake, far away in every direction. A few fall ringing to the floor. Tezca is thrown against the wall, and the world goes dark.", "choices": []}),

@@ -91,7 +91,7 @@ stage("8-2", "The Roadless Country", 60, 1.25, [[DH, G], [DH, DH, G]], "road",
 stage("8-3", "Wayra's Camp", 61, 1.0, [], "",
       ("Wayra's Camp", "camp", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Soldiers in red-and-white tunics stop the crew at spear-point. Thousands of tents, thousands of fires. They're marched to the biggest tent of all.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Inside, a young puma in a general's cap stands over a map. Beside him is a huge armoured mastiff with a scarred muzzle. And at the back sits a great bull in black and silver, his horns capped with steel, pulling on his gloves. There's a slim grey mockingbird at his shoulder.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Inside, a young puma in a general's cap stands over a map. Beside him is a huge armoured mastiff with a scarred muzzle. And at the back sits a great bull in black and red, his horns tipped with gold, pulling on his gloves. There's a slim grey mockingbird at his shoulder.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca stops dead.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Prince Tezca. My lord said we would meet you somewhere unexpected. This is Lord Aldent, of the Sable Crown.", "choices": [], "name": "Neli", "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A small boy is bringing the bull a cup. His paws are shaking. One drop falls on the black glove.", "choices": []}),
@@ -256,19 +256,21 @@ stage("8-6", "The Rope Bridges", 63, 1.25, [[C, C], [C, SD]], "",
       ]))
 
 stage("8-7", "Rumi's Capital", 64, 1.3, [[IW, IW], [IW, IW, IW]], "",
-      ("Rumi's Capital", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The road climbs over a pass, and there it is: a city of fitted stone on a mountaintop, so high the clouds drift through its streets. Gold on the temple walls. A great sun disc over the palace gate.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "It's the mural. It's exactly the mural.", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "At the palace gate, warriors in red-and-white checked tunics level spears and slings.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "kusi", "text": "Runner of the road! Message for the king, and visitors from the north. Friends!", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "A voice from the gate tower above, proud and cold.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Friends of my brother, you mean. Spies with a runner for a guide. Take them.", "choices": [], "name": "Rumi", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "kusi", "text": "Your Majesty, no, I swear on my cord...", "choices": [], "emotion": "surprised"}),
+      ("Rumi's Capital", "steps", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The road climbs over one last pass, and there it is: a city of fitted stone on a mountaintop, so high that clouds drift through its streets. There's gold on the temple walls, and a great sun over the palace gate.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "jasper", "text": "I take it back. There are rooftops.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "At the gate, warriors in red-and-white tunics level their spears.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "kusi", "text": "Runner of the road! I have visitors from the north, with a warning for the king. Friends!", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "A voice comes from the tower above the gate, proud and cold.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Friends of my brother, you mean. They were seen coming out of his tent.", "choices": [], "name": "Rumi", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "We were prisoners in his tent!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Take them!", "choices": [], "name": "Rumi"}),
       ]),
-      ("Rumi's Capital", "sky", [
+      ("Rumi's Capital", "steps", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The guards fall back through the gate, up the palace terraces, past fountains fed by melted snow.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "We didn't come here to fight his guards.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we'll have to get close enough to talk to him.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I know. But we have to get close enough for him to hear us.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "kusi", "text": "He used to listen. He used to come down to the road and ask us how our feet were.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerleft"}),
       ]))
 
 stage("8-8", "Boss: Caelum (freed)", 65, 1.35, [[CA]], "",
