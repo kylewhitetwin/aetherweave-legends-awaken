@@ -76,8 +76,8 @@ namespace Aetherweave
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing
             { "5-11", new Vector2(-64f, 100f) },     // Chapter V's homecoming: the archive, then the council
             { "6-1",  new Vector2(-46f, 66f) },      // the council sends the envoy to Chalchapan
-            { "7-16", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
-            { "7-17", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
+            { "7-9", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
+            { "7-10", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
             { "9-16", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
             { "10-1", new Vector2(-14f, 66f) },      // Kanek's confession at the palace steps, then the council

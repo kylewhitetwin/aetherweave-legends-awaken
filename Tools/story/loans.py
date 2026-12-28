@@ -48,7 +48,7 @@ _set(6, 4, 6, "xico", "bram", "pizo")             # Kanek keeps the boat
 _set(6, 7, 8, "marrek", "xico", "pizo")
 _set(6, 9, 9, "xico", "bram", "marrek")
 _set(7, 2, 2, "xico", "pizo", "marrek")            # Bram goes home; Kanek waits with the boat after this
-_set(7, 3, 15, "xico", "pizo", "tzayul")
+_set(7, 3, 8, "xico", "pizo", "tzayul")
 _set(8, 2, 2, "hector", "reyn", "marrek")
 _set(8, 3, 7, "hector", "reyn")
 _set(8, 9, 18, "hector", "reyn", "kusi")

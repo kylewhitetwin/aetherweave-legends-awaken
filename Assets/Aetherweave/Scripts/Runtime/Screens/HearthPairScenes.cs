@@ -160,7 +160,7 @@ namespace Aetherweave
             kusiTavi.banterAfter[4] = 3;   // the owls: only after "Somebody at the other end"
             var kanekHildergrant = new PairSet
             {
-                a = "marrek", b = "hildergrant", need = "7-16",   // Kanek first reaches Tonatitlan at 7-16; the third speaks of his charts (10-1)
+                a = "marrek", b = "hildergrant", need = "7-9",   // Kanek first reaches Tonatitlan at 7-9; the third speaks of his charts (10-1)
                 scenes = new[]
                 {
                     new PairScene { title = "Three of a kind", place = "The Tavern", night = true, lines = Sc("marrek",
@@ -310,7 +310,7 @@ namespace Aetherweave
                         "~Nobody seems to have asked Tlachi this before.",
                         "@hector|E:...A fig. If there is one.",
                         "~He's back well after the second conch, with mud to his knees and nine figs. That evening Tlachi's father paints the day's names in the gate book. He gets as far as \"Tezca. To say thank you.\" He looks at it for some time, and then he takes a fig.") },
-                    new PairScene { title = "The fifth one", place = "Gatehouse Lookout", need = "7-16", night = true, lines = Sc("tezca",
+                    new PairScene { title = "The fifth one", place = "Gatehouse Lookout", need = "7-9", night = true, lines = Sc("tezca",
                         "~Night on the gatehouse. Tlachi has the watch. There are little scratches on the parapet beside him, in neat rows. There are a lot of rows.",
                         "~Tezca comes up the stairs two at a time, with something behind his back.",
                         "H:I brought you a shell! It's got the whole sea in it. You put it on your ear. Xico says it's just your own blood going round, but he's wrong.",

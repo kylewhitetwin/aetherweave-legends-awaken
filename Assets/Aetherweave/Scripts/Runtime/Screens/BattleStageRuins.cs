@@ -409,7 +409,7 @@ namespace Aetherweave
 
         void Glow(Transform root)
         {
-            // only when it gets dark and the air is clear (7-7): jade light in the carved bands, breathing slowly
+            // only when it gets dark and the air is clear (7-4): jade light in the carved bands, breathing slowly
             if (look.mood != StageMood.Clear || (look.hour != StageHour.Dusk && look.hour != StageHour.Night)) return;
             var t = CityTex.Load("fret_trim"); var b = new StageMesh.Builder();
             for (int i = 0; i < bands.Count; i++)

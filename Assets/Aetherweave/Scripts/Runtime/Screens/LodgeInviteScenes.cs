@@ -228,7 +228,7 @@ namespace Aetherweave
                     "S:Ollin tells the best ones. Especially the ones about Mother. He got them from his.",
                     "D:Father doesn't. I don't think he can.",
                     "H:Next story hour, you sit at the back with me. We'll heckle.") },
-                // owner-approved 26 Dec: in place of your room (bond 5), after 7-17
+                // owner-approved 26 Dec: in place of your room (bond 5), after 7-10
                 { "tezca_shrine", Sc("tezca",
                     "~At the far end of the palace garden, where the wall is oldest, a small stone shrine is heaped with marigolds. Tezca kneels in front of it, replacing the wilted flowers one by one.",
                     "N:You found me. I come every seventh day. I've never brought anyone before.",
@@ -6162,7 +6162,7 @@ namespace Aetherweave
                 // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast (Bram's yard, tavern and bath and Tochin's tavern and stars no longer name Durgan or Bartholomew, so they open in Act 1: owner, 26 Dec, the scene sort)
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
                 case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
-                case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
+                case "tezca/tezca_shrine": return "7-10";   // owner, 26 Dec: after Balam's night outside Tezca's door
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-11; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
@@ -6177,12 +6177,12 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-6";
                 // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
                 case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
-                // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
+                // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-9); his room after the siege's lake battle (11-15)
                 // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
                 case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";
                 case "kusi/room": case "kusi/kusi_final1": case "kusi/kusi_final2": return "11-19";
                 case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-15";
-                case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-16";
+                case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-9";
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew

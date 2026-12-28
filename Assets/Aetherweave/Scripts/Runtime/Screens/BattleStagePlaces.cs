@@ -25,10 +25,10 @@ namespace Aetherweave
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
-            "Jungle Day Clear 2-3 5-4 7-2 7-3 8-3 9-11",
+            "Jungle Day Clear 2-3 5-4 7-2 8-3 9-11",
             "Jungle Dawn Mist 9-2",
             "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-5 5-3 7-14 8-4 9-3",
+            "Jungle Dusk Clear 2-5 5-3 8-4 9-3",
             "Jungle Dusk Smoke 2-6 2-7 9-6 9-7",
 
             "Fields Day Clear 4-1 4-3",
@@ -44,7 +44,7 @@ namespace Aetherweave
             "Shore Dawn Mist 2-2",
             "Shore Dawn Clear 3-8 6-8",
             "Shore Day Clear 6-2 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
-            "Shore Dusk Clear 7-15 9-5",
+            "Shore Dusk Clear 7-8 9-5",
             "Shore Night Clear 6-7 10-2 11-5 11-19",
 
             // the mountains: a stone road over a drop, terraced slopes across it...
@@ -61,9 +61,9 @@ namespace Aetherweave
             "HighPass Dusk Clear 10-14",
 
             // indoors and underground: a stone hall or passage...
-            "Halls Night Clear 3-4 4-5 7-9 7-11",
+            "Halls Night Clear 3-4 4-5 7-6",
             "Halls Dusk Clear 6-6 8-13",
-            "Halls Day Clear 7-12",                       // open to the sky through a shaft
+            "Halls Day Clear 7-7",                       // open to the sky through a shaft
             // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
             "Storeroom Night Clear 4-10 4-12 4-13",
             "Storeroom Night Clear+Flooded 6-4",      // under Chalchapan's palace, half under water
@@ -84,9 +84,8 @@ namespace Aetherweave
             // ...and the garden plots on the water at the city's edge
             "Gardens Day Clear 1-2 1-4 1-5 1-6",
 
-            "Ruins Dusk Mist 7-4",                        // the heads are only shapes in the mist yet
-            "Ruins Dusk Clear 7-7",                       // the carvings glow: the guardians wake
-            "Ruins Day Clear 7-5 7-6",
+            "Ruins Dusk Clear 7-4",                       // the carvings glow: the guardians wake
+            "Ruins Day Clear 7-3",
         };
 
         /// <summary>A chapter's usual place, for a fight the table doesn't name.</summary>
