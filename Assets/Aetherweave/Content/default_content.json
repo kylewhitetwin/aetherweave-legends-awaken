@@ -1966,7 +1966,7 @@
   },
   {
    "id": "boss_vesper",
-   "name": "Vesper, Threadbound",
+   "name": "Shadow Panther",
    "element": "arcane",
    "hpMul": 6.5,
    "atkMul": 1.55,
@@ -1978,7 +1978,7 @@
    "trait": "Weaken",
    "traitChance": 0.3,
    "traitPower": 0.2,
-   "desc": "The shadow of the Eclipse Spire, bound at its very peak.",
+   "desc": "A black panther on a chain of light. He goes where the stone's owner sends him, and nobody hears him come.",
    "ultSeal": true
   },
   {
@@ -2754,7 +2754,7 @@
   },
   {
    "id": "boss_vesper_free",
-   "name": "Vesper, Unchained",
+   "name": "Shadow Panther, Unchained",
    "element": "arcane",
    "hpMul": 5.5,
    "atkMul": 1.85,
@@ -4454,7 +4454,7 @@
   },
   {
    "id": "4-12",
-   "name": "Boss: Vesper",
+   "name": "Boss: Shadow Panther",
    "chapter": 3,
    "level": 16,
    "boss": true,
@@ -26377,7 +26377,7 @@
    "id": "stage_4-12",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Vesper",
+   "title": "Boss: Shadow Panther",
    "background": "night",
    "lines": [
     {
@@ -26449,7 +26449,7 @@
    "id": "stage_4-12_after",
    "owner": "",
    "episode": -1,
-   "title": "Vesper",
+   "title": "Boss: Shadow Panther",
    "background": "night",
    "lines": [
     {
@@ -26464,7 +26464,8 @@
      "text": "...Tch. Don't look at me like that. I'm fine.",
      "choices": [],
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "name": "Shadow Panther"
     },
     {
      "kind": "Say",
@@ -26479,7 +26480,8 @@
      "kind": "Say",
      "speaker": "vesper",
      "text": "Am I.",
-     "choices": []
+     "choices": [],
+     "name": "Shadow Panther"
     },
     {
      "kind": "Narrate",
@@ -26491,7 +26493,8 @@
      "kind": "Say",
      "speaker": "vesper",
      "text": "You're the one who waved.",
-     "choices": []
+     "choices": [],
+     "name": "Shadow Panther"
     },
     {
      "kind": "Say",
@@ -26511,7 +26514,8 @@
      "speaker": "vesper",
      "text": "Whoever put me in that... make them regret it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "name": "Shadow Panther"
     },
     {
      "kind": "Say",
