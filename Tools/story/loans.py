@@ -53,9 +53,8 @@ _set(7, 2, 2, "xico", "pizo", "marrek")            # Bram goes home; Kanek waits
 _set(7, 3, 5, "xico", "pizo", "finn")              # Xook swims in front from 7-2
 _set(7, 6, 6, "xico", "finn", "lanu")              # Lanu sees in the dark
 _set(7, 7, 8, "xico", "pizo", "finn")
-_set(8, 2, 2, "hector", "reyn", "marrek")
-_set(8, 3, 7, "hector", "reyn")
-_set(8, 9, 18, "hector", "reyn", "kusi")
+_set(8, 2, 4, "hector", "reyn")
+_set(8, 5, 11, "hector", "reyn", "kusi")
 _set(9, 1, 7, "hector", "reyn", "kusi")
 _set(9, 9, 12, "hector", "kusi", "kael")           # Mateo changes sides at 9-8
 _set(9, 13, 13, "kael", "hector", "reyn")

@@ -5313,74 +5313,11 @@
   },
   {
    "id": "8-2",
-   "name": "The Sailing Trek",
-   "chapter": 7,
-   "level": 33,
-   "boss": false,
-   "intro": "stage_8-2",
-   "outro": "",
-   "place": "sea",
-   "power": 0.51,
-   "attack": 2.101,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "tidebreaker"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "tidebreaker",
-      "tidebreaker"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "marrek"
-   ]
-  },
-  {
-   "id": "8-3",
-   "name": "The Isthmus",
-   "chapter": 7,
-   "level": 33,
-   "boss": false,
-   "intro": "stage_8-3",
-   "outro": "",
-   "place": "road",
-   "power": 0.85,
-   "attack": 1.031,
-   "waves": [
-    {
-     "enemies": [
-      "glassfang_viper",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "rootwyrm",
-      "glassfang_viper",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "8-4",
    "name": "The Roadless Country",
    "chapter": 7,
    "level": 33,
    "boss": false,
-   "intro": "stage_8-4",
+   "intro": "stage_8-2",
    "outro": "",
    "place": "road",
    "power": 0.46,
@@ -5406,55 +5343,25 @@
    ]
   },
   {
-   "id": "8-5",
-   "name": "The Foothills",
-   "chapter": 7,
-   "level": 34,
-   "boss": false,
-   "intro": "stage_8-5",
-   "outro": "",
-   "place": "road",
-   "power": 0.52,
-   "attack": 1.143,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "cragroller"
-     ]
-    },
-    {
-     "enemies": [
-      "cragroller",
-      "stormdrake"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn"
-   ]
-  },
-  {
-   "id": "8-6",
+   "id": "8-3",
    "name": "Wayra's Camp",
    "chapter": 7,
    "level": 34,
    "boss": false,
-   "intro": "stage_8-6",
+   "intro": "stage_8-3",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "8-7",
+   "id": "8-4",
    "name": "Leoncio's Hounds",
    "chapter": 7,
    "level": 34,
    "boss": false,
-   "intro": "stage_8-7",
-   "outro": "",
+   "intro": "stage_8-4",
+   "outro": "stage_8-4_after",
    "place": "",
    "power": 0.38,
    "attack": 0.711,
@@ -5479,24 +5386,12 @@
    ]
   },
   {
-   "id": "8-8",
-   "name": "Kusi",
-   "chapter": 7,
-   "level": 34,
-   "boss": false,
-   "intro": "stage_8-8",
-   "outro": "",
-   "power": 1.0,
-   "place": "",
-   "waves": []
-  },
-  {
-   "id": "8-9",
+   "id": "8-5",
    "name": "The Great Road",
    "chapter": 7,
    "level": 35,
    "boss": false,
-   "intro": "stage_8-9",
+   "intro": "stage_8-5",
    "outro": "",
    "place": "",
    "power": 0.46,
@@ -5523,12 +5418,12 @@
    ]
   },
   {
-   "id": "8-10",
+   "id": "8-6",
    "name": "The Rope Bridges",
    "chapter": 7,
    "level": 35,
    "boss": false,
-   "intro": "stage_8-10",
+   "intro": "stage_8-6",
    "outro": "",
    "place": "",
    "power": 0.89,
@@ -5554,45 +5449,13 @@
    ]
   },
   {
-   "id": "8-11",
-   "name": "The Way Stations",
-   "chapter": 7,
-   "level": 35,
-   "boss": false,
-   "intro": "stage_8-11",
-   "outro": "",
-   "place": "",
-   "power": 0.42,
-   "attack": 0.708,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_hound",
-      "warhound_tracker"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_hound",
-      "ironshod_hound",
-      "warhound_tracker"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "8-12",
+   "id": "8-7",
    "name": "Rumi's Capital",
    "chapter": 7,
    "level": 35,
    "boss": false,
-   "intro": "stage_8-12",
-   "outro": "stage_8-12_after",
+   "intro": "stage_8-7",
+   "outro": "stage_8-7_after",
    "place": "",
    "power": 0.35,
    "attack": 0.906,
@@ -5618,45 +5481,13 @@
    ]
   },
   {
-   "id": "8-13",
-   "name": "The Palace Guards",
-   "chapter": 7,
-   "level": 36,
-   "boss": false,
-   "intro": "stage_8-13",
-   "outro": "",
-   "place": "",
-   "power": 0.34,
-   "attack": 0.901,
-   "waves": [
-    {
-     "enemies": [
-      "intipacha_warrior",
-      "intipacha_warrior"
-     ]
-    },
-    {
-     "enemies": [
-      "intipacha_warrior",
-      "intipacha_warrior",
-      "intipacha_warrior"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "kusi"
-   ]
-  },
-  {
-   "id": "8-14",
+   "id": "8-8",
    "name": "Boss: Caelum (freed)",
    "chapter": 7,
    "level": 36,
    "boss": true,
-   "intro": "stage_8-14",
-   "outro": "stage_8-14_after",
+   "intro": "stage_8-8",
+   "outro": "stage_8-8_after",
    "place": "",
    "power": 0.77,
    "attack": 0.743,
@@ -5674,25 +5505,25 @@
    ]
   },
   {
-   "id": "8-15",
+   "id": "8-9",
    "name": "The Cord-Keeper",
    "chapter": 7,
    "level": 36,
    "boss": false,
-   "intro": "stage_8-15",
+   "intro": "stage_8-9",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "8-16",
-   "name": "Two Armies",
+   "id": "8-10",
+   "name": "The Bridge Between Armies",
    "chapter": 7,
    "level": 36,
    "boss": false,
-   "intro": "stage_8-16",
-   "outro": "",
+   "intro": "stage_8-10",
+   "outro": "stage_8-10_after",
    "place": "",
    "power": 0.37,
    "attack": 0.778,
@@ -5718,25 +5549,13 @@
    ]
   },
   {
-   "id": "8-17",
-   "name": "The Bridge Between Armies",
-   "chapter": 7,
-   "level": 37,
-   "boss": false,
-   "intro": "stage_8-17",
-   "outro": "",
-   "power": 1.0,
-   "place": "",
-   "waves": []
-  },
-  {
-   "id": "8-18",
+   "id": "8-11",
    "name": "Boss: Leoncio",
    "chapter": 7,
    "level": 37,
    "boss": true,
-   "intro": "stage_8-18",
-   "outro": "stage_8-18_after",
+   "intro": "stage_8-11",
+   "outro": "stage_8-11_after",
    "place": "",
    "power": 0.45,
    "attack": 0.778,
@@ -5760,12 +5579,12 @@
    ]
   },
   {
-   "id": "8-19",
+   "id": "8-12",
    "name": "Peace",
    "chapter": 7,
    "level": 38,
    "boss": false,
-   "intro": "stage_8-19",
+   "intro": "stage_8-12",
    "outro": "",
    "power": 1.0,
    "place": "",
@@ -33251,36 +33070,6 @@
    "id": "stage_8-2",
    "owner": "",
    "episode": -1,
-   "title": "The Sailing Trek",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "South along the coast for days, the shore turning greener and wilder. Things in the warm water have never seen a boat before, and want to find out what it tastes like.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_8-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Isthmus",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Where the land narrows to a neck between two seas, Kanek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\"",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_8-4",
-   "owner": "",
-   "episode": -1,
    "title": "The Roadless Country",
    "background": "dusk",
    "lines": [
@@ -33293,22 +33082,7 @@
    ]
   },
   {
-   "id": "stage_8-5",
-   "owner": "",
-   "episode": -1,
-   "title": "The Foothills",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The trees thin. The air turns cold and thin, and every breath counts. Ahead, mountains climb into the clouds.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_8-6",
+   "id": "stage_8-3",
    "owner": "",
    "episode": -1,
    "title": "Wayra's Camp",
@@ -33350,7 +33124,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The boy with my stones. Mateo tells me you read old walls.",
+     "text": "The boy with my stones. Mateo tells me you fight well. He doesn't tell me everything. I have noticed.",
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
@@ -33516,7 +33290,7 @@
    ]
   },
   {
-   "id": "stage_8-7",
+   "id": "stage_8-4",
    "owner": "",
    "episode": -1,
    "title": "Leoncio's Hounds",
@@ -33531,10 +33305,10 @@
    ]
   },
   {
-   "id": "stage_8-8",
+   "id": "stage_8-4_after",
    "owner": "",
    "episode": -1,
-   "title": "Kusi",
+   "title": "Leoncio's Hounds",
    "background": "dawn",
    "lines": [
     {
@@ -33636,7 +33410,7 @@
    ]
   },
   {
-   "id": "stage_8-9",
+   "id": "stage_8-5",
    "owner": "",
    "episode": -1,
    "title": "The Great Road",
@@ -33651,7 +33425,7 @@
    ]
   },
   {
-   "id": "stage_8-10",
+   "id": "stage_8-6",
    "owner": "",
    "episode": -1,
    "title": "The Rope Bridges",
@@ -33666,22 +33440,7 @@
    ]
   },
   {
-   "id": "stage_8-11",
-   "owner": "",
-   "episode": -1,
-   "title": "The Way Stations",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The runners' rest houses along the road should be full of runners. They are full of Leoncio's hounds instead.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_8-12",
+   "id": "stage_8-7",
    "owner": "",
    "episode": -1,
    "title": "Rumi's Capital",
@@ -33749,7 +33508,7 @@
    ]
   },
   {
-   "id": "stage_8-12_after",
+   "id": "stage_8-7_after",
    "owner": "",
    "episode": -1,
    "title": "Rumi's Capital",
@@ -33776,22 +33535,7 @@
    ]
   },
   {
-   "id": "stage_8-13",
-   "owner": "",
-   "episode": -1,
-   "title": "The Palace Guards",
-   "background": "palace",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Up through the palace terraces, past fountains fed by mountain snow. The guards fall back, and fall back, toward the throne room, where something waits that isn't a guard.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_8-14",
+   "id": "stage_8-8",
    "owner": "",
    "episode": -1,
    "title": "Boss: Caelum (freed)",
@@ -33874,7 +33618,7 @@
    ]
   },
   {
-   "id": "stage_8-14_after",
+   "id": "stage_8-8_after",
    "owner": "",
    "episode": -1,
    "title": "Caelum",
@@ -33975,7 +33719,7 @@
    ]
   },
   {
-   "id": "stage_8-15",
+   "id": "stage_8-9",
    "owner": "",
    "episode": -1,
    "title": "The Cord-Keeper",
@@ -34163,10 +33907,10 @@
    ]
   },
   {
-   "id": "stage_8-16",
+   "id": "stage_8-10",
    "owner": "",
    "episode": -1,
-   "title": "Two Armies",
+   "title": "The Bridge Between Armies",
    "background": "dawn",
    "lines": [
     {
@@ -34178,7 +33922,7 @@
    ]
   },
   {
-   "id": "stage_8-17",
+   "id": "stage_8-10_after",
    "owner": "",
    "episode": -1,
    "title": "The Bridge Between Armies",
@@ -34316,7 +34060,7 @@
    ]
   },
   {
-   "id": "stage_8-18",
+   "id": "stage_8-11",
    "owner": "",
    "episode": -1,
    "title": "Boss: Leoncio",
@@ -34364,7 +34108,7 @@
    ]
   },
   {
-   "id": "stage_8-18_after",
+   "id": "stage_8-11_after",
    "owner": "",
    "episode": -1,
    "title": "Leoncio",
@@ -34379,7 +34123,7 @@
    ]
   },
   {
-   "id": "stage_8-19",
+   "id": "stage_8-12",
    "owner": "",
    "episode": -1,
    "title": "Peace",

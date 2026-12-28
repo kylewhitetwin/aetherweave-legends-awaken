@@ -25,10 +25,10 @@ namespace Aetherweave
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
 
-            "Jungle Day Clear 2-3 5-4 7-2 8-3 9-11",
+            "Jungle Day Clear 2-3 5-4 7-2 9-11",
             "Jungle Dawn Mist 9-2",
             "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-5 5-3 8-4 9-3",
+            "Jungle Dusk Clear 2-5 5-3 8-2 9-3",
             "Jungle Dusk Smoke 2-6 2-7 9-6 9-7",
 
             "Fields Day Clear 4-1 4-3",
@@ -43,18 +43,18 @@ namespace Aetherweave
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
             "Shore Dawn Mist 2-2",
             "Shore Dawn Clear 3-8 6-8",
-            "Shore Day Clear 6-2 8-2 9-4 9-9 9-12 9-13 9-15 11-15",
+            "Shore Day Clear 6-2 9-4 9-9 9-12 9-13 9-15 11-15",
             "Shore Dusk Clear 7-8 9-5",
             "Shore Night Clear 6-7 10-2 11-5 11-19",
 
             // the mountains: a stone road over a drop, terraced slopes across it...
-            "Mountains Dawn Clear 8-5 11-17",
-            "Mountains Day Clear 8-9 8-12",
-            "Mountains Dusk Clear 2-10 8-11 10-15",
-            "Mountains Night Clear 8-7",
+            "Mountains Dawn Clear 11-17",
+            "Mountains Day Clear 8-5 8-7",
+            "Mountains Dusk Clear 2-10 10-15",
+            "Mountains Night Clear 8-4",
             // ...a rope bridge over a gorge, fought on the bridge itself...
-            "RopeBridge Dawn Clear 4-14 8-16 8-18",
-            "RopeBridge Day Clear 8-10",
+            "RopeBridge Dawn Clear 4-14 8-10 8-11",
+            "RopeBridge Day Clear 8-6",
             // ...and the snow-dusted high pass (the towers' summit too)
             "HighPass Day Clear 10-3",
             "HighPass Dawn Smoke 10-4",
@@ -62,7 +62,7 @@ namespace Aetherweave
 
             // indoors and underground: a stone hall or passage...
             "Halls Night Clear 3-4 4-5 7-6",
-            "Halls Dusk Clear 6-6 8-13",
+            "Halls Dusk Clear 6-6",
             "Halls Day Clear 7-7",                       // open to the sky through a shaft
             // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
             "Storeroom Night Clear 4-10 4-12 4-13",
@@ -70,7 +70,7 @@ namespace Aetherweave
             "Storeroom Dusk Clear 4-7",
             "Tomb Night Clear 5-8",
             "Throne Night Clear 3-6",
-            "Throne Dusk Clear 4-11 8-14",
+            "Throne Dusk Clear 4-11 8-8",
             "Roots Night Clear 4-8 4-9",
             // the wheel chamber, where Act 1 ends (11-27 has no fight yet)
             "Sunwheel Dusk War 11-27 11-28",

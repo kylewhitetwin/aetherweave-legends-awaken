@@ -6165,16 +6165,16 @@ namespace Aetherweave
                 case "tezca/tezca_shrine": return "7-10";   // owner, 26 Dec: after Balam's night outside Tezca's door
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-3 and Kanek at 6-11; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
-                case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
+                case "hildergrant/room": case "hildergrant/hild_cards": return "8-3";   // owner, 26 Dec: they name Aldent, first named at 8-3
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
                 case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
                 case "kael/kael_final1": case "kael/kael_final2": return "9-16";
                 case "hildergrant/tavern": return "4-14";   // owner, 26 Dec: Mateo is there, and first appears at 4-14
-                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-6
+                // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-3
                 case "lucien/lucien_terrace": case "lucien/bath": return "2-6";
-                case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-6";
-                case "noct/room": case "noct/noct_final1": case "noct/noct_final2": return "8-6";
-                case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-6";
+                case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-3";
+                case "noct/room": case "noct/noct_final1": case "noct/noct_final2": return "8-3";
+                case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-3";
                 // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
                 case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-9); his room after the siege's lake battle (11-15)
