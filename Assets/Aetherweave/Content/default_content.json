@@ -27063,12 +27063,12 @@
    "owner": "",
    "episode": -1,
    "title": "Elden's Desk",
-   "background": "palace",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, a long desk buried in notes, and a cup of cacao gone cold. Elden's chair is pushed back, and Elden is not in it.",
+     "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, and a long desk buried in notes. Elden asked them to come. His cacao has gone cold, and his chair is empty.",
      "choices": []
     },
     {
@@ -27083,15 +27083,16 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A yellow gecko drops from the painted ceiling beams, light as a leaf, a brush in his tail.",
+     "text": "Something yellow drops from the ceiling beams and lands on the desk: a gecko, with a paintbrush in his tail.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "nilo",
-     "text": "He's not late. He's gone. Nilo, by the way. I paint the walls. He had me up there copying an old picture for him.",
+     "text": "He's not late. He's gone. I'm Nilo. I paint the palace walls. I was up there last night, copying an old picture for him.",
      "choices": [],
-     "enter": "fade",
+     "emotion": "serious",
+     "enter": "drop",
      "at": "right"
     },
     {
@@ -27106,14 +27107,14 @@
     {
      "kind": "Say",
      "speaker": "nilo",
-     "text": "I don't know. Last night he was reading out loud, the way he does, arguing with the book. Then the whole room went white. When I could see again, his chair was empty.",
+     "text": "I don't know. He was reading out loud, arguing with the book, the way he does. Then the whole room went white. When I could see again, his chair was empty.",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks at the Weaver. They both know that light.",
+     "text": "Tezca looks at the Weaver. They both know that light. It's the light that brought the Weaver here.",
      "choices": []
     },
     {
@@ -27126,78 +27127,85 @@
        "reply": "That's what I'm afraid of."
       },
       {
-       "text": "Could it be the Sunwheel?",
-       "reply": "The wheel's under guard, and Itzel would know. Someone else did this."
+       "text": "Was it our Sunwheel?",
+       "reply": "It can't be. It's under guard, day and night."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Running feet. A small mouse in a palace runner's sash skids round the shelves and stops dead at the sight of the empty chair.",
+     "text": "Running feet. A small mouse in a runner's sash skids round the shelves, can't stop, and slides under the desk.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "Prince Tezca! Itzel sent me to fetch... oh. He's not here. Good. I mean, not good. I mean, she wants you, now. She says the wheel moved in the night. Not ours. One far away, to the south.",
+     "text": "Prince Tezca! Message from Itzel! The Sunwheel hummed all night. She says it was answering another shard, far away to the south. Somebody used it.",
      "choices": [],
      "emotion": "surprised",
-     "enter": "fade",
+     "enter": "run",
      "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mazātl has been reading the notes on the desk.",
+     "text": "Mazātl holds up a page from the desk. The ink is still fresh.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Tezca. It's his writing, and the ink's still fresh. \"When the Sunwheel was broken, one piece went south as a gift between kings, to the star-watchers of Ek'chan. Their city is Lakamtun. Their stone sits where they watch the sky.\"",
+     "text": "This is what he wanted to show you. \"The shard that went south was a gift to the star-watchers of Ek'chan. It is in their city, Lakamtun, at the top of the tower where they watch the sky.\"",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "So somebody in Ek'chan used their shard last night. And it pulled Elden all the way there.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "And underneath, smaller: \"Ask the prince. He will want to go.\"",
+     "text": "There's a line at the bottom. \"Ask the prince. He will want to go.\"",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He was right. Someone in Ek'chan turned their shard last night. And it took him.",
+     "text": "He was right. We're going to Lakamtun, and we're bringing him home.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
      "speaker": "nilo",
-     "text": "Then we go and get him back. ...We. I said we. I'm coming. He still owes me for the ceiling.",
+     "text": "We are. ...I said we. I'm coming. He still owes me for the ceiling.",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "And me! I'm the fastest at finding things. Ask anyone.",
+     "text": "Me too! I'm the fastest runner in the city!",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Ek'chan is across the sea. Nobody runs there.",
+     "text": "Ek'chan is across the sea, Tavi. Nobody can run there.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "Then I'll find someone who rows.",
+     "text": "Then I'll find somebody who rows.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     }
    ]
   },
