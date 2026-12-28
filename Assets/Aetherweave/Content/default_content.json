@@ -34763,12 +34763,12 @@
    "owner": "",
    "episode": -1,
    "title": "The Cord-Keeper",
-   "background": "night",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, in a cell at the top of the cord-keepers' tower. Through the window, thousands of knotted cords hang from the rafters below like a forest of roots. The curtain lifts, and an old condor comes in, bent and slow, a torch in one claw.",
+     "text": "Night, in a cell at the top of the cord-keepers' tower. Thousands of knotted cords hang from the rafters, like the roots of a forest. The cloth over the doorway lifts, and an old condor comes in, bent and slow, with a torch in one claw.",
      "choices": []
     },
     {
@@ -34783,7 +34783,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Kusi. I taught you to tie knots, not to steal from kings.",
+     "text": "Kusi. I taught you to tie knots. Not to steal from kings.",
      "choices": [],
      "name": "Yupanqui",
      "enter": "fade",
@@ -34799,7 +34799,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The old condor holds the torch up to the Weaver, and goes very still.",
+     "text": "The old condor holds his torch up to the Weaver, and goes very still.",
      "choices": []
     },
     {
@@ -34821,27 +34821,87 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I know what it is. We have a cord about it, older than this city. Look.",
+     "text": "We have a cord about someone like this. It's older than the city. Look.",
      "choices": [],
      "name": "Yupanqui"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He lifts the torch, and for a moment, in its light, the Weaver can see them too: threads. Thin as spider silk, everywhere. A thread from the Weaver to Tezca. Faint threads running out of the window into the night, north, toward an old teacher, a warrior, a panther, a lion prince, a snow leopard.",
+     "text": "He lifts the torch. For a moment, in its light, the Weaver sees them: threads, as thin as spider silk. One runs from the Weaver's own chest to Tezca's. Others go out of the window into the night, toward an old teacher, a warrior, a panther, a lion, a snow leopard.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Every soul called through the Sunstone is tied to whoever called it. A thread, here, through the heart. The Sunstone works by pulling on those threads. A cruel hand pulls them tight, and you get a chain.",
+     "text": "When the Sunstone calls somebody, it ties a thread to their heart. Pull that thread tight, and it's a chain. But the Weaver comes from outside. It can see the threads. It can cut them, and tie them again, gently. That's all a weaver is. Somebody who doesn't pull.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You said somebody like this. There was another one?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "One. A very long time ago. Sit down. This is the oldest cord in the tower. Kusi, tell them what it says.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi takes it. Its knots have gone grey. He looks at it for a long time, and his ears go down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...I can't. I've never been able to read the old ones, Master. I just nod.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I know. You nod beautifully.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes it back, kindly, and runs it through his claws.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "There was a young priest of the jaguar people. He was lonely, and he woke the stone, and somebody stepped out. They became friends. The best of friends.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca has stopped breathing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then the rulers wanted more heroes. And more. And the heroes got tired, and wanted to go home. So the rulers told the Weaver: pull the threads tight. And the Weaver said no.",
      "choices": [],
      "name": "Yupanqui"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "And the Weaver breaks them.",
+     "text": "What did they do?",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -34850,77 +34910,153 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The Weaver is from outside this world. It can see the threads, cut them, and tie them again. That is why chains break in its hands. That is why the ones it frees stay tied to it, and not to the stone. And that is why the old ones called such a person a weaver. We did not name it. It named itself, by what it did.",
+     "text": "They tried to take the Weaver's hands. So the Weaver asked the priests for one last thing. Break it. The priests held the hammers. But the Weaver was the one who asked.",
      "choices": [],
      "name": "Yupanqui"
     },
     {
-     "kind": "Choice",
+     "kind": "Say",
      "speaker": "",
-     "text": "",
-     "choices": [
-      {
-       "text": "I didn't know.",
-       "reply": "Now you do. Knowing is a knot too. It holds."
-      },
-      {
-       "text": "What am I, then?",
-       "reply": "A pair of hands, outside the cloth. Use them kindly."
-      }
-     ],
+     "text": "When the stone breaks, the door closes. A person has to choose which side to be on. The Weaver went home. The young priest stayed. He picked up the heart of the stone, and his jade sword, and he walked north until he found a lake. And he made a law. Never wake it.",
+     "choices": [],
      "name": "Yupanqui"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then every hero Aldent chains...",
+     "text": "...That's my family's law.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "awe"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Is a knot someone like you can untie. Yes. Now, the other reason I climbed all these stairs.",
+     "text": "People think it was made out of fear. The cord says it was made out of two things. One was power. He had watched good rulers, who only wanted to keep their people safe, ask for a little more, and a little more, until there were chains. The stone didn't do that to them. Wanting did.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And the other one?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Grief. He didn't want anybody, ever again, to have to say that goodbye.",
      "choices": [],
      "name": "Yupanqui"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He takes two cords from his robe, knotted in different colours.",
+     "text": "Nobody speaks. The cords turn slowly in the dark. Tezca is looking at his own hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lord Aldent said the door opens both ways.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It does. And now you know why he said it to you. Think, little prince. With one shard he can call one hero. With all eight in the Sunstone, and his hand on it, he can call anyone. As many as he likes. Every one of them already in chains. An army that never sleeps, and never says no.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "And only a Weaver can break a chain.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So he doesn't need to kill your friend. He only needs to send your friend home.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca's hand has found the Weaver's sleeve. He doesn't seem to know it's there.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm not leaving you.",
+       "reply": "...That's what the first one said, I expect."
+      },
+      {
+       "text": "Then we don't let him near it.",
+       "reply": "No. We don't. ...We don't."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old condor lays one claw on the thread between them. It hums, very softly.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Runners bring every message in the kingdom through this tower. These two came in the same moon. One from the war-hound to the king: \"Your brother marches to burn your city; take my steel and strike first.\" One from the war-hound to the general: \"Your brother has chained a demon from the sun; take my steel and strike first.\"",
+     "text": "I'll tell you what I tell my runners. A thread can go slack. That isn't the same as cut. Remember it. There may be a day when you need to.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes two newer cords from his robe.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Now. The other reason I climbed all these stairs. These came through my tower in the same moon, both from the war-hound. This one went to the king: \"Your brother is coming to burn your city. Take my steel, and strike first.\" And this one went to the general: \"Your brother has chained a demon. Take my steel, and strike first.\"",
      "choices": [],
      "name": "Yupanqui"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "He's telling them both the same thing.",
+     "text": "It's the same message.",
      "choices": [],
      "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He is telling them both to kill each other. And tomorrow at dawn, both armies meet at the great bridge.",
+     "text": "Two brothers. One lie. And at dawn, both armies meet on the great bridge.",
      "choices": [],
      "name": "Yupanqui"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He lifts a third cord, so old its knots have gone grey.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And the shards? Does the old cord say where they went?",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And this. The oldest cord in the tower. Two pieces of the sun came over the sea, long ago. One stayed here, in the mountains. The other went down the rivers, east, to the people of the great rivers. Nobody has run that way in a hundred years.",
+     "text": "Two of them came over the sea with one of the priests. One stayed in these mountains. The other went down the rivers, east, to the people of the great water.",
      "choices": [],
      "name": "Yupanqui"
     },
@@ -34929,18 +35065,18 @@
      "speaker": "tezca_prince",
      "text": "Then that's the next one.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He unknots the cord that ties the bar across the doorway.",
+     "text": "The old condor unties the cord that holds the bar across the doorway.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The king's cord-keeper ties more than messages. Go.",
+     "text": "A cord-keeper ties more than messages. Go. And Kusi... read those two out loud. Loud enough for both sides.",
      "choices": [],
      "name": "Yupanqui"
     }
@@ -34951,12 +35087,78 @@
    "owner": "",
    "episode": -1,
    "title": "The Bridge Between Armies",
-   "background": "dawn",
+   "background": "night_ridge",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Out of the tower before dawn and down the road to the great bridge, against skirmishers from both armies who don't care whose side the strangers are on, and hounds that do.",
+     "text": "Down from the tower before dawn. The city is awake already. In every doorway, somebody is saying goodbye.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An old woman ties a red thread round her grandson's wrist. He's about Tochin's age, and his helmet is too big. Children pass stones up to the wall, hand to hand, in a long line. Nobody is crying. That's the worst part.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "That's Asto. He bakes the bread. That's Illa, she teaches the little ones. They aren't soldiers. The soldiers are all on the other side, with Wayra.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What happens if the bridge falls?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It's the only road up. Everything comes over it: the potatoes, the salt, the firewood. If the bridge goes, nobody has to burn the city. We'd just sit up here in the clouds, and wait for winter.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "And if Wayra loses?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Then nobody's left to bring in the harvest. Those are farmers down there. Eleven valleys of them. They left the fields standing.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops. A long way below, the drums have started.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "My mother's in the third valley.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hounds, on the road ahead. Leoncio doesn't want anybody getting there in time.",
      "choices": []
     }
    ]
@@ -34966,69 +35168,84 @@
    "owner": "",
    "episode": -1,
    "title": "The Bridge Between Armies",
-   "background": "dawn",
+   "background": "sky",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. The great bridge: a rope span longer than any they have seen, slung across a gorge full of cloud. On one side, King Rumi's warriors. On the other, Prince Wayra's army. Between them, on the planks, the war-hound Leoncio walks back and forth like a dog between two butchers, waiting.",
+     "text": "Dawn. The great bridge is one long span of rope, hung over a gorge full of cloud. On one side stand the king's bakers and teachers and old men, holding slings. On the other stands Prince Wayra's army, rank behind rank, right back to the edge of the sky.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then five figures walk out onto the bridge from the king's side, and stop in the middle.",
+     "text": "Here and there, somebody on one side sees somebody he knows on the other. A hand goes up to wave. Then it comes down again.",
      "choices": []
     },
     {
-     "kind": "Say",
+     "kind": "Narrate",
      "speaker": "",
-     "text": "The spies! Who let them out?",
-     "choices": [],
-     "name": "Rumi",
-     "enter": "fade",
-     "at": "left"
+     "text": "In the middle, on the planks, Leoncio walks up and down like a dog between two butchers.",
+     "choices": []
     },
     {
-     "kind": "Say",
+     "kind": "Narrate",
      "speaker": "",
-     "text": "The little prince. I told you to stay out of my way.",
-     "choices": [],
-     "name": "Wayra",
-     "enter": "fade",
-     "at": "right"
+     "text": "A horn sounds. Four thousand slings begin to turn. It sounds like a storm coming.",
+     "choices": []
     },
     {
      "kind": "Picture",
      "label": "cg_15_great_bridge"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Six people walk out onto the bridge, and stop in the middle.",
+     "choices": []
+    },
+    {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I'm in your way. Both of you. And I'm not moving until you hear me.",
+     "speaker": "",
+     "text": "The little prince! I told you to stay out of my way! Get off the bridge!",
      "choices": [],
-     "emotion": "determined",
+     "name": "Wayra",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "NO!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He holds up the two knotted cords.",
+     "text": "Somebody's hand slips. A single stone comes out of the grey air, and hits him above the eye. His head snaps back. There's blood on his face.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi has half a shield. He holds up the half. Tezca puts a hand on his arm, and moves it down.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't step back. Slowly, on both sides, the slings stop turning.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Kusi. Read them.",
+     "text": "I'm in your way. Both of you. And I'm not moving until you've heard this. Kusi. Read them.",
      "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Kusi reads them aloud, in a voice that carries down both sides of the gorge. Both messages. Same hound, same steel, same lie.",
-     "choices": []
+     "emotion": "determined"
     },
     {
      "kind": "Picture"
@@ -35036,34 +35253,92 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence on both sides. The two brothers look at each other across the bridge for the first time in years.",
+     "text": "Kusi has carried other people's words up and down this road for eight years. Nobody has ever stopped to listen. Now there are nine thousand people, and you could hear a feather land.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "To the king! \"Your brother is coming to burn your city! Take my steel, and strike first!\"",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "To the general! \"Your brother has chained a demon! It will eat your valleys! Take my steel, and strike first!\"",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It goes down both sides of the gorge, and comes back. Strike first... strike first... first...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Same moon. Same paw. Same hound.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the army's side, a spearman lowers his spear. He moves as if his back hurts. A small boy is holding on to his tunic. It's Tupo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They told us there was a demon, my prince. That's why we left the harvest.",
+     "choices": [],
+     "name": "Spearman",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Wayra. Did you come to burn my city?",
+     "choices": [],
+     "name": "Rumi",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I came to save it. From you. I thought... Rumi, I thought it had already eaten you.",
+     "choices": [],
+     "name": "Wayra"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody on either side makes a sound.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He wants you to fight. A kingdom split in two is easy to swallow. That's all you are to his lord. A meal, in two halves.",
+     "text": "There's one man doing this to all of us. City by city. He told me so himself. I asked him why he makes us fight, and he said it was quicker.",
      "choices": [],
      "emotion": "serious"
     },
     {
-     "kind": "Say",
+     "kind": "Narrate",
      "speaker": "",
-     "text": "...Is it true, brother? That I chained a demon?",
-     "choices": [],
-     "name": "Rumi"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Is it true that I came to burn your city?",
-     "choices": [],
-     "name": "Wayra"
+     "text": "He wipes the blood out of his eye, so that he can see them both.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "No. And no. But it'll be true by tonight, if you let it.",
+     "text": "If you throw that next stone, he wins, and he isn't even here. He's gone north already. He didn't think you were worth watching.",
      "choices": [],
      "emotion": "determined"
     },
@@ -35073,29 +35348,29 @@
      "text": "",
      "choices": [
       {
-       "text": "Talk to each other.",
-       "reply": "You heard the Weaver. Talk."
+       "text": "Look at each other, not at us.",
+       "reply": "You heard the Weaver. Look at him. He's your brother."
       },
       {
        "text": "Look at the hound.",
-       "reply": "Look at him. He's the only one smiling."
+       "reply": "Look at him. He's the only one here who was smiling."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the planks, Leoncio has stopped walking. His grin is gone. His hackles rise.",
+     "text": "On the planks, Leoncio has stopped walking. His grin is gone.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Clever little prince. My lord said you were. My share is my share.",
+     "text": "Clever little prince. My lord said you were my share.",
      "choices": [],
      "name": "Leoncio",
      "enter": "fade",
-     "at": "centerright"
+     "at": "centerleft"
     }
    ]
   },
