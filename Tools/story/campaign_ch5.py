@@ -110,29 +110,30 @@ stage("5-3", "Jungle Cliffs", 33, 1.1, [[RW, C], [RW, C, C]], "sea",
       ]))
 
 stage("5-4", "Under the Canopy", 34, 1.15, [[G, DM], [G, DM, G]], "",
-      ("Under the Canopy", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The river narrows. Branches close overhead and the light turns green. Vines hang to the water. Not all of them are vines.", "choices": []}),
+      ("Under the Canopy", "jungle_river", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The fifth day. They have left the sea and turned up the river to Lakamtun. Branches close overhead and the light turns green. Vines hang down to the water.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "nilo", "text": "That vine just blinked.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "ari", "text": "Then don't hold on to it!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "right"}),
       ]))
 
 stage("5-5", "The Docks of Lakamtun", 35, 1.15, [[LG, LG], [LG, LG, LG]], "",
-      ("The Docks of Lakamtun", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The trees part. White step-pyramids rise out of the canopy, painted red and blue, and on the tallest stands a round tower with a dome: the sky-house. Below, stone docks crowded with canoes.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "nilo", "text": "Oh. Oh, look at the walls. Somebody painted the whole city.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Horns sound. Peccary spearmen in white cotton armour pour onto the dock, shields up.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Strange canoe! Turn back or be sunk!", "choices": [], "name": "Lakamtun Captain", "enter": "fade", "at": "right"}),
+      ("The Docks of Lakamtun", "fishers_dock", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The trees part. White pyramids rise out of the jungle, painted red and blue. On the tallest stands a round tower with a dome, where the priests watch the stars. This is Lakamtun, and Elden is somewhere inside it.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "nilo", "text": "Oh, look at the walls. Somebody painted the whole city.", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Horns sound. Peccary spearmen in white cotton armour pour onto the stone docks.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Strangers on the river! Turn back, or be sunk!", "choices": [], "name": "Lakamtun Captain", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "Friendly canoe! Very friendly! Best canoe you'll ever...", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The first spear thuds into the prow.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The first spear thuds into the bow.", "choices": []}),
       ]),
-      ("The Docks of Lakamtun", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the fight stops all at once: spearmen on one side, the crew on the other, everyone breathing hard. Nobody lowers anything.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Since the white-winged ships, no strangers land here. Who are you?", "choices": [], "name": "Lakamtun Captain", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "Tezca, tell them.", "reply": ""}, {"text": "You lower yours first.", "reply": "You first."}], "name": "Lakamtun Captain"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "...All right. Me first.", "choices": [], "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca sets his weapon down on the stones and steps forward with empty hands.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I am Tezca, son of Balam, prince of Tonatitlan. I've come to speak to King K'inich, one royal house to another. And I've come for a friend.", "choices": [], "emotion": "determined"}),
+      ("The Docks of Lakamtun", "fishers_dock", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The fight stops all at once. Spearmen on one side, the crew on the other, everyone breathing hard. Nobody lowers anything.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "The last strangers who landed here had white sails. They took someone from us. No one lands now. Who are you?", "choices": [], "name": "Lakamtun Captain", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "Show him we mean no harm.", "reply": ""}, {"text": "You lower yours first.", "reply": "You first."}], "name": "Lakamtun Captain"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca puts his weapon down on the stones and walks forward with empty hands.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I'm Tezca, son of Balam, prince of Tonatitlan. We're not here to take anyone. Somebody was taken from us. I'd like to ask your king to give him back.", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The spearmen look at one another. Slowly, the captain lowers his spear.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Tonatitlan. ...The king will want to see this. Come. The canoe stays.", "choices": [], "name": "Lakamtun Captain"}),
-          ("L", {"kind": "Say", "speaker": "ari", "text": "The canoe always stays. I stay with the canoe. Shout if you need me. I'm very good at shouting.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "...King K'inich will want to hear this. Come. The canoe stays.", "choices": [], "name": "Lakamtun Captain"}),
+          ("L", {"kind": "Say", "speaker": "ari", "text": "Then I stay with the canoe. Shout if you need me. I'm very good at shouting.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
       ]))
 
 stage("5-6", "King K'inich", 36, 1.0, [], "",
