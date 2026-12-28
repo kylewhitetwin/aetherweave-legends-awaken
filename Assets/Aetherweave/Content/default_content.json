@@ -25116,7 +25116,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Ballgame",
-   "background": "sky",
+   "background": "ball_court",
    "lines": [
     {
      "kind": "Narrate",
@@ -25165,7 +25165,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Then say no the old way, on the court! Envoy, I challenge you. One game.",
+     "text": "Then say no the old way, on the court! Envoy, I challenge you. One game. If you're still standing at the end, you stay as our guests. If not, you go home.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -25243,7 +25243,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Lord Maxixcatl. My lord across the sea sends his envoy, and his gifts, a day early. I hope we are welcome.",
+     "text": "Lord Maxixcatl. I am Neli. I speak for my lord across the sea. His gifts have arrived a day early. I hope we are welcome.",
      "choices": [],
      "name": "Neli",
      "enter": "fade",
@@ -25314,7 +25314,7 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow on the Wall",
-   "background": "night",
+   "background": "palace",
    "lines": [
     {
      "kind": "Narrate",
@@ -25404,7 +25404,7 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow on the Wall",
-   "background": "night",
+   "background": "palace",
    "lines": [
     {
      "kind": "Narrate",
@@ -25460,7 +25460,7 @@
    "owner": "",
    "episode": -1,
    "title": "Xico's Secret",
-   "background": "night",
+   "background": "palace",
    "lines": [
     {
      "kind": "Narrate",
