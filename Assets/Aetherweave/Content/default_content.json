@@ -5318,7 +5318,7 @@
    "level": 33,
    "boss": false,
    "intro": "stage_8-2",
-   "outro": "",
+   "outro": "stage_8-2_after",
    "place": "road",
    "power": 0.46,
    "attack": 0.801,
@@ -32921,13 +32921,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor.",
+     "text": "A few days later, the council chamber. Five shards on Itzel's cushion. Tzayul's copy of the last painting lies open on the floor.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Father. The next piece is there. South, across the sea, in the mountains.",
+     "text": "Father. The next shard is there. South, across the sea, in the mountains that touch the clouds.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -32936,7 +32936,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the drawing for a long time. Since the night by the door, he has said nothing about the Sunstone.",
+     "text": "Balam looks at the painting for a long time. There's a blanket folded on the seat beside him.",
      "choices": []
     },
     {
@@ -32945,6 +32945,7 @@
      "text": "...Go.",
      "choices": [],
      "name": "Balam",
+     "emotion": "serious",
      "enter": "fade",
      "at": "right"
     },
@@ -32958,7 +32959,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "That's all. And Tlachi goes with you. Tlachi, the guards can finish learning without you.",
+     "text": "That's all. And Tlachi goes with you. The guards can finish learning without him.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -32966,7 +32967,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Yes, Great Chief.",
+     "text": "My pack's been ready since Chalchapan, Great Chief.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -32984,12 +32985,13 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "I always do.",
-     "choices": []
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I'm coming. Mountains need a scout.",
+     "text": "I'm coming too. Mountains need a scout.",
      "choices": [],
      "enter": "fade",
      "at": "centerright"
@@ -33006,7 +33008,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Staying, fawn. The healers are full of sick from the coast, and they need every pair of hands.",
+     "text": "Staying, fawn. There's a fever coming in from the coast. The healers need every pair of hands.",
      "choices": [],
      "name": "Itzel",
      "enter": "fade",
@@ -33015,20 +33017,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mazātl opens his mouth, then closes it.",
+     "text": "Mazātl opens his mouth, and closes it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "...Then come back with all your fingers. I'm counting.",
+     "text": "...Then come back with all your fingers. I'll be counting.",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "If you meet the one who sells the steel, bring me back his name.",
+     "text": "If you meet the one who sells the steel, bring me his name.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -33037,13 +33039,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek leans against a pillar, as if he's always been there.",
+     "text": "Kanek is leaning on a pillar, as if he's always been there.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I'll take you as far as the land narrows. After that you walk. Boats don't climb mountains. Small fee.",
+     "text": "I'll take you as far as the land gets narrow. After that, you walk. Boats don't climb mountains.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -33071,13 +33073,105 @@
    "owner": "",
    "episode": -1,
    "title": "The Roadless Country",
-   "background": "dusk",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Tlachi cuts the vines; the vines cut back.",
+     "text": "South by sea for many days, until the land narrows to a thin neck between two oceans. There Kanek puts them ashore.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Try not to die. You still owe me a favour.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then there's only jungle. No road, no path, no village. Tlachi cuts the vines. The vines cut back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How far?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Walk until it gets cold. Then walk up.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops, and puts up one hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "...And be quiet. We're in somebody's dinner.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_8-2_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Roadless Country",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "More days. The trees thin out. The air turns cold, and there isn't enough of it. Then the clouds open, and there they are: mountains behind mountains, white at the top.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It's the painting. It's exactly the painting.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Did the painting... mention... the stairs?",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A road of cut stone climbs the mountainside in front of them, thousands of steps. Reyn isn't looking at it. He's looking at the valley below.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Smoke. A lot of it. That's not a village, prince. That's an army.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
     }
    ]
   },
