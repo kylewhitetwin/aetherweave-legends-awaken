@@ -9,7 +9,7 @@ RULES = {
     "2-7": {"joins": ["thane"], "joinLines": ["I held the line once with nobody beside me. It's better like this."]},   # Kyle, 28 Dec
     "3-7": {"joins": ["tzayul"], "joinLines": ["I've never had friends to be loud for. I'll try to be worth the noise."]},
     "3-12": {"joins": ["ollin"], "joinLines": ["I always waited at the water stairs and counted you all home. Now I can count from the boat."]},
-    "4-19": {"requiredHero": "tezca_prince"},
+    "4-13": {"requiredHero": "tezca_prince"},
     "6-17": {"soloHero": "bram"},
     "10-11": {"requiredHero": "bram"},
     "11-26": {"requiredHero": "kael"},
@@ -31,10 +31,10 @@ _set(2, 7, 7, "hector", "hildergrant", "thane")    # Reyn is in the granary; Tha
 _set(2, 10, 10, "hector", "hildergrant", "thane")
 _set(3, 4, 7, "hector", "reyn")
 _set(3, 8, 9, "hector", "reyn", "tzayul")          # he jumps into the canoe at 3-7's end
-_set(4, 1, 7, "hector", "bram", "tzayul")          # Reyn stays in the east
-_set(4, 9, 15, "hector", "bram", "ollin")          # the tunnel; Tzayul is at the feast
-_set(4, 16, 18, "hector", "bram", "tzayul")
-_set(4, 20, 21, "hector", "bram", "xico")          # he follows them once 4-19 is won
+_set(4, 1, 5, "hector", "bram", "tzayul")          # Reyn stays in the east
+_set(4, 7, 10, "hector", "bram", "ollin")         # the tunnel; Tzayul is at the feast
+_set(4, 11, 12, "hector", "bram", "tzayul")
+_set(4, 14, 14, "hector", "bram", "xico")          # he follows them once 4-13 is won
 _set(5, 3, 8, "ari", "tavi", "nilo")
 _set(5, 13, 16, "tavi", "nilo")                    # Ari stays with the canoe
 _set(6, 2, 3, "xico", "bram", "tzayul")            # Tlachi stays home

@@ -50,12 +50,7 @@ def card(name, bg, text):
 
 stage("4-1", "The Road South", 22, 1.1, [[T, W], [T, W, C]], "road",
       card("The Road South", "sky", "The salt road runs south out of the lake country. Bram leads, because Bram says he knows the way. He does not."))
-stage("4-2", "The Salt Road", 22, 1.1, [[W, C], [W, W, C]], "road",
-      card("The Salt Road", "sky", "White salt pans shimmer in the heat. Something has been eating the salt traders' mules."))
-stage("4-3", "The Southern Hills", 23, 1.1, [[T, C], [T, T, W]], "road",
-      card("The Southern Hills", "dusk", "Terraced hills and the first maize of Tlaxcatlan. The beasts here have been driven too."))
-
-stage("4-4", "Xico in the Maize", 23, 1.0, [], "",
+stage("4-2", "Xico in the Maize", 23, 1.0, [], "",
       ("Xico in the Maize", "sky", [
           ("N", "Maize on every terrace, taller than Bram. The rows rustle on both sides. Then they go silent."),
           ("S", "pip", "frightened", "Why did it go quiet?"),
@@ -80,10 +75,10 @@ stage("4-4", "Xico in the Maize", 23, 1.0, [], "",
           ("C", "xico", [("Thank you, Xico.", ""), ("Why help us?", "I'm not helping. I'm watching.")]),
       ]))
 
-stage("4-5", "Between the Rows", 23, 1.1, [[TW, TW], [TW, IG, TW]], "",
+stage("4-3", "Between the Rows", 23, 1.1, [[TW, TW], [TW, IG, TW]], "",
       card("Between the Rows", "sky", "Between the rows, a Tlaxcatlan patrol with new blades that catch the sun won't take Xico's word that the strangers are guests. Xico steps back and lets them find out. \"Steel,\" he mutters. \"My lord's new toys.\""))
 
-stage("4-6", "The Ballgame", 24, 1.0, [], "",
+stage("4-4", "The Ballgame", 24, 1.0, [], "",
       ("The Ballgame", "sky", [
           ("N", "Tlaxcatlan's ball court: two sloping stone walls, a stone ring high on each, and what looks like the whole city on the terraces above. On a shaded bench sits an old sloth in a crown of golden maize leaves."),
           ("S", "Maxixcatl", None, "Balam's son. Here. In my court. ...Speak slowly. I am old, and you are young, and the young talk too fast."),
@@ -113,7 +108,7 @@ stage("4-6", "The Ballgame", 24, 1.0, [], "",
           ("S", "tezca_prince", "serious", "Another one. Another chain."),
       ]))
 
-stage("4-7", "Shadow on the Wall", 24, 1.1, [[VB]], "",
+stage("4-5", "Shadow on the Wall", 24, 1.1, [[VB]], "",
       ("Shadow on the Wall", "night", [
           ("N", "Night, in the guest rooms. Everyone is asleep. Almost everyone."),
           ("N", "A shutter swings open without a sound. A shadow comes over the sill, darker than the dark, and crosses the floor to where Tezca sleeps. Steel slides from a sheath."),
@@ -135,7 +130,7 @@ stage("4-7", "Shadow on the Wall", 24, 1.1, [[VB]], "",
           ("S", "hector", None, "No. That was the best thing anyone's ever done."),
       ]))
 
-stage("4-8", "Xico's Secret", 24, 1.0, [], "",
+stage("4-6", "Xico's Secret", 24, 1.0, [], "",
       ("Xico's Secret", "night", [
           ("N", "Minutes later, a knock at the broken shutter. Xico climbs in, bruised from the ballgame, and stops dead at the wreckage."),
           ("S", "xico", "surprised", "The panther. He was here."),
@@ -162,7 +157,7 @@ stage("4-8", "Xico's Secret", 24, 1.0, [], "",
           ("S", "bram", "happy", "We'll see."),
       ]))
 
-stage("4-9", "Shadow in the Granary", 25, 1.1, [[TW, IR], [TW, IR, TW]], "",
+stage("4-7", "Shadow in the Granary", 25, 1.1, [[TW, IR], [TW, IR, TW]], "",
       ("Shadow in the Granary", "dusk", [
           ("N", "The next evening. Across the city the feast drums are starting; Tezca and Tzayul are already walking up to the hall's front doors. The tunnel team slips into the old granary by a side door, and hears it before they see it: steel on obsidian, a grunt of pain, a body hitting grain sacks."),
           ("N", "In the moonlight from the roof-hole, Xico is fighting for his life. The panther moves round him like smoke, and every pass leaves a new cut."),
@@ -183,7 +178,7 @@ stage("4-9", "Shadow in the Granary", 25, 1.1, [[TW, IR], [TW, IR, TW]], "",
           ("S", "xico", "determined", "I'm still under oath. Until he says it to my face, I'm still under oath. ...Go. The tunnel's there. I'm going to the feast, to stand behind his chair where he can see me."),
       ]))
 
-stage("4-10", "The Tight Bend", 25, 1.1, [[G, W], [G, W, G]], "",
+stage("4-8", "The Tight Bend", 25, 1.1, [[G, W], [G, W, G]], "",
       ("The Tight Bend", "night", [
           ("N", "The tunnel narrows to a crack between two shoulders of rock. Tlachi goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram."),
           ("S", "bram", "happy", "It's fine. It's fine. I'm mostly tail."),
@@ -203,10 +198,7 @@ stage("4-10", "The Tight Bend", 25, 1.1, [[G, W], [G, W, G]], "",
           ("S", "hector", None, "Everybody's telling the Pit about the oil."),
       ]))
 
-stage("4-11", "Deeper", 26, 1.1, [[W, M], [W, M, C]], "",
-      card("Deeper", "night", "The tunnel dips under the city: roots, cold water, and things that like the dark."))
-
-stage("4-12", "Well Done", 26, 1.1, [[W, G], [W, W, G]], "",
+stage("4-9", "Well Done", 26, 1.1, [[W, G], [W, W, G]], "",
       ("Well Done", "night", [
           ("N", "The tunnel ends at the bottom of an old dry well. High above: a square of torchlight, and the sound of a great many people eating."),
           ("S", "hector", "serious", "The storerooms are above us. Someone has to climb up and drop a rope."),
@@ -222,10 +214,7 @@ stage("4-12", "Well Done", 26, 1.1, [[W, G], [W, W, G]], "",
           ("N", "Behind them, something is coming up the tunnel."),
       ]))
 
-stage("4-13", "The Dark Stretch", 27, 1.1, [[C, W], [C, W, M]], "",
-      card("The Dark Stretch", "night", "Up the rope and into the storerooms' lower passages. The torches are out down here, on purpose."))
-
-stage("4-14", "The Lantern", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
+stage("4-10", "The Lantern", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
       ("The Lantern", "night", [
           ("N", "Total dark. Ollin's oil pot is empty; it went on Bram."),
           ("S", "ollin", "sad", "I packed four spare torches. A fire drill. A blanket. Honey rolls. And not one drop of extra oil."),
@@ -238,10 +227,7 @@ stage("4-14", "The Lantern", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
           ("N", "In the green light: rows of crates stamped with a foreign mark, the gleam of steel between the slats, and at the far end of the room, a black shape in chains of light, back already as if he had never left. He doesn't move. Nobody has told him to. Between him and the crew, the storeroom guards turn round."),
       ]))
 
-stage("4-15", "Under the Feast Hall", 28, 1.15, [[TW, HD], [IR, TW, HD]], "",
-      card("Under the Feast Hall", "night", "Crates of steel blades, a foreign mark burned into every lid. Above their heads, the feast. Upstairs, someone has heard the fighting."))
-
-stage("4-16", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
+stage("4-11", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
       ("Boss: Durgan at the feast", "palace", [
           ("N", "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Mateo stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him."),
           ("N", "Tzayul steps forward. His voice shakes on the first word, then fills the hall."),
@@ -284,7 +270,7 @@ stage("4-16", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
           ("S", "tezca_prince", "yelling", "Everyone, down! Back through the floor!"),
       ]), boss=True)
 
-stage("4-17", "Boss: Vesper", 29, 1.2, [[VB], [VF]], "",
+stage("4-12", "Boss: Vesper", 29, 1.2, [[VB], [VF]], "",
       ("Boss: Vesper", "night", [
           ("N", "The whole crew drops back down through the broken floor, Xico with them. In the storeroom, the chains of light pull tight. The black panther rises without a sound. The last order the old lord gave him still holds: nobody leaves."),
           ("S", "rowan", "sad", "He's not looking at us. He's looking through us."),
@@ -308,10 +294,7 @@ stage("4-17", "Boss: Vesper", 29, 1.2, [[VB], [VF]], "",
           ("N", "He is gone like a shadow at noon. Tochin waves at the empty air, just in case."),
       ]), boss=True)
 
-stage("4-18", "Back Through the Tunnel", 29, 1.15, [[TW, W], [TW, W, TW]], "",
-      card("Back Through the Tunnel", "night", "Back down the well and through the dark, all of them now, because the front door is full of Tlaxcatlan guards with new steel."))
-
-stage("4-19", "Boss: Xico", 30, 1.2, [[XI]], "",
+stage("4-13", "Boss: Xico", 30, 1.2, [[XI]], "",
       ("Boss: Xico", "night", [
           ("N", "The granary, at the tunnel's mouth. The crew climbs out into the starlight, breathing hard. Xico doesn't. He stays in the doorway, spear in hand."),
           ("S", "xico", "serious", "Before we go one step further. My lord isn't my lord any more."),
@@ -336,10 +319,7 @@ stage("4-19", "Boss: Xico", 30, 1.2, [[XI]], "",
           ("S", "xico", "happy", "Best thing anyone's said to me all day."),
       ]), boss=True)
 
-stage("4-20", "Through the Maize", 30, 1.15, [[TW, IG], [TW, TW, IG]], "",
-      card("Through the Maize", "dawn", "Out through the maize at a run, the city's drums sounding the alarm. Patrols with new steel behind them, and Xico knowing every row."))
-
-stage("4-21", "Boss: Mateo on the bridge", 31, 1.25, [[KA]], "",
+stage("4-14", "Boss: Mateo on the bridge", 31, 1.25, [[KA]], "",
       ("Boss: Mateo on the bridge", "dawn", [
           ("N", "Dawn. A rope bridge over a deep gorge, the last way north. In the middle of it stands the tiger in black-and-steel armour, sword drawn."),
           ("S", "kael", None, "Stone."),
@@ -359,7 +339,7 @@ stage("4-21", "Boss: Mateo on the bridge", 31, 1.25, [[KA]], "",
           ("S", "rowan", None, "I think he knows a lot of words. He just picks one."),
       ]), boss=True)
 
-stage("4-22", "Second Homecoming", 31, 1.0, [], "home",
+stage("4-15", "Second Homecoming", 31, 1.0, [], "home",
       ("Second Homecoming", "council", [
           ("N", "The council chamber. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other."),
           ("S", "Itzel", "serious", "Two. The wheel grows stronger. I felt it wake a little more, the night you freed your panther."),

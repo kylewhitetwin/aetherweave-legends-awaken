@@ -4204,87 +4204,23 @@
   },
   {
    "id": "4-2",
-   "name": "The Salt Road",
-   "chapter": 3,
-   "level": 12,
-   "boss": false,
-   "intro": "stage_4-2",
-   "outro": "",
-   "place": "road",
-   "power": 0.95,
-   "attack": 0.957,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "direwolf",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "4-3",
-   "name": "The Southern Hills",
-   "chapter": 3,
-   "level": 13,
-   "boss": false,
-   "intro": "stage_4-3",
-   "outro": "",
-   "place": "road",
-   "power": 0.67,
-   "attack": 1.177,
-   "waves": [
-    {
-     "enemies": [
-      "cragroller",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "cragroller",
-      "direwolf"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "4-4",
    "name": "Xico in the Maize",
    "chapter": 3,
    "level": 13,
    "boss": false,
-   "intro": "stage_4-4",
+   "intro": "stage_4-2",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "4-5",
+   "id": "4-3",
    "name": "Between the Rows",
    "chapter": 3,
    "level": 13,
    "boss": false,
-   "intro": "stage_4-5",
+   "intro": "stage_4-3",
    "outro": "",
    "place": "",
    "power": 0.67,
@@ -4311,25 +4247,25 @@
    ]
   },
   {
-   "id": "4-6",
+   "id": "4-4",
    "name": "The Ballgame",
    "chapter": 3,
    "level": 14,
    "boss": false,
-   "intro": "stage_4-6",
+   "intro": "stage_4-4",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "4-7",
+   "id": "4-5",
    "name": "Shadow on the Wall",
    "chapter": 3,
    "level": 14,
    "boss": false,
-   "intro": "stage_4-7",
-   "outro": "stage_4-7_after",
+   "intro": "stage_4-5",
+   "outro": "stage_4-5_after",
    "place": "",
    "power": 1.25,
    "attack": 1.084,
@@ -4347,25 +4283,25 @@
    ]
   },
   {
-   "id": "4-8",
+   "id": "4-6",
    "name": "Xico's Secret",
    "chapter": 3,
    "level": 14,
    "boss": false,
-   "intro": "stage_4-8",
+   "intro": "stage_4-6",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "4-9",
+   "id": "4-7",
    "name": "Shadow in the Granary",
    "chapter": 3,
    "level": 14,
    "boss": false,
-   "intro": "stage_4-9",
-   "outro": "stage_4-9_after",
+   "intro": "stage_4-7",
+   "outro": "stage_4-7_after",
    "place": "",
    "power": 0.61,
    "attack": 1.433,
@@ -4391,13 +4327,13 @@
    ]
   },
   {
-   "id": "4-10",
+   "id": "4-8",
    "name": "The Tight Bend",
    "chapter": 3,
    "level": 14,
    "boss": false,
-   "intro": "stage_4-10",
-   "outro": "stage_4-10_after",
+   "intro": "stage_4-8",
+   "outro": "stage_4-8_after",
    "place": "",
    "power": 0.85,
    "attack": 1.045,
@@ -4423,44 +4359,12 @@
    ]
   },
   {
-   "id": "4-11",
-   "name": "Deeper",
-   "chapter": 3,
-   "level": 15,
-   "boss": false,
-   "intro": "stage_4-11",
-   "outro": "",
-   "place": "",
-   "power": 0.98,
-   "attack": 1.253,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "mossling",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "ollin"
-   ]
-  },
-  {
-   "id": "4-12",
+   "id": "4-9",
    "name": "Well Done",
    "chapter": 3,
    "level": 15,
    "boss": false,
-   "intro": "stage_4-12",
+   "intro": "stage_4-9",
    "outro": "",
    "place": "",
    "power": 0.78,
@@ -4487,44 +4391,12 @@
    ]
   },
   {
-   "id": "4-13",
-   "name": "The Dark Stretch",
-   "chapter": 3,
-   "level": 15,
-   "boss": false,
-   "intro": "stage_4-13",
-   "outro": "",
-   "place": "",
-   "power": 0.98,
-   "attack": 1.214,
-   "waves": [
-    {
-     "enemies": [
-      "cinderbat",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "cinderbat",
-      "direwolf",
-      "mossling"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "ollin"
-   ]
-  },
-  {
-   "id": "4-14",
+   "id": "4-10",
    "name": "The Lantern",
    "chapter": 3,
    "level": 15,
    "boss": false,
-   "intro": "stage_4-14",
+   "intro": "stage_4-10",
    "outro": "",
    "place": "",
    "power": 0.59,
@@ -4551,45 +4423,13 @@
    ]
   },
   {
-   "id": "4-15",
-   "name": "Under the Feast Hall",
-   "chapter": 3,
-   "level": 16,
-   "boss": false,
-   "intro": "stage_4-15",
-   "outro": "",
-   "place": "",
-   "power": 0.58,
-   "attack": 1.137,
-   "waves": [
-    {
-     "enemies": [
-      "tlaxcatlan_warrior",
-      "warhound_tracker"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_ram",
-      "tlaxcatlan_warrior",
-      "warhound_tracker"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "ollin"
-   ]
-  },
-  {
-   "id": "4-16",
+   "id": "4-11",
    "name": "Boss: Durgan at the feast",
    "chapter": 3,
    "level": 16,
    "boss": true,
-   "intro": "stage_4-16",
-   "outro": "stage_4-16_after",
+   "intro": "stage_4-11",
+   "outro": "stage_4-11_after",
    "place": "",
    "power": 0.81,
    "attack": 1.355,
@@ -4613,13 +4453,13 @@
    ]
   },
   {
-   "id": "4-17",
+   "id": "4-12",
    "name": "Boss: Vesper",
    "chapter": 3,
    "level": 16,
    "boss": true,
-   "intro": "stage_4-17",
-   "outro": "stage_4-17_after",
+   "intro": "stage_4-12",
+   "outro": "stage_4-12_after",
    "place": "",
    "power": 0.61,
    "attack": 0.939,
@@ -4642,45 +4482,13 @@
    ]
   },
   {
-   "id": "4-18",
-   "name": "Back Through the Tunnel",
-   "chapter": 3,
-   "level": 16,
-   "boss": false,
-   "intro": "stage_4-18",
-   "outro": "",
-   "place": "",
-   "power": 0.62,
-   "attack": 1.0,
-   "waves": [
-    {
-     "enemies": [
-      "tlaxcatlan_warrior",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "tlaxcatlan_warrior",
-      "direwolf",
-      "tlaxcatlan_warrior"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "tzayul"
-   ]
-  },
-  {
-   "id": "4-19",
+   "id": "4-13",
    "name": "Boss: Xico",
    "chapter": 3,
    "level": 17,
    "boss": true,
-   "intro": "stage_4-19",
-   "outro": "stage_4-19_after",
+   "intro": "stage_4-13",
+   "outro": "stage_4-13_after",
    "place": "",
    "power": 1.21,
    "attack": 1.015,
@@ -4694,45 +4502,13 @@
    "requiredHero": "tezca_prince"
   },
   {
-   "id": "4-20",
-   "name": "Through the Maize",
-   "chapter": 3,
-   "level": 17,
-   "boss": false,
-   "intro": "stage_4-20",
-   "outro": "",
-   "place": "",
-   "power": 0.65,
-   "attack": 1.015,
-   "waves": [
-    {
-     "enemies": [
-      "tlaxcatlan_warrior",
-      "ironshod_badger"
-     ]
-    },
-    {
-     "enemies": [
-      "tlaxcatlan_warrior",
-      "tlaxcatlan_warrior",
-      "ironshod_badger"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "bram",
-    "xico"
-   ]
-  },
-  {
-   "id": "4-21",
+   "id": "4-14",
    "name": "Boss: Mateo on the bridge",
    "chapter": 3,
    "level": 17,
    "boss": true,
-   "intro": "stage_4-21",
-   "outro": "stage_4-21_after",
+   "intro": "stage_4-14",
+   "outro": "stage_4-14_after",
    "place": "",
    "power": 1.1,
    "attack": 1.09,
@@ -4750,12 +4526,12 @@
    ]
   },
   {
-   "id": "4-22",
+   "id": "4-15",
    "name": "Second Homecoming",
    "chapter": 3,
    "level": 17,
    "boss": false,
-   "intro": "stage_4-22",
+   "intro": "stage_4-15",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -25017,36 +24793,6 @@
    "id": "stage_4-2",
    "owner": "",
    "episode": -1,
-   "title": "The Salt Road",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "White salt pans shimmer in the heat. Something has been eating the salt traders' mules.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Southern Hills",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Terraced hills and the first maize of Tlaxcatlan. The beasts here have been driven too.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-4",
-   "owner": "",
-   "episode": -1,
    "title": "Xico in the Maize",
    "background": "sky",
    "lines": [
@@ -25208,7 +24954,7 @@
    ]
   },
   {
-   "id": "stage_4-5",
+   "id": "stage_4-3",
    "owner": "",
    "episode": -1,
    "title": "Between the Rows",
@@ -25223,7 +24969,7 @@
    ]
   },
   {
-   "id": "stage_4-6",
+   "id": "stage_4-4",
    "owner": "",
    "episode": -1,
    "title": "The Ballgame",
@@ -25421,7 +25167,7 @@
    ]
   },
   {
-   "id": "stage_4-7",
+   "id": "stage_4-5",
    "owner": "",
    "episode": -1,
    "title": "Shadow on the Wall",
@@ -25511,7 +25257,7 @@
    ]
   },
   {
-   "id": "stage_4-7_after",
+   "id": "stage_4-5_after",
    "owner": "",
    "episode": -1,
    "title": "Shadow on the Wall",
@@ -25567,7 +25313,7 @@
    ]
   },
   {
-   "id": "stage_4-8",
+   "id": "stage_4-6",
    "owner": "",
    "episode": -1,
    "title": "Xico's Secret",
@@ -25754,7 +25500,7 @@
    ]
   },
   {
-   "id": "stage_4-9",
+   "id": "stage_4-7",
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
@@ -25820,7 +25566,7 @@
    ]
   },
   {
-   "id": "stage_4-9_after",
+   "id": "stage_4-7_after",
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
@@ -25888,7 +25634,7 @@
    ]
   },
   {
-   "id": "stage_4-10",
+   "id": "stage_4-8",
    "owner": "",
    "episode": -1,
    "title": "The Tight Bend",
@@ -25984,7 +25730,7 @@
    ]
   },
   {
-   "id": "stage_4-10_after",
+   "id": "stage_4-8_after",
    "owner": "",
    "episode": -1,
    "title": "The Tight Bend",
@@ -26010,22 +25756,7 @@
    ]
   },
   {
-   "id": "stage_4-11",
-   "owner": "",
-   "episode": -1,
-   "title": "Deeper",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The tunnel dips under the city: roots, cold water, and things that like the dark.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-12",
+   "id": "stage_4-9",
    "owner": "",
    "episode": -1,
    "title": "Well Done",
@@ -26115,22 +25846,7 @@
    ]
   },
   {
-   "id": "stage_4-13",
-   "owner": "",
-   "episode": -1,
-   "title": "The Dark Stretch",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Up the rope and into the storerooms' lower passages. The torches are out down here, on purpose.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-14",
+   "id": "stage_4-10",
    "owner": "",
    "episode": -1,
    "title": "The Lantern",
@@ -26201,22 +25917,7 @@
    ]
   },
   {
-   "id": "stage_4-15",
-   "owner": "",
-   "episode": -1,
-   "title": "Under the Feast Hall",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Crates of steel blades, a foreign mark burned into every lid. Above their heads, the feast. Upstairs, someone has heard the fighting.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-16",
+   "id": "stage_4-11",
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan at the feast",
@@ -26430,7 +26131,7 @@
    ]
   },
   {
-   "id": "stage_4-16_after",
+   "id": "stage_4-11_after",
    "owner": "",
    "episode": -1,
    "title": "Durgan",
@@ -26530,7 +26231,7 @@
    ]
   },
   {
-   "id": "stage_4-17",
+   "id": "stage_4-12",
    "owner": "",
    "episode": -1,
    "title": "Boss: Vesper",
@@ -26602,7 +26303,7 @@
    ]
   },
   {
-   "id": "stage_4-17_after",
+   "id": "stage_4-12_after",
    "owner": "",
    "episode": -1,
    "title": "Vesper",
@@ -26684,22 +26385,7 @@
    ]
   },
   {
-   "id": "stage_4-18",
-   "owner": "",
-   "episode": -1,
-   "title": "Back Through the Tunnel",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Back down the well and through the dark, all of them now, because the front door is full of Tlaxcatlan guards with new steel.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-19",
+   "id": "stage_4-13",
    "owner": "",
    "episode": -1,
    "title": "Boss: Xico",
@@ -26779,7 +26465,7 @@
    ]
   },
   {
-   "id": "stage_4-19_after",
+   "id": "stage_4-13_after",
    "owner": "",
    "episode": -1,
    "title": "Xico",
@@ -26860,22 +26546,7 @@
    ]
   },
   {
-   "id": "stage_4-20",
-   "owner": "",
-   "episode": -1,
-   "title": "Through the Maize",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Out through the maize at a run, the city's drums sounding the alarm. Patrols with new steel behind them, and Xico knowing every row.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-21",
+   "id": "stage_4-14",
    "owner": "",
    "episode": -1,
    "title": "Boss: Mateo on the bridge",
@@ -26946,7 +26617,7 @@
    ]
   },
   {
-   "id": "stage_4-21_after",
+   "id": "stage_4-14_after",
    "owner": "",
    "episode": -1,
    "title": "Mateo",
@@ -27008,7 +26679,7 @@
    ]
   },
   {
-   "id": "stage_4-22",
+   "id": "stage_4-15",
    "owner": "",
    "episode": -1,
    "title": "Second Homecoming",

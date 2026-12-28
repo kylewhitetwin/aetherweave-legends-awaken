@@ -78,7 +78,7 @@ namespace Aetherweave
         public const int EconomyVersion = 1;
 
         /// <summary>The campaign version new saves start in (SaveData.campaign).</summary>
-        public const int CampaignVersion = 5;   // 3: Chapter I has 11 missions, not 16; 4: Chapter II has 10, not 16; 5: Chapter III has 12, not 17
+        public const int CampaignVersion = 6;   // 3: Chapter I has 11 missions, not 16; 4: Chapter II has 10, not 16; 5: Chapter III has 12, not 17; 6: Chapter 4 has 15
 
         /// <summary>The story restarts in the new campaign (owner, 25 Dec): old stage clears, stars and seen intros go, the features
         /// they had opened stay open, and a player who had got anywhere gets a thank-you mail. Heroes, gear and currency are kept.</summary>
@@ -103,6 +103,7 @@ namespace Aetherweave
             if (Save.campaign < 3) Renumber("1-8 1-10 1-11 1-12 1-14", "1-9>1-8 1-13>1-9 1-15>1-10 1-16>1-11");
             if (Save.campaign < 4) Renumber("2-3 2-4 2-6 2-7 2-9 2-15", "2-5>2-3 2-8>2-4 2-10>2-5 2-11>2-6 2-12>2-7 2-13>2-8 2-14>2-9 2-16>2-10");
             if (Save.campaign < 5) Renumber("3-4 3-6 3-9 3-12 3-14", "3-5>3-4 3-7>3-5 3-8>3-6 3-10>3-7 3-11>3-8 3-13>3-9 3-15>3-10 3-16>3-11 3-17>3-12");
+            if (Save.campaign < 6) Renumber("4-2 4-3 4-11 4-13 4-15 4-18 4-20", "4-4>4-2 4-5>4-3 4-6>4-4 4-7>4-5 4-8>4-6 4-9>4-7 4-10>4-8 4-12>4-9 4-14>4-10 4-16>4-11 4-17>4-12 4-19>4-13 4-21>4-14 4-22>4-15");
             Save.campaign = CampaignVersion;
         }
 

@@ -6148,7 +6148,7 @@ namespace Aetherweave
         /// REMINDER (owner, 26 Dec): the Weaver is taken at 11-27 and the city opens again after Act 2's prologue, where the Weaver
         /// reunites with Tezca. When that stage exists, set this and BartholomewFreed to it.
         public const string DurganFreed = "11-30";   // owner, 26 Dec: Durgan is Aldent's until 11-23 and then fades, so his lodge, Bram's scenes that name him and the "F>" lines wait for Act 2 (after 11-30)
-        public const string TlaxcatlanFeast = "4-16";   // the new campaign (25 Dec): 4-16, Durgan at the feast
+        public const string TlaxcatlanFeast = "4-11";   // the new campaign (25 Dec): 4-11, Durgan at the feast
 
         /// <summary>A stage id no campaign has: the scenes it gates stay locked until the owner reviews their lore (25 Dec).</summary>
         public const string LoreReview = "lore-review";
@@ -6169,7 +6169,7 @@ namespace Aetherweave
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
                 case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
                 case "kael/kael_final1": case "kael/kael_final2": return "9-16";
-                case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Mateo is there, and first appears at 4-21
+                case "hildergrant/tavern": return "4-14";   // owner, 26 Dec: Mateo is there, and first appears at 4-14
                 // owner, 26 Dec: Lucien, Noct and Ishan each left Aldent's company. It's first met at 2-6, and Aldent is first named at 8-6
                 case "lucien/lucien_terrace": case "lucien/bath": return "2-6";
                 case "lucien/room": case "lucien/lucien_final1": case "lucien/lucien_final2": return "8-6";

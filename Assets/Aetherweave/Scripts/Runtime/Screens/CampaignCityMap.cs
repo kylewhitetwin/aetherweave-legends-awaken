@@ -71,7 +71,7 @@ namespace Aetherweave
             { "3-10", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
             { "3-11", new Vector2(-14f, 74f) },      // the envoy named before the council
             { "3-12", new Vector2(138f, 4f) },       // setting out again from the East Gate
-            { "4-22", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
+            { "4-15", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
             { "5-1",  new Vector2(-60f, 84f) },      // Elden's desk in the palace archive
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing
             { "5-18", new Vector2(-64f, 100f) },     // Chapter V's homecoming: the archive, then the council
