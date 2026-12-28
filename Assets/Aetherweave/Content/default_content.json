@@ -4176,7 +4176,7 @@
    "level": 12,
    "boss": false,
    "intro": "stage_4-1",
-   "outro": "",
+   "outro": "stage_4-1_after",
    "place": "road",
    "power": 0.85,
    "attack": 1.25,
@@ -24457,6 +24457,459 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Something growls behind the rock with Tochin's drawing on it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-1_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Low Fire",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, on the hill road. The fire has burned low. Bram is snoring like a landslide, and Ollin has fallen asleep sitting up, still holding the spoon. That leaves the boys.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "What does everybody miss? I'll go first. My bed. It has a roof over it.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Honey tamales.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The west gate. At night, when it's quiet.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "You miss work?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...I like the gate.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We had a house on a hill. You could see the smoke from everybody's cooking.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Ours had a pond.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. They all know what happened to the village on the hill, and to the glade.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's all right. It's just strange. I keep missing a place that isn't there.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi takes off his blanket and drops it round the two of them. He doesn't mention it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then miss ours. You live there too. Both of you. I mean it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "...Can I have the room with the balcony?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "No.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "That gets a laugh, and it's easier after that.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "All right. Important question. Is there a girl?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Suddenly everybody is very interested in the fire.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "There's a drummer back home, at the lake gate. She's my age. I've written her eleven proclamations.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What did she say?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I've never read her any! ...Your turn, Mazātl.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Me? No. I don't... I've got seedlings.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Seedlings?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl goes red to the tips of his ears, and tries to hide behind his satchel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Leave him alone. He doesn't have to have one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "...Thank you. They're very good seedlings.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "There's a girl who gathers greens out on the garden islands. She's my age. She's really nice.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Oh?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She'd bring me a basket. Every market day. Little cakes, and berries, and one time a whole roasted squash. And she'd give me the biggest smile I've ever seen.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Every market day?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Every one! I never thought anything of it. I mean, she's nice to everybody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "She's never brought me a basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Or me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Or anybody, Tochin.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tochin thinks about this very hard. His ears go slowly up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "...I'd just really like a basket right now.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Tlachi's got one too. The girl with the sticks.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everyone expects Tlachi to say no. He looks at the fire for a while.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's not like that. She lives by the west gate. When we were small we fought with sticks every day, until it got dark. She was better than me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Better than you?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "She broke my thumb once. She laughed so hard she fell in the canal.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's nearly smiling. Then he isn't.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "One day she came to the gate without her stick. She said she couldn't play any more. She didn't say why. I knew why. It was because she's a girl.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What did you do?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I asked my father to just let her play. He said women only fight when the men are weak. He said she stays home because she believes in us.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fire pops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Did anybody ask her?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi opens his mouth. Nothing comes out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...No.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I see her at the well sometimes. She says \"good morning, shield-bearer\", as if we'd never met. I miss playing with her. Even if it was against the rules.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody makes a joke. Even Tzayul.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "When we get home, take her a stick.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's against the rules, young lord.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know. Take her a good one.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi doesn't answer. But he picks a long, straight branch out of the firewood, looks down the length of it, and puts it by his pack instead of on the fire.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "What about you, Tezca? You're a prince. They must line up.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They bow. That's all they do. They look at the floor until I've gone. I don't even know what any of them sounds like. You're the first people who ever told me to shut up.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Shut up, young lord.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "See? Like that. ...I never had friends. I had guards.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I'm your guard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You're my best friend, you idiot.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...You too.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I miss home too.",
+       "reply": "Then you can miss ours, until you find yours."
+      },
+      {
+       "text": "This feels like home.",
+       "reply": "...Yeah. It does, doesn't it?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The snoring stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Some of us are trying to sleep. ...Read her the proclamation, lad.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By the time the fire is out, Tochin is asleep against Tlachi's shoulder, with his helmet over his eyes. Tlachi's arm has gone numb. He doesn't move it until morning.",
      "choices": []
     }
    ]
