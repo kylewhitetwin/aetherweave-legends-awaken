@@ -20669,7 +20669,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters.",
+     "text": "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters.",
      "choices": []
     },
     {
@@ -20721,7 +20721,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The porters head back to the forge. Garrick hums the whole way.",
+     "text": "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.",
      "choices": []
     }
    ]
@@ -20731,7 +20731,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Runner",
-   "background": "palace",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",

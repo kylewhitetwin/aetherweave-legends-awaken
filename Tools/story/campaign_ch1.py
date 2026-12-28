@@ -275,17 +275,17 @@ stage("1-9", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
 
 stage("1-10", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
       ("Mapach's Orders", "dusk", [
-          ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters."),
+          ("N", "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters."),
           ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
           ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
           ("S", "jasper", "happy", "I read everything I carry. How else would I know which ones are urgent?"),
           ("N", "He hands Tezca a letter."),
           ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
       ]),
-      ("Mapach's Orders", "dusk", [("N", "The porters head back to the forge. Garrick hums the whole way.")]))
+      ("Mapach's Orders", "dusk", [("N", "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.")]))
 
 stage("1-11", "The Runner", 9, 0.95, [],
-      ("The Runner", "palace", [
+      ("The Runner", "palace_hall_night", [
           ("N", "Evening. The council is sitting late, and Tezca and the Weaver are waiting beyond the pillars, reporting the day to Ollin, who is mostly relieved they're home."),
           ("N", "Feet slap on stone. A small mouse in a runner's sash comes flying up the corridor and nearly crashes into them."),
           ("S", "tavi", "surprised", "The Chief! I have to... the Chief!"),
