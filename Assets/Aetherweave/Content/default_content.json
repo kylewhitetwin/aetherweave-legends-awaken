@@ -4499,7 +4499,13 @@
      ]
     }
    ],
-   "requiredHero": "tezca_prince"
+   "requiredHero": "tezca_prince",
+   "joins": [
+    "xico"
+   ],
+   "joinLines": [
+    "I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."
+   ]
   },
   {
    "id": "4-14",
@@ -26535,11 +26541,11 @@
      "text": "",
      "choices": [
       {
-       "text": "I'll break the chain.",
+       "text": "Hold him off.",
        "reply": ""
       },
       {
-       "text": "Just hold him off.",
+       "text": "Get me to his chain.",
        "reply": ""
       }
      ]
@@ -26637,12 +26643,12 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Xico",
-   "background": "night",
+   "background": "tavern_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The granary, at the tunnel's mouth. The crew climbs out into the starlight, breathing hard. Xico doesn't. He stays in the doorway, spear in hand.",
+     "text": "They run back through the tunnel, all of them now, while Tlaxcatlan's guards search the city above. They climb out into the old granary, breathing hard. Starlight falls through the hole in the roof. Xico stops in the doorway, spear in hand, and doesn't let anyone past.",
      "choices": []
     },
     {
@@ -26717,7 +26723,7 @@
    "owner": "",
    "episode": -1,
    "title": "Xico",
-   "background": "night",
+   "background": "tavern_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -26803,7 +26809,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. A rope bridge over a deep gorge, the last way north. In the middle of it stands the tiger in black-and-steel armour, sword drawn.",
+     "text": "They run through the maize until sunrise. The city's drums beat behind them, but Xico knows every row. Then the maize ends at a deep gorge, with one rope bridge across it. It's the only way north.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the middle of the bridge stands the tiger in black-and-steel armour, sword drawn.",
      "choices": []
     },
     {

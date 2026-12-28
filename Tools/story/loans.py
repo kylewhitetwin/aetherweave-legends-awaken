@@ -9,7 +9,7 @@ RULES = {
     "2-7": {"joins": ["thane"], "joinLines": ["I held the line once with nobody beside me. It's better like this."]},   # Kyle, 28 Dec
     "3-7": {"joins": ["tzayul"], "joinLines": ["I've never had friends to be loud for. I'll try to be worth the noise."]},
     "3-12": {"joins": ["ollin"], "joinLines": ["I always waited at the water stairs and counted you all home. Now I can count from the boat."]},
-    "4-13": {"requiredHero": "tezca_prince"},
+    "4-13": {"joins": ["xico"], "joinLines": ["I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."], "requiredHero": "tezca_prince"},
     "6-17": {"soloHero": "bram"},
     "10-11": {"requiredHero": "bram"},
     "11-26": {"requiredHero": "kael"},

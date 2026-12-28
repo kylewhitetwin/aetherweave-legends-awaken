@@ -37,7 +37,7 @@ def cat(c, pad=1.0, toe=1.0):   # a big cat's paw: a three-lobed pad and four ro
 
 
 def xico(c):   # an ocelot's paw, with an old cut across the pad
-    cat(c); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(13); c.set_line_cap(cairo.LINE_CAP_ROUND); c.move_to(196, 392); c.curve_to(238, 368, 276, 340, 330, 318); c.stroke(); c.set_operator(cairo.OPERATOR_OVER)
+    cat(c); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.move_to(214, 404); c.curve_to(222, 372, 262, 352, 268, 300); c.stroke(); c.set_operator(cairo.OPERATOR_OVER)
 
 
 def paint(hero, out):
