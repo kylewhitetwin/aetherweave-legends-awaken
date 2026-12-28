@@ -25647,18 +25647,24 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
-   "background": "dusk",
+   "background": "tavern_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next evening. Across the city the feast drums are starting; Tezca and Tzayul are already walking up to the hall's front doors. The tunnel team slips into the old granary by a side door, and hears it before they see it: steel on obsidian, a grunt of pain, a body hitting grain sacks.",
+     "text": "The next evening. The feast drums are starting. Tezca and Tzayul walk up to the front doors of the feast hall, where everyone can see them.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the moonlight from the roof-hole, Xico is fighting for his life. The panther moves round him like smoke, and every pass leaves a new cut.",
+     "text": "That's the distraction. On the other side of the city, everyone else slips into the old granary to find Xico's tunnel. But somebody is already inside. They hear a grunt of pain, and a body hitting sacks of maize.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the last light from the hole in the roof, Xico is fighting for his life. The panther moves round him like smoke, and every pass leaves a new cut.",
      "choices": []
     },
     {
@@ -25713,7 +25719,7 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
-   "background": "dusk",
+   "background": "tavern_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -25781,12 +25787,18 @@
    "owner": "",
    "episode": -1,
    "title": "The Tight Bend",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The tunnel narrows to a crack between two shoulders of rock. Tlachi goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
+     "text": "The tunnel runs under the whole city, from the granary to the storerooms below the feast. It's cold and wet, and tree roots hang from the ceiling. Then it narrows to a crack between two shoulders of rock.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
      "choices": []
     },
     {
@@ -25877,7 +25889,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Tight Bend",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Say",
@@ -25903,7 +25915,7 @@
    "owner": "",
    "episode": -1,
    "title": "Well Done",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
@@ -25993,7 +26005,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Lantern",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
