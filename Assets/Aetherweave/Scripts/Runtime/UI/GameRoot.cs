@@ -482,7 +482,7 @@ namespace Aetherweave
                 }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
-                case ScreenId.EventGame: { var gev = (EventData)arg ?? Game.DB.ActiveEvent; current = gev != null && gev.miniGame == MiniGameKind.Scales ? (GameScreen)new ScalesScreen(gev) : new FeatherCatchScreen(gev); break; }
+                case ScreenId.EventGame: { var gev = (EventData)arg ?? Game.DB.ActiveEvent; current = gev != null && gev.miniGame == MiniGameKind.Scales ? (GameScreen)new ScalesScreen(gev) : gev != null && gev.miniGame == MiniGameKind.FastWater ? (GameScreen)new RapidsScreen(gev) : new FeatherCatchScreen(gev); break; }
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new HearthScreen(); break;

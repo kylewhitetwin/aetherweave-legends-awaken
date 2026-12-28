@@ -17,6 +17,8 @@ namespace Aetherweave
         public StageData stage;
         [Tooltip("Story missions: the scene to play.")]
         public StoryScene scene;
+        [Tooltip("Opens once the event's game has been finished, or tried EventSys.Tries times, so nobody misses it.")]
+        public bool afterGame;
         [Tooltip("Event currency for every win (repeatable).")]
         public int currencyReward = 30;
         [Tooltip("Once cleared, the mission can be skipped: stamina is spent and the repeatable rewards are given at once.")]
@@ -31,12 +33,16 @@ namespace Aetherweave
     }
 
     /// <summary>Which game an event has. None: the event has no mini-game tab. Append only.</summary>
-    public enum MiniGameKind { FeatherCatch, None, Scales }
+    public enum MiniGameKind { FeatherCatch, None, Scales, FastWater }
 
     [Serializable]
     public class MiniGameReward
     {
         public int score = 10;
+        [Tooltip("A game with levels (Fast Water): 1 to 3, given for finishing that level. 0: the score gives it.")]
+        public int level;
+        [Tooltip("With a level: only for finishing it with one bump or none.")]
+        public bool clean;
         public ShopItemKind kind = ShopItemKind.EventCurrency;
         public int amount = 100;
     }
@@ -88,6 +94,10 @@ namespace Aetherweave
         public List<MiniGameReward> miniGameRewards = new List<MiniGameReward>();
 
         public bool HasStore { get { return store != null && store.Count > 0; } }
+        /// <summary>A small event: scenes and one game, with no fights, store or currency.</summary>
+        public bool IsSmall { get { return missions.Count > 0 && HasGame && !HasStore && !HasFights; } }
+        /// <summary>The game has three levels, each opened by finishing the one before.</summary>
+        public bool HasLevels { get { return miniGame == MiniGameKind.FastWater; } }
         public bool HasGame { get { return miniGame != MiniGameKind.None; } }
         public bool HasFights { get { return missions.Exists(m => m != null && m.kind != EventMissionKind.Story); } }
 

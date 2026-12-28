@@ -293,12 +293,12 @@ namespace Aetherweave
 
         public EventData ActiveEvent
         {
-            // several can run at once: the one that opened last
+            // several can run at once: the one that opened last. A small event has no currency or store, so it is never this one
             get
             {
                 EventData best = null;
                 foreach (var e in events)
-                    if (e != null && e.active && (Game.Save == null || EventSys.Open(e)) && (best == null || string.CompareOrdinal(e.startDate ?? "", best.startDate ?? "") > 0)) best = e;
+                    if (e != null && e.active && !e.IsSmall && (Game.Save == null || EventSys.Open(e)) && (best == null || string.CompareOrdinal(e.startDate ?? "", best.startDate ?? "") > 0)) best = e;
                 return best;
             }
         }
