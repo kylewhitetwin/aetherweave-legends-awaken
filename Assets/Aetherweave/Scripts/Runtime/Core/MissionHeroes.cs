@@ -57,12 +57,8 @@ namespace Aetherweave
                 }
                 else
                 {
-                    // he joins at the team's level, as the First Light's hero does, and takes an empty place in the team
-                    int top = 1;
-                    foreach (var o in save.heroes) top = Mathf.Max(top, o.level);
-                    var h = Game.AddHero(c.id);
-                    if (h == null) continue;
-                    h.level = top;
+                    // he joins at level 1 (Kyle, 28 Dec) and takes an empty place in the team
+                    if (Game.AddHero(c.id) == null) continue;
                     FillTeam(c);
                 }
                 l.Add(j);

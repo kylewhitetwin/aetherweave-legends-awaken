@@ -108,7 +108,7 @@ namespace Aetherweave
                 var levelled = new List<string>();
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
-                var joined = first ? MissionHeroes.Grant(stage) : new List<MissionHeroes.Joined>();   // after the EXP, so he joins at the team's new level
+                var joined = first ? MissionHeroes.Grant(stage) : new List<MissionHeroes.Joined>();
                 Game.Commit();
                 if (!quiet) AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
