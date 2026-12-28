@@ -49,7 +49,19 @@ def card(name, bg, text):
 
 
 stage("4-1", "The Road South", 22, 1.1, [[T, W], [T, W, C]], "road",
-      card("The Road South", "sky", "The salt road runs south out of the lake country. Bram leads, because Bram says he knows the way. He does not."))
+      ("The Road South", "sky", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The road south climbs out of the lake country. Tonatitlan is already small behind the crew. Bram leads, because Bram says he knows the way. He does not.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "ollin", "text": "Bram? We've passed that rock before.", "choices": [], "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "That's a different rock.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "It has my drawing on it.", "choices": [], "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Let's try left this time. We have to reach Tlaxcatlan before Cacamatl's friends sell them any more steel. And if they brought a shard with them, we need to find it.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Tlaxcatlan has fought your father for forty years, young lord. They won't be happy to see us.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Stage", "speaker": "ollin", "text": "", "exit": "fade", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tzayul", "text": "Should I announce us when we get there? Loudly?", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Everyone, at once: No.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Something growls behind the rock with Tochin's drawing on it.", "choices": []}),
+      ]))
+
 stage("4-2", "Xico in the Maize", 23, 1.0, [], "",
       ("Xico in the Maize", "sky", [
           ("N", "Maize on every terrace, taller than Bram. The rows rustle on both sides. Then they go silent."),
