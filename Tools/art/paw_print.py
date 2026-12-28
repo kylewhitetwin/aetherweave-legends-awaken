@@ -1,0 +1,50 @@
+"""Paints the prints heroes leave on the wall when they join (Resources/Mural/print_<id>.png, MuralReveal.cs): 512 x 512, white with
+worn patches, coloured in the game. python3 Tools/art/paw_print.py <id> [...]   Needs cairocffi, numpy and opencv."""
+import cairocffi as cairo, numpy as np, cv2, math, sys, os
+N = 512
+
+
+def finger(c, x, y, a, length, w0, w1, claw=0):
+    """A finger from its root, turned a degrees, w0 wide at the root and w1 at the tip, with a claw if it has one."""
+    c.save(); c.translate(x, y); c.rotate(math.radians(a))
+    c.move_to(-w0, 0); c.curve_to(-w0 * 1.05, -length * .4, -w1, -length * .7, -w1, -length); c.arc(0, -length, w1, math.pi, 2 * math.pi)
+    c.curve_to(w1, -length * .7, w0 * 1.05, -length * .4, w0, 0); c.arc(0, 0, w0, 0, math.pi); c.fill()
+    if claw:
+        t = -length - w1 * .75; c.move_to(-w1 * .5, t); c.curve_to(-w1 * .5, t - claw * .5, 0, t - claw * .8, w1 * .25, t - claw)
+        c.curve_to(w1 * .4, t - claw * .6, w1 * .6, t - claw * .4, w1 * .5, t); c.fill()
+    c.restore()
+
+
+def blob(c, x, y, rx, ry, a=0):
+    c.save(); c.translate(x, y); c.rotate(math.radians(a)); c.scale(rx, ry); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.fill()
+
+
+def tzayul(c):   # a quetzal's hand: three long scaly fingers, a thumb and hooked talons
+    blob(c, 262, 356, 62, 58)
+    for x, y, a, l in ((222, 322, -30, 138), (262, 306, 0, 160), (302, 322, 28, 138)): finger(c, x, y, a, l, 21, 14, 48)
+    finger(c, 214, 380, -78, 92, 20, 14, 40)
+
+
+def ollin(c):   # an axolotl's hand: four short round fingers, no claws
+    blob(c, 256, 350, 78, 68)
+    for x, y, a, l, w in ((196, 316, -42, 78, 25), (234, 292, -13, 104, 26), (280, 292, 14, 104, 26), (318, 318, 44, 76, 25)): finger(c, x, y, a, l, w - 3, w + 2)
+
+
+def paint(hero, out):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, N, N); c = cairo.Context(s); c.set_source_rgba(1, 1, 1, 1); globals()[hero](c)
+    a = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(N, N, 4)[:, :, 3].astype(np.float32) / 255
+    r = np.random.default_rng(sum(map(ord, hero)))
+    noise = lambda k: cv2.resize(r.random((k, k), dtype=np.float32), (N, N), interpolation=cv2.INTER_CUBIC)
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+    a = cv2.remap(a, xx + (noise(60) - .5) * 5, yy + (noise(60) - .5) * 5, cv2.INTER_LINEAR)
+    n = noise(11) * .5 + noise(30) * .3 + noise(90) * .2
+    body = np.clip(1.2 - np.clip((n - .46) * 2.6, 0, 1), .5, 1); worn = np.ones((N, N), np.float32)
+    for _ in range(620):
+        x, y = r.integers(0, N, 2); t = r.random() * math.pi; l = int(r.integers(1, 6))
+        cv2.line(worn, (int(x), int(y)), (int(x + l * math.cos(t)), int(y + l * math.sin(t))), .2, int(r.integers(1, 3)), cv2.LINE_AA)
+    o = np.full((N, N, 4), 255, np.uint8); o[:, :, 3] = (np.clip(a * body * worn, 0, 1) * 255).astype(np.uint8); cv2.imwrite(out, o)
+
+
+if __name__ == "__main__":
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets", "Aetherweave", "Resources", "Mural")
+    for h in sys.argv[1:]: paint(h, os.path.join(d, "print_%s.png" % h))

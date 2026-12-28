@@ -4056,6 +4056,12 @@
    "loans": [
     "hector",
     "reyn"
+   ],
+   "joins": [
+    "tzayul"
+   ],
+   "joinLines": [
+    "I've never had friends to be loud for. I'll try to be worth the noise."
    ]
   },
   {
@@ -23826,30 +23832,46 @@
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Grey dawn. The lake gate's water stairs, canoes tied below, and coyotes and soldiers in iron holding the steps.",
+     "text": "Every drum in Tetzcatlan is beating. The crew run through the dark streets behind Tzayul, down to the lake gate: a wide white stairway that leads down into the water. The sky is starting to turn grey.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "That's the lake gate. Canoes on the other side. Get through, and the lake takes you halfway home.",
+     "text": "There! Canoes, at the bottom of the steps. The road home is on the other side of the lake.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Coyotes and soldiers in steel are standing on the steps.",
+     "choices": []
+    },
+    {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "And you?",
+     "speaker": "reyn",
+     "text": "Of course. This is the gate they use at night. They were already here.",
      "choices": [],
+     "emotion": "serious",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tzayul, what about you? You can't stay here now.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -23862,9 +23884,7 @@
      "kind": "Say",
      "speaker": "reyn",
      "text": "With your tail feathers in every passage between here and the temple?",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -23872,6 +23892,15 @@
      "text": "...Fair.",
      "choices": [],
      "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Talk later. We have to clear those steps!",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerright"
     }
    ]
   },
@@ -23880,12 +23909,12 @@
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its drums still beating.",
+     "text": "The steps are clear. The crew pile into a canoe. Tzayul stays on the stairs, looking back at his city. Its drums are still beating.",
      "choices": []
     },
     {
