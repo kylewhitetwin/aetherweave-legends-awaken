@@ -248,20 +248,30 @@ stage("1-8", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("S", "cuica", "happy", "Nobody stays scared while they're dancing, Prince. They're too busy watching their feet."),
           ("N", "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door."),
           ("S", "elden", "serious", "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings."),
-          ("S", "tezca_prince", "awe", "Broken? The wheel was broken?"),
+          ("S", "tezca_prince", "awe", "A gift? Itzel said the shards were scattered."),
           ("S", "elden", None, "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then."),
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
 stage("1-9", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
-      ("Ore for the Forge", "market", [
+      ("Ore for the Forge", "garrick_forge", [
           ("N", "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead."),
           ("S", "garrick", "serious", "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate."),
           ("S", "tezca_prince", "serious", "We'll bring it."),
           ("S", "garrick", "happy", "Through the rough quarter? Beasts and worse. Mind your feet, Prince, and bring it back in one piece."),
           ("N", "Tezca shows him the arrowhead. Garrick stops humming."),
           ("S", "garrick", "serious", "Iron. I couldn't make that if I tried. That came off a ship."),
-      ]), None)
+      ]),
+      ("Breno's Mask", "market_rooftops", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "On a wall above the rough quarter, a weasel with a dark mask across his eyes is eating a guava.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Before you say anything: no.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "You're the one with the mask.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "I was born with the mask. Nobody ever believes that.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He points the guava down the lane.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "breno", "text": "Quarry gate's that way. Go right at the well. The beasts like the left.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Stage", "speaker": "breno", "exit": "fade"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He's gone before anyone can thank him. So is Tlachi's lunch.", "choices": []}),
+      ]))
 
 stage("1-10", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
       ("Mapach's Orders", "dusk", [

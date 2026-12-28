@@ -3502,7 +3502,7 @@
    "level": 5,
    "boss": false,
    "intro": "stage_1-9",
-   "outro": "",
+   "outro": "stage_1-9_after",
    "power": 0.5,
    "attack": 1.123,
    "waves": [
@@ -20524,7 +20524,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Broken? The wheel was broken?",
+     "text": "A gift? Itzel said the shards were scattered.",
      "choices": [],
      "emotion": "awe"
     },
@@ -20547,7 +20547,7 @@
    "owner": "",
    "episode": -1,
    "title": "Ore for the Forge",
-   "background": "market",
+   "background": "garrick_forge",
    "lines": [
     {
      "kind": "Narrate",
@@ -20592,6 +20592,70 @@
      "text": "Iron. I couldn't make that if I tried. That came off a ship.",
      "choices": [],
      "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-9_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Breno's Mask",
+   "background": "market_rooftops",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On a wall above the rough quarter, a weasel with a dark mask across his eyes is eating a guava.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Before you say anything: no.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're the one with the mask.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I was born with the mask. Nobody ever believes that.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He points the guava down the lane.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Quarry gate's that way. Go right at the well. The beasts like the left.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "breno",
+     "exit": "fade"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's gone before anyone can thank him. So is Tlachi's lunch.",
+     "choices": []
     }
    ]
   },
