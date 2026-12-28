@@ -5,7 +5,7 @@ import json, os
 
 # the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
 RULES = {
-    "8-12": {"joins": ["kusi"], "joinLines": ["I was always afraid of getting there too late. This time I'll be there already."]},
+    "8-12": {"joins": ["kusi"], "joinLines": ["The road ends here. I've always wanted to see what's after the end."], "joins": ["kusi"], "joinLines": ["I was always afraid of getting there too late. This time I'll be there already."]},
     "8-6": {"joins": ["jasper"], "joinLines": ["It says 'come home with them'. And I always deliver."]},
     "7-6": {"joins": ["lanu"], "joinLines": ["I still want to be left alone. Just... not so far away."]},
     "7-3": {"joins": ["finn"], "joinLines": ["I'll swim in front. Always. That way it gets me first."]},

@@ -5599,7 +5599,7 @@
     "kusi"
    ],
    "joinLines": [
-    "I was always afraid of getting there too late. This time I'll be there already."
+    "The road ends here. I've always wanted to see what's after the end."
    ]
   },
   {
@@ -5609,7 +5609,7 @@
    "level": 38,
    "boss": false,
    "intro": "stage_9-1",
-   "outro": "",
+   "outro": "stage_9-1_after",
    "place": "road",
    "power": 1.06,
    "attack": 1.214,
@@ -5641,7 +5641,7 @@
    "level": 39,
    "boss": false,
    "intro": "stage_9-2",
-   "outro": "",
+   "outro": "stage_9-2_after",
    "place": "road",
    "power": 0.49,
    "attack": 1.682,
@@ -35605,12 +35605,185 @@
    "owner": "",
    "episode": -1,
    "title": "The Cloud Forest",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "East from the capital, and down, and down. The great road ends at a last way station; past it, a path of mossy steps drops into cloud. Kusi has never been beyond the station. He mentions this twelve times.",
+     "text": "East from the city in the clouds, and down, and down. The great road ends at the last runners' hut. After it, a path of mossy steps drops into fog. Kusi stops with his toes on the very last stone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "This is it. The end of the road. I've never been past here.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "You said.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I've never...",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Twelve times.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi shuts his eyes, and steps off. Nothing happens.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...It's just more ground.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The trees have beards of moss, and there are flowers on every branch. The mist is so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in it, close and quiet. They aren't birds.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_9-1_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Cloud Forest",
+   "background": "jungle_river",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lower down, the little streams run together and become a river, brown and fast, going east. Reyn crouches over the mud, and holds up one paw. Everybody stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Iron boots. Forty pairs, maybe more. Hounds. And something with claws like hands, that hops. A bird. A very big one.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Aldent's men. How did they get in front of us?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "The cords. Leoncio could read whatever came through the tower. He must have read the old one, too.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn isn't listening. He's walked away from the big trail, to a little cold fire under a tree, all by itself.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "One of them doesn't sleep with the others.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Maybe he snores.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He walks behind them, too. A long way behind. See? His prints are on top of theirs. And he puts his feet down like he doesn't want to wake anybody.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi has stopped in front of the tree. In the thick moss on its trunk are lines, thin and perfectly straight, one under the other. Dozens of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "These are sword cuts. Somebody practises here. Every morning.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He puts his finger in one of the cuts. Then, slowly, he puts the same finger in the long scratch across his own chest plate. He's had it since the bridge.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's the same width. It's the same angle.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...I know this sword.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Mateo.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "So why's he walking behind?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody has an answer.",
      "choices": []
     }
    ]
@@ -35620,13 +35793,104 @@
    "owner": "",
    "episode": -1,
    "title": "Down the River",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kusi lashes balsa logs together with his knot-cord. \"I've never tied a boat,\" he says. \"It's only a very big knot.\" It floats. Mostly. The river carries them east, and the trees close over it like a roof.",
+     "text": "Kusi ties logs together with everything he's got: his spare cord, Mapach's bag strap, and Tlachi's belt.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I've never tied a boat. But it's only a very big knot.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It floats. Mostly. The river takes them, and the trees close over it like a roof.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "How do you steer it?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...How do you what it?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ahead of them, the river starts to roar. And between them and the white water, long shapes slide off the bank.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_9-2_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Down the River",
+   "background": "jungle_river",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The raft lasts exactly as far as the first big rock. The river throws them out, one by one, onto a sandbank.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi counts everybody. Then he counts again. Six. Mapach is standing in water up to his chin, holding the letters above his head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "They're dry. Nobody panic. The letters are dry.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I would like my belt back.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody laughs for long. Reyn is looking downstream, above the trees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Smoke. That's not somebody's supper.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
     }
    ]
   },
@@ -35635,18 +35899,33 @@
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
-   "background": "dusk",
+   "background": "jungle_road",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The village stood on stilts over the river. Now it is black posts in the water, still smoking. Burned nets hang from the poles. On the bank sit the survivors: giant otters, a pair of old river turtles, children wrapped in leaves.",
+     "text": "It used to stand on stilts over the river. Now it's black posts in the water, still smoking. A cooking pot is still hanging over a fire that isn't there. A small wooden boat, a toy, bumps against a post, over and over.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the middle of the ash, a tiger in a dark coat is carrying river water in a clay pot from the ruins and pouring it over the last hut that still has a roof.",
+     "text": "On the bank sit the people who are left: giant otters, two old turtles, children wrapped in leaves. They don't look up. They've stopped being surprised by strangers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...I'll need more bandages.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the middle of the ash, a tiger in a dark coat is filling a clay pot from the river, carrying it to the last hut that still has a roof, and pouring it over the flames. Then he goes back for more. His hands are burned.",
      "choices": []
     },
     {
@@ -35656,12 +35935,12 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi steps in front of Tezca. Mateo doesn't turn round. He fills the pot again.",
+     "text": "Tlachi steps in front of Tezca. The tiger doesn't turn round. He fills the pot again.",
      "choices": []
     },
     {
@@ -35670,7 +35949,7 @@
      "text": "Not today.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -35679,82 +35958,137 @@
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo pours. Stops.",
+     "text": "He pours. He stops.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "No.",
+     "text": "...I told them it was here.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "An old giant otter gets up from the bank, leaning on a paddle.",
+     "text": "An old otter gets up from the bank, leaning on her paddle.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He came four days ago, alone, in a little boat, asking for food. We gave him fish. He paid in iron, which nobody can eat. The next day the others came down the river behind him. The vulture.",
+     "text": "He came five days ago, alone, asking for food. We gave him fish. He tried to pay in iron. \"You can't eat iron,\" we said, and we gave him more fish. He taught my grandson to bow. The next day the others came down the river behind him. A great bald bird in a red coat.",
      "choices": [],
      "name": "Moema",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Say",
-     "speaker": "kusi",
-     "text": "Vulture?",
-     "choices": [],
-     "emotion": "surprised",
      "enter": "fade",
      "at": "center"
     },
     {
      "kind": "Say",
+     "speaker": "kael",
+     "text": "Carrasco.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
      "speaker": "",
-     "text": "A great bald bird in a red coat, who talks like stones in a pot. He wanted the way to the sacred lagoon. We wouldn't give it. So he burned our houses, one at a time, until somebody did.",
+     "text": "He wanted the way to the sacred lagoon. We wouldn't tell him. So he burned a house. And he asked again. And he burned another one.",
      "choices": [],
      "name": "Moema"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Tezca looks at Mateo.",
+     "text": "Her voice doesn't change at all.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "kael",
-     "text": "Carrasco.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "reyn",
-     "text": "Your friend.",
+     "speaker": "",
+     "text": "He was very polite about it. He asked eleven times.",
      "choices": [],
-     "emotion": "angry"
+     "name": "Moema"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And then somebody told him.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Moema looks along the bank. A very small otter is sitting at the end of it, with her back to everybody, holding the string of a toy boat that isn't there any more.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It was her house next.",
+     "choices": [],
+     "name": "Moema"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca can't say anything.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo puts the pot down. He walks along the bank, and gets down on one knee in the mud beside the little one, so that his face is lower than hers.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "No.",
+     "text": "It was not you.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Shouts from the far end of the village: men in iron boots dragging the last canoes off the bank, torches in their hands. Carrasco's rearguard, come back for what's left. Mateo draws his sword. For the first time, its point is not toward Tezca.",
+     "text": "She doesn't look at him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "You said one word, to stop a fire. I said the first word. I said, \"There is a village.\" So it was me. You can put it down now. I will carry it.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wades out into the river, up to his chest, in his good coat. He comes back with the little boat, and puts it in her lap.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's the most any of them has ever heard him say.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then there's shouting, from the far end of the village. Men in iron boots are dragging away the last canoes, with torches in their hands. They've come back for what's left.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo stands up, and draws his sword. For the first time, it isn't pointing at Tezca.",
      "choices": []
     },
     {
@@ -35768,7 +36102,7 @@
       },
       {
        "text": "Don't trust him.",
-       "reply": "I don't. But they're burning the canoes!"
+       "reply": "I don't! But they're taking the canoes!"
       }
      ]
     }
@@ -35779,21 +36113,67 @@
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
-   "background": "dusk",
+   "background": "jungle_road",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the looters run for their boats. Mateo wipes his blade on the grass and sheathes it. He doesn't leave. Kusi kneels among the children, his cord already out.",
+     "text": "The looters run for their boats. They leave three canoes behind.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi catches Mateo by the wrist as he goes past, and turns his hands over. The palms are raw.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "Hold still, little one. A good knot fixes almost anything.",
+     "text": "Sit.",
      "choices": [],
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "There is still a fire.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "There are six of us. Sit.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo looks at the hut. Tezca has found a cracked bowl in the ash, and he's already on his way to the river. Mapach has a boot. Reyn, who doesn't trust anybody, has picked up the pot.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sits.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They carry water until it's dark. When the last flame goes out, the roof is still there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It isn't much. It's one roof. That night, forty people sleep under it.",
+     "choices": []
     }
    ]
   },
