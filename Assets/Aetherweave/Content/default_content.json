@@ -21209,7 +21209,7 @@
    "owner": "",
    "episode": -1,
    "title": "Hildergrant's Cart",
-   "background": "sky",
+   "background": "jungle_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -21244,6 +21244,33 @@
     },
     {
      "kind": "Say",
+     "speaker": "pip",
+     "text": "It has... round feet?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Wheels, little one. Where I come from, everything rolls.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "This one doesn't.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
      "speaker": "hector",
      "text": "Why are you sitting on top of it?",
      "choices": [],
@@ -21271,7 +21298,7 @@
    "owner": "",
    "episode": -1,
    "title": "Hildergrant's Cart",
-   "background": "sky",
+   "background": "jungle_road",
    "lines": [
     {
      "kind": "Narrate",

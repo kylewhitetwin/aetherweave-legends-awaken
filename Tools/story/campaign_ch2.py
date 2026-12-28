@@ -100,16 +100,20 @@ stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
       ]))
 
 stage("2-3", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
-      ("Hildergrant's Cart", "sky", [
+      ("Hildergrant's Cart", "jungle_road", [
           ("N", "A handcart sunk to its axles in red mud, and a fox in a fine coat sitting on top of it, shuffling a deck of cards."),
           ("S", "hildergrant", "happy", "Travellers! Wonderful. I'll wager you a silver piece you can't get my handcart out of that mud."),
           ("S", "reyn", "serious", "Why would we bet on that?"),
           ("S", "hildergrant", "happy", "Because if you lose, you've helped me, and if you win, you've helped me and earned a silver piece. Best odds you'll hear all week."),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "It has... round feet?", "choices": [], "emotion": "confused", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "hildergrant", "text": "Wheels, little one. Where I come from, everything rolls.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "reyn", "text": "This one doesn't.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "pip", "exit": "fade"}),
           ("S", "hector", "serious", "Why are you sitting on top of it?"),
           ("S", "hildergrant", "embarrassed", "Ah. Because of the boars."),
           ("N", "The undergrowth heaves."),
       ]),
-      ("Hildergrant's Cart", "sky", [
+      ("Hildergrant's Cart", "jungle_road", [
           ("N", "Afterwards, the cart rolls free with a sucking sound. Hildergrant dusts off his sleeves, which never got dirty."),
           ("S", "hildergrant", "happy", "Hildergrant. Trader, gambler, terrible loser. Bound for Tetzcatlan with blades, cloth and anything else that sells."),
           ("S", "tezca_prince", None, "We're going east too."),
