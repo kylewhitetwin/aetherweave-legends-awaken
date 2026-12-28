@@ -122,7 +122,7 @@ namespace Aetherweave
                 if (joined.Exists(j => j.dupLabel == null))
                 {
                     bool shown = false;
-                    GachaSequence.Joined(joined, () => shown = true);
+                    MissionHeroes.Show(stage, joined, () => shown = true);
                     while (!shown) yield return null;
                 }
                 // the results layer: banner, party EXP, rewards, then Home / Retry / Next

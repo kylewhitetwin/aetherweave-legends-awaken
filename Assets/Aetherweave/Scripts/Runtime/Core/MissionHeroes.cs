@@ -6,7 +6,7 @@ namespace Aetherweave
     /// <summary>
     /// Heroes who join as a mission's reward (Kyle, 28 Dec): StageData.joins names them, and the first clear brings them, once per
     /// save (SaveData.heroRewards keeps the stages that have paid). The battle's results (BattleOutcome) and a story stage
-    /// (CampaignScreen.PlayStory) show who joined with GachaSequence.Joined, then a tile on the rewards row. A hero the player
+    /// (CampaignScreen.PlayStory) show who joined with Show (the temple mural, MuralReveal), then a tile on the rewards row. A hero the player
     /// already owns gives his Totems instead, as a duplicate summon does. The starting heroes are the player's from the first
     /// fight; 1-1 only introduces them. A save that had already cleared a stage gets its heroes on load, quietly.
     /// </summary>
@@ -74,6 +74,20 @@ namespace Aetherweave
             for (int pass = 0; pass < 2; pass++)
                 for (int i = 0; i < team.Count && i < 5; i++)
                     if (string.IsNullOrEmpty(team[i]) && (pass == 1 || Game.FrontSlot(i) != back)) { team[i] = c.id; return; }
+        }
+
+        /// <summary>Shows who joined, painted into the temple mural, each with the line the stage gives him (StageData.joinLines;
+        /// his quote when it has none). One the player already owned isn't shown: his Totems are on the rewards row.</summary>
+        public static void Show(StageData s, List<Joined> joined, System.Action done)
+        {
+            var heroes = new List<CharacterData>(); var lines = new List<string>();
+            foreach (var j in joined)
+            {
+                if (j.dupLabel != null) continue;
+                int i = s != null && s.joins != null ? s.joins.IndexOf(j.hero.id) : -1;
+                heroes.Add(j.hero); lines.Add(i >= 0 && s.joinLines != null && i < s.joinLines.Count ? s.joinLines[i] : null);
+            }
+            MuralReveal.Play(heroes, lines, done);
         }
 
         /// <summary>Heroes from stages cleared before they were rewards. True if anything was given.</summary>

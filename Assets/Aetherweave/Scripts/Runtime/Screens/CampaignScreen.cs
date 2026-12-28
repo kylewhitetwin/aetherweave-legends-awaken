@@ -323,7 +323,7 @@ namespace Aetherweave
                 Game.Commit();
                 System.Action back = () => GameRoot.I.Navigate(Return3DFor == ScreenId.Campaign && Return3D != ScreenId.Campaign ? Return3D : ScreenId.Campaign);
                 if (gift) { var toCampaign = back; back = () => GachaSequence.Gift(Game.DB.Character(Act1Gift.HeroId), Act1Gift.Text, toCampaign); }
-                if (joined.Count > 0) { var after = back; back = () => GachaSequence.Joined(joined, after); }
+                if (joined.Count > 0) { var after = back; back = () => MissionHeroes.Show(s, joined, after); }
                 if (first && s.outroScene != null) GameRoot.I.Story.Play(s.outroScene, back, -1, null, "Stage " + s.id);
                 else back();
             };
