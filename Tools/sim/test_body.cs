@@ -1374,6 +1374,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==8,"loans: the story picks the fighter in Kyle's seven fights and Balam's, and no others");
   { var s110=db.Stage("1-10"); Fresh(5,new[]{"tezca_prince","pip","rowan","hector","reyn"}); var e110=Game.StageEntries(s110); var b110=e110.Find(x=>x.character.id=="bram"); int w110=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s110,Game.StageEntries(s110),cfg,k,3000).won) w110++;
     Check(s110.isBoss&&s110.requiredHero=="bram"&&s110.joins.Count==1&&s110.joins[0]=="bram"&&s110.waves[1].enemies[0].id=="iron_boar"&&e110.Count==5&&b110!=null&&b110.loan&&w110>=240,"1-10: Bram takes one of the five places against the Iron-Stung Boar (level "+b110.level+"), then joins; a level 5 team wins "+w110+" of 300"); }
+  { var s210=db.Stage("2-10"); Fresh(8,new[]{"tezca_prince","pip","rowan","hector","reyn"}); int w210=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s210,Game.StageEntries(s210),cfg,k,3000).won) w210++;
+    Check(s210.isBoss&&s210.waves.Count==2&&s210.waves[1].enemies.Exists(e=>e.id=="boss_becerro"&&e.isBoss)&&s210.loans.Contains("thane")&&w210>=255,"2-10: Captain Becerro, with Thane to borrow; a level 8 team wins "+w210+" of 300"); }
 
   // 1. the stronger of the two
   var f5=new[]{"pip","hector","reyn","rowan","renzo"};

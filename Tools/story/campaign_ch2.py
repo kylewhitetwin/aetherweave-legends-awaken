@@ -33,6 +33,7 @@ ENEMIES = [
      "trait": "Weaken", "traitChance": 0.4, "traitPower": 0.2, "desc": "One of the foreign war hounds, in steel. It never loses a scent.", "art": "warhound_tracker"},
     {"id": CP, "name": "Steel-Clad Captain", "element": "solar", "hpMul": 2.2, "atkMul": 1.5, "defMul": 1.3, "speed": 100, "boss": False, "tier": 8,
      "trait": "Enrage", "traitChance": 1.0, "traitPower": 0.3, "desc": "Leads the raiders' last stand in the hills, in steel from ears to tail.", "art": "raider_captain"},
+    {"id": "boss_becerro", "name": "Captain Becerro", "element": "solar", "hpMul": 4.2, "atkMul": 1.5, "defMul": 1.3, "speed": 100, "boss": True, "tier": 8, "trait": "Enrage", "traitChance": 1.0, "traitPower": 0.3, "desc": "Leads the raiders in the hills, in black steel from ears to tail. The hounds answer to his horn.", "art": "raider_captain", "special": "Loose the Hounds"},   # 2-10 (Kyle, 28 Dec)
 ]
 
 STAGES = []
@@ -270,10 +271,31 @@ stage("2-9", "The White Warrior", 14, 1.0, [], "",
           ("S", "pip", None, "She can have my helmet."),
       ]))
 
-stage("2-10", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
-      card("2-10", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."),
+stage("2-10", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IR], [CO, "boss_becerro"]], "",
+      ("The Hills of Tetzcatlan", "dusk", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Pine and cold stone. Tezca has hardly spoken since the village.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Weaver. Can a promise be only a price?", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Not if you keep it.", "reply": ""}, {"text": "Is that what you want it to be?", "reply": ""}]}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "No. Then I'll keep ours.", "choices": [], "emotion": "determined"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "A horn sounds, close by. A huge hound in black steel steps onto the path, with raiders on both sides of him.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "enemy:boss_becerro", "text": "Orange feather. My tracker said you'd come.", "choices": [], "emotion": "angry", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "thane", "text": "Those boots. I know those boots.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "enemy:boss_becerro", "text": "An oakwarden? I thought we'd burned all of those.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Behind me, young lord.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Beside you.", "choices": [], "emotion": "determined"}),
+      ]),
       ("Tetzcatlan Below", "dusk", [
-          ("N", "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan."),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The captain drops to one knee. The other raiders throw down their goads and run.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "enemy:boss_becerro", "text": "You think this matters? My lord has more ships than you have trees.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "thane", "text": "I know. He made them out of mine.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Who is your lord?", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The captain only laughs.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "thane", "text": "I'll walk him back to Chief Yaretzi. She'll have questions. And I promised her walls.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Stage", "speaker": "enemy:boss_becerro", "text": "", "exit": "fade", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "You're leaving?", "choices": [], "emotion": "sad", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "thane", "text": "Only down the hill. Call, and I'll come.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "dusk", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Below the pines a lake opens out, gold in the last light, and on it a city of white walls and dark towers: Tetzcatlan.", "choices": []}),
           ("S", "reyn", "serious", "The warrior's tracks go straight down. To the gate."),
           ("S", "hildergrant", "happy", "Tetzcatlan. Cold lord, colder halls, best prices this side of the mountains. Smile when we go in. They charge extra for frowns."),
           ("S", "tezca_prince", "serious", "We go in under my father's name. Someone in there owes Chief Yaretzi an answer."),

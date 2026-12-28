@@ -2688,6 +2688,23 @@
    "art": "raider_captain"
   },
   {
+   "id": "boss_becerro",
+   "name": "Captain Becerro",
+   "element": "solar",
+   "hpMul": 4.2,
+   "atkMul": 1.5,
+   "defMul": 1.3,
+   "speed": 100,
+   "boss": true,
+   "tier": 8,
+   "trait": "Enrage",
+   "traitChance": 1.0,
+   "traitPower": 0.3,
+   "desc": "Leads the raiders in the hills, in black steel from ears to tail. The hounds answer to his horn.",
+   "art": "raider_captain",
+   "special": "Loose the Hounds"
+  },
+  {
    "id": "tetzcatlan_guard",
    "name": "Tetzcatlan Guard",
    "element": "verdant",
@@ -3856,39 +3873,31 @@
    "name": "The Hills of Tetzcatlan",
    "chapter": 1,
    "level": 9,
-   "boss": false,
+   "boss": true,
    "intro": "stage_2-10",
    "outro": "stage_2-10_after",
    "place": "",
-   "power": 0.22,
-   "attack": 0.6,
+   "power": 0.38,
+   "attack": 0.63,
    "waves": [
     {
      "enemies": [
       "coyote_raider",
       "warhound_tracker",
-      "ironshod_boar"
+      "ironshod_ram"
      ]
     },
     {
      "enemies": [
-      "ironshod_badger",
-      "ironshod_ram",
-      "warhound_tracker"
-     ]
-    },
-    {
-     "enemies": [
-      "warhound_tracker",
-      "ironshod_captain",
-      "coyote_raider"
+      "coyote_raider",
+      "boss_becerro"
      ]
     }
    ],
    "loans": [
     "hector",
-    "reyn",
-    "hildergrant"
+    "hildergrant",
+    "thane"
    ]
   },
   {
@@ -22338,8 +22347,85 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city.",
+     "text": "Pine and cold stone. Tezca has hardly spoken since the village.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver. Can a promise be only a price?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Not if you keep it.",
+       "reply": ""
+      },
+      {
+       "text": "Is that what you want it to be?",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "No. Then I'll keep ours.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A horn sounds, close by. A huge hound in black steel steps onto the path, with raiders on both sides of him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_becerro",
+     "text": "Orange feather. My tracker said you'd come.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Those boots. I know those boots.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_becerro",
+     "text": "An oakwarden? I thought we'd burned all of those.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Behind me, young lord.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Beside you.",
+     "choices": [],
+     "emotion": "determined"
     }
    ]
   },
@@ -22353,7 +22439,82 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan.",
+     "text": "The captain drops to one knee. The other raiders throw down their goads and run.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_becerro",
+     "text": "You think this matters? My lord has more ships than you have trees.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I know. He made them out of mine.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who is your lord?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The captain only laughs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I'll walk him back to Chief Yaretzi. She'll have questions. And I promised her walls.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "enemy:boss_becerro",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You're leaving?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Only down the hill. Call, and I'll come.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "dusk",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Below the pines a lake opens out, gold in the last light, and on it a city of white walls and dark towers: Tetzcatlan.",
      "choices": []
     },
     {
