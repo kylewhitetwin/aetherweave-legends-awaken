@@ -29298,19 +29298,20 @@
    "owner": "",
    "episode": -1,
    "title": "The Water Gate",
-   "background": "night",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The palace's water gate is a low arch over black water. Beyond it the storerooms are half flooded: jars floating, steps disappearing down into the dark.",
+     "text": "Night. Kanek's boat slides across the bay, and the guards wave. Under the nets, nobody breathes. The palace's water gate is a low arch over black water. Beyond it the storerooms are half drowned: jars floating, steps going up into the dark.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "From here you swim. Ten strokes, then steps. I'll keep the boat warm.",
+     "text": "From here you swim. Ten strokes, then steps. I'll wait here and look innocent.",
      "choices": [],
+     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
@@ -29339,13 +29340,6 @@
     },
     {
      "kind": "Say",
-     "speaker": "pizo",
-     "text": "Then I'll wait here.",
-     "choices": [],
-     "emotion": "angry"
-    },
-    {
-     "kind": "Say",
      "speaker": "rowan",
      "text": "Pizo. Can you swim?",
      "choices": [],
@@ -29363,7 +29357,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mazātl sits down on the step beside him.",
+     "text": "Mazātl sits down on the edge beside him.",
      "choices": []
     },
     {
@@ -29382,7 +29376,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Eyes on the steps, not the water. Ten strokes. I'll count them with you.",
+     "text": "Ten strokes. I'll count them with you.",
      "choices": [],
      "emotion": "happy"
     },
@@ -29399,14 +29393,8 @@
    "owner": "",
    "episode": -1,
    "title": "The Water Gate",
-   "background": "night",
+   "background": "herald_passage",
    "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Afterwards, dripping and shaking:",
-     "choices": []
-    },
     {
      "kind": "Say",
      "speaker": "pizo",
@@ -29435,7 +29423,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek calls from the boat:",
+     "text": "Kanek's voice floats in from the boat.",
      "choices": []
     },
     {
@@ -29446,6 +29434,39 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up the steps, the storeroom is stacked to the ceiling with crates. Bram breaks one open. Steel. An iron boot is burned into every lid.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I know that mark. It was under the feast hall in Xico's city.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "There must be blades for ten cities here.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I think there are. He sells to all of us. Then we fight each other, and there's nobody left to fight him.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
     }
    ]
   },

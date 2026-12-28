@@ -114,28 +114,30 @@ stage("6-3", "Kanek", 43, 1.0, [], "",
       ]))
 
 stage("6-4", "The Water Gate", 44, 1.15, [[IB, RJ], [IB, IG, TB]], "",
-      ("The Water Gate", "night", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The palace's water gate is a low arch over black water. Beyond it the storerooms are half flooded: jars floating, steps disappearing down into the dark.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "marrek", "text": "From here you swim. Ten strokes, then steps. I'll keep the boat warm.", "choices": [], "enter": "fade", "at": "left"}),
+      ("The Water Gate", "herald_passage", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Night. Kanek's boat slides across the bay, and the guards wave. Under the nets, nobody breathes. The palace's water gate is a low arch over black water. Beyond it the storerooms are half drowned: jars floating, steps going up into the dark.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "marrek", "text": "From here you swim. Ten strokes, then steps. I'll wait here and look innocent.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Pizo stops at the edge.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "...I'll go round.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "There's no round.", "choices": [], "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "pizo", "text": "Then I'll wait here.", "choices": [], "emotion": "angry"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Pizo. Can you swim?", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "I've never needed to. I don't go deeper than my knees. Nobody needs to go deeper than their knees.", "choices": [], "emotion": "sad"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl sits down on the step beside him.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl sits down on the edge beside him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Then don't swim. Hold on to Bram's tail. He's the best swimmer here, and he's too proud to let you sink.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "That's true. Both parts.", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Say", "speaker": "rowan", "text": "Eyes on the steps, not the water. Ten strokes. I'll count them with you.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Ten strokes. I'll count them with you.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Pizo grabs Bram's tail like a rope. Mazātl counts. On \"eight\", something moves in the dark water ahead.", "choices": []}),
       ]),
-      ("The Water Gate", "night", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, dripping and shaking:", "choices": []}),
+      ("The Water Gate", "herald_passage", [
           ("L", {"kind": "Say", "speaker": "pizo", "text": "...Ten. That was ten.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "That was ten.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "I'm never doing that again.", "choices": [], "emotion": "angry"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Kanek calls from the boat:", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Kanek's voice floats in from the boat.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "You're doing it again on the way out!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Up the steps, the storeroom is stacked to the ceiling with crates. Bram breaks one open. Steel. An iron boot is burned into every lid.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "I know that mark. It was under the feast hall in Xico's city.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "xico", "text": "There must be blades for ten cities here.", "choices": [], "emotion": "angry", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I think there are. He sells to all of us. Then we fight each other, and there's nobody left to fight him.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
       ]))
 
 stage("6-5", "Atlaco", 45, 1.0, [], "",
