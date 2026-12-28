@@ -123,7 +123,7 @@ namespace Aetherweave
 
         void Hill(Near k)
         {
-            StageDraw.Floor(k[earth], -70f, 80f, -14f, Edge, -0.07f, 3.2f);
+            StageDraw.Floor(k[earth], -70f, 80f, -14f, Edge + 0.6f, -0.07f, 3.2f);
             const int Rows = 13, Cols = 17; float deep = 27f;
             for (int r = 0; r < Rows; r++)
             {
@@ -137,6 +137,12 @@ namespace Aetherweave
                 Vector3 g0 = At(Brink(d0), Ground(Brink(d0), d0), d0), g1 = At(Brink(d1), Ground(Brink(d1), d1), d1), u0 = At(Brink(d0) - 1.6f - Hash(r), CloudY - 1f, d0), u1 = At(Brink(d1) - 1.6f - Hash(r + 1), CloudY - 1f, d1);
                 k[rock].Quad(u1, g1, g0, u0, new Vector2(d1 * 0.4f, 0f), new Vector2(d1 * 0.4f, 3f), new Vector2(d0 * 0.4f, 3f), new Vector2(d0 * 0.4f, 0f));
             }
+            // a rough bank of moss where the paving meets the hill
+            for (float s = Brink(Edge) + 0.2f; s < 30f; s += 0.62f)
+            {
+                if (Mathf.Abs(s - PathAt(Edge)) < 1.75f) continue;
+                Stone(k[Hash(s * 3.3f) < 0.16f ? rock : moss], At(s, -0.06f, Edge + 0.16f * (Hash(s * 1.9f) - 0.5f)), 0.42f + 0.22f * Hash(s * 2.7f), 0.12f + 0.16f * Hash(s * 4.1f), (int)(s * 10f) + 700);
+            }
             // where the fighters' ledge ends over the drop
             for (float s = -40f; s < Brink(Edge); s += 2.6f) { float e = Mathf.Min(s + 2.6f, Brink(Edge) + 0.4f), a = 0.5f * Hash(s), b = 0.5f * Hash(s + 2.6f); k[rock].Quad(At(s, CloudY, Edge + 1.2f + a), At(s, 0f, Edge + 0.2f * a), At(e, 0f, Edge + 0.2f * b), At(e, CloudY, Edge + 1.2f + b), new Vector2(s * 0.4f, 0f), new Vector2(s * 0.4f, 3f), new Vector2(e * 0.4f, 3f), new Vector2(e * 0.4f, 0f)); Stone(k[moss], At(s + 0.8f, -0.28f, Edge - 0.1f), 0.9f + 0.4f * a, 0.38f, (int)(s * 3f) + 200); }
         }
@@ -147,21 +153,27 @@ namespace Aetherweave
             for (int r = 0; r < 9; r++)
                 for (int c = 0; c < 17; c++)
                 {
-                    float e = r * 19f + c * 5.3f; Vector3 a = Joint(c, r), b = Joint(c, r + 1), d = Joint(c + 1, r + 1), f = Joint(c + 1, r), mid = (a + b + d + f) * 0.25f; bool fight = c > 3 && c < 13 && r > 1 && r < 7; if (!fight && Hash(e) < 0.12f) continue;
-                    float y = -0.012f - (fight ? 0.012f : 0.05f) * Hash(e + 3f); var p = new[] { a, b, d, f }; var q = new Vector3[4]; var u = new Vector2[4]; for (int i = 0; i < 4; i++) { var to = mid - p[i]; q[i] = p[i] + to * (0.13f / Mathf.Max(0.1f, to.magnitude)) + new Vector3(0f, y, 0f); u[i] = new Vector2(p[i].x / 4f + r * 0.31f, p[i].z / 4f + c * 0.17f); }
+                    float e = r * 19f + c * 5.3f; Vector3 a = Joint(c, r, 0), b = Joint(c, r, 1), d = Joint(c + 1, r, 1), f = Joint(c + 1, r, 0), mid = (a + b + d + f) * 0.25f; bool fight = c > 3 && c < 13 && r > 1 && r < 7; if (!fight && Hash(e) < 0.12f) continue;
+                    float y = -0.012f - (fight ? 0.012f : 0.05f) * Hash(e + 3f); var p = new[] { a, b, d, f }; var q = new Vector3[4]; var u = new Vector2[4]; for (int i = 0; i < 4; i++) { var to = mid - p[i]; q[i] = p[i] + to * (0.085f / Mathf.Max(0.1f, to.magnitude)) + new Vector3(0f, y, 0f); u[i] = new Vector2(p[i].x / 4f + r * 0.31f, p[i].z / 4f + c * 0.17f); }
                     k[slab].Quad(q[0], q[1], q[2], q[3], u[0], u[1], u[2], u[3]); var low = new Vector3(0f, -0.2f, 0f); k[earth].Quad(q[3] + low, q[0] + low, q[0], q[3], u[3], u[0], u[0], u[3]);
                 }
             // the steps, each a slab or two, none quite straight
             float d0 = Edge - 0.15f; const float Run = 0.60f;
             for (int i = 0; i < 27; i++)
             {
-                float d = d0 + i * Run, up = Climb(d + Run) + 0.05f, w = 3.1f + 0.5f * (Hash(i * 1.3f) - 0.5f), s = PathAt(d) + 0.25f * (Hash(i * 2.7f) - 0.5f), cut = Hash(i * 3.9f) < 0.5f ? 0f : (Hash(i * 5.1f) - 0.5f) * 1.2f; var q = Quaternion.Euler(0.8f * (Hash(i) - 0.5f), 30f + 5f * (Hash(i * 4.3f) - 0.5f), 1.6f * (Hash(i * 6.1f) - 0.5f));
+                float d = d0 + i * Run, up = Climb(d + Run) + 0.05f, w = 3.2f + 0.24f * (Hash(i * 1.3f) - 0.5f), s = PathAt(d) + 0.10f * (Hash(i * 2.7f) - 0.5f), cut = Hash(i * 3.9f) < 0.5f ? 0f : (Hash(i * 5.1f) - 0.5f) * 1.2f; var q = Quaternion.Euler(0.8f * (Hash(i) - 0.5f), 30f + 5f * (Hash(i * 4.3f) - 0.5f), 1.6f * (Hash(i * 6.1f) - 0.5f));
                 if (cut == 0f) k[slab].Box(At(s, up - 0.2f, d + 0.35f), new Vector3(w, 0.4f, 0.78f), q, 2.6f);
                 else { k[slab].Box(At(s - w * 0.25f + cut * 0.5f, up - 0.2f, d + 0.35f), new Vector3(w * 0.5f + cut - 0.05f, 0.4f, 0.78f), q, 2.6f); k[slab].Box(At(s + w * 0.25f + cut * 0.5f, up - 0.215f, d + 0.36f), new Vector3(w * 0.5f - cut - 0.05f, 0.4f, 0.78f), q, 2.6f); }
-                if (Hash(i * 7.7f) < 0.6f) Stone(k[moss], At(s + (Hash(i * 8.3f) < 0.5f ? -1f : 1f) * w * 0.47f, up - 0.14f, d + 0.2f), 0.42f, 0.26f, i + 300);
+                if (Hash(i * 7.7f) < 0.45f) Stone(k[moss], At(s + (Hash(i * 8.3f) < 0.5f ? -1f : 1f) * w * 0.53f, up - 0.14f, d + 0.2f), 0.30f, 0.2f, i + 300);
             }
         }
-        static Vector3 Joint(int c, int r) { float e = r * 11.3f + c * 7.1f; return At(-20.5f + c * 2.55f + (r % 2) * 1.1f + 0.9f * (Hash(e) - 0.5f), 0f, r == 9 ? Edge - 0.25f : -8.6f + r * 1.76f + 0.6f * (Hash(e + 3.3f) - 0.5f)); }
+/// <summary>A corner of the paving: each course has its own upright joints, so they never line up with the next one's.</summary>
+        static Vector3 Joint(int c, int r, int end)
+        {
+            float e = r * 11.3f + c * 7.1f, side = -20.5f + c * 2.55f + (r % 3) * 0.85f + 1.1f * (Hash(e) - 0.5f) + 0.22f * (Hash(e + 5.7f + end) - 0.5f); int line = r + end;
+            float depth = line >= 9 ? Edge + 0.1f : -8.6f + line * 1.76f + 0.16f * Mathf.Sin(side * 0.7f + line * 2.3f) + 0.10f * Mathf.Sin(side * 1.9f + line);
+            return At(side, 0f, depth);
+        }
 
         // ================================================================ where everything stands
 
@@ -226,7 +238,7 @@ namespace Aetherweave
                     case Kind.Marker:
                         // a small old stone by the path: nothing written on it, moss on its shoulder
                         StageDraw.Block(k[rock], i.side, -0.05f, i.depth, 0.95f, 0.2f, 0.6f, 1.4f); k[slab].Box(at + up * 0.56f, new Vector3(0.56f, 0.86f, 0.24f), Quaternion.Euler(0f, 26f, 0f) * Quaternion.Euler(0f, 0f, 4f), 1.8f); k[slab].Box(at + up * 1.0f, new Vector3(0.40f, 0.16f, 0.22f), Quaternion.Euler(0f, 26f, 0f) * Quaternion.Euler(0f, 0f, 4f), 1.8f);
-                        Stone(k[moss], at + up * 1.0f + right * 0.13f, 0.2f, 0.14f, 41); Stone(k[moss], at - StageDraw.Away * 0.26f - right * 0.3f, 0.3f, 0.2f, 42);
+                        Stone(k[moss], at - StageDraw.Away * 0.26f - right * 0.3f, 0.3f, 0.2f, 42);
                         break;
                     case Kind.Rock: Stone(k[rock], at, i.r, i.h, i.seed); Stone(k[moss], at + up * (i.h * 0.52f), i.r * 0.72f, i.h * 0.52f, i.seed); break;
                     case Kind.RailPost:
