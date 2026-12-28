@@ -18161,7 +18161,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The priests drop to their knees. In the doorway stands a jaguar in red and gold, a jade-edged macuahuitl at his side, and the sanctum seems to shrink around him.",
+     "text": "The priests drop to their knees. In the doorway stands a jaguar in red and gold, a jade sword at his side, and the sanctum seems to shrink around him.",
      "choices": []
     },
     {
@@ -18981,7 +18981,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Canal Gardens",
-   "background": "home",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Say",
@@ -19337,7 +19337,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "palace",
+     "bg": "palace_hall_night",
      "choices": []
     },
     {
@@ -19388,7 +19388,26 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He bustles off. Before long, you are standing in a small, warm room: a woven mat, a jug of cool water, and a window full of stars over the canals.",
+     "text": "He bustles off.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before long, you are standing in a small, warm room: a woven mat, a jug of cool water, and a window full of stars over the canals.",
      "choices": []
     },
     {
@@ -19677,6 +19696,13 @@
        "reply": ""
       }
      ]
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace_court",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -20095,7 +20121,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "It speaks when it has something to say.",
+     "text": "They speak when they have something to say.",
      "choices": [],
      "emotion": "serious"
     },
