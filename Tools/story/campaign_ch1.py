@@ -220,6 +220,10 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
           ("N", "Afterwards, Lanu has gone back up his tree. A fourth stem of feverleaf lies on the path, neatly cut."),
           ("S", "rowan", "happy", "He likes us."),
           ("S", "reyn", None, "He tolerates us."),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "renzo_stall", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Back at the clinic, Renzo counts the stems and sets the water to boil.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Four stems. He only ever gives three.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "renzo", "text": "Sit. Eat. Then there's an owl up by the temple with an empty schoolroom, and he could use some help.", "choices": [], "emotion": "happy"}),
       ]))
 
 stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],

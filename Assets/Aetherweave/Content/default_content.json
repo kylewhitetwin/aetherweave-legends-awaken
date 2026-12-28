@@ -3348,7 +3348,7 @@
    "boss": false,
    "intro": "stage_1-4",
    "outro": "",
-   "power": 1.62,
+   "power": 0.81,
    "attack": 1.3,
    "waves": [
     {
@@ -3378,7 +3378,7 @@
    "boss": false,
    "intro": "stage_1-5",
    "outro": "stage_1-5_after",
-   "power": 1.6,
+   "power": 0.8,
    "attack": 0.95,
    "waves": [
     {
@@ -3409,7 +3409,7 @@
    "boss": false,
    "intro": "stage_1-6",
    "outro": "stage_1-6_after",
-   "power": 1.55,
+   "power": 0.77,
    "attack": 1.106,
    "waves": [
     {
@@ -3440,8 +3440,8 @@
    "boss": false,
    "intro": "stage_1-7",
    "outro": "",
-   "power": 1.32,
-   "attack": 1.302,
+   "power": 0.66,
+   "attack": 1.26,
    "waves": [
     {
      "enemies": [
@@ -3471,7 +3471,7 @@
    "boss": false,
    "intro": "stage_1-8",
    "outro": "",
-   "power": 1.11,
+   "power": 0.56,
    "attack": 0.939,
    "waves": [
     {
@@ -3503,7 +3503,7 @@
    "boss": false,
    "intro": "stage_1-9",
    "outro": "",
-   "power": 1.0,
+   "power": 0.5,
    "attack": 1.123,
    "waves": [
     {
@@ -3534,7 +3534,7 @@
    "boss": false,
    "intro": "stage_1-10",
    "outro": "stage_1-10_after",
-   "power": 0.89,
+   "power": 0.44,
    "attack": 0.847,
    "waves": [
     {
@@ -20359,6 +20359,35 @@
      "choices": [],
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "renzo_stall",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Back at the clinic, Renzo counts the stems and sets the water to boil.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Four stems. He only ever gives three.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Sit. Eat. Then there's an owl up by the temple with an empty schoolroom, and he could use some help.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
