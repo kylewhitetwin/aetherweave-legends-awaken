@@ -28806,13 +28806,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
+     "text": "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico has drawn a harbour on the floor in red paint: a chain across its mouth, and a boar on the palace steps.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Chalchapan has paid us tribute since my grandfather's day. Salt, fish, shell. If someone else sits on Atlaco's steps, someone else eats his tribute.",
+     "text": "Chalchapan. Three days south, on the coast. It has sent us salt, fish and shell since my grandfather's day.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious",
@@ -28822,7 +28822,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And sharpens our enemies' blades with it. Send soldiers.",
+     "text": "And now its harbour brings steel to our enemies. Send soldiers.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry",
@@ -28832,7 +28832,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Send an envoy first. Send me.",
+     "text": "Send me first. If soldiers go in, the people in the middle get hurt.",
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
@@ -28841,7 +28841,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Old Atlaco would never hand his piece of the wheel to a boar. If he hid it, he hid it where only the sea could find it.",
+     "text": "There is something else. Old Lord Atlaco keeps a piece of the wheel. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.",
      "choices": [],
      "name": "Itzel",
      "enter": "fade",
@@ -28849,10 +28849,10 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "Then go, envoy. Take who you need.",
+     "speaker": "tezca_prince",
+     "text": "So we stop the steel, we help Atlaco, and we find the shard before Durgan does.",
      "choices": [],
-     "name": "Balam"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -28865,7 +28865,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Not you, Tlachi. Every guard in this city learned to fight obsidian. You've fought steel now. Teach them.",
+     "text": "Not you, Tlachi. Every guard in this city learned to fight obsidian. You've fought steel. Teach them.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -28879,14 +28879,14 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "...Yes, Great Chief.",
+     "text": "...That's twice.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "I'm coming. It's my old lord's steel. I want to see the hand that sells it.",
+     "text": "I'm going. Those blades nearly bought my city. I want to see the hand that sells them.",
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
@@ -28895,20 +28895,20 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "I'm coming because the boar is there.",
-     "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tzayul",
-     "text": "And an envoy needs a herald! Still. Again. I practised on the doves.",
+     "text": "I'm going because the boar is there.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "And an envoy needs a herald! I've been practising on the doves.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -28952,7 +28952,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca doesn't answer. On the jungle road, he saw what tribute meant to the people who paid it.",
+     "text": "Tezca stops in the doorway. He thinks of a painting under a white wall. He doesn't answer.",
      "choices": []
     }
    ]
@@ -28962,51 +28962,82 @@
    "owner": "",
    "episode": -1,
    "title": "The Fish Sheds",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Chalchapan's harbour, seen from the dunes: a curved bay full of fishing boats going nowhere. Iron chains stretch across the harbour mouth. Soldiers in steel plate patrol the beach.",
+     "text": "Three days later, after sand, salt flats and a great many crabs. From the top of the dunes they see Chalchapan: a wide blue bay full of fishing boats going nowhere. An iron chain is stretched across the harbour mouth. Soldiers in steel walk the beach.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "There. My old lord's blades, on their belts.",
+     "text": "There. The same blades my old lord bought.",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "How do we get past that many?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Below the dunes stand rows of fish-drying sheds. From one comes a smell of grilled fish, and a voice arguing with nobody.",
+     "text": "The wind turns. Mazātl sniffs. So does everybody else.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Is that... grilled fish?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "\"If you need a good nose down there, follow the smell of grilled fish.\" Come on!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Below the dunes stands a row of drying sheds. In the last one, somebody is arguing with nobody.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "...one fish. One. A whole bay full of them, and they let me take one a day. ...Who's there? I smell lake. I smell... a prince.",
+     "text": "...One fish. A whole bay full of them, and they let me take one a day. ...Who's there? I smell lake water. I smell... a prince.",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
-     "at": "right"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Pizo!",
      "choices": [],
-     "emotion": "surprised",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Prince! And the one with the strange eyes! I came down the coast after the fish, like I told you. Then the boar came, and the chains came, and now nobody goes in or out. I've been living in this shed for half a moon.",
+     "text": "Prince! And the one who smells like nowhere! I came for the fishing. Then the boar came, then the chain came, and now nobody gets in or out.",
      "choices": [],
      "emotion": "happy"
     },
@@ -29015,9 +29046,7 @@
      "speaker": "rowan",
      "text": "You look thin.",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -29028,7 +29057,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Steel boots on the boards outside. The patrol has heard them.",
+     "text": "Steel boots on the boards outside. The patrol has smelled the fish too.",
      "choices": []
     }
    ]
@@ -29038,16 +29067,31 @@
    "owner": "",
    "episode": -1,
    "title": "The Fish Sheds",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Five of them, down. Can you do that every day? Because there are a lot more.",
+     "text": "Five of them, down! Can you do that every day? Because there are a lot more.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We need to get into the palace, to Lord Atlaco.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Through the front? No. But I know an otter who goes in every night. You won't like him. Everybody likes him. That's the trouble.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -29056,7 +29100,7 @@
      "choices": [
       {
        "text": "Come with us.",
-       "reply": "Into the city? Through the chains? ...Good. I was getting bored of this shed."
+       "reply": "Into the city? Past the chain? ...Good. I was getting bored of this shed."
       },
       {
        "text": "We need a guide.",
