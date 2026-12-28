@@ -243,17 +243,28 @@ stage("4-9", "Well Done", 26, 1.1, [[W, G], [W, W, G]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind them, something is coming up the tunnel.", "choices": []}),
       ]))
 
-stage("4-10", "The Lantern", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
-      ("The Lantern", "depths", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Total dark. Ollin's oil pot is empty; it went on Bram.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "ollin", "text": "I packed four spare torches. A fire drill. A blanket. Honey rolls. And not one drop of extra oil.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+stage("4-10", "Glowmoss", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
+      ("Glowmoss", "depths", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The rope leads up into the storerooms under the feast hall. Somebody has put out every torch, and it's completely dark. Ollin's oil pot is empty. It all went on Bram.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "ollin", "text": "I packed four spare torches. A fire drill. A blanket. Honey cakes. And not one drop of extra oil.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "There. Look.", "choices": [], "emotion": "happy", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the wall, a patch of moss glows the palest green. Mazātl scrapes it gently into the clay pot, murmuring to it, and it glows brighter.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Glowmoss. It lives on old grain dust. It'll last till morning if we're kind to it.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ollin", "text": "You talked to it.", "choices": [], "emotion": "surprised"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "You talk to linen.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Say", "speaker": "ollin", "text": "Linen listens.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "In the green light: rows of crates stamped with a foreign mark, the gleam of steel between the slats, and at the far end of the room, a black shape in chains of light, back already as if he had never left. He doesn't move. Nobody has told him to. Between him and the crew, the storeroom guards turn round.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "In the green light: rows of crates stamped with a foreign mark, and the gleam of steel between the slats. At the far end of the room is a black shape in chains of light. He doesn't move. Nobody has told him to.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "It's him. Can't we free him now?", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Not without the stone. And the stone is upstairs, with Tezca.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Between them and the stairs, the storeroom guards turn round.", "choices": []}),
+      ]),
+      ("Glowmoss", "depths", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The guards are down. Through the ceiling come the drums of the feast, and then a voice, shaking a little, but very loud.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "That's Tzayul!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "bram", "text": "Then we're right under them. We should be up there.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "The stairs are over there, Bram.", "choices": [], "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Bram looks up at the wooden ceiling. He starts to smile.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Bram. No.", "choices": [], "emotion": "serious"}),
       ]))
 
 stage("4-11", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
