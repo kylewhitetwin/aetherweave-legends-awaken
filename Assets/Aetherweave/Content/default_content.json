@@ -5392,7 +5392,7 @@
    "level": 35,
    "boss": false,
    "intro": "stage_8-5",
-   "outro": "",
+   "outro": "stage_8-5_after",
    "place": "",
    "power": 0.46,
    "attack": 0.711,
@@ -5424,7 +5424,7 @@
    "level": 35,
    "boss": false,
    "intro": "stage_8-6",
-   "outro": "",
+   "outro": "stage_8-6_after",
    "place": "",
    "power": 0.89,
    "attack": 1.346,
@@ -5446,6 +5446,12 @@
     "hector",
     "reyn",
     "kusi"
+   ],
+   "joins": [
+    "jasper"
+   ],
+   "joinLines": [
+    "It says 'come home with them'. And I always deliver."
    ]
   },
   {
@@ -33535,7 +33541,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He walks out. Neli follows him. At the edge of the tent she stops, for half a breath, with her back to them.",
+     "text": "He takes a tall black hat with a long red feather from the table, sets it between his horns, and walks out. Neli follows him. At the edge of the tent she stops, for half a breath, with her back to them.",
      "choices": []
     },
     {
@@ -33750,8 +33756,270 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Stone steps cut up the mountainsides, carved terraces of maize and potatoes falling away below. Kusi tells them about every single step. Something up ahead has been eating the llama herds.",
+     "text": "Noon, on the great road. Stone steps climb the mountainside, with potato terraces falling away on both sides. Kusi walks in front, counting under his breath. Tezca walks at the back.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hasn't eaten. He's holding his own wrist, because his hand won't stop shaking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You should have some bread, young lord.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm not hungry.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's very... flat. The bread.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody knows what to do with that. Tlachi looks to Reyn for help.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He was only a bull. I've been chased by worse.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He knew how many guards we have. He wiped that boy's face, and then he... and he was kind about it, Reyn. He was kind the whole time.",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His voice cracks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I shouted at him. He didn't even mind. It was like shouting at the weather.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They all stop walking. Even Kusi.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I thought when I finally saw him I'd be angry. I'm not. I'm just scared. My father's scared too, and I didn't... I don't know what to do.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody has an answer. Then Kusi points at a great bare cliff on the other side of the valley.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "That's the singing rock. Runners stop here when a road gets too heavy. You shout the thing you're afraid of. The mountain gives it back smaller.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's silly.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "ALDENT HAS A STUPID HAT!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody stares at him. Across the valley, the mountain says it back: stupid hat... stupid hat... hat...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...Well, he does.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca makes a noise. It takes them a moment to realise he's laughing.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn cups his paws round his mouth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "YOUR BOOTS CLICK!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "NOBODY LIKES YOUR DOG!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "...like your dog... your dog... dog...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wipes his eyes, climbs up on the wall, and fills his chest.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "YOU CAN'T HAVE MY CITY!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The mountain takes it, and turns it over, and gives it back. Can't have my city... my city... my city...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It doesn't sound smaller at all. He listens until it's gone. His hand has stopped shaking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Is there any of that bread left?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Porters come running down the road toward them. They've dropped their baskets.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Porters don't run. Not ever. Something's behind them.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_8-5_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Great Road",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They rest on a wall, with their legs hanging over the clouds.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "When the old king died, he left one crown and two sons. Rumi's the older one. Wayra's the better soldier. When they were small they used to race me down these steps. Wayra always won. Rumi always said he'd let him.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What happened to them?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Somebody told each of them that the other one was laughing at him.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The others start walking again. Tezca waits for the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What he said, in the tent. About the door. ...Never mind.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "What about the door?",
+       "reply": "Nothing. Mind the step."
+      },
+      {
+       "text": "I'm not going anywhere.",
+       "reply": "...You can't know that. But thank you."
+      }
+     ]
     }
    ]
   },
@@ -33765,8 +34033,233 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bridges of woven grass rope sway over gorges so deep the river is a thread. Tlachi crosses with his eyes shut. Kusi crosses at a run, talking.",
+     "text": "A bridge of woven grass, swaying over a gorge so deep that the river is a thread. Kusi crosses at a run. Tlachi crosses with his eyes shut.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Halfway over, somebody is already sitting on the edge: a raccoon in a mask, swinging his feet over the drop, reading somebody else's letter.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "\"To Tezca, wherever he's got to.\" That's you, isn't it? Nineteen days I've been walking. And that's the only address they gave me.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Mapach?!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Sign here. And here. And you might want to duck.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Wings. Something comes up out of the gorge, screaming.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_8-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Rope Bridges",
+   "background": "palace_hall_night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, in a runners' hut by the road. A small fire. Mapach tips his bag out on the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Nineteen days? I'd have done it in twelve.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I use rooftops.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "There aren't any rooftops on a mountain.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "...That's why it took nineteen.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi picks up one of the letters, and turns it upside down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "We use knots. How do you get words out of this?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "You don't get words. You get pictures, and they tell you the rest. See the footprints? That's a road. The curl by his mouth means he's talking. Two curls, he's talking too much. That's you.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "And this bit?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "A little jaguar with a rising sun. That's the prince's name. Then footprints, going up, and up... and then they just stop. Because nobody at home knew where you'd be.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It goes quiet round the fire.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Who taught you?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "An old scribe. I was fourteen, and new in the city, and I didn't know anybody. He couldn't pay me in beans, so he paid me in lessons. He said a messenger who can't read is only feet.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's a cloak from Ollin, with a note pinned to it. Tezca reads it out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "\"You forgot this. It's cold up there. Write back. WRITE BACK.\"",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's a drawing from Tochin: everybody in the crew, in a row, with a tick beside each one who's home. Four of them don't have a tick yet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "\"I check my list every night.\"",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi folds it up very small, and puts it inside his armour.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last one has the Great Chief's seal on it. Tezca opens it slowly. There's one line.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "\"The house is very quiet.\"",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He reads it again. He doesn't say anything. Reyn puts another stick on the fire, and nobody looks at Tezca for a while.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mapach is shaking out the empty bag. One more letter falls out of the lining. He picks it up to read the address, and stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "...This one's for me.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What does it say?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "\"To the raccoon who's carrying this. Thank you. It's a long way. Come home with them. There's soup.\" It's from the kitchen. They all signed it.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He reads it a second time. Then he turns round and looks at the wall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Very dusty, these mountains.",
+     "choices": [],
+     "emotion": "teary"
     }
    ]
   },

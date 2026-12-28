@@ -83,6 +83,17 @@ def lanu(c):   # an opossum's hand: small, five thin fingers spread like a star,
     finger(c, 294, 360, 108, 82, 15, 17)
 
 
+def jasper(c):   # a raccoon's hand: a small palm and five long thin fingers, almost like a person's
+    blob(c, 256, 356, 58, 56); blob(c, 222, 388, 26, 24); blob(c, 290, 388, 26, 24)
+    for x, y, a, l in ((206, 342, -50, 88), (226, 318, -22, 118), (256, 308, 0, 128), (286, 318, 22, 118), (306, 342, 50, 88)): finger(c, x, y, a, l, 12, 12, 24)
+
+
+def kusi(c):   # a llama's foot: two long soft pads, side by side, with a blunt nail on each
+    for s in (-1, 1):
+        x = 256 + s * 48; c.move_to(x - s * 38, 400); c.curve_to(x - s * 44, 320, x - s * 30, 220, x + s * 4, 176); c.curve_to(x + s * 40, 210, x + s * 58, 320, x + s * 40, 396)
+        c.curve_to(x + s * 26, 430, x - s * 30, 430, x - s * 38, 400); c.fill(); blob(c, x + s * 2, 156, 13, 20, s * 6)
+
+
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
     blob(c, 256, 300, 50, 46)
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
