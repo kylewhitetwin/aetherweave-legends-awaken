@@ -13271,7 +13271,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Old working song from the smiths' street. Every smith in the city knows it. You hum, you strike on the beat. Keeps your arm honest."
+     "text": "Old working song. Where I learned, every smith knew it. You hum, you strike on the beat. Keeps your arm honest."
     },
     {
      "kind": "Choice",
@@ -29957,6 +29957,15 @@
     },
     {
      "kind": "Say",
+     "speaker": "bram",
+     "text": "That's a lion. I thought Garrick was the only one.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
      "speaker": "tzayul",
      "text": "What is he wearing? Is something asleep on his neck?",
      "choices": [],
@@ -30002,9 +30011,7 @@
      "speaker": "bram",
      "text": "Look at that sword! I've picked my teeth with thicker!",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -32354,6 +32361,15 @@
      "at": "right"
     },
     {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're late. The guards can almost fight steel now. Garrick told them where a steel sword snaps. A hand above the grip. He's right every time.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Behind them come a shark, trying hard not to smile, and an opossum with a cloak over his head.",
@@ -32364,9 +32380,7 @@
      "speaker": "hector",
      "text": "...You found more people.",
      "choices": [],
-     "emotion": "surprised",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -39463,6 +39477,141 @@
      "text": "Good. Now I know what to shout.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "garrick_forge_night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the forge, the coals are white. A bronze spearhead lies on the anvil, folded over like a leaf. There are forty more on the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Good bronze. I made it. And it bends on their armour.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then we fight with what bends.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Garrick looks at the heap by the wall: helmets, boots and broken swords, dragged in from the causeway. Nsaku sits beside it on an upturned basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "You'll have to tell him some time, old friend. Might as well be while there's still a wall.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "...I can work that.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Nobody here works iron.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "I'm not from here. I came on one of their ships, twelve years ago. I was the smith.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "He heard me breaking my chain. All night, with a rock. He never called anybody.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The arrowhead. You said you couldn't make that if you tried.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "I lied. I made swords once, for a lord who never left his castle. I swore I was done. If the palace knew, they'd have asked me for more.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "They'd have been right to.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Maybe. But nobody's asking me tonight. I'm telling you. I want to make them.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi picks a dented helmet off the heap and holds it out to him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "What do you need?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Hotter coals. And every one of these you can carry.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By morning there are steel shields along the north wall, and they don't bend. From the end of the street, you can hear Garrick humming.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -46700,9 +46849,9 @@
   },
   {
    "id": "sig_garrick",
-   "name": "Cindermane Forge Hammer",
+   "name": "Cindermane Anvil Shield",
    "rarity": 4,
-   "type": "Hammer",
+   "type": "Shield",
    "atk": 42,
    "mods": [
     {
@@ -46718,7 +46867,7 @@
    "cls": "Tank",
    "any": false,
    "bestFor": "Best for Garrick: ATK for his forge strike and damage reduction to hold the line.",
-   "desc": "Garrick's signature forge hammer.",
+   "desc": "The first thing Garrick ever made for himself. Every dent is somebody he stood in front of.",
    "pool": true,
    "icon": "wpn_sig_garrick"
   },
