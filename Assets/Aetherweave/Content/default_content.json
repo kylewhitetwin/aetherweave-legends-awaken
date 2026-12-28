@@ -15219,7 +15219,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Then they should know: every boy here is handed a spear before he's handed a trade. I guard the west gate. My father sells cacao, and he keeps a spear behind his stall.",
+     "text": "Then they should know: every boy here is handed a spear before he's handed a trade. My father keeps the west gate and sells cacao, with a spear behind his stall. I stand guard with him.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15242,23 +15242,11 @@
      "emotion": "happy"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tlachi turns a second Mossling aside.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
      "text": "I'm not a lord, Tochin. And stay behind me.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A Cinder Bat dives at Mazātl. Bram's pole swats it out of the air in a spray of sparks.",
-     "choices": []
     },
     {
      "kind": "Stage",
@@ -15302,19 +15290,6 @@
      "kind": "Stage",
      "speaker": "reyn",
      "react": "recoil"
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "Gently! Gently!",
-     "choices": [],
-     "emotion": "surprised"
-    },
-    {
-     "kind": "Say",
-     "speaker": "reyn",
-     "text": "That was gently.",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -15372,7 +15347,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "What murals?",
+     "text": "What murals? We didn't have any in my village.",
      "choices": [],
      "emotion": "confused"
     },
@@ -15434,7 +15409,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them a cloud of Cinder Bats.",
+     "text": "Up the canal stairs come more: two Mosslings, pressed close together, and a Cinder Bat above them.",
      "choices": []
     },
     {
