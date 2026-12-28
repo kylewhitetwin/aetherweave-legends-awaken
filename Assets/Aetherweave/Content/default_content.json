@@ -2722,7 +2722,7 @@
   },
   {
    "id": "boss_bartholomew",
-   "name": "Bartholomew, Threadbound",
+   "name": "The White Warrior",
    "element": "solar",
    "hpMul": 6.0,
    "atkMul": 1.6,
@@ -3189,7 +3189,7 @@
   },
   {
    "id": "boss_bartholomew_returned",
-   "name": "Bartholomew, Returned",
+   "name": "The White Warrior, Returned",
    "element": "solar",
    "hpMul": 11.0,
    "atkMul": 2.3,
@@ -4000,7 +4000,7 @@
   },
   {
    "id": "3-6",
-   "name": "Boss: Bartholomew",
+   "name": "Boss: The White Warrior",
    "chapter": 2,
    "level": 11,
    "boss": true,
@@ -7547,7 +7547,7 @@
   },
   {
    "id": "11-9",
-   "name": "Boss: Bartholomew",
+   "name": "Boss: The White Warrior",
    "chapter": 10,
    "level": 50,
    "boss": true,
@@ -23587,13 +23587,13 @@
    "id": "stage_3-6",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Bartholomew",
-   "background": "night",
+   "title": "Boss: The White Warrior",
+   "background": "black_sanctuary",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The sanctuary. A great sun carved in black stone fills the far wall. Before it Lord Cacamatl holds up the shard, and the warrior in white kneels in its light.",
+     "text": "The sanctuary. A great sun carved in black stone fills the far wall. Lord Cacamatl stands in front of it, holding up the glowing stone. The warrior in white kneels in its light.",
      "choices": []
     },
     {
@@ -23618,9 +23618,32 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The herald's boy. I wondered where my proclamations were going. Warrior. Keep them here.",
+     "text": "Ah. The herald's boy talks. I wondered where my proclamations were going.",
      "choices": [],
      "name": "Cacamatl"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What are you doing to him?",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Making him useful. My friends called him here from another world. While I hold this stone, he does whatever I say.",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Warrior. Keep them here.",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -23630,21 +23653,19 @@
     },
     {
      "kind": "Say",
-     "speaker": "pip",
-     "text": "He's a real warrior.",
+     "speaker": "rowan",
+     "text": "He's not choosing this. It's the stone.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "sad",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "Tochin. Behind me.",
+     "speaker": "tezca_prince",
+     "text": "Then we don't have to beat him. Keep him busy. When I see a gap, I'm going for that stone. Be ready, Weaver.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -23652,7 +23673,7 @@
      "text": "",
      "choices": [
       {
-       "text": "Tezca, the shard!",
+       "text": "Go for the stone!",
        "reply": ""
       },
       {
@@ -23663,10 +23684,12 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "When I see a gap, I'm going for that stone. Be ready, Weaver.",
+     "speaker": "hector",
+     "text": "Tochin. Behind me.",
      "choices": [],
-     "emotion": "determined"
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
     }
    ]
   },
@@ -23674,8 +23697,8 @@
    "id": "stage_3-6_after",
    "owner": "",
    "episode": -1,
-   "title": "Bartholomew",
-   "background": "night",
+   "title": "Boss: The White Warrior",
+   "background": "black_sanctuary",
    "lines": [
     {
      "kind": "Narrate",
@@ -23717,7 +23740,8 @@
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "name": "White Warrior"
     },
     {
      "kind": "Narrate",
@@ -23729,7 +23753,8 @@
      "kind": "Say",
      "speaker": "bartholomew",
      "text": "Child. What is this place? Whose sun is that?",
-     "choices": []
+     "choices": [],
+     "name": "White Warrior"
     },
     {
      "kind": "Say",
@@ -23784,6 +23809,15 @@
      "emotion": "angry",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "The whole city will be awake! The lake gate, quickly. There are canoes!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "center"
     }
    ]
   },
@@ -36446,7 +36480,7 @@
    "id": "stage_11-9",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Bartholomew",
+   "title": "Boss: The White Warrior",
    "background": "sky",
    "lines": [
     {
@@ -36489,7 +36523,8 @@
      "text": "...Child. Stand... aside.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "right",
+     "name": "White Warrior"
     },
     {
      "kind": "Say",
@@ -36528,7 +36563,7 @@
    "id": "stage_11-9_after",
    "owner": "",
    "episode": -1,
-   "title": "Bartholomew",
+   "title": "Boss: The White Warrior",
    "background": "sky",
    "lines": [
     {
