@@ -1553,7 +1553,7 @@ namespace Aetherweave
                 new Dest { name = "House of Birds", at = new Vector3(22f, 0.05f, 68.5f), yaw = 90f, open = true },
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
-                new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
+                new Dest { name = "Sun Chamber", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
                 new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-99.5f, 0.05f, 100f), yaw = 90f, open = true },
                 new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
                 new Dest { name = "The West Gate", at = new Vector3(-176f + WestCut, 0.05f, -16.25f), yaw = 270f, open = true },
@@ -3201,7 +3201,7 @@ namespace Aetherweave
             if (room != null) return room;
             if (p.z < -46f)
             {
-                if (p.y > TempleTop - 0.5f) return new Vector2(p.x, p.z - TZ).magnitude < 7.3f ? "Sunwheel Room" : "Temple Summit";
+                if (p.y > TempleTop - 0.5f) return new Vector2(p.x, p.z - TZ).magnitude < 7.3f ? "Sun Chamber" : "Temple Summit";
                 return p.y > 1f ? "The Grand Stair" : "Temple Plaza";
             }
             if (p.z < -19.5f) return "Causeway";
@@ -3217,7 +3217,7 @@ namespace Aetherweave
         void UpdateHud()
         {
             string place = PlaceName(player.position);
-            if (place != currentPlace) ShowPlace(place, place == "Sunwheel Room" ? ShardsRestored() + " of 8 shards restored" : "Tonatitlan");
+            if (place != currentPlace) ShowPlace(place, place == "Sun Chamber" ? ShardsRestored() + " of 8 shards restored" : "Tonatitlan");
             float age = Time.time - placeShown;
             PlaceWeatherIcon();
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);

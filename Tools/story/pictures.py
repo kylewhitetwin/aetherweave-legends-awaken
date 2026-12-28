@@ -5,7 +5,7 @@ Usage: python3 Tools/story/pictures.py [--check]"""
 import json, os, sys
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets/Aetherweave/Content/default_content.json")
 PLACES = [
- ("tut_prologue", "cg_01_first_sight", "You lie at the foot of a great stone wheel", "You're not what I asked for."),
+ ("tut_prologue", "cg_01_first_sight", "You lie at the foot of a great round stone", "You're not what I asked for."),
  ("stage_1-1_out", "cg_02_father_kneels", "I'm sorry. I'm so sorry.", "We will make this right, together."),
  ("stage_2-8", "cg_09_yaretzi", "An old tamandua sits on the step", "His son. Not his warriors."),
  ("stage_3-6_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
@@ -23,7 +23,7 @@ PLACES = [
  ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the stone.", "Next life. You're buying."),
  ("stage_11-24", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
  ("stage_11-27_after", "cg_07_father_falls", "Tezca kneels by his father", None),
- ("stage_11-28_after", "cg_20_wheel_breaks", "He falls. And the wheel", "He falls. And the wheel"),
+ ("stage_11-28_after", "cg_20_wheel_breaks", "He falls. And the Sunstone", "He falls. And the Sunstone"),
  ("stage_11-30", "cg_08_far_shore", "The far shore of the lake, at sunrise.", "End of Act 1."),
 ]
 

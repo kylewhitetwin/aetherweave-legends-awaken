@@ -71,7 +71,7 @@ namespace Aetherweave
             Add(d, "The Temple Plaza", "temple_steps", DawnDay, "steps");
             Add(d, "The Festival Steps", "temple_steps", DawnDay, "festival");
             Add(d, "Temple Summit", "temple_summit", DayNight, "steps");
-            Add(d, "The Sunwheel Ledge", "temple_summit", DayNight, "steps");
+            Add(d, "The Sunstone Ledge", "temple_summit", DayNight, "steps");
             Add(d, "The West Gate", "west_gate", DawnDay, "sky");
             Add(d, "Causeway", "west_gate", DawnDay, "sky");
             Add(d, "The Fishers' Dock", "fishers_dock", AtDawn, "sky");

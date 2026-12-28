@@ -907,7 +907,7 @@ namespace Aetherweave
                 var ball = Piece("Draft", Meshes.Rock(0.09f, 960 + i, 0.4f), cream, s);
                 ball.transform.position = new Vector3(24.9f + (i % 2) * 0.16f, 0.42f + (i / 2) * 0.06f, 88.15f + (i % 3) * 0.09f);
             }
-            LookAt("Look at the letter", new Vector3(25.9f, 0f, 89.0f), "\"Father. I turned the wheel. I know you told me not to. I'm sorry that I...\" It stops there. The basket beneath the desk is full of drafts that stop in the same place.");
+            LookAt("Look at the letter", new Vector3(25.9f, 0f, 89.0f), "\"Father. I woke the Sunstone. I know you told me not to. I'm sorry that I...\" It stops there. The basket beneath the desk is full of drafts that stop in the same place.");
 
             // the ballgame corner: a scuffed target on the south wall, a ball, hip pads
             var target = Piece("WallTarget", Meshes.Quad(1.3f, 1.3f, 0f), Unlit(PalaceTex.Target(), Dim(Color.white), 2002), s);
@@ -963,7 +963,7 @@ namespace Aetherweave
             var rug = Piece("Rug", Meshes.FlatQuad(2.2f, 1.6f), BannerCloth(), s);
             rug.transform.position = new Vector3(28.5f, 0.045f, 92.0f);
             RotBlock("LooseTile", mTile, s, new Vector3(27.9f, 0.04f, 93.1f), 7f, 0.5f, 0f, 0.035f, 0.5f, false);
-            LookAt("Look at the loose tile", new Vector3(27.5f, 0f, 92.4f), "One tile by the bed rocks when you step on it. Underneath: charcoal rubbings of the Sunwheel's glyphs, and a heavy copper seal stamped with the temple's sign. Now you know how he got in that night.");
+            LookAt("Look at the loose tile", new Vector3(27.5f, 0f, 92.4f), "One tile by the bed rocks when you step on it. Underneath: charcoal rubbings of the Sunstone's glyphs, and a heavy copper seal stamped with the temple's sign. Now you know how he got in that night.");
 
             // light: a lamp on the desk and a torch by the bed
             Torch(live, new Vector3(25.1f, 1.05f, 87.4f), 5f, 0.22f);

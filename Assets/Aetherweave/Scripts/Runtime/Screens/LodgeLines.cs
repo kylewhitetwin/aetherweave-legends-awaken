@@ -498,7 +498,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Third shelf, second fold: the founding of Tonatitlan. I've corrected it. Twice."), L(Emotion.Serious, "Mind the books on the left. They're older than the city walls.") },
                 new[] { L(Emotion.Happy, "The torch is nearly out and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
             { "ishan", new[] {
-                new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
+                new[] { L(Emotion.Surprised, "The Sunstone's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
                 new[] { L(Emotion.Surprised, "There, the bright one low in the south. It wasn't there last week."), L(Emotion.Happy, "Lie back and look up. Getting lost is much harder when you know the sky.") } } },
             { "noct", new[] {
                 new[] { L(Emotion.Neutral, "The temple stair has the best echo in the city. Listen…"), L(Emotion.Serious, "A requiem is only sad if you play it too slowly.") },

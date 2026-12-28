@@ -3312,7 +3312,7 @@
    "trait": "Sunder",
    "traitChance": 0.55,
    "traitPower": 0.3,
-   "desc": "Lord of the Sable Crown, at the Sunwheel. Everything is his eventually.",
+   "desc": "Lord of the Sable Crown, at the Sunstone. Everything is his eventually.",
    "art": "boss_aldent",
    "cutout": true
   }
@@ -7272,7 +7272,7 @@
   },
   {
    "id": "11-27",
-   "name": "The Sunwheel",
+   "name": "The Sunstone",
    "chapter": 10,
    "level": 55,
    "boss": true,
@@ -14155,14 +14155,14 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunwheel.",
+     "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunstone.",
      "choices": [],
      "emotion": "embarrassed"
     },
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "The Sunwheel? You turned it? Tezca, your father is going to have your hide for a cloak.",
+     "text": "The Sunstone? You woke it? Tezca, your father is going to have your hide for a cloak.",
      "choices": [],
      "emotion": "surprised"
     },
@@ -14183,7 +14183,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "In the sanctum. I mended a priest's hand there once and couldn't stop staring at them. A wheel of light, and someone stepping out of it. Someone from beyond the world.",
+     "text": "In the sanctum. I mended a priest's hand there once and couldn't stop staring at them. A great ring of light, and someone stepping out of it. Someone from beyond the world.",
      "choices": []
     },
     {
@@ -17092,7 +17092,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then a light that had no business being there. A great wheel of carved stone turned beneath you, blazing with light, and everything you knew fell away.",
+     "text": "Then a light that had no business being there. A great round stone woke beneath you, its carved rings blazing with light, and everything you knew fell away.",
      "choices": []
     },
     {
@@ -17115,7 +17115,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You lie at the foot of a great stone wheel, its rings glowing. Across from you kneels someone young in jade and gold feathers, hands shaking.",
+     "text": "You lie at the foot of a great round stone, its carved rings glowing. Across from you kneels someone young in jade and gold feathers, hands shaking.",
      "choices": []
     },
     {
@@ -17150,7 +17150,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You're in the Sun Temple of Tonatitlan. You came out of the Sunwheel, because I turned it. My father told me never to.",
+     "text": "You're in the Sun Temple of Tonatitlan. You came out of the Sunstone, because I woke it. My father told me never to.",
      "choices": []
     },
     {
@@ -17163,7 +17163,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Stone grinds on stone. Slowly, the wheel's rings turn by themselves, until they face you.",
+     "text": "Stone grinds on stone. Slowly, the Sunstone's rings turn by themselves, until they face you.",
      "choices": []
     },
     {
@@ -17182,13 +17182,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A wheel of light. A small figure stepping out of it. Behind the figure, a line of warriors in strange armour, from strange lands.",
+     "text": "A great ring of light. A small figure stepping out of it. Behind the figure, a line of warriors in strange armour, from strange lands.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Every child in the city is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
+     "text": "Every child in the city is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could wake the Sunstone.",
      "choices": [],
      "emotion": "serious"
     },
@@ -17208,7 +17208,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Nobody knows how the story ends. Or nobody will tell me. Father, maybe. He's the one who forbade the wheel.",
+     "text": "Nobody knows how the story ends. Or nobody will tell me. Father, maybe. He's the one who forbade the Sunstone.",
      "choices": [],
      "emotion": "sad"
     },
@@ -17242,7 +17242,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Tezca. Step away from the wheel.",
+     "text": "Tezca. Step away from the Sunstone.",
      "choices": []
     },
     {
@@ -17256,7 +17256,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel is lit. The wheel has turned. And there is a stranger in the sanctum.",
+     "text": "The Sunstone is lit. The Sunstone is awake. And there is a stranger in the sanctum.",
      "choices": []
     },
     {
@@ -17393,14 +17393,14 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "His eyes go to the wheel, its rings still glowing. Then to his son. Then, for one long, cold moment, to you.",
+     "text": "His eyes go to the Sunstone, its rings still glowing. Then to his son. Then, for one long, cold moment, to you.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Tell me I am wrong. Tell me it was not your hand on the wheel.",
+     "text": "Tell me I am wrong. Tell me it was not your hand on the Sunstone.",
      "choices": []
     },
     {
@@ -17415,7 +17415,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "The Sunwheel is forbidden. Not discouraged. Not unwise. Forbidden, by my word and by my father's before me. And you waited until the temple slept and turned it like a child's toy.",
+     "text": "The Sunstone is forbidden. Not discouraged. Not unwise. Forbidden, by my word and by my father's before me. And you waited until the temple slept and woke it, as if it were a child's game.",
      "choices": []
     },
     {
@@ -17477,7 +17477,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "A stranger from beyond the world, who steps out of the wheel and can turn it by hand. Warriors follow, from lands no one can name. Any child in the market could tell you that much.",
+     "text": "A stranger from beyond the world, who steps out of the Sunstone and can wake it with a touch. Warriors follow, from lands no one can name. Any child in the market could tell you that much.",
      "choices": []
     },
     {
@@ -17661,20 +17661,20 @@
    "id": "tut_summon",
    "owner": "",
    "episode": -1,
-   "title": "Turning the Wheel",
+   "title": "Waking the Sunstone",
    "background": "sanctum",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next morning, the sanctum. The Sunwheel still glows, its rings turned toward you as if it has been waiting.",
+     "text": "The next morning, the sanctum. The Sunstone still glows, its rings turned toward you as if it has been waiting.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The Great Chief has given his word. The wheel may turn again, but only in the Weaver's hands, and only within these walls.",
+     "text": "The Great Chief has given his word. The Sunstone may call again, but only in the Weaver's hands, and only within these walls.",
      "choices": []
     },
     {
@@ -17699,7 +17699,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Weaver, place your hands on the outer ring. The wheel reaches across worlds and times and calls whoever answers. We name that summoning.",
+     "text": "Weaver, place your hands on the outer ring. The Sunstone reaches across worlds and times and calls whoever answers. We name that summoning.",
      "choices": []
     },
     {
@@ -17713,7 +17713,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The temple has kept an offering for a day like this: the First Light. Ten summons. On the tenth, the wheel brings the hero you choose.",
+     "text": "The temple has kept an offering for a day like this: the First Light. Ten summons. On the tenth, the Sunstone brings the hero you choose.",
      "choices": []
     },
     {
@@ -17768,7 +17768,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Every summon is at least a 3-star. A 4-star comes at least every 10 summons, and a 5-star by summon 50. We call that pity: the wheel locks on, and it remembers between visits.",
+     "text": "Every summon is at least a 3-star. A 4-star comes at least every 10 summons, and a 5-star by summon 50. We call that pity: the Sunstone locks on, and it remembers between visits.",
      "choices": []
     },
     {
@@ -17781,7 +17781,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "And every summon leaves Moonglints behind, little sparks from the wheel. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
+     "text": "And every summon leaves Moonglints behind, little sparks from the Sunstone. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
      "choices": [],
      "emotion": "happy"
     },
@@ -18292,14 +18292,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
+     "text": "Speak plainly, all of you. My son has woken the Sunstone. Tell me what it costs.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel in our temple is only the heart. Long ago it was broken, and eight shards were scattered. They have slept ever since. Turning the heart wakes them all.",
+     "text": "The Sunstone in our temple is only the heart. Long ago it was broken, and eight shards were scattered. They have slept ever since. Waking the heart wakes them all.",
      "choices": []
     },
     {
@@ -18491,7 +18491,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "I know. What is done is done. No one can unturn the wheel.",
+     "text": "I know. What is done is done. No one can sing the Sunstone back to sleep.",
      "choices": []
     },
     {
@@ -18542,7 +18542,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
+     "text": "The Sunstone turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
      "choices": []
     },
     {
@@ -18666,7 +18666,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "There has to be a reason the wheel chose you. I don't know it yet, but I want to find out.",
+     "text": "There has to be a reason the Sunstone chose you. I don't know it yet, but I want to find out.",
      "choices": [],
      "emotion": "serious"
     },
@@ -18691,11 +18691,11 @@
      "choices": [
       {
        "text": "What is a Weaver?",
-       "reply": "The priests say a Weaver comes from beyond the world and can guide the Sunwheel and the heroes it calls. In the murals the Weaver never fights alone. Heroes gather around them. I used to stare at that wall for hours.",
+       "reply": "The priests say a Weaver comes from beyond the world and can guide the Sunstone and the heroes it calls. In the murals the Weaver never fights alone. Heroes gather around them. I used to stare at that wall for hours.",
        "jump": "ask"
       },
       {
-       "text": "What is the Sunwheel?",
+       "text": "What is the Sunstone?",
        "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for fifty years.",
        "jump": "ask"
       },
@@ -18815,13 +18815,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
+     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunstone, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "No fur. No feathers. No scales. And the wheel chose this.",
+     "text": "No fur. No feathers. No scales. And the Sunstone chose this.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious",
@@ -18831,7 +18831,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The wheel chose them. I just turned it.",
+     "text": "The Sunstone chose them. I just woke it.",
      "choices": [],
      "emotion": "embarrassed",
      "enter": "fade",
@@ -19265,7 +19265,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And the stranger walks where it pleases, the day after it stepped out of the wheel. It cannot wander unwatched, Balam.",
+     "text": "And the stranger walks where it pleases, the day after it stepped out of the Sunstone. It cannot wander unwatched, Balam.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry"
@@ -19954,7 +19954,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings.",
+     "text": "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunstone was broken, one piece went south, as a gift between kings.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -22419,7 +22419,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Across the hall, the Weaver feels it: a hum, like the Sunwheel's, pulling.",
+     "text": "Across the hall, the Weaver feels it: a hum, like the Sunstone's, pulling.",
      "choices": []
     },
     {
@@ -22596,7 +22596,7 @@
      "text": "",
      "choices": [
       {
-       "text": "It's a piece of the Sunwheel.",
+       "text": "It's a piece of the Sunstone.",
        "reply": ""
       },
       {
@@ -22608,7 +22608,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Elden said the wheel was broken once. And here's a piece of it, holding a man on a chain.",
+     "text": "Elden said the Sunstone was broken once. And here's a piece of it, holding a man on a chain.",
      "choices": [],
      "emotion": "serious"
     },
@@ -23644,7 +23644,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Into the wheel.",
+     "text": "Into the Sunstone.",
      "choices": [],
      "name": "Itzel"
     },
@@ -23657,7 +23657,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "This is a shard of the Sunwheel. There are eight.",
+     "text": "This is a shard of the Sunstone. There are eight.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -23673,7 +23673,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Your warrior is not gone, Prince. He waits in the wheel. When it has strength enough, it can call him again. Freely, this time.",
+     "text": "Your warrior is not gone, Prince. He waits in the Sunstone. When it has strength enough, it can call him again. Freely, this time.",
      "choices": [],
      "name": "Itzel"
     },
@@ -23852,7 +23852,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning. The council again. The shard rests on a cushion before the Sunwheel's sketch.",
+     "text": "Morning. The council again. The shard rests on a cushion before the Sunstone's sketch.",
      "choices": []
     },
     {
@@ -25213,7 +25213,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Weaver wakes to a hum like the Sunwheel's, very close.",
+     "text": "The Weaver wakes to a hum like the Sunstone's, very close.",
      "choices": []
     },
     {
@@ -25390,7 +25390,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Listen. That box the mockingbird gave him is a stone. She says it's a piece of your Sunwheel, and whoever holds it holds the panther. Tomorrow night at the feast, he sets it in the Maize Crown, in front of everyone.",
+     "text": "Listen. That box the mockingbird gave him is a stone. She says it's a piece of your Sunstone, and whoever holds it holds the panther. Tomorrow night at the feast, he sets it in the Maize Crown, in front of everyone.",
      "choices": [],
      "emotion": "serious"
     },
@@ -26838,7 +26838,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Two. The wheel grows stronger. I felt it wake a little more, the night you freed your panther.",
+     "text": "Two. The Sunstone grows stronger. I felt it wake a little more, the night you freed your panther.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious",
@@ -26857,7 +26857,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "So will the wheel. One day it can call him again. Him and your warrior both.",
+     "text": "So will the Sunstone. One day it can call him again. Him and your warrior both.",
      "choices": [],
      "name": "Itzel"
     },
@@ -27201,7 +27201,7 @@
        "reply": "That's what I'm afraid of."
       },
       {
-       "text": "Was it our Sunwheel?",
+       "text": "Was it our Sunstone?",
        "reply": "It can't be. It's under guard, day and night."
       }
      ]
@@ -27215,7 +27215,7 @@
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "Prince Tezca! Message from Itzel! The Sunwheel hummed all night. She says it was answering another shard, far away to the south. Somebody used it.",
+     "text": "Prince Tezca! Message from Itzel! The Sunstone hummed all night. She says it was answering another shard, far away to the south. Somebody used it.",
      "choices": [],
      "emotion": "surprised",
      "enter": "run",
@@ -28935,7 +28935,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Three. And this one was given, not taken. The wheel feels the difference, I think.",
+     "text": "Three. And this one was given, not taken. The Sunstone feels the difference, I think.",
      "choices": [],
      "name": "Itzel",
      "enter": "fade",
@@ -28953,7 +28953,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "They were pulled from beyond the world. The wheel holds them until it can call them again. Elden was only pulled across the sea. He could simply go home.",
+     "text": "They were pulled from beyond the world. The Sunstone holds them until it can call them again. Elden was only pulled across the sea. He could simply go home.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -29134,7 +29134,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "There is something else. Old Lord Atlaco keeps a piece of the wheel. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.",
+     "text": "There is something else. Old Lord Atlaco keeps a piece of the Sunstone. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.",
      "choices": [],
      "name": "Itzel",
      "enter": "fade",
@@ -31770,7 +31770,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The ground hums, the way the Sunwheel hums.",
+     "text": "The ground hums, the way the Sunstone hums.",
      "choices": []
     },
     {
@@ -31871,13 +31871,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The first wall: people in jaguar helmets, building a great stone wheel. Figures step out of it, made of light.",
+     "text": "The first wall: people in jaguar helmets, building a great round stone, carved with rings. Figures step out of it, made of light.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "They built it. These people built the Sunwheel.",
+     "text": "They built it. These people built the Sunstone.",
      "choices": [],
      "emotion": "awe",
      "enter": "fade",
@@ -31886,7 +31886,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next wall: the wheel's heroes raise cities, drive back monsters, and stand between the people and the storm.",
+     "text": "The next wall: the Sunstone's heroes raise cities, drive back monsters, and stand between the people and the storm.",
      "choices": []
     },
     {
@@ -31915,7 +31915,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next: cities burning, hero against hero, and the wheel glowing red. A handful of priests in jaguar helmets smash it with stone hammers. Eight pieces fly from it. One stays here, in the chest of a stone guardian. One goes south across the sea, to mountains that touch the clouds.",
+     "text": "The next: cities burning, hero against hero, and the Sunstone glowing red. A handful of priests in jaguar helmets smash it with stone hammers. Eight pieces fly from it. One stays here, in the chest of a stone guardian. One goes south across the sea, to mountains that touch the clouds.",
      "choices": []
     },
     {
@@ -31934,7 +31934,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last wall: one priest, alone, carries the heart of the wheel north, toward a lake. In his hand is a jade sword.",
+     "text": "The last wall: one priest, alone, carries the heart of the Sunstone north, toward a lake. In his hand is a jade sword.",
      "choices": []
     },
     {
@@ -31957,7 +31957,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "They broke it so nobody could ever do this again. And then I turned it.",
+     "text": "They broke it so nobody could ever do this again. And then I woke it.",
      "choices": [],
      "emotion": "sad"
     },
@@ -32427,7 +32427,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Heroes in chains, kneeling in rows. He looks at it for a long time. Then he picks up another: a broken wheel, and one piece flying south, to mountains in the clouds.",
+     "text": "Heroes in chains, kneeling in rows. He looks at it for a long time. Then he picks up another: the broken Sunstone, and one piece flying south, to mountains in the clouds.",
      "choices": []
     },
     {
@@ -32748,7 +32748,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He unrolls Tzayul's copies across the floor: the wheel, the heroes, the chains, the burning, the eight pieces, and last of all a jaguar priest carrying the heart north, with a jade sword in his hand. Balam looks at the drawing, then at the sword across his own knees.",
+     "text": "He unrolls Tzayul's copies across the floor: the Sunstone, the heroes, the chains, the burning, the eight pieces, and last of all a jaguar priest carrying the heart north, with a jade sword in his hand. Balam looks at the drawing, then at the sword across his own knees.",
      "choices": []
     },
     {
@@ -32762,7 +32762,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "It began there. And the law, never turn the wheel. You always told me it was the law. You never told me why.",
+     "text": "It began there. And the law, never wake the Sunstone. You always told me it was the law. You never told me why.",
      "choices": [],
      "emotion": "serious"
     },
@@ -32777,7 +32777,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "This is why. Not because the wheel is evil. Because of what we become when we use it. They called heroes to help them, and then they couldn't stop. They chained them. And it tore them apart.",
+     "text": "This is why. Not because the Sunstone is evil. Because of what we become when we use it. They called heroes to help them, and then they couldn't stop. They chained them. And it tore them apart.",
      "choices": [],
      "emotion": "serious"
     },
@@ -32790,7 +32790,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...And you turned it.",
+     "text": "...And you woke it.",
      "choices": [],
      "name": "Balam"
     },
@@ -32804,7 +32804,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You turned it, and you've carried it across half the world, and you are still carrying it.",
+     "text": "You woke it, and you've carried it across half the world, and you are still carrying it.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -32879,7 +32879,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "She gave everything so you could be here. I will not let that wheel take what she paid for.",
+     "text": "She gave everything so you could be here. I will not let that stone take what she paid for.",
      "choices": [],
      "name": "Balam",
      "emotion": "sad"
@@ -32927,7 +32927,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the drawing for a long time. Since the night by the door, he has said nothing about the wheel.",
+     "text": "Balam looks at the drawing for a long time. Since the night by the door, he has said nothing about the Sunstone.",
      "choices": []
     },
     {
@@ -33860,7 +33860,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Every soul called through the Sunwheel is tied to whoever called it. A thread, here, through the heart. The wheel works by pulling on those threads. A cruel hand pulls them tight, and you get a chain.",
+     "text": "Every soul called through the Sunstone is tied to whoever called it. A thread, here, through the heart. The Sunstone works by pulling on those threads. A cruel hand pulls them tight, and you get a chain.",
      "choices": [],
      "name": "Yupanqui"
     },
@@ -38127,7 +38127,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "When this is over... will you go home? Back through the wheel?",
+     "text": "When this is over... will you go home? Back through the Sunstone?",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -38726,7 +38726,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "For fifty years the Sunwheel slept. For fifty years, no ships. The year it woke, the ships came. I only tell you what the stars tell me.",
+     "text": "For fifty years the Sunstone slept. For fifty years, no ships. The year it woke, the ships came. I only tell you what the stars tell me.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious",
@@ -39272,7 +39272,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "When I was your age, my father brought me up here to see the wheel. Asleep, covered in dust. He said, a chief keeps it sleeping. That's all. Keeps it sleeping.",
+     "text": "When I was your age, my father brought me up here to see the Sunstone. Asleep, covered in dust. He said, a chief keeps it sleeping. That's all. Keeps it sleeping.",
      "choices": [],
      "name": "Balam",
      "enter": "fade",
@@ -39356,7 +39356,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I'll be at the wheel. If he wants it, he comes through me.",
+     "text": "I'll be at the Sunstone. If he wants it, he comes through me.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -39364,7 +39364,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Every way into the wheel chamber is guarded. I've seen to it myself.",
+     "text": "Every way into the Sun Chamber is guarded. I've seen to it myself.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -39407,7 +39407,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam stands, and pulls his son up with him, and holds him for a long moment. He doesn't say anything else. He goes up into the dark toward the wheel.",
+     "text": "Balam stands, and pulls his son up with him, and holds him for a long moment. He doesn't say anything else. He goes up into the dark toward the Sunstone.",
      "choices": []
     },
     {
@@ -39564,13 +39564,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then light, from the very top of the temple: gold, then every colour at once, pouring out of the wheel chamber into the morning sky.",
+     "text": "Then light, from the very top of the temple: gold, then every colour at once, pouring out of the Sun Chamber into the morning sky.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The wheel. Father!",
+     "text": "The Sunstone. Father!",
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
@@ -39582,19 +39582,19 @@
    "id": "stage_11-27",
    "owner": "",
    "episode": -1,
-   "title": "The Sunwheel",
+   "title": "The Sunstone",
    "background": "sanctum",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The wheel chamber. The guards Yaotl promised are not there. Tezca and the Weaver come through the door at a run.",
+     "text": "The Sun Chamber. The guards Yaotl promised are not there. Tezca and the Weaver come through the door at a run.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Sunwheel is awake. Every shard is set in it, burning: the ones Aldent took at Ehecatepec, and others. Tezca knows them. They were in the vault.",
+     "text": "The Sunstone is awake. Every shard is set in it, burning: the ones Aldent took at Ehecatepec, and others. Tezca knows them. They were in the vault.",
      "choices": []
     },
     {
@@ -39609,7 +39609,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In front of the wheel stands Lord Aldent, who came in by a way that should not exist. Between Aldent and the wheel stands Balam, alone, jade sword in his hand.",
+     "text": "In front of the Sunstone stands Lord Aldent, who came in by a way that should not exist. Between Aldent and the Sunstone stands Balam, alone, jade sword in his hand.",
      "choices": []
     },
     {
@@ -39643,13 +39643,13 @@
    "id": "stage_11-27_after",
    "owner": "",
    "episode": -1,
-   "title": "The Sunwheel",
+   "title": "The Sunstone",
    "background": "sanctum",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam has fought the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the wheel, and the jade sword rings on the floor.",
+     "text": "Balam has fought the way the city has fought for nine days, and for a moment he is winning. Then Aldent's broad sword goes past the jade one, and Balam falls in front of the Sunstone, and the jade sword rings on the floor.",
      "choices": []
     },
     {
@@ -39670,7 +39670,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The wheel brought you here. The wheel can take you home.",
+     "text": "The Sunstone brought you here. The Sunstone can take you home.",
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
@@ -39679,7 +39679,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He puts his hand on the wheel and turns it. Light comes up through the floor around the Weaver, lifting, pulling. The thread between Tezca and the Weaver goes tight as a bowstring.",
+     "text": "He lays his hand on the Sunstone, and it obeys him. Light comes up through the floor around the Weaver, lifting, pulling. The thread between Tezca and the Weaver goes tight as a bowstring.",
      "choices": []
     },
     {
@@ -39785,7 +39785,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He falls. And the wheel, burning with every stone at once and no hand to hold it, cracks. The crack runs round its rim with a sound like the sky tearing. Half of the wheel vanishes into light, the way the Weaver went. The other half crashes to the floor, and most of the shards fly out of it like sparks, out of the windows, over the city, over the lake, far away in every direction. A few fall ringing to the floor. Tezca is thrown against the wall, and the world goes dark.",
+     "text": "He falls. And the Sunstone, burning with every shard at once and no hand to hold it, cracks. The crack runs round its rim with a sound like the sky tearing. Half of the Sunstone vanishes into light, the way the Weaver went. The other half crashes to the floor, and most of the shards fly out of it like sparks, out of the windows, over the city, over the lake, far away in every direction. A few fall ringing to the floor. Tezca is thrown against the wall, and the world goes dark.",
      "choices": []
     },
     {
@@ -39893,7 +39893,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The wheel chamber. Tezca wakes beside his father. Half a wheel lies cracked on the floor. Yaotl is standing in the doorway, and Tlachi and Mateo are behind him.",
+     "text": "The Sun Chamber. Tezca wakes beside his father. Half the Sunstone lies cracked on the floor. Yaotl is standing in the doorway, and Tlachi and Mateo are behind him.",
      "choices": []
     },
     {
@@ -39945,7 +39945,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The wheel slept for fifty years, Tezca. You woke it.",
+     "text": "The Sunstone slept for fifty years, Tezca. You woke it.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
@@ -39961,7 +39961,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Your father died at the wheel you turned.",
+     "text": "Your father died at the stone you woke.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
@@ -40066,13 +40066,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. Ash falling like snow. The people gather at the palace steps, the ones who are left. Yaotl stands at the top, holding half of the Sunwheel. Itzel stands beside him.",
+     "text": "Dawn. Ash falling like snow. The people gather at the palace steps, the ones who are left. Yaotl stands at the top, holding half of the Sunstone. Itzel stands beside him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the wheel his son woke. The prince turned the wheel, and the enemy came ashore. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
+     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the stone his son woke. The prince woke it, and the enemy came ashore. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -40088,7 +40088,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He has left the throne. He has left you. Until the wheel is whole again, I will hold this city.",
+     "text": "He has left the throne. He has left you. Until the Sunstone is whole again, I will hold this city.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
@@ -40096,7 +40096,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "It is true. The wheel answered a child who had no right to turn it. The stars told me so.",
+     "text": "It is true. The Sunstone answered a child who had no right to wake it. The stars told me so.",
      "choices": [],
      "name": "Itzel",
      "emotion": "sad",
@@ -40127,7 +40127,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the wheel chamber, Mateo finds Balam's jade sword on the floor beside the Great Chief, and picks it up.",
+     "text": "In the Sun Chamber, Mateo finds Balam's jade sword on the floor beside the Great Chief, and picks it up.",
      "choices": []
     },
     {
@@ -40210,7 +40210,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the empty council chamber, Itzel lays the half wheel, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
+     "text": "In the empty council chamber, Itzel lays the half of the Sunstone, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
      "choices": []
     },
     {
@@ -40264,7 +40264,7 @@
     {
      "kind": "Stage",
      "speaker": "",
-     "text": "A wheel can break. Time does not stop for it.\nTezca's story does not end here.\nACT 2: THREADS OF RETURN\nThe story continues.",
+     "text": "A stone can break. Time does not stop for it.\nTezca's story does not end here.\nACT 2: THREADS OF RETURN\nThe story continues.",
      "react": "card",
      "choices": []
     }

@@ -46,7 +46,7 @@ namespace Aetherweave
                 id = "test-welcome-gems-1",
                 from = "Tezca",
                 title = "A gift for the Weaver",
-                body = "Weaver,\n\nI asked the temple treasury for a little Aether to help the wheel call new friends. Well, I asked after I took it. Itzel says that still counts.\n\nUse it well, and come back safe.\n\nTezca",
+                body = "Weaver,\n\nI asked the temple treasury for a little Aether to help the Sunstone call new friends. Well, I asked after I took it. Itzel says that still counts.\n\nUse it well, and come back safe.\n\nTezca",
                 rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1000 } },
             },
             new MailDef

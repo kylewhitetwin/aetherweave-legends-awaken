@@ -75,7 +75,7 @@ namespace Aetherweave.EditorTools
             else if (i == 3)
             {
                 p.id = "pearltide"; p.name = "The Pearl Tide"; p.subtitle = "Aurelian's Lost Ship"; p.hero = "aurelian"; p.currency = "Moon Pearl"; p.miniGame = "Pearl Dive"; p.costume = "aurelian/aztec-sea-emperor";
-                p.desc = "The lowest tide in a hundred years lays bare a wreck on the reef: a ship from another world, flying the lilies of Aurelian's house, pulled through by the Sunwheel on the night it took him. Xook's old crew means to strip it before the water returns. Race them through the wreck, gather Moon Pearls and help Aurelian find his father's last letter.";
+                p.desc = "The lowest tide in a hundred years lays bare a wreck on the reef: a ship from another world, flying the lilies of Aurelian's house, pulled through by the Sunstone on the night it took him. Xook's old crew means to strip it before the water returns. Race them through the wreck, gather Moon Pearls and help Aurelian find his father's last letter.";
                 p.background = "sky"; p.trialBackground = "depths"; p.finalTrial = 43;
                 p.monsters = new List<string> { "reefjaw", "gloommoth", "tidebreaker", "stormdrake", "silk_sentinel", "loomwyrm" };
                 p.battles = new[] { "Low Water", "The Bare Reef", "Wreckers' Beach", "The Coral Gate", "Xook's Old Flag", "The Flooded Stair", "The Flooded Hold", "The Singing Well", "The Strongroom", "Turning Tide", "The Captain's Offer", "The King's Cabin" };
@@ -127,7 +127,7 @@ namespace Aetherweave.EditorTools
                         "*|The sea goes flat. Kanek sits at the stern with the map on his knees. He hasn’t made a joke in an hour.",
                         "aurelian|Kanek. You keep touching the writing in the corner. Whose hand is it?",
                         "marrek/Sad|My father’s. That X is where his boat went down.",
-                        "marrek/Serious|He had a hold full of things he shouldn’t have been carrying. The sea took all of it. Then one morning the Sunwheel’s light flickers, and his map washes up at our pier.",
+                        "marrek/Serious|He had a hold full of things he shouldn’t have been carrying. The sea took all of it. Then one morning the Sunstone’s light flickers, and his map washes up at our pier.",
                         "marrek/Sad|I told you it was gold. Gold’s easy to say.",
                         "?marrek|You could have told us.|I know. I’ve never told a crew the truth before. I didn’t know where I’d packed it.|We would have come anyway.|...Would you? Huh. I hadn’t planned for that.",
                         "finn/Serious|My old crew wouldn’t have. That’s why they’re my old crew." },

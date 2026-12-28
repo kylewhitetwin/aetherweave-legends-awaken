@@ -130,7 +130,7 @@ namespace Aetherweave
                     Tap("nav_Summon", "Open Summon."),
                     Unless(Tap("beginner_choose", "First, choose the hero your tenth summon will bring."), () => Tutorial.Pick != null),
                     Unless(Wait("beginner_picked", null, null), () => Tutorial.Pick != null),
-                    Unless(Tap("beginner_pull", "Now turn the wheel! The First Light is free."), () => !Tutorial.BeginnerAvailable),
+                    Unless(Tap("beginner_pull", "Now wake the Sunstone! The First Light is free."), () => !Tutorial.BeginnerAvailable),
                     Unless(Wait("beginner_done", null, null), () => !Tutorial.BeginnerAvailable && !GameRoot.I.OverlayOpen),
                     Scene("tut_banners"),
                     Tap("nav_Heroes", "Let's put your new hero in the team. Open Heroes."),

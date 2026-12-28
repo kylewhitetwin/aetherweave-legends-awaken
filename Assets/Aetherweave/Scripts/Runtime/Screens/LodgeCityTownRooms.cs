@@ -18,7 +18,7 @@ namespace Aetherweave
         {
             // west
             { "town_tortilla", new TownKeeper { room = "The Tortilla Shop", citizen = "farmer_deer", title = "Tortilla maker",
-                lookA = "Look at the comal", textA = "A clay griddle as wide as a cartwheel, never quite cold. The tortillas on it puff up one by one like they've had a fright.",
+                lookA = "Look at the comal", textA = "A clay griddle as wide as a war shield, never quite cold. The tortillas on it puff up one by one like they've had a fright.",
                 lookB = "Look at the maize baskets", textB = "Blue, yellow, red and a speckled kind nobody can name. A sign in charcoal: \"Ask before you touch. Ask twice before you squeeze.\"",
                 day = new[] { "Fresh from the comal. Mind your fingers, they bite back.", "The school children come at noon like a flock of crows. I hide the good ones." },
                 night = "Mm. Dough's resting. So am I. Come at dawn." } },
