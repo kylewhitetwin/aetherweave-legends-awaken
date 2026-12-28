@@ -166,55 +166,37 @@ stage("5-6", "King K'inich", 36, 1.0, [], "",
       ]))
 
 stage("5-7", "Gonzalo", 36, 1.0, [], "",
-      ("Gonzalo", "market_eve", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Evening, in the market below the palace, on the way to the guest house. Behind a stall of carved toys, an old ibex with a grey beard and great curled horns sits whittling, three small grandchildren climbing over him.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "You're the ones from the north. The ones who asked the king about the mockingbird.", "choices": [], "name": "Gonzalo", "enter": "fade", "at": "left"}),
+      ("Neli's Teachers", "market_eve", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Evening, in the market below the palace, on the way to the guest house. An old ibex with a grey beard sits carving toys while three grandchildren climb on him.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "You're the ones who said Neli's name to the king.", "choices": [], "name": "Gonzalo", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "News travels fast.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "In Lakamtun, news is the only thing faster than the river. Sit. Mind the children. They bite.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "I'm Gonzalo. I came from across the sea too, thirty years ago. My ship broke on the reef out there. I swam ashore, married a weaver, and never went back.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "nilo", "text": "Across the sea? Like the ships?", "choices": [], "emotion": "surprised", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "The same sea. Not the same people. But I know the kind who sail like that. I sailed with men like that when I was young and stupid. Now I'm old and only a little stupid.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "When those white sails came, four moons ago, the king went down to the beach to meet them. He gave them jade. Cotton. Feathers. They wanted more. So he gave them the scribe.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "rowan", "text": "What scribe?", "choices": [], "emotion": "confused", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "The young scribe from the palace, the best they had. When she was small she used to run down to the docks and ask me for words in my old tongue. \"What's this called, Gonzalo? And this?\" She learned them faster than I could remember them. Then she learned every bird in the king's garden. They called her the mockingbird.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "He stops whittling.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "When the ships came, she was the only one in Lakamtun who could talk to them. So the king sent her out to the boats, and the boats left with her. Neli, her name was.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "She speaks for their lord now.", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "...Does she. Then that's my words in her mouth.", "choices": [], "name": "Gonzalo"}),
-          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "It isn't your fault.", "reply": "Kind of you. They're still my words."}, {"text": "Who else knew her?", "reply": "One person knew her better than anyone."}], "name": "Gonzalo"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Come with me. There's someone you should meet. She taught the mockingbird everything I didn't, and she hasn't spoken to the king since.", "choices": [], "name": "Gonzalo"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Here, it's the only thing faster than the river. I'm Gonzalo. I knew her. Come with me. There's somebody you should meet.", "choices": [], "name": "Gonzalo"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "palace", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The scribes' house, after dark. Painted books, pots of red and black ink, one torch. An old kinkajou looks up from her writing, and does not smile.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Ix Kanul. They've met Neli.", "choices": [], "name": "Gonzalo", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Her brush stops.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "...Is she alive?", "choices": [], "name": "Ix Kanul", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "She is. She speaks for the lord of the white ships.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Traders brought her here when she was small, sold far from home. She came from your country, prince, though she never knew which city. I taught her to read the stars. She was the best student I ever had.", "choices": [], "name": "Ix Kanul"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "And I taught her my language. I came from across the sea thirty years ago. My ship broke on the reef, and I stayed. She used to run down to the docks. \"What's this called, Gonzalo? And this?\"", "choices": [], "name": "Gonzalo"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Then the white ships came.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Four moons ago. The king gave them jade and feathers to go away. They wanted more. And Neli was the only one in the palace who could talk to them.", "choices": [], "name": "Gonzalo"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "So he gave them Neli.", "choices": [], "name": "Ix Kanul"}),
+          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "It isn't your fault.", "reply": "Kind of you. But those are my words in her mouth."}, {"text": "Did anyone try to stop him?", "reply": "No. Not even us."}], "name": "Gonzalo"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He's doing it again. He gave Neli away to save his city. Now he's keeping Elden to save it.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Yes. The first time, I was quiet. I will not be quiet twice.", "choices": [], "name": "Ix Kanul"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "She unrolls an old painted map.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Guards hold the stair to the star tower. But under it lie the tombs of the old kings, and inside them is another way up. Nobody has walked it for a hundred years. The paintings on the walls show the way, if you can read them.", "choices": [], "name": "Ix Kanul"}),
+          ("L", {"kind": "Say", "speaker": "nilo", "text": "I can read paintings! Mostly. I'll work it out.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Then go tonight, while the king thinks you're asleep. And prince... if you see her again, tell her I kept her brushes.", "choices": [], "name": "Ix Kanul"}),
       ]))
 
-stage("5-8", "Neli's Teacher", 37, 1.0, [], "",
-      ("Neli's Teacher", "night", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one torch. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Gonzalo. You've brought me northerners.", "choices": [], "name": "Ix Kanul", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "They know Neli.", "choices": [], "name": "Gonzalo", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The brush stops.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "...Is she alive?", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "She is. She speaks for the lord of the ships. At a feast in Tlaxcatlan she stood beside a king, and then she bowed to me, envoy to envoy.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Then she is still in there somewhere. Good.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Do you know where she came from, prince? Not from here. Traders brought her down the coast road when she was small, a child sold far from home. Sold out of your country.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Out of... ours?", "choices": [], "emotion": "surprised"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Which city, she never knew. The court bought her, and I taught her to read the stars and write the kings. She was the best student I ever had. And when the ships came, the king gave her away to save his city.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Say", "speaker": "rowan", "text": "She was ours. Then she was yours. And then...", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "And then she was nobody's. That is what kings do with the people they can spare.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca is quiet for a long time.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He's doing it again. Elden, on that roof. Giving someone up to save the city. Only this time he's keeping them.", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Yes.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "She sets down her brush.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "The king's guards hold the stair. But the great pyramid is older than its stair. Inside it lie the tombs of the old kings, and a way up through them that nobody has walked in a hundred years. The paintings show the way, to those who can read them.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Say", "speaker": "nilo", "text": "I can read them. I mean, I can read paintings. Mostly. I'll work it out.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Then go tonight, while the king thinks you're asleep.", "choices": [], "name": "Ix Kanul"}),
-          ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "Why are you helping us?", "reply": "I let one student go without a word. I will not be quiet twice."}, {"text": "Come with us.", "reply": "My knees are older than the pyramid. Go."}], "name": "Ix Kanul"}),
-      ]))
-
-stage("5-9", "The Painted Halls", 38, 1.15, [[SS, GM], [SS, GM, SS]], "",
+stage("5-8", "The Painted Halls", 38, 1.15, [[SS, GM], [SS, GM, SS]], "",
       ("The Painted Halls", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nilo leads by torchlight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.", "choices": []}),
       ]))
 
-stage("5-10", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
+stage("5-9", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
       ("Boss: Elden on the observatory roof", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night. The crew climbs through a hatch onto the roof of the sky-house. Stars everywhere, close enough to touch. In the middle stands the great star calendar, a ring of carved stone with a glowing shard set at its centre.", "choices": []}),
           ("L", {"kind": "Picture", "label": "cg_12_star_calendar"}),
@@ -246,7 +228,7 @@ stage("5-10", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "The shard is warm in Tezca's hand. He could tell the old owl anything now. He doesn't.", "choices": []}),
       ]))
 
-stage("5-11", "Friendship Between Nations", 39, 1.0, [], "",
+stage("5-10", "Friendship Between Nations", 39, 1.0, [], "",
       ("Friendship Between Nations", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian sits free, smoothing his ruffled feathers. The shard glows in the northern prince's hand.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "...Ix Kanul showed you the old way.", "choices": [], "name": "K'inich", "enter": "fade", "at": "left"}),
@@ -276,7 +258,7 @@ stage("5-11", "Friendship Between Nations", 39, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "tavi", "text": "Owls.", "choices": []}),
       ]))
 
-stage("5-12", "Home Again", 40, 1.0, [], "home",
+stage("5-11", "Home Again", 40, 1.0, [], "home",
       ("Home Again", "palace", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Five days later, the palace archive. The crew comes in sunburnt, salty and very tired, and stops.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Elden is at his desk, sorting his notes, a fresh cup of cacao at his elbow. He looks up, one great eye at a time.", "choices": []}),

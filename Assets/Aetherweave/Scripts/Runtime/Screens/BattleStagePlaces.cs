@@ -18,7 +18,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
             "Courtyard Day Clear 1-7 1-8 6-17",
-            "Courtyard Night Clear 3-5 5-10",
+            "Courtyard Night Clear 3-5 5-9",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
             "Courtyard Dusk War 11-23",
@@ -68,7 +68,7 @@ namespace Aetherweave
             "Storeroom Night Clear 4-10 4-12 4-13",
             "Storeroom Night Clear+Flooded 6-8 6-9",      // under Chalchapan's palace, half under water
             "Storeroom Dusk Clear 4-7",
-            "Tomb Night Clear 5-9",
+            "Tomb Night Clear 5-8",
             "Throne Night Clear 3-6",
             "Throne Dusk Clear 4-11 8-14",
             "Roots Night Clear 4-8 4-9",
