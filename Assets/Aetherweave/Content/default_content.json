@@ -3926,7 +3926,7 @@
   },
   {
    "id": "3-3",
-   "name": "The Corridor",
+   "name": "Tzayul's Warning",
    "chapter": 2,
    "level": 9,
    "boss": false,
@@ -23169,19 +23169,19 @@
    "id": "stage_3-3",
    "owner": "",
    "episode": -1,
-   "title": "The Corridor",
-   "background": "night",
+   "title": "Tzayul's Warning",
+   "background": "palace",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. The guest rooms open onto a long corridor, with guards at both ends. A young quetzal with a long green tail and a herald's sash trips over the doorsill, arms full of scrolls.",
+     "text": "Night. The guest rooms open onto a long corridor, with guards at both ends. A young quetzal with a long green tail and a herald's sash stumbles in, arms full of scrolls.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Sorry! Sorry. Herald's apprentice. Proclamations for the morning. I'm not here. I mean, I'm here, but officially I'm delivering these. Very loudly.",
+     "text": "Sorry! Sorry. Herald's apprentice. Officially, I'm delivering these. Very loudly.",
      "choices": [],
      "emotion": "embarrassed",
      "enter": "fade",
@@ -23211,7 +23211,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Tzayul. I've copied every proclamation in this city for two years, and I've never once been allowed to read one out loud. That's not important. What's important is the one I copied tonight.",
+     "text": "Tzayul. I've copied every proclamation in this city for two years, and I've never been allowed to read one out loud. But you have to hear tonight's.",
      "choices": [],
      "emotion": "happy"
     },
@@ -23224,7 +23224,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "\"At first light, the son of Balam will be held as a guest of Tetzcatlan until Tonatitlan forgives its tribute for ten years.\" That's the version for the market. The other copy says that if Balam refuses, the prince goes to the lord's friends from across the sea.",
+     "text": "\"At first light, the son of Balam will be held as a guest of Tetzcatlan, until Balam gives up his eastern villages.\" And if he refuses, the prince goes to the lord's friends from across the sea.",
      "choices": [],
      "emotion": "serious"
     },
@@ -23256,9 +23256,123 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "The ones in steel. They come at night by the lake gate. They bring him iron, and things to pay the coyotes with. And they brought him the warrior.",
+     "text": "The ones in steel. They come at night, by the lake gate. Three moons ago they brought him the warrior.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "He doesn't eat. He doesn't sleep. The lord says a word, and he moves. Every night in the temple, the lord holds up that stone, and it burns brighter.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Whatever that stone is, it's hurting him.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver, you felt it in the hall. What is it?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's a piece of the Sunwheel.",
+       "reply": ""
+      },
+      {
+       "text": "It's calling to me.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Elden said the wheel was broken once. And here's a piece of it, holding a man on a chain.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're not leaving it here. Or him.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord, there are guards at both ends of this corridor.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's why heralds have their own passages. Behind the walls. I know every one of them.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why help us?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Because nobody in Tetzcatlan agreed to sell a prince. And because someone has to say it out loud.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A beat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That was my first proclamation. How was it?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Loud.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Thank you!",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
