@@ -4162,7 +4162,13 @@
    "outro": "",
    "power": 1.0,
    "place": "home",
-   "waves": []
+   "waves": [],
+   "joins": [
+    "ollin"
+   ],
+   "joinLines": [
+    "I always waited at the water stairs and counted you all home. Now I can count from the boat."
+   ]
   },
   {
    "id": "4-1",
@@ -24696,7 +24702,7 @@
    "owner": "",
    "episode": -1,
    "title": "Setting Out",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
@@ -24751,7 +24757,7 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "I told Ollin I'd come after you. Then you came back, so now I'm just coming.",
+     "text": "The beasts have gone quiet. So I asked the Great Chief if I could come along. He said he'd be very cross if I didn't.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -24768,7 +24774,14 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "The Pit will keep. Word down there is that Tlaxcatlan's lord is buying steel, more than he's buying maize. Somebody ought to see who's selling.",
+     "text": "The Pit will keep. Word down there is that Tlaxcatlan's lord is buying steel. More steel than maize.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Steel means the people who gave Cacamatl his shard. If they're in Tlaxcatlan, there may be another shard there too.",
      "choices": [],
      "emotion": "serious"
     },
@@ -24791,9 +24804,23 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Cacamatl's hills are a day's climb from our villages. Someone has to watch them, and your father needs eyes on the east. If I find anything, I'll find you.",
+     "text": "Someone has to watch Cacamatl's hills, and your father needs eyes on the east. If I find anything, I'll find you.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Don't jump off any more roofs.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "No promises.",
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
