@@ -29115,12 +29115,12 @@
    "owner": "",
    "episode": -1,
    "title": "Kanek",
-   "background": "dusk",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, marking a tally book.",
+     "text": "Dusk. A hidden cove past the last fish shed. A long, low boat sits in the shallows, heaped with nets. On top of the nets, ankles crossed, lies an otter with a grin, marking a tally book.",
      "choices": []
     },
     {
@@ -29143,8 +29143,9 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, an ocelot with a notched ear, the Pit's champion, a fawn, and...",
-     "choices": []
+     "text": "My nets. Mostly. And your friends? Let me guess. A prince, a herald, a very angry ocelot, the champion of the Pit, a healer, and...",
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -29192,15 +29193,72 @@
      "emotion": "happy"
     },
     {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "We need to get into the palace. To Lord Atlaco.",
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Torches, coming round the rocks. Steel boots on sand. Kanek doesn't even sit up.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their octli.",
+     "text": "Under the nets. All of you. Alligator first.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Seven people vanish under the nets. A soldier holds up his torch.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "What's in the boat, otter?",
+     "choices": [],
+     "name": "Soldier",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Tonight? A prince, a herald, and a big green alligator.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence. Then the soldier roars with laughter. Kanek tosses him a jar, and the torches go away down the beach.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "You told him!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Always tell the truth, little herald. Nobody ever checks it.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We need to reach Lord Atlaco, in the palace. Can you get us in?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Everyone wants the old turtle, because everyone wants what he hid. Yes. Under the nets, through the water gate. You've just seen how.",
      "choices": []
     },
     {
@@ -29213,7 +29271,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Not gold. Gold is heavy. A favour, owed to me by the prince of Tonatitlan. To be named later.",
+     "text": "Not gold. Gold is heavy. A favour, owed to me by the prince of Tonatitlan. I'll name it later.",
      "choices": []
     },
     {
@@ -29223,7 +29281,7 @@
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
-     "at": "center"
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -29243,7 +29301,7 @@
       },
       {
        "text": "Take the deal.",
-       "reply": "A sensible Weaver. I like you already."
+       "reply": "Sensible. I like you already."
       }
      ]
     },
@@ -29257,38 +29315,44 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek marks it down, and his grin sharpens as he looks at Pizo.",
+     "text": "A whistle from the rocks. Three small children, thin as reeds. Kanek reaches under the nets without looking, pulls out a bundle of dried fish, and throws it to them. They're gone before it lands.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't mark it in the book.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You didn't write that one down.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "And you've brought me a nose. The turtle hid his piece somewhere in the reef, and nobody knows where. But a nose like that could find a pearl in a whale.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "pizo",
-     "text": "I've found worse things in a whale.",
+     "text": "Write what down?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "One thing. How did the boar's ships get through the reef at all? Everyone says nobody gets into this harbour without a Chalchapan pilot.",
+     "text": "Kanek. Everyone says no ship can cross this reef without a Chalchapan pilot. So how did the boar's ships get in?",
      "choices": [],
      "emotion": "confused"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The grin doesn't move. The charcoal does: it stops.",
+     "text": "The grin stays where it is. But the charcoal stops moving. He looks at the empty rocks, where the children were.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Lucky sailors. Now, everyone under the nets. Mind the hooks.",
+     "text": "...Lucky sailors. Now. Under the nets. Mind the hooks.",
      "choices": []
     }
    ]
