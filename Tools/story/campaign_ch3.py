@@ -117,7 +117,6 @@ stage("3-3", "Tzayul's Warning", 16, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Because nobody in Tetzcatlan agreed to sell a prince. And because someone has to say it out loud.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A beat.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "That was my first proclamation. How was it?", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Stage", "speaker": "reyn", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Loud.", "choices": [], "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Thank you!", "choices": [], "emotion": "happy"}),
       ]))
@@ -151,7 +150,6 @@ stage("3-5", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
           ("L", {"kind": "Say", "speaker": "reyn", "text": "They don't care about the temple. They're guarding the stone. They gave it to him.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "I know the two in green. They save me honey cakes on feast days.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we won't hurt them more than we have to. We only need to get through that doorway.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
-          ("L", {"kind": "Stage", "speaker": "rowan", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Stay together. Go!", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
       ]))
 
@@ -184,12 +182,12 @@ stage("3-6", "Boss: The White Warrior", 19, 1.1, [[TG, TG], [BOSS]], "",
           ("L", {"kind": "Say", "speaker": "pip", "text": "Tetzcatlan, sir. You were... they had you...", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Picture", "label": "cg_03_white_plume"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Light rises round the warrior like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Tochin catches it.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "bartholomew", "text": "", "exit": "light", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Where did he go?!", "choices": [], "emotion": "surprised"}),
           ("L", {"kind": "Picture"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Not dead. He went somewhere. Like a candle carried into another room.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Cacamatl clutches his wrist.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Thieves! Guards! Sound the conches!", "choices": [], "name": "Cacamatl", "emotion": "angry", "enter": "fade", "at": "center"}),
-          ("L", {"kind": "Stage", "speaker": "tezca_prince", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "The whole city will be awake! The lake gate, quickly. There are canoes!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
       ]))
 
@@ -279,11 +277,9 @@ stage("3-10", "Homecoming", 22, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "pip", "text": "Then we can get him back?!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "", "text": "In time. With more of these.", "choices": [], "name": "Itzel"}),
           ("L", {"kind": "Say", "speaker": "", "text": "And this one? He wears Tetzcatlan's sash.", "choices": [], "name": "Yaotl", "emotion": "serious"}),
-          ("L", {"kind": "Stage", "speaker": "", "name": "Balam", "exit": "fade"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "I copied the proclamation that would have made him a hostage, to be traded for your eastern villages. For the record, I didn't agree with it.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Balam goes very still.", "choices": []}),
-          ("L", {"kind": "Stage", "speaker": "tezca_prince", "exit": "fade"}),
           ("L", {"kind": "Say", "speaker": "", "text": "He meant to sell my son.", "choices": [], "name": "Balam", "emotion": "angry", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A long breath. Then, more quietly:", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Then Tonatitlan thanks you, herald.", "choices": [], "name": "Balam", "emotion": "serious"}),
@@ -340,50 +336,18 @@ stage("3-12", "Setting Out", 22, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Don't jump off any more roofs.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "No promises.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He grips Tezca's arm, nods to the Weaver, and is gone up the stairs.", "choices": []}),
-          ("L", {"kind": "Stage", "speaker": "reyn", "text": "", "exit": "fade", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "reyn", "text": "", "exit": "walk", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Garrick comes down after him, a long bundle under each arm, humming.", "choices": []}),
-          ("L", {"kind": "Stage", "speaker": "ollin", "exit": "fade"}),
           ("L", {"kind": "Say", "speaker": "garrick", "text": "The chief never ordered these. I made them anyway. A blade for every hero who walks out of this gate. They've been up in my rafters for years.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "garrick", "text": "Come back to the forge when they need sharpening.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "South, then. Tlaxcatlan.", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Stage", "speaker": "hector", "exit": "fade"}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Proclamation! The envoy of Tonatitlan sets out!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Stage", "speaker": "bram", "exit": "fade"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Not so loud.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Are there eagle warriors in Tlaxcatlan?", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Behind me, Tochin.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Behind you!", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The canoes push off. Ollin doesn't wave this time. He's in the boat.", "choices": []}),
       ]))
-
-def main():
-    raw = open(CONTENT, encoding="utf-8").read()
-    d = json.loads(raw)
-    ids = {s[0] for s in STAGES}
-    gone = set()
-    for s in d["stages"]:
-        if s["id"] in ids:
-            for k in ("intro", "outro"):
-                if s.get(k): gone.add(s[k])
-    stages = [s for s in d["stages"] if s["id"] not in ids]
-    at = next((i for i, s in enumerate(stages) if s["id"] == "trial"), len(stages))
-    new_stages, new_scenes = [], []
-    for sid, name, level, power, waves, place, intro, outro, boss in STAGES:
-        st = {"id": sid, "name": name, "chapter": 2, "level": level, "boss": boss,
-              "intro": "", "outro": "", "power": power, "place": place,
-              "waves": [{"enemies": w} for w in waves]}
-        if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
-        if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
-        new_stages.append(loans.apply(st))
-    d["stages"] = stages[:at] + new_stages + stages[at:]
-    d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
-    eids = {e["id"] for e in ENEMIES}
-    d["enemies"] = [e for e in d["enemies"] if e["id"] not in eids] + ENEMIES
-    with open(CONTENT, "w", encoding="utf-8") as f:
-        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
-    print("chapter 3 stages:", [s["id"] for s in new_stages])
-    print("scenes added:", len(new_scenes), " enemies:", len(ENEMIES))
-
 
 if __name__ == "__main__":
     main()

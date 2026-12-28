@@ -462,7 +462,7 @@ namespace Aetherweave
         /// stand, soldiers leap like heroes. By id, else by the art he shares (recolours), else the back row casts.</summary>
         [NoAutoStaticsCleanup] static readonly Dictionary<string, EnemyKind> Kinds = new Dictionary<string, EnemyKind>
         {
-            { "mossling", EnemyKind.Beast }, { "thornboar", EnemyKind.Beast }, { "direwolf", EnemyKind.Beast }, { "reefjaw", EnemyKind.Beast },
+            { "mossling", EnemyKind.Beast }, { "thornboar", EnemyKind.Beast }, { "iron_boar", EnemyKind.Beast }, { "direwolf", EnemyKind.Beast }, { "reefjaw", EnemyKind.Beast },
             { "cinderbat", EnemyKind.Flyer }, { "gloommoth", EnemyKind.Flyer }, { "stormdrake", EnemyKind.Flyer }, { "ev_quetzal", EnemyKind.Flyer },
             { "sungolem", EnemyKind.Heavy }, { "silk_sentinel", EnemyKind.Heavy }, { "ev_golem", EnemyKind.Heavy },
             { "moth_acolyte", EnemyKind.Caster },

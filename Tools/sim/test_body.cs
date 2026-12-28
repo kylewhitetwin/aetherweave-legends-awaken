@@ -1367,6 +1367,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var far=new List<StageSpacing.Body>{Bd(3f,0f,1f,0f),Bd(9f,0f,1f,0f)}; StageSpacing.Spread(vw,far,0.15f,-5f); Check(Math.Abs(far[0].pos.x-3f)<0.001f&&Math.Abs(far[1].pos.x-9f)<0.001f,"Stage spacing: enemies already clear don't move");
   var no=new List<StageSpacing.Body>{Bd(8.47f,0.61f,1f,0f),Bd(8.47f,0.61f,1f,0f)}; Check(!StageSpacing.Spread(vw,no,0.15f,8f)&&no[0].pos.x==8.47f&&no[1].pos.x==8.47f,"Stage spacing: with no room, nobody moves");
 }
+{ // story scenes: who makes room on a full stage (Kyle, 28 Dec)
+  var sy=new Dictionary<string,List<int>>{{"a",new List<int>{1,9}},{"b",new List<int>{2}}}; Check(StoryPlayer.NextSaying(sy,"a",1)==9&&StoryPlayer.NextSaying(sy,"b",2)==int.MaxValue&&StoryPlayer.NextSaying(sy,"c",0)==int.MaxValue,"story stage: who has said his last line is known"); }
 // Trial fighters (Kyle, 27 Dec): heroes lent for a campaign fight (StageRules). Not the banner trials (Trials).
 { var save0=Game.Save; var oldStages=new List<StageData>(db.stages); db.stages.Clear(); for(int i=0;i<CAMP.Count;i++) if(CAMPN[i]==CAMP[i].id) db.stages.Add(CAMP[i]);
   Action<SaveData> Use=sv=>typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{sv});

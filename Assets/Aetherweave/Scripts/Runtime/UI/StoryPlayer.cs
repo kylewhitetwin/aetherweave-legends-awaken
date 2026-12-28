@@ -285,16 +285,21 @@ namespace Aetherweave
             box.gameObject.SetActive(!hidden);
 
             var labels = new Dictionary<string, int>();
-            lastLine.Clear();
+            sayings.Clear(); lineNo = 0; seen.Clear();
             for (int i = 0; i < scene.lines.Count; i++)
             {
                 var l = scene.lines[i];
                 if (l.kind == StoryLineKind.Label && !string.IsNullOrEmpty(l.label)) labels[l.label] = i;
-                // the last line each character speaks: after it they are done, and walk off
+                // when each character speaks: whoever has said his last, or waits longest, makes room on a full stage
                 if (l.kind == StoryLineKind.Say || l.kind == StoryLineKind.Choice || l.kind == StoryLineKind.Name)
                 {
                     string key = CastKey(l);
-                    if (key != null) lastLine[key] = i;
+                    if (key != null)
+                    {
+                        List<int> at;
+                        if (!sayings.TryGetValue(key, out at)) sayings[key] = at = new List<int>();
+                        at.Add(i);
+                    }
                 }
             }
 
@@ -302,12 +307,12 @@ namespace Aetherweave
             for (int i = 0; i < scene.lines.Count && guard < 2000; i++, guard++)
             {
                 var line = scene.lines[i];
+                lineNo = i;
                 if (talk != null && talk.branches[i] != 0 && talk.branches[i] != branch) continue;   // follows the answer you didn't pick
                 switch (line.kind)
                 {
                     case StoryLineKind.Say:
                     case StoryLineKind.Narrate:
-                        Dismiss(i);
                         yield return Show(line, line.text, line.kind == StoryLineKind.Narrate);
                         AfterLine(line);
                         break;
@@ -322,7 +327,7 @@ namespace Aetherweave
                         if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
                         break;
                     case StoryLineKind.Stage:
-                        if (CastKey(line) == null && string.Equals(line.react, "card", StringComparison.OrdinalIgnoreCase)) { Dismiss(i); yield return TitleCard(line.text); break; }
+                        if (CastKey(line) == null && string.Equals(line.react, "card", StringComparison.OrdinalIgnoreCase)) { yield return TitleCard(line.text); break; }
                         yield return Direct(line);
                         break;
                     case StoryLineKind.Jump:
@@ -334,12 +339,10 @@ namespace Aetherweave
                         break;
                     case StoryLineKind.Name:
                         // the player names themselves: the name becomes the account name ({name} in later lines)
-                        Dismiss(i);
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
                         yield return AskName();
                         break;
                     case StoryLineKind.Choice:
-                        Dismiss(i);
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, talk != null && CastKey(line) == null);
                         yield return Choose(line);
                         if (talk != null && choice >= 0) { branch = choice + 1; if (talk.picked != null) talk.picked(branch); }
@@ -626,11 +629,11 @@ namespace Aetherweave
         IEnumerator Finish()
         {
             finished = true; Watched = true;
-            // the scene is over: everyone still on stage walks off
+            // the scene is over: everyone still on stage fades out together
             if (CountOnStage() > 0 && !skipping)
             {
                 indicator.gameObject.SetActive(false);
-                foreach (var a in cast.ToArray()) if (!a.leaving) Exit(a, "walk", null);
+                foreach (var a in cast.ToArray()) if (!a.leaving) Exit(a, "fade", null);
                 for (float t = 0; t < 0.8f && IsOpen && cast.Count > 0; t += Time.unscaledDeltaTime) yield return null;
             }
             bool rewarded = false;
@@ -811,7 +814,7 @@ namespace Aetherweave
         // The stage: who stands above the text box, how they come and go, and how they move while they talk.
         // =====================================================================================================
 
-        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift, Pass }
+        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift, Pass, Light, Dark, Up }
 
         class Actor
         {
@@ -820,6 +823,7 @@ namespace Aetherweave
             public EnemyData enemy;
             public RectTransform rt;
             public RawImage img;
+            public Image halo;            // the light he dissolves into (exit "light")
             public Sprite shown;
             public Emotion emotion;
             public bool cutout;           // a cut-out (bust or full body); otherwise card art with faded edges
@@ -846,9 +850,11 @@ namespace Aetherweave
         }
 
         readonly List<Actor> cast = new List<Actor>();
-        readonly Dictionary<string, int> lastLine = new Dictionary<string, int>();
+        readonly Dictionary<string, List<int>> sayings = new Dictionary<string, List<int>>();
+        readonly HashSet<string> seen = new HashSet<string>();   // who has been on stage in this scene
+        int lineNo;
         int clock;
-        const int MaxCast = 6;
+        const int MaxCast = 4;   // more than four and faces get small on a phone (Kyle, 28 Dec; was six)
 
         /// <summary>The Resources/Story/Cast file key for a named person: lower case, spaces to underscores, apostrophes dropped
         /// (K'inich -> kinich). A few people use art filed under another name (Atlaco wears the old Coralgate lord set).</summary>
@@ -1030,6 +1036,9 @@ namespace Aetherweave
                 case "drop": case "fall": return Move.Drop;
                 case "rise": return Move.Rise;
                 case "sink": return Move.Sink;
+                case "light": case "dissolve": return Move.Light;    // back into the Sunwheel (a freed hero fades)
+                case "dark": case "shadow": return Move.Dark;        // slips into the dark (the Shadow Panther, Breno)
+                case "up": return Move.Up;                           // springs up and away (Nilo, Lanu)
             }
             return fallback;
         }
@@ -1096,17 +1105,16 @@ namespace Aetherweave
             else { a.order = max + 10; fromLeft = false; }
             if (!float.IsNaN(place)) a.order += 0.01f * cast.Count;
             cast.Add(a);
-            // the stage holds six: the one who spoke longest ago steps away
+            // a full stage: someone who has said his last fades out, and the newcomer fades in where he stood (Kyle, 28 Dec)
             if (CountOnStage() > MaxCast)
             {
-                Actor oldest = null;
-                foreach (var o in cast) if (!o.leaving && o != a && (oldest == null || o.spoke < oldest.spoke)) oldest = o;
-                if (oldest != null) Exit(oldest, "walk", null);
+                var out1 = MakesRoom(a);
+                if (out1 != null) { a.order = out1.order; Exit(out1, "fade", null); }
             }
             var slots = Layout();
             float target = slots.ContainsKey(a) ? slots[a] : 0.5f;
             float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
-            a.move = ParseMove(style, Move.Walk);
+            a.move = ParseMove(style, seen.Add(key) ? Move.Walk : Move.Fade);   // someone coming back to a scene fades in
             a.leaving = false;
             a.toX = target;
             a.fromX = a.move == Move.Fade || a.move == Move.Drop || a.move == Move.Rise ? target : fromLeft ? -off : 1f + off;
@@ -1118,6 +1126,29 @@ namespace Aetherweave
             if (skipping) a.t = a.dur;
             Apply(a);
             return a;
+        }
+
+        /// <summary>Who gives up his place on a full stage: whoever has no more to say, else whoever speaks again last; of two alike, the
+        /// one who spoke longest ago. Somebody told to stay goes last.</summary>
+        Actor MakesRoom(Actor newcomer)
+        {
+            Actor best = null; int next = 0;
+            foreach (var o in cast)
+            {
+                if (o.leaving || o == newcomer) continue;
+                int n = NextSaying(sayings, o.key, lineNo);
+                bool before = best == null || (o.pinned != best.pinned ? best.pinned : n != next ? n > next : o.spoke < best.spoke);
+                if (before) { best = o; next = n; }
+            }
+            return best;
+        }
+
+        /// <summary>The next line somebody speaks after this one (int.MaxValue: none).</summary>
+        public static int NextSaying(Dictionary<string, List<int>> sayings, string key, int now)
+        {
+            List<int> at;
+            if (key != null && sayings.TryGetValue(key, out at)) foreach (var i in at) if (i > now) return i;
+            return int.MaxValue;
         }
 
         /// <summary>Someone runs right across the stage, in front of everyone, and is gone: they take no place in the line-up (enter "pass", from a side).</summary>
@@ -1149,12 +1180,15 @@ namespace Aetherweave
             bool toLeft = s == "left" || (s != "right" && a.x < 0.5f);
             float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
             a.fromX = a.x;
-            a.toX = a.move == Move.Fade || a.move == Move.Sink ? a.x : toLeft ? -off : 1f + off;
+            a.toX = StaysPut(a.move) ? a.x : toLeft ? -off : 1f + off;
             a.dir = Mathf.Sign(a.toX - a.fromX);
             a.t = 0; a.dur = Duration(a.move, true);
             if (skipping) a.t = a.dur;
             Layout();
         }
+
+        /// <summary>Exits that happen where he stands.</summary>
+        static bool StaysPut(Move m) { return m == Move.Fade || m == Move.Sink || m == Move.Drop || m == Move.Light || m == Move.Dark || m == Move.Up; }
 
         void ExitAll(string style)
         {
@@ -1206,6 +1240,9 @@ namespace Aetherweave
                 case Move.Rise: case Move.Sink: return 0.6f;
                 case Move.Shift: return 0.5f;
                 case Move.Pass: return 1.1f;
+                case Move.Light: return 1.5f;
+                case Move.Dark: return 0.9f;
+                case Move.Up: return 0.5f;
                 default: return exit ? 0.75f : 0.8f;
             }
         }
@@ -1279,17 +1316,6 @@ namespace Aetherweave
             if (skipping) { SnapStage(); yield break; }
             wait = Mathf.Min(wait, 0.7f);
             for (float t = 0; t < wait && IsOpen; t += Time.unscaledDeltaTime) yield return null;
-        }
-
-        /// <summary>Before a line: anyone whose last line has passed walks off (unless they were told to stay).</summary>
-        void Dismiss(int index)
-        {
-            foreach (var a in cast.ToArray())
-            {
-                if (a.leaving || a.pinned) continue;
-                int last;
-                if (lastLine.TryGetValue(a.key, out last) && last < index) Exit(a, "walk", null);
-            }
         }
 
         /// <summary>After a line: the speaker leaves if the line says so.</summary>
@@ -1368,13 +1394,27 @@ namespace Aetherweave
             t -= 2.625f / 2.75f; return 7.5625f * t * t + 0.984375f;
         }
 
+        /// <summary>The warm light behind someone who dissolves into it.</summary>
+        void Halo(Actor a, float light)
+        {
+            if (light <= 0.001f && a.halo == null) return;
+            if (a.halo == null)
+            {
+                a.halo = UI.Image(a.rt, new Color(1f, 0.9f, 0.62f, 0f), UI.Soft, "Halo");
+                a.halo.raycastTarget = false;
+                a.halo.rectTransform.anchorMin = new Vector2(-0.35f, 0.02f); a.halo.rectTransform.anchorMax = new Vector2(1.35f, 1.1f);
+                a.halo.rectTransform.offsetMin = a.halo.rectTransform.offsetMax = Vector2.zero;
+            }
+            var c = a.halo.color; c.a = light * 0.75f; a.halo.color = c;
+        }
+
         /// <summary>Places one actor for this frame: their move, step bob, lean, reaction, breathing and light.</summary>
         void Apply(Actor a)
         {
             float p = a.move == Move.None || a.dur <= 0 ? 1 : Mathf.Clamp01(a.t / a.dur);
             float e = p, y = 0, alpha = 1, lean = 0, scale = 1, dx = 0;
             bool exit = a.leaving;
-            float stepBob = 0, steps = 0;
+            float stepBob = 0, steps = 0, glow = 0, shade = 1;
             switch (a.move)
             {
                 case Move.Walk:
@@ -1398,7 +1438,9 @@ namespace Aetherweave
                     e = 1; alpha = exit ? 1 - p : p; scale = exit ? 1 + 0.04f * p : 0.94f + 0.06f * OutCubic(p);
                     break;
                 case Move.Drop:
-                    e = 1; y = (1 - OutBounce(p)) * 650; alpha = Mathf.Clamp01(p * 6);
+                    e = 1;
+                    if (exit) { y = -InQuad(p) * 700; alpha = Mathf.Clamp01((1 - p) * 4); }   // drops away, out of sight
+                    else { y = (1 - OutBounce(p)) * 650; alpha = Mathf.Clamp01(p * 6); }
                     break;
                 case Move.Rise:
                     e = 1; y = -(1 - OutCubic(p)) * 260; alpha = Mathf.Clamp01(p * 2);
@@ -1408,6 +1450,15 @@ namespace Aetherweave
                     break;
                 case Move.Shift:
                     e = InOut(p); stepBob = 5; steps = 2;
+                    break;
+                case Move.Light:
+                    e = 1; y = InOut(p) * 70; alpha = 1 - InQuad(p); scale = 1 + 0.05f * p; glow = Mathf.Sin(Mathf.Clamp01(p * 1.25f) * Mathf.PI * 0.5f);
+                    break;
+                case Move.Dark:
+                    e = 1; alpha = 1 - InQuad(p); scale = 1 - 0.06f * p; shade = 1 - Mathf.Clamp01(p * 1.8f);
+                    break;
+                case Move.Up:
+                    e = 1; y = (p < 0.25f ? -Mathf.Sin(p * 4 * Mathf.PI) * 22 : InQuad((p - 0.25f) / 0.75f) * 900); alpha = Mathf.Clamp01((1 - p) * 4);
                     break;
                 case Move.Pass:
                     stepBob = 26; steps = 6; lean = 9;
@@ -1449,7 +1500,9 @@ namespace Aetherweave
             float b = a.bright;
             Color tint = a.hero != null ? a.hero.GetTint(0) : a.enemy != null ? a.enemy.tint : Color.white;
             if (a.cutout) tint = Color.white;
+            b = Mathf.Lerp(b, 1f, glow) * shade;
             a.img.color = new Color(tint.r * b, tint.g * b, tint.b * b, alpha);
+            Halo(a, glow * alpha);
         }
     }
 }

@@ -1847,7 +1847,6 @@
    "trait": "Sunder",
    "traitChance": 0.35,
    "traitPower": 0.25,
-   "art": "thornboar",
    "cutout": true,
    "special": "Stampede",
    "desc": "A Thornback the size of a house, with foreign iron buried in its side. It isn't angry. It hurts."
@@ -18118,6 +18117,14 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
      "kind": "Background",
      "speaker": "",
      "text": "",
@@ -18781,7 +18788,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "council",
+     "bg": "council_eve",
      "choices": []
     },
     {
@@ -19152,6 +19159,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "ollin",
+     "text": "",
+     "exit": "walk",
+     "choices": []
+    },
+    {
      "kind": "Background",
      "speaker": "",
      "text": "",
@@ -19393,6 +19407,14 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
      "kind": "Background",
      "speaker": "",
      "text": "",
@@ -19433,6 +19455,13 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "He drops out of sight. Tezca looks at the Weaver, then at the door.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "drop",
      "choices": []
     },
     {
@@ -19933,12 +19962,6 @@
      "speaker": "",
      "text": "As they leave, Tlachi lets out a breath he has been holding since they walked in.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Ameyal",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -20613,7 +20636,7 @@
     {
      "kind": "Stage",
      "speaker": "breno",
-     "exit": "fade"
+     "exit": "dark"
     },
     {
      "kind": "Narrate",
@@ -20813,7 +20836,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "council",
+     "bg": "council_eve",
      "choices": []
     },
     {
@@ -21281,6 +21304,13 @@
      "speaker": "",
      "text": "He poles away, already watching the water for fish.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pizo",
+     "text": "",
+     "exit": "walk",
+     "choices": []
     }
    ]
   },
@@ -21343,11 +21373,6 @@
      "speaker": "reyn",
      "text": "This one doesn't.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "pip",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -21867,7 +21892,7 @@
      "kind": "Stage",
      "speaker": "reyn",
      "text": "",
-     "exit": "fade",
+     "exit": "run",
      "choices": []
     },
     {
@@ -22391,13 +22416,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "thane",
-     "text": "",
-     "exit": "fade",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "pip",
      "text": "She can have my helmet.",
@@ -22552,13 +22570,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "enemy:boss_becerro",
-     "text": "",
-     "exit": "fade",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "pip",
      "text": "You're leaving?",
@@ -22652,7 +22663,7 @@
    "owner": "",
    "episode": -1,
    "title": "Under the Prince's Banner",
-   "background": "dawn",
+   "background": "tetzcatlan_gate",
    "lines": [
     {
      "kind": "Narrate",
@@ -22808,7 +22819,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Cold Hall",
-   "background": "palace_hall_night",
+   "background": "cold_hall",
    "lines": [
     {
      "kind": "Narrate",
@@ -23190,13 +23201,6 @@
      "emotion": "happy"
     },
     {
-     "kind": "Stage",
-     "speaker": "reyn",
-     "text": "",
-     "exit": "fade",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "pip",
      "text": "Loud.",
@@ -23218,7 +23222,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Herald's Passages",
-   "background": "palace_hall_night",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
@@ -23401,13 +23405,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "rowan",
-     "text": "",
-     "exit": "fade",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -23637,6 +23634,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "bartholomew",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "Where did he go?!",
@@ -23670,13 +23674,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "text": "",
-     "exit": "fade",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "The whole city will be awake! The lake gate, quickly. There are canoes!",
@@ -23692,7 +23689,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
-   "background": "fishers_dock",
+   "background": "lake_gate",
    "lines": [
     {
      "kind": "Narrate",
@@ -23769,7 +23766,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Lake Gate at Dawn",
-   "background": "fishers_dock",
+   "background": "lake_gate",
    "lines": [
     {
      "kind": "Narrate",
@@ -23930,7 +23927,7 @@
    "owner": "",
    "episode": -1,
    "title": "No Time to Rest",
-   "background": "night",
+   "background": "maize_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -24252,12 +24249,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is.",
@@ -24278,11 +24269,6 @@
      "speaker": "",
      "text": "Balam goes very still.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -24686,7 +24672,7 @@
      "kind": "Stage",
      "speaker": "reyn",
      "text": "",
-     "exit": "fade",
+     "exit": "walk",
      "choices": []
     },
     {
@@ -24694,11 +24680,6 @@
      "speaker": "",
      "text": "Garrick comes down after him, a long bundle under each arm, humming.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "ollin",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -24723,11 +24704,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "hector",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "Proclamation! The envoy of Tonatitlan sets out!",
@@ -24735,11 +24711,6 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "bram",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -24835,13 +24806,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "ollin",
-     "text": "",
-     "exit": "fade",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -25626,11 +25590,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "rowan",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
      "text": "You won't fit in a tunnel.",
@@ -26299,11 +26258,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "tzayul",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "bram",
      "text": "Sorry! Wrong room!",
@@ -26320,11 +26274,6 @@
      "speaker": "",
      "text": "The boar stands. He is enormous. He is delighted.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -26440,6 +26389,21 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "She is already gone, out into the night with Durgan and the tiger. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "durgan",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
@@ -26634,6 +26598,13 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "He is gone like a shadow at noon. Tochin waves at the empty air, just in case.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "vesper",
+     "text": "",
+     "exit": "dark",
      "choices": []
     }
    ]
@@ -26917,7 +26888,8 @@
      "speaker": "kael",
      "text": "Next time, no.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "exit": "walk"
     },
     {
      "kind": "Say",
@@ -27039,11 +27011,6 @@
      "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now pays strangers a new kind: in stones, and in knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "pip",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -28600,6 +28567,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "elden",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "nilo",
      "text": "...Did he just leave us to row home?",
@@ -28607,11 +28581,6 @@
      "emotion": "surprised",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -28768,11 +28737,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "rowan",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
      "text": "Chalchapan pays us tribute. Its harbour is ours.",
@@ -28787,12 +28751,6 @@
      "text": "Not any more. The traders say the harbour's sealed with chains, and there's a boar sitting on Lord Atlaco's palace steps eating Lord Atlaco's dinners. A big one. Loud.",
      "choices": [],
      "emotion": "happy"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Itzel",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -28920,12 +28878,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Yaotl",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "xico",
      "text": "I'm coming. It's my old lord's steel. I want to see the hand that sells it.",
@@ -28933,11 +28885,6 @@
      "emotion": "determined",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -28949,12 +28896,6 @@
      "at": "centerleft"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Itzel",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "And an envoy needs a herald! Still. Again. I practised on the doves.",
@@ -28962,12 +28903,6 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -28998,11 +28933,6 @@
      "speaker": "",
      "text": "As they go, Yaotl calls after them.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "hector",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -30100,6 +30030,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "aurelian",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pizo",
      "text": "Did he just bow and vanish? Is that allowed?",
@@ -30107,11 +30044,6 @@
      "emotion": "confused",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "xico",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -30370,7 +30302,8 @@
      "speaker": "durgan",
      "text": "I owe you a mead, crocodile. I'll pay it on the next battlefield.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "exit": "stride"
     },
     {
      "kind": "Say",
@@ -30531,11 +30464,6 @@
      "name": "Atlaco"
     },
     {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "bram",
      "text": "I'm going home. Somebody has to tell the Pit about the fountain.",
@@ -30651,11 +30579,6 @@
      "choices": [],
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "pizo",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -31476,6 +31399,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "kael",
+     "text": "",
+     "exit": "walk",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pizo",
      "text": "He knows a lot more words than one.",
@@ -31710,6 +31640,29 @@
      "speaker": "",
      "text": "Later, the council leaves. Only father and son are left in the chamber.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "marrek",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Yaotl"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Itzel"
     },
     {
      "kind": "Say",
@@ -31974,11 +31927,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "",
      "text": "Staying, fawn. The healers are full of sick from the coast, and they need every pair of hands.",
@@ -32001,12 +31949,6 @@
      "emotion": "sad"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "xico",
      "text": "If you meet the one who sells the steel, bring me back his name.",
@@ -32020,11 +31962,6 @@
      "speaker": "",
      "text": "Kanek leans against a pillar, as if he's always been there.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "hector",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -32271,6 +32208,22 @@
      "speaker": "",
      "text": "He walks out past them. Neli follows. At the tent flap she pauses, as if she might look back at Tezca. She doesn't.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Aldent"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "walk",
+     "choices": [],
+     "name": "Neli"
     },
     {
      "kind": "Narrate",
@@ -32722,6 +32675,13 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Light rises round him like mountain mist, and he fades, still smiling.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "caelum",
+     "text": "",
+     "exit": "light",
      "choices": []
     },
     {
@@ -33271,12 +33231,6 @@
      "choices": [],
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Rumi",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -34850,11 +34804,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "tavi",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "There's no time to set them. I'll bring them back.",
@@ -34898,11 +34847,6 @@
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "kael",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -35462,6 +35406,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "durgan",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Before anyone can move, a gloved hand closes over the Weaver's. Aldent takes the shard back as easily as taking a cup from a child, and hangs it on his belt again.",
@@ -35615,6 +35566,14 @@
      "speaker": "",
      "text": "Aldent turns and walks away down the stair. The ring of spears opens. As Neli passes Tezca, she says something else, not his words but her own, so quietly that only he can hear.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Aldent"
     },
     {
      "kind": "Say",
@@ -35936,11 +35895,6 @@
      "emotion": "surprised"
     },
     {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tavi",
      "text": "Great Chief! Scouts on the south causeway! Iron boots!",
@@ -36040,12 +35994,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "reyn",
      "text": "I saw the yard. East shore, past the reed beds. Guarded. But they think we're too frightened to come out.",
@@ -36055,12 +36003,6 @@
      "at": "left"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Yaotl",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Then we go tonight, and we burn it.",
@@ -36068,11 +36010,6 @@
      "emotion": "determined",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "xico",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36090,11 +36027,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "ari",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "",
      "text": "Tonight.",
@@ -36103,11 +36035,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "kael",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36119,11 +36046,6 @@
      "at": "center"
     },
     {
-     "kind": "Stage",
-     "speaker": "reyn",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "rowan",
      "text": "And the clinic's still full of fever from the coast. Renzo's feeding forty a day. If people get hurt on the causeways, we'll need every mat in the city.",
@@ -36131,11 +36053,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36146,11 +36063,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "hector",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36170,11 +36082,6 @@
      "name": "Balam"
     },
     {
-     "kind": "Stage",
-     "speaker": "ollin",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "And me? I can't fight like Xico.",
@@ -36182,11 +36089,6 @@
      "emotion": "embarrassed",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "rowan",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36204,12 +36106,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Itzel",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "pip",
      "text": "And me?",
@@ -36217,12 +36113,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Yaotl",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36239,12 +36129,6 @@
      "text": "I'm a shield-bearer!",
      "choices": [],
      "emotion": "angry"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36275,11 +36159,6 @@
        "reply": "We make him pay for every step he takes."
       }
      ]
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tzayul",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36469,11 +36348,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "xico",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -36669,11 +36543,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "pip",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "",
      "text": "Prince of Tonatitlan. I have learned your language. I wanted you to understand every word.",
@@ -36709,12 +36578,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Itzel",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "",
      "text": "Then we fight our friends.",
@@ -36723,12 +36586,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Yaotl",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -37074,22 +36931,12 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "bram",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "kael",
      "text": "You're still watching me.",
      "choices": [],
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -37130,11 +36977,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "xico",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "When this is over... will you go home? Back through the wheel?",
@@ -37171,11 +37013,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "rowan",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "kusi",
      "text": "Left at the third bridge, right at the... no, wrong city!",
@@ -37183,11 +37020,6 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "renzo",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -37400,11 +37232,6 @@
      "choices": []
     },
     {
-     "kind": "Stage",
-     "speaker": "tzayul",
-     "exit": "fade"
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
      "text": "Tezca. I go where you go.",
@@ -37425,12 +37252,6 @@
      "speaker": "",
      "text": "Tlachi looks at Balam. Balam nods.",
      "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "",
-     "name": "Balam",
-     "exit": "fade"
     },
     {
      "kind": "Say",
@@ -38265,6 +38086,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "durgan",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
      "text": "...Xico. You wanted him since Tlaxcatlan.",
@@ -38769,6 +38597,14 @@
     },
     {
      "kind": "Picture"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "drop",
+     "choices": [],
+     "name": "Aldent"
     }
    ]
   },
@@ -38831,6 +38667,27 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "They are gone. Only the owl stays, sitting in the archive street with his painted book in his lap, too hurt to stand, while Mazātl kneels beside him with a cloth. He was born here. He has nowhere else to fade to.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "bartholomew",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "aurelian",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "caelum",
+     "text": "",
+     "exit": "light",
      "choices": []
     },
     {
