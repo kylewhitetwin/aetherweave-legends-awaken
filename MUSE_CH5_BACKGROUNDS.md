@@ -35,7 +35,7 @@ Eight pictures. The first is at home in **Tonatitlan**. The rest are on the jour
 
 ## 8. `bg_star_tower.png`: the star tower's roof, night (5-9, 5-10)
 
-- A flat round stone roof high above the jungle. At the back stands a great upright ring of carved stone, the star calendar (see `reference/star_calendar`). **Leave the hole at its centre empty and dark**, so the picture also works after the shard is gone. No chain.
+- A flat round stone roof high above the jungle. At the back stands a great upright ring of carved stone, the star calendar. **Leave the hole at its centre empty and dark**, so the picture also works after the shard is gone. No chain.
 - A huge sky full of stars. Far below, small lights of the city and the river.
 
 ## Sending them back
