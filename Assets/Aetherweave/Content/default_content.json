@@ -4995,7 +4995,7 @@
    "level": 27,
    "boss": false,
    "intro": "stage_6-9",
-   "outro": "",
+   "outro": "stage_6-9_after",
    "place": "",
    "power": 0.51,
    "attack": 0.888,
@@ -29832,6 +29832,12 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything for a moment.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tzayul",
      "text": "What is he wearing? Is something asleep on his neck?",
@@ -29851,8 +29857,8 @@
     },
     {
      "kind": "Say",
-     "speaker": "xico",
-     "text": "His feet are wrapped in hide up to the knee. How does he feel the ground?",
+     "speaker": "pizo",
+     "text": "He smells like flowers.",
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
@@ -29860,32 +29866,45 @@
     },
     {
      "kind": "Say",
-     "speaker": "pizo",
-     "text": "He smells like flowers. There aren't any flowers. I don't like it.",
+     "speaker": "xico",
+     "text": "He looks like a flower. He looks like somebody turned a flower into a person.",
      "choices": [],
-     "emotion": "frightened",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Somebody snorts. Then they're all laughing, the way you do when you've been frightened all night.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
-     "text": "I've fought everything that walks. I don't know what that is.",
+     "text": "Look at that sword! I've picked my teeth with thicker!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "happy",
      "enter": "fade",
      "at": "center"
     },
     {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "That's their champion? How dangerous can he be? Stay back, I'll do it. Somebody hold his crown.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A chain of light runs from the lion's chest to a scarred war-hound in steel, who holds a glowing stone in his fist.",
+     "text": "Tezca isn't laughing. A chain of light runs from the lion's chest to a scarred war-hound in steel, who holds a glowing stone in his fist.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He's not from any city I've ever heard of. And he's in chains.",
+     "text": "Xico. Wait. He's in chains.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -29903,7 +29922,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The lion bows, beautifully, the way a prince bows. Then he moves. Xico's spear goes flying. Bram hits the wall. Tezca's blow cuts nothing but air. The slim sword stops a finger's width from Mazātl's throat, and shakes there.",
+     "text": "The lion bows, beautifully, the way a prince bows. Xico, grinning, bows back.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody sees him move. Xico is looking at his own empty hands, and his spear is at the far end of the corridor. Bram swings, and hits the wall. Tezca's blow cuts nothing but air. The slim sword stops a finger's width from Mazātl's throat, and shakes there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody is laughing now.",
      "choices": []
     },
     {
@@ -29914,6 +29945,13 @@
      "emotion": "sad",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "...Not a flower.",
+     "choices": [],
+     "emotion": "frightened"
     },
     {
      "kind": "Say",
@@ -29950,7 +29988,7 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Narrate",
@@ -30208,12 +30246,21 @@
     },
     {
      "kind": "Say",
+     "speaker": "xico",
+     "text": "Nobody call him a flower this time.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
      "speaker": "tezca_prince",
      "text": "It's not him. It's the stone in the hound's fist. If we can get it away from him...",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -30222,7 +30269,7 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Choice",
@@ -30392,18 +30439,18 @@
    "owner": "",
    "episode": -1,
    "title": "The Rising",
-   "background": "dawn",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. Kanek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier.",
+     "text": "Dawn. Kanek's boat runs straight into the harbour, past the boar's ships, toward the drum tower at the end of the long pier.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Durgan has more soldiers than we have. We can't take a city with eight of us.",
+     "speaker": "bram",
+     "text": "Durgan's got an army in there. There are eight of us.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -30412,21 +30459,22 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "We don't have to. Chalchapan can take it back. It just needs someone to tell it to.",
+     "text": "There are thousands of us. They just don't know it yet. Somebody has to tell them.",
      "choices": [],
+     "emotion": "serious",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tzayul looks up at the drum tower, and swallows.",
+     "text": "He looks up at the drum tower, and swallows.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Herald-in-training. In training. ...Here I go.",
+     "text": "Herald in training. In training. ...Here I go.",
      "choices": [],
      "emotion": "embarrassed"
     },
@@ -30437,20 +30485,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He climbs. At the top he beats the great drum once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the drum did.",
+     "text": "He climbs. At the top he beats the great drum once, twice, three times. Then he fills his chest, and his voice rolls out over the water.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and take back your harbour!",
+     "text": "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and TAKE BACK YOUR HARBOUR!",
      "choices": [],
      "emotion": "yelling"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Kanek's smugglers row for the chain boom with axes.",
+     "text": "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Three thin children run along the pier with their arms full of stones.",
      "choices": []
     },
     {
@@ -30459,9 +30507,57 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Cut it, lads! Cut it and the fish go free! ...And the boats. Mostly the boats.",
+     "text": "...Well. I'll be paid in full. Cut the chain, lads! Cut it, and the fish go free!",
      "choices": [],
      "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-9_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Rising",
+   "background": "fishers_dock",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Street by street, the steel soldiers fall back. Nets drop on them from the rooftops. Somebody's grandmother has a helmet, and won't give it back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Did it work? I can't hear anything. My ears are still ringing.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tzayul. Look.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks. The whole waterfront is looking back at him, and somebody starts to beat the drum again. Three times.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "One left. He's sitting on the palace steps. And he's mine.",
+     "choices": [],
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     }
