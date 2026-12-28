@@ -504,17 +504,22 @@ namespace Aetherweave
             UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(660, 190));
             UI.HLayout(team, 10);
             var t = Game.Save.team;
+            // hold a hero and drag him to another place (Kyle, 28 Dec); the trial fighters below are dropped here too
+            var drop = box.gameObject.AddComponent<MiniTeamDrop>();
             CharacterData sitsOut = null;
-            var extra = stage != null ? StageRules.Extra(stage) : null;
-            var lineup = extra != null ? StageRules.Lineup(stage, out sitsOut) : null;
+            var story = stage != null ? StageRules.Extra(stage) : null;
+            var loans = stage != null ? StageRules.AllPicked(stage) : null;
+            var lineup = story != null || loans != null && loans.Count > 0 ? StageRules.Lineup(stage, out sitsOut) : null;
             for (int i = 0; i < 5; i++)
             {
                 var c = string.IsNullOrEmpty(t[i]) ? null : Game.DB.Character(t[i]);
                 var fighter = lineup != null ? lineup.Find(e => e.slot == i) : null;
-                bool added = fighter != null && fighter.character == extra.character;   // the lent or required hero stands here
-                if (added) c = fighter.character;
+                bool lent = fighter != null && story == null && loans.Contains(fighter.character);   // a borrowed hero stands here
+                bool added = lent || fighter != null && story != null && fighter.character == story.character;   // or the story's own
+                if (lineup != null) c = fighter != null ? fighter.character : null;   // someone may have moved to an empty place
                 var cell = UI.Node("Slot" + i, team);
                 UI.Size(cell, 120, 186);
+                drop.cells.Add(cell);
                 if (c == null)
                 {
                     var e = UI.Image(cell, new Color(1, 1, 1, 0.06f), UI.Rounded, "Empty");
@@ -541,7 +546,17 @@ namespace Aetherweave
                     var tag = UI.Tag(cell, fighter.loan ? "On loan" : "Story", UI.Gold);
                     UI.Place((RectTransform)tag.transform.parent, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(92, 28));   // the plaque (Tag returns its text), low, so his face shows
                 }
-                else if (sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
+                else if (story != null && sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
+                if (lent)
+                {
+                    var g = c;   // to another place, or off the team: back he goes
+                    drop.Drag(fr.gameObject, g.id, i, null, 1f, to => { if (to >= 0) StageRules.PlaceLoan(stage, g, to); else StageRules.Unpick(stage, g); AudioManager.I.Sfx("click"); if (onChanged != null) onChanged(); });
+                }
+                else if (!added)
+                {
+                    var own = c.id;
+                    drop.Drag(fr.gameObject, own, i, null, 1f, to => { if (to < 0 || !StageRules.MoveOwn(stage, own, to)) return; Game.Commit(); AudioManager.I.Sfx("click"); if (onChanged != null) onChanged(); });
+                }
                 int level = added && fighter.loan ? fighter.level : h != null ? h.level : 0;
                 var lv = UI.Text(cell, c.ShortName + (level > 0 ? "  Lv " + level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(130, 32));
@@ -614,6 +629,42 @@ namespace Aetherweave
             int rows = Mathf.CeilToInt(count / (float)cols);
             UI.Size(g, -1, Mathf.Max(0, rows * (cell.y + 16) - 16));
             return g;
+        }
+    }
+
+    /// <summary>The small team row's places as somewhere to drop a held portrait (Kyle, 28 Dec). The place under the finger lights up.</summary>
+    public class MiniTeamDrop : MonoBehaviour
+    {
+        public readonly System.Collections.Generic.List<RectTransform> cells = new System.Collections.Generic.List<RectTransform>();
+        Image glow;
+
+        int SlotAt(Vector2 at)
+        {
+            for (int i = 0; i < cells.Count; i++) if (cells[i] != null && RectTransformUtility.RectangleContainsScreenPoint(cells[i], at, null)) return i;
+            return -1;
+        }
+
+        void Light(int slot, int from)
+        {
+            if (slot < 0 || slot == from) { if (glow != null) glow.gameObject.SetActive(false); return; }
+            if (glow == null) { glow = UI.Image(cells[slot], new Color(1f, 0.82f, 0.36f, 0.42f), UI.Rounded, "Glow"); glow.raycastTarget = false; }
+            glow.gameObject.SetActive(true);
+            glow.transform.SetParent(cells[slot], false); glow.transform.SetAsLastSibling();
+            UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+        }
+
+        /// <summary>Makes something draggable onto the row. lift: the part that follows the finger (null: all of it).
+        /// done: the place he was dropped on, -1 off the team; not called when he is put back where he was.</summary>
+        public void Drag(GameObject what, string heroId, int from, RectTransform lift, float scale, Action<int> done)
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) return;
+            var g = what.GetComponent<Graphic>(); if (g != null) g.raycastTarget = true;
+            var d = what.AddComponent<TeamDrag>();
+            d.heroId = heroId; d.fromSlot = from; d.layer = (RectTransform)canvas.rootCanvas.transform; d.lift = lift; d.liftScale = scale * 1.12f;
+            d.slotAt = SlotAt;
+            d.onHover = slot => Light(slot, from);
+            d.onDrop = (x, slot) => { if (slot != from || from < 0) done(slot); };
         }
     }
 

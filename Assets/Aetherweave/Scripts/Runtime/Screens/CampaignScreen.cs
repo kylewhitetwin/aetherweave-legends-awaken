@@ -205,8 +205,8 @@ namespace Aetherweave
             if (solo == null)
             {
                 System.Action again = () => { GameRoot.I.CloseModal(); Prepare(s); };
-                Widgets.MiniTeam(m, again, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf, s);
-                if (offers.Count > 0) LoanRow(m, s, offers, again);
+                var mini = Widgets.MiniTeam(m, again, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf, s);
+                if (offers.Count > 0) LoanRow(m, s, offers, again, mini);
                 else if (story != null) { var so = SitsOutLine(s); if (so != null) UI.Size(UI.Text(m, so, 20, UI.Mute, TextAnchor.MiddleLeft), -1, 30); }
                 if (problem != null) { var pt = UI.Text(m, problem, 21, new Color32(255, 154, 138, 255), TextAnchor.MiddleLeft); UI.Size(pt, -1, 30); }
             }
@@ -241,16 +241,29 @@ namespace Aetherweave
             return sitsOut == null ? null : sitsOut.ShortName + " sits out. Tap a hero to swap.";
         }
 
-        /// <summary>The trial fighters on offer: tap one to borrow him for this fight, again (or None) to go without.</summary>
-        public static void LoanRow(RectTransform m, StageData s, List<CharacterData> offers, System.Action again)
+        /// <summary>Who sits out for the borrowed heroes: "Cuica and Renzo sit out." (null: nobody).</summary>
+        static string OutsLine(StageData s)
         {
-            var picked = StageRules.Picked(s);
+            var outs = new List<CharacterData>();
+            StageRules.Lineup(s, outs);
+            if (outs.Count == 0) return null;
+            string names = outs[0].ShortName;
+            for (int i = 1; i < outs.Count; i++) names += (i == outs.Count - 1 ? " and " : ", ") + outs[i].ShortName;
+            return names + (outs.Count == 1 ? " sits out." : " sit out.");
+        }
+
+        /// <summary>The trial fighters on offer (several at once since 28 Dec, Kyle): tap one to borrow him for this fight, again to send
+        /// him back, or hold his portrait and drag it onto the team above (Widgets.MiniTeam, the row built just before this one).</summary>
+        public static void LoanRow(RectTransform m, StageData s, List<CharacterData> offers, System.Action again, RectTransform team = null)
+        {
+            var picked = StageRules.AllPicked(s);
             var row = Widgets.Row(m, 100, 12);
-            var head = UI.Text(row, "<b>Trial fighter</b>\n<size=18><color=#cbb99e>" + (picked == null ? "Borrow a hero for this fight." : SitsOutLine(s) ?? "He joins your team.") + "</color></size>", 26, UI.GoldLight, TextAnchor.MiddleLeft);
+            var head = UI.Text(row, "<b>Trial fighters</b>\n<size=18><color=#cbb99e>" + (picked.Count == 0 ? "Tap to borrow, or hold and drag onto your team." : OutsLine(s) ?? (picked.Count == 1 ? "He joins your team." : "They join your team.")) + "</color></size>", 26, UI.GoldLight, TextAnchor.MiddleLeft);
             UI.Size(head, 270, 100);
+            var drop = team != null ? team.GetComponent<MiniTeamDrop>() : null;
             foreach (var o in offers)
             {
-                var c = o; bool on = c == picked;
+                var c = o; bool on = picked.Contains(c);
                 var card = UI.Image(row, on ? UI.Panel2 : UI.Obsidian, UI.RoundedSmall, "Loan_" + c.id);
                 UI.Size(card, 250, 100);
                 UI.Trim(card, on ? UI.Gold : UI.SandstoneDark, true);
@@ -260,9 +273,10 @@ namespace Aetherweave
                 UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -12), new Vector2(24, 24));
                 var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=18><color=#cbb99e>On loan, Lv " + StageRules.LoanLevel(s) + "</color></size>", 22, on ? UI.GoldLight : UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 90, 6, 8, 6);
-                UI.Click(card, () => { StageRules.Pick(s, on ? null : c); again(); });
+                UI.Click(card, () => { if (on) StageRules.Unpick(s, c); else StageRules.Pick(s, c); again(); });
+                if (drop != null) drop.Drag(card.gameObject, c.id, -1, pb.rectTransform, 1.7f, slot => { if (slot < 0) return; StageRules.PlaceLoan(s, c, slot); AudioManager.I.Sfx("click"); again(); });
             }
-            if (picked != null) UI.Size(UI.Button(row, "None", () => { StageRules.Pick(s, null); again(); }, BtnStyle.Dark, 28), 130, 100);
+            if (picked.Count > 0) UI.Size(UI.Button(row, picked.Count == 1 ? "None" : "Clear all", () => { StageRules.Pick(s, null); again(); }, BtnStyle.Dark, picked.Count == 1 ? 28 : 24), 130, 100);
         }
 
         /// <summary>Leaves a finished battle for the Story screen with a stage's card open. After a fight from the war room the

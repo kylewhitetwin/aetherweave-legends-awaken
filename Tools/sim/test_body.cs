@@ -1423,7 +1423,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var sv6=Fresh(6,new[]{"tezca_prince","pip","","rowan"}); sv6.heroes.RemoveAll(h=>h.id==""); was=Json(sv6);
   Check(Ids(Game.StageEntries(s24))=="tezca_prince,pip,rowan"&&StageRules.Offers(s24).Count==2,"loans 6: nobody joins until you ask; 2-3 offers two");
   StageRules.Pick(s24,CH["hector"]); fl=Game.StageEntries(s24); Check(fl.Count==4&&fl.FindAll(e=>e.loan).Count==1&&fl.Find(e=>e.loan).character.id=="hector"&&fl.Find(e=>e.loan).level==7&&fl.Find(e=>e.loan).slot==2,"loans 6: a borrowed Tlachi fights in the empty front slot, one level above the stage");
-  StageRules.Pick(s24,CH["reyn"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==1&&fl.Exists(e=>e.loan&&e.character.id=="reyn"),"loans 6: one a fight: the next choice replaces the first");
+  StageRules.Pick(s24,CH["reyn"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==2&&fl.Count==5&&StageRules.AllPicked(s24).Count==2,"loans 6: two may be borrowed at once ("+Ids(fl)+")");
+  StageRules.Unpick(s24,CH["hector"]); fl=Game.StageEntries(s24); Check(fl.FindAll(e=>e.loan).Count==1&&fl.Exists(e=>e.loan&&e.character.id=="reyn"),"loans 6: one sent back, the other stays"); StageRules.Pick(s24,null); Check(StageRules.Picked(s24)==null,"loans 6: all sent back");
   StageRules.Pick(s24,CH["durgan"]); Check(StageRules.Picked(s24)==null&&Game.StageEntries(s24).Count==3,"loans 6: a hero not on the stage's list can't be borrowed");
   StageRules.Pick(s24,CH["hector"]); StageRules.Focus(db.Stage("2-6")); Check(StageRules.Picked(s24)==null,"loans 6: opening another stage forgets the choice"); Check(Json(sv6)==was,"loans 6: a loan is never saved");
   var odd=new StageData{id="odd",chapter=3,level=12}; odd.loans.Add("nobody"); odd.loans.Add("bram"); Check(StageRules.Offers(odd).Count==1&&StageRules.Offers(odd)[0].id=="bram","loans 6: an unknown id is ignored");
@@ -1434,6 +1435,24 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(!StageRules.Offers(s1116).Contains(CH["bram"])&&StageRules.TeamProblem(s1116)!=null,"loans 6: a hero resting after 11-15 can't come back as a loan");
   StageRules.Pick(s1116,CH["kael"]); fl=Game.StageEntries(s1116); Check(StageRules.TeamProblem(s1116)==null&&Ids(fl)=="kael*,hector,pip,rowan,reyn","loans 6: a loan may take the resting hero's place");
 
+  { // dragging (Kyle, 28 Dec): borrowed heroes and your own, onto the small team row
+    var s27=db.Stage("2-7"); var own5=new[]{"tezca_prince","pip","rowan","renzo","cuica"}; var svd=Fresh(6,own5); string was0=Json(svd); var outs=new List<CharacterData>(); Func<string> Show=()=>{ outs.Clear(); return Ids(StageRules.Lineup(s27,outs)); };
+    StageRules.PlaceLoan(s27,CH["thane"],0); Check(Show()=="thane*,pip,rowan,renzo,cuica"&&outs.Count==1&&outs[0].id=="tezca_prince","drag: dropped on a hero of a full team, that hero sits out");
+    StageRules.PlaceLoan(s27,CH["hector"],1); StageRules.PlaceLoan(s27,CH["hildergrant"],4); Check(Show()=="thane*,hector*,rowan,renzo,hildergrant*"&&outs.Count==3&&Game.StageEntries(s27).Count==5,"drag: three at once");
+    StageRules.PlaceLoan(s27,CH["thane"],4); Check(Show()=="hildergrant*,hector*,rowan,renzo,thane*","drag: two borrowed heroes trade places");
+    StageRules.PlaceLoan(s27,CH["thane"],2); Check(Show()=="hildergrant*,hector*,thane*,renzo,cuica","drag: moved on, the hero he covered is back");
+    StageRules.Unpick(s27,CH["hector"]); StageRules.PlaceLoan(s27,CH["hector"],0); Check(Show()=="hector*,pip,thane*,renzo,cuica","drag: from the list onto a borrowed hero, that one goes back");
+    StageRules.PlaceLoan(s27,CH["durgan"],1); StageRules.PlaceLoan(s27,CH["thane"],7); Check(Show()=="hector*,pip,thane*,renzo,cuica"&&Json(svd)==was0,"drag: not on offer or off the row does nothing, and the saved team never changes");
+    Check(StageRules.MoveOwn(s27,"renzo",4)&&Show()=="hector*,pip,thane*,cuica,renzo"&&svd.team[4]=="renzo"&&svd.team[3]=="cuica","drag: your own two trade places, in the saved team too");
+    Check(StageRules.MoveOwn(s27,"pip",2)&&Show()=="hector*,thane*,pip,cuica,renzo","drag: your own and a borrowed one trade places ("+Show()+")"); Check(!StageRules.MoveOwn(s27,"pip",2)&&!StageRules.MoveOwn(s27,"bram",1),"drag: back where he was, or not in the team: nothing");
+    svd=Fresh(6,new[]{"tezca_prince","pip","hector"}); StageRules.PlaceLoan(s27,CH["thane"],0); Check(StageRules.Lineup(s27,outs).Count==4&&Show().Contains("tezca_prince")&&outs.Count==0,"drag: with an empty place the hero he lands on moves over instead ("+Show()+")");
+    StageRules.PlaceLoan(s27,CH["hector"],1); Check(Show().Split(',').Length==4&&Show().Contains("pip")&&!Show().Contains("hector,")&&outs.Count==0,"drag: a borrowed hero stands in for your own copy ("+Show()+")");
+    Check(StageRules.MoveOwn(null,"pip",0)&&svd.team[0]=="pip"&&svd.team[1]=="tezca_prince","drag: works on a card with no trial fighters");
+    bool okd=true; var rd=new System.Random(5); for(int k=0;k<4000;k++){ if(k%40==0){ var pool=new List<string>{"tezca_prince","pip","rowan","renzo","cuica","hector","reyn","bram"}; var tm=new List<string>(); int nn=1+rd.Next(5); while(tm.Count<nn){ var q=pool[rd.Next(pool.Count)]; pool.Remove(q); tm.Add(q);} svd=Fresh(6,tm.ToArray()); }
+      int act=rd.Next(4); var ln=s27.loans[rd.Next(3)]; if(act==0) StageRules.Pick(s27,CH[ln]); else if(act==1) StageRules.PlaceLoan(s27,CH[ln],rd.Next(5)); else if(act==2) StageRules.Unpick(s27,CH[ln]); else { var ow=svd.team.FindAll(x=>x!=""); StageRules.MoveOwn(s27,ow[rd.Next(ow.Count)],rd.Next(5)); }
+      outs.Clear(); var lu2=StageRules.Lineup(s27,outs); var sls=new HashSet<int>(); var who=new HashSet<string>(); foreach(var e in lu2){ sls.Add(e.slot); who.Add(e.character.FormGroup); } int cop=0; foreach(var e in lu2) if(e.loan&&svd.team.Contains(e.character.id)) cop++; int own=svd.team.FindAll(x=>x!="").Count, ln2=lu2.FindAll(e=>e.loan).Count;
+      if(sls.Count!=lu2.Count||who.Count!=lu2.Count||lu2.Exists(e=>e.slot<0||e.slot>4)||lu2.Count!=Math.Min(5,own-cop+ln2)||ln2!=StageRules.AllPicked(s27).Count||lu2.Count+outs.Count!=own-cop+ln2) okd=false; }
+    Check(okd,"drag: 4,000 random taps and drags: never two in a place, nobody lost, nobody out while there is room"); }
   // 7. after a win
   var sv7=Fresh(20,new[]{"pip","hector","bram","rowan","renzo"}); var eb=new BattleEngine(s1011,Game.StageEntries(s1011),cfg,5,Formation.ShieldWall); var lu=new List<string>(); var bu=new List<string>(); var ob=Game.Owned("bram");
   var o7=new BattleOutcome(new BattleRequest{stage=s1011}); o7.eng=eb; var pt=o7.Party(null,null).Find(h=>h.c.id=="bram");

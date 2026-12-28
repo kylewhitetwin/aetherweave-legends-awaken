@@ -470,8 +470,8 @@ namespace Aetherweave
             Action again = () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); };
             StageRules.Focus(m.stage);   // a fighter borrowed for another fight is forgotten
             var offers = StageRules.Offers(m.stage);
-            Widgets.MiniTeam(md, again, null, null, m.stage);
-            if (offers.Count > 0) CampaignScreen.LoanRow(md, m.stage, offers, again);
+            var mini = Widgets.MiniTeam(md, again, null, null, m.stage);
+            if (offers.Count > 0) CampaignScreen.LoanRow(md, m.stage, offers, again, mini);
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + (m.stage != null ? StageRules.TeamPower(m.stage) : Game.TeamPower()).ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
             var r = GameRoot.ButtonRow(md);

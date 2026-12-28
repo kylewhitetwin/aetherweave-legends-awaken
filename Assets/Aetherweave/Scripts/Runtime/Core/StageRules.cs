@@ -189,74 +189,174 @@ namespace Aetherweave
             return l;
         }
 
-        // the choice on the stage card: kept for this session and for one stage at a time, never saved
-        [AutoStaticsCleanup] static string pickStage = "", pickHero = "", pickOut = "";
+        // the choice on the stage card: kept for this session and for one stage at a time, never saved. Several may be borrowed
+        // at once (Kyle, 28 Dec). at: the slot he was dropped on, or -1 (tapped: the rules below find him a place).
+        class Loan { public string id; public int at; }
+        [AutoStaticsCleanup] static string pickStage = "", pickOut = "";
+        [AutoStaticsCleanup] static readonly List<Loan> picks = new List<Loan>();
 
         /// <summary>The stage card opened: a choice made for another stage is forgotten.</summary>
         public static void Focus(StageData st)
         {
             string id = st != null ? st.id : "";
             if (pickStage == id) return;
-            pickStage = id; pickHero = ""; pickOut = "";
+            pickStage = id; picks.Clear(); pickOut = "";
         }
 
-        /// <summary>Borrows a trial fighter for a stage (null: nobody).</summary>
-        public static void Pick(StageData st, CharacterData c) { Focus(st); pickHero = c != null ? c.id : ""; pickOut = ""; }
+        /// <summary>Borrows a trial fighter too (he finds his own place), or sends every one of them back (null).</summary>
+        public static void Pick(StageData st, CharacterData c)
+        {
+            Focus(st);
+            if (c == null) { picks.Clear(); return; }
+            if (!picks.Exists(p => p.id == c.id)) picks.Add(new Loan { id = c.id, at = -1 });
+        }
 
-        /// <summary>Chooses who sits out when the lent or required hero needs a place in a full team.</summary>
+        /// <summary>Sends one trial fighter back.</summary>
+        public static void Unpick(StageData st, CharacterData c) { Focus(st); if (c != null) picks.RemoveAll(p => p.id == c.id); }
+
+        /// <summary>A trial fighter dropped on a slot. Two borrowed heroes trade places; one dropped from the list on another borrowed
+        /// hero takes his place and that one goes back.</summary>
+        public static void PlaceLoan(StageData st, CharacterData c, int slot)
+        {
+            if (st == null || c == null || slot < 0 || slot > 4 || !Offers(st).Contains(c)) return;
+            Focus(st);
+            CharacterData sitsOut;
+            var now = Lineup(st, out sitsOut);
+            var here = now.Find(e => e.slot == slot && e.loan && e.character != c);
+            var from = now.Find(e => e.loan && e.character == c);
+            if (here != null)
+            {
+                var other = picks.Find(p => p.id == here.character.id);
+                if (from != null && other != null) other.at = from.slot; else picks.Remove(other);
+            }
+            Pick(st, c);
+            picks.Find(p => p.id == c.id).at = slot;
+        }
+
+        /// <summary>One of the player's own heroes dropped on another slot of the team shown: he trades places with whoever stands
+        /// there. This does change the saved team's order, as on the Team screen. False: nothing moved.</summary>
+        public static bool MoveOwn(StageData st, string heroId, int slot)
+        {
+            var team = Game.Save.team;
+            int home = team.IndexOf(heroId);
+            if (home < 0 || slot < 0 || slot > 4 || slot >= team.Count) return false;
+            CharacterData sitsOut;
+            var now = Lineup(st, out sitsOut);
+            var me = now.Find(e => !e.loan && e.character.id == heroId);
+            if (me == null || me.slot == slot) return false;
+            var there = now.Find(e => e.slot == slot);
+            int to = slot;
+            if (there != null)
+            {
+                var loan = there.loan && st != null && pickStage == st.id ? picks.Find(p => p.id == there.character.id) : null;
+                if (loan != null) loan.at = me.slot;
+                int his = team.IndexOf(there.character.id);
+                if (!there.loan && his >= 0) to = his;
+            }
+            var t = team[to]; team[to] = team[home]; team[home] = t;
+            return true;
+        }
+
+        /// <summary>Chooses who sits out when the story's required hero needs a place in a full team.</summary>
         public static void SitOut(StageData st, CharacterData c) { Focus(st); pickOut = c != null ? c.id : ""; }
 
-        /// <summary>The borrowed trial fighter, if one is chosen for this stage and is still on offer.</summary>
-        public static CharacterData Picked(StageData st)
+        /// <summary>The borrowed trial fighters for this stage that are still on offer, in the order they were chosen.</summary>
+        public static List<CharacterData> AllPicked(StageData st)
         {
-            if (st == null || pickStage != st.id || pickHero == "") return null;
-            return Offers(st).Find(c => c.id == pickHero);
+            var l = new List<CharacterData>();
+            if (st == null || pickStage != st.id || picks.Count == 0) return l;
+            var offers = Offers(st);
+            foreach (var p in picks) { var c = offers.Find(o => o.id == p.id); if (c != null) l.Add(c); }
+            return l;
         }
 
-        /// <summary>The fighter this stage adds to the team: the required hero (his own copy or a loan) or the borrowed one. Null: neither.</summary>
+        /// <summary>The first borrowed trial fighter, or null.</summary>
+        public static CharacterData Picked(StageData st) { var l = AllPicked(st); return l.Count > 0 ? l[0] : null; }
+
+        /// <summary>The story's required hero as he fights here: the player's own copy or a loan. Null: no such rule.</summary>
         public static HeroEntry Extra(StageData st)
         {
-            if (st == null || IsSolo(st)) return null;
-            var c = Required(st);
-            if (c != null) return OwnOrLoan(c, st, RequiredLevel(st));
-            c = Picked(st);
-            return c != null ? LoanEntry(c, st, LoanLevel(st)) : null;
+            var c = st == null || IsSolo(st) ? null : Required(st);
+            return c != null ? OwnOrLoan(c, st, RequiredLevel(st)) : null;
         }
 
-        /// <summary>The player's team with the stage's extra fighter in it, five at most. He takes the place of his own card, else an
-        /// empty slot (in his class's row if there is one), else the slot of whoever sits out: the player's choice, someone who
-        /// must rest here anyway, or the weakest. Resting heroes are still in the list. The saved team is not touched.</summary>
+        /// <summary>The team as it fights here, and the first hero who sits out (null: nobody).</summary>
         public static List<HeroEntry> Lineup(StageData st, out CharacterData sitsOut)
         {
-            sitsOut = null;
+            var outs = new List<CharacterData>();
+            var l = Lineup(st, outs);
+            sitsOut = outs.Count > 0 ? outs[0] : null;
+            return l;
+        }
+
+        /// <summary>The player's team with the stage's required hero or the borrowed ones in it, five at most. Each takes the slot he was
+        /// dropped on, else his own card's place, else an empty slot (in his class's row if there is one), else the slot of whoever
+        /// sits out: the player's choice, someone who must rest here anyway, or the weakest. Nobody sits out while there is an empty
+        /// slot to move to. Resting heroes are still in the list. The saved team is not touched. outs: who sits out.</summary>
+        public static List<HeroEntry> Lineup(StageData st, List<CharacterData> outs)
+        {
             var list = Game.TeamEntries();
-            var x = Extra(st);
-            if (x == null) return list;
-            int at = list.FindIndex(e => e.character.FormGroup == x.character.FormGroup);
-            if (at < 0 && list.Count >= 5)
+            var extras = new List<HeroEntry>(); var at = new List<int>();
+            var story = Extra(st);
+            if (story != null) { extras.Add(story); at.Add(-1); }
+            else foreach (var c in AllPicked(st)) { extras.Add(LoanEntry(c, st, LoanLevel(st))); at.Add(picks.Find(p => p.id == c.id).at); }
+            if (extras.Count == 0) return list;
+            // their own cards step aside first; a tapped fighter then stands where his own copy stood
+            var homes = new List<int>();
+            foreach (var x in extras)
             {
-                if (pickStage == st.id && pickOut != "") at = list.FindIndex(e => e.character.id == pickOut);
-                if (at < 0) at = list.FindIndex(e => !Allowed(st, e.character));
-                if (at < 0)
-                {
-                    at = 0;
-                    for (int i = 1; i < list.Count; i++) if (EntryPower(list[i]) < EntryPower(list[at])) at = i;
-                }
-                sitsOut = list[at].character;
+                var own = list.Find(e => e.character.FormGroup == x.character.FormGroup);
+                homes.Add(own != null ? own.slot : -1);
+                if (own != null) list.Remove(own);
             }
-            if (at >= 0) { x.slot = list[at].slot; list[at] = x; return list; }
-            bool front = Game.RowPreference(x.character.Class) <= Game.RowPreference(Role.DPS);
+            // the dropped ones, each on his slot; whoever stood there moves to an empty slot, once everyone dropped is in
+            var moved = new List<HeroEntry>();
+            for (int i = 0; i < extras.Count; i++)
+            {
+                if (at[i] < 0) continue;
+                var here = list.Find(e => e.slot == at[i]);
+                if (here != null) { list.Remove(here); if (extras.Contains(here)) at[extras.IndexOf(here)] = -2; else moved.Add(here); }
+                extras[i].slot = at[i]; list.Add(extras[i]);
+            }
+            foreach (var h in moved)
+            {
+                int free = Allowed(st, h.character) ? FreeSlot(list, h.character) : -1;
+                if (free < 0) { outs.Add(h.character); continue; }
+                h.slot = free; list.Add(h);
+            }
+            // the tapped ones
+            for (int i = 0; i < extras.Count; i++)
+            {
+                if (at[i] >= 0) continue;
+                var x = extras[i];
+                int slot = homes[i] >= 0 && !list.Exists(e => e.slot == homes[i]) ? homes[i] : FreeSlot(list, x.character);
+                if (slot < 0)
+                {
+                    HeroEntry o = null;
+                    if (pickStage == st.id && pickOut != "") o = list.Find(e => !extras.Contains(e) && e.character.id == pickOut);
+                    if (o == null) o = list.Find(e => !extras.Contains(e) && !Allowed(st, e.character));
+                    if (o == null) foreach (var e in list) if (!extras.Contains(e) && (o == null || EntryPower(e) < EntryPower(o))) o = e;
+                    if (o == null) continue;   // five borrowed heroes: no room
+                    outs.Add(o.character); list.Remove(o); slot = o.slot;
+                }
+                x.slot = slot; list.Add(x);
+            }
+            list.Sort((a, b) => a.slot.CompareTo(b.slot));
+            return list;
+        }
+
+        /// <summary>An empty slot for a hero, in his class's row if there is one; -1: the team is full.</summary>
+        static int FreeSlot(List<HeroEntry> list, CharacterData c)
+        {
+            bool front = Game.RowPreference(c.Class) <= Game.RowPreference(Role.DPS);
             int slot = -1;
             for (int i = 0; i < 5; i++)
             {
                 if (list.Exists(e => e.slot == i)) continue;
                 if (slot < 0) slot = i;
-                if (Game.FrontSlot(i) == front) { slot = i; break; }
+                if (Game.FrontSlot(i) == front) return i;
             }
-            x.slot = slot;
-            list.Add(x);
-            list.Sort((a, b) => a.slot.CompareTo(b.slot));
-            return list;
+            return slot;
         }
 
         /// <summary>The power of the team as it will fight here.</summary>
