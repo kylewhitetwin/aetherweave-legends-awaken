@@ -96,7 +96,7 @@ namespace Aetherweave
             if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
         }
 
-        public static void Leave() { CampaignScreen.Return3D = ScreenId.Campaign; GameRoot.I.Navigate(ScreenId.Campaign); }
+        public static void Leave() { CampaignScreen.Return3D = ScreenId.Campaign; GameRoot.I.Navigate(ScreenId.Home); }   // back to Home, where the Beta menu is
 
         // =====================================================================
         // the world

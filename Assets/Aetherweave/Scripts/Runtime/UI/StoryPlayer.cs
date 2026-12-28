@@ -98,33 +98,46 @@ namespace Aetherweave
             routine = GameRoot.I.StartCoroutine(Run(label));
         }
 
+        /// <summary>A plain layer over the whole screen, camera hole and all. Taps go through it.</summary>
+        static Image Edge(Transform parent, Color c, string name)
+        {
+            var i = CoverScreen.On(UI.Image(parent, c, UI.White, name));
+            i.raycastTarget = false;
+            return i;
+        }
+
+        /// <summary>The strip beside the camera hole: people walk out past it, not just out of the safe area.</summary>
+        static float HoleStrip { get { var e = ScreenFit.Insets; return Mathf.Max(e.x, e.z); } }
+
         void Build(string label)
         {
             root = GameRoot.I.Overlay("Story");
-            bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), talk != null ? talk.light : Color.white);
-            var shade = UI.Image(root, Color.white, UI.White, "Shade");
-            UI.Fill(shade.rectTransform);
+            // the scene reaches the real edge of the screen, past the camera hole, on black: nothing behind it (a battlefield, the
+            // map) shows in the strip there (Kyle, 27 Dec). The cast, the text and the buttons stay in the safe area.
+            var ground = Edge(root, Color.black, "Ground");
+            bg = UI.Cover(ground.transform, scene.background != null ? scene.background : Game.DB.Background("ruins"), talk != null ? talk.light : Color.white);
+            var shade = Edge(root, Color.white, "Shade");
             var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.55f);
             UI.Hit(root, Advance);
             // the cast stands here, between the scene and the text box
             stage = UI.Fill(UI.Node("Stage", root));
             // a full-screen story picture covers the place and the cast, under the curtain and the text box
-            picture = UI.Cover(root, null, Color.white);
+            // (its own frame reaches the screen's edge; the picture slides up inside it)
+            picture = UI.Cover(CoverScreen.On(UI.Node("PictureFrame", root)), null, Color.white);
             pictureFade = picture.transform.parent.gameObject.AddComponent<CanvasGroup>();
             pictureFade.alpha = 0f; pictureFade.blocksRaycasts = false; pictureFade.interactable = false;
             pictureFade.gameObject.SetActive(false);
             // a black curtain for scene cuts
-            curtain = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Curtain");
-            UI.Fill(curtain.rectTransform);
+            curtain = Edge(root, new Color(0, 0, 0, 0), "Curtain");
             BuildBox();
 
             choiceBox = UI.Node("Choices", root);
-            UI.Place(choiceBox, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
+            UI.Place(choiceBox, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1040, 360));
             UI.VLayout(choiceBox, 16, 0, TextAnchor.MiddleCenter);
 
             top = UI.Node("Top", root);
             top.anchorMin = new Vector2(0, 1); top.anchorMax = new Vector2(1, 1); top.pivot = new Vector2(0.5f, 1);
-            top.sizeDelta = new Vector2(-48, 70); top.anchoredPosition = new Vector2(0, -20);
+            top.sizeDelta = new Vector2(-48, 100); top.anchoredPosition = new Vector2(0, -20);
             UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
             // the stage plaque, led by a sun medallion
             var sun = Relic.Sun(top, 64, 4f);
@@ -136,9 +149,9 @@ namespace Aetherweave
             UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(220, tag.text.Length * 12 + 48), 50);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
             // Skip is a toggle: pressed (gold) while it fast-forwards, tap again to stop. Choices and the name box still wait.
-            skipBtn = UI.Button(top, "Skip", () => SetSkip(!skipping), BtnStyle.Dark, 22);
-            UI.Size(skipBtn, 140, 54);
-            UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
+            skipBtn = UI.Button(top, "Skip", () => SetSkip(!skipping), BtnStyle.Dark, 30);
+            UI.Size(skipBtn, 190, 100);
+            UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 30), 190, 100);
         }
 
         /// <summary>The Sun Temple text box (mockup V7): full width, the speaker's face in the gold frame on the left,
@@ -192,9 +205,9 @@ namespace Aetherweave
             if (portraitR != null)
             {
                 UI.Fill(bodyText.rectTransform, 408 * K, 126 * K, 446 * K, 22 * K);
-                UI.Place(sideRow, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 15 * K), new Vector2(650, 56 * K));
+                UI.Place(sideRow, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 15 * K + ChipH - 56 * K), new Vector2(900, ChipH));
             }
-            else UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K - 160, 15 * K), new Vector2(650, 56 * K));
+            else UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K, 15 * K + ChipH - 56 * K), new Vector2(900, ChipH));
             UI.HLayout(sideRow, 18 * K, 0, portraitR != null ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight);
             // owner, 21 Dec: Auto (lines move on by themselves) and the text speed, both remembered
             autoChip = Chip("Auto", 94 * K, () => { Settings.StoryAuto = !Settings.StoryAuto; PaintAuto(); if (Settings.StoryAuto && indicator.gameObject.activeSelf) autoWait = 0.4f; });
@@ -237,15 +250,18 @@ namespace Aetherweave
         float autoWait = -1f;
         void PaintAuto() { if (autoChip != null) autoChip.color = Settings.StoryAuto ? UI.GoldBright : Bone; }
 
+        /// <summary>The chips over the text box: thumb-tall (27 Dec), growing up from the box's edge.</summary>
+        const float ChipH = 88f;
+
         Text Chip(string label, float width, Action onClick)
         {
             var art = Vn("vn_chip");
             var img = UI.Image(sideRow, art != null ? Color.white : UI.Obsidian, art, label);
             if (art != null) { img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 1f / K; }
-            UI.Size(img, width, 56 * K);
-            var t = UI.Text(img.transform, label.ToUpperInvariant(), 21, Bone, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Size(img, width * 1.45f, ChipH);
+            var t = UI.Text(img.transform, label.ToUpperInvariant(), 24, Bone, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(t.rectTransform, 10, 4, 10, 4);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 22;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 27;
             UI.Click(img, onClick);
             return t;
         }
@@ -253,9 +269,8 @@ namespace Aetherweave
         IEnumerator Run(string label)
         {
             box.gameObject.SetActive(false);
-            var card = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "TitleCard");
-            UI.Fill(card.rectTransform);
-            card.raycastTarget = false;
+            var card = UI.Fill(UI.Node("TitleCard", root));
+            Edge(card, new Color(0.026f, 0.022f, 0.018f, 0.6f), "Back");
             string cardLead = label != null && label != scene.title ? label : (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY");
             var head = UI.Text(card.transform, cardLead.ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Place(head.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1400, 40));
@@ -349,9 +364,8 @@ namespace Aetherweave
             if (string.IsNullOrEmpty(text)) yield break;
             bool boxOn = box.gameObject.activeSelf;
             box.gameObject.SetActive(false);
-            var card = UI.Image(root, new Color(0f, 0f, 0f, 1f), UI.White, "TitleCardLine");
-            UI.Fill(card.rectTransform);
-            card.raycastTarget = false;
+            var card = UI.Fill(UI.Node("TitleCardLine", root));
+            Edge(card, Color.black, "Back");
             var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0f; cg.blocksRaycasts = false;
             var rows = UI.Node("Rows", card.transform);
             UI.Place(rows, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 700));
@@ -576,8 +590,8 @@ namespace Aetherweave
             {
                 int k = i;
                 string label = Personal(line.choices[i].text);
-                var b = UI.Button(choiceBox, label, () => { choice = k; log.Add("<color=#ffc54a>› " + label + "</color>"); AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
-                UI.Size(b, 900, 76);
+                var b = UI.Button(choiceBox, label, () => { choice = k; log.Add("<color=#ffc54a>› " + label + "</color>"); AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 34);
+                UI.Size(b, 1040, 104);
             }
             while (choice < 0 && IsOpen) yield return null;
             if (IsOpen) UI.Clear(choiceBox);
@@ -590,14 +604,14 @@ namespace Aetherweave
             AudioManager.I.Sfx("choice");
             var panel = UI.Panel(choiceBox, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f));
             UI.Outline(panel, UI.Gold, 2);
-            UI.Size(panel, 900, 250);
+            UI.Size(panel, 900, 292);
             UI.VLayout(panel, 14, 24, TextAnchor.MiddleCenter);
             var head = UI.Text(panel.transform, "Your name", 26, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Size(head, -1, 36);
             string start = Game.Save != null && Game.Save.playerName != "Weaver" ? Game.Save.playerName : "";
             var field = AccountScreen.TextField(panel.transform, start, "Weaver", 16);
             bool done = false;
-            UI.Size(UI.Button(panel.transform, "That's me", () => done = true, BtnStyle.Gold, 28), 280, 68);
+            UI.Size(UI.Button(panel.transform, "That's me", () => done = true, BtnStyle.Gold, 30), 300, 100);
             while (!done && IsOpen) yield return null;
             if (!IsOpen) yield break;
             string n = field.text != null ? field.text.Trim() : "";
@@ -638,13 +652,13 @@ namespace Aetherweave
                 var dim = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "Dim");
                 UI.Fill(dim.rectTransform); dim.raycastTarget = true;
                 var p = UI.Panel(root);
-                UI.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 340));
+                UI.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 380));
                 UI.VLayout(p, 12, 36, TextAnchor.MiddleCenter);
                 var h1 = UI.Text(p.transform, "EPISODE " + (episode + 1) + " COMPLETE", 24, UI.Gold, TextAnchor.MiddleCenter, true); UI.Size(h1, -1, 34);
                 var h2 = UI.Text(p.transform, scene.title, 48, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Size(h2, -1, 64);
                 var r = UI.Text(p.transform, rewarded ? "+" + Game.DB.storyFirstReadGems + " Aether Gems   ·   <color=#ff6a8a>+" + Game.DB.storyBondReward + " bond</color>" : "Replayed", 28, UI.Ink, TextAnchor.MiddleCenter); UI.Size(r, -1, 44);
                 bool done = false;
-                UI.Size(UI.Button(p.transform, "Continue", () => done = true, BtnStyle.Gold, 28), 260, 70);
+                UI.Size(UI.Button(p.transform, "Continue", () => done = true, BtnStyle.Gold, 30), 300, 100);
                 while (!done && IsOpen) yield return null;
             }
             Close(true);
@@ -797,7 +811,7 @@ namespace Aetherweave
         // The stage: who stands above the text box, how they come and go, and how they move while they talk.
         // =====================================================================================================
 
-        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift }
+        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift, Pass }
 
         class Actor
         {
@@ -849,6 +863,7 @@ namespace Aetherweave
         static readonly System.Collections.Generic.Dictionary<string, string> NpcArtAlias = new System.Collections.Generic.Dictionary<string, string>
         {
             { "atlaco", "coralgate_lord" },
+            { "farmer", "farmer_deer" },   // the hurt farmer of 1-2 and 1-4: the chinampa farmer from the townsfolk
         };
 
         /// <summary>The stage key of a line's character: hero id, "enemy:" id, or "npc:" name (named people with art in Resources/Story/Cast).</summary>
@@ -916,6 +931,9 @@ namespace Aetherweave
             {
                 art = Resources.Load<Sprite>("Story/Cast/" + a.npcName + "_full");
                 full = art != null;
+                // a townsperson ("Farmer", "Deer Servant Woman") stands in their own full body
+                var citizen = art == null ? Citizens.ByName(a.npcName) : null;
+                if (citizen != null) { art = Citizens.Full(citizen.key); full = art != null; }
                 if (art == null) art = NpcArt(a.npcName, e, false);
                 return art != null;
             }
@@ -963,6 +981,7 @@ namespace Aetherweave
             float room = StageHeight - BandTop - 120f;
             a.h = Mathf.Min(cut ? BustH : CardH, cut ? room + 44f : room + 150f);
             if (talk != null && talk.size != null && a.hero != null) a.h *= talk.size(a.hero);
+            if (full && a.npcName != null) { var ct = Citizens.ByName(a.npcName); if (ct != null) a.h *= Mathf.Min(1f, ct.height / 1.7f); }   // a townsperson's child is child-sized
             // upper halves and busts stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
             a.baseY = cut ? BandTop - 44 : BandTop - 150;
             float aspect = shownH > 0 ? tr.width / shownH : 1f;
@@ -1085,7 +1104,7 @@ namespace Aetherweave
             }
             var slots = Layout();
             float target = slots.ContainsKey(a) ? slots[a] : 0.5f;
-            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
             a.move = ParseMove(style, Move.Walk);
             a.leaving = false;
             a.toX = target;
@@ -1100,6 +1119,25 @@ namespace Aetherweave
             return a;
         }
 
+        /// <summary>Someone runs right across the stage, in front of everyone, and is gone: they take no place in the line-up (enter "pass", from a side).</summary>
+        bool RunPast(StoryLine line, string key)
+        {
+            if (skipping) return false;
+            var a = Spawn(line, key);
+            if (a == null) return false;
+            bool fromLeft = string.Equals(line.side, "left", StringComparison.OrdinalIgnoreCase);
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
+            a.leaving = true; a.move = Move.Pass;
+            a.fromX = fromLeft ? -off : 1f + off; a.toX = fromLeft ? 1f + off : -off;
+            a.x = a.fromX; a.dir = Mathf.Sign(a.toX - a.fromX);
+            a.t = 0; a.dur = Duration(Move.Pass, true);
+            a.bright = a.brightTo = 1f;
+            if (!string.IsNullOrEmpty(line.react)) React(a, line.react);   // flip: his art looks the other way
+            cast.Add(a);
+            Apply(a);
+            return true;
+        }
+
         /// <summary>A character leaves: toward the side they are nearer (or the one named), in the manner asked.</summary>
         void Exit(Actor a, string style, string side)
         {
@@ -1108,7 +1146,7 @@ namespace Aetherweave
             a.move = ParseMove(style, Move.Walk);
             string s = (side ?? "").ToLowerInvariant();
             bool toLeft = s == "left" || (s != "right" && a.x < 0.5f);
-            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            float off = (a.rt.sizeDelta.x * 0.5f + HoleStrip) / StageWidth + 0.03f;
             a.fromX = a.x;
             a.toX = a.move == Move.Fade || a.move == Move.Sink ? a.x : toLeft ? -off : 1f + off;
             a.dir = Mathf.Sign(a.toX - a.fromX);
@@ -1166,6 +1204,7 @@ namespace Aetherweave
                 case Move.Drop: return 0.65f;
                 case Move.Rise: case Move.Sink: return 0.6f;
                 case Move.Shift: return 0.5f;
+                case Move.Pass: return 1.1f;
                 default: return exit ? 0.75f : 0.8f;
             }
         }
@@ -1199,6 +1238,7 @@ namespace Aetherweave
                 case "slump": a.reactDur = 1.0f; break;
                 case "nod": a.reactDur = 0.45f; break;
                 case "turn": a.reactDur = 0.3f; break;
+                case "flip": a.facing = -1; a.react = null; a.reactT = 1; break;   // his art mirrored from the start of the line, with no turn (Tavi in the prologue)
                 default: a.react = null; a.reactT = 1; break;
             }
         }
@@ -1217,7 +1257,8 @@ namespace Aetherweave
             {
                 var a = Find(key);
                 bool leave = !string.IsNullOrEmpty(line.exit) && !string.Equals(line.exit, "stay", StringComparison.OrdinalIgnoreCase);
-                if (a == null && !leave && (!key.StartsWith("npc:") || NpcArt(key.Substring(4), line.emotion, true) != null))
+                if (string.Equals(line.enter, "pass", StringComparison.OrdinalIgnoreCase)) { if (a == null && RunPast(line, key)) wait = 0.6f; }
+                else if (a == null && !leave && (!key.StartsWith("npc:") || NpcArt(key.Substring(4), line.emotion, true) != null))
                 {
                     // someone arriving without a word stays until told to go (or speaks their last line)
                     a = Enter(line, key, line.enter, line.side, line.at, true);
@@ -1366,6 +1407,9 @@ namespace Aetherweave
                     break;
                 case Move.Shift:
                     e = InOut(p); stepBob = 5; steps = 2;
+                    break;
+                case Move.Pass:
+                    stepBob = 26; steps = 6; lean = 9;
                     break;
             }
             if (a.move != Move.None) a.x = Mathf.Lerp(a.fromX, a.toX, e);

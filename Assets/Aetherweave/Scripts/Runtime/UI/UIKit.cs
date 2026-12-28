@@ -24,10 +24,17 @@ namespace Aetherweave
         /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
         /// <remarks>The owner wants PC and phone to look the same, so every platform uses the phone layout.</remarks>
         public static bool Phone { get { return true; } }
-        /// <summary>On phones, small text grows by up to 3 points, to a minimum of about 19 and at most 22.</summary>
+        /// <summary>The size a text starts at: small text grows by up to 7 points, to 28 at most (32 with Settings > Large text).
+        /// Where the bigger words don't fit, GrowText brings them back toward LeastSize.</summary>
         public static int PhoneSize(int size)
         {
-            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size; // Settings > Large text, any platform
+            if (Settings.LargeText) return size < 32 ? Mathf.Min(32, size + 10) : size;
+            return Phone && size < 28 ? Mathf.Min(28, size + 7) : size;
+        }
+        /// <summary>The size a text never goes below: what it was before 27 Dec 2026.</summary>
+        public static int LeastSize(int size)
+        {
+            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size;
             return Phone && size < 22 ? Mathf.Min(22, size + 3) : size;
         }
         /// <summary>Picks the phone or the desktop wording.</summary>
@@ -466,12 +473,28 @@ namespace Aetherweave
             s.effectDistance = new Vector2(d * 0.5f, -d);
         }
 
+        /// <summary>Small print set inside a line ("&lt;size=18>") grows with it: up to 4 points, to 24 at most (27 Dec).</summary>
+        static string SmallPrint(string s)
+        {
+            if (!Phone || string.IsNullOrEmpty(s) || s.IndexOf("<size=", StringComparison.Ordinal) < 0) return s;
+            var sb = new System.Text.StringBuilder(s.Length + 8);
+            int at = 0;
+            while (true)
+            {
+                int i = s.IndexOf("<size=", at, StringComparison.Ordinal), end = i < 0 ? -1 : s.IndexOf('>', i), n;
+                if (end < 0) { sb.Append(s, at, s.Length - at); return sb.ToString(); }
+                sb.Append(s, at, i + 6 - at);
+                if (int.TryParse(s.Substring(i + 6, end - i - 6), out n)) sb.Append(n < 24 ? Mathf.Min(24, n + 4) : n); else sb.Append(s, i + 6, end - i - 6);
+                at = end;
+            }
+        }
+
         public static Text Text(Transform parent, string s, int size, Color c, TextAnchor a = TextAnchor.MiddleLeft, bool title = false, FontStyle style = FontStyle.Normal)
         {
             var rt = Node("Text", parent);
             var t = rt.gameObject.AddComponent<Text>();
             t.font = title ? Title : Body;
-            t.text = s;
+            t.text = SmallPrint(s);
             t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
@@ -480,6 +503,7 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+            if (LeastSize(size) < t.fontSize) { var g = rt.gameObject.AddComponent<GrowText>(); g.least = LeastSize(size); g.most = t.fontSize; }
             return t;
         }
 
@@ -694,6 +718,9 @@ namespace Aetherweave
 
         /// <summary>The shortest a button may be on a phone (in 1920x1080 units).</summary>
         public const float PhoneButtonMin = 64;
+        /// <summary>The name of a popup's row of buttons, and how tall they are (6.5 mm on a phone).</summary>
+        public const string PopupRow = "Buttons";
+        public const float PopupButtonH = 100;
 
         public static LayoutElement Size(Component c, float w = -1, float h = -1, float flexW = -1, float flexH = -1)
         {
@@ -701,7 +728,10 @@ namespace Aetherweave
             if (le == null) le = c.gameObject.AddComponent<LayoutElement>();
             // phones: no button is shorter than a comfortable thumb press
             if (Phone && h > 0 && h < PhoneButtonMin && c.GetComponent<Button>() != null) h = PhoneButtonMin;
-            if (w >= 0) { le.preferredWidth = w; le.minWidth = w; }
+            // a popup's row of buttons (GameRoot.ButtonRow): thumb-tall, and a fifth wider where the row has the room (27 Dec)
+            bool popup = Phone && h > 0 && c.transform.parent != null && c.transform.parent.name == PopupRow && c.GetComponent<Button>() != null;
+            if (popup) h = Mathf.Max(h, PopupButtonH);
+            if (w >= 0) { le.preferredWidth = popup ? w * 1.2f : w; le.minWidth = w; }
             if (h >= 0) { le.preferredHeight = h; le.minHeight = h; }
             if (flexW >= 0) le.flexibleWidth = flexW;
             if (flexH >= 0) le.flexibleHeight = flexH;

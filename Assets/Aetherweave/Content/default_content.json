@@ -36,7 +36,7 @@
   {
    "id": "tezca",
    "name": "Tezca",
-   "title": "Sunfeather of the Jade Canopy",
+   "title": "Sunfeather of Tonatitlan",
    "rarity": 5,
    "element": "solar",
    "role": "Support",
@@ -162,12 +162,12 @@
    "rarity": 5,
    "element": "verdant",
    "role": "Healer",
-   "weapon": "Catalyst · Codex",
+   "weapon": "Glyph Slab",
    "personality": "Stoic",
    "quote": "Has read every painted book in the calmecac. Twice. Corrected.",
    "skillName": "Verdant Annotation",
    "skillType": "heal",
-   "ultName": "Codex of Renewal",
+   "ultName": "Glyphs of Renewal",
    "ultType": "sanctuary",
    "limited": false,
    "voicePitch": 0.8387096774193549,
@@ -1372,7 +1372,7 @@
    "spdMod": 4,
    "tapLines": [
     "Hold still. ...No, you're fine. I just liked the light on you.",
-    "Every wall in the Jade Canopy has a little of me on it. Mostly yellow.",
+    "Every wall in Tonatitlan has a little of me on it. Mostly yellow.",
     "Gravity's more of a suggestion, if you've got the toes for it.",
     "The temple asked me to paint the sun. I asked which one. They didn't laugh."
    ],
@@ -1670,7 +1670,7 @@
   {
    "id": "xico",
    "name": "Xico Ocelotl",
-   "title": "War Captain of the Maizecrown",
+   "title": "War Captain of Tlaxcatlan",
    "rarity": 4,
    "element": "verdant",
    "role": "Vanguard",
@@ -1833,6 +1833,24 @@
    "traitPower": 0.25,
    "desc": "Charges headlong. Its thorns tear armour open.",
    "cutout": true
+  },
+  {
+   "id": "iron_boar",
+   "name": "Iron-Stung Boar",
+   "element": "verdant",
+   "hpMul": 4.0,
+   "atkMul": 1.45,
+   "defMul": 1.1,
+   "speed": 92,
+   "tier": 5,
+   "boss": true,
+   "trait": "Sunder",
+   "traitChance": 0.35,
+   "traitPower": 0.25,
+   "art": "thornboar",
+   "cutout": true,
+   "special": "Stampede",
+   "desc": "A Thornback the size of a house, with foreign iron buried in its side. It isn't angry. It hurts."
   },
   {
    "id": "gloommoth",
@@ -2714,7 +2732,7 @@
    "trait": "Sunder",
    "traitChance": 0.35,
    "traitPower": 0.25,
-   "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+   "desc": "A spearman of Tlaxcatlan in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
    "cutout": true
   },
   {
@@ -3290,24 +3308,29 @@
    "chapter": 0,
    "level": 1,
    "boss": false,
-   "power": 0.74,
-   "attack": 1.787,
+   "power": 0.185,
+   "attack": 0.6,
    "waves": [
     {
      "enemies": [
       "mossling",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
       "mossling",
       "cinderbat"
      ]
     }
    ],
    "intro": "stage_1-1",
-   "outro": "stage_1-1_out"
+   "outro": "stage_1-1_out",
+   "joins": [
+    "tezca_prince",
+    "pip",
+    "rowan"
+   ],
+   "joinLines": [
+    "I took you from your home, and you helped save mine. I won't forget that.",
+    "You were scared too, right? But you stayed. So I'm staying with you!",
+    "I plant a seed for every friend I make. I'm planting yours tonight."
+   ]
   },
   {
    "id": "1-2",
@@ -3317,8 +3340,8 @@
    "boss": false,
    "intro": "stage_1-2",
    "outro": "stage_1-2_after",
-   "power": 1.0,
-   "attack": 1.314,
+   "power": 0.85,
+   "attack": 0.75,
    "waves": [
     {
      "enemies": [
@@ -3332,6 +3355,14 @@
       "cinderbat"
      ]
     }
+   ],
+   "joins": [
+    "hector",
+    "reyn"
+   ],
+   "joinLines": [
+    "My father says you know a person by who they protect. I saw who you protected.",
+    "I've always slept with one eye open. Tonight I might close both."
    ]
   },
   {
@@ -3353,8 +3384,8 @@
    "boss": false,
    "intro": "stage_1-4",
    "outro": "",
-   "power": 1.62,
-   "attack": 1.832,
+   "power": 0.81,
+   "attack": 1.3,
    "waves": [
     {
      "enemies": [
@@ -3382,9 +3413,9 @@
    "level": 3,
    "boss": false,
    "intro": "stage_1-5",
-   "outro": "",
-   "power": 1.78,
-   "attack": 1.322,
+   "outro": "stage_1-5_after",
+   "power": 0.8,
+   "attack": 0.95,
    "waves": [
     {
      "enemies": [
@@ -3414,7 +3445,7 @@
    "boss": false,
    "intro": "stage_1-6",
    "outro": "stage_1-6_after",
-   "power": 1.55,
+   "power": 0.77,
    "attack": 1.106,
    "waves": [
     {
@@ -3435,6 +3466,12 @@
     "hector",
     "reyn",
     "bram"
+   ],
+   "joins": [
+    "renzo"
+   ],
+   "joinLines": [
+    "You've been looking after everyone else. Has anyone looked after you? Come and eat."
    ]
   },
   {
@@ -3445,8 +3482,8 @@
    "boss": false,
    "intro": "stage_1-7",
    "outro": "",
-   "power": 1.32,
-   "attack": 1.302,
+   "power": 0.66,
+   "attack": 1.26,
    "waves": [
     {
      "enemies": [
@@ -3470,44 +3507,13 @@
   },
   {
    "id": "1-8",
-   "name": "The Schoolyard",
-   "chapter": 0,
-   "level": 3,
-   "boss": false,
-   "intro": "stage_1-8",
-   "outro": "",
-   "power": 1.5,
-   "attack": 1.123,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "mossling"
-     ]
-    },
-    {
-     "enemies": [
-      "cinderbat",
-      "thornboar",
-      "mossling"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-9",
    "name": "Cuica's Dance",
    "chapter": 0,
    "level": 4,
    "boss": false,
-   "intro": "stage_1-9",
+   "intro": "stage_1-8",
    "outro": "",
-   "power": 1.11,
+   "power": 0.56,
    "attack": 0.939,
    "waves": [
     {
@@ -3522,6 +3528,43 @@
       "cinderbat",
       "thornboar",
       "cinderbat"
+     ]
+    }
+   ],
+   "loans": [
+    "hector",
+    "reyn",
+    "bram"
+   ],
+   "joins": [
+    "cuica"
+   ],
+   "joinLines": [
+    "I dance so nobody has to feel alone. You don't have to either, Weaver."
+   ]
+  },
+  {
+   "id": "1-9",
+   "name": "Ore for the Forge",
+   "chapter": 0,
+   "level": 5,
+   "boss": false,
+   "intro": "stage_1-9",
+   "outro": "stage_1-9_after",
+   "power": 0.5,
+   "attack": 0.9,
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat",
+      "glassfang_viper"
      ]
     }
    ],
@@ -3533,198 +3576,42 @@
   },
   {
    "id": "1-10",
-   "name": "The Dawn Flour Porters",
+   "name": "Mapach's Orders",
    "chapter": 0,
-   "level": 4,
-   "boss": false,
+   "level": 5,
+   "boss": true,
    "intro": "stage_1-10",
-   "outro": "",
-   "power": 1.17,
-   "attack": 1.342,
+   "outro": "stage_1-10_after",
+   "power": 0.95,
+   "attack": 0.85,
    "waves": [
     {
      "enemies": [
-      "mossling",
-      "reefjaw",
-      "mossling"
+      "gloommoth",
+      "reefjaw"
      ]
     },
     {
      "enemies": [
-      "cinderbat",
-      "reefjaw"
+      "iron_boar"
      ]
     }
    ],
-   "loans": [
-    "hector",
-    "reyn",
+   "requiredHero": "bram",
+   "joins": [
     "bram"
+   ],
+   "joinLines": [
+    "I've got a big mouth and a bad shoulder. If you'll have both, I'm yours."
    ]
   },
   {
    "id": "1-11",
-   "name": "The Road In",
-   "chapter": 0,
-   "level": 4,
-   "boss": false,
-   "intro": "stage_1-11",
-   "outro": "",
-   "power": 1.22,
-   "attack": 1.106,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "reefjaw",
-      "mossling",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-12",
-   "name": "Breno's Mask",
-   "chapter": 0,
-   "level": 4,
-   "boss": false,
-   "intro": "stage_1-12",
-   "outro": "stage_1-12_after",
-   "power": 1.08,
-   "attack": 1.09,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "thornboar"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "reefjaw",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-13",
-   "name": "Ore for the Forge",
-   "chapter": 0,
-   "level": 5,
-   "boss": false,
-   "intro": "stage_1-13",
-   "outro": "",
-   "power": 1.0,
-   "attack": 1.123,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "cinderbat",
-      "reefjaw"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-14",
-   "name": "The Rough Quarter",
-   "chapter": 0,
-   "level": 5,
-   "boss": false,
-   "intro": "stage_1-14",
-   "outro": "",
-   "power": 1.0,
-   "attack": 0.939,
-   "waves": [
-    {
-     "enemies": [
-      "reefjaw",
-      "gloommoth"
-     ]
-    },
-    {
-     "enemies": [
-      "thornboar",
-      "reefjaw",
-      "gloommoth"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-15",
-   "name": "Mapach's Orders",
-   "chapter": 0,
-   "level": 5,
-   "boss": false,
-   "intro": "stage_1-15",
-   "outro": "stage_1-15_after",
-   "power": 0.89,
-   "attack": 0.847,
-   "waves": [
-    {
-     "enemies": [
-      "gloommoth",
-      "thornboar",
-      "reefjaw"
-     ]
-    },
-    {
-     "enemies": [
-      "gloommoth",
-      "gloommoth",
-      "thornboar"
-     ]
-    }
-   ],
-   "loans": [
-    "hector",
-    "reyn",
-    "bram"
-   ]
-  },
-  {
-   "id": "1-16",
    "name": "The Runner",
    "chapter": 0,
    "level": 5,
    "boss": false,
-   "intro": "stage_1-16",
+   "intro": "stage_1-11",
    "outro": "",
    "power": 0.95,
    "waves": []
@@ -15064,6 +14951,29 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Armadillo Merchant",
+     "enter": "pass",
+     "from": "right"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Rabbit Servant Woman",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Rabbit Servant Girl",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "In the middle of the plaza a huge alligator stands between the crowd and a heaving mass of moss, swinging an awning pole like a club.",
@@ -15114,7 +15024,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Shy things bite when they're cornered, Tochin. Hold still, and I'll tend to your wounds.",
+     "text": "Shy things bite when they're cornered, Tochin. Step back, and give it room to run.",
      "choices": [],
      "emotion": "serious",
      "enter": "walk",
@@ -15130,7 +15040,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Tezca?! What are you doing down here? You're supposed to be up at the temple!",
+     "text": "Tezca?! What are you doing down here? You're supposed to be up at the palace!",
      "choices": [],
      "emotion": "surprised"
     },
@@ -15147,7 +15057,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared. They never come this far.",
+     "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared.",
      "choices": [],
      "emotion": "sad"
     },
@@ -15166,7 +15076,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord, it's a rare sight to see you out on the streets...",
+     "text": "Young lord! Get behind me!",
      "choices": [],
      "emotion": "surprised"
     },
@@ -15194,23 +15104,16 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "This is the Weaver. I'll explain later... they're new around here.",
+     "text": "A friend. I'll explain later... they're new around here.",
      "choices": [],
      "emotion": "embarrassed"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sells cacao and keeps a spear behind his counter. So did his mother.",
+     "text": "Then they should know: every boy here is handed a spear before he's handed a trade. My father keeps the west gate and sells cacao, with a spear behind his stall. I stand guard with him.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "Shield-bearer at the west gate most days, cacao seller on my rest days. A warrior any day the city needs one.",
-     "choices": [],
-     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -15231,23 +15134,11 @@
      "emotion": "happy"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tlachi turns a second Mossling aside.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
      "text": "I'm not a lord, Tochin. And stay behind me.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A Cinder Bat dives at Mazātl. Bram's pole swats it out of the air in a spray of sparks.",
-     "choices": []
     },
     {
      "kind": "Stage",
@@ -15264,7 +15155,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "The Pit is where you get hit in the face for money, Bram.",
+     "text": "The Pit is where you get hit in the face for beans, Bram.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15294,19 +15185,6 @@
     },
     {
      "kind": "Say",
-     "speaker": "pip",
-     "text": "Gently! Gently!",
-     "choices": [],
-     "emotion": "surprised"
-    },
-    {
-     "kind": "Say",
-     "speaker": "reyn",
-     "text": "That was gently.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
      "speaker": "reyn",
      "text": "...I could use a little healing, though.",
      "choices": [],
@@ -15319,6 +15197,11 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "at": "centerright"
+    },
+    {
      "kind": "Say",
      "speaker": "rowan",
      "text": "Of course you could. Sit. Let me see that leg.",
@@ -15328,7 +15211,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "So. The Chief's son brings a stranger in strange clothes into the market, on the day the city burns.",
+     "text": "So. The Great Chief's son brings a stranger in strange clothes into the market, on the day beasts overrun it.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15356,7 +15239,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "What murals?",
+     "text": "What murals? We didn't have any in my village.",
      "choices": [],
      "emotion": "confused"
     },
@@ -15369,14 +15252,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Heroes gathered behind the Weaver, from places no one had ever seen. The Weaver never carried a spear. The Weaver guided them: where to stand, when to strike, whom to protect.",
-     "choices": [],
-     "emotion": "serious"
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "The priests say that's why the warriors in the carving never fell. They had someone to guide them.",
+     "text": "Heroes stood behind the Weaver, from places no one had ever seen. The Weaver never carried a spear, only guided them: where to stand, when to strike. The priests say that's why they never fell.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15404,7 +15280,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Then here's something real. Something is driving the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
+     "text": "Then here's something real. Something has scared the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15425,7 +15301,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them Cinder Bats with wings like embers.",
+     "text": "Up the canal stairs come more: two Mosslings, pressed close together, and a Cinder Bat above them.",
      "choices": []
     },
     {
@@ -17882,7 +17758,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then a light that had no business being there. A wheel of carved gold turned beneath you, and everything you knew fell away.",
+     "text": "Then a light that had no business being there. A great wheel of carved stone turned beneath you, blazing with light, and everything you knew fell away.",
      "choices": []
     },
     {
@@ -17940,7 +17816,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You're in the Sun Temple of Tonatitlan, the heart of the Jade Canopy. You came out of the Sunwheel, because I turned it. My father told me never to.",
+     "text": "You're in the Sun Temple of Tonatitlan. You came out of the Sunwheel, because I turned it. My father told me never to.",
      "choices": []
     },
     {
@@ -17978,7 +17854,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Every child in the Canopy is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
+     "text": "Every child in the city is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
      "choices": [],
      "emotion": "serious"
     },
@@ -18059,7 +17935,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Gods of the dawn.",
+     "text": "First Animals, guard us.",
      "choices": []
     },
     {
@@ -18094,7 +17970,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Worth it. You speak as if this were a wager you placed with your own coin.",
+     "text": "Worth it. You speak as if this were a wager, and only your own beans were on the mat.",
      "choices": []
     },
     {
@@ -18177,7 +18053,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The priests drop to their knees. In the doorway stands a jaguar in red and gold, a jade-edged macuahuitl at his side, and the sanctum seems to shrink around him.",
+     "text": "The priests drop to their knees. In the doorway stands a jaguar in red and gold, a jade sword at his side, and the sanctum seems to shrink around him.",
      "choices": []
     },
     {
@@ -18190,7 +18066,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Tell me I am wrong. Tell me the wheel lit itself.",
+     "text": "Tell me I am wrong. Tell me it was not your hand on the wheel.",
      "choices": []
     },
     {
@@ -18247,331 +18123,54 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "You will be coming too. I need to sort out this situation, and it would be better if the council saw you.",
-     "choices": []
-    },
-    {
-     "kind": "Background",
-     "speaker": "",
-     "text": "",
-     "bg": "council",
-     "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The council chamber stands open to the sky: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
+     "text": "Who?",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam takes the seat at its head. He does not invite his son to sit.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
+     "text": "Tezca looks at you. One by one, so do the priests.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel does not wake alone, Great Chief. When it was broken, long ago, its eight shards were scattered. Each one has slept since.",
+     "text": "The one on the wall, Great Chief. You were brought here to see it as a boy, as every child is.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "All of them?",
-     "choices": [],
-     "emotion": "surprised",
-     "react": "recoil"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "All of them.",
+     "text": "A stranger from beyond the world, who steps out of the wheel and can turn it by hand. Warriors follow, from lands no one can name. Any child in the market could tell you that much.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Yaotl",
-     "text": "And we know where some of them lie. One on the Coast. One in the Maizecrown Republic. In the hands of lords who already resent the tribute we take from them.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Ameyal",
-     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "Our neighbours are restless. A foreign army waits on our border. And today every one of them can summon.",
+     "name": "Balam",
+     "text": "That is a story for children.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "The young lord did not light one fire, Great Chief. He lit eight.",
+     "text": "Until today, half my priests would have agreed with you.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca's shoulders fold in. His hands are shaking again, and this time he cannot make them stop.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "His voice breaks on the last word. The chamber goes quiet.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "And you, stranger. You were there. Have you anything to say for him?",
-     "choices": [
-      {
-       "text": "He was trying to protect his people.",
-       "reply": "Good intentions have burned more cities than cruelty ever has, stranger.",
-       "jump": "defended"
-      },
-      {
-       "text": "(Stay silent.)",
-       "reply": "",
-       "jump": "silent"
-      }
-     ]
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "defended",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca looks up at you, surprised.",
-     "choices": []
-    },
-    {
-     "kind": "Jump",
-     "speaker": "",
-     "text": "",
-     "label": "council_on",
-     "choices": []
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "silent",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "You hold your tongue. Tezca glances at you, then back at the floor.",
-     "choices": []
-    },
-    {
-     "kind": "Label",
-     "speaker": "",
-     "text": "",
-     "label": "council_on",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "text": "He turns to you.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Look at me, rising sun.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
-     "choices": [],
-     "emotion": "sad"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam lets out a tired breath, almost a laugh.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "The day they came, I put the whole Canopy on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "No one asked me either, at your age. I swore I would do better by you.",
-     "choices": []
-    },
-    {
-     "kind": "Picture",
-     "label": "cg_02_father_kneels",
-     "at": "nudge"
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "I'm sorry. I'm so sorry.",
-     "choices": [],
-     "emotion": "teary"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He rests a hand on his son's head.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "I know. What is done is done. No one can unturn the wheel.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
-     "choices": []
-    },
-    {
-     "kind": "Picture"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
-     "choices": []
-    },
-    {
-     "kind": "Stage",
-     "speaker": "tezca_prince",
-     "react": "nod"
-    },
-    {
-     "kind": "Choice",
-     "speaker": "",
-     "name": "Balam",
-     "text": "And you, stranger. My son pulled you into this. What are you?",
-     "choices": [
-      {
-       "text": "I don't know. I was just here.",
-       "reply": "An honest answer. Rarer in this chamber than you would think."
-      },
-      {
-       "text": "Your son says I'm the Weaver.",
-       "reply": "My son says a great many things."
-      }
-     ]
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Itzel",
-     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Yaotl",
-     "text": "The walls also have a missing panel, Priestess. Ask yourself why.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "name": "Balam",
-     "text": "Enough. Whatever the Weaver is, the Weaver stays where I can see...",
+     "text": "Then you are coming too, stranger. If this is what my son has done, the council should see it for themselves.",
      "choices": []
     },
     {
@@ -18583,7 +18182,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A runner stumbles into the chamber, scratched and breathless.",
+     "text": "A runner stumbles into the sanctum, scratched and breathless.",
      "choices": []
     },
     {
@@ -18591,12 +18190,13 @@
      "speaker": "tavi",
      "name": "",
      "text": "Great Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
-     "choices": []
+     "choices": [],
+     "react": "flip"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Yaotl",
+     "name": "Itzel",
      "text": "Beasts? The jungle keeps to itself. It always has.",
      "choices": []
     },
@@ -18611,14 +18211,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Yaotl, the eastern gate, every spear you have. Itzel, open the temple to anyone who needs shelter.",
+     "text": "Yaotl will close the eastern gate before more come through. Every spear we have. Itzel, open the temple to anyone who needs shelter.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Tezca. Stay in the temple with the Weaver. Please. Today of all days, let me know where you are.",
+     "text": "Tezca. Stay in the temple with the stranger. Please. Today of all days, let me know where you are.",
      "choices": []
     },
     {
@@ -18750,7 +18350,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "He said the shards are awake whether we like it or not. If our enemies can call warriors, the Canopy will not stand alone.",
+     "text": "He said the shards are awake whether we like it or not. If our enemies can call warriors, Tonatitlan will not stand alone.",
      "choices": []
     },
     {
@@ -18949,7 +18549,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Canal Gardens",
-   "background": "home",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Say",
@@ -19288,7 +18888,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds the temple empty.",
+     "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds you gone.",
      "choices": [],
      "emotion": "happy"
     },
@@ -19305,13 +18905,357 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "palace",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening. The council is already waiting when you reach the palace: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Evening falls over Tonatitlan. Lanterns flicker along the palace terraces as Tezca leads you through halls of painted stone.",
+     "text": "Balam sits at its head. He does not invite his son to sit.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I asked you to stay inside.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know. But they needed help, and nobody was coming.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at the dust on his son's clothes, and says nothing for a long moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel does not wake alone, Great Chief. What stands in our temple is only its heart. When it was broken, long ago, eight shards were scattered, and they have slept as long as it has.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "All of them?",
+     "choices": [],
+     "emotion": "surprised",
+     "react": "recoil"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "All of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And we do not know where they lie. Any one of them could be in the hands of a lord who already hates us.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ameyal",
+     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "Our neighbours are restless. A foreign army waits on our border. And today any one of them might summon.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. Only this much was foretold, on the mural in the temple: that one day the wheel would wake, and someone would step out of it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The young lord did not light one fire, Great Chief. He lit eight.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca's shoulders fold in. His hands are shaking again, and this time he cannot make them stop.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His voice breaks on the last word. The chamber goes quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And you, stranger. You were there. Have you anything to say for him?",
+     "choices": [
+      {
+       "text": "He was trying to protect his people.",
+       "reply": "Good intentions have burned more cities than cruelty ever has, stranger.",
+       "jump": "defended"
+      },
+      {
+       "text": "(Stay silent.)",
+       "reply": "",
+       "jump": "silent"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "defended",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up at you, surprised.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "silent",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You hold your tongue. Tezca glances at you, then back at the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Look at me, rising sun.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam lets out a tired breath, almost a laugh.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "The day they came, I put the whole city on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "No one asked me either, at your age. I swore I would do better by you.",
+     "choices": []
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_02_father_kneels",
+     "at": "nudge"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm sorry. I'm so sorry.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He rests a hand on his son's head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I know. What is done is done. No one can unturn the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
+     "choices": []
+    },
+    {
+     "kind": "Picture"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "react": "nod"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Balam",
+     "text": "And you, stranger. My son pulled you into this. What are you?",
+     "choices": [
+      {
+       "text": "I don't know. I was just here.",
+       "reply": "An honest answer. Rarer in this chamber than you would think."
+      },
+      {
+       "text": "Your son says I'm the Weaver.",
+       "reply": "My son says a great many things."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The walls also have a missing panel, Priestess. Ask yourself why.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Enough. Whatever the Weaver is, the Weaver stays in the palace until we know.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace_hall_night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, torches flicker along the palace terraces as Tezca leads you through halls of painted stone.",
      "choices": []
     },
     {
@@ -19356,7 +19300,26 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He bustles off. Before long, you are standing in a small, warm room: a woven mat, a jug of cool water, and a window full of stars over the canals.",
+     "text": "He bustles off.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before long, you are standing in a small, warm room: a woven mat, a jug of cool water, and a window full of stars over the canals.",
      "choices": []
     },
     {
@@ -19531,7 +19494,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
+     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, still faintly glowing. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
      "choices": []
     },
     {
@@ -19570,7 +19533,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The council sits. You will stay inside these walls, Prince, both of you, until it is decided what this stranger is.",
+     "text": "The council sits. You will stay inside the palace, Prince, both of you, until it is decided what this stranger is.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -19585,13 +19548,13 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "home",
+     "bg": "palace_day",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, in the guest loft. A pebble clicks against the shutter. Below the window, Reyn crouches on the canal wall.",
+     "text": "Later that morning, in the guest loft. A pebble skips across the floor. Reyn is crouched on the ledge outside the open window.",
      "choices": []
     },
     {
@@ -19647,6 +19610,13 @@
      ]
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace_court",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "In the corridor, Ollin is folding linens. He looks at them. He looks at the window. He sighs.",
@@ -19665,7 +19635,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "dawn",
+     "bg": "chinampas",
      "choices": []
     },
     {
@@ -19677,7 +19647,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Reyn said beasts. Beasts means bites. Bites means you need me.",
+     "text": "Beasts means bites. Bites means you need me.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -19702,6 +19672,22 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Tochin pops up behind him, broom in hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "And me!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "run",
+     "from": "left",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Tlachi is already there, tepoztopilli on his shoulder, Reyn beside him.",
      "choices": []
     },
@@ -19719,13 +19705,76 @@
      "speaker": "tezca_prince",
      "text": "Then you'd better come with us, so I'm safe.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "exit": "stay"
     },
     {
      "kind": "Narrate",
      "speaker": "",
      "text": "Tlachi closes his eyes, just for a moment.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Shouts from the gardens.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "react": "quake"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Deer Servant Woman",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Opossum Girl",
+     "enter": "pass",
+     "from": "right",
+     "react": "flip"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Beasts in the rows! Run!",
+     "choices": [],
+     "emotion": "surprised",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You're bleeding! Go to Renzo's, he'll see to you!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Stay close, young lord.",
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   },
@@ -19734,12 +19783,12 @@
    "owner": "",
    "episode": -1,
    "title": "The Arrowhead in the Reeds",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp.",
+     "text": "Afterwards, Mazātl kneels by a wounded Mossling, one hand on its moss. Reyn eases something from its side: a black arrowhead, heavy and sharp.",
      "choices": []
     },
     {
@@ -19803,7 +19852,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Balam sits at the head of the table, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
+     "text": "The council chamber, open to the sky. Balam sits at the head of the ring of stone seats, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
      "choices": []
     },
     {
@@ -19828,13 +19877,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The doors open. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The hall goes silent.",
+     "text": "Footsteps on the stone. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl, Tochin and the Weaver behind him. The chamber goes silent.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca walks to the table and lays the black arrowhead in front of his father.",
+     "text": "Tezca crosses the floor and lays the black arrowhead at his father's feet.",
      "choices": []
     },
     {
@@ -19984,7 +20033,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "It speaks when it has something to say.",
+     "text": "They speak when they have something to say.",
      "choices": [],
      "emotion": "serious"
     },
@@ -20034,7 +20083,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As they leave, Tlachi lets out a breath he has been holding since the doors.",
+     "text": "As they leave, Tlachi lets out a breath he has been holding since they walked in.",
      "choices": []
     },
     {
@@ -20066,12 +20115,25 @@
    "owner": "",
    "episode": -1,
    "title": "Herbs for the Clinic",
-   "background": "market",
+   "background": "renzo_stall",
    "lines": [
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "enter": "fade",
+     "at": "centerright"
+    },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind Renzo's market stall, the awnings have become a clinic. Every mat is taken by farmers hurt in the canal attack. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient and wraps another's leg with the same calm hands.",
+     "text": "Behind Renzo's market stall, every mat in the clinic is taken by people hurt in the market and the canal gardens. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient. Beside him, Mazātl wraps a farmer's leg.",
      "choices": []
     },
     {
@@ -20081,32 +20143,95 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "My father sent us to help. All of us, the Weaver too.",
+     "speaker": "",
+     "text": "I can walk. The maize won't wait.",
      "choices": [],
      "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It'll have to. That bite's as big as my hand. Hold still.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They came through the rows like a flood. Didn't even stop to eat. They just ran.",
+     "choices": [],
+     "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And there was a horn, out past the trees. Not one of ours.",
+     "choices": [],
+     "emotion": "serious",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl ties off the bandage. The farmer tests his leg, then sets an ear of maize beside Renzo's pot.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "For the next one.",
+     "choices": [],
+     "emotion": "happy",
+     "name": "Farmer"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Farmer",
+     "exit": "fade"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My father told us to help where we're needed. So we all came: Tlachi, Reyn, Tochin and the Weaver too.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft",
+     "exit": "stay"
+    },
+    {
+     "kind": "Say",
      "speaker": "renzo",
-     "text": "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway.",
+     "text": "The Weaver can carry a basket? Good. We're out of feverleaf and marigold. They grow on the herb plots out by the west causeway.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "I know the plots! I know which leaves are which!",
+     "text": "I'll take you! I know which leaves are which!",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -20124,9 +20249,22 @@
     {
      "kind": "Say",
      "speaker": "renzo",
-     "text": "That's twenty-three today. Twenty-three fed, too.",
+     "text": "That's twenty-three patched up so far. Twenty-three fed, too.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "chinampas",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the path to the herb plots, the reeds shake. Mosslings push out and block the way.",
+     "choices": []
     }
    ]
   },
@@ -20135,7 +20273,7 @@
    "owner": "",
    "episode": -1,
    "title": "Among the Herb Plots",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20146,11 +20284,52 @@
    ]
   },
   {
+   "id": "stage_1-5_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Among the Herb Plots",
+   "background": "chinampas",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Mazātl gathers the marigolds that are left and lays them in the Weaver's basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That's the marigold. Now the feverleaf. It likes the shade.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Can I carry it? I won't drop it.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "You'll drop it.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
    "id": "stage_1-6",
    "owner": "",
    "episode": -1,
    "title": "Lanu's Patch",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20231,7 +20410,7 @@
    "owner": "",
    "episode": -1,
    "title": "Lanu's Patch",
-   "background": "dawn",
+   "background": "chinampas",
    "lines": [
     {
      "kind": "Narrate",
@@ -20255,6 +20434,35 @@
      "choices": [],
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "renzo_stall",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Back at the clinic, Renzo counts the stems and sets the water to boil.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Four stems. He only ever gives three.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Sit. Eat. Then there's an owl up by the temple with an empty schoolroom, and he could use some help.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -20263,7 +20471,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Empty Schoolroom",
-   "background": "steps",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
@@ -20274,7 +20482,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning.",
+     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -20327,29 +20535,30 @@
    "id": "stage_1-8",
    "owner": "",
    "episode": -1,
-   "title": "The Schoolyard",
-   "background": "steps",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The schoolyard, noon. The beasts don't want to leave either.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-9",
-   "owner": "",
-   "episode": -1,
    "title": "Cuica's Dance",
-   "background": "steps",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
      "text": "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I saw a light on the water last night. It was too big for a canoe.",
+     "choices": [],
+     "emotion": "sad",
+     "name": "Opossum Girl",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Opossum Girl",
+     "exit": "fade"
     },
     {
      "kind": "Narrate",
@@ -20406,7 +20615,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Broken? The wheel was broken?",
+     "text": "A gift? Itzel said the shards were scattered.",
      "choices": [],
      "emotion": "awe"
     },
@@ -20425,150 +20634,11 @@
    ]
   },
   {
-   "id": "stage_1-10",
-   "owner": "",
-   "episode": -1,
-   "title": "The Dawn Flour Porters",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He presses warm tamales into everyone's hands.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "The stallholders say it's the masked one. The weasel. They always say it's the masked one.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-11",
-   "owner": "",
-   "episode": -1,
-   "title": "The Road In",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The road in, dawn. Flour on the stones.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_1-12",
-   "owner": "",
-   "episode": -1,
-   "title": "Breno's Mask",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "Before you say anything: no.",
-     "choices": [],
-     "enter": "fade",
-     "at": "left"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "You're the one with the mask.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "I was born with the mask. Nobody ever believes that.",
-     "choices": [],
-     "emotion": "embarrassed"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He points the apple at the trail.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "Those prints have four toes. I have five. Your thief has fur, fangs and no manners.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Something snarls in the ditch.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "breno",
-     "text": "See? For once, it wasn't me.",
-     "choices": [],
-     "emotion": "happy"
-    }
-   ]
-  },
-  {
-   "id": "stage_1-12_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Breno's Mask",
-   "background": "market",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "renzo",
-     "text": "Well. He earned that one.",
-     "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
-    }
-   ]
-  },
-  {
-   "id": "stage_1-13",
+   "id": "stage_1-9",
    "owner": "",
    "episode": -1,
    "title": "Ore for the Forge",
-   "background": "market",
+   "background": "garrick_forge",
    "lines": [
     {
      "kind": "Narrate",
@@ -20617,22 +20687,78 @@
    ]
   },
   {
-   "id": "stage_1-14",
+   "id": "stage_1-9_after",
    "owner": "",
    "episode": -1,
-   "title": "The Rough Quarter",
-   "background": "market_eve",
+   "title": "Breno's Mask",
+   "background": "market_rooftops",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The rough quarter, afternoon. Narrow lanes, too many shadows.",
+     "text": "On a wall above the rough quarter, a weasel with a dark mask across his eyes is eating a guava.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Before you say anything: no.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're the one with the mask.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I was born with the mask. Nobody ever believes that.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He points the guava down the lane.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Quarry gate's that way. Go right at the well. The beasts like the left.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "And if you see boot prints with nails in them, walk the other way.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "breno",
+     "exit": "fade"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's gone before anyone can thank him. So is Tlachi's lunch.",
      "choices": []
     }
    ]
   },
   {
-   "id": "stage_1-15",
+   "id": "stage_1-10",
    "owner": "",
    "episode": -1,
    "title": "Mapach's Orders",
@@ -20641,7 +20767,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters.",
+     "text": "At the quarry gate, a raccoon with a courier's satchel is waiting with the ore porters.",
      "choices": []
     },
     {
@@ -20680,11 +20806,48 @@
      "speaker": "jasper",
      "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The quarry gate shudders. Something huge hits it from the other side.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "react": "quake"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Stand back, Weaver! This one's mine!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "run",
+     "from": "right",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "react": "quake"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The gate bursts. A boar the size of a house stands in the dust, foreign iron buried in its side.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "...All right. This one's ours.",
+     "choices": [],
+     "emotion": "surprised"
     }
    ]
   },
   {
-   "id": "stage_1-15_after",
+   "id": "stage_1-10_after",
    "owner": "",
    "episode": -1,
    "title": "Mapach's Orders",
@@ -20693,22 +20856,61 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The porters head back to the forge. Garrick hums the whole way.",
+     "text": "The boar sinks to its knees, breathing hard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "There, in its side. Hold him steady.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Easy. Easy. It's nearly out.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The iron comes free. The boar looks at Tochin for a long moment, then walks off toward the trees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Three summers in the Pit, and that's the best fight I've ever had. I'm coming with you, Weaver.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The porters carry the ore back to the forge. You can hear Garrick humming from the end of the street.",
      "choices": []
     }
    ]
   },
   {
-   "id": "stage_1-16",
+   "id": "stage_1-11",
    "owner": "",
    "episode": -1,
    "title": "The Runner",
-   "background": "palace",
+   "background": "palace_hall_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Evening. The council is sitting late, and Tezca and the Weaver are outside the doors, reporting the day to Ollin, who is mostly relieved they're home.",
+     "text": "Evening. The council is sitting late, and Tezca and the Weaver are waiting beyond the pillars, reporting the day to Ollin, who is mostly relieved they're home.",
      "choices": []
     },
     {
@@ -20736,7 +20938,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He bursts through the council doors. Tezca and the Weaver follow him in.",
+     "text": "He bursts in between the pillars. Tezca and the Weaver follow him.",
      "choices": []
     },
     {
@@ -20777,7 +20979,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks down the table at his son. Something passes over his face: the chief and the father arguing, and the chief winning.",
+     "text": "He looks across the ring of seats at his son. Something passes over his face: the chief and the father arguing, and the chief winning.",
      "choices": []
     },
     {
@@ -23078,7 +23280,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Balam stands as they come in, and so does everyone else. Ollin is at the door, trying very hard not to cry, and failing.",
+     "text": "The council chamber. Balam stands as they come in, and so does everyone else. Ollin is by the pillars, trying very hard not to cry, and failing.",
      "choices": []
     },
     {
@@ -23120,7 +23322,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the table, then at his son.",
+     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the floor, then at his son.",
      "choices": []
     },
     {
@@ -23164,7 +23366,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Weaver sets the carved stone on the table. It glows. Itzel goes very still.",
+     "text": "The Weaver sets the carved stone on the floor, in the middle of the ring. It glows. Itzel goes very still.",
      "choices": []
     },
     {
@@ -23308,7 +23510,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later. The hall has emptied. Balam stays at the table with Tezca and the Weaver.",
+     "text": "Later. The chamber has emptied. Balam stays in his seat, with only Tezca and the Weaver before him.",
      "choices": []
     },
     {
@@ -25728,7 +25930,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other.",
+     "text": "The council chamber. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other.",
      "choices": []
     },
     {
@@ -25766,7 +25968,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And this is Maxixcatl's heir. In our council hall.",
+     "text": "And this is Maxixcatl's heir. In our council chamber.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry",
@@ -27478,7 +27680,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, in the council hall, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
+     "text": "Later, in the council chamber, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
      "choices": []
     },
     {
@@ -27622,7 +27824,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning, the council hall. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
+     "text": "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
      "choices": []
     },
     {
@@ -30323,7 +30525,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca doesn't stop to change. He walks into the council hall, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
+     "text": "Tezca doesn't stop to change. He walks into the council chamber, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
      "choices": []
     },
     {
@@ -30415,7 +30617,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The hall goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
+     "text": "The chamber goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
      "choices": []
     },
     {
@@ -30473,7 +30675,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As the council breaks up, Kanek leans in the doorway.",
+     "text": "As the council breaks up, Kanek leans against a pillar.",
      "choices": []
     },
     {
@@ -30488,7 +30690,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, the council leaves. Only father and son are left in the hall.",
+     "text": "Later, the council leaves. Only father and son are left in the chamber.",
      "choices": []
     },
     {
@@ -30671,7 +30873,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor.",
+     "text": "The council chamber, a few days after the homecoming. Five shards on Itzel's cushion. Tzayul's mural copy of the mountains in the clouds lies open on the floor.",
      "choices": []
     },
     {
@@ -30798,7 +31000,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kanek leans in the doorway, as if he's always been there.",
+     "text": "Kanek leans against a pillar, as if he's always been there.",
      "choices": []
     },
     {
@@ -33270,7 +33472,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Tezca holds up the two new shards, and their light moves on the ceiling. Itzel reaches for them; Balam lifts a hand.",
+     "text": "The council chamber. Tezca holds up the two new shards, and their light moves over the pillars. Itzel reaches for them; Balam lifts a hand.",
      "choices": []
     },
     {
@@ -33306,7 +33508,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then Balam looks past them both, at the tiger standing at the back of the hall in a dark coat.",
+     "text": "Then Balam looks past them both, at the tiger standing at the back of the chamber in a dark coat.",
      "choices": []
     },
     {
@@ -33327,7 +33529,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam walks down the hall until he is face to face with Mateo.",
+     "text": "Balam walks down the chamber until he is face to face with Mateo.",
      "choices": []
     },
     {
@@ -33565,7 +33767,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
+     "text": "The council chamber, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
      "choices": []
     },
     {
@@ -33646,7 +33848,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at Kanek, who has not moved from the doorway.",
+     "text": "Balam looks at Kanek, who has not moved from his pillar.",
      "choices": []
     },
     {
@@ -34756,7 +34958,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. There is no time for the table: Balam has drawn the lake on the floor in maize flour from Renzo's stall. The island city in the middle, three causeways like spokes, the aqueduct running in from the springs on the western hill. Everyone is there: the council, the crew, Ari, Xico, Tzayul with his tablets, Ollin with his worried face.",
+     "text": "The council chamber. There is no time for ceremony: Balam has drawn the lake on the floor in maize flour from Renzo's stall. The island city in the middle, three causeways like spokes, the aqueduct running in from the springs on the western hill. Everyone is there: the council, the crew, Ari, Xico, Tzayul with his tablets, Ollin with his worried face.",
      "choices": []
     },
     {
@@ -36579,7 +36781,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That evening, behind the council hall, Balam catches Itzel by the arm.",
+     "text": "That evening, behind the council chamber, Balam catches Itzel by the arm.",
      "choices": []
     },
     {
@@ -37682,7 +37884,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The ships came after. You carried the stones out to him, and he took them.",
+     "text": "The ships only sat and waited, until you did. Then you carried the stones out to him, and he took them.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
@@ -37801,7 +38003,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the wheel his son woke. The prince turned the wheel that brought the ships. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
+     "text": "People of Tonatitlan. Your Great Chief is dead. He died at the wheel his son woke. The prince turned the wheel, and the enemy came ashore. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -37939,7 +38141,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the empty council hall, Itzel lays the half wheel, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
+     "text": "In the empty council chamber, Itzel lays the half wheel, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
      "choices": []
     },
     {
@@ -39897,7 +40099,9 @@
    "maxRarity": 4,
    "floors": [
     {
-     "level": 8,
+     "level": 6,
+     "power": 2.63,
+     "attack": 2.006,
      "waves": [
       {
        "enemies": [
@@ -39929,6 +40133,8 @@
     },
     {
      "level": 10,
+     "power": 2.75,
+     "attack": 2.309,
      "waves": [
       {
        "enemies": [
@@ -39959,7 +40165,9 @@
      ]
     },
     {
-     "level": 11,
+     "level": 13,
+     "power": 2.42,
+     "attack": 2.069,
      "waves": [
       {
        "enemies": [
@@ -39990,7 +40198,9 @@
      ]
     },
     {
-     "level": 13,
+     "level": 17,
+     "power": 1.34,
+     "attack": 1.914,
      "waves": [
       {
        "enemies": [
@@ -40022,7 +40232,9 @@
      ]
     },
     {
-     "level": 15,
+     "level": 20,
+     "power": 1.46,
+     "attack": 0.803,
      "waves": [
       {
        "enemies": [
@@ -40053,7 +40265,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40066,7 +40278,9 @@
      ]
     },
     {
-     "level": 18,
+     "level": 24,
+     "power": 1.29,
+     "attack": 2.069,
      "waves": [
       {
        "enemies": [
@@ -40108,7 +40322,9 @@
      ]
     },
     {
-     "level": 20,
+     "level": 28,
+     "power": 0.88,
+     "attack": 1.599,
      "waves": [
       {
        "enemies": [
@@ -40150,7 +40366,9 @@
      ]
     },
     {
-     "level": 21,
+     "level": 31,
+     "power": 1.0,
+     "attack": 1.77,
      "waves": [
       {
        "enemies": [
@@ -40192,7 +40410,9 @@
      ]
     },
     {
-     "level": 23,
+     "level": 35,
+     "power": 0.71,
+     "attack": 1.169,
      "waves": [
       {
        "enemies": [
@@ -40236,7 +40456,9 @@
      ]
     },
     {
-     "level": 26,
+     "level": 38,
+     "power": 0.82,
+     "attack": 0.737,
      "waves": [
       {
        "enemies": [
@@ -40275,7 +40497,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40283,16 +40505,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 1
+       "amount": 3
       },
       {
-       "kind": "Totem4",
-       "amount": 2
+       "kind": "SummonTicket",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 28,
+     "level": 42,
+     "power": 0.57,
+     "attack": 1.116,
      "waves": [
       {
        "enemies": [
@@ -40336,7 +40560,9 @@
      ]
     },
     {
-     "level": 31,
+     "level": 46,
+     "power": 0.52,
+     "attack": 1.367,
      "waves": [
       {
        "enemies": [
@@ -40380,7 +40606,9 @@
      ]
     },
     {
-     "level": 32,
+     "level": 49,
+     "power": 0.4,
+     "attack": 1.315,
      "waves": [
       {
        "enemies": [
@@ -40424,7 +40652,9 @@
      ]
     },
     {
-     "level": 35,
+     "level": 53,
+     "power": 0.53,
+     "attack": 1.264,
      "waves": [
       {
        "enemies": [
@@ -40468,7 +40698,9 @@
      ]
     },
     {
-     "level": 37,
+     "level": 56,
+     "power": 0.68,
+     "attack": 0.715,
      "waves": [
       {
        "enemies": [
@@ -40507,7 +40739,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "Totem3",
@@ -40515,16 +40747,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 1
+       "amount": 3
       },
       {
-       "kind": "Totem4",
-       "amount": 2
+       "kind": "SummonTicket",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 40,
+     "level": 60,
+     "power": 0.48,
+     "attack": 0.962,
      "waves": [
       {
        "enemies": [
@@ -40568,7 +40802,9 @@
      ]
     },
     {
-     "level": 43,
+     "level": 64,
+     "power": 0.48,
+     "attack": 0.842,
      "waves": [
       {
        "enemies": [
@@ -40612,7 +40848,9 @@
      ]
     },
     {
-     "level": 44,
+     "level": 68,
+     "power": 0.32,
+     "attack": 1.04,
      "waves": [
       {
        "enemies": [
@@ -40656,7 +40894,9 @@
      ]
     },
     {
-     "level": 47,
+     "level": 73,
+     "power": 0.44,
+     "attack": 0.903,
      "waves": [
       {
        "enemies": [
@@ -40700,7 +40940,9 @@
      ]
     },
     {
-     "level": 50,
+     "level": 78,
+     "power": 0.44,
+     "attack": 0.709,
      "waves": [
       {
        "enemies": [
@@ -40739,7 +40981,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 120
       },
       {
        "kind": "Totem3",
@@ -40747,16 +40989,18 @@
       },
       {
        "kind": "Totem4",
-       "amount": 2
+       "amount": 4
       },
       {
-       "kind": "Totem4",
+       "kind": "SummonTicket",
        "amount": 2
       }
      ]
     },
     {
-     "level": 54,
+     "level": 82,
+     "power": 0.39,
+     "attack": 0.992,
      "waves": [
       {
        "enemies": [
@@ -40800,7 +41044,9 @@
      ]
     },
     {
-     "level": 60,
+     "level": 86,
+     "power": 0.44,
+     "attack": 1.048,
      "waves": [
       {
        "enemies": [
@@ -40844,7 +41090,9 @@
      ]
     },
     {
-     "level": 63,
+     "level": 91,
+     "power": 0.48,
+     "attack": 0.869,
      "waves": [
       {
        "enemies": [
@@ -40888,7 +41136,9 @@
      ]
     },
     {
-     "level": 67,
+     "level": 96,
+     "power": 0.52,
+     "attack": 0.939,
      "waves": [
       {
        "enemies": [
@@ -40932,7 +41182,9 @@
      ]
     },
     {
-     "level": 61,
+     "level": 100,
+     "power": 0.5,
+     "attack": 0.635,
      "waves": [
       {
        "enemies": [
@@ -40967,19 +41219,15 @@
       },
       {
        "kind": "ElderTome",
-       "amount": 6
+       "amount": 10
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 140
       },
       {
        "kind": "SummonTicket",
        "amount": 3
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 4
       },
       {
        "kind": "Totem3",
@@ -40987,11 +41235,7 @@
       },
       {
        "kind": "Totem4",
-       "amount": 2
-      },
-      {
-       "kind": "Totem4",
-       "amount": 2
+       "amount": 4
       }
      ]
     }
@@ -41014,6 +41258,8 @@
    "floors": [
     {
      "level": 10,
+     "power": 2.38,
+     "attack": 3.132,
      "waves": [
       {
        "enemies": [
@@ -41041,7 +41287,9 @@
      "element": "ember"
     },
     {
-     "level": 11,
+     "level": 13,
+     "power": 2.59,
+     "attack": 4.248,
      "waves": [
       {
        "enemies": [
@@ -41069,7 +41317,9 @@
      "element": "verdant"
     },
     {
-     "level": 13,
+     "level": 17,
+     "power": 2.51,
+     "attack": 2.658,
      "waves": [
       {
        "enemies": [
@@ -41097,7 +41347,9 @@
      "element": "tide"
     },
     {
-     "level": 12,
+     "level": 20,
+     "power": 2.63,
+     "attack": 3.156,
      "waves": [
       {
        "enemies": [
@@ -41126,7 +41378,9 @@
      "element": "solar"
     },
     {
-     "level": 16,
+     "level": 23,
+     "power": 1.51,
+     "attack": 1.305,
      "waves": [
       {
        "enemies": [
@@ -41157,7 +41411,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
@@ -41167,7 +41421,9 @@
      "element": "arcane"
     },
     {
-     "level": 17,
+     "level": 27,
+     "power": 1.0,
+     "attack": 3.181,
      "waves": [
       {
        "enemies": [
@@ -41202,7 +41458,9 @@
      "element": "verdant"
     },
     {
-     "level": 20,
+     "level": 30,
+     "power": 1.0,
+     "attack": 2.327,
      "waves": [
       {
        "enemies": [
@@ -41237,7 +41495,9 @@
      "element": "tide"
     },
     {
-     "level": 18,
+     "level": 33,
+     "power": 1.09,
+     "attack": 2.22,
      "waves": [
       {
        "enemies": [
@@ -41272,7 +41532,9 @@
      "element": "solar"
     },
     {
-     "level": 23,
+     "level": 37,
+     "power": 0.69,
+     "attack": 1.357,
      "waves": [
       {
        "enemies": [
@@ -41309,7 +41571,9 @@
      "element": "arcane"
     },
     {
-     "level": 25,
+     "level": 40,
+     "power": 0.55,
+     "attack": 1.99,
      "waves": [
       {
        "enemies": [
@@ -41348,17 +41612,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
        "amount": 1
       }
      ],
      "element": "ember"
     },
     {
-     "level": 27,
+     "level": 43,
+     "power": 1.0,
+     "attack": 1.49,
      "waves": [
       {
        "enemies": [
@@ -41395,7 +41665,9 @@
      "element": "tide"
     },
     {
-     "level": 25,
+     "level": 47,
+     "power": 0.49,
+     "attack": 2.327,
      "waves": [
       {
        "enemies": [
@@ -41432,7 +41704,9 @@
      "element": "solar"
     },
     {
-     "level": 30,
+     "level": 50,
+     "power": 0.64,
+     "attack": 1.899,
      "waves": [
       {
        "enemies": [
@@ -41469,7 +41743,9 @@
      "element": "arcane"
     },
     {
-     "level": 33,
+     "level": 53,
+     "power": 0.36,
+     "attack": 2.169,
      "waves": [
       {
        "enemies": [
@@ -41506,7 +41782,9 @@
      "element": "ember"
     },
     {
-     "level": 34,
+     "level": 57,
+     "power": 0.61,
+     "attack": 1.0,
      "waves": [
       {
        "enemies": [
@@ -41545,17 +41823,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 80
       },
       {
        "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
        "amount": 1
       }
      ],
      "element": "verdant"
     },
     {
-     "level": 31,
+     "level": 60,
+     "power": 0.46,
+     "attack": 1.142,
      "waves": [
       {
        "enemies": [
@@ -41592,7 +41876,9 @@
      "element": "solar"
     },
     {
-     "level": 38,
+     "level": 64,
+     "power": 0.71,
+     "attack": 1.197,
      "waves": [
       {
        "enemies": [
@@ -41629,7 +41915,9 @@
      "element": "arcane"
     },
     {
-     "level": 41,
+     "level": 68,
+     "power": 0.27,
+     "attack": 1.16,
      "waves": [
       {
        "enemies": [
@@ -41666,7 +41954,9 @@
      "element": "ember"
     },
     {
-     "level": 42,
+     "level": 73,
+     "power": 0.42,
+     "attack": 2.006,
      "waves": [
       {
        "enemies": [
@@ -41702,7 +41992,9 @@
      "element": "verdant"
     },
     {
-     "level": 63,
+     "level": 78,
+     "power": 0.58,
+     "attack": 1.04,
      "waves": [
       {
        "enemies": [
@@ -41741,17 +42033,23 @@
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 120
       },
       {
        "kind": "FangCrystal",
        "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 2
       }
      ],
      "element": "tide"
     },
     {
-     "level": 65,
+     "level": 82,
+     "power": 0.7,
+     "attack": 1.502,
      "waves": [
       {
        "enemies": [
@@ -41785,7 +42083,9 @@
      "element": "arcane"
     },
     {
-     "level": 73,
+     "level": 86,
+     "power": 0.36,
+     "attack": 2.42,
      "waves": [
       {
        "enemies": [
@@ -41819,7 +42119,9 @@
      "element": "ember"
     },
     {
-     "level": 72,
+     "level": 91,
+     "power": 0.61,
+     "attack": 1.742,
      "waves": [
       {
        "enemies": [
@@ -41854,7 +42156,9 @@
      "element": "verdant"
     },
     {
-     "level": 60,
+     "level": 96,
+     "power": 0.44,
+     "attack": 1.16,
      "waves": [
       {
        "enemies": [
@@ -41891,7 +42195,9 @@
      "element": "tide"
     },
     {
-     "level": 74,
+     "level": 100,
+     "power": 0.7,
+     "attack": 1.169,
      "waves": [
       {
        "enemies": [
@@ -41917,19 +42223,15 @@
       },
       {
        "kind": "ElderTome",
-       "amount": 6
+       "amount": 10
       },
       {
        "kind": "Gems",
-       "amount": 60
+       "amount": 140
       },
       {
        "kind": "SummonTicket",
        "amount": 3
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 4
       },
       {
        "kind": "FangCrystal",
@@ -42020,7 +42322,7 @@
   },
   {
    "id": "sig_elden",
-   "name": "Codex of Marrowroot",
+   "name": "Marrowroot Glyph Slab",
    "rarity": 5,
    "type": "Tome",
    "atk": 60,
@@ -42038,7 +42340,7 @@
    "cls": "Healer",
    "any": false,
    "bestFor": "Best for Elden: stronger healing and a sturdier frame keep the whole team standing.",
-   "desc": "Elden's signature catalyst · codex.",
+   "desc": "Elden's green stone tablet. Living roots grip its edges, and its glyphs light up when he heals.",
    "pool": true,
    "icon": "wpn_sig_elden"
   },
@@ -42426,7 +42728,7 @@
    "cls": "Tank",
    "any": false,
    "bestFor": "Best for Tlachi: HP and damage reduction for a steady Tide guard.",
-   "desc": "Tlachi's wooden practice tepoztopilli: a broad blade on a long shaft, edged with blunt wood instead of obsidian. It still hurts.",
+   "desc": "The tepoztopilli Tlachi trains with: a broad wooden blade on a long shaft, edged with real obsidian. It hurts.",
    "pool": true,
    "icon": "wpn_sig_hector"
   },
@@ -42474,7 +42776,7 @@
    "cls": "Vanguard",
    "any": false,
    "bestFor": "Best for Xook: crit and speed for a raider who counters every bite.",
-   "desc": "Xook's signature tooth-blade: hardwood edged with shark teeth.",
+   "desc": "Xook's signature tooth-blade: foreign steel off a trade canoe, with an edge cut like a shark's teeth.",
    "pool": true,
    "icon": "wpn_sig_finn"
   },
@@ -42828,7 +43130,7 @@
   },
   {
    "id": "g_oakheart",
-   "name": "Oakheart Aegis",
+   "name": "Ceiba-Heart Shield",
    "rarity": 4,
    "type": "Shield",
    "atk": 42,
@@ -42852,7 +43154,7 @@
   },
   {
    "id": "g_hidebuckler",
-   "name": "Hide Buckler",
+   "name": "Hide Shield",
    "rarity": 3,
    "type": "Shield",
    "atk": 28,
@@ -42872,7 +43174,7 @@
   },
   {
    "id": "g_runehammer",
-   "name": "Runebound Maul",
+   "name": "Glyphbound Maul",
    "rarity": 4,
    "type": "Hammer",
    "atk": 42,
@@ -42896,7 +43198,7 @@
   },
   {
    "id": "g_ironfang",
-   "name": "Ironfang Greatblade",
+   "name": "Obsidian-Fang Greatblade",
    "rarity": 3,
    "type": "Greatsword",
    "atk": 28,
@@ -43092,7 +43394,7 @@
   },
   {
    "id": "g_wolfsteel",
-   "name": "Wolfsteel Saber",
+   "name": "Wolf-Tooth Blade",
    "rarity": 4,
    "type": "Blade",
    "atk": 42,
@@ -43116,7 +43418,7 @@
   },
   {
    "id": "g_ashspear",
-   "name": "Ash Rapier",
+   "name": "Ashwood Tooth-Blade",
    "rarity": 3,
    "type": "Blade",
    "atk": 28,
@@ -43136,7 +43438,7 @@
   },
   {
    "id": "g_trickster",
-   "name": "Trickster's Deck",
+   "name": "Trickster's Patolli Beans",
    "rarity": 4,
    "type": "Cards",
    "atk": 42,
@@ -43164,7 +43466,7 @@
   },
   {
    "id": "g_hatchet",
-   "name": "Tinker's Hatchet",
+   "name": "Copper Hatchet",
    "rarity": 3,
    "type": "Axe",
    "atk": 28,
@@ -43364,35 +43666,45 @@
   ],
   "floors": [
    {
-    "level": 14,
+    "level": 12,
+    "power": 1.41,
+    "attack": 1.444,
     "tierMin": 1,
     "tierMax": 3,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 18,
+    "level": 22,
+    "power": 1.2,
+    "attack": 1.411,
     "tierMin": 1,
     "tierMax": 4,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 22,
+    "level": 31,
+    "power": 1.08,
+    "attack": 1.073,
     "tierMin": 2,
     "tierMax": 5,
     "waves": 2,
     "enemies": 3
    },
    {
-    "level": 27,
+    "level": 41,
+    "power": 0.76,
+    "attack": 0.835,
     "tierMin": 3,
     "tierMax": 5,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 32,
+    "level": 50,
+    "power": 1.0,
+    "attack": 0.81,
     "tierMin": 3,
     "tierMax": 6,
     "waves": 2,
@@ -43400,28 +43712,36 @@
     "boss": "boss_elden"
    },
    {
-    "level": 37,
+    "level": 60,
+    "power": 0.63,
+    "attack": 0.703,
     "tierMin": 4,
     "tierMax": 7,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 42,
+    "level": 70,
+    "power": 0.46,
+    "attack": 1.024,
     "tierMin": 5,
     "tierMax": 7,
     "waves": 3,
     "enemies": 3
    },
    {
-    "level": 47,
+    "level": 80,
+    "power": 0.32,
+    "attack": 0.72,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
     "enemies": 4
    },
    {
-    "level": 51,
+    "level": 90,
+    "power": 0.4,
+    "attack": 0.616,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -43429,7 +43749,9 @@
     "boss": "boss_durgan"
    },
    {
-    "level": 57,
+    "level": 100,
+    "power": 0.34,
+    "attack": 0.507,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,

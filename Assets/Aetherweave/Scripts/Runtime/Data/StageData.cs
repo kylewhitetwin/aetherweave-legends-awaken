@@ -34,6 +34,10 @@ namespace Aetherweave
         public string requiredHero = "";
         [Tooltip("Trial fighters on offer here (hero ids): the player may borrow one of them for this fight.")]
         public List<string> loans = new List<string>();
+        [Tooltip("Heroes who join as this stage's first-clear reward (hero ids; MissionHeroes). One the player already owns gives his Totems instead.")]
+        public List<string> joins = new List<string>();
+        [Tooltip("What each of them says as he joins, in the same order (about the mission just won). Empty = his own quote.")]
+        public List<string> joinLines = new List<string>();
         [Tooltip("Back-to-back fights with separate teams (Chapter XI): heroes who fought the last clear of this stage (a stage id) can't fight here. Empty = no rule.")]
         public string excludeTeamOf = "";
         public Sprite background;

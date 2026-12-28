@@ -1,0 +1,118 @@
+{
+ "AccountScreen.cs": [
+  2,
+  0
+ ],
+ "ArtViewer.cs": [
+  14,
+  0
+ ],
+ "Battle3DPanels.cs": [
+  3,
+  0
+ ],
+ "Battle3DScreen.cs": [
+  6,
+  0
+ ],
+ "BattleScreen.cs": [
+  3,
+  0
+ ],
+ "BattleStageHud.cs": [
+  0,
+  1
+ ],
+ "BattleStageScreen.cs": [
+  8,
+  0
+ ],
+ "CampaignScreen.cs": [
+  1,
+  0
+ ],
+ "FeatherCatchScreen.cs": [
+  2,
+  0
+ ],
+ "GameRoot.cs": [
+  2,
+  0
+ ],
+ "GameRootRail.cs": [
+  0,
+  1
+ ],
+ "HeroScreens.cs": [
+  8,
+  0
+ ],
+ "HomeScreen.cs": [
+  2,
+  0
+ ],
+ "Lodge2DScreen.cs": [
+  3,
+  0
+ ],
+ "LodgeCityActivities.cs": [
+  6,
+  0
+ ],
+ "LodgeCityBallCourt.cs": [
+  4,
+  0
+ ],
+ "LodgeCityCitizens.cs": [
+  1,
+  0
+ ],
+ "LodgeCityCityMap.cs": [
+  4,
+  2
+ ],
+ "LodgeCityInvites.cs": [
+  3,
+  0
+ ],
+ "LodgeCityPhoto.cs": [
+  4,
+  0
+ ],
+ "LodgeCityScreen.cs": [
+  8,
+  0
+ ],
+ "ScalesScreen.cs": [
+  2,
+  0
+ ],
+ "ShopBeyond.cs": [
+  1,
+  0
+ ],
+ "SpriteTestScreen.cs": [
+  2,
+  0
+ ],
+ "StaminaUI.cs": [
+  5,
+  0
+ ],
+ "TacticsScreen.cs": [
+  10,
+  0
+ ],
+ "TutorialCoach.cs": [
+  3,
+  0
+ ],
+ "UltimateShow.cs": [
+  1,
+  0
+ ],
+ "Widgets.cs": [
+  0,
+  2
+ ]
+}

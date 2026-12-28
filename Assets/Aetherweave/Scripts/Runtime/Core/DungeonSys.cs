@@ -54,6 +54,7 @@ namespace Aetherweave
             var st = ScriptableObject.CreateInstance<StageData>();
             st.id = d.id + "-" + (f + 1); st.displayName = d.displayName + " · Floor " + (f + 1);
             st.level = fl.level; st.chapter = 9; st.isBoss = fl.boss != null; st.background = d.background;
+            st.enemyPower = fl.power > 0 ? fl.power : 1f; st.enemyAttack = fl.attack > 0 ? fl.attack : 1f;
             var pool = new List<EnemyData>();
             foreach (var e in d.pool) if (e != null && !e.isBoss && e.tier >= fl.tierMin && e.tier <= fl.tierMax) pool.Add(e);
             if (pool.Count == 0) foreach (var e in d.pool) if (e != null && !e.isBoss) pool.Add(e);
@@ -210,7 +211,7 @@ namespace Aetherweave
             var d = Dungeon;
             if (cleared <= 0) return 0;
             if (cleared >= d.floors.Count) return 5;
-            if (cleared <= 5) return 3;
+            if (cleared <= 2) return 3;   // owner, 27 Dec: better relics from 3 floors (was 6), as floors now climb to level 100
             float c5 = cleared < d.chance5.Length ? d.chance5[cleared] : 0f;
             float c4 = cleared < d.chance4.Length ? d.chance4[cleared] : 0f;
             double r = rng.NextDouble();

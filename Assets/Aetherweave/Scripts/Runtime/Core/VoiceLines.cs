@@ -11,7 +11,7 @@ namespace Aetherweave
     /// its recording when it is his first or second tap line; greetings and his other tap lines show as text with the blips.
     /// Clips load the first time they play.
     /// Owner, 26 Dec: the December pack was removed (the cast changed too much). The system stays as it is: drop a new pack
-    /// into Resources/Voice/Lines and it plays again. Until then every line is text only (and silent: Voice.SpeechSounds).
+    /// into Resources/Voice/Lines, turn Recordings on, and it plays again. Until then every line is text only (and silent: Voice.SpeechSounds).
     /// </summary>
     public static partial class VoiceLines
     {
@@ -24,11 +24,15 @@ namespace Aetherweave
         public static string Path(string heroId, string kind) { return "Voice/Lines/" + heroId + "/" + heroId + "_" + kind; }
 
         /// <summary>Townsfolk voices (Citizens.Voice) have no recordings and keep the babble voice.</summary>
+        /// <summary>Whether recordings play at all. Off (Kyle, 27 Dec): the December pack is retired, but its files may still sit in
+        /// a project's Resources/Voice/Lines. Turn it on once those files are gone and a new pack is in.</summary>
+        public static bool Recordings = false;
+
         public static bool IsCitizen(CharacterData c) { return c != null && c.id != null && c.id.StartsWith("citizen_"); }
 
         public static AudioClip Clip(CharacterData c, string kind)
         {
-            if (c == null || string.IsNullOrEmpty(c.id) || string.IsNullOrEmpty(kind) || IsCitizen(c)) return null;
+            if (!Recordings || c == null || string.IsNullOrEmpty(c.id) || string.IsNullOrEmpty(kind) || IsCitizen(c)) return null;
             string key = c.id + "_" + kind;
             AudioClip clip;
             if (!clips.TryGetValue(key, out clip))

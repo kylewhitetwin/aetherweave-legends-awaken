@@ -10,7 +10,7 @@ namespace Aetherweave
         public static void Show()
         {
             MailSys.DeliverPending();
-            var m = GameRoot.I.Modal(1300);
+            var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Mail");
             var all = MailSys.All;
             if (all.Count == 0)
@@ -20,7 +20,7 @@ namespace Aetherweave
             else
             {
                 var holder = UI.Node("List", m);
-                UI.Size(holder, -1, Mathf.Min(600, all.Count * 114 + 12));
+                UI.Size(holder, -1, Mathf.Min(690, all.Count * 128 + 12));
                 var content = UI.Scroll(holder, 10, 6);
                 foreach (var mail in all) Row(content, mail);
             }
@@ -56,7 +56,7 @@ namespace Aetherweave
         {
             bool waiting = mail.HasRewards && !mail.claimed;
             var b = UI.Button(parent, null, () => { GameRoot.I.CloseModal(); Open(mail); }, BtnStyle.Dark);
-            UI.Size(b, -1, 104);
+            UI.Size(b, -1, 118);
             if (!mail.read || waiting)
             {
                 var dot = UI.Image(b.transform, UI.Red, UI.Circle, "New");
@@ -71,7 +71,7 @@ namespace Aetherweave
                 UI.Place(seal.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(44, 0), new Vector2(76, 76));
                 left = 130;
             }
-            var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=20><color=#cbb99e>From " + mail.from + "  ·  " + mail.date + "</color></size>", 28, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
+            var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=24><color=#cbb99e>From " + mail.from + "  ·  " + mail.date + "</color></size>", 31, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(t.rectTransform, left, 6, 380, 6);
             string right;
             if (!mail.HasRewards) right = "<color=#cbb99e>Message</color>";
@@ -82,18 +82,28 @@ namespace Aetherweave
                 foreach (var r in mail.rewards) parts.Add(MailSys.RewardText(r));
                 right = "<color=#e3b341>" + string.Join("\n", parts.ToArray()) + "</color>";
             }
-            var rt = UI.Text(b.transform, right, 22, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            var rt = UI.Text(b.transform, right, 25, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(rt.rectTransform, 0, 6, 24, 6);
-            UI.Place(rt.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 0), new Vector2(340, 96));
+            UI.Place(rt.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 0), new Vector2(350, 108));
         }
 
         public static void Open(MailSave mail)
         {
             if (!mail.read) { mail.read = true; Game.Commit(); }
-            var m = GameRoot.I.Modal(1100);
+            var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, mail.title);
             GameRoot.ModalText(m, "From " + mail.from + "  ·  " + mail.date, 22, UI.Mute);
-            var body = UI.Text(m, mail.body, 26, UI.Ink, TextAnchor.UpperLeft);
+            // a long letter scrolls at full size, so its buttons stay on the screen (Kyle, 27 Dec)
+            Transform page = m;
+            int tall = 0;
+            foreach (var para in (mail.body ?? "").Split('\n')) tall += 1 + para.Length / 88;
+            if (tall > 13)
+            {
+                var holder = UI.Node("Letter", m); UI.Size(holder, -1, mail.HasRewards ? 440 : 600);
+                var scroll = UI.Scroll(holder, 0, 4); UI.AddScrollBar(scroll);
+                page = scroll;
+            }
+            var body = UI.Text(page, mail.body, 28, UI.Ink, TextAnchor.UpperLeft);
             body.lineSpacing = 1.1f;
             if (mail.HasRewards)
             {

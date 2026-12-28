@@ -252,11 +252,11 @@ namespace Aetherweave.EditorTools
             return l;
         }
 
-        static readonly string[] EnterStyles = { "", "walk", "run", "leap", "stride", "fade", "drop", "rise" };
+        static readonly string[] EnterStyles = { "", "walk", "run", "leap", "stride", "fade", "drop", "rise", "pass" };
         static readonly string[] ExitStyles = { "", "walk", "run", "flee", "leap", "stride", "fade", "sink", "stay" };
         static readonly string[] Sides = { "", "left", "right" };
         static readonly string[] Places = { "", "left", "centerleft", "center", "centerright", "right" };
-        static readonly string[] Reacts = { "", "hop", "bounce", "shake", "lunge", "recoil", "slump", "nod", "turn", "quake" };
+        static readonly string[] Reacts = { "", "hop", "bounce", "shake", "lunge", "recoil", "slump", "nod", "turn", "flip", "quake" };
 
         static string Pick(string label, string value, string[] options)
         {

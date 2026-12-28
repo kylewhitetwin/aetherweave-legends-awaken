@@ -78,7 +78,7 @@ namespace Aetherweave
         public const int EconomyVersion = 1;
 
         /// <summary>The campaign version new saves start in (SaveData.campaign).</summary>
-        public const int CampaignVersion = 2;
+        public const int CampaignVersion = 3;   // 3: Chapter I has 11 missions, not 16
 
         /// <summary>The story restarts in the new campaign (owner, 25 Dec): old stage clears, stars and seen intros go, the features
         /// they had opened stay open, and a player who had got anywhere gets a thank-you mail. Heroes, gear and currency are kept.</summary>
@@ -96,11 +96,32 @@ namespace Aetherweave
             if (played) MailSys.DeliverOnce(MailSys.CampaignRestart);
         }
 
+        /// <summary>Chapter I lost five missions (Kyle, 28 Dec: 1-8, 1-10, 1-11, 1-12 and 1-14) and the ones after them moved up.
+        /// A save keeps its clears, stars and seen intros under the new numbers.</summary>
+        static void RenumberChapterOne()
+        {
+            var moved = new Dictionary<string, string> { { "1-9", "1-8" }, { "1-13", "1-9" }, { "1-15", "1-10" }, { "1-16", "1-11" } };
+            var gone = new HashSet<string> { "1-8", "1-10", "1-11", "1-12", "1-14" };
+            System.Func<string, string> now = id => { string to; return id != null && moved.TryGetValue(id, out to) ? to : id != null && gone.Contains(id) ? null : id; };
+            foreach (var l in new[] { Save.cleared, Save.seenIntros })
+                for (int i = l.Count - 1; i >= 0; i--) { var to = now(l[i]); if (to == null) l.RemoveAt(i); else l[i] = to; }
+            Save.stageStars.RemoveAll(p => p == null || now(p.id) == null);
+            foreach (var p in Save.stageStars) p.id = now(p.id);
+            Save.campaign = CampaignVersion;
+        }
+
         /// <summary>Small fix-ups for saves made by earlier builds. Safe to run on every load.</summary>
         static void AfterLoad()
         {
             bool changed = false;
             if (Save.formPicks == null) Save.formPicks = new List<FormPick>();
+            // summoning, Build Team and the login moved from 1-2 to 1-3 (owner, 27 Dec): a save that had already met them keeps them
+            if (Save.cleared.Contains("1-2") && !Save.cleared.Contains("1-3"))
+                foreach (var f in new[] { "Summon", "BuildTeam", "Login" })
+                    if (Save.unlockSeen.Contains(f) && !Save.keptUnlocks.Contains(f)) { Save.keptUnlocks.Add(f); changed = true; }
+            // the farm moved from 1-3 to 1-5 and Ascension from 1-5 to 1-7 (owner, 28 Dec): the same
+            if (Save.cleared.Contains("1-3") && !Save.cleared.Contains("1-5") && Save.unlockSeen.Contains("Farm") && !Save.keptUnlocks.Contains("Farm")) { Save.keptUnlocks.Add("Farm"); changed = true; }
+            if (Save.cleared.Contains("1-5") && !Save.cleared.Contains("1-7") && Save.unlockSeen.Contains("Ascend") && !Save.keptUnlocks.Contains("Ascend")) { Save.keptUnlocks.Add("Ascend"); changed = true; }
             // shifts: saves from before the prince joined gain him (his card keeps its bond)
             if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();
@@ -114,7 +135,8 @@ namespace Aetherweave
                 changed = true;
             }
             // the new two-act campaign (owner, 25 Dec): progress in the old campaign restarts at 1-1, once
-            if (Save.campaign < CampaignVersion) { RestartCampaign(); changed = true; }
+            if (Save.campaign < 2) { RestartCampaign(); changed = true; }
+            else if (Save.campaign < 3) { RenumberChapterOne(); changed = true; }
             // weapons now climb to +10 at half the step: double old ranks once, so every weapon keeps its power
             if (Save.weaponScale < 1)
             {
@@ -147,6 +169,8 @@ namespace Aetherweave
             if (FixCostumes()) changed = true;
             if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
             if (Relics.ConvertAll(Save)) changed = true;   // relics overhaul: old relics get a type, +0
+            if (Save.heroRewards == null) Save.heroRewards = new List<string>();
+            if (MissionHeroes.BackPay()) changed = true;   // heroes from missions cleared before they were rewards (quietly)
             if (Act1Gift.Grant()) changed = true;   // a save that finished Act 1 without the gift gets Ari now (quietly: no reward screen)
             if (Save.beyondPaid == null) Save.beyondPaid = new List<int>();
             if (Save.beyondBought == null) Save.beyondBought = new List<string>();
@@ -263,6 +287,7 @@ namespace Aetherweave
 
         [NoAutoStaticsCleanup] static readonly Dictionary<string, string[]> Guests = new Dictionary<string, string[]>
         {
+            { "1-2", new[] { "hector", "reyn" } },   // the scene before it has them come along (Kyle, 27 Dec: 1-2 must be winnable before the levelling lesson)
             { "1-1", new[] { "hector", "bram" } },   // they join the fight in the market (Reyn only in the story)
         };
 

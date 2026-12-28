@@ -84,7 +84,7 @@ namespace Aetherweave
             var pairs = pickPair != null ? LodgeCityScreen.PairOptions(c.id) : new List<LodgeCityScreen.PairOption>();
             bool spent = LodgeCityScreen.InviteSpentToday;
             if (spent) groups.Clear();   // the pair scenes stay open: they aren't invitations
-            var m = GameRoot.I.Modal(780);
+            var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "Spend time with " + c.ShortName);
             if (spent)
                 GameRoot.ModalText(m, "You've already spent time with someone today. Come back tomorrow.", 22, UI.Mute);
@@ -124,7 +124,7 @@ namespace Aetherweave
         /// <summary>The scenes at one place.</summary>
         static void ShowPlace(CharacterData c, PlaceGroup g, Func<List<LodgeCityScreen.InviteOption>> load, Action<LodgeCityScreen.InviteOption> pick, Action<LodgeCityScreen.PairOption> pickPair)
         {
-            var m = GameRoot.I.Modal(780);
+            var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, g.place);
             var list = ListIn(m, g.scenes.Count);
             foreach (var o in g.scenes) SceneButton(list, o, null, pick);

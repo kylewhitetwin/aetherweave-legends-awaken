@@ -16,12 +16,14 @@ namespace Aetherweave
             var bal = UI.Text(content, "Beyond Threads: <b>" + BeyondShop.Threads + "</b>", 30, ThreadColor, TextAnchor.MiddleLeft, true);
             UI.Size(bal, -1, 46);
             OriginsMap(content);
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), BeyondShop.Items.Length, 1370);
+            var grid = Widgets.GridOf(content, new Vector2(330, 520), BeyondShop.Items.Length, GameRoot.Room(530 + 24));
             grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
             foreach (var it in BeyondShop.Items) BeyondCard(grid, it);
         }
 
-        const float MapW = 1370f, MapH = 380f;
+        // as wide as the shelf, up to the painting's own size
+        static float MapW { get { return Mathf.Min(1370f, GameRoot.Room(554)); } }
+        static float MapH { get { return MapW * 380f / 1370f; } }
 
         /// <summary>The world as Tonatitlan's painters see it (Muse's map, 27 Dec 2026: Resources/Backdrops/origins_map) with the
         /// three heroes' homelands. Every hero you own lights his pin, and a gold thread ties his home to the Sunwheel.</summary>
@@ -122,12 +124,12 @@ namespace Aetherweave
             // an owned hero (from any source) can watch his arrival again
             if (owned && BeyondShop.Arrival(it.id) != null)
             {
-                var rp = UI.Button(card.transform, "Replay arrival", () => PlayArrival(it.id, null), BtnStyle.Dark, 20);
-                UI.Place(rp.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 84), new Vector2(250, 50));
+                var rp = UI.Button(card.transform, "Replay arrival", () => PlayArrival(it.id, null), BtnStyle.Dark, 26);
+                UI.Place(rp.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(300, 96));
             }
             bool can = BeyondShop.CanBuy(it.id);
-            var buy = UI.Button(card.transform, bought ? "Bought" : "Buy · " + BeyondShop.Price, () => ConfirmBeyond(it, hero, weapon), bought ? BtnStyle.Dark : BtnStyle.Gold, 24);
-            UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(290, 58));
+            var buy = UI.Button(card.transform, bought ? "Bought" : "Buy · " + BeyondShop.Price, () => ConfirmBeyond(it, hero, weapon), bought ? BtnStyle.Dark : BtnStyle.Gold, 32);
+            UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(300, 100));
             buy.interactable = can;
             if (bought) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.7f; }
         }

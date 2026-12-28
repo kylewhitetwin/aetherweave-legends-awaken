@@ -260,6 +260,8 @@ namespace Aetherweave
         public bool farmSeen;
         /// <summary>Ari, the gift for finishing Act 1 (Lin until 27 Dec), has been given (Act1Gift; once per save).</summary>
         public bool act1Gift;
+        /// <summary>The stages whose hero rewards have been given (MissionHeroes; once per save).</summary>
+        public List<string> heroRewards = new List<string>();
         /// <summary>Bound from Beyond (BeyondShop, 26 Dec): Beyond Threads, the Act 1 chapters (indices) that have paid theirs,
         /// whether the one-time back pay ran, the shop items bought (ids, once each) and whether the title was given.</summary>
         public int beyondThreads;

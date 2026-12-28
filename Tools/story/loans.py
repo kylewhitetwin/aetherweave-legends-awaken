@@ -5,6 +5,7 @@ import json, os
 
 # the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
 RULES = {
+    "1-10": {"requiredHero": "bram"},   # the Iron-Stung Boar (Kyle, 28 Dec): he fights beside you, then joins
     "4-19": {"requiredHero": "tezca_prince"},
     "6-17": {"soloHero": "bram"},
     "10-11": {"requiredHero": "bram"},

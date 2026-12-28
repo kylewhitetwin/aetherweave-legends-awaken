@@ -19,7 +19,7 @@ namespace Aetherweave
         {
             var bg = UI.Cover(root, HomeScreen.HomeBackground(), new Color(0.34f, 0.281f, 0.237f, 1f));   // owner screenshot: the key art's printed names read as broken UI behind the tabs; now your Home backdrop, dimmed
             var tabsCol = UI.Node("Tabs", root);
-            UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(300, 600));
+            UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -30), new Vector2(260, 600));
             UI.VLayout(tabsCol, 12);
             var title = UI.Text(tabsCol, "Account", 48, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(title, -1, 66);
@@ -27,11 +27,11 @@ namespace Aetherweave
             {
                 int k = i;
                 var b = UI.Button(tabsCol, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Size(b, -1, 70);
+                UI.Size(b, -1, 100);
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
-            area.offsetMin = new Vector2(370, 20); area.offsetMax = new Vector2(-30, -20);
+            area.offsetMin = new Vector2(300, 20); area.offsetMax = new Vector2(-24, -GameRoot.PillClear);
             var content = UI.Scroll(area, 16, 10);
             switch (tab)
             {
@@ -44,19 +44,25 @@ namespace Aetherweave
 
         // ---------- profile ----------
 
+        /// <summary>The page's width inside its margins (1500 at most), half of it for two columns, and the player card's.</summary>
+        static float Inner { get { return Mathf.Min(1500f, GameRoot.Room(300 + 24 + 20 + 4)); } }
+        static float Half { get { return Mathf.Floor((Inner - 16f) / 2f); } }
+        static float CardW { get { return Mathf.Min(960f, Inner - 20f - 520f); } }
+
         void Profile(RectTransform content)
         {
             var row = Widgets.Row(content, 920, 20);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
             var left = UI.Node("Card", row);
-            UI.Size(left, 960, 920);
+            float cw = CardW;
+            UI.Size(left, cw, 920);
             UI.VLayout(left, 14);
             BuildCard(left);
-            var quick = Widgets.Row(left, 62, 12);
-            UI.Size(UI.Button(quick, "Rename", Rename, BtnStyle.Dark, 22), 170, 58);
-            UI.Size(UI.Button(quick, "Copy player ID", () => { GUIUtility.systemCopyBuffer = Account.PlayerId; GameRoot.I.Toast("Player ID " + Account.PlayerId + " copied"); }, BtnStyle.Dark, 22), 230, 58);
+            var quick = Widgets.Row(left, 100, 12);
+            UI.Size(UI.Button(quick, "Rename", Rename, BtnStyle.Dark, 28), 190, 100);
+            UI.Size(UI.Button(quick, "Copy player ID", () => { GUIUtility.systemCopyBuffer = Account.PlayerId; GameRoot.I.Toast("Player ID " + Account.PlayerId + " copied"); }, BtnStyle.Dark, 28), 280, 100);
             // (owner, 21 Dec: no Home companion button here; it is chosen on Home)
-            UI.Size(UI.Button(quick, "Weaver's Codex", TutorialCoach.ShowCodex, BtnStyle.Gold, 22), 240, 58);
+            UI.Size(UI.Button(quick, "Weaver's Codex", TutorialCoach.ShowCodex, BtnStyle.Gold, 28), 300, 100);
             int lvl, into, need;
             Account.Progress(out lvl, out into, out need);
             var lv = UI.Text(left, "Account level <b>" + lvl + "</b>   <color=#cbb99e>" + into + " / " + need + " EXP · stamina " + Account.Stamina + " / " + Account.MaxStamina + " · " + Account.NextText + "</color>", 22, UI.Ink);
@@ -75,7 +81,7 @@ namespace Aetherweave
             var th = UI.Text(content, "Titles", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(th, -1, 50);
             var titles = Account.Titles();
-            var grid = Widgets.GridCols(content, new Vector2(486, 104), titles.Count, 3, 14);
+            var grid = Widgets.GridCols(content, new Vector2(Mathf.Min(486f, (Inner - 28f) / 3f), 104), titles.Count, 3, 14);
             foreach (var t in titles)
             {
                 var ti = t;
@@ -95,8 +101,12 @@ namespace Aetherweave
         {
             var s = Game.Save;
             Color accent = Account.AccentColors[Mathf.Clamp(s.accent, 0, Account.AccentColors.Length - 1)];
-            var card = UI.Image(parent, new Color32(20, 17, 14, 255), UI.Rounded, "PlayerCard");
-            UI.Size(card, 960, 600);
+            // drawn at 960 x 600, and smaller where the screen has less room beside the side menu (27 Dec)
+            float k = CardW / 960f;
+            var holder = UI.Node("CardHolder", parent); UI.Size(holder, CardW, 600f * k);
+            var card = UI.Image(holder, new Color32(20, 17, 14, 255), UI.Rounded, "PlayerCard");
+            UI.Place(card.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(960, 600));
+            card.rectTransform.localScale = new Vector3(k, k, 1f);
             UI.Outline(card, accent, 4);
             card.gameObject.AddComponent<Mask>();
             var bg = UI.Image(card.transform, Color.white, Account.CardBackground(), "Bg");
@@ -224,102 +234,143 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>How the card looks: a button for each choice, and its own window with big swatches (27 Dec: they were all on
+        /// this panel at once, 3 mm each).</summary>
         void Customize(Transform p)
         {
             var s = Game.Save;
-            var h = UI.Text(p, "Customize", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(h, -1, 42);
-
-            Section(p, "Avatar");
-            var ar = Widgets.Row(p, 48, 10);
+            var h = UI.Text(p, "Customize", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(h, -1, 50);
             var av = Account.AvatarHero();
-            var al = UI.Text(ar, av != null ? av.displayName : "None", 22, UI.Ink);
-            UI.Size(al, 300, 48);
-            UI.Size(UI.Button(ar, "Change", () => PickHero("Choose your avatar", c => { Game.Save.avatar = c.id; Game.Commit(); }), BtnStyle.Dark, 20), 150, 48);
-
-            Section(p, "Avatar frame  ·  " + Account.FrameNames[Mathf.Clamp(s.frame, 0, Account.FrameNames.Length - 1)]);
-            var fr = Widgets.Row(p, 48, 8);
-            for (int i = 0; i < Account.FrameColors.Length; i++)
-            {
-                int k = i;
-                string how;
-                bool ok = Account.FrameUnlocked(i, out how);
-                var sw = UI.Image(fr, ok ? Account.FrameColors[i] : new Color(0.46f, 0.38f, 0.32f, 1f), i >= 5 ? UI.Star : UI.Circle, "Frame" + i);
-                UI.Size(sw, 46, 46);
-                if (s.frame == i) UI.Outline(sw, Color.white, 3);
-                UI.Click(sw, () => { if (!ok) { GameRoot.I.Toast("Locked: " + how); return; } Game.Save.frame = k; Game.Commit(); Rebuild(); });
-            }
-
-            Section(p, "Card background");
-            var keys = new List<string> { "keyart" };
-            foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) keys.Add(b.key);
-            var bg = Widgets.GridCols(p, new Vector2(74, 42), keys.Count, 6, 6);
-            foreach (var k in keys)
-            {
-                string kk = k;
-                var spr = k == "keyart" ? Game.DB.keyArt : Game.DB.Background(k);
-                var th = Widgets.PortraitBox(bg, spr, Color.white, "Bg_" + k);
-                if (s.cardBg == k) UI.Outline(th, UI.Gold, 3);
-                UI.Click(th, () => { Game.Save.cardBg = kk; Game.Commit(); Rebuild(); });
-            }
-
-            Section(p, "Accent colour");
-            var ac = Widgets.Row(p, 44, 10);
-            for (int i = 0; i < Account.AccentColors.Length; i++)
-            {
-                int k = i;
-                var sw = UI.Image(ac, Account.AccentColors[i], UI.Rounded, "Accent" + i);
-                UI.Size(sw, 60, 40);
-                if (s.accent == i) UI.Outline(sw, Color.white, 3);
-                UI.Click(sw, () => { Game.Save.accent = k; Game.Commit(); Rebuild(); });
-            }
-
-            Section(p, "Signature");
-            var sr = Widgets.Row(p, 58, 8);
-            var field = TextField(sr, s.signature, "Say something...", 60);
-            UI.Size(field, 340, 56);
-            UI.Size(UI.Button(sr, "Save", () => { Game.Save.signature = field.text.Trim(); Game.Commit(); Rebuild(); }, BtnStyle.Gold, 20), 120, 54);
-
-            Section(p, "Birthday");
-            var br = Widgets.Row(p, 48, 6);
-            int bm = 0, bd = 0;
-            if (!string.IsNullOrEmpty(s.birthday)) { var parts = s.birthday.Split('-'); if (parts.Length == 2) { int.TryParse(parts[0], out bm); int.TryParse(parts[1], out bd); } }
-            if (bm < 1) { bm = 1; bd = 1; }
-            int[] days = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-            Action<int, int> set = (m, d) =>
-            {
-                m = (m + 11) % 12 + 1;
-                d = Mathf.Clamp(d, 1, days[m - 1]);
-                Game.Save.birthday = m.ToString("00") + "-" + d.ToString("00"); Game.Commit(); Rebuild();
-            };
-            UI.Size(UI.Button(br, "‹", () => set(bm - 1, bd), BtnStyle.Dark, 24), 44, 48);
-            var bt = UI.Text(br, string.IsNullOrEmpty(s.birthday) ? "Not set" : BirthdayText(s.birthday), 22, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            UI.Size(bt, 120, 48);
-            UI.Size(UI.Button(br, "›", () => set(bm + 1, bd), BtnStyle.Dark, 24), 44, 48);
-            UI.Size(UI.Button(br, "−", () => set(bm, bd - 1), BtnStyle.Dark, 24), 44, 48);
-            UI.Size(UI.Button(br, "+", () => set(bm, bd + 1), BtnStyle.Dark, 24), 44, 48);
-            UI.Size(UI.Button(br, "Clear", () => { Game.Save.birthday = ""; Game.Commit(); Rebuild(); }, BtnStyle.Ghost, 18), 104, 48);   // 80 broke it into "Clea / r"
-
-            Section(p, "Show on my card");
-            var tg = Widgets.Row(p, 46, 8);
+            Choice(p, "Avatar", av != null ? av.ShortName : "None", () => PickHero("Choose your avatar", c => { Game.Save.avatar = c.id; Game.Commit(); }));
+            Choice(p, "Frame", Account.FrameNames[Mathf.Clamp(s.frame, 0, Account.FrameNames.Length - 1)], PickFrame);
+            Choice(p, "Background", "", PickCardBackground);
+            Choice(p, "Accent colour", "", PickAccent);
+            Choice(p, "Signature", string.IsNullOrEmpty(s.signature) ? "Not set" : s.signature.Length > 14 ? s.signature.Substring(0, 13) + "…" : s.signature, WriteSignature);
+            Choice(p, "Birthday", string.IsNullOrEmpty(s.birthday) ? "Not set" : BirthdayText(s.birthday), PickBirthday);
+            var t = UI.Text(p, "Show on my card", 24, UI.GoldLight, TextAnchor.LowerLeft, false, FontStyle.Bold);
+            UI.Size(t, -1, 36);
+            var tg = Widgets.Row(p, 96, 8);
             Toggle(tg, "Birthday", s.showBirthday, v => Game.Save.showBirthday = v);
             Toggle(tg, "Records", s.showRecords, v => Game.Save.showRecords = v);
             Toggle(tg, "Favourites", s.showFavorites, v => Game.Save.showFavorites = v);
-            var tip = UI.Text(p, "Tap a favourite slot on the card to choose up to 5 heroes.", 18, UI.Mute);
-            UI.Size(tip, -1, 26);
+            var tip = UI.Text(p, "Tap a favourite slot on the card to choose up to 5 heroes.", 20, UI.Mute);
+            UI.Size(tip, -1, 30);
         }
 
-        static void Section(Transform p, string label)
+        /// <summary>One choice: its name on the left, what's picked on the right.</summary>
+        static void Choice(Transform p, string label, string now, Action open)
         {
-            var t = UI.Text(p, label, 20, UI.GoldLight, TextAnchor.LowerLeft, false, FontStyle.Bold);
-            UI.Size(t, -1, 25);
+            var b = UI.Button(p, label, open, BtnStyle.Dark, 28);
+            UI.Size(b, -1, 92);
+            var t = b.GetComponentInChildren<Text>(true);
+            t.alignment = TextAnchor.MiddleLeft; UI.Fill(t.rectTransform, 30, 4, 200, 4);
+            var v = UI.Text(b.transform, (now.Length > 0 ? now + "  " : "") + "›", 24, UI.GoldLight, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            UI.Fill(v.rectTransform, 230, 4, 28, 4);
         }
 
         void Toggle(Transform row, string label, bool on, Action<bool> set)
         {
-            var b = UI.Button(row, label + (on ? ": on" : ": off"), () => { set(!on); Game.Commit(); Rebuild(); }, on ? BtnStyle.ChipOn : BtnStyle.Chip, 18);
-            UI.Size(b, 152, 46);
+            var b = UI.Button(row, label + "\n" + (on ? "on" : "off"), () => { set(!on); Game.Commit(); Rebuild(); }, on ? BtnStyle.ChipOn : BtnStyle.Chip, 24);
+            UI.Size(b, 156, 96);
         }
+
+        void PickFrame()
+        {
+            var m = GameRoot.I.Modal(1240);
+            GameRoot.ModalTitle(m, "Avatar frame");
+            var grid = Widgets.GridCols(m, new Vector2(270, 190), Account.FrameColors.Length, 4, 20);
+            for (int i = 0; i < Account.FrameColors.Length; i++)
+            {
+                int k = i; string how;
+                bool ok = Account.FrameUnlocked(i, out how);
+                var cell = UI.Image(grid, new Color(0, 0, 0, 0.35f), UI.Rounded, "Frame" + i);
+                if (Game.Save.frame == i) UI.Outline(cell, UI.Gold, 4);
+                var sw = UI.Image(cell.transform, ok ? Account.FrameColors[i] : new Color(0.46f, 0.38f, 0.32f, 1f), i >= 5 ? UI.Star : UI.Circle, "Swatch"); sw.raycastTarget = false;
+                UI.Place(sw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(104, 104));
+                var t = UI.Text(cell.transform, Account.FrameNames[Mathf.Min(i, Account.FrameNames.Length - 1)] + (ok ? "" : "\n<size=20>Locked</size>"), 24, ok ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter);
+                UI.Fill(t.rectTransform, 6, 120, 6, 6);
+                UI.Click(cell, () => { if (!ok) { GameRoot.I.Toast("Locked: " + how); return; } Game.Save.frame = k; Picked(); });
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 240, 100);
+        }
+
+        void PickCardBackground()
+        {
+            var keys = new List<string> { "keyart" };
+            foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) keys.Add(b.key);
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Card background");
+            var holder = UI.Node("Backgrounds", m); UI.Size(holder, -1, 600);
+            var content = UI.Scroll(holder, 10, 4);
+            var grid = Widgets.GridOf(content, new Vector2(340, 191), keys.Count, 1410);
+            foreach (var k in keys)
+            {
+                string kk = k;
+                var th = Widgets.PortraitBox(grid, k == "keyart" ? Game.DB.keyArt : Game.DB.Background(k), Color.white, "Bg_" + k);
+                if (Game.Save.cardBg == k) UI.Outline(th, UI.Gold, 5);
+                UI.Click(th, () => { Game.Save.cardBg = kk; Picked(); });
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 240, 100);
+        }
+
+        void PickAccent()
+        {
+            var m = GameRoot.I.Modal(1000);
+            GameRoot.ModalTitle(m, "Accent colour");
+            var grid = Widgets.GridCols(m, new Vector2(210, 130), Account.AccentColors.Length, 4, 20);
+            for (int i = 0; i < Account.AccentColors.Length; i++)
+            {
+                int k = i;
+                var sw = UI.Image(grid, Account.AccentColors[i], UI.Rounded, "Accent" + i);
+                if (Game.Save.accent == i) UI.Outline(sw, Color.white, 5);
+                UI.Click(sw, () => { Game.Save.accent = k; Picked(); });
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 240, 100);
+        }
+
+        void WriteSignature()
+        {
+            var m = GameRoot.I.Modal(1000);
+            GameRoot.ModalTitle(m, "Your signature");
+            var field = TextField(m, Game.Save.signature, "Say something...", 60);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Save", () => { Game.Save.signature = field.text.Trim(); Picked(); }, BtnStyle.Gold, 28), 240, 100);
+            UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 240, 100);
+        }
+
+        void PickBirthday()
+        {
+            int bm = 1, bd = 1;
+            var parts = (Game.Save.birthday ?? "").Split('-');
+            if (parts.Length == 2) { int.TryParse(parts[0], out bm); int.TryParse(parts[1], out bd); if (bm < 1) bm = 1; if (bd < 1) bd = 1; }
+            int[] days = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+            var m = GameRoot.I.Modal(900);
+            GameRoot.ModalTitle(m, "Your birthday");
+            Text shown = null;
+            Action<int, int> move = (dm, dd) =>
+            {
+                bm = (bm + dm + 11) % 12 + 1; bd += dd;
+                if (bd < 1) bd = days[bm - 1]; else if (bd > days[bm - 1]) bd = dd > 0 ? 1 : days[bm - 1];
+                shown.text = BirthdayText(bm.ToString("00") + "-" + bd.ToString("00"));
+            };
+            shown = UI.Text(m, "", 56, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Size(shown, -1, 80);
+            foreach (bool month in new[] { true, false })
+            {
+                bool mo = month;
+                var row = Widgets.Row(m, 110, 18); row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+                UI.Size(UI.Button(row, "‹", () => move(mo ? -1 : 0, mo ? 0 : -1), BtnStyle.Dark, 44), 150, 110);
+                UI.Size(UI.Text(row, mo ? "Month" : "Day", 32, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold), 220, 110);
+                UI.Size(UI.Button(row, "›", () => move(mo ? 1 : 0, mo ? 0 : 1), BtnStyle.Dark, 44), 150, 110);
+            }
+            move(0, 0);
+            var ends = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(ends, "Save", () => { Game.Save.birthday = bm.ToString("00") + "-" + bd.ToString("00"); Picked(); }, BtnStyle.Gold, 28), 200, 100);
+            UI.Size(UI.Button(ends, "Clear", () => { Game.Save.birthday = ""; Picked(); }, BtnStyle.Dark, 28), 200, 100);
+            UI.Size(UI.Button(ends, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 200, 100);
+        }
+
+        void Picked() { Game.Commit(); GameRoot.I.CloseModal(); Rebuild(); }
 
         void Rename()
         {
@@ -380,12 +431,12 @@ namespace Aetherweave
         void Inventory(RectTransform content)
         {
             var s = Game.Save;
-            var sub = Widgets.Row(content, 60, 10);
+            var sub = Widgets.Row(content, 100, 10);
             for (int i = 0; i < InvTabs.Length; i++)
             {
                 int k = i;
                 string label = InvTabs[i] + (i == 1 ? "  (" + s.weapons.Count + ")" : i == 2 ? "  (" + s.relics.Count + ")" : "");
-                UI.Size(UI.Button(sub, label, () => { invTab = k; Rebuild(); }, i == invTab ? BtnStyle.Gold : BtnStyle.Dark, 24), 240, 56);
+                UI.Size(UI.Button(sub, label, () => { invTab = k; Rebuild(); }, i == invTab ? BtnStyle.Gold : BtnStyle.Dark, 28), 270, 100);
             }
             if (invTab == 1) { WeaponsInv(content); return; }
             if (invTab == 2) { RelicsInv(content); return; }
@@ -410,7 +461,7 @@ namespace Aetherweave
 
             var h2 = UI.Text(content, "Items", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h2, -1, 50);
-            var grid = Widgets.GridCols(content, new Vector2(240, 330), 10, 6, 10);
+            var grid = Widgets.GridCols(content, new Vector2(240, 376), 11, Mathf.Min(6, Mathf.FloorToInt((Inner + 10f) / 250f)), 10);
             Item(grid, ShopItemKind.Selector, "5-Star Selector", s.selectors, "Choose any 5-star hero from the standard banner.", "Choose", ShowSelector);
             if (s.selectors4 > 0) Item(grid, ShopItemKind.Selector4, "4-Star Selector", s.selectors4, "Choose any 4-star hero from the standard banner.", "Choose", ShowSelector4);
             Item(grid, ShopItemKind.SummonTicket, "Summon Ticket", s.tickets, "Pays for one summon on any banner.", "Summon", () => GameRoot.I.Navigate(ScreenId.Summon));
@@ -436,7 +487,7 @@ namespace Aetherweave
                 UI.Size(h3, -1, 50);
                 var list = new List<PurchaseCount>();
                 foreach (var t in s.totems) if (t.count > 0 && Game.DB.Character(t.id) != null) list.Add(t);
-                var tg = Widgets.GridOf(content, new Vector2(300, 90), list.Count, 1500);
+                var tg = Widgets.GridOf(content, new Vector2(300, 90), list.Count, Inner);
                 foreach (var t in list)
                 {
                     var c = Game.DB.Character(t.id);
@@ -465,9 +516,9 @@ namespace Aetherweave
         void WeaponsInv(RectTransform content)
         {
             var s = Game.Save;
-            var head = Widgets.Row(content, 64, 16);
+            var head = Widgets.Row(content, 100, 16);
             var h = UI.Text(head, "Weapons", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, 300, 60);
-            UI.Size(UI.Button(head, "Fangforge banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }, BtnStyle.Dark, 22), 280, 56);
+            UI.Size(UI.Button(head, "Fangforge banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }, BtnStyle.Dark, 28), 340, 100);
             if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Summon on the Fangforge weapon banner with Fang Crystals from the daily login calendar.", 24, UI.Mute); UI.Size(e, -1, 70); return; }
             var list = new List<WeaponItem>(s.weapons);
             list.Sort((a, b) =>
@@ -476,7 +527,7 @@ namespace Aetherweave
                 int ra = da != null ? da.rarity : 0, rb = db != null ? db.rarity : 0;
                 return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
             });
-            var grid = Widgets.GridOf(content, new Vector2(740, 170), list.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 170), list.Count, Inner);
             foreach (var w in list)
             {
                 var d = Weapons.Data(w);
@@ -510,7 +561,7 @@ namespace Aetherweave
             if (s.relics.Count == 0) return;
             var list = new List<RelicItem>(s.relics);
             list.Sort((a, b) => b.rarity.CompareTo(a.rarity));
-            var grid = Widgets.GridOf(content, new Vector2(740, 150), list.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 150), list.Count, Inner);
             foreach (var r in list)
             {
                 var x = r;
@@ -521,7 +572,8 @@ namespace Aetherweave
                 var by = Relics.EquippedBy(r.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#cbb99e>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, 136, 6, 190, 6);
+                UI.Fill(t.rectTransform, 136, 6, 196, 6);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 15; t.resizeTextMaxSize = t.fontSize;
                 UI.Hold(row, () => HeroInfoPopups.ShowRelic(x));   // type, level and each effect (relics overhaul)
                 if (by == null)
                 {
@@ -529,8 +581,8 @@ namespace Aetherweave
                     {
                         int e = Relics.Salvage(x);   // melts into Forge Embers now (was gold)
                         if (e > 0) { GameRoot.I.Toast("+" + e + " Forge Embers"); AudioManager.I.Sfx("coin"); Rebuild(); }
-                    }, BtnStyle.Dark, 20);
-                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(160, 50));
+                    }, BtnStyle.Dark, 26);
+                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(170, 100));
                 }
             }
         }
@@ -560,13 +612,13 @@ namespace Aetherweave
             }
             var cnt = UI.Text(card.transform, "×" + count, 30, count > 0 ? UI.GoldLight : UI.Mute, TextAnchor.UpperRight, true, FontStyle.Bold);
             UI.Shadow(cnt, 2);
-            UI.Fill(cnt.rectTransform, 12, 108, 16, 182);
+            UI.Fill(cnt.rectTransform, 12, 108, 16, 228);
             var nm = UI.Text(card.transform, name, 24, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Bold);
             UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -144), new Vector2(236, 32));
             var d = UI.Text(card.transform, desc, 18, UI.Mute, TextAnchor.UpperCenter);
             UI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180), new Vector2(226, 66));
-            var b = UI.Button(card.transform, count > 0 ? verb : "Get more", () => { if (count > 0) use(); else GameRoot.I.Navigate(ScreenId.Shop); }, count > 0 ? BtnStyle.Gold : BtnStyle.Dark, 22);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(210, 54));
+            var b = UI.Button(card.transform, count > 0 ? verb : "Get more", () => { if (count > 0) use(); else GameRoot.I.Navigate(ScreenId.Shop); }, count > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(214, 100));
         }
 
         /// <summary>A modal grid of owned heroes. The action runs on the picked hero, then the screen refreshes.</summary>
@@ -697,7 +749,7 @@ namespace Aetherweave
             }
             var h1 = UI.Text(content, "Records", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
-            var grid = Widgets.GridOf(content, new Vector2(740, 78), rows.Count, 1500);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 78), rows.Count, Inner);
             foreach (var r in rows)
             {
                 var p = UI.Panel(grid, new Color32(33, 27, 23, 230));
@@ -715,27 +767,27 @@ namespace Aetherweave
             var h1 = UI.Text(content, "Settings", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
             var p = UI.Panel(content);
-            UI.Size(p, 900, 330);
+            UI.Size(p, 900, 390);
             UI.VLayout(p, 14, 26);
-            UI.Size(UI.Button(p.transform, "Settings", GameRoot.I.ShowSettings, BtnStyle.Dark, 26), -1, 66);
+            UI.Size(UI.Button(p.transform, "Settings", GameRoot.I.ShowSettings, BtnStyle.Dark, 28), -1, 100);
             var intro = UI.Button(p.transform, IntroLabel(), null, BtnStyle.Dark, 26);
             intro.onClick.AddListener(() => { CampaignScreen.playIntro = !CampaignScreen.playIntro; intro.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(); });
-            UI.Size(intro, -1, 66);
-            UI.Size(UI.Button(p.transform, "Stamina", () => StaminaUI.ShowRefill(), BtnStyle.Dark, 26), -1, 66);
+            UI.Size(intro, -1, 100);
+            UI.Size(UI.Button(p.transform, "Stamina", () => StaminaUI.ShowRefill(), BtnStyle.Dark, 28), -1, 100);
 
             var h2 = UI.Text(content, "Redeem a code", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h2, -1, 50);
             var rp = UI.Panel(content);
-            UI.Size(rp, 900, 190);
+            UI.Size(rp, 900, 250);
             UI.VLayout(rp, 14, 26);
             var field = TextField(rp.transform, "", "Type a code", 24);
             var rb = UI.Button(rp.transform, "Redeem", () => { string msg = Account.Redeem(field.text); GameRoot.I.Toast(msg); if (msg.StartsWith("Code redeemed")) { AudioManager.I.Sfx("coin"); field.text = ""; } }, BtnStyle.Gold, 26);
-            UI.Size(rb, 240, 60);
+            UI.Size(rb, 260, 100);
 
             var h3 = UI.Text(content, "Data", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h3, -1, 50);
             var reset = UI.Button(content, "Reset progress", () => GameRoot.I.Confirm("Reset progress?", "This erases heroes, gems, events and campaign progress on this device.", "Reset", () => { Game.Reset(); GameRoot.I.Navigate(ScreenId.Home); }, "Keep playing"), BtnStyle.Dark, 24);
-            UI.Size(reset, 400, 60);
+            UI.Size(reset, 400, 100);
         }
 
         static string IntroLabel() { return "Stage cutscenes before battles: " + (CampaignScreen.playIntro ? "On" : "Off"); }

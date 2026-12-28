@@ -449,9 +449,9 @@ namespace Aetherweave
                     var w = WorldAt(RegionAt[ch].x, RegionAt[ch].y);
                     GlideTo(new Vector2(w.x, w.z), ChapterS);
                     AudioManager.I.Sfx("choice");
-                }, BtnStyle.Dark, 22);
+                }, BtnStyle.Dark, 27);
                 var rt = b.GetComponent<RectTransform>();
-                rt.sizeDelta = new Vector2(Mathf.Min(380f, 50f + label.Length * 12f), 54f);
+                rt.sizeDelta = new Vector2(Mathf.Min(460f, 60f + label.Length * 15f), 80f);
                 var cg = b.gameObject.AddComponent<CanvasGroup>();
                 badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + Vector3.up * 0.9f, rt = rt, cg = cg });
             }
@@ -514,14 +514,15 @@ namespace Aetherweave
 
         void BuildBackToTezca()
         {
-            backToTezca = UI.Button(root, "◆ Tezca", () =>
+            backToTezca = UI.Button(root, "Find Tezca", () =>
             {
                 if (token == null) return;
                 var lp = token.localPosition;
                 GlideTo(new Vector2(lp.x, lp.z), Mathf.Max(viewS, ChapterS));
                 AudioManager.I.Sfx("choice");
             }, BtnStyle.Dark, 24);
-            UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(190, 64));
+            if (TestMode.On) UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 248), new Vector2(260, 100));   // clear of the test buttons
+            else UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(260, 100));
             backToTezca.gameObject.SetActive(false);
         }
 

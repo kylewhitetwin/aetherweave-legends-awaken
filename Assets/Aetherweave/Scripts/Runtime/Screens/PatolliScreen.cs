@@ -122,12 +122,12 @@ namespace Aetherweave
         void BuildHud()
         {
             var back = UI.Button(root, "‹ Event", () => { CampaignScreen.Return3D = ScreenId.Campaign; GameRoot.I.Navigate(ScreenId.Event, Event); }, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 70));
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 100));
             var title = UI.Text(root, "Event Map  ·  beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(760, 60));
             UI.Shadow(title, 2);
             skipBtn = UI.Button(root, "Skip ›", () => { intro = introLen; }, BtnStyle.Dark, 26);
-            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(170, 70));
+            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(200, 100));
         }
 
         // =====================================================================

@@ -405,6 +405,10 @@ namespace Aetherweave
             return r;
         }
 
+        /// <summary>How many columns of cells fit a menu screen, given the margins the screen keeps (27 Dec: more on long phones,
+        /// one fewer where the side menu leaves less room).</summary>
+        public static int Across(float cell, float gap, float margins) { return Mathf.Max(1, Mathf.FloorToInt((GameRoot.Room(margins) + gap) / (cell + gap))); }
+
         /// <summary>A grid with a fixed number of columns.</summary>
         public static RectTransform GridCols(Transform parent, Vector2 cell, int count, int cols, float spacing = 16)
         {
@@ -444,9 +448,9 @@ namespace Aetherweave
         /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
         /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.
         /// </summary>
-        public static void HeroTabs(Transform parent, int active)
+        public static RectTransform HeroTabs(Transform parent, int active)
         {
-            var row = Row(parent, 74, 12);
+            var row = Row(parent, 100, 12);
             string[] names = { "Heroes", "Build Team", "Hearth" };   // the Hearth, once "Interact" (owner, 26 Dec: Lodge is renamed the Hearth)
             string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
@@ -459,7 +463,7 @@ namespace Aetherweave
                     else if (k == 1) { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }
                     else GameRoot.I.Navigate(ScreenId.Interact);
                 }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Size(b, i == 1 ? 260 : 220, 66);
+                UI.Size(b, i == 1 ? 270 : 224, 100);
                 // owner, 23 Dec: Muse's painted tab family (Resources/Rail/nav_heroes, nav_team, nav_interact), else the old icons
                 string[] painted = { "nav_heroes", "nav_team", "nav_interact" };
                 var tabArt = Resources.Load<Sprite>("Rail/" + painted[i]);
@@ -483,6 +487,7 @@ namespace Aetherweave
                     UI.Badge(dot, true);
                 }
             }
+            return row;
         }
 
         /// <summary>
@@ -549,58 +554,53 @@ namespace Aetherweave
             {
                 // before presets open: Auto and Edit team (once Build Team is open), and when presets arrive
                 UI.VLayout(right, 10);
-                if (Unlocks.Has(Feature.BuildTeam))
-                {
-                    var r0 = Row(right, 60, 10);
-                    UI.Size(UI.Button(r0, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); if (onChanged != null) onChanged(); }, BtnStyle.Gold, 22), 150, 56);
-                    UI.Size(UI.Button(r0, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 22), 180, 56);
-                }
+                if (Unlocks.Has(Feature.BuildTeam)) TeamButtons(right, onChanged, false);
                 var lt = UI.Text(right, "Team presets: " + Unlocks.LockText(Feature.Presets).Replace("Clear", "clear") + ".", 20, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
                 UI.Size(lt, -1, 60);
                 return box.rectTransform;
             }
-            UI.VLayout(right, 8);
-            var head = Row(right, 44, 8);
-            var hl = UI.Text(head, "Presets", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(hl, 86, 44);
-            int page = Mathf.Clamp(Game.Save.presetPage, 0, 1);
-            for (int p = 0; p < 2; p++)
+            // three thumb-sized buttons (Kyle, 27 Dec); the ten presets were 3.5 mm chips here, and are a window of their own now
+            UI.VLayout(right, 10);
+            TeamButtons(right, onChanged, true);
+            return box.rectTransform;
+        }
+
+        static void TeamButtons(RectTransform right, Action onChanged, bool presets)
+        {
+            var row = Row(right, 88, 12);
+            Action<Button> wide = b => UI.Size(b, 0, 88, 1);
+            wide(UI.Button(row, "Auto", () =>
             {
-                int pp = p;
-                var pb = UI.Button(head, (p * 5 + 1) + "-" + (p * 5 + 5), () => { Game.Save.presetPage = pp; Game.Commit(); if (onChanged != null) onChanged(); }, p == page ? BtnStyle.ChipOn : BtnStyle.Chip, 18);
-                UI.Size(pb, 66, 40);
-            }
-            var edit = UI.Button(head, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Ghost, 18);
-            UI.Size(edit, 112, 40);
-            var presets = Game.Presets();
-            var grid = UI.Node("Shortcuts", right);
-            UI.Size(grid, -1, 120);
-            var gl = UI.Grid(grid, new Vector2(118, 56), new Vector2(8, 8));
-            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3;
-            for (int i = page * 5; i < page * 5 + 5; i++)
-            {
-                int idx = i;
-                bool empty = Game.PresetEmpty(i);
-                string nm = presets[i].name;
-                if (nm.Length > 10) nm = nm.Substring(0, 10);
-                var b = UI.Button(grid, (i + 1) + ". " + nm, () =>
-                {
-                    if (empty) { GameRoot.I.Toast("Preset " + (idx + 1) + " is empty. Save one in Team > Presets."); return; }
-                    if (!Game.LoadPreset(idx)) { GameRoot.I.Toast("None of that preset's heroes are owned"); return; }
-                    AudioManager.I.Sfx("click");
-                    if (onChanged != null) onChanged();
-                }, empty ? BtnStyle.Dark : BtnStyle.Chip, 17);
-                if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
-            }
-            // the sixth cell: auto party (the five strongest heroes)
-            UI.Button(grid, "Auto", () =>
-            {
-                Game.AutoTeam();
-                AudioManager.I.Sfx("buff");
+                Game.AutoTeam(); AudioManager.I.Sfx("buff");
                 GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0"));
                 if (onChanged != null) onChanged();
-            }, BtnStyle.Gold, 18);
-            return box.rectTransform;
+            }, BtnStyle.Gold, 28));
+            if (presets) { wide(UI.Button(row, "Presets", () => PresetWindow(onChanged), BtnStyle.Dark, 28)); row = Row(right, 88, 12); }
+            wide(UI.Button(row, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 28));
+        }
+
+        /// <summary>The ten presets as big buttons: tap one and it is the team.</summary>
+        static void PresetWindow(Action onChanged)
+        {
+            var m = GameRoot.I.Modal(1340);
+            GameRoot.ModalTitle(m, "Team presets");
+            var presets = Game.Presets();
+            var grid = GridCols(m, new Vector2(622, 100), 10, 2, 12);
+            for (int i = 0; i < 10; i++)
+            {
+                int idx = i; bool empty = Game.PresetEmpty(i); int power = 0;
+                foreach (var id in presets[i].members) if (!string.IsNullOrEmpty(id) && Game.Owned(id) != null) power += Game.Power(id);
+                var b = UI.Button(grid, (i + 1) + ".  " + presets[i].name + (empty ? "   <size=24>empty</size>" : "   <size=24>power " + power.ToString("N0") + "</size>"), () =>
+                {
+                    if (empty) { GameRoot.I.Toast("Preset " + (idx + 1) + " is empty. Save one in Build Team > Presets."); return; }
+                    if (!Game.LoadPreset(idx)) { GameRoot.I.Toast("None of that preset's heroes are owned"); return; }
+                    AudioManager.I.Sfx("click");
+                    GameRoot.I.CloseModal();
+                    if (onChanged != null) onChanged();
+                }, BtnStyle.Dark, 28);
+                if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
+            }
+            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }
 
         public static RectTransform GridOf(Transform parent, Vector2 cell, int count, float width = 1760)

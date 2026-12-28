@@ -13,7 +13,7 @@ namespace Aetherweave
 
         public static void Show()
         {
-            var m = GameRoot.I.Modal(1500);
+            var m = GameRoot.I.Modal(1600);
             GameRoot.ModalTitle(m, "Weaver's Path");
             Body(m, null);
         }
@@ -30,15 +30,15 @@ namespace Aetherweave
             if (day < 1) day = FirstWithClaim(open);
             GameRoot.ModalText(m, "A new day of missions opens each day. Progress counts from the start, so you can finish missions early and claim them when their day opens. Claim " + WeaversPath.FinalNeeded + " of " + WeaversPath.All().Count + " for a <color=#ffc54a>4-Star Selector</color>.", 22, UI.Mute);
 
-            var tabs = Widgets.Row(m, 64, 8);
+            var tabs = Widgets.Row(m, 100, 8);
             for (int d = 1; d <= WeaversPath.Days; d++)
             {
                 int k = d;
                 bool locked = d > open;
                 int ready = 0;
                 foreach (var ms in WeaversPath.All()) if (ms.day == d && WeaversPath.CanClaim(ms)) ready++;
-                var b = UI.Button(tabs, "Day " + d, () => { if (k > WeaversPath.DaysOpen()) { GameRoot.I.Toast("Day " + k + " opens tomorrow or later"); return; } day = k; Reopen(); }, d == day ? BtnStyle.Gold : BtnStyle.Dark, 22);
-                UI.Size(b, 180, 58);
+                var b = UI.Button(tabs, "Day " + d, () => { if (k > WeaversPath.DaysOpen()) { GameRoot.I.Toast("Day " + k + " opens tomorrow or later"); return; } day = k; Reopen(); }, d == day ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Size(b, 196, 100);
                 if (locked) LockIcon(b.transform);
                 if (ready > 0)
                 {
@@ -55,38 +55,38 @@ namespace Aetherweave
                 // owner, 24 Dec: the darker, slimmer rows of the Daily Missions (thin trim, not the carved border)
                 var row = UI.Image(m, new Color(0.12f, 0.1f, 0.085f, 0.95f), UI.RoundedSmall, "Mission");
                 UI.Trim(row, UI.SandstoneDark);
-                UI.Size(row, -1, 80);
+                UI.Size(row, -1, 118);
                 int prog = WeaversPath.Progress(ms);
                 bool claimed = WeaversPath.Claimed(ms), done = WeaversPath.Done(ms);
-                var t = UI.Text(row.transform, ms.text, 24, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
-                UI.Fill(t.rectTransform, 22, 10, 560, 36);
+                var t = UI.Text(row.transform, ms.text, 28, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                UI.Fill(t.rectTransform, 24, 14, 590, 56);
                 var barHolder = UI.Node("Bar", row.transform);
                 barHolder.anchorMin = new Vector2(0, 0); barHolder.anchorMax = new Vector2(0, 0); barHolder.pivot = new Vector2(0, 0);
-                barHolder.anchoredPosition = new Vector2(22, 16); barHolder.sizeDelta = new Vector2(400, 10);
-                var fill = Widgets.Bar(barHolder, ms.goal > 0 ? prog / (float)ms.goal : 1f, done ? UI.Green : UI.Gold, 10);
+                barHolder.anchoredPosition = new Vector2(24, 28); barHolder.sizeDelta = new Vector2(420, 12);
+                var fill = Widgets.Bar(barHolder, ms.goal > 0 ? prog / (float)ms.goal : 1f, done ? UI.Green : UI.Gold, 12);
                 UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
-                var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 18, UI.Mute, TextAnchor.MiddleLeft);
-                UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(436, 6), new Vector2(200, 30));
-                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 20, UI.GoldLight, TextAnchor.MiddleRight, true);
-                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-206, 0), new Vector2(300, 70));
+                var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 23, UI.Mute, TextAnchor.MiddleLeft);
+                UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(460, 16), new Vector2(240, 36));
+                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 24, UI.GoldLight, TextAnchor.MiddleRight, true);
+                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-262, 0), new Vector2(320, 96));
                 Button cb;
-                if (claimed) cb = UI.Button(row.transform, "Claimed", null, BtnStyle.Dark, 22);
+                if (claimed) cb = UI.Button(row.transform, "Claimed", null, BtnStyle.Dark, 28);
                 else cb = UI.Button(row.transform, done ? "Claim" : "In progress", () =>
                 {
                     var got = WeaversPath.Claim(mission);
                     if (got != null) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(got); Reopen(); }
-                }, done ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                }, done ? BtnStyle.Gold : BtnStyle.Dark, 28);
                 cb.interactable = !claimed && WeaversPath.CanClaim(ms);
-                UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(180, 54));
+                UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(236, 102));
             }
 
             // the final reward
             var fin = UI.Panel(m, new Color32(53, 44, 37, 235));
-            UI.Size(fin, -1, 100);
+            UI.Size(fin, -1, 128);
             UI.Outline(fin, UI.Gold, 2);
             int got2 = WeaversPath.ClaimedCount();
             var ft = UI.Text(fin.transform, "<b>Final reward: 4-Star Selector</b>\n<size=22><color=#cbb99e>Choose any 4-star hero from the standard banner. " + got2 + " / " + WeaversPath.FinalNeeded + " missions claimed.</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true);
-            UI.Fill(ft.rectTransform, 24, 8, 260, 8);
+            UI.Fill(ft.rectTransform, 24, 8, 290, 8);
             var fb = UI.Button(fin.transform, "Claim", () =>
             {
                 var got = WeaversPath.ClaimFinal();
@@ -95,9 +95,9 @@ namespace Aetherweave
                 GameRoot.I.CloseModal();
                 GameRoot.I.Toast(got);
                 GameRoot.I.RefreshScreen();
-            }, BtnStyle.Gold, 24);
+            }, BtnStyle.Gold, 30);
             fb.interactable = WeaversPath.FinalReady;
-            UI.Place(fb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(210, 60));
+            UI.Place(fb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(240, 102));
 
             if (!withButtons) return;
             var br = GameRoot.ButtonRow(m);
@@ -116,8 +116,8 @@ namespace Aetherweave
                 foreach (var ms in WeaversPath.All()) if (WeaversPath.Claim(ms) != null) n++;
                 if (n > 0) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(n + " rewards claimed"); }
                 Reopen();
-            }, BtnStyle.Gold, 24);
-            UI.Size(ca, 240, 60);
+            }, BtnStyle.Gold, 30);
+            UI.Size(ca, 270, 100);
             ca.interactable = all > 0;
         }
 

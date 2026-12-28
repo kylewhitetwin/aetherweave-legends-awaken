@@ -4,68 +4,39 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// Layout Beta (owner, 23 Dec 2026: "the side rail is really speaking to me"; mockups in the "Sunweaver top bar
-    /// options" canvas): the menu tabs stand in a rail down the left edge instead of the top bar, and the currencies move
-    /// to a pill in the top-right corner, so every menu screen gets the full height. Kept apart from today's top bar
-    /// (BuildTopBar is untouched): switched on and off from Home's Beta Features menu, remembered on this device. The rail
-    /// fills the same fields the bar does (tabs, badges, avatar, currencies), so RefreshTopBar, the tutorial's marks and
-    /// the unlock locks work unchanged. Hidden on the same screens the bar is (battles, 3D scenes, the title).
+    /// The side menu (owner, 23 Dec 2026: "the side rail is really speaking to me"; 27 Dec: "the new official menu"): the
+    /// tabs stand down the left edge and the currencies sit in a strip in the top-right corner, so every menu screen gets
+    /// the full height. Hidden in battles, the 3D scenes and on the title. The old top bar is gone (last in 60769731).
     /// </summary>
     public partial class GameRoot
     {
-        const string LayoutBetaKey = "aw.layout.rail";
+        /// <summary>The side menu's width, its tiles and the room round them (Tools/sim test: they fit 1080 and stay thumb-sized).</summary>
+        public static float RailW { get { return 170f; } }
+        public const float TileH = 118f, GearH = 104f, RailPad = 14f, TileGap = 8f;
+        public const int Tiles = 7;   // the portrait, Home and five tabs; the gear is extra
 
-        /// <summary>The side rail is on (Layout Beta).</summary>
-        public static bool LayoutBeta { get { return PlayerPrefs.GetInt(LayoutBetaKey, 0) == 1; } }
+        /// <summary>The room the side menu takes from a menu screen.</summary>
+        public static float FrameLeft { get { return RailW; } }
 
-        /// <summary>The rail's width: phones get thumb-sized tiles.</summary>
-        public static float RailW { get { return UI.Phone ? 170 : 124; } }
-
-        /// <summary>The menu frame's room on each side: the top bar's height, or the rail's width (Layout Beta).</summary>
-        public static float FrameTop { get { return LayoutBeta ? 0f : BarH; } }
-        public static float FrameLeft { get { return LayoutBeta ? RailW : 0f; } }
+        /// <summary>The width a menu screen has beside the side menu, less its own margins.</summary>
+        public static float Room(float margins) { return ScreenFit.Width - FrameLeft - margins; }
 
         RectTransform railPill;   // the currencies, top right, while the rail is on
 
-        /// <summary>How far down the currency pill reaches at the top-right corner (0 with the top bar): screens whose
-        /// right column starts at the very top move it down this much (owner screenshots, 23 Dec: Armory, Market).</summary>
-        public static float PillClear { get { return LayoutBeta ? (UI.Phone ? 100f : 68f) : 0f; } }
+        /// <summary>How far down the currency strip reaches at the top-right corner: whatever a screen has there starts below it.</summary>
+        public static float PillClear { get { return 100f; } }
 
         /// <summary>Where a currency's tip sits and stays inside.</summary>
-        RectTransform TipHost { get { return railPill != null ? canvasRoot : topBar; } }
+        RectTransform TipHost { get { return canvasRoot; } }
 
-        void BuildChrome()
-        {
-            if (LayoutBeta) BuildSideRail(); else BuildTopBar();
-        }
+        void BuildChrome() { BuildSideRail(); }
 
-        /// <summary>The screen area beside or under the menu frame (or the whole screen when the frame is hidden).</summary>
+        /// <summary>The screen area beside the menu frame (or the whole screen when the frame is hidden).</summary>
         void PlaceScreens(bool frame)
         {
-            if (topBar != null) topBar.gameObject.SetActive(frame);
+            if (sideMenu != null) sideMenu.gameObject.SetActive(frame);
             if (railPill != null) railPill.gameObject.SetActive(frame);
-            if (LayoutBeta) UI.Fill(screenLayer, frame ? RailW : 0f, 0f, 0f, 0f);
-            else UI.Fill(screenLayer, 0f, frame ? BarH : 0f, 0f, 0f);
-        }
-
-        /// <summary>Layout Beta on or off: rebuilds the menu frame and the screen you're on.</summary>
-        public void SetLayoutBeta(bool on)
-        {
-            if (on == LayoutBeta) return;
-            PlayerPrefs.SetInt(LayoutBetaKey, on ? 1 : 0);
-            PlayerPrefs.Save();
-            if (currencyTip != null) { Destroy(currencyTip.gameObject); currencyTip = null; }
-            if (topBar != null) Destroy(topBar.gameObject);
-            if (railPill != null) Destroy(railPill.gameObject);
-            topBar = null; railPill = null; testBadge = null;
-            navButtons.Clear(); navFitted = false;
-            heroesDot = null; interactDot = null;
-            BuildChrome();
-            // back in its place in the layer order: over the screens, under overlays and modals
-            topBar.SetSiblingIndex(screenLayer.GetSiblingIndex() + 1);
-            if (railPill != null) railPill.SetSiblingIndex(topBar.GetSiblingIndex() + 1);
-            Navigate(CurrentId);
-            Toast(on ? "Layout Beta on: the side rail" : "Layout Beta off: the top bar");
+            UI.Fill(screenLayer, frame ? RailW : 0f, 0f, 0f, 0f);
         }
 
         // ---- Muse's rail art (owner, 23 Dec: "this menu needs more style"), Resources/Rail/rail_*.png; any file not there
@@ -99,12 +70,12 @@ namespace Aetherweave
         void BuildSideRail()
         {
             bool phone = UI.Phone;
-            float w = RailW, tile = w - (phone ? 22 : 18), tileH = phone ? 104 : 72;
-            topBar = UI.Node("SideRail", canvasRoot);
-            topBar.anchorMin = new Vector2(0, 0); topBar.anchorMax = new Vector2(0, 1); topBar.pivot = new Vector2(0, 0.5f);
-            topBar.sizeDelta = new Vector2(w, 0); topBar.anchoredPosition = Vector2.zero;
+            float w = RailW, tile = w - (phone ? 22 : 18), tileH = TileH;
+            sideMenu = UI.Node("SideRail", canvasRoot);
+            sideMenu.anchorMin = new Vector2(0, 0); sideMenu.anchorMax = new Vector2(0, 1); sideMenu.pivot = new Vector2(0, 0.5f);
+            sideMenu.sizeDelta = new Vector2(w, 0); sideMenu.anchoredPosition = Vector2.zero;
             // the frieze stood up: carved stone, darker toward its foot, a gold edge toward the screen
-            var bg = UI.Image(topBar, Color.white, UI.StoneTile != null ? UI.StoneTile : UI.TopBar != null ? UI.TopBar : UI.White, "Rail");
+            var bg = UI.Image(sideMenu, Color.white, UI.StoneTile != null ? UI.StoneTile : UI.TopBar != null ? UI.TopBar : UI.White, "Rail");
             UI.Fill(bg.rectTransform);
             var railBg = RailArt("rail_bg");
             if (railBg != null) bg.sprite = railBg;   // Muse's carved column (its gold edge drawn in)
@@ -113,17 +84,17 @@ namespace Aetherweave
                 var gr = bg.gameObject.AddComponent<UIGradient>();
                 gr.top = new Color(0.86f, 0.82f, 0.78f, 1f); gr.bottom = new Color(0.58f, 0.54f, 0.5f, 1f);
             }
-            var edge = UI.Image(topBar, UI.Gold, UI.White, "Edge"); edge.raycastTarget = false;
+            var edge = UI.Image(sideMenu, UI.Gold, UI.White, "Edge"); edge.raycastTarget = false;
             if (railBg != null) edge.enabled = false;
             UI.Place(edge.rectTransform, new Vector2(1, 0), new Vector2(1, 0.5f), Vector2.zero, new Vector2(phone ? 5 : 4, 0));
             edge.rectTransform.anchorMax = new Vector2(1, 1); edge.rectTransform.sizeDelta = new Vector2(phone ? 5 : 4, 0);
 
-            var col = UI.Node("Column", topBar);
+            var col = UI.Node("Column", sideMenu);
             // centred on the column (owner, 23 Dec: "a color change on the right side of the menu buttons"): Muse's pillar has a
             // carved border down each side, and the tiles sat left of centre, hiding the left one and showing the right one
-            UI.Fill(col, phone ? 11 : 9, phone ? 14 : 10, phone ? 11 : 9, phone ? 14 : 10);
+            UI.Fill(col, 11, RailPad, 11, RailPad);
             var vl = col.gameObject.AddComponent<VerticalLayoutGroup>();
-            vl.spacing = phone ? 8 : 6; vl.childAlignment = TextAnchor.UpperCenter;
+            vl.spacing = TileGap; vl.childAlignment = TextAnchor.UpperCenter;
             vl.childControlWidth = true; vl.childControlHeight = true; vl.childForceExpandWidth = false; vl.childForceExpandHeight = false;
 
             // the player: his companion's face in a gold ring (name and level are in the Account screen)
@@ -190,12 +161,12 @@ namespace Aetherweave
             var sle = spacer.gameObject.AddComponent<LayoutElement>(); sle.flexibleHeight = 1; sle.minHeight = 0;
             // settings at the foot
             var gear = UI.Button(col, null, ShowSettings, BtnStyle.Dark);
-            UI.Size(gear, tile, phone ? 90 : 62);
+            UI.Size(gear, tile, GearH);
             SkinTab(gear, "rail_tab", "rail_tab");
             if (UI.SettingsIcon != null)
             {
                 var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 70 : 48, phone ? 70 : 48));
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 82 : 48, phone ? 82 : 48));
             }
             else UI.Gear(gear.transform, phone ? 60 : 40, UI.Gold);
 

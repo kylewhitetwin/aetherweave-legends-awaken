@@ -1,4 +1,4 @@
-# Sunweaver: Threads of Dawn (Unity) · v0.7 The young prince, the Chinampa Fields and Ascension milestones
+# Sunweaver: Threads of Dawn (Unity) · v0.8 Act 1 complete, HD-2D battles and the Hearth
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 
@@ -17,6 +17,17 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 1. In Unity Hub, add **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) to your Unity 6 install.
 2. Choose **Aetherweave > Android > Build APK**. It applies the Android settings (package `com.aetherweave.legendsawaken`, landscape only, IL2CPP/ARM64), switches the platform after asking, and writes `Builds/Android/Aetherweave-<version>.apk`.
 3. Copy the APK to the phone and open it to install. **Aetherweave > Android > Preview Phone Layout** shows the phone layout in the editor.
+
+## What's new in 0.8
+- **Act 1 is complete:** 11 chapters and 206 stages, from the market of Tonatitlan to the Siege, on a rebuilt campaign map.
+- **HD-2D battles:** every fight plays on the new battle stage, with places that match the story. The flat 2D battle can be switched back on in Settings.
+- **Rebalance:** level cap 60 in Act 1 and 100 in Act 2, new campaign enemies, trial fighters for story fights, and towers and the Depths refitted up to level 100.
+- **The Hearth:** replaces the 3D Lodge, with heroes by the fire, outings, favours, pair scenes and keepsakes.
+- **Heroes:** 44 hero cards. Many heroes have new names, origins and bond stories; Ari is the Act 1 gift.
+- **Events:** the Dawnfeather Festival is rebuilt, and The Night of the Weighing is added.
+- **Economy:** gold is now cacao beans, with prices and rewards divided by 10 (old saves convert once). The Bound from Beyond reward shop is new.
+- **Phone layout:** bigger text and buttons on every screen, and one side menu in place of the top bar.
+- **Voices:** the recorded hero voice lines are removed for now.
 
 ## What's new in 0.7
 - **The young prince:** Tezca, Rising Sun (3-star Solar Support) joins before 1-1. New games start with him, Pip and Linden; Hector and Bram fight 1-1 beside you, and 1-2 and 1-3 are tuned for three heroes. Saves from 0.6 gain the prince.

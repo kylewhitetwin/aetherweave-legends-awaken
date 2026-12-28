@@ -36,12 +36,12 @@ namespace Aetherweave
             // header
             var title = UI.Text(root, t.displayName, 54, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
-            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -16), new Vector2(1100, 66));
+            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(276, -16), new Vector2(Mathf.Min(1100f, GameRoot.Room(276 + 620)), 66));
             int cleared = TowerSys.Cleared(t);
             var sub = UI.Text(root, t.subtitle + "   ·   <b>" + cleared + " / " + t.floors.Count + "</b> floors cleared   ·   No stamina needed", 24, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
-            UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -84), new Vector2(1300, 34));
-            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 22);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-40, -24), new Vector2(170, 54));
+            UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(276, -90), new Vector2(1300, 34));
+            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 28);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -20), new Vector2(210, 100));   // top left (27 Dec): the currencies cover the right corner
 
             BuildColumn(cleared);
             BuildDetail(cleared);
@@ -63,7 +63,7 @@ namespace Aetherweave
                 bool open = TowerSys.Unlocked(t, i), done = i < cleared, boss = (i + 1) % 5 == 0;
                 Color bg = i == sel ? new Color(t.accent.r * 0.45f, t.accent.g * 0.45f, t.accent.b * 0.45f, 0.95f) : done ? new Color(0.12f, 0.2f, 0.16f, 0.9f) : open ? new Color(0.201f, 0.166f, 0.14f, 0.95f) : new Color(0.08f, 0.06f, 0.1f, 0.9f);
                 var plate = UI.Image(content, bg, UI.Rounded, "Floor" + (i + 1));
-                UI.Size(plate, -1, boss ? 88 : 72);
+                UI.Size(plate, -1, boss ? 112 : 100);
                 if (i == sel) UI.Outline(plate, t.accent, 3);
                 else if (boss) UI.Outline(plate, new Color32(232, 84, 64, 200), 2);
                 var num = UI.Text(plate.transform, (i + 1).ToString(), boss ? 38 : 32, open ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
@@ -116,7 +116,7 @@ namespace Aetherweave
             if (t.rule == TowerRule.SingleElement) UI.ElementIcon(req, f.requiredElement, 46);
             else if (t.rule == TowerRule.MaxRarity) { var s = UI.Stars(req, t.maxRarity, 26); UI.Size(s, t.maxRarity * 27, 30); }
             var rq = UI.Text(req, "Rule: <b>" + t.RuleText(f) + "</b>", 28, UI.Ink);
-            UI.Size(rq, 900, 52);
+            UI.Size(rq, GameRoot.Room(630 + 40 + 52 + 120), 52);
 
             if (f.stage != null)
             {
@@ -151,11 +151,10 @@ namespace Aetherweave
             bool open = TowerSys.Unlocked(t, i);
             var status = UI.Text(panel.transform, !open ? "Clear floor " + i + " first." : problem != null ? "<color=#ff9a8a>" + problem + "</color>" : "<color=#35c48d>Your team meets the rule.</color>", 24, UI.Ink);
             UI.Size(status, -1, 36);
-            var br = Widgets.Row(panel.transform, 72, 14);
-            var go = UI.Button(br, done ? "Challenge again" : "Challenge floor " + (i + 1), () => TowerSys.Start(t, i), BtnStyle.Gold, 28);
-            UI.Size(go, 360, 70);
+            var br = Widgets.Row(panel.transform, 104, 14);
+            var go = UI.Button(br, done ? "Challenge again" : "Challenge floor " + (i + 1), () => TowerSys.Start(t, i), BtnStyle.Gold, 32);
+            UI.Size(go, 480, 104);
             go.interactable = open && problem == null && f.stage != null;
-            UI.Size(UI.Button(br, "Team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 24), 160, 64);
             if (!string.IsNullOrEmpty(t.description))
             {
                 var d = UI.Text(panel.transform, t.description, 20, UI.Mute);

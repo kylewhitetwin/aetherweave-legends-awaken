@@ -91,6 +91,7 @@ namespace Aetherweave
 
             BuildPanel(h);
             Say(Game.DB.Greeting(c, DateTime.Now.Hour));
+            if (heartNote.text == "") heartNote.text = "Tap " + c.ShortName + " for a heart: +" + Game.DB.interactBondPerTap + " bond, up to " + Game.DB.interactTapsPerDay + " a day";
             RefreshHearts();
         }
 
@@ -99,15 +100,15 @@ namespace Aetherweave
             var panel = UI.Panel(root, new Color32(30, 18, 14, 225));
             var rt = panel.rectTransform;
             rt.anchorMin = new Vector2(1, 0); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(1, 0.5f);
-            // owner, 23 Dec: the panel starts under the currency pill (Layout Beta), so the Lodge and arrow buttons aren't covered
+            // owner, 23 Dec: the panel starts under the currency pill, so the Lodge and arrow buttons aren't covered
             rt.offsetMin = new Vector2(-630, 30); rt.offsetMax = new Vector2(-30, -30 - GameRoot.PillClear);
-            UI.VLayout(panel, 9, 26);   // a touch tighter (25 Dec) to make room for Scenes watched
+            UI.VLayout(panel, 10, 24);   // 916 high on a phone: every button thumb-sized (27 Dec), so the hint sits under the hero instead
 
-            var top = Widgets.Row(panel.transform, 56, 10);
-            UI.Size(UI.Button(top, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 160, 52);
+            var top = Widgets.Row(panel.transform, 100, 10);
+            UI.Size(UI.Button(top, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 28), 240, 100);
             var sp = UI.Node("Spacer", top); UI.Size(sp, -1, -1, 1);
-            UI.Size(UI.Button(top, "‹", () => Step(-1), BtnStyle.Dark, 30), 64, 52);
-            UI.Size(UI.Button(top, "›", () => Step(1), BtnStyle.Dark, 30), 64, 52);
+            UI.Size(UI.Button(top, "‹", () => Step(-1), BtnStyle.Dark, 44), 112, 100);
+            UI.Size(UI.Button(top, "›", () => Step(1), BtnStyle.Dark, 44), 112, 100);
 
             var nameRow = Widgets.Row(panel.transform, 60, 12);
             UI.ElementIcon(nameRow, c.element, 48);
@@ -128,33 +129,31 @@ namespace Aetherweave
             poolHolder = UI.Node("Pool", panel.transform);
             UI.Size(poolHolder, -1, 56);
             UI.VLayout(poolHolder, 0);
-            var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart: +" + Game.DB.interactBondPerTap + " bond, up to " + Game.DB.interactTapsPerDay + " a day.", 20, UI.Mute);
-            UI.Size(hint, -1, 30);
-
             ScenesWatched(panel.transform);
             GiftsPanel(panel.transform, h);
             int unread = Game.Unread(c);
-            var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
-            UI.Size(sb, -1, 60);
+            var two = Widgets.Row(panel.transform, 100, 12);   // side by side
+            var sb = UI.Button(two, unread > 0 ? "Stories  <color=#ffd36a>(" + unread + ")</color>" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 28);
+            UI.Size(sb, 270, 100);
             // the Hearth (owner, 26 Dec): Spend time plays one of his outing scenes here (HearthScene), once a day
             var opts = LodgeCityScreen.InviteOptions(c.id);
             bool open = !LodgeCityScreen.InviteSpentToday && opts.Exists(o => string.IsNullOrEmpty(o.why));
             var pairs = LodgeCityScreen.PairOptions(c.id, false);   // they don't use the day's invitation (step 6)
             bool pairOpen = pairs.Exists(o => string.IsNullOrEmpty(o.why)), pairFresh = pairs.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
             bool fresh = pairFresh || open && opts.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
-            var spend = UI.Button(panel.transform, "Spend time" + (fresh ? "  <color=#ffd36a>(new)</color>" : ""), SpendTime, open || pairOpen ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Size(spend, -1, 60);
+            var spend = UI.Button(two, "Spend time" + (fresh ? "\n<size=22><color=" + (open || pairOpen ? "#7a2415" : "#ffd36a") + ">new</color></size>" : ""), SpendTime, open || pairOpen ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            UI.Size(spend, 270, 100);
             // the 3D Lodge (beta), behind the switch (Hearth.Lodge3DEnabled; retired for 1.0): walk the palace of Tonatitlan
             if (Hearth.Lodge3DEnabled)
             {
                 var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Dark, 22);
-                UI.Size(city, -1, 52);
+                UI.Size(city, -1, 100);
             }
             // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down; hidden for 1.0 (Hearth.City2DEnabled, owner 26 Dec)
             if (Hearth.City2DEnabled)
             {
                 var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
-                UI.Size(city2, -1, 52);
+                UI.Size(city2, -1, 100);
             }
         }
 
@@ -271,7 +270,7 @@ namespace Aetherweave
             bool done = seen >= all;
             var box = UI.Panel(parent, new Color32(22, 14, 10, 235), false);
             UI.Trim(box, done ? UI.GoldBright : UI.Sandstone, true);
-            UI.Size(box, -1, 62);
+            UI.Size(box, -1, 76);
             var lab = UI.Text(box.transform, (done ? "<color=#ffd36a>✓</color>  " : "") + "Scenes watched", 23, done ? UI.GoldBright : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             lab.rectTransform.anchorMin = new Vector2(0, 0.42f); lab.rectTransform.anchorMax = new Vector2(0.6f, 1f);
             lab.rectTransform.offsetMin = new Vector2(18, 0); lab.rectTransform.offsetMax = new Vector2(0, -4);
@@ -340,8 +339,6 @@ namespace Aetherweave
 
         void GiftsPanel(Transform parent, HeroSave h)
         {
-            var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(gt, -1, 36);
             var row = Widgets.Row(parent, 130, 14);
             GiftTile(row, Gift.Treat);
             GiftTile(row, Gift.Gold);
@@ -351,8 +348,8 @@ namespace Aetherweave
             {
                 if (!CanGive(pick)) { if (pick != Gift.Gold) GameRoot.I.Navigate(ScreenId.Shop); return; }
                 GiveGift();
-            }, can && !maxed ? BtnStyle.Teal : BtnStyle.Dark, 26);
-            UI.Size(give, -1, 62);
+            }, can && !maxed ? BtnStyle.Teal : BtnStyle.Dark, 28);
+            UI.Size(give, -1, 100);
             give.interactable = !maxed && (can || pick != Gift.Gold);
         }
 

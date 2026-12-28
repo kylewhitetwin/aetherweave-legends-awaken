@@ -21,7 +21,7 @@ VB, VF, DU, XI, KA = "boss_vesper", "boss_vesper_free", "boss_durgan_free", "bos
 
 ENEMIES = [
     {"id": TW, "name": "Tlaxcatlan Warrior", "element": "ember", "hpMul": 1.45, "atkMul": 1.3, "defMul": 1.2, "speed": 106, "boss": False, "tier": 7,
-     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A spearman of Tlaxcatlan in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
      "art": "direwolf", "tint": [0.98, 0.76, 0.5]},
     {"id": VF, "name": "Vesper, Unchained", "element": "arcane", "hpMul": 5.5, "atkMul": 1.85, "defMul": 1.1, "speed": 132, "boss": True, "tier": 10,
      "hero": "vesper", "trait": "TwinStrike", "traitChance": 0.5, "traitPower": 0.6,
@@ -361,12 +361,12 @@ stage("4-21", "Boss: Mateo on the bridge", 31, 1.25, [[KA]], "",
 
 stage("4-22", "Second Homecoming", 31, 1.0, [], "home",
       ("Second Homecoming", "council", [
-          ("N", "The council hall. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other."),
+          ("N", "The council chamber. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other."),
           ("S", "Itzel", "serious", "Two. The wheel grows stronger. I felt it wake a little more, the night you freed your panther."),
           ("S", "pip", "determined", "His name was Vesper. I'm going to remember it."),
           ("S", "Itzel", None, "So will the wheel. One day it can call him again. Him and your warrior both."),
           ("N", "Yaotl is staring at Xico."),
-          ("S", "Yaotl", "angry", "And this is Maxixcatl's heir. In our council hall."),
+          ("S", "Yaotl", "angry", "And this is Maxixcatl's heir. In our council chamber."),
           ("S", "xico", "happy", "Maxixcatl's former favourite. Hello."),
           ("S", "Balam", "serious", "Xico of Tlaxcatlan. Your city has fought mine for forty years."),
           ("S", "xico", "happy", "Forty-one, great chief. And we've never lost."),

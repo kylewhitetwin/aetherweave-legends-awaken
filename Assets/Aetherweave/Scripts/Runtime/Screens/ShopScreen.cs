@@ -71,12 +71,12 @@ namespace Aetherweave
             tsun.anchorMin = tsun.anchorMax = new Vector2(0, 0.5f);
             tsun.anchoredPosition = new Vector2(Mathf.Min(400, title.preferredWidth + 34), 0);
             var wallet = UI.Panel(stack, UI.PanelColor);
-            UI.Size(wallet, -1, 180);
+            UI.Size(wallet, -1, 190);
             var wsun = Relic.Sun(wallet.transform, 34);
             wsun.anchorMin = wsun.anchorMax = new Vector2(0, 1); wsun.anchoredPosition = new Vector2(34, -28);
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
-                "<b>      Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " cacao beans\n" +
+                "<b>      Wallet</b>\n" +   // gems and beans are in the strip at the top right
                 "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nDishes " + FarmUI.DishCount() + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
@@ -84,12 +84,12 @@ namespace Aetherweave
             if (ev != null)
             {
                 var eb = UI.Button(stack, "Event Store · " + EventSys.Currency(ev).ToString("N0") + " " + ev.currencyName + "s", () => { EventScreen.StartTab = 1; GameRoot.I.Navigate(ScreenId.Event, ev); }, BtnStyle.Banner, 22); // the limited event: red banner
-                UI.Size(eb, -1, 62);
+                UI.Size(eb, -1, 100);
                 if (ev.currencyIcon != null)
                 {
                     var ei = UI.Image(eb.transform, Color.white, ev.currencyIcon, "Icon");
                     ei.preserveAspect = true;
-                    UI.Place(ei.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(44, 44));
+                    UI.Place(ei.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(64, 64));
                 }
             }
 
@@ -192,16 +192,21 @@ namespace Aetherweave
         {
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // the tabs start under the currency pill (Layout Beta)
-            var tabs = Widgets.Row(right, 62, 10);
+            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // the tabs start under the currency pill
+            var tabs = Widgets.Row(right, 112, 8);
             tabs.anchorMin = new Vector2(0, 1); tabs.anchorMax = new Vector2(1, 1); tabs.pivot = new Vector2(0.5f, 1);
-            tabs.sizeDelta = new Vector2(0, 62); tabs.anchoredPosition = Vector2.zero;
+            tabs.sizeDelta = new Vector2(0, 112); tabs.anchoredPosition = Vector2.zero;
             foreach (var sec0 in Order)
             {
                 var sec = sec0;
                 var b = UI.Button(tabs, SectionNames[(int)sec], () => { if (section == sec) return; section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                UI.Size(b, 186, 60);   // seven tabs since Bound from Beyond joined (was 220 for six)
-                UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
+                // the picture over the name (27 Dec): seven thumb-sized tabs, and the names stay readable on a short screen
+                UI.Size(b, Mathf.Min(230f, (GameRoot.Room(530) - 48f) / Order.Length), 112);
+                var pic = UI.Image(b.transform, Color.white, Game.DB.MenuIcon(SectionIcons[(int)sec]), "Icon"); pic.preserveAspect = true; pic.raycastTarget = false;
+                if (pic.sprite == null) pic.color = Color.clear;
+                UI.Place(pic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(48, 48));
+                var tl = b.GetComponentInChildren<Text>(true);
+                if (tl != null) { UI.Fill(tl.rectTransform, 14, 58, 14, 10); tl.resizeTextForBestFit = true; tl.resizeTextMinSize = 15; tl.resizeTextMaxSize = 26; tl.verticalOverflow = VerticalWrapMode.Truncate; }
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
                     Relic.GemDot(b.transform); // a free deal is waiting
@@ -209,15 +214,12 @@ namespace Aetherweave
             }
             var body = UI.Node("Body", right);
             body.anchorMin = Vector2.zero; body.anchorMax = Vector2.one;
-            body.offsetMin = Vector2.zero; body.offsetMax = new Vector2(0, -76);
+            body.offsetMin = Vector2.zero; body.offsetMax = new Vector2(0, -122);
             var content = UI.Scroll(body, 14, 10);
-            var head = Widgets.Row(content, 64, 16);
-            var ht = UI.Text(head, SectionNames[(int)section], 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(ht, 600, 64);
-            var hh = UI.Text(head, section == ShopSection.Beyond ? "" : UI.ByDevice("Hold an item for details", "Hold the mouse on an item for details"), 20, UI.Mute, TextAnchor.MiddleLeft); // like the inventory
-            UI.Size(hh, 520, 64);
-            var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
-            UI.Size(note, -1, 36);
+            // the picked tab is the heading; one line says what the counter is for
+            bool hold = section != ShopSection.Beyond && section != ShopSection.Tianguis;
+            var note = UI.Text(content, SectionNotes[(int)section] + (hold ? "  <color=#8f8271>" + UI.ByDevice("Hold an item for details.", "Hold the mouse on an item for details.") + "</color>" : ""), 24, UI.Mute);
+            UI.Size(note, -1, GameRoot.Room(554) < 1500f ? 68 : 38);
             var list = Shop.Section(section).FindAll(i => !Shop.Hidden(i));   // used one-time items leave the store
             if (section == ShopSection.TotemHall) { TotemHall(content, list); return; }
             if (section == ShopSection.Beyond) { BeyondTab(content); return; }
@@ -235,15 +237,18 @@ namespace Aetherweave
                 UI.Size(e, -1, 60);
                 return;
             }
-            var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+            var grid = Widgets.GridOf(content, new Vector2(330, CardH), list.Count, GameRoot.Room(530 + 24));
             foreach (var item in list) Card(grid, item);
         }
+
+        /// <summary>How tall a shop card is, here and in the event stores: room for a thumb-tall price button.</summary>
+        public const float CardH = 476f;
 
         void TotemHall(RectTransform content, List<ShopItem> list)
         {
             if (list.Count > 0)
             {
-                var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+                var grid = Widgets.GridOf(content, new Vector2(330, CardH), list.Count, GameRoot.Room(530 + 24));
                 grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;   // lines up with the heading and the hero totems
                 foreach (var item in list) Card(grid, item);
             }
@@ -261,11 +266,11 @@ namespace Aetherweave
             foreach (var t0 in Ascension.Trades)
             {
                 var t = t0;
-                var row = Widgets.Row(content, 64, 16);
+                var row = Widgets.Row(content, 100, 16);
                 var ic = UI.Image(row, Color.white, t.rarity >= 5 ? Game.DB.totem5Icon : t.rarity == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, "Totem");
-                ic.preserveAspect = true; UI.Size(ic, 56, 56);
+                ic.preserveAspect = true; UI.Size(ic, 80, 80);
                 if (ic.sprite == null) ic.color = Color.clear;
-                UI.Size(UI.Text(row, t.cost + " " + Ascension.GeneralName(t.rarity) + "s  →  1 " + t.label, 26, Color.white, TextAnchor.MiddleLeft), 620, 64);
+                UI.Size(UI.Text(row, t.cost + " " + Ascension.GeneralName(t.rarity) + "s  →  1 " + t.label, 26, Color.white, TextAnchor.MiddleLeft), 620, 90);
                 var b = UI.Button(row, "Trade", () =>
                 {
                     var got = Ascension.DoTrade(t);
@@ -275,8 +280,8 @@ namespace Aetherweave
                     GameRoot.I.RefreshTopBar();
                     hopNext = true;
                     Rebuild();
-                }, Ascension.CanTrade(t) ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                UI.Size(b, 200, 60);
+                }, Ascension.CanTrade(t) ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Size(b, 220, 100);
                 b.interactable = Ascension.CanTrade(t);
             }
         }
@@ -345,19 +350,19 @@ namespace Aetherweave
                 // stock plaque
                 var plaque = UI.Image(card.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Stock");
                 UI.Trim(plaque, UI.SandstoneDark);
-                UI.Place(plaque.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(260, 30));
+                UI.Place(plaque.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 120), new Vector2(280, 32));
                 var sk = UI.Text(plaque.transform, stock, 18, soldOut ? UI.Red : UI.Parchment, TextAnchor.MiddleCenter);
                 UI.Fill(sk.rectTransform, 6, 0, 6, 0);
             }
             string label = soldOut ? "Sold out" : priceLabel;
-            var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : free ? BtnStyle.Free : BtnStyle.Gold, 24); // gold = pay, jade = free
-            UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(290, 58));
+            var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : free ? BtnStyle.Free : BtnStyle.Gold, 32); // gold = pay, jade = free
+            UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(300, 100));
             if (!soldOut && coinSprite != null)
             {
                 var coin = UI.Image(buy.transform, coinColor, coinSprite, "Coin");
                 coin.preserveAspect = true;
-                float cs = coinSprite == UI.Diamond ? 26 : 40;
-                UI.Place(coin.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(coinSprite == UI.Diamond ? 16 : 10, 0), new Vector2(cs, cs));
+                float cs = coinSprite == UI.Diamond ? 36 : 58;
+                UI.Place(coin.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(coinSprite == UI.Diamond ? 22 : 16, 0), new Vector2(cs, cs));
             }
             buy.interactable = !soldOut && canAfford;
             if (soldOut) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.55f; }
