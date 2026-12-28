@@ -21549,13 +21549,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "From the ridge the crew look down on the village of Cuauhtla. Coyote raiders carry sacks out of the granary while their beasts circle the square, kept in line with long goads. Among them march foreign soldiers in iron, boars, rams and badgers, and three huge hounds in steel helmets and breastplates give the orders.",
+     "text": "From the ridge, the crew look down on the village of Cuauhtla. Coyote raiders haul sacks out of the granary while their beasts circle the square.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Foreign soldiers in steel march among them: boars, rams and badgers. Three huge armoured hounds give the orders.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "They came back for the rest. Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead.",
+     "text": "The coyotes are from the hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21564,26 +21570,11 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "I know steel like that. Where I come from, every lord's guard wears it. I didn't think it had crossed the sea yet.",
+     "text": "I know that steel. Where I come from, every lord's guard wears it. I didn't think it had crossed the sea.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "Twenty of them. At least.",
-     "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Thirty, with the ones in the granary. I'd bet on thirty-two.",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -21597,7 +21588,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "And look at the beasts. They're bleeding where the goads hit them. They don't even want to be here.",
+     "text": "Look at the beasts. They're bleeding where the goads hit them. They don't even want to be here.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -21606,9 +21597,11 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord, we're six. Seven.",
+     "text": "There are thirty of them, young lord. We're six.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -21633,7 +21626,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the square a raider kicks over a basket. A small girl darts out to grab the spilled maize, and a beast swings its horns toward her.",
+     "text": "In the square, a raider kicks over a basket. A small armadillo girl darts out to grab the spilled maize, and a beast swings its horns toward her.",
      "choices": []
     },
     {
