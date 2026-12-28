@@ -227,9 +227,9 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
       ]))
 
 stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
-      ("The Empty Schoolroom", "steps", [
+      ("The Empty Schoolroom", "school", [
           ("N", "A small schoolroom off the temple plaza. Rows of practice boards, and no children. Elden, an old owl with ink on his fingers, stands at the front lecturing to empty mats."),
-          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning."),
+          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning."),
           ("S", "tezca_prince", "confused", "Where is everyone?"),
           ("S", "elden", "sad", "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them."),
           ("N", "He smooths the feathers over his brow."),
@@ -239,7 +239,7 @@ stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
       ]), None)
 
 stage("1-8", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
-      ("Cuica's Dance", "steps", [
+      ("Cuica's Dance", "school", [
           ("N", "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them."),
           ("N", "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing."),
           ("S", "cuica", "happy", "Twelve sad faces? On my street? Absolutely not."),

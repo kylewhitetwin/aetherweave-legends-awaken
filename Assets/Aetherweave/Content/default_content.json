@@ -20396,7 +20396,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Empty Schoolroom",
-   "background": "steps",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
@@ -20407,7 +20407,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning.",
+     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. That's more than I've had all morning.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -20461,7 +20461,7 @@
    "owner": "",
    "episode": -1,
    "title": "Cuica's Dance",
-   "background": "steps",
+   "background": "school",
    "lines": [
     {
      "kind": "Narrate",
