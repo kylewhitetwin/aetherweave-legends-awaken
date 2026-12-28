@@ -91,7 +91,7 @@ def jasper(c):   # a raccoon's hand: a small palm and five long thin fingers, al
 def kusi(c):   # a llama's foot: two long soft pads, side by side, with a blunt nail on each
     for s in (-1, 1):
         x = 256 + s * 48; c.move_to(x - s * 38, 400); c.curve_to(x - s * 44, 320, x - s * 30, 220, x + s * 4, 176); c.curve_to(x + s * 40, 210, x + s * 58, 320, x + s * 40, 396)
-        c.curve_to(x + s * 26, 430, x - s * 30, 430, x - s * 38, 400); c.fill(); blob(c, x + s * 2, 156, 13, 20, s * 6)
+        c.curve_to(x + s * 26, 430, x - s * 30, 430, x - s * 38, 400); c.fill(); blob(c, x + s * 2, 172, 17, 26, s * 6)
 
 
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons

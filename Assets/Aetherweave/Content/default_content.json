@@ -33541,7 +33541,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He takes a tall black hat with a long red feather from the table, sets it between his horns, and walks out. Neli follows him. At the edge of the tent she stops, for half a breath, with her back to them.",
+     "text": "He walks out. Neli follows him. At the edge of the tent she stops, for half a breath, with her back to them.",
      "choices": []
     },
     {
@@ -33861,14 +33861,14 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "ALDENT HAS A STUPID HAT!",
+     "text": "ALDENT HAS STUPID CLOTHES!",
      "choices": [],
      "emotion": "yelling"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Everybody stares at him. Across the valley, the mountain says it back: stupid hat... stupid hat... hat...",
+     "text": "Everybody stares at him. Across the valley, the mountain says it back: stupid clothes... stupid clothes... clothes...",
      "choices": []
     },
     {
