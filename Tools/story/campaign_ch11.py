@@ -415,20 +415,19 @@ stage("11-20", "The Breach", 96, 1.9, [[IS, IS, IH], [IS, IH, IH]],
 
 stage("11-21", "Boss: Elden in the temple district", 97, 1.95, [[IS, IS], [BE]],
       ("Boss: Elden in the temple district", "market_eve", [
-          ("N", "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned stall. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty."),
-          ("S", "elden", "sad", "Children. Run. Run, I said. I can't... stop..."),
-          ("S", "tezca_prince", "yelling", "Elden! It's us!"),
-          ("N", "The owl's head turns. In the great round eyes, for a moment, he is there."),
-          ("S", "elden", "sad", "Tezca. Stop me. Please. Before I hurt someone I've taught."),
-          ("S", "elden", None, "...That's twice I've had to ask you. How tiresome."),
-          ("S", "rowan", "determined", "Get the children behind us! Kusi, with me!"),
-          ("C", "tezca_prince", [("Shield the students!", "Get between him and the children!"),
-                                 ("Get the book!", "The book! Knock it out of his hands!")]),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned stall. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "elden", "text": "Children. Run. Run, I said. I can't... stop...", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Elden! It's us!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The owl's head turns. In the great round eyes, for a moment, he is there.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "elden", "text": "Tezca. Stop me. Please. Before I hurt someone I've taught.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "elden", "text": "...That's twice I've had to ask you. How tiresome.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Get the children behind us! Kusi, with me!", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Shield the students!", "reply": "Get between him and the children!"}, {"text": "Get the book!", "reply": "The book! Knock it out of his hands!"}]}),
       ]),
       ("Elden", "market_eve", [
-          ("N", "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the observatory roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his painted book, which has fallen from his hands."),
-          ("S", "elden", None, "Keep it, dear. I'll want it back."),
-      ]), boss=True)
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the star tower's roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his painted book, which has fallen from his hands.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "elden", "text": "Keep it, dear. I'll want it back.", "choices": [], "enter": "fade", "at": "left"}),
+      ]))
 
 stage("11-22", "The Hill Road", 97, 1.95, [[IS, IS, IS], [IS, IS, IH]],
       card("The Hill Road", "dusk", "Up the hill road toward the temple, house by house, with the fever in half the houses and soldiers in the other half. Xico at the front, shouting the one name he has been waiting to shout."))

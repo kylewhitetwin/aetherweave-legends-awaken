@@ -4737,7 +4737,7 @@
   },
   {
    "id": "5-9",
-   "name": "Boss: Elden on the observatory roof",
+   "name": "Boss: Elden on the star tower",
    "chapter": 4,
    "level": 22,
    "boss": true,
@@ -28043,7 +28043,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Guards hold the stair to the star tower. But under it lie the tombs of the old kings, and inside them is another way up. Nobody has walked it for a hundred years. The paintings on the walls show the way, if you can read them.",
+     "text": "Guards hold the stair to the star tower. But under it lie the tombs of the old kings, and inside them is another way up. Nobody has walked it since the king's grandfather sealed it. The paintings on the walls show the way, if you can read them.",
      "choices": [],
      "name": "Ix Kanul"
     },
@@ -28310,7 +28310,7 @@
    "id": "stage_5-9",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Elden on the observatory roof",
+   "title": "Boss: Elden on the star tower",
    "background": "night_ridge",
    "lines": [
     {
@@ -28415,7 +28415,7 @@
    "id": "stage_5-9_after",
    "owner": "",
    "episode": -1,
-   "title": "Elden",
+   "title": "Boss: Elden on the star tower",
    "background": "night_ridge",
    "lines": [
     {
@@ -38254,7 +38254,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the observatory roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his painted book, which has fallen from his hands.",
+     "text": "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the star tower's roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his painted book, which has fallen from his hands.",
      "choices": []
     },
     {

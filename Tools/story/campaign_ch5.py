@@ -186,7 +186,7 @@ stage("5-7", "Neli's Teachers", 36, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He's doing it again. He gave Neli away to save his city. Now he's keeping Elden to save it.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Yes. The first time, I was quiet. I will not be quiet twice.", "choices": [], "name": "Ix Kanul"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "She unrolls an old painted map.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Guards hold the stair to the star tower. But under it lie the tombs of the old kings, and inside them is another way up. Nobody has walked it for a hundred years. The paintings on the walls show the way, if you can read them.", "choices": [], "name": "Ix Kanul"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Guards hold the stair to the star tower. But under it lie the tombs of the old kings, and inside them is another way up. Nobody has walked it since the king's grandfather sealed it. The paintings on the walls show the way, if you can read them.", "choices": [], "name": "Ix Kanul"}),
           ("L", {"kind": "Say", "speaker": "nilo", "text": "I can read paintings! Mostly. I'll work it out.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Then go tonight, while the king thinks you're asleep. And prince... if you see her again, tell her I kept her brushes.", "choices": [], "name": "Ix Kanul"}),
       ]))
@@ -229,8 +229,8 @@ stage("5-8", "The Painted Halls", 38, 1.15, [[SS, GM], [SS, GM, SS]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind the painted stone, something is hollow. They put their shoulders to the slab, all of them together, and it slides. Cold air. Stars. And just above them, the sound of a chain.", "choices": []}),
       ]))
 
-stage("5-9", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
-      ("Boss: Elden on the observatory roof", "night_ridge", [
+stage("5-9", "Boss: Elden on the star tower", 39, 1.25, [[EL]], "",
+      ("Boss: Elden on the star tower", "night_ridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The crew climbs out onto the roof of the star tower. Stars everywhere, close enough to touch. In the middle stands the great star calendar, a ring of carved stone with a glowing shard at its heart.", "choices": []}),
           ("L", {"kind": "Picture", "label": "cg_12_star_calendar"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Chained to the calendar is an old owl with ink-stained fingers. He turns his head all the way round, and sees them.", "choices": []}),
@@ -245,7 +245,7 @@ stage("5-9", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
           ("L", {"kind": "Say", "speaker": "nilo", "text": "Climbing! Climbing is what I'm for!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Choice", "speaker": "elden", "text": "", "choices": [{"text": "Hold on, Elden.", "reply": "I am trying, dear. I am trying."}, {"text": "We'll get you home.", "reply": "Home. Yes. Hold on to that for me."}]}),
       ]),
-      ("Elden", "night_ridge", [
+      ("Boss: Elden on the star tower", "night_ridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nilo pulls the shard free and throws it down to the Weaver. A thread of light runs from it to the old owl, tight as a chain. The Weaver presses the shard against it, and the thread breaks with a sound like a small copper bell.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Elden sways, blinks his great eyes, and sits down very suddenly.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "elden", "text": "...Ah. That is much better. Tezca. Mazātl. The young man from my ceiling. And...", "choices": [], "enter": "fade", "at": "left"}),
