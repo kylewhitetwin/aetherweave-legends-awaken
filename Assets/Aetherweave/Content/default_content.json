@@ -32998,7 +32998,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Roadless Country",
-   "background": "sky",
+   "background": "high_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -33046,7 +33046,7 @@
    "owner": "",
    "episode": -1,
    "title": "Wayra's Camp",
-   "background": "camp",
+   "background": "general_tent",
    "lines": [
     {
      "kind": "Narrate",
@@ -33486,7 +33486,7 @@
    "owner": "",
    "episode": -1,
    "title": "Leoncio's Hounds",
-   "background": "sky",
+   "background": "high_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -33611,7 +33611,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Great Road",
-   "background": "sky",
+   "background": "high_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -33822,7 +33822,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Great Road",
-   "background": "sky",
+   "background": "high_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -33888,7 +33888,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Rope Bridges",
-   "background": "sky",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -33939,7 +33939,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Rope Bridges",
-   "background": "palace_hall_night",
+   "background": "runners_hut",
    "lines": [
     {
      "kind": "Narrate",
@@ -34128,7 +34128,7 @@
    "owner": "",
    "episode": -1,
    "title": "Rumi's Capital",
-   "background": "steps",
+   "background": "cloud_city",
    "lines": [
     {
      "kind": "Narrate",
@@ -34198,7 +34198,7 @@
    "owner": "",
    "episode": -1,
    "title": "Rumi's Capital",
-   "background": "steps",
+   "background": "cloud_city",
    "lines": [
     {
      "kind": "Narrate",
@@ -34240,7 +34240,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Caelum",
-   "background": "council",
+   "background": "cloud_throne",
    "lines": [
     {
      "kind": "Narrate",
@@ -34380,7 +34380,7 @@
    "owner": "",
    "episode": -1,
    "title": "Caelum",
-   "background": "council",
+   "background": "cloud_throne",
    "lines": [
     {
      "kind": "Narrate",
@@ -34623,7 +34623,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Cord-Keeper",
-   "background": "herald_passage",
+   "background": "cord_tower",
    "lines": [
     {
      "kind": "Narrate",
@@ -34968,7 +34968,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Bridge Between Armies",
-   "background": "night_ridge",
+   "background": "cloud_city_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -35049,7 +35049,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Bridge Between Armies",
-   "background": "sky",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -35260,7 +35260,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Leoncio",
-   "background": "sky",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -35317,7 +35317,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Leoncio",
-   "background": "sky",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -35437,7 +35437,7 @@
    "owner": "",
    "episode": -1,
    "title": "Peace",
-   "background": "council_eve",
+   "background": "cloud_throne",
    "lines": [
     {
      "kind": "Narrate",

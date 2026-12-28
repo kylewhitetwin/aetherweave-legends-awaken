@@ -80,7 +80,7 @@ stage("8-2", "The Roadless Country", 60, 1.25, [[DH, G], [DH, DH, G]], "road",
           ("L", {"kind": "Narrate", "speaker": "", "text": "He stops, and puts up one hand.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "...And be quiet. We're in somebody's dinner.", "choices": [], "emotion": "serious"}),
       ]),
-      ("The Roadless Country", "sky", [
+      ("The Roadless Country", "high_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "More days. The trees thin out. The air turns cold, and there isn't enough of it. Then the clouds open, and there they are: mountains behind mountains, white at the top.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "It's the painting. It's exactly the painting.", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Did the painting... mention... the stairs?", "choices": [], "emotion": "frightened", "enter": "fade", "at": "right"}),
@@ -89,7 +89,7 @@ stage("8-2", "The Roadless Country", 60, 1.25, [[DH, G], [DH, DH, G]], "road",
       ]))
 
 stage("8-3", "Wayra's Camp", 61, 1.0, [], "",
-      ("Wayra's Camp", "camp", [
+      ("Wayra's Camp", "general_tent", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Soldiers in red-and-white tunics stop the crew at spear-point. Thousands of tents, thousands of fires. They're marched to the biggest tent of all.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Inside, a young puma in a general's cap stands over a map. Beside him is a huge armoured mastiff with a scarred muzzle. And at the back sits a great bull in black and red, his horns tipped with gold, pulling on his gloves. There's a slim grey mockingbird at his shoulder.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca stops dead.", "choices": []}),
@@ -155,7 +155,7 @@ stage("8-4", "Leoncio's Hounds", 62, 1.25, [[IH, IH], [IH, IH, HD]], "",
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Good. Now live long enough to tell him. Listen.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Claws, on stone. A lot of them. War-hounds come up out of the dark in steel collars, and on every collar is the mark of an iron boot.", "choices": []}),
       ]),
-      ("Leoncio's Hounds", "sky", [
+      ("Leoncio's Hounds", "high_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn. The crew is bandaging bites when a tall llama in a red-and-cream tunic comes running down the steps, a long knotted cord swinging from his belt. He sees the blood, and stops.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Hounds. I heard them from the third bridge. Sit.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He kneels down by Tlachi, washes the bite with water from his flask, and winds a clean strip of cloth round it, quick and tight.", "choices": []}),
@@ -174,7 +174,7 @@ stage("8-4", "Leoncio's Hounds", 62, 1.25, [[IH, IH], [IH, IH, HD]], "",
       ]))
 
 stage("8-5", "The Great Road", 63, 1.25, [[W, NM], [W, NM, NM]], "",
-      ("The Great Road", "sky", [
+      ("The Great Road", "high_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Noon, on the great road. Stone steps climb the mountainside, with potato terraces falling away on both sides. Kusi walks in front, counting under his breath. Tezca walks at the back.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He hasn't eaten. He's holding his own wrist, because his hand won't stop shaking.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "You should have some bread, young lord.", "choices": [], "enter": "fade", "at": "left"}),
@@ -206,7 +206,7 @@ stage("8-5", "The Great Road", 63, 1.25, [[W, NM], [W, NM, NM]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Porters come running down the road toward them. They've dropped their baskets.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Porters don't run. Not ever. Something's behind them.", "choices": [], "emotion": "serious"}),
       ]),
-      ("The Great Road", "sky", [
+      ("The Great Road", "high_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "They rest on a wall, with their legs hanging over the clouds.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "When the old king died, he left one crown and two sons. Rumi's the older one. Wayra's the better soldier. When they were small they used to race me down these steps. Wayra always won. Rumi always said he'd let him.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "What happened to them?", "choices": [], "enter": "fade", "at": "right"}),
@@ -217,7 +217,7 @@ stage("8-5", "The Great Road", 63, 1.25, [[W, NM], [W, NM, NM]], "",
       ]))
 
 stage("8-6", "The Rope Bridges", 63, 1.25, [[C, C], [C, SD]], "",
-      ("The Rope Bridges", "sky", [
+      ("The Rope Bridges", "great_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "A bridge of woven grass, swaying over a gorge so deep that the river is a thread. Kusi crosses at a run. Tlachi crosses with his eyes shut.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Halfway over, somebody is already sitting on the edge: a raccoon in a mask, swinging his feet over the drop, reading somebody else's letter.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "\"To Tezca, wherever he's got to.\" That's you, isn't it? Nineteen days I've been walking. And that's the only address they gave me.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -225,7 +225,7 @@ stage("8-6", "The Rope Bridges", 63, 1.25, [[C, C], [C, SD]], "",
           ("L", {"kind": "Say", "speaker": "jasper", "text": "Sign here. And here. And you might want to duck.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Wings. Something comes up out of the gorge, screaming.", "choices": []}),
       ]),
-      ("The Rope Bridges", "palace_hall_night", [
+      ("The Rope Bridges", "runners_hut", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night, in a runners' hut by the road. A small fire. Mapach tips his bag out on the floor.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Nineteen days? I'd have done it in twelve.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "I use rooftops.", "choices": [], "enter": "fade", "at": "right"}),
@@ -256,7 +256,7 @@ stage("8-6", "The Rope Bridges", 63, 1.25, [[C, C], [C, SD]], "",
       ]))
 
 stage("8-7", "Rumi's Capital", 64, 1.3, [[IW, IW], [IW, IW, IW]], "",
-      ("Rumi's Capital", "steps", [
+      ("Rumi's Capital", "cloud_city", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The road climbs over one last pass, and there it is: a city of fitted stone on a mountaintop, so high that clouds drift through its streets. There's gold on the temple walls, and a great sun over the palace gate.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "I take it back. There are rooftops.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "At the gate, warriors in red-and-white tunics level their spears.", "choices": []}),
@@ -266,7 +266,7 @@ stage("8-7", "Rumi's Capital", 64, 1.3, [[IW, IW], [IW, IW, IW]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "We were prisoners in his tent!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Take them!", "choices": [], "name": "Rumi"}),
       ]),
-      ("Rumi's Capital", "steps", [
+      ("Rumi's Capital", "cloud_city", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The guards fall back through the gate, up the palace terraces, past fountains fed by melted snow.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "We didn't come here to fight his guards.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I know. But we have to get close enough for him to hear us.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -274,7 +274,7 @@ stage("8-7", "Rumi's Capital", 64, 1.3, [[IW, IW], [IW, IW, IW]], "",
       ]))
 
 stage("8-8", "Boss: Caelum", 65, 1.35, [[CA]], "",
-      ("Boss: Caelum", "council", [
+      ("Boss: Caelum", "cloud_throne", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The throne room. On a stone seat sits an older puma with a fringe of red wool across his brow. He looks as if he hasn't slept for a month. On his chest, set in a disc of gold, a shard is glowing.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Your Majesty. It's me. You know me.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "I thought I did.", "choices": [], "name": "Rumi", "enter": "fade", "at": "right"}),
@@ -293,7 +293,7 @@ stage("8-8", "Boss: Caelum", 65, 1.35, [[CA]], "",
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Yes, I do. He'd only be angry with a stranger. With me, he might be sorry.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Choice", "speaker": "kusi", "text": "", "choices": [{"text": "Kusi, go for the shard!", "reply": "Going!"}, {"text": "Everyone, hold the leopard!", "reply": "Hold him! I'll do the running!"}]}),
       ]),
-      ("Caelum", "council", [
+      ("Caelum", "cloud_throne", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "They aren't holding him. Reyn's blade is on the far side of the room. Mapach is on the floor, with one arm folded under him. Tezca swings, and the leopard isn't there. He's behind him. One, two, three.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Kusi is three steps from the throne when a guard's spear comes down in front of him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Finish it!", "choices": [], "name": "Rumi", "enter": "fade", "at": "left"}),
@@ -332,7 +332,7 @@ stage("8-8", "Boss: Caelum", 65, 1.35, [[CA]], "",
       ]))
 
 stage("8-9", "The Cord-Keeper", 66, 1.0, [], "",
-      ("The Cord-Keeper", "herald_passage", [
+      ("The Cord-Keeper", "cord_tower", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night, in a cell at the top of the cord-keepers' tower. Thousands of knotted cords hang from the rafters, like the roots of a forest. The cloth over the doorway lifts, and an old condor comes in, bent and slow, with a torch in one claw.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Master Yupanqui!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Kusi. I taught you to tie knots. Not to steal from kings.", "choices": [], "name": "Yupanqui", "enter": "fade", "at": "right"}),
@@ -383,7 +383,7 @@ stage("8-9", "The Cord-Keeper", 66, 1.0, [], "",
       ]))
 
 stage("8-10", "The Bridge Between Armies", 66, 1.35, [[IW, IH], [IW, IH, IW]], "",
-      ("The Bridge Between Armies", "night_ridge", [
+      ("The Bridge Between Armies", "cloud_city_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Down from the tower before dawn. The city is awake already. In every doorway, somebody is saying goodbye.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "An old woman ties a red thread round her grandson's wrist. He's about Tochin's age, and his helmet is too big. Children pass stones up to the wall, hand to hand, in a long line. Nobody is crying. That's the worst part.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "That's Asto. He bakes the bread. That's Illa, she teaches the little ones. They aren't soldiers. The soldiers are all on the other side, with Wayra.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
@@ -395,7 +395,7 @@ stage("8-10", "The Bridge Between Armies", 66, 1.35, [[IW, IH], [IW, IH, IW]], "
           ("L", {"kind": "Say", "speaker": "kusi", "text": "My mother's in the third valley.", "choices": [], "emotion": "frightened"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Hounds, on the road ahead. Leoncio doesn't want anybody getting there in time.", "choices": []}),
       ]),
-      ("The Bridge Between Armies", "sky", [
+      ("The Bridge Between Armies", "great_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn. The great bridge is one long span of rope, hung over a gorge full of cloud. On one side stand the king's bakers and teachers and old men, holding slings. On the other stands Prince Wayra's army, rank behind rank, right back to the edge of the sky.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Here and there, somebody on one side sees somebody he knows on the other. A hand goes up to wave. Then it comes down again.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In the middle, on the planks, Leoncio walks up and down like a dog between two butchers.", "choices": []}),
@@ -428,14 +428,14 @@ stage("8-10", "The Bridge Between Armies", 66, 1.35, [[IW, IH], [IW, IH, IW]], "
       ]))
 
 stage("8-11", "Boss: Leoncio", 67, 1.4, [[IH, IH], [LE]], "",
-      ("Boss: Leoncio", "sky", [
+      ("Boss: Leoncio", "great_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The mastiff throws back his head and howls. War-hounds pour onto the bridge from both ends, and into both armies at once.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Two halves, or nothing. It's all the same to my lord.", "choices": [], "name": "Leoncio", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Weaver! Behind me!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "The bridge won't hold all of them!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Stop Leoncio, and we stop the hounds!", "reply": "Together, then!"}, {"text": "Hold the bridge!", "reply": "Holding!"}]}),
       ]),
-      ("Boss: Leoncio", "sky", [
+      ("Boss: Leoncio", "great_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The mastiff goes down on one knee, his armour split open. He looks up at Tezca, and grins. Then he brings his axe down on the great rope beside him.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The rope goes with a crack like thunder. The whole bridge drops on one side. Planks spin away into the cloud, and nobody hears them land.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the king's side, the broken end is whipping across the stones. Rumi throws himself on it. It drags him toward the edge, on his knees, with his crown gone.", "choices": []}),
@@ -455,7 +455,7 @@ stage("8-11", "Boss: Leoncio", 67, 1.4, [[IH, IH], [LE]], "",
       ]))
 
 stage("8-12", "Peace", 68, 1.0, [], "",
-      ("Peace", "council_eve", [
+      ("Peace", "cloud_throne", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "That evening the throne room is full, and nobody is standing in the right place. Bakers are sitting with captains. Rumi is on the steps, not on the seat, with his hands bandaged. So are Wayra's.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Our father died holding both our hands. He said, \"Look after your brother.\" I never knew which one of us he meant.", "choices": [], "name": "Rumi", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Wayra looks at his bandages.", "choices": []}),
