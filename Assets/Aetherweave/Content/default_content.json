@@ -40280,14 +40280,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They run. The long causeway goes east across the lake, and behind them the city is still asleep. It's three days to Ehecatepec, or two and a half if nobody sits down. Kusi sets the pace.",
+     "text": "They run. The long causeway goes east across the lake, in the dark.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mazātl has stuffed bandages into every bag. He can't come with them. The clinic is full of fever from the coast.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Three days to Ehecatepec! Two and a half, if nobody sits down!",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -40296,16 +40299,30 @@
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Where's Mazātl?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He can't come. The clinic's full of fever from the coast. He's put bandages in every bag, though. And in my helmet.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
      "text": "Don't look at how far it is! Look at the next stone!",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -40327,27 +40344,47 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "On the shore road, Reyn throws up one paw. There are eyes in the dark, a lot of them, coming fast. Wolves, and boars, and things from the high woods that never come down to the lake.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Stop. Eyes, in the dark. A lot of them.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Wolves?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Wolves, and boars, and things from the high woods. They never come down to the lake.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Are they hunting us?",
+     "choices": [],
+     "emotion": "frightened"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "They're not hunting. They're running away.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "From what?",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerright"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -40368,7 +40405,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The third morning. The pass between the two snow mountains. The air is so cold and so thin that it hurts to breathe it. Bram stopped complaining yesterday. That's how tired they are.",
+     "text": "The third morning. The pass between the two snow mountains.",
      "choices": []
     },
     {
@@ -40381,60 +40418,91 @@
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody else is able to answer him.",
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Can't. Breathe.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "You haven't complained since yesterday!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Can't. Complain.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then they come over the top. Below them is a wide green plain, and in the middle of it there's a mountain with corners. Tezca stares at it. Somebody built that.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Is that... that mountain's got corners.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "That is not a mountain. Somebody built it.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "...It's bigger than ours.",
      "choices": [],
-     "emotion": "awe",
-     "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Beside it, a thin line of smoke is going up from the city.",
-     "choices": []
+     "emotion": "awe"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Cooking fires?",
+     "text": "There's smoke, over the city. Cooking fires?",
      "choices": [],
      "enter": "fade",
-     "at": "centerleft"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mateo looks at it for a long time. He was a soldier for many years, and he knows what a city's breakfast looks like.",
-     "choices": []
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "No.",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "sad"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "After that, Kusi doesn't need to set the pace.",
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "How can you tell?",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I was a soldier for many years. I know what a city's breakfast looks like.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Kusi. Can you go any faster?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...Yes.",
+     "choices": [],
+     "emotion": "determined"
     }
    ]
   },
