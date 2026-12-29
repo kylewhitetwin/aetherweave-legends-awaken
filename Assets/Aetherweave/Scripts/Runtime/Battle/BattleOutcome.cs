@@ -32,7 +32,7 @@ namespace Aetherweave
         public bool IsEvent { get { return ev != null && mission != null; } }
         public bool IsTower { get { return tower != null; } }
         public bool IsDungeon { get { return dungeon != null; } }
-        public string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        public string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.Mission.id + " · " + stage.displayName; } }
         /// <summary>The label on the battle's small tablet: an event fight goes by its own name, without the event's.</summary>
         public string ShortLabel { get { return IsEvent ? mission.displayName : StageLabel; } }
         public AudioClip MusicClip { get { return IsTrial ? Game.DB.BossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
@@ -68,7 +68,7 @@ namespace Aetherweave
             if (IsDungeon) { DungeonSys.Fight(); return; }
             if (IsTower) { TowerSys.Start(tower, floor); return; }
             if (IsEvent) { EventSys.Start(ev, mission); return; }
-            GameRoot.I.Navigate(ScreenId.Battle, stage);
+            GameRoot.I.Navigate(ScreenId.Battle, stage.Mission);   // a mission of two fights starts again from its first
         }
 
         /// <summary>The retreat question (the Depths end the run; event stamina isn't returned).</summary>
@@ -87,21 +87,23 @@ namespace Aetherweave
             if (!won && IsTower) { TowerDefeat(); yield break; }
             if (won && IsEvent) { yield return EndEvent(); yield break; }
             if (!won && IsEvent) { EventDefeat(); yield break; }
+            if (won && stage.secondFight != null) { yield return GoOn(); yield break; }
             if (won)
             {
                 var cfg = Cfg;
+                var main = stage.Mission;   // a second fight clears, and pays for, the mission it ends
                 Game.Save.battlesWon++;
                 int levelsUp = Account.AddXp(20 + stage.level * 2);
-                bool first = !Game.Save.cleared.Contains(stage.id);
-                if (first) Game.Save.cleared.Add(stage.id);
-                int threads = first ? BeyondShop.OnStageCleared(stage) : 0;   // Bound from Beyond: a chapter's last stage pays once
-                StageRules.RecordWin(stage, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
+                bool first = !Game.Save.cleared.Contains(main.id);
+                if (first) Game.Save.cleared.Add(main.id);
+                int threads = first ? BeyondShop.OnStageCleared(main) : 0;   // Bound from Beyond: a chapter's last stage pays once
+                StageRules.RecordWin(main, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
                 // the campaign doesn't grade its fights (Kyle, 27 Dec): every win counts as three stars, so the first one always pays
                 // the three-star gems too. A win from before the change that had fewer pays the rest the next time. Stars are kept
                 // for events (ResultsUI still draws them when it is given some).
                 bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer
-                int starGems = Game.SetStars(stage.id, 3) < 3 ? cfg.threeStarGems : 0;
+                int starGems = Game.SetStars(main.id, 3) < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
@@ -110,21 +112,22 @@ namespace Aetherweave
                 var levelled = new List<string>();
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
-                var joined = first ? MissionHeroes.Grant(stage) : new List<MissionHeroes.Joined>();
+                var joined = first ? MissionHeroes.Grant(main) : new List<MissionHeroes.Joined>();
+                if (first) Act1Gift.Grant();   // Ari's oar comes with him (11-11)
                 Game.Commit();
                 if (!quiet) AudioManager.I.Sfx("coin");
                 // a stage's closing scene plays on the first clear only (replays skip it)
                 if (stage.outroScene != null && first)
                 {
                     bool done = false;
-                    GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
+                    GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + main.id);
                     while (!done && GameRoot.I.Story.IsOpen) yield return null;
                 }
                 // who joined, one at a time, after the story and before the results
                 if (joined.Exists(j => j.dupLabel == null))
                 {
                     bool shown = false;
-                    MissionHeroes.Show(stage, joined, () => shown = true);
+                    MissionHeroes.Show(main, joined, () => shown = true);
                     while (!shown) yield return null;
                 }
                 // the results layer: banner, party EXP, rewards, then Home / Retry / Next
@@ -150,13 +153,13 @@ namespace Aetherweave
                 if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
                 if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");
                 if (first) foreach (var bs in Game.DB.bonusStories)
-                    if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
+                    if (bs != null && bs.stage == main.id && bs.hero != null && bs.story != null)
                         notes.Add("<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color>");
                 // during the tutorial, a clear that unlocks something sends you to see it before the next stage
                 var opened = new List<string>();
-                if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
+                if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == main.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
                 // (what's new is the main button's second line now, not a note)
-                int idx = Game.DB.stages.IndexOf(stage);
+                int idx = Game.DB.stages.IndexOf(main);
                 ResultsUI.Btn nextBtn;
                 if (opened.Count > 0) { nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign)); nextBtn.caption = "New: " + string.Join(", ", opened.ToArray()); }
                 else if (idx >= 0 && idx + 1 < Game.DB.stages.Count && Game.DB.stages[idx + 1] != null && Game.DB.stages[idx + 1].InCampaign)
@@ -172,11 +175,11 @@ namespace Aetherweave
                 if (quiet)
                 {
                     // the muted page, without the fighter's card or "First clear!"
-                    ResultsUI.Show(root, false, "The story goes on", stage.id + "  ·  " + stage.displayName, null, rewards, notes,
+                    ResultsUI.Show(root, false, "The story goes on", main.id + "  ·  " + stage.displayName, null, rewards, notes,
                         new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Again", Retry), nextBtn);
                     yield break;
                 }
-                ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
+                ShowResults(true, main.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
                     new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Again", Retry), nextBtn, null, -1, null, first ? "First clear!" : null);
             }
             else
@@ -185,10 +188,23 @@ namespace Aetherweave
                 var notes = lentHero != null && lentHero.lendOnly
                     ? new List<string> { lentHero.ShortName + " is lent for this fight, so training won't change it. Time his Skill and Ultimate, and try again." }
                     : new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
-                ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
+                ShowResults(false, stage.Mission.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
                     new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
                     new ResultsUI.Btn("Try again", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
             }
+        }
+
+        /// <summary>The first of a mission's two fights is won: its closing scene (until the mission has been cleared), then the
+        /// second fight. Nothing is paid or saved yet; losing the second fight tries that one again.</summary>
+        IEnumerator GoOn()
+        {
+            if (stage.outroScene != null && !Game.Save.cleared.Contains(stage.Mission.id))
+            {
+                bool done = false;
+                GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.Mission.id);
+                while (!done && GameRoot.I.Story.IsOpen) yield return null;
+            }
+            GameRoot.I.Navigate(ScreenId.Battle, stage.secondFight);
         }
 
         /// <summary>EXP and bond for everyone who fought. A lent hero's go to the player's own copy (Kyle, 27 Dec), so a weak one

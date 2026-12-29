@@ -47,6 +47,13 @@ namespace Aetherweave
         public StoryScene introScene;
         [Tooltip("Optional scene played after victory.")]
         public StoryScene outroScene;
+        [Header("A second fight (Chapter XI)")]
+        [Tooltip("The mission goes straight on to this fight after its closing scene. Only the last fight clears the mission and pays. It isn't in the campaign's list.")]
+        public StageData secondFight;
+        [Tooltip("On a second fight: the mission it belongs to.")]
+        public StageData firstFight;
+        /// <summary>The mission a fight belongs to: itself, unless it is a mission's second fight.</summary>
+        public StageData Mission { get { return firstFight != null ? firstFight : this; } }
         /// <summary>The team power that makes this a fair fight. Campaign stages are each fitted to an everyday team of their
         /// level (Tools/sim, fit mode), so their level says it all; elsewhere the enemy multipliers count too.</summary>
         public int RecommendedPower

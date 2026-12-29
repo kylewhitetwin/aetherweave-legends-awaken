@@ -116,6 +116,34 @@ def elden(c):   # an owl's foot: three long toes spread forward, one short toe b
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
 
 
+def dog(c, pad=1.0, toe=1.0, claw=30):   # a wolf's paw: a rounded three-cornered pad and four toes, claws out
+    c.save(); c.translate(256, 356); c.scale(pad, pad); c.move_to(0, -62); c.curve_to(58, -58, 88, 4, 84, 42); c.curve_to(74, 66, 28, 54, 0, 54); c.curve_to(-28, 54, -74, 66, -84, 42); c.curve_to(-88, 4, -58, -58, 0, -62); c.fill(); c.restore()
+    for x, y, a in ((150, 292, -20), (214, 226, -6), (298, 226, 6), (362, 292, 20)): finger(c, x, y, a, 32 * toe, 30 * toe, 26 * toe, claw)
+
+
+def garrick(c):   # a lion's paw: broad, with the pocks a forge leaves across the pad
+    cat(c, toe=1.06); c.set_operator(cairo.OPERATOR_CLEAR)
+    for x, y, r in ((206, 344, 9), (238, 392, 6), (284, 330, 7), (318, 372, 10), (262, 364, 5), (190, 392, 5), (206, 178, 7), (376, 270, 6)): blob(c, x, y, r, r)
+    c.set_operator(cairo.OPERATOR_OVER)
+
+
+def griff(c):   # an African wild dog's paw: long and lean, the two middle toes joined at the base
+    dog(c, .84, .86, 38); blob(c, 256, 246, 34, 14)
+
+
+def bartholomew(c):   # a grey wolf's paw: big and square
+    dog(c, 1.12, 1.1, 34)
+
+
+def ishan(c):   # an arctic fox's paw: small and round, the fur showing between the toes
+    dog(c, .72, .74, 20)
+    for x, y, a in ((196, 330, -40), (232, 286, -14), (280, 286, 14), (316, 330, 40)): blob(c, x, y, 7, 15, a)
+
+
+def ari(c):   # a giant otter's hand: as wide as a paddle, five toes with the web spread between them
+    c.save(); c.translate(256, 300); c.scale(1.34, 1.34); c.translate(-256, -318); marrek(c); c.restore()
+
+
 def paint(hero, out):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, N, N); c = cairo.Context(s); c.set_source_rgba(1, 1, 1, 1); globals()[hero](c)
     a = np.frombuffer(bytes(s.get_data()), np.uint8).reshape(N, N, 4)[:, :, 3].astype(np.float32) / 255

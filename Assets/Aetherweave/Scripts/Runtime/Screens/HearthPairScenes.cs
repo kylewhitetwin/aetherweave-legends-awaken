@@ -227,7 +227,7 @@ namespace Aetherweave
                         "~It's a shawl. It has fish on it. Kanek holds it, and for once he can't seem to find his grin.",
                         "D:...I'll see that she gets it.",
                         "~The next morning there are two sacks on the step. The second one has a silver piece in it. Nobody in Tonatitlan has the least idea what to do with a silver piece.") },
-                    new PairScene { title = "One fair hand", place = "The Fishers' Dock", need = "11-15", night = true, lines = Sc("marrek",
+                    new PairScene { title = "One fair hand", place = "The Fishers' Dock", need = "11-12", night = true, lines = Sc("marrek",
                         "~Night on the Fishers' Dock. There's an upturned basket with a lamp on it. Kanek is wearing the shawl. Neither of them has dealt the cards.",
                         "N:Sit down, Weaver. We're not playing. We're just sitting near it.",
                         "@hildergrant|N:He asked me what the worst sale I ever made was. As a joke.",

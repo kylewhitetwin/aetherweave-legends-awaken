@@ -36,7 +36,8 @@ def rules(st):
     if st.get('winAt'): r+=f'x.winAt={st["winAt"]}f; '
     return r+''.join(f'x.loans.Add("{h}"); ' for h in st.get('loans',[]))+''.join(f'x.joins.Add("{h}"); ' for h in st.get('joins',[]))
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
-for name,st in [(s['id'],s) for s in d['stages']]+[(n,m) for n,m in EVM if m.get('kind')!='Story']:
+SECOND=d.get('secondFights',[])   # a mission's second fight (Chapter XI)
+for name,st in [(s['id'],s) for s in d['stages']+SECOND]+[(n,m) for n,m in EVM if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
     o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; x.enemyAttack={st.get("attack",1)}f; {rules(st)}{w} CAMP.Add(x); CAMPN.Add("{name}");}}')
 o.append('var GOALS=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(n,m['goal']) for n,m in EVM if m.get('goal'))+'};')
@@ -50,8 +51,8 @@ for f in dg['floors']:
 if 'PATH[' in open(BODY).read():
     pj=json.load(open('Tools/sim/path.json'))['chapters']
     o.append('var PATH=new float[][]{'+','.join('new[]{'+','.join(str(float(c[k]))+'f' for k in ('asc','weapon','weaponAsc','relic','moves'))+'}' for c in pj)+'};')
-    o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages'] if s.get('soloHero') or s.get('solo'))+'};')
-    o.append('var REQ=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s['requiredHero']) for s in d['stages'] if s.get('requiredHero'))+'};')
+    o.append('var SOLO=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s.get('soloHero') or s.get('solo')) for s in d['stages']+SECOND if s.get('soloHero') or s.get('solo'))+'};')
+    o.append('var REQ=new Dictionary<string,string>{'+','.join('{"%s","%s"}'%(s['id'],s['requiredHero']) for s in d['stages']+SECOND if s.get('requiredHero'))+'};')
 o.append(open(BODY).read())
 o.append('}}')
 open(OUT,'w').write('\n'.join(o))

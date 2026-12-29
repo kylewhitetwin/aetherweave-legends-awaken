@@ -6169,12 +6169,12 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": case "ishan/ishan_final1": case "ishan/ishan_final2": return "8-3";
                 // owner, 26 Dec: Thane crossed on the company's ships; he joins at 2-7 (28 Dec)
                 case "thane/bath": case "thane/room": case "thane/thane_final1": case "thane/thane_final2": return "2-7";
-                // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-9); his room after the siege's lake battle (11-15)
+                // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-9); his room after the siege's lake battle (11-12)
                 // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-11); his room and final scene after the Spring Run (11-19)
                 case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-11";
-                case "garrick/room": return "11-10";   // Kyle, 28 Dec: after the night at the forge
+                case "garrick/room": return "11-7";   // Kyle, 28 Dec: after the night at the forge
                 case "kusi/room": case "kusi/kusi_final1": case "kusi/kusi_final2": return "11-19";
-                case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-15";
+                case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-12";
                 case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-9";
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Garrick's forge by night (11-10): the day painting with the daylight taken out of the doorway and windows and the room
+"""Garrick's forge by night (11-7): the day painting with the daylight taken out of the doorway and windows and the room
 lit by its fire. A stand-in until Muse paints it. Run from the repo root."""
 import cv2, numpy as np
 D = 'Assets/Aetherweave/Art/Backgrounds/'

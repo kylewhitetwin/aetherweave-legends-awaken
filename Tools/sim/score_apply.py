@@ -7,7 +7,7 @@ fit = {q[1]: q for f in ('fit', 'fitevents') if os.path.exists('Tools/sim/out/sc
        for q in (l.rstrip('\n').split('\t') for l in open('Tools/sim/out/score_%s.tsv' % f)) if q[0] == 'F'}
 d = json.load(open(P, encoding='utf8')); done = 0
 # the first event's fights go by their id, the others' by event and id, as in gen_sim3.py
-for pre, lst in [('', d['stages'])] + [('' if n == 0 else e['id'] + ':', e['missions']) for n, e in enumerate(d['events'])]:
+for pre, lst in [('', d['stages']), ('', d.get('secondFights', []))] + [('' if n == 0 else e['id'] + ':', e['missions']) for n, e in enumerate(d['events'])]:
     for i, s in enumerate(lst):
         if pre + s['id'] not in fit or not s.get('waves'): continue
         out = {}

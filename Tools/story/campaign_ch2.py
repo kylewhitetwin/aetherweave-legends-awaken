@@ -127,7 +127,7 @@ stage("2-3", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
 
 stage("2-4", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
       ("Empty Fields", "empty_fields", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Maize fields east of the forest. No one is working them. Farmhouse doors hang open.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Maize fields east of the forest. No one is working them. The cloths in the farmhouse doorways have been torn down.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "No cooking fires. They've been gone two days, maybe three.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Stage", "speaker": "reyn", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tochin has stopped at a bean patch, its poles knocked flat. He starts standing them back up, one by one.", "choices": []}),

@@ -3,7 +3,7 @@ The chapter scripts call apply() on each stage they write, so a rerun keeps the 
 them into default_content.json as it stands (nothing else in it changes)."""
 import json, os
 
-# the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). 11-23 and 11-28 are in campaign_ch11.py.
+# the story picks the fighter: alone (soloHero) or with the player's team (requiredHero). the siege's duels and second fights are in campaign_ch11.py.
 RULES = {
     "10-6": {"joins": ["hildergrant"], "joinLines": ["I bet on winners. You aren't winning. I'm betting on you anyway."]},
     "10-5": {"joins": ["noct"], "joinLines": ["The living are a harder audience. I'll need the practice."]},
@@ -25,7 +25,13 @@ RULES = {
     "4-13": {"joins": ["xico"], "joinLines": ["I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."], "requiredHero": "tezca_prince"},
     "6-10": {"soloHero": "bram"},
     "10-9": {"requiredHero": "bram"},
+    "11-7": {"joins": ["garrick", "griff"]},
+    "11-11": {"joins": ["ari"]},                 # with his oar (Act1Gift)
+    "11-12": {"joins": ["ishan"]},
+    "11-20": {"requiredHero": "tavi"},           # he carries the news down the street
+    "11-24": {"requiredHero": "balam"},          # he holds the last bridge with the crew
     "11-26": {"requiredHero": "kael"},
+    "11-29": {"joins": ["bartholomew"]},
 }
 
 # hector = Tlachi, kael = Mateo, marrek = Kanek. Only heroes who are on the crew and in that scene, never one who is the enemy there.
@@ -66,19 +72,16 @@ _set(9, 5, 7, "hector", "kusi", "kael")           # Mateo changes sides at 9-4
 _set(9, 8, 8, "kael", "hector", "reyn")
 _set(9, 10, 10, "ari", "kusi", "kael")
 _set(10, 4, 13, "bram", "kael", "hector")
-_set(11, 2, 2, "hector", "reyn", "bram")
-_set(11, 5, 5, "reyn", "xico", "kael")
-_set(11, 6, 6, "ari", "xico", "kael")
-_set(11, 8, 8, "hector", "xico", "bram")
-_set(11, 9, 12, "hector", "reyn", "bram")
-_set(11, 14, 15, "ari", "marrek", "xico")          # 11-13 splits the crew: the lake...
-_set(11, 16, 16, "hector", "bram", "kael")         # ...and the south causeway
-_set(11, 17, 17, "reyn", "xico", "kael")
+_set(11, 3, 3, "reyn", "xico", "kael")
+_set(11, 6, 6, "hector", "reyn", "bram")
+_set(11, 9, 9, "hector", "reyn", "bram")
+_set(11, 11, 12, "ari", "marrek", "xico")          # 11-10 splits the crew: the lake...
+_set(11, 13, 13, "hector", "reyn", "kael")         # ...and the south causeway
+_set(11, 14, 14, "hector", "bram", "kael")
+_set(11, 16, 16, "reyn", "kael")
 _set(11, 19, 19, "pizo", "kusi", "ari")
-_set(11, 20, 20, "hector", "bram", "xico")
-_set(11, 21, 21, "kusi", "hector", "reyn")
-_set(11, 22, 22, "xico", "bram", "hector")
-_set(11, 25, 25, "hector", "kael", "bram")
+_set(11, 21, 21, "kusi", "tavi", "rowan")
+_set(11, 22, 22, "xico", "bram")
 
 
 def apply(st):

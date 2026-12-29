@@ -274,7 +274,7 @@ namespace Aetherweave
         public string farmVisitDay = "";
         public List<string> farmTalked = new List<string>();
         public int farmFinds;
-        /// <summary>Ari, the gift for finishing Act 1 (Lin until 27 Dec), has been given (Act1Gift; once per save).</summary>
+        /// <summary>Ari's Steering Oar has been given (Act1Gift; once per save). It was the gift for finishing Act 1 until 29 Dec.</summary>
         public bool act1Gift;
         /// <summary>The stages whose hero rewards have been given (MissionHeroes; once per save).</summary>
         public List<string> heroRewards = new List<string>();

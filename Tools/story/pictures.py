@@ -19,11 +19,11 @@ PLACES = [
  ("stage_9-8_after", "cg_16_lagoon_shard", "Queen Jaci sets down her spear", "For longer than anyone remembers"),
  ("stage_10-5", "cg_17_empty_plaza", "Bram has gone ahead, alone", "This is the boar's."),
  ("stage_10-11", "cg_05_ring_of_spears", "Aldent walks through the ring", "My lord says: you carried his stones"),
- ("stage_11-7", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),
- ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the stone.", "Next life. You're buying."),
- ("stage_11-24", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
- ("stage_11-27_after", "cg_07_father_falls", "Tezca kneels by his father", None),
- ("stage_11-28_after", "cg_20_wheel_breaks", "He falls. And the Sunstone", "He falls. And the Sunstone"),
+ ("stage_11-4", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),
+ ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the shard", "The Weaver closes both hands round the shard"),
+ ("stage_11-25", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
+ ("stage_11-27b_after", "cg_07_father_falls", "Balam's eyes are open.", None),
+ ("stage_11-28b_after", "cg_20_wheel_breaks", "But the Sunstone is still burning", "Half of the Sunstone vanishes into light"),
  ("stage_11-30", "cg_08_far_shore", "The far shore of the lake, at sunrise.", "End of Act 1."),
 ]
 
