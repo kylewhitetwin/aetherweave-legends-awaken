@@ -1665,6 +1665,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     double x0=Math.Min(X[0],X[2]), x1=Math.Max(X[1],X[3]), y0=Math.Min(Y[2],Y[3]), y1=Math.Max(Y[0],Y[1]); Func<double,double,double,double,bool> over=(l,t,rt,b)=>x0<rt&&x1>l&&y0<b&&y1>t; if(over(0,0,438,120)||over(W-612,0,W,120)||over(W/2-201,0,W/2+201,238)||over(W/2+217,125,W,253)||y0<0||y1>480) clear=false; if(W==1920f) where+=" "+x0.ToString("0")+"-"+x1.ToString("0")+"x"+y0.ToString("0")+"-"+y1.ToString("0"); }
   Check(spots.Count==3&&clear,"Ruins: the three heads keep clear of the buttons, the turn order and the boss bar, at 1920 x 1080:"+where);
 }
+{ // the Ascend tab's "next rank" (28 Dec): what it promises is what the ascension gives, the last rank of a star tier included
+  string off=""; foreach(var id in CH.Keys){ var ac=CH[id]; for(int tr=ac.rarity;tr<=5;tr++){ int mx=BattleConfig.RanksIn(tr); var last=Game.BaseStats(ac,cfg,20,mx,2,tr); if(tr<5){ var star=Game.BaseStats(ac,cfg,20,0,2,tr+1); if(last.hp!=star.hp||last.atk!=star.atk||last.def!=star.def||last.spd!=star.spd) off+=" "+id+"/"+tr; } for(int r0=0;r0<mx;r0++){ var a0=Game.BaseStats(ac,cfg,20,r0,2,tr); var b0=Game.BaseStats(ac,cfg,20,r0+1,2,tr); if(b0.hp<=a0.hp||b0.atk<a0.atk||b0.def<a0.def||b0.spd<a0.spd) off+=" "+id+"/"+tr+"+"+r0; } } }
+  Check(off=="","Ascend: every rank raises HP and lowers nothing, and a new star keeps what the last rank promised"+off);
+}
 { // the Hearth (28 Dec): every picture measured, and no three heroes cover each other, 16:9 to a long phone
   string un=""; var pics=new List<string>(); foreach(var fp in System.IO.Directory.GetFiles("Assets/Aetherweave/Resources/HomeCutouts","*.png")){ var nm=System.IO.Path.GetFileNameWithoutExtension(fp); pics.Add(nm); if(!HearthFit.Measured(nm)) un+=" "+nm; }
   Check(un==""&&pics.Count>=100,"Hearth: all "+pics.Count+" home pictures are measured"+(un!=""?"; run Tools/art/hearth_widths.py for:"+un:""));

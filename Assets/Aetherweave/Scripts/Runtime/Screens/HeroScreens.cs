@@ -540,68 +540,104 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30 - GameRoot.PillClear);
             UI.VLayout(right, 12);
-            // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
-            // the corner narrows on 16:9 screens; a long name shrinks to keep the element and class boxes on its row
-            float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side menu takes its width from the screen
-            infoW = rightW;
-            cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
-            float headW = rightW - cornerW - 24f;
+            // the header (Kyle, 28 Dec): two short rows over the full width, so every tab gets the height. The stats are on the
+            // Stats tab and his quote is on the Profile; on 16:9 they lay across the name and the boxes
+            infoW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side menu takes its width from the screen
             var head = UI.Node("Head", right);
-            var hl = UI.VLayout(head, 12);
-            hl.padding = new RectOffset(0, Mathf.RoundToInt(cornerW + 24), 0, 0);
-            head.gameObject.AddComponent<LayoutElement>().minHeight = 290;
-            // the name row (owner-approved mockup, 23 Dec, "Hero page header mockups" board A): the name, then the element
-            // and class boxes side by side, each with its symbol (the favourite and lock sit beside the portrait, owner 23 Dec)
-            var nameRow = Widgets.Row(head, 84, 14);
+            UI.VLayout(head, 10);
+            UI.Size(head, -1, HeadH);
+            // the name, then the element and class boxes at the right, each with its symbol
+            var nameRow = Widgets.Row(head, 72, 12);
             var hc = c;
-            var nm = UI.Text(nameRow, c.FullName, 66, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var nm = UI.Text(nameRow, c.FullName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(UI.Node("Gap", nameRow), 0, 10, 1);
             var elTag = UI.Tag(nameRow, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
             HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
-            TagIcon(elTag, Game.DB != null ? Game.DB.ElementIcon(c.element) : null, ElementInfo.Name(c.element));
+            float boxes = HeadTag(elTag, 72, Game.DB != null ? Game.DB.ElementIcon(c.element) : null, true);
             var classTag = UI.Tag(nameRow, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
             if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
             HeroInfoPopups.Tappable(classTag, ClassInfo.Name(c.Class), () => HeroInfoPopups.ShowClass(hc));
             var clIcons = Game.DB != null ? Game.DB.personalityIcons : null;
             int clIx = (int)ClassInfo.Archetype(c.Class);
-            TagIcon(classTag, clIcons != null && clIx < clIcons.Length ? clIcons[clIx] : null, ClassInfo.Name(c.Class));
-            // the name takes its own width, so the boxes sit right after it; a long name shrinks to leave them room
-            float boxesW = TagWidth(ElementInfo.Name(c.element)) + TagWidth(ClassInfo.Name(c.Class)) + 28f;
-            float maxNameW = Mathf.Max(200f, headW - boxesW - 12f);
-            UI.Size(nm, Mathf.Min(nm.preferredWidth + 6f, maxNameW), 84);
-            nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 32; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
-            var title = UI.Text(head, c.title, 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Size(title, -1, 50);
-            title.resizeTextForBestFit = true; title.resizeTextMinSize = 22; title.resizeTextMaxSize = 38; title.verticalOverflow = VerticalWrapMode.Truncate;
-            // personality and Power share the next row; the signature weapon's name is left to the Equipment row (owner, 23 Dec)
-            var tags = Widgets.Row(head, 50, 12);
-            // no personality symbol here: it is the class symbol, already in the class box (owner, 23 Dec)
+            boxes += HeadTag(classTag, 72, clIcons != null && clIx < clIcons.Length ? clIcons[clIx] : null, true);
+            UI.Size(nm, FitLine(nm, infoW - boxes - 48f, 24), 72);
+            // his title, then his personality and Power
+            var tags = Widgets.Row(head, 54, 12);
+            var title = UI.Text(tags, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Size(UI.Node("Gap", tags), 0, 10, 1);
             string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
             var persTag = UI.Tag(tags, persLabel);
             HeroInfoPopups.Tappable(persTag, persLabel, () => HeroInfoPopups.ShowPersonality(hc));
-            BigTag(persTag, persLabel, 0);
-            if (own) { string pl = "Power " + Game.Power(c.id).ToString("N0"); var pt = UI.Tag(tags, pl); HeroInfoPopups.Tappable(pt, pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id))); BigTag(pt, pl, 0); }
-            else BigTag(UI.Tag(tags, "Not recruited", UI.Red), "Not recruited", -22);
-            var q = UI.Text(head, "“" + c.quote + "”", 32, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
-            UI.Size(q, -1, 52);
-            q.resizeTextForBestFit = true; q.resizeTextMinSize = 20; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
+            boxes = HeadTag(persTag, 54, null, false);
+            powerText = null;
+            if (own)
+            {
+                string pl = "Power " + Game.Power(c.id).ToString("N0");
+                powerText = UI.Tag(tags, pl);
+                HeroInfoPopups.Tappable(powerText, pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id)));
+                boxes += HeadTag(powerText, 54, null, false);
+            }
+            else boxes += HeadTag(UI.Tag(tags, "Not recruited", UI.Red), 54, null, false);
+            UI.Size(title, FitLine(title, infoW - boxes - 48f, 20), 54);
             tabsRow = Widgets.Row(right, 100, 8);   // full width, under the corner
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
-            {
-                var card = UI.Node("StatsCorner", right);
-                card.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                card.anchorMin = card.anchorMax = new Vector2(1, 1); card.pivot = new Vector2(1, 1);
-                card.anchoredPosition = new Vector2(0, -2);
-                card.sizeDelta = new Vector2(cornerW, 300);
-                UI.VLayout(card, 4);
-                StatsBlock(card, Game.Owned(c.id), true);
-                // display only: it overlaps the right end of the tab row, so it must not catch taps meant for the tabs
-                var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; cg.interactable = false;
-            }
             ShowTab();
         }
 
         RectTransform tabsRow, body;
+        const float HeadH = 136f;
+        Text powerText;
+
+        /// <summary>Keeps a text on one line: it shrinks until it fits the width (no smaller than least). Gives the width it takes.</summary>
+        static float FitLine(Text t, float width, int least)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.resizeTextForBestFit = false;
+            var grow = t.GetComponent<GrowText>(); if (grow != null) grow.enabled = false;   // sized here
+            while (t.fontSize > least && t.preferredWidth > width) t.fontSize--;
+            return Mathf.Min(width, t.preferredWidth + 4f);
+        }
+
+        /// <summary>A header box in the small carved frame, as wide as its words (and symbol) need. Gives its width.</summary>
+        static float HeadTag(Text tag, float height, Sprite icon, bool lit)
+        {
+            if (tag == null) return 0f;
+            var bg = tag.transform.parent.GetComponent<Image>();
+            Carve(bg, lit);
+            tag.fontSize = icon != null ? 30 : 27;
+            var grow = tag.GetComponent<GrowText>(); if (grow != null) grow.enabled = false;
+            float left = 22f;
+            if (icon != null)
+            {
+                var ic = UI.Image(bg.transform, Color.white, icon, "Symbol");
+                ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(52, 52));
+                left = 68f;
+            }
+            UI.Fill(tag.rectTransform, left, 0, 20, 0);
+            float w = tag.preferredWidth + left + 24f;
+            var le = bg.GetComponent<LayoutElement>(); if (le == null) le = bg.gameObject.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = w; le.minHeight = le.preferredHeight = height;
+            return w;
+        }
+
+        /// <summary>Muse's carved border on a box of this page (Kyle, 28 Dec: "the smaller and medium texture boxes on the inside"):
+        /// bright gold on what matters now, dark bronze on the rest.</summary>
+        static void Carve(Image box, bool lit)
+        {
+            var old = box.transform.Find(UI.TrimName);
+            if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            UI.Trim(box, lit ? Color.white : UI.SandstoneDark);
+        }
+
+        /// <summary>A medium carved box: the cards on every tab.</summary>
+        static Image Card(Transform p, bool lit, string name = "Card")
+        {
+            var img = UI.Image(p, UI.PanelColor, UI.RoundedSmall, name);
+            Carve(img, lit);
+            return img;
+        }
 
         /// <summary>How wide the longest tab name is at this text's size, so every tab uses one size.</summary>
         static float Widest(Text t)
@@ -621,38 +657,6 @@ namespace Aetherweave
                 sr.verticalNormalizedPosition = 1f;
             }
         }
-        float cornerW = 580;
-
-        /// <summary>The width a tappable UI.Tag takes for this label (as HeroInfoPopups.Tappable sizes it), plus room for a symbol.</summary>
-        static float TagWidth(string label) { return (Mathf.Max(60, label.Length * 10 + 30) + 22) * 1.5f + 66; }   // element/class box: text 30 + a 58 px symbol (owner, 23 Dec: bigger)
-        const int SymTagFont = 30; const float SymTagH = 66f;
-
-        /// <summary>The header's tags are drawn larger than stock (owner, 23 Dec: "we have lots of space"): text 26, 48 tall.</summary>
-        const int HeadTagFont = 26; const float HeadTagH = 48f;
-        static float TagTextWidth(string label) { return (Mathf.Max(60, label.Length * 10 + 30) + 22) * 1.3f; }
-
-        /// <summary>Grows a tag (already made tappable, or not) to the header size. extra widens it (negative for a tag with no "›").</summary>
-        static void BigTag(Text tag, string label, float extra)
-        {
-            if (tag == null) return;
-            tag.fontSize = HeadTagFont;
-            var bg = tag.transform.parent.GetComponent<Image>();
-            if (bg != null) UI.Size(bg, TagTextWidth(label) + extra, HeadTagH);
-        }
-
-        /// <summary>Puts a symbol at the left end of a tappable tag and widens the tag to make room for it.</summary>
-        static void TagIcon(Text tag, Sprite icon, string label)
-        {
-            if (tag == null) return;
-            if (icon == null) { BigTag(tag, label, 0); return; }
-            var bg = tag.transform.parent as RectTransform;
-            var ic = UI.Image(bg, Color.white, icon, "Symbol");
-            ic.preserveAspect = true; ic.raycastTarget = false;
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(58, 58));
-            tag.fontSize = SymTagFont;
-            tag.rectTransform.offsetMin = new Vector2(12 + 58, tag.rectTransform.offsetMin.y);
-            UI.Size(bg.GetComponent<Image>(), TagWidth(label), SymTagH);
-        }
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bonds", "Costumes", "Profile" };   // six equal tabs on one line (owner, 23 Dec: "Bond & Stories" wrapped)
 
         /// <summary>Redraws only the tab buttons and the tab's content, so the art (and its idle motion) carries on.</summary>
@@ -670,7 +674,8 @@ namespace Aetherweave
                 float tw = Mathf.Min(200f, (infoW - 176f - 40f) / TabNames.Length);
                 var tb = UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);
                 var tl = tb.GetComponentInChildren<Text>(true);
-                tl.fontSize = 28; while (tl.fontSize > 16 && Widest(tl) > tw - 28f) tl.fontSize--;
+                UI.SetFontStyle(tl, false, FontStyle.Bold);   // the plain face, as on the side menu: "Costumes" ran edge to edge
+                tl.fontSize = 30; while (tl.fontSize > 16 && Widest(tl) > tw - 24f) tl.fontSize--;
                 UI.Size(tb, tw, 100);   // owner, 23 Dec: 186 wide, so "Costumes" fits on one line inside the carved border
             }
             var h = Game.Owned(c.id);
@@ -720,8 +725,8 @@ namespace Aetherweave
             UI.Fill(n.rectTransform, 0, 2, 0, 0);
         }
 
-        /// <summary>Level, EXP, the four stats and ascension: in the top-right corner, or at the head of every tab.</summary>
-        void StatsBlock(RectTransform p, HeroSave h, bool compact)
+        /// <summary>Level and EXP, then the four stats two by two (Stats tab).</summary>
+        void StatsBlock(RectTransform p, HeroSave h)
         {
             var cfg = Game.DB.battle;
             var s = Game.Stats(c.id);
@@ -729,55 +734,61 @@ namespace Aetherweave
             {
                 // at max level: MAX and a full rainbow bar (the leftover EXP stays saved for a higher cap later)
                 bool maxLv = h.level >= Game.LevelCap;
-                var lv = UI.Text(p, "Level " + h.level + " / " + Game.LevelCap + "    " + (maxLv ? "<color=#ffc54a><size=24>MAX</size></color>" : "<color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>"), 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Size(lv, -1, compact ? 40 : 44);
-                if (maxLv) Widgets.RainbowBar(p, 14);
-                else Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
+                var top = Widgets.Row(p, 40, 12);
+                UI.Size(UI.Text(top, "Level " + h.level + " / " + Game.LevelCap, 32, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold), 460, 40);
+                UI.Size(UI.Node("Gap", top), 0, 10, 1);
+                UI.Size(UI.Text(top, maxLv ? "MAX" : h.xp.ToString("N0") + " / " + cfg.XpNeed(h.level).ToString("N0") + " EXP", 26, maxLv ? UI.GoldBright : UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Bold), 360, 40);
+                if (maxLv) Widgets.RainbowBar(p, 16);
+                else Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 16); // EXP is gold
             }
             // bars (owner, 20 Dec): measured against the game's real ceiling for that stat; gold is what his level gives,
             // the stat's own colour is what ascension, bond and gear add on top. HP is a number only, with "+X from gear".
             int lvl = h != null ? h.level : 1;
             var lvOnly = Game.BaseStats(c, cfg, lvl, 0, 0, 0);
             var noGear = h != null ? Game.BaseStats(c, cfg, h.level, h.awakening, h.bond, h.stars) : lvOnly;
-            // each stat row opens a pop-up: what the stat does and where his number comes from (owner, 22 Dec)
+            // each stat opens a pop-up: what the stat does and where his number comes from (owner, 22 Dec)
             var hc = c;
-            HeroInfoPopups.TapArea(StatRow(p, "HP", s.hp, 0, 0, Color.clear, compact, s.hp - noGear.hp), () => HeroInfoPopups.ShowStat(hc, "HP", s.hp, lvOnly.hp, noGear.hp, lvl));
-            HeroInfoPopups.TapArea(StatRow(p, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255), compact), () => HeroInfoPopups.ShowStat(hc, "ATK", s.atk, lvOnly.atk, noGear.atk, lvl));
-            HeroInfoPopups.TapArea(StatRow(p, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255), compact), () => HeroInfoPopups.ShowStat(hc, "DEF", s.def, lvOnly.def, noGear.def, lvl));
-            HeroInfoPopups.TapArea(StatRow(p, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), compact, 0, StatCeiling(4)), () => HeroInfoPopups.ShowStat(hc, "SPD", s.spd, lvOnly.spd, noGear.spd, lvl));
+            var row = Widgets.Row(p, 58, 14);
+            HeroInfoPopups.TapArea(StatBox(row, "HP", s.hp, 0, 0, Color.clear, s.hp - noGear.hp), () => HeroInfoPopups.ShowStat(hc, "HP", s.hp, lvOnly.hp, noGear.hp, lvl));
+            HeroInfoPopups.TapArea(StatBox(row, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255)), () => HeroInfoPopups.ShowStat(hc, "ATK", s.atk, lvOnly.atk, noGear.atk, lvl));
+            row = Widgets.Row(p, 58, 14);
+            HeroInfoPopups.TapArea(StatBox(row, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255)), () => HeroInfoPopups.ShowStat(hc, "DEF", s.def, lvOnly.def, noGear.def, lvl));
+            HeroInfoPopups.TapArea(StatBox(row, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), 0, StatCeiling(4)), () => HeroInfoPopups.ShowStat(hc, "SPD", s.spd, lvOnly.spd, noGear.spd, lvl));
         }
 
         void StatsTab(RectTransform p, HeroSave h)
         {
             var cfg = Game.DB.battle;
+            StatsBlock(p, h);
+            float btnW = Mathf.Clamp(infoW * 0.42f, 400f, 500f), noteW = infoW - btnW - 60f;
             if (h != null)
             {
                 var m = Game.Mods(c.id);
                 var mt = ModInfo.Summary(m);
-                if (mt.Length > 0) { var mx = UI.Text(p, "<color=#e3b341>Gear bonuses:</color> " + mt, 22, UI.Ink); UI.Size(mx, -1, 60); }
+                if (mt.Length > 0) { var mx = UI.Text(p, "<color=#e3b341>Gear bonuses:</color> " + mt, 21, UI.Ink); UI.Size(mx, -1, 34); mx.resizeTextForBestFit = true; mx.resizeTextMinSize = 18; mx.resizeTextMaxSize = mx.fontSize; mx.verticalOverflow = VerticalWrapMode.Truncate; }
             }
             if (h != null) { if (Unlocks.Has(Feature.Weapons)) EquipRow(p, h); else LockedNote(p, Feature.Weapons); }
             if (h != null && !Unlocks.Has(Feature.LevelUp)) LockedNote(p, Feature.LevelUp);
             else if (h != null)
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
-                var row = Widgets.Row(p, 100, 16);
+                var row = Widgets.Row(p, 110, 24);
                 var b = UI.Button(row, "Train · " + cost.ToString("N0") + " beans", () =>
                 {
                     Game.Save.gold -= cost; h.level++; h.xp = 0; Game.Commit();
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.Toast(c.displayName + " reached level " + h.level);
                     Rebuild();
-                }, BtnStyle.Banner, 28); // the screen's one main action: red banner
-                UI.Size(b, 370, 100);
+                }, BtnStyle.Banner, 32); // the screen's one main action: red banner
+                UI.Size(b, btnW, 110);
                 b.interactable = h.level < Game.LevelCap && Game.Save.gold >= cost;
-                var note = UI.Text(row, h.level < Game.LevelCap ? "Next level: " + HeroExtras.NextLevelGain(c, h) : (Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level reached."), 22, UI.Ink);
-                UI.Size(note, Mathf.Min(700f, infoW - 440f), 80);
-                var items = Widgets.Row(p, 100, 16);
+                var note = UI.Text(row, h.level < Game.LevelCap ? "Next level\n" + HeroExtras.NextLevelGain(c, h) : (Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level reached."), 22, UI.Ink);
+                UI.Size(note, noteW, 90);
+                var items = Widgets.Row(p, 110, 24);
                 bool atMax = h.level >= Game.LevelCap;
                 int dishes = FarmUI.DishCount();
-                var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 22);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
-                UI.Size(tonic, 370, 100);
+                var tonic = UI.Button(items, "Feed a dish (" + GameRoot.Short(dishes) + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 30);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
+                UI.Size(tonic, btnW, 110);
                 tonic.interactable = dishes > 0;
                 TutorialCoach.Mark("hero_tonic", tonic);
                 if (atMax)
@@ -785,18 +796,18 @@ namespace Aetherweave
                     // locked like Train at max level, and dimmed so it reads as locked
                     var tcg = tonic.gameObject.AddComponent<CanvasGroup>(); tcg.alpha = 0.45f;
                     var tn = UI.Text(items, "Max level reached.", 22, UI.Mute);
-                    UI.Size(tn, Mathf.Min(560f, infoW - (dishes == 0 ? 616f : 440f)), 80);
+                    UI.Size(tn, noteW - (dishes == 0 ? 194f : 0f), 90);
                 }
                 else if (Game.DB.shop != null)
                 {
-                    var tn = UI.Text(items, "Atole +400 EXP, bigger dishes more · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
-                    UI.Size(tn, Mathf.Min(560f, infoW - (dishes == 0 ? 616f : 440f)), 80);
+                    var tn = UI.Text(items, "Atole gives +400 EXP, bigger dishes more\n" + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp).ToString("N0") + " EXP to the next level", 22, UI.Mute);
+                    UI.Size(tn, noteW - (dishes == 0 ? 194f : 0f), 90);
                 }
                 if (dishes == 0)
                 {
                     var sh = UI.Button(items, "Market", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
                     if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);
-                    UI.Size(sh, 160, 100);
+                    UI.Size(sh, 170, 110);
                 }
             }
         }
@@ -827,20 +838,23 @@ namespace Aetherweave
             return statCeil[Mathf.Clamp(stat, 0, 4)];
         }
 
-        /// <summary>A stat row: icon, name, the bar (gold to his level's value, then lapColor to his full value, against
-        /// ceiling) and the number. ceiling 0 = no bar (HP), with "+gear from gear" beside the number when gear is above 0.</summary>
-        static RectTransform StatRow(Transform p, string label, int value, int baseValue, int ceiling, Color lapColor, bool compact = false, int gear = 0, int floor = 0)
+        /// <summary>One stat in a small carved box: icon, name, the bar (gold to his level's value, then lapColor to his full value,
+        /// against ceiling) and the number. ceiling 0 = no bar (HP), with "+gear from gear" in its place when gear is above 0.</summary>
+        static Image StatBox(Transform row, string label, int value, int baseValue, int ceiling, Color lapColor, int gear = 0, int floor = 0)
         {
-            var row = Widgets.Row(p, compact ? 40 : 34, compact ? 10 : 14);
-            var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
-            if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
-            var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
-            var holder = UI.Node("BarHolder", row); UI.Size(holder, compact ? 100 : 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
+            var box = UI.Image(row, UI.PanelColor, UI.Pill, "Stat_" + label);
+            Carve(box, false);
+            UI.Size(box, 0, 58, 1);
+            var hl = UI.HLayout(box, 12, 0, TextAnchor.MiddleLeft); hl.padding = new RectOffset(18, 22, 0, 0);
+            var icon = StatIcon(label);
+            if (icon != null) { var ic = UI.Image(box.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false; UI.Size(ic, 36, 36); }
+            UI.Size(UI.Text(box.transform, label, 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), 62, 40);
+            var holder = UI.Node("BarHolder", box.transform); UI.Size(holder, 60, 16, 1);   // the bar stretches; the number sits at the right edge
             if (ceiling > 0)
             {
                 // the full value in the stat's colour underneath, his level's share in gold on top
                 float span = Mathf.Max(1f, ceiling - floor);
-                var lap = Widgets.Bar(holder, (value - floor) / span, lapColor, 14);
+                var lap = Widgets.Bar(holder, (value - floor) / span, lapColor, 16);
                 UI.Fill(lap.transform.parent.GetComponent<RectTransform>());
                 var gold = UI.Image(lap.transform.parent, UI.Gold, UI.White, "Base");
                 gold.type = Image.Type.Filled; gold.fillMethod = Image.FillMethod.Horizontal;
@@ -854,53 +868,61 @@ namespace Aetherweave
                 var g = UI.Text(holder, "+" + gear + " from gear", 20, UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Italic);
                 UI.Fill(g.rectTransform, 0, -10, 0, -10);
             }
-            var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, compact ? 76 : 100, 34);
-            var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
-            return row;
+            UI.Size(UI.Text(box.transform, value.ToString("N0"), 30, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold), 96, 40);
+            return box;
         }
+
+        static Sprite StatIcon(string label) { return label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null; }
 
         void SkillsTab(RectTransform p)
         {
             var cfg = Game.DB.battle;
             var h = Game.Owned(c.id);
-            var cls = Widgets.Row(p, 64, 12);
-            UI.PersonalityIcon(cls, ClassInfo.Archetype(c.Class), 52);
-            var ct = UI.Text(cls, "<color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + "><b>" + ClassInfo.Name(c.Class) + "</b></color>\n<size=20>" + ClassInfo.Passive(c.Class) + "</size>", 24, UI.Ink);
-            UI.Size(ct, 1050, 64);
-            // his personality is his subclass: a small effect borrowed from its class, or a stronger class passive when it matches
-            var sub = Widgets.Row(p, 56, 12);
-            UI.PersonalityIcon(sub, c.personality, 44);
-            var st = UI.Text(sub, "<b>" + c.personality + "</b>  <size=19><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + PersonalityInfo.Describe(c.personality) + "</color></size>\n<size=20>" + cfg.DescribeSubclass(c) + "</size>", 22, UI.Ink);
-            UI.Size(st, 1050, 56);
+            // the class, then his personality (his subclass: a small effect borrowed from its class, or a stronger class passive when it matches)
+            PassiveLine(p, ClassInfo.Archetype(c.Class), ClassInfo.Name(c.Class), ClassInfo.Passive(c.Class));
+            PassiveLine(p, c.personality, c.personality.ToString(), cfg.DescribeSubclass(c));
             MoveCard(p, h, MoveKind.Attack, "Basic", "Attack", "Basic strike for " + Mathf.RoundToInt(100 * cfg.MoveMultiplier(MoveKind.Attack, h != null ? h.atkLv : 1)) + "% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
             MoveCard(p, h, MoveKind.Skill, "Skill", c.skill.name, cfg.DescribeSkill(c.skill), ElementInfo.Color(c.element));
             MoveCard(p, h, MoveKind.Ultimate, "Ultimate", c.ultimate.name, cfg.DescribeUltimate(c.ultimate), UI.RarityColor(5));
         }
 
-        /// <summary>
-        /// One move's card (owner, 23 Dec: "more readable"): the thin trim, not the carved border, so nothing sits under the
-        /// edge. Icon on the left; name with its kind and level on one line, the description under it at full width; on the
-        /// right the Level up button and its cost just under it; the reach/status chips under the description.
-        /// </summary>
-        /// <summary>A slimmer chip for the Skills title line (owner, 23 Dec: "thinner"): 26 tall, text 17, a little narrower.</summary>
-        static void SlimChip(Text tag)
+        /// <summary>A symbol, a name in gold and what it does, on one line (two when it must).</summary>
+        static void PassiveLine(RectTransform p, Personality symbol, string name, string text)
         {
-            if (tag == null) return;
-            tag.fontSize = 20;
-            var bg = tag.transform.parent as RectTransform;
-            var le = bg != null ? bg.GetComponent<LayoutElement>() : null;
-            if (le != null) { le.preferredHeight = 26; le.minHeight = 26; }   // set directly: UI.Size keeps a tappable at least a thumb tall, and the stock tag's min height (34) held the box up
+            var row = Widgets.Row(p, 52, 14);
+            UI.PersonalityIcon(row, symbol, 48);
+            foreach (var lead in new[] { name + ": ", "Subclass " + name + " " }) if (text.StartsWith(lead, StringComparison.Ordinal)) text = text.Substring(lead.Length);
+            if (text.Length > 0) text = char.ToUpperInvariant(text[0]) + text.Substring(1);
+            var t = UI.Text(row, "<color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + "><b>" + name + "</b></color>   " + text, 26, UI.Ink);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 26; t.verticalOverflow = VerticalWrapMode.Truncate;
+            UI.Size(t, 0, 52, 1);
         }
 
+        /// <summary>
+        /// One move's card (owner, 23 Dec: "more readable"): the medium carved frame in dark bronze
+        /// (Kyle, 28 Dec). Icon on the left; the name; its kind and level with the reach and status chips; the description; on the
+        /// right the Level up button with its cost under it. Three fit a 16:9 screen without scrolling.
+        /// </summary>
+        static float SlimChip(Text tag)
+        {
+            var bg = tag.transform.parent.GetComponent<Image>();
+            tag.fontSize = 23;
+            var grow = tag.GetComponent<GrowText>(); if (grow != null) grow.enabled = false;
+            UI.Fill(tag.rectTransform, 12, 0, 10, 0);
+            var le = bg.GetComponent<LayoutElement>(); if (le == null) le = bg.gameObject.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = tag.preferredWidth + 30f; le.minHeight = le.preferredHeight = 34;   // set directly: UI.Size keeps a tappable at least a thumb tall
+            return le.preferredWidth;
+        }
+
+        const float MoveH = 165f;
         void MoveCard(Transform p, HeroSave h, MoveKind k, string kind, string name, string desc, Color accent)
         {
             var cfg = Game.DB.battle;
             int lv = h != null ? h.MoveLevel(k) : 1;
             float mul = cfg.MoveMultiplier(k, lv);
-            var card = UI.Panel(p, null, false);
-            UI.Trim(card, UI.Sandstone, true);
-            const float cardH = 176f, rightW = 300f;
-            UI.Size(card, -1, cardH);
+            var card = Card(p, false, "Move");
+            const float rightW = 214f;
+            float cardH = MoveH;   // grows for a long description or many chips, so the words never get tiny
             var row = k == MoveKind.Attack ? c.attackRow : k == MoveKind.Skill ? c.skillRow : c.ultRow;
             var statuses = HeroInfoPopups.StatusesIn(desc);
             bool reachChip = k == MoveKind.Attack || row != RowAttack.None;
@@ -911,7 +933,7 @@ namespace Aetherweave
             var discArt = Resources.Load<Sprite>("BattleHud/hud_disc_" + slug);
             const float disc = 96f;   // owner, 23 Dec: bigger symbols (were 66)
             var ic = UI.Image(card.transform, discArt != null ? Color.white : accent, discArt != null ? discArt : UI.Circle, "Icon");
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(30, 0), new Vector2(disc, disc));
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(38, 2), new Vector2(disc, disc));
             if (discArt != null)
             {
                 var mark = Resources.Load<Sprite>("BattleHud/hud_icon_" + slug);
@@ -930,32 +952,59 @@ namespace Aetherweave
                 UI.Fill(lt.rectTransform);
             }
 
-            string meta = kind + "  ·  Lv " + lv + "/" + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>+" + Mathf.RoundToInt((mul - 1) * 100) + "% power</color>" : "");
-            const float textL = 156f;   // clears the bigger symbol and its rim
-            // the title line: name, kind and level, then the reach and status chips on the same line (owner, 23 Dec)
-            var title = UI.Node("Title", card.transform);
-            title.anchorMin = new Vector2(0, 1); title.anchorMax = new Vector2(1, 1); title.pivot = new Vector2(0, 1);
-            title.offsetMin = new Vector2(textL, -58); title.offsetMax = new Vector2(-(rightW + 24), -12);
-            UI.HLayout(title, 14, 0, TextAnchor.MiddleLeft);
-            var n = UI.Text(title, name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + meta + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            n.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Size(n, n.preferredWidth + 4f, 46);
+            string meta = kind + "  ·  Lv " + lv + "/" + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>+" + Mathf.RoundToInt((mul - 1) * 100) + "%</color>" : "");
+            const float textL = 166f;   // clears the symbol and its rim
+            float textW = infoW - 30f - textL - rightW - 44f;   // what is left beside the Level up column (and the scroll bar)
+            var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            FitLine(n, textW, 20);
+            UI.Place(n.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(textL, -14), new Vector2(textW, 36));
+            // its kind and level, then the reach and status chips
+            var line = UI.Node("Line", card.transform);
+            UI.Place(line, new Vector2(0, 1), new Vector2(0, 1), new Vector2(textL, -52), new Vector2(textW, 34));
+            UI.HLayout(line, 10, 0, TextAnchor.MiddleLeft);
+            var mt = UI.Text(line, meta, 23, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            float room = textW - FitLine(mt, textW * 0.62f, 18) - 10f;
+            UI.Size(mt, textW - room - 10f, 34);
             if (reachChip)
             {
                 string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
                 var reach = c.attackReach; var rw = row;
-                var rt2 = UI.Tag(title, rl);
+                var rt2 = UI.Tag(line, rl);
                 HeroInfoPopups.Tappable(rt2, rl, () => HeroInfoPopups.ShowReach(reach, rw));
-                SlimChip(rt2);
+                room -= SlimChip(rt2) + 10f;
             }
-            foreach (var st in statuses) { var sn = st; var stt = UI.Tag(title, sn, UI.Mute); HeroInfoPopups.Tappable(stt, sn, () => HeroInfoPopups.ShowStatus(sn)); SlimChip(stt); }
-            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(d.rectTransform, textL, 64, rightW + 24, 14);   // Fill is left, top, right, bottom: under the title line, full height
-            d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 22;
+            float under = 0f;
+            foreach (var st in statuses)
+            {
+                var sn = st;
+                var stt = UI.Tag(line, sn, UI.Mute);
+                HeroInfoPopups.Tappable(stt, sn, () => HeroInfoPopups.ShowStatus(sn));
+                float w = SlimChip(stt) + 10f;
+                if (w > room)
+                {
+                    // a row of its own for what doesn't fit beside the level
+                    under += 40f;
+                    line = UI.Node("Line", card.transform);
+                    UI.Place(line, new Vector2(0, 1), new Vector2(0, 1), new Vector2(textL, -52f - under), new Vector2(textW, 34));
+                    UI.HLayout(line, 10, 0, TextAnchor.MiddleLeft);
+                    stt.transform.parent.SetParent(line, false);
+                    room = textW;
+                }
+                room -= w;
+            }
+            var d = UI.Text(card.transform, desc, 25, UI.Ink, TextAnchor.UpperLeft);
+            var dg = d.GetComponent<GrowText>(); if (dg != null) dg.enabled = false;
+            float dTop = 90f + under, dH = MoveH - 90f - 16f;
+            UI.Place(d.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(textL, -dTop), new Vector2(textW, dH));
+            for (d.fontSize = 25; d.fontSize > 21 && d.preferredHeight > dH; d.fontSize--) { }
+            float needs = Mathf.Max(dH, d.preferredHeight);
+            d.rectTransform.sizeDelta = new Vector2(textW, needs);
+            cardH = Mathf.Max(MoveH, dTop + needs + 18f);
+            UI.Size(card, -1, cardH);
 
             // the right column: the Level up button, its cost just under it
             var col = UI.Node("Right", card.transform);
-            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, 140));
+            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 0), new Vector2(rightW, 146));
             if (h == null) return;
             if (lv >= cfg.moveMaxLevel)
             {
@@ -965,7 +1014,7 @@ namespace Aetherweave
             }
             int gold, sc, tm;
             cfg.MoveCost(lv, out gold, out sc, out tm);
-            string cost = gold.ToString("N0") + " beans" + (sc > 0 ? "  ·  " + sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? "  ·  " + tm + " tome" + (tm > 1 ? "s" : "") : "");
+            string cost = gold.ToString("N0") + " beans" + (sc > 0 || tm > 0 ? "\n" : "") + (sc > 0 ? sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? (sc > 0 ? "  ·  " : "") + tm + " tome" + (tm > 1 ? "s" : "") : "");
             string why;
             bool ok = Game.CanLevelMove(h, k, out why);
             if (!Unlocks.Has(Feature.Skills)) { ok = false; why = "Clear " + Unlocks.Of(Feature.Skills).stage; }
@@ -973,10 +1022,13 @@ namespace Aetherweave
             {
                 if (Game.LevelMove(h, k)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(name + " reached level " + h.MoveLevel(k) + "!"); Rebuild(); }
             }, ok ? BtnStyle.Gold : BtnStyle.Dark, 28);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(290, 102));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(rightW, 100));
+            var bl = b.GetComponentInChildren<Text>(true);
+            if (bl != null) { bl.resizeTextForBestFit = true; bl.resizeTextMinSize = 17; bl.resizeTextMaxSize = 28; bl.verticalOverflow = VerticalWrapMode.Truncate; UI.Fill(bl.rectTransform, 18, 10, 18, 10); }   // "Needs 3 scrolls" and the like take two lines
             b.interactable = ok;
-            var ct = UI.Text(col, "Next: " + cost, 18, UI.Mute, TextAnchor.MiddleCenter);
-            UI.Place(ct.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(rightW, 26));
+            var ct = UI.Text(col, cost, 20, UI.Mute, TextAnchor.MiddleCenter);
+            ct.fontSize = 21; ct.lineSpacing = 0.85f;
+            UI.Place(ct.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -2), new Vector2(rightW, 44));
         }
 
         /// <summary>The hero's free bonus story: opens when his campaign boss stage is cleared, no bond or recruiting needed.</summary>
@@ -985,9 +1037,8 @@ namespace Aetherweave
             var b = Game.DB.Bonus(c);
             if (b == null || b.story == null) return;
             bool open = Game.BonusOpen(c), read = Game.BonusRead(c);
-            var card = UI.Panel(p, new Color32(53, 44, 37, 235));
+            var card = Card(p, open && !read, "BonusStory");
             UI.Size(card, -1, 124);
-            UI.Outline(card, UI.Gold, 2);
             var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.6f;
             var star = UI.StarImage(card.transform, UI.Gold);
             UI.Place(star.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(48, 48));
@@ -1017,9 +1068,9 @@ namespace Aetherweave
             var bt = UI.Text(row, "Bond " + bond + " / " + cap + (h != null ? "  ·  " + Game.BondStage(bond) : "") + (h != null && bond < cap ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/" + Game.BondNeed(bond) + " to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(bt, 640, 44);
             string why = h != null ? Game.BondCapReason(h.id) : "";
-            var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Bonds 1-5 add " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats each, and Bond 10 adds " + Mathf.RoundToInt(Game.DB.battle.bond10Bonus * 100) + "% more." + (why != "" ? " " + why : ""), 22, UI.Mute, TextAnchor.UpperLeft);
-            UI.Size(note, -1, 64);
-            BondTrack(p, bond, cap);
+            var note = UI.Text(p, "Grows when he fights on your team, when you chat, and with gifts." + (string.IsNullOrEmpty(why) ? "" : "  " + why), 21, UI.Mute);
+            UI.Size(note, -1, 34); note.resizeTextForBestFit = true; note.resizeTextMinSize = 18; note.resizeTextMaxSize = note.fontSize; note.verticalOverflow = VerticalWrapMode.Truncate;
+            // his stories first, then what each bond opens (Kyle, 28 Dec)
             BonusCard(p);
             for (int i = 0; i < c.episodes.Count; i++)
             {
@@ -1028,11 +1079,11 @@ namespace Aetherweave
                 int idx = i;
                 bool open = Game.EpisodeUnlocked(c, i);
                 bool read = Game.Save.readStories.Contains(Game.EpisodeKey(c, i));
-                var card = UI.Panel(p);
+                var card = Card(p, open && !read, "Story");
                 UI.Size(card, -1, 124);
-                var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.5f;
+                var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.62f;
                 // owner, 25 Dec: a story you've read shows a gold tick in place of its number
-                var num = UI.Text(card.transform, open && read ? "✓" : (i + 1).ToString(), open && read ? 44 : 40, open && read ? UI.GoldBright : UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(num.rectTransform, 10, 0, 0, 0); num.rectTransform.sizeDelta = new Vector2(70, 0); num.rectTransform.anchorMax = new Vector2(0, 1);
+                var num = UI.Text(card.transform, open && read ? "✓" : (i + 1).ToString(), open && read ? 44 : 40, open && read ? UI.GoldBright : UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(66, 70));   // inside the carved edge
                 var t = UI.Text(card.transform, ep.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 14, 260, 64);
                 string status = open ? (read ? "<color=#ffd36a>✓ Read</color>" : "<color=#ff8a9a><b>New</b></color> · first read gives " + Game.DB.storyFirstReadGems + " gems and bond") : h != null ? "Unlocks at Bond " + Game.EpisodeRequirement(i) : "Recruit to unlock";
                 var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 64, 260, 12);
@@ -1047,12 +1098,13 @@ namespace Aetherweave
             for (int i = c.episodes.Count; i < reqs.Length; i++)
             {
                 if (c.child && reqs[i] > 5) break;
-                var slot = UI.Panel(p);
+                var slot = Card(p, false, "StorySlot");
                 UI.Size(slot, -1, 84);
                 var sg = slot.gameObject.AddComponent<CanvasGroup>(); sg.alpha = 0.45f;
                 var st = UI.Text(slot.transform, (i + 1) + "    " + (i == reqs.Length - 1 ? "The finale" : "Bond story " + (i + 1)) + "   <size=21><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">Bond " + reqs[i] + "  ·  coming in an update</color></size>", 28, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(st.rectTransform, 24, 8, 20, 8);
+                UI.Fill(st.rectTransform, 34, 8, 24, 8);
             }
+            BondTrack(p, bond, cap);
         }
 
         /// <summary>Owner, 21 Dec (Bond to 10): what each bond level opens, ticked off as he reaches it. Levels past his cap show why they're closed.</summary>
@@ -1072,9 +1124,10 @@ namespace Aetherweave
 
         void BondTrack(RectTransform p, int bond, int cap)
         {
-            var card = UI.Panel(p);
-            var vl = card.gameObject.AddComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(20, 20, 14, 14); vl.spacing = 4; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false;
+            var card = Card(p, false, "BondTrack");
+            var vl = card.gameObject.AddComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(30, 26, 24, 24); vl.spacing = 4; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false;
             card.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            UI.Text(card.transform, "What each bond opens", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold).gameObject.AddComponent<LayoutElement>().preferredHeight = 40;
             int shown = c.child ? 5 : bondRewards.Length;   // a child's track ends at 5 (a later form carries on)
             string ok = ColorUtility.ToHtmlStringRGB(UI.JadeBright);
             for (int i = 0; i < shown; i++)
@@ -1096,6 +1149,12 @@ namespace Aetherweave
         {
             var pr = HeroProfiles.Get(c.id);
             int bond = h != null ? h.bond : 0;
+            // his own words first (Kyle, 28 Dec: moved here from the header)
+            if (!string.IsNullOrEmpty(c.quote))
+            {
+                var q = UI.Text(p, "\u201C" + c.quote + "\u201D", 30, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Italic);
+                UI.Size(q, -1, 68); q.resizeTextForBestFit = true; q.resizeTextMinSize = 20; q.resizeTextMaxSize = 30; q.verticalOverflow = VerticalWrapMode.Truncate;
+            }
             // the cards in pairs, side by side; species, age, birthday and homeland are back in Basics (owner, 20 Dec)
             var row = ProfilePair(p);
             var basics = ProfileCard(row, "Basics");
@@ -1236,10 +1295,8 @@ namespace Aetherweave
         /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
         static RectTransform ProfileCard(RectTransform p, string title)
         {
-            // owner, 23 Dec: the thin trim (as on the Skills cards), not the carved border, for a cleaner page
-            var card = UI.Panel(p, null, false);
-            UI.Trim(card, UI.Sandstone, true);
-            UI.VLayout(card, 8, 20);
+            var card = Card(p, false, "Profile_" + title);   // the medium carved frame in dark bronze (Kyle, 28 Dec)
+            UI.VLayout(card, 8, 28);
             if (p.name == "ProfilePair") UI.Size(card, 0, -1, 1);   // half of a pair
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);
@@ -1273,7 +1330,7 @@ namespace Aetherweave
             var row = UI.Node("Line", card);
             UI.HLayout(row, 12, 0, TextAnchor.UpperLeft);
             var l = UI.Text(row, label, 23, UI.Gold, TextAnchor.UpperLeft);
-            UI.Size(l, 150, -1);
+            UI.Size(l, 136, -1);
             var v = UI.Text(row, value, 24, UI.Ink, TextAnchor.UpperLeft);
             v.horizontalOverflow = HorizontalWrapMode.Wrap;
             UI.Size(v, 0, -1, 1);
@@ -1316,24 +1373,24 @@ namespace Aetherweave
             var g = Game.DB.gacha;
             int asc = h != null ? h.awakening : 0, max = Ascension.Max(c), tier = Ascension.Tier(c);
             var cfg = Game.DB.battle;
-            float W = Mathf.Max(900f, infoW - 12f), rightW = Mathf.Clamp(W * 0.36f, 360f, 440f), leftW = W - rightW - 28f;
-            string mute = SummonScreen.ColorUtilityHex(UI.Mute);
+            float W = Mathf.Max(900f, infoW - 12f), rightW = Mathf.Clamp(W * 0.42f, 400f, 560f), leftW = W - rightW - 24f;
+            const float colH = AscendH;
 
             var cols = UI.Node("Columns", p);
-            UI.HLayout(cols, 28, 0, TextAnchor.UpperLeft);
-            UI.Size(cols, -1, 500);
-            var left = UI.Node("Left", cols); UI.VLayout(left, 14); UI.Size(left, leftW, 500);
-            var right = UI.Node("Right", cols); UI.VLayout(right, 12); UI.Size(right, rightW, 500);
+            UI.HLayout(cols, 24, 0, TextAnchor.UpperLeft);
+            UI.Size(cols, -1, colH);
+            var left = UI.Node("Left", cols); UI.VLayout(left, 9); UI.Size(left, leftW, colH);
+            var right = UI.Node("Right", cols); UI.VLayout(right, 12); UI.Size(right, rightW, colH);
 
             // stars and rank
-            var head = Widgets.Row(left, 58, 16);
+            var head = Widgets.Row(left, 50, 16);
             AscensionUI.Stars(head, c, 44);
             var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c, 0), TextAnchor.MiddleLeft, false);
-            UI.Size(rt, 220, 58);
+            UI.Size(rt, 220, 50);
 
             // the track: one pip per rank in this tier, a gem where reaching that rank opens a milestone (or makes the next star).
             // Muse's carved art (Rail/asc_*) when it is in; plain shapes otherwise.
-            var track = UI.Node("Track", left); UI.Size(track, leftW, 78);
+            var track = UI.Node("Track", left); UI.Size(track, leftW, 72);
             Sprite pipE = AscArt("asc_pip_empty"), pipF = AscArt("asc_pip_full"), gemE = AscArt("asc_gem_empty"), gemN = AscArt("asc_gem_next"), gemF = AscArt("asc_gem_full"),
                    starE = AscArt("asc_star_gem_empty"), starF = AscArt("asc_star_gem_full"), lineE = AscArt("asc_line_empty"), lineF = AscArt("asc_line_full");
             bool art = pipE != null && pipF != null && gemE != null && gemF != null;
@@ -1375,18 +1432,17 @@ namespace Aetherweave
                     UI.Place(core.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(sz - 6, sz - 6));
                 }
                 string lab = starStep ? (tier + 1) + "★" : "+" + r;
-                var lt = UI.Text(track, lab, gem ? 18 : 16, done ? UI.Ink : (gem ? UI.Gold : UI.Mute), TextAnchor.MiddleCenter, false, gem ? FontStyle.Bold : FontStyle.Normal);
-                lt.raycastTarget = false;
-                UI.Place(lt.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -64), new Vector2(46, 24));
+                if (!gem && r != 1) continue;   // the gems and the first rank are named; the rest are counted by eye
+                var lt = UI.Text(track, lab, 24, done ? UI.Ink : UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                lt.fontSize = 24; lt.raycastTarget = false;
+                UI.Place(lt.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -60), new Vector2(60, 26));
             }
 
-            // the stat bonus, now and at the very top
-            float now = cfg.AscensionBonus(c.rarity, tier, asc), top = cfg.AscensionBonus(c.rarity, 5, 15);
-            var bonus = UI.Text(left, "<b>+" + (now * 100).ToString("0.#") + "% stats now</b>   <color=#" + mute + ">·  +" + cfg.AscStep(c.rarity, tier).ToString("0.##") + "% per rank  ·  +" + (top * 100).ToString("0.#") + "% at 5★ +15</color>", 24, UI.Gold, TextAnchor.MiddleLeft);
-            UI.Size(bonus, -1, 36);
+            // what the next rank gives, stat by stat (Kyle, 28 Dec: "I like seeing the ascendancy increase stats")
+            StatGains(left, h, asc < max, cfg.AscStep(c.rarity, tier), cfg.AscensionBonus(c.rarity, tier, asc));
 
             // the totems
-            var wallet = Widgets.Row(left, 54, 24);
+            var wallet = Widgets.Row(left, 46, 24);
             TotemCount(wallet, Game.DB.totemIcon, c.GetPortrait(0), Ascension.HeroTotemName(c), Ascension.Totems(c.id), (leftW - 24f) * 0.5f);
             TotemCount(wallet, tier >= 5 ? Game.DB.totem5Icon : tier == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, null, Ascension.GeneralName(tier), Ascension.General(tier), (leftW - 24f) * 0.5f);
             if (h == null) { var n = UI.Text(left, "Recruit " + c.ShortName + " to ascend.", 24, UI.Mute); UI.Size(n, -1, 40); }
@@ -1395,37 +1451,104 @@ namespace Aetherweave
                 int cost; string why;
                 bool ok = Ascension.CanAscend(c, out cost, out why);
                 bool starUp = tier < 5 && asc == max - 1;   // the last rank of a 3- or 4-star tier makes the next star
-                var row = Widgets.Row(left, 100, 12);
-                var b = UI.Button(row, cost < 0 ? "Max rank reached" : (starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1)) + "  ·  " + cost + " Totems", () =>
+                var b = UI.Button(left, cost < 0 ? "Max rank reached" : starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1), () =>
                 {
+                    var was = new Gain { stats = Game.Stats(c.id), power = Game.Power(c.id), open = Ascension.Milestones(c.rarity, tier, asc) };
                     if (!Ascension.Ascend(c)) return;
+                    gain = was;   // the page draws itself again and counts up from here
                     AudioManager.I.Sfx("reveal5");
                     if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
                     else GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
                     Rebuild();
-                }, BtnStyle.Free, 28);   // jade: the kit's growth action
-                UI.Size(b, leftW - 232f, 100);
+                }, BtnStyle.Free, 36);   // jade: the kit's growth action
+                UI.Size(b, leftW, 112);
                 b.interactable = ok;
-                var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 26);
-                UI.Size(sh, 220, 100);
                 // one line on cost (the 15 identical cost tiles are gone, owner 23 Dec)
                 if (cost > 0)
                 {
                     int have = Ascension.Totems(c.id) + Ascension.General(tier);
                     int lo = int.MaxValue, hi = 0;
                     for (int r = asc; r < max; r++) { int k = g.AscCost(tier, r); lo = Mathf.Min(lo, k); hi = Mathf.Max(hi, k); }
-                    string each = lo == hi ? "each rank costs " + lo + " totems" : "ranks cost " + lo + "–" + hi + " totems";
-                    var note = UI.Text(left, (ok ? "You have " + have + " · " : "You have " + have + " of " + cost + " · ") + each, 20, UI.Mute, TextAnchor.MiddleLeft);
-                    UI.Size(note, -1, 30);
+                    string each = lo == hi ? "" : "  ·  later ranks up to " + hi;
+                    var note = UI.Text(left, "Costs " + cost + " totems. You have " + have + "." + each, 21, ok ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter);
+                    UI.Size(note, -1, 28); note.resizeTextForBestFit = true; note.resizeTextMinSize = 17; note.resizeTextMaxSize = note.fontSize; note.verticalOverflow = VerticalWrapMode.Truncate;
                 }
+                var sh = UI.Button(left, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 30);
+                UI.Size(sh, leftW, 100);
             }
             if (tier < 5)
             {
-                var up = UI.Text(left, "At +" + max + ", " + c.ShortName + " becomes a <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(tier + 1)) + "><b>" + (tier + 1) + "-star</b></color> and ascension starts again at +0, paid with " + Ascension.GeneralName(tier + 1) + "s.", 20, UI.Mute);
-                UI.Size(up, -1, 56);
+                var up = UI.Text(left, "At +" + max + " he becomes a <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(tier + 1)) + "><b>" + (tier + 1) + "-star</b></color> and starts again at +0.", 21, UI.Mute, TextAnchor.MiddleCenter);
+                UI.Size(up, -1, 28); up.resizeTextForBestFit = true; up.resizeTextMinSize = 17; up.resizeTextMaxSize = up.fontSize; up.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
             MilestoneCards(right, tier, asc, rightW);
+            CountUp();
+        }
+
+        const float AscendH = 652f;
+
+        /// <summary>His numbers just before an ascension, for the page to count up from (once).</summary>
+        class Gain { public HeroStats stats; public int power, open; }
+        Gain gain;
+        readonly List<System.Action<float>> counting = new List<System.Action<float>>();   // what runs while the numbers count, 0 to 1
+
+        /// <summary>Four small boxes: each stat now, and after the next rank (green where it grows). Right after an ascension they
+        /// count up from what they were.</summary>
+        void StatGains(RectTransform p, HeroSave h, bool more, float step, float bonus)
+        {
+            var now = Game.Stats(c.id); var then = now;
+            if (h != null && more) { h.awakening++; then = Game.Stats(c.id); h.awakening--; }   // the last rank of a tier is worth the same as the next star at +0
+            var top = Widgets.Row(p, 30, 12);
+            UI.Size(UI.Text(top, more ? "Next rank" : "At the top", 27, UI.GoldBright, TextAnchor.MiddleLeft, false, FontStyle.Bold), 160, 30);
+            UI.Size(UI.Node("Gap", top), 0, 10, 1);
+            var rate = UI.Text(top, more ? "+" + step.ToString("0.##") + "% to HP, ATK and DEF" : "+" + (bonus * 100f).ToString("0.#") + "% to HP, ATK and DEF", 20, UI.Mute, TextAnchor.MiddleRight);
+            UI.Size(rate, 340, 30);
+            string[] names = { "HP", "ATK", "DEF", "SPD" };
+            int[] a = { now.hp, now.atk, now.def, now.spd }, b = { then.hp, then.atk, then.def, then.spd };
+            int[] w = gain != null ? new[] { gain.stats.hp, gain.stats.atk, gain.stats.def, gain.stats.spd } : a;
+            RectTransform row = null;
+            for (int i = 0; i < 4; i++)
+            {
+                if (i % 2 == 0) row = Widgets.Row(p, 54, 10);
+                var box = UI.Image(row, UI.PanelColor, UI.Pill, "Gain_" + names[i]);
+                Carve(box, false);
+                UI.Size(box, 0, 54, 1);
+                var icon = StatIcon(names[i]);
+                if (icon != null) { var ic = UI.Image(box.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(34, 34)); }
+                var t = UI.Text(box.transform, "", 27, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(t.rectTransform, 52, 0, 16, 0);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 27; t.verticalOverflow = VerticalWrapMode.Truncate;
+                int from = w[i], to = a[i], next = b[i];
+                string after = !more ? "" : "  <color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">›</color>  <color=#" + ColorUtility.ToHtmlStringRGB(next > to ? UI.JadeBright : UI.Mute) + ">" + next.ToString("N0") + "</color>";
+                t.text = to.ToString("N0") + after;
+                if (from == to) continue;
+                string green = ColorUtility.ToHtmlStringRGB(UI.JadeBright);
+                counting.Add(k =>
+                {
+                    if (t == null) return;
+                    int v = Mathf.RoundToInt(Mathf.Lerp(from, to, UI.EaseOut(Mathf.Clamp01(k / 0.55f))));
+                    // counting, then a moment with what was gained, then back to now and next
+                    t.text = k >= 1f ? to.ToString("N0") + after : "<color=#" + green + ">" + v.ToString("N0") + "   +" + (to - from).ToString("N0") + "</color>";
+                    t.transform.localScale = Vector3.one * (1f + 0.12f * Mathf.Sin(Mathf.Clamp01(k / 0.3f) * Mathf.PI));
+                });
+            }
+        }
+
+        /// <summary>Runs the count after an ascension: the stats, Power in the header, and the card of a milestone just opened.</summary>
+        void CountUp()
+        {
+            var g = gain; gain = null;
+            if (g != null && powerText != null)
+            {
+                int from = g.power, to = Game.Power(c.id); var pt = powerText; string end = pt.text;
+                if (from != to) counting.Add(k => { if (pt != null) pt.text = k >= 1f ? end : "Power " + Mathf.RoundToInt(Mathf.Lerp(from, to, UI.EaseOut(Mathf.Clamp01(k / 0.55f)))).ToString("N0"); });
+            }
+            if (counting.Count == 0) return;
+            var run = counting.ToArray(); counting.Clear();
+            if (Settings.BatterySaver) { foreach (var r in run) r(1f); return; }
+            foreach (var r in run) r(0f);
+            UI.Tween(2f, k => { foreach (var r in run) r(k); }, () => { foreach (var r in run) r(1f); });
         }
 
         static Sprite AscArt(string n) { return Resources.Load<Sprite>("Rail/" + n); }
@@ -1434,7 +1557,6 @@ namespace Aetherweave
         void MilestoneCards(RectTransform p, int tier, int asc, float w)
         {
             var book = MilestoneBook.Of(c.id);
-            var mt = UI.Text(p, "Milestones", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(mt, -1, 36);
             if (book == null) return;
             int open = Ascension.Milestones(c.rarity, tier, asc);
             string[] kinds = { c.skill != null ? c.skill.name : "Skill", book.passive, c.ultimate != null ? c.ultimate.name : "Ultimate" };
@@ -1442,21 +1564,32 @@ namespace Aetherweave
             for (int i = 0; i < 3; i++)
             {
                 bool on = i < open, next = i == open;
-                var card = UI.Image(p, on ? UI.Panel2 : UI.Panel1, UI.RoundedSmall, "Milestone");
-                UI.Trim(card, on ? UI.GoldBright : next ? UI.Gold : UI.SandstoneDark, true);
-                UI.Size(card, w, 128);
+                var card = Card(p, on || next, "Milestone");
+                if (on) card.color = UI.Panel2;
+                const float cardH = (AscendH - 24f) / 3f;
+                UI.Size(card, w, cardH);
+                if (gain != null && on && i >= gain.open)
+                {
+                    // just opened: the card lights up as the numbers count
+                    var lit = UI.Image(card.transform, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0f), UI.Soft, "JustOpened"); lit.raycastTarget = false;
+                    UI.Fill(lit.rectTransform, -30, -30, -30, -30);
+                    var crt = card.rectTransform;
+                    counting.Add(k => { if (lit == null) return; float f = k >= 1f ? 0f : Mathf.Sin(k * Mathf.PI); var lc = lit.color; lc.a = 0.55f * f; lit.color = lc; crt.localScale = Vector3.one * (1f + 0.03f * f); });
+                }
                 Sprite gArt = AscArt(on ? "asc_gem_full" : next ? "asc_gem_next" : "asc_gem_empty");
                 var gem = UI.Image(card.transform, gArt != null ? Color.white : on ? UI.Gold : next ? UI.Sandstone : UI.SandstoneDark, gArt != null ? gArt : UI.Diamond, "Gem");
                 gem.preserveAspect = true;
                 gem.raycastTarget = false;
-                UI.Place(gem.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(34, -34), new Vector2(gArt != null ? 46 : 34, gArt != null ? 46 : 34));
-                var nm = UI.Text(card.transform, "<b>" + kinds[i] + "</b>", 22, on || next ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
-                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -12), new Vector2(w - 190, 32));
-                var rk = UI.Text(card.transform, MilestoneBook.OpensAt(c.rarity, i), 17, UI.Mute, TextAnchor.MiddleRight);
-                UI.Place(rk.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-14, -12), new Vector2(128, 32));
-                var tx = UI.Text(card.transform, book.text[i], 18, on || next ? UI.Ink : UI.Mute, TextAnchor.UpperLeft);
-                tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 18;
-                UI.Place(tx.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -44), new Vector2(w - 78, 50));
+                UI.Place(gem.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(46, -44), new Vector2(gArt != null ? 46 : 34, gArt != null ? 46 : 34));
+                var nm = UI.Text(card.transform, kinds[i], 29, on || next ? UI.Gold : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                FitLine(nm, w - 78f - 26f, 18);
+                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(78, -24), new Vector2(w - 104, 40));
+                var rk = UI.Text(card.transform, MilestoneBook.OpensAt(c.rarity, i), 22, UI.Mute, TextAnchor.MiddleRight);
+                rk.fontSize = 22;
+                UI.Place(rk.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-26, 20), new Vector2(150, 30));   // at the foot, across from its state
+                var tx = UI.Text(card.transform, book.text[i], 26, on || next ? UI.Ink : UI.Mute, TextAnchor.UpperLeft);
+                tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 16; tx.resizeTextMaxSize = 24; tx.verticalOverflow = VerticalWrapMode.Truncate;
+                UI.Place(tx.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -68), new Vector2(w - 52, cardH - 68f - 58f));
                 string state;
                 if (on) state = "<color=#" + green + ">✓ Unlocked</color>";
                 else if (next)
@@ -1466,17 +1599,18 @@ namespace Aetherweave
                     state = "<color=#" + gold + ">Next" + (need > 0 ? " · " + need + (need == 1 ? " rank away" : " ranks away") : "") + "</color>";
                 }
                 else state = "<color=#" + mute + ">Locked</color>";
-                var stt = UI.Text(card.transform, state, 17, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-                UI.Place(stt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(62, 8), new Vector2(w - 78, 26));
+                var stt = UI.Text(card.transform, state, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                UI.Place(stt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 20), new Vector2(w - 200, 30));
+                FitLine(stt, w - 200f, 17);
             }
         }
 
         static void TotemCount(Transform row, Sprite icon, Sprite fallback, string name, int n, float w)
         {
-            var box = UI.Node("Count", row); UI.Size(box, w, 54);
+            var box = UI.Node("Count", row); UI.Size(box, w, 46);
             UI.HLayout(box, 10);
-            var ic = UI.Image(box, Color.white, icon != null ? icon : fallback, "Icon"); ic.preserveAspect = true; UI.Size(ic, 46, 46);
-            var t = UI.Text(box, name + "  <b>×" + n + "</b>", 22, UI.Ink); UI.Size(t, w - 56, 54);
+            var ic = UI.Image(box, Color.white, icon != null ? icon : fallback, "Icon"); ic.preserveAspect = true; UI.Size(ic, 42, 42);
+            var t = UI.Text(box, name + "  <b>×" + n + "</b>", 22, UI.Ink); UI.Size(t, w - 52, 46);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 22;
         }
 
@@ -1487,14 +1621,16 @@ namespace Aetherweave
 
         void EquipRow(RectTransform p, HeroSave h)
         {
-            var head = UI.Text(p, "Equipment   <size=20><color=#cbb99e>Tap to change. Any " + ClassInfo.Name(c.Class) + (c.Class == Role.Specialist ? " can wield any class's weapon." : " weapon fits.") + " Signatures fit their own hero only." + "</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(head, -1, 44);
+            var head = Widgets.Row(p, 36, 12);
+            UI.Size(UI.Text(head, "Equipment", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), 300, 36);
+            UI.Size(UI.Node("Gap", head), 0, 10, 1);
+            UI.Size(UI.Text(head, c.Class == Role.Specialist ? "Any class's weapon fits" : "Any " + ClassInfo.Name(c.Class) + " weapon fits", 20, UI.Mute, TextAnchor.MiddleRight), 460, 36);
             var row = Widgets.Row(p, 104, 16);
             var w = Weapons.Item(h.weapon);
             var wd = Weapons.Data(w);
-            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc, false) : "<color=#cbb99e>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h), wd));
+            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc, false) : "<color=#cbb99e>None. Tap to equip.</color>", a => WeaponMenu(a, h), wd));
             var r = Relics.Item(h.relic);
-            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
+            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip.</color>", a => RelicMenu(a, h));
         }
 
         static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open, WeaponData weapon = null)
@@ -1504,25 +1640,25 @@ namespace Aetherweave
             UI.Size(b, -1, 104, 1);
             if (UI.QuietRims)
             {
-                // owner, 23 Dec: a recessed stone slot set into the panel (darker at the top, as if sunk), thin trim
+                // owner, 23 Dec: a recessed stone slot set into the panel (darker at the top, as if sunk)
                 var slot = b.GetComponent<Image>();
                 var gr = b.GetComponent<UIGradient>(); if (gr != null) { gr.top = new Color(0.05f, 0.04f, 0.035f, 1f); gr.bottom = UI.Panel2; }
-                var old = b.transform.Find(UI.TrimName); if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
-                UI.Trim(slot, UI.SandstoneDark, true);
+                Carve(slot, false);
             }
-            var lab = UI.Text(b.transform, label, 18, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -6), new Vector2(120, 24));
+            var lab = UI.Text(b.transform, label, 22, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            lab.fontSize = 22;
+            UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(icon != null ? 96 : 24, -14), new Vector2(140, 28));
             if (icon != null)
             {
                 var ic = UI.Image(b.transform, tint, icon, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, -8), new Vector2(66, 66));
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(66, 66));
             }
             float right = weapon != null ? WielderMark(b.transform, weapon, 98f, 50f, false) : 0f;   // left of the ▼
             var t = UI.Text(b.transform, text, 22, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, icon != null ? 92 : 16, 22, Mathf.Max(56f, right + 6f), 4);
-            if (weapon != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize; }
+            UI.Fill(t.rectTransform, icon != null ? 96 : 24, 40, Mathf.Max(60f, right + 6f), 12);
+            { t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize; }
             var arrow = UI.Text(b.transform, "▼", 26, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(36, 40));
+            UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(36, 40));
             return b;
         }
 
@@ -1700,37 +1836,38 @@ namespace Aetherweave
             return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(r.rarity)) + ">" + r.rarity + "★</color> <b>" + r.name + "</b> <color=#ffc54a>+" + r.level + "</color> <size=18><color=#9fd8ff>" + Relics.TypeName(Relics.Type(r)) + "</color></size>\n<size=20>" + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 
+        const float CostumeW = 300f, CostumeH = 598f;   // three across and whole on a 16:9 screen
         void CostumeTab(RectTransform p, HeroSave h)
         {
             var note = UI.Text(p, TestMode.On ? "Test mode: every costume is open to try. Costumes change his look only."
                 : "New costumes come from events. Costumes change his look only.", 22, UI.Mute);
             UI.Size(note, -1, 40);
-            var grid = Widgets.GridOf(p, new Vector2(250, 520), c.CostumeCount, infoW - 40f);
+            var grid = Widgets.GridOf(p, new Vector2(CostumeW, CostumeH), c.CostumeCount, infoW - 40f);
             int wearing = Game.Wearing(c, h);
             for (int i = 0; i < c.CostumeCount; i++)
             {
                 int k = i;
                 bool open = h != null && Game.CostumeOpen(c, i), on = h != null && wearing == i;
-                var card = UI.Image(grid, new Color32(33, 27, 23, 255), UI.Rounded, "Costume");
-                UI.Outline(card, on ? UI.GoldLight : UI.Line, on ? 4 : 2);
+                var card = Card(grid, on, "Costume");
                 // the full-body art on his element glow; dimmed with a lock until it's his
                 var glow = UI.Image(card.transform, ElementInfo.Color(c.element) * new Color(1, 1, 1, open ? 0.35f : 0.12f), UI.Soft, "Glow");
                 glow.raycastTarget = false;
-                UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -176), new Vector2(260, 300));
+                UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -200), new Vector2(280, 350));
                 var body = c.Body(i);
                 var art = UI.Image(card.transform, open ? c.GetTint(i) : new Color(0.26f, 0.25f, 0.3f, 1f), body ?? c.GetPortrait(i), "Art");
                 art.preserveAspect = true;
                 art.raycastTarget = false;
-                UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(230, 330));
+                UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(256, 360));
                 if (!open && UI.LockIcon != null)
                 {
                     var lk = UI.Image(card.transform, Color.white, UI.LockIcon, "Lock");
                     lk.raycastTarget = false;
-                    UI.Place(lk.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -176), new Vector2(72, 72));
+                    UI.Place(lk.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -200), new Vector2(72, 72));
                 }
                 string status = !open ? "<color=#9a8f86>Locked · future event</color>" : on ? "<color=#e3b341>Wearing</color>" : "Tap to wear";
-                var t = UI.Text(card.transform, "<b>" + c.CostumeName(i) + "</b>\n<size=19>" + status + "</size>", 21, open ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter, true);
-                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 114), new Vector2(240, 66));
+                var t = UI.Text(card.transform, "<b>" + c.CostumeName(i) + "</b>\n<size=22>" + status + "</size>", 25, open ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter, true);
+                t.fontSize = 25; t.resizeTextForBestFit = true; t.resizeTextMinSize = 17; t.resizeTextMaxSize = 25; t.verticalOverflow = VerticalWrapMode.Truncate;
+                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 134), new Vector2(256, 78));
                 var ck = c.Costume(i);
                 if (ck != null && ck.hasSheet)
                 {
@@ -1740,7 +1877,7 @@ namespace Aetherweave
                         if (open) ArtViewer.ShowSheet(c, k);
                         else GameRoot.I.Toast("The sheet opens with the costume");
                     }, BtnStyle.Dark, 26);
-                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(226, 100));
+                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(244, 108));
                     if (!open)
                     {
                         var vt = vs.GetComponentsInChildren<Text>(true)[0];
