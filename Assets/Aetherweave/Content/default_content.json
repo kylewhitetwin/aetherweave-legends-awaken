@@ -35744,34 +35744,38 @@
    "background": "jungle_river",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Kusi ties logs together with everything he's got: his spare cord, Mapach's bag strap, and Tlachi's belt.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "I've never tied a boat. But it's only a very big knot.",
+     "text": "Your belt, please, Tlachi.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "It floats. Mostly. The river takes them, and the trees close over it like a roof.",
-     "choices": []
-    },
-    {
      "kind": "Say",
-     "speaker": "jasper",
-     "text": "How do you steer it?",
+     "speaker": "hector",
+     "text": "Why do you need my belt?",
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I've used up my cord, and Mapach's bag strap. I've never tied a boat before. But it's only a very big knot!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "It's floating. I don't believe it. How do you steer it?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -35781,10 +35785,43 @@
      "emotion": "confused"
     },
     {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Can anybody else hear that? That roaring?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's the river. Kusi, that's a LOT of river!",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Ahead of them, the river starts to roar. And between them and the white water, long shapes slide off the bank.",
+     "text": "Between them and the white water, long shapes slide off the bank.",
      "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Hold on!",
+       "reply": "To WHAT?"
+      },
+      {
+       "text": "Everybody paddle!",
+       "reply": "With WHAT?"
+      }
+     ]
     }
    ]
   },
@@ -35798,23 +35835,41 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The raft lasts exactly as far as the first big rock. The river throws them out, one by one, onto a sandbank.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Kusi counts everybody. Then he counts again. Six. Mapach is standing in water up to his chin, holding the letters above his head.",
+     "text": "The raft lasts exactly as far as the first big rock.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "kusi",
+     "text": "One, two, three, four, five... who's missing? Where's Mapach?",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
      "speaker": "jasper",
-     "text": "They're dry. Nobody panic. The letters are dry.",
+     "text": "Over here! Nobody panic! The letters are dry!",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You're in the river up to your chin!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I'M wet. The LETTERS are dry.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -35823,22 +35878,29 @@
      "choices": [],
      "emotion": "embarrassed",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody laughs for long. Reyn is looking downstream, above the trees.",
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Quiet. Look down there, over the trees. Smoke.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Somebody's cooking supper?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Smoke. That's not somebody's supper.",
+     "text": "That's too much smoke for supper.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "serious"
     }
    ]
   },
@@ -36778,7 +36840,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "He's mine. I'm watching him.",
+     "text": "He's with me.",
      "choices": [],
      "enter": "fade",
      "at": "centerright"
@@ -38439,7 +38501,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I'm already watching him, Great Chief.",
+     "text": "Next to mine, Great Chief. I'm a light sleeper.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -42441,13 +42503,19 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I'm still watching.",
+     "text": "Bring it back.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "Good.",
+     "text": "The sword?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Both.",
      "choices": []
     },
     {
