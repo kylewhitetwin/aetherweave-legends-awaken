@@ -362,7 +362,8 @@ namespace Aetherweave
             // bottom: the party (its full width, so a sixth hero never pushes into the buttons) and the buttons
             float sb = Mathf.Min(s, (W - Margin * 3f) / (PartyMaxW + cmdW * CmdBase));
             // top: the turn order is centred; Back + wave on the left, the three buttons on the right
-            float half = orderStrip != null ? orderStrip.sizeDelta.x * 0.5f : 200f;
+            // measured for a full row, however few are left to act: the faces grew as the turn went on (Kyle, 29 Dec)
+            float half = OrderWidth(OrderMost()) * 0.5f;
             float room = W * 0.5f - Margin - 16f;
             float st = Mathf.Min(s, Mathf.Min((room - TopSide) / half, room / (half + 488f)));   // never larger than it was before the corners grew: scenery stands beside it
             st = Mathf.Max(st, 0.6f); sb = Mathf.Max(sb, 0.6f);
@@ -656,16 +657,23 @@ namespace Aetherweave
 
         // ================================================================== turn order
 
+        /// <summary>As many faces as fit between the corners at a size worth looking at (six on a 16:9 screen, up to ten on a long phone).</summary>
+        static int OrderMost()
+        {
+            float room = (Mathf.Max(ScreenFit.Width, 1920f) * 0.5f - Margin - 16f - TopSide) * 2f / 1.1f;
+            return Mathf.Clamp(Mathf.FloorToInt((room - 56f - NowSize) / (NextSize + OrderGap)) + 1, 5, 10);
+        }
+
+        /// <summary>The strip's width with n faces and the next round's divider.</summary>
+        public static float OrderWidth(int n) { return NowSize + (n - 1) * (NextSize + OrderGap) + 16f + OrderGap + 40f; }
+
         public void SetTurnOrder(List<BattleUnit> order, int nextRoundAt)
         {
             Build();
             foreach (var t in orderItems) if (t != null) UnityEngine.Object.Destroy(t.gameObject);
             orderItems.Clear();
             if (order == null || order.Count == 0) return;
-            // as many faces as fit between the corners at a size worth looking at (seven on a 16:9 screen, ten on a long phone)
-            float room = (Mathf.Max(ScreenFit.Width, 1920f) * 0.5f - Margin - 16f - TopSide) * 2f / 1.1f;
-            int n = Mathf.Clamp(Mathf.FloorToInt((room - 56f - NowSize) / (NextSize + OrderGap)) + 1, 5, 10);
-            n = Mathf.Min(order.Count, n);
+            int n = Mathf.Min(order.Count, OrderMost());
 
             // lay it out left to right, centred
             var xs = new List<float>();
