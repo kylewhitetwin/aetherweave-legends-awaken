@@ -16889,7 +16889,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Footsteps hurry toward the sanctum. A line of priests in white and turquoise bursts through the doorway, then freezes at the sight of the glowing wheel.",
+     "text": "Footsteps hurry toward the sanctum. A line of priests in white and turquoise bursts through the doorway, then freezes at the sight of the glowing Sunstone.",
      "choices": []
     },
     {
@@ -18500,7 +18500,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You turned what no one has turned in fifty years. Your father has forgiven you. The sun may take longer.",
+     "text": "You woke what no one has woken in fifty years. Your father has forgiven you. The sun may take longer.",
      "choices": [],
      "name": "Itzel",
      "emotion": "angry"
@@ -18573,7 +18573,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He drops out of sight. Tezca looks at the Weaver, then at the door.",
+     "text": "He drops out of sight. Tezca looks at the Weaver, then at the curtain over the doorway.",
      "choices": []
     },
     {
@@ -22772,7 +22772,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Not dead. He went somewhere. Like a candle carried into another room.",
+     "text": "Not dead. He went somewhere. Like a torch carried into another room.",
      "choices": [],
      "emotion": "serious"
     },
@@ -28546,7 +28546,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi is standing by the door. He has been waiting since the lookouts first saw the canoe. He counts them. Then he counts them again.",
+     "text": "Tlachi is standing by the doorway. He has been waiting since the lookouts first saw the canoe. He counts them. Then he counts them again.",
      "choices": []
     },
     {
@@ -30625,7 +30625,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A horn sounds from the harbour. On the deck of the largest ship stands a slim grey figure. But the voice that comes across the water isn't hers. It's deep, slow and cold, and every steel soldier in the square goes still.",
+     "text": "A horn sounds from the harbour. On the deck of the largest ship stands a slim grey figure. Her voice comes across the water, flat and cold, and every steel soldier in the square goes still. They know whose words they are.",
      "choices": []
     },
     {
@@ -40355,7 +40355,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They run. The long causeway goes east across the lake, in the dark.",
+     "text": "They run. The long causeway goes south across the lake, in the dark. On the far shore, the road turns east.",
      "choices": []
     },
     {
@@ -42705,7 +42705,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At a fork, the survivors stop. North is Tlaxcatlan, one day's walk, with thick walls and full granaries. Straight on is the lake.",
+     "text": "At a fork, the survivors stop. South is Tlaxcatlan, one day's walk, with thick walls and full granaries. Straight on is the lake.",
      "choices": []
     },
     {
@@ -42773,7 +42773,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He lets go of the sleeve, one finger at a time. The people of Ehecatepec go north, holding on to their cord.",
+     "text": "He lets go of the sleeve, one finger at a time. The people of Ehecatepec go south, holding on to their cord.",
      "choices": []
     },
     {
@@ -49229,7 +49229,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Mateo. You fought my son twice and lost twice. Fight beside him once, and win.",
+     "text": "Mateo. You fought my son twice and lost twice. Tomorrow, fight beside him, and win.",
      "choices": [],
      "name": "Balam"
     },

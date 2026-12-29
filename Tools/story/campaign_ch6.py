@@ -321,7 +321,7 @@ stage("6-10", "Boss: Durgan on the palace steps", 49, 1.3, [[DU]], "",
       ("Durgan", "steps", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "They go down the steps locked together, bellowing, and land in the fountain at the bottom. Durgan comes up laughing. Bram comes up laughing. Then Durgan staggers, and for the first time, he gives ground.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "HA! Good! Good! Again!", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "A horn sounds from the harbour. On the deck of the largest ship stands a slim grey figure. But the voice that comes across the water isn't hers. It's deep, slow and cold, and every steel soldier in the square goes still.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "A horn sounds from the harbour. On the deck of the largest ship stands a slim grey figure. Her voice comes across the water, flat and cold, and every steel soldier in the square goes still. They know whose words they are.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Durgan. Enough. Come back to the ship.", "choices": [], "name": "Neli", "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Durgan's grin fades.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "...My lord calls.", "choices": [], "emotion": "serious"}),
