@@ -634,52 +634,6 @@ namespace Aetherweave
             rt.anchoredPosition = r.position; rt.sizeDelta = r.size;
         }
 
-        // ---------- the beginner pick ----------
-
-        /// <summary>Choose the 4-star for the beginner banner's tenth summon.</summary>
-        public static void ShowPicker(Action picked)
-        {
-            var m = GameRoot.I.Modal(1700);
-            GameRoot.ModalTitle(m, "Choose your hero");
-            GameRoot.ModalText(m, "Your tenth summon brings the 4-star you choose. Later, your free Fangforge summon brings his signature weapon.", 22, UI.Mute);
-            var grid = UI.Node("Choices", m);
-            var opts = Tutorial.PickOptions();
-            var gl = UI.Grid(grid, new Vector2(400, 300), new Vector2(14, 14));
-            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 4;
-            UI.Size(grid, 1642, 300 * Mathf.CeilToInt(opts.Count / 4f) + 14 * Mathf.Max(0, Mathf.CeilToInt(opts.Count / 4f) - 1));
-            foreach (var c in opts)
-            {
-                var ch = c;
-                var card = UI.Button(grid, null, () => ConfirmPick(ch, picked), BtnStyle.Dark);
-                var fr = UI.Image(card.transform, UI.RarityColor(4), UI.Rounded, "Frame");
-                UI.Place(fr.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -12), new Vector2(150, 190));
-                var pb = Widgets.PortraitBox(fr.transform, c.portrait, Color.white);
-                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                var ei = UI.ElementIcon(fr.transform, c.element, 30);
-                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(30, 30));
-                var nm = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=20><color=#cbb99e>" + ElementInfo.Name(c.element) + " · " + ClassInfo.Name(c.Class) + "</color></size>", 26, UI.Gold, TextAnchor.UpperLeft, true);
-                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -14), new Vector2(214, 90));
-                var role = UI.Text(card.transform, Tutorial.RoleLine(c.Class), 18, UI.Ink, TextAnchor.UpperLeft);
-                UI.Place(role.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -104), new Vector2(214, 110));
-                var q = UI.Text(card.transform, "“" + c.quote + "”", 17, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
-                UI.Place(q.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(12, 8), new Vector2(376, 84));
-            }
-            var br = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(br, "Later", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
-        }
-
-        static void ConfirmPick(CharacterData c, Action picked)
-        {
-            GameRoot.I.Confirm("Choose " + c.ShortName + "?", c.displayName + " will join on your tenth summon. You can't change this choice later.", "Choose " + c.ShortName, () =>
-            {
-                Game.Save.beginnerPick = c.id;
-                Game.Commit();
-                GameRoot.I.CloseModal();
-                if (picked != null) picked();
-                Tutorial.Signal("beginner_picked");
-            });
-        }
-
         // ---------- the Weaver's Codex ----------
 
         static string Pct(float f) { return Mathf.RoundToInt(f * 100) + "%"; }

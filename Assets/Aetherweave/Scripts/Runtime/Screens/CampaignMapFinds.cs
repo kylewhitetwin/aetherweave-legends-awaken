@@ -257,12 +257,6 @@ namespace Aetherweave
         // the Lore collection
         // ---------------------------------------------------------------------
 
-        void BuildLoreButton()
-        {
-            var b = UI.Button(root, "Lore", OpenLore, BtnStyle.Dark, 28);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -132), new Vector2(200, 100));
-        }
-
         void OpenLore()
         {
             var m = GameRoot.I.Modal(900);

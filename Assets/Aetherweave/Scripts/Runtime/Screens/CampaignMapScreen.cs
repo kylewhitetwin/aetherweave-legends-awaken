@@ -16,7 +16,6 @@ namespace Aetherweave
     /// </summary>
     public partial class CampaignMapScreen : GameScreen
     {
-        public override bool ShowTopBar { get { return false; } }
         public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
 
         /// <summary>A redraw (a stamina refill, mail and so on call RefreshScreen) would build a second room over the
@@ -42,8 +41,6 @@ namespace Aetherweave
         Button skipBtn;
 
         // the camera after the unroll: fixed above the parchment (the world slides and scales under it instead)
-        readonly Vector3 look = new Vector3(0f, 0f, 0.2f);
-        const float dist = 13.5f;
         const float Pitch = 62f;
         bool dragging; Vector2 dragLast, dragStart; float pinchLast, dragStartTime;
 
@@ -56,7 +53,6 @@ namespace Aetherweave
             BuildHud();
             BuildBackToTezca();
             BuildBadges();
-            BuildLoreButton();
             // the full unroll the first time this session (tap Skip to cut it short), then a quick one
             CampaignScreen.FromList = false;
             bool newPlayer = Tutorial.Active && Game.Save.cleared.Count == 0;   // the quick one too for a new player's first look (owner, 27 Dec)
@@ -130,66 +126,10 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Home", Leave, BtnStyle.Dark, 30);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 100));
-            TutorialCoach.Mark("map_home", back);
-            if (city != null)
-            {
-                var world = UI.Button(root, "World map", () => LeaveCity(false), BtnStyle.Dark, 28);
-                UI.Place(world.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(260, 100));
-            }
-            // the mission list and the events, always in reach (owner, 27 Dec)
-            var missions = UI.Button(root, "Mission list", CampaignScreen.OpenList, BtnStyle.Dark, 30);
-            UI.Place(missions.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(290, 100));
-            var ev = UI.Button(root, "Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Banner, 30);
-            UI.Place(ev.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-328, -20), new Vector2(230, 100));
-            var evText = ev.GetComponentInChildren<UnityEngine.UI.Text>(true);
-            if (evText != null) evText.color = UI.Parchment;   // light on the red banner
-            Unlocks.Badge(ev, Feature.Events);
-            var title = UI.Text(root, city != null ? city.name : "World map", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(560, 60));
-            UI.Shadow(title, 2);
+            BuildTopRow();
             skipBtn = UI.Button(root, "Skip ›", () => { unrollTime = unrollLen; }, BtnStyle.Dark, 26);
-            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 136), new Vector2(200, 100));
-            // for testing the opening: roll it up and do it again
-            if (TestMode.On)
-            {
-            var again = UI.Button(root, "Unroll again", () =>
-            {
-                unrollLen = 2.8f; unrollTime = 0f; unrolling = true; ApplyUnroll(0f);
-                foreach (var g in groups) g.k = 0f;
-                tokenShown = 0f; if (token != null) token.gameObject.SetActive(false); hops.Clear(); openAfterHops = -1;
-                landWave = contactR; ApplyLand(landWave);
-                skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
-            }, BtnStyle.Dark, 22);
-            UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 100));
-            }
-            if (TestMode.On && city == null)
-            {
-                // testing only: forget the furthest chapter reached, so it inks itself in again
-                var ink = UI.Button(root, "Test: ink in", () =>
-                {
-                    int open = OpenMask(), top = 0;
-                    for (int c = 0; c < chapterOpen.Length; c++) if (chapterOpen[c]) top = c;
-                    PlayerPrefs.SetInt(SeenKey, open & ~(1 << top)); PlayerPrefs.Save();
-                    GameRoot.I.Navigate(ScreenId.CampaignMap3D);
-                }, BtnStyle.Dark, 22);
-                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 100));
-                // testing only: Tezca travels the next leg between chapters (walk, harbour, boat), one leg per tap
-                var trip = UI.Button(root, "Test: journey", () => TestJourney(), BtnStyle.Dark, 22);
-                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 100));
-                // testing only: put the hidden finds back on the map (their rewards can be found again)
-                var refind = UI.Button(root, "Test: finds", () =>
-                {
-                    if (Game.Save.mapFinds != null) Game.Save.mapFinds.Clear();
-                    Game.Commit();
-                    GameRoot.I.Navigate(ScreenId.CampaignMap3D);
-                }, BtnStyle.Dark, 22);
-                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 100));
-                // testing only: the whole Act 1 map with stand-in stones for Chapters II to X (nothing is saved)
-                var prevw = UI.Button(root, previewAll ? "Preview: off" : "Test: preview", TogglePreview, BtnStyle.Dark, 22);
-                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 100));
-            }
+            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(200, 100));
+            BuildTestTools();
         }
 
         // =====================================================================
@@ -201,6 +141,7 @@ namespace Aetherweave
             if (world == null) return;
             if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             float dt = Time.unscaledDeltaTime;
+            FitView();
             if (unrolling)
             {
                 unrollTime += dt;

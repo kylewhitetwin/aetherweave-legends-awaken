@@ -408,7 +408,8 @@ namespace Aetherweave
             if (Input.GetMouseButtonDown(0))
             {
                 bool overUi = es != null && (Input.touchCount > 0 ? es.IsPointerOverGameObject(Input.GetTouch(0).fingerId) : es.IsPointerOverGameObject());
-                dragging = !overUi; dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime;
+                dragging = !overUi && RectTransformUtility.RectangleContainsScreenPoint(root, p, null);   // not from the side menu
+                dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime;
                 if (dragging) { glideV = Vector2.zero; viewGoing = false; }
             }
             if (dragging && down)
@@ -521,8 +522,7 @@ namespace Aetherweave
                 GlideTo(new Vector2(lp.x, lp.z), Mathf.Max(viewS, ChapterS));
                 AudioManager.I.Sfx("choice");
             }, BtnStyle.Dark, 24);
-            if (TestMode.On) UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 248), new Vector2(260, 100));   // clear of the test buttons
-            else UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(260, 100));
+            UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(250, 100));
             backToTezca.gameObject.SetActive(false);
         }
 

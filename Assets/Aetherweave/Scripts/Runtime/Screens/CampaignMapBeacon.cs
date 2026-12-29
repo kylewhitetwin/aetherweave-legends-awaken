@@ -38,11 +38,7 @@ namespace Aetherweave
             beacon.gameObject.SetActive(false); beaconRing.gameObject.SetActive(false);
 
             nextStage = CampaignScreen.NextIndex();
-            nextBtn = UI.Button(root, nextStage < 0 ? "" : "Next stage: " + Game.DB.stages[nextStage].id, OpenNext, BtnStyle.Gold, 30);
-            if (TestMode.On) UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 136), new Vector2(380, 100));   // clear of the test buttons
-            else UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(380, 100));
-            if (nextStage >= 0) TutorialCoach.Mark("stage_" + Game.DB.stages[nextStage].id, nextBtn);   // the tutorial points here for 1-1
-            nextBtn.gameObject.SetActive(false);
+            BuildNextCard();
         }
 
         int nextStage = -1;                                      // the stage the button opens
@@ -87,7 +83,7 @@ namespace Aetherweave
             if (nextBtn != null)
             {
                 bool b = nextStage >= 0 && risen && !busy;
-                if (nextBtn.gameObject.activeSelf != b) nextBtn.gameObject.SetActive(b);
+                if (nextCard.gameObject.activeSelf != b) nextCard.gameObject.SetActive(b);
                 if (b && openNextOnArrival && tokenShown >= 1f) { openNextOnArrival = false; OpenNext(); return; }
             }
             if (!vis) return;

@@ -174,6 +174,8 @@ namespace Aetherweave
             var l = new List<CharacterData>();
             foreach (var c in Game.DB.characters)
                 if (c != null && c.rarity == 4 && c.inGachaPool && !c.limited && Game.Owned(c.id) == null) l.Add(c);
+            // every one of them owned already (test mode, or lucky): any of them, for his Totems, so the free summon is never stuck
+            if (l.Count == 0) foreach (var c in Game.DB.characters) if (c != null && c.rarity == 4 && c.inGachaPool && !c.limited) l.Add(c);
             l.Sort((a, b) => string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
             return l;
         }

@@ -496,12 +496,14 @@ namespace Aetherweave
         /// stage (optional, the campaign): shows the team as it fights there, with the story's hero or the trial fighter in his place;
         /// when someone sits out for him, tapping another hero sits that one out instead.
         /// </summary>
-        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null, StageData stage = null)
+        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null, StageData stage = null, bool big = false)
         {
-            var box = UI.Panel(parent, new Color(0, 0, 0, 0.35f));
-            UI.Size(box, -1, 214);
+            // Kyle, 28 Dec: names stand on a plate inside each picture (they ran into the gold frame); big: the story card's larger cards
+            float cw = big ? 172f : 122f, ch = big ? 252f : 178f, step = cw + 10f;
+            var box = UI.Image(parent, new Color(0, 0, 0, 0f), UI.White, "MiniTeam");
+            UI.Size(box, -1, ch + 4f);
             var team = UI.Node("Team", box.transform);
-            UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(660, 190));
+            UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -2), new Vector2(step * 5f, ch));
             UI.HLayout(team, 10);
             var t = Game.Save.team;
             // hold a hero and drag him to another place (Kyle, 28 Dec); the trial fighters below are dropped here too
@@ -518,22 +520,27 @@ namespace Aetherweave
                 bool added = lent || fighter != null && story != null && fighter.character == story.character;   // or the story's own
                 if (lineup != null) c = fighter != null ? fighter.character : null;   // someone may have moved to an empty place
                 var cell = UI.Node("Slot" + i, team);
-                UI.Size(cell, 120, 186);
+                UI.Size(cell, cw, ch);
                 drop.cells.Add(cell);
                 if (c == null)
                 {
                     var e = UI.Image(cell, new Color(1, 1, 1, 0.06f), UI.Rounded, "Empty");
-                    UI.Place(e.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+                    UI.Fill(e.rectTransform);
                     continue;
                 }
                 bool ok = added || check == null || check(c);
                 var fr = UI.Image(cell, ok ? UI.RarityColor(c.rarity) : (Color)UI.Red, UI.Rounded, "Frame");
-                UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+                UI.Fill(fr.rectTransform);
                 var h = Game.Owned(c.id);
                 var pb = PortraitBox(fr.transform, c.GetPortrait(h != null ? h.costume : 0), c.GetTint(h != null ? h.costume : 0));
                 UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                var ei = UI.ElementIcon(fr.transform, c.element, 28);
-                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(28, 28));
+                float es = big ? 38f : 30f;
+                var ei = UI.ElementIcon(fr.transform, c.element, es);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(6, -6), new Vector2(es, es));
+                float plateH = big ? 66f : 52f;
+                var plate = UI.Image(fr.transform, new Color(0.045f, 0.03f, 0.02f, 0.9f), UI.White, "Plate"); plate.raycastTarget = false;
+                plate.rectTransform.anchorMin = Vector2.zero; plate.rectTransform.anchorMax = new Vector2(1, 0); plate.rectTransform.pivot = new Vector2(0.5f, 0);
+                plate.rectTransform.offsetMin = new Vector2(3, 3); plate.rectTransform.offsetMax = new Vector2(-3, plateH);
                 if (!ok)
                 {
                     var x = UI.Image(fr.transform, new Color(0.6f, 0.05f, 0.1f, 0.55f), UI.White, "Bad");
@@ -544,7 +551,7 @@ namespace Aetherweave
                 if (added)
                 {
                     var tag = UI.Tag(cell, fighter.loan ? "On loan" : "Story", UI.Gold);
-                    UI.Place((RectTransform)tag.transform.parent, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(92, 28));   // the plaque (Tag returns its text), low, so his face shows
+                    UI.Place((RectTransform)tag.transform.parent, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, plateH + 2f), new Vector2(92, 28));   // the plaque (Tag returns its text), low, so his face shows
                 }
                 else if (story != null && sitsOut != null) { var who = c; UI.Click(fr, () => { StageRules.SitOut(stage, who); if (onChanged != null) onChanged(); }); }
                 if (lent)
@@ -558,13 +565,14 @@ namespace Aetherweave
                     drop.Drag(fr.gameObject, own, i, null, 1f, to => { if (to < 0 || !StageRules.MoveOwn(stage, own, to)) return; Game.Commit(); AudioManager.I.Sfx("click"); if (onChanged != null) onChanged(); });
                 }
                 int level = added && fighter.loan ? fighter.level : h != null ? h.level : 0;
-                var lv = UI.Text(cell, c.ShortName + (level > 0 ? "  Lv " + level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
-                UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(130, 32));
+                var lv = UI.Text(plate.transform, c.ShortName + (level > 0 ? "\n<color=#ffd970>Lv " + level + "</color>" : ""), big ? 25 : 20, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(lv.rectTransform, 4, 1, 4, 1); lv.lineSpacing = 0.85f;
+                lv.resizeTextForBestFit = true; lv.resizeTextMinSize = 13; lv.resizeTextMaxSize = big ? 26 : 22; lv.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
             var right = UI.Node("Presets", box.transform);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(700, 14); right.offsetMax = new Vector2(-16, -14);
+            right.offsetMin = new Vector2(step * 5f + 14f, 0); right.offsetMax = new Vector2(0, 0);
             if (!Unlocks.Has(Feature.Presets))
             {
                 // before presets open: Auto and Edit team (once Build Team is open), and when presets arrive
@@ -575,22 +583,22 @@ namespace Aetherweave
                 return box.rectTransform;
             }
             // three thumb-sized buttons (Kyle, 27 Dec); the ten presets were 3.5 mm chips here, and are a window of their own now
-            UI.VLayout(right, 10);
-            TeamButtons(right, onChanged, true);
+            UI.VLayout(right, big ? 16 : 6);
+            TeamButtons(right, onChanged, true, big ? 116f : 86f);
             return box.rectTransform;
         }
 
-        static void TeamButtons(RectTransform right, Action onChanged, bool presets)
+        static void TeamButtons(RectTransform right, Action onChanged, bool presets, float height = 88f)
         {
-            var row = Row(right, 88, 12);
-            Action<Button> wide = b => UI.Size(b, 0, 88, 1);
+            var row = Row(right, height, 12);
+            Action<Button> wide = b => UI.Size(b, 0, height, 1);
             wide(UI.Button(row, "Auto", () =>
             {
                 Game.AutoTeam(); AudioManager.I.Sfx("buff");
                 GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0"));
                 if (onChanged != null) onChanged();
             }, BtnStyle.Gold, 28));
-            if (presets) { wide(UI.Button(row, "Presets", () => PresetWindow(onChanged), BtnStyle.Dark, 28)); row = Row(right, 88, 12); }
+            if (presets) { wide(UI.Button(row, "Presets", () => PresetWindow(onChanged), BtnStyle.Dark, 28)); row = Row(right, height, 12); }
             wide(UI.Button(row, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 28));
         }
 
@@ -650,7 +658,7 @@ namespace Aetherweave
             if (glow == null) { glow = UI.Image(cells[slot], new Color(1f, 0.82f, 0.36f, 0.42f), UI.Rounded, "Glow"); glow.raycastTarget = false; }
             glow.gameObject.SetActive(true);
             glow.transform.SetParent(cells[slot], false); glow.transform.SetAsLastSibling();
-            UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+            UI.Fill(glow.rectTransform);
         }
 
         /// <summary>Makes something draggable onto the row. lift: the part that follows the finger (null: all of it).

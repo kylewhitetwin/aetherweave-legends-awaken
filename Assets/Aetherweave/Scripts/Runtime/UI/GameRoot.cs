@@ -420,7 +420,7 @@ namespace Aetherweave
             switch (id)
             {
                 case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
-                case ScreenId.Events: case ScreenId.Event: case ScreenId.EventGame: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Campaign;   // Events live under Story now
+                case ScreenId.Events: case ScreenId.Event: case ScreenId.EventGame: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: case ScreenId.CampaignMap3D: return ScreenId.Campaign;   // Events live under Story now
                 default: return id;
             }
         }
@@ -428,7 +428,7 @@ namespace Aetherweave
         /// <summary>A side menu tile: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
         void NavTap(ScreenId id)
         {
-            if (CurrentId == id) return;
+            if (CurrentId == id || (id == ScreenId.Campaign && CurrentId == ScreenId.CampaignMap3D)) return;   // the map is the Story screen
             Navigate(id);
         }
 

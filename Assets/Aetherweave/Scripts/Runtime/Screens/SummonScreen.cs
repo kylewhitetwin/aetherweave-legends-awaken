@@ -77,96 +77,10 @@ namespace Aetherweave
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
             UI.Size(art, -1, 800); // 16:9 at the usual width; the banner takes the height the buttons leave
             KeepTop(art);
-            art.GetComponent<LayoutElement>().minHeight = 380; // the banner gives way first, so the buttons below always fit
+            // Kyle, 28 Dec: the picture whole, nothing over it; its name, the boosted 4-stars and the trial stand in a strip below
+            var whole = art.gameObject.AddComponent<HeightFromWidth>(); whole.aspect = 16f / 9f; whole.most = 690f;
             UI.Outline(art, UI.Gold, 3);
-            var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
-            capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
-            capBg.rectTransform.sizeDelta = new Vector2(0, 136);
-            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
-            var bn = UI.Text(capBg.transform, b.name, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(bn.rectTransform, 38, 0, 38, 64);   // clear of the carved border (owner, 23 Dec)
-            var bs = UI.Text(capBg.transform, b.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
-            UI.Fill(bs.rectTransform, 38, 84, 38, 30);
-
-            // rate-up 4-stars as portrait icons down the banner's right edge
-            var f4 = new List<CharacterData>();
-            foreach (var f in b.featured4) if (f != null) f4.Add(f);
-            if (f4.Count > 0)
-            {
-                var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "RateUp");
-                var crt = col.rectTransform;
-                crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-                // bigger portraits (owner, 21 Dec); four or more fall back to the smaller size so they still fit
-                bool big = f4.Count <= 3;
-                float pw = big ? 152 : 120, step = big ? 186 : 152, cw = big ? 188 : 150;
-                float h = 60 + f4.Count * step;
-                crt.sizeDelta = new Vector2(cw, h); crt.anchoredPosition = new Vector2(-14, big ? 6 : 20);
-                UI.Trim(col, UI.RarityColor(4), true);   // owner, 23 Dec: the thin trim; the carved border ran over the labels
-                var lbl = UI.Text(col.transform, "Rate-up", big ? 24 : 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(cw, 28));
-                var st = UI.Stars(col.transform, 4, big ? 18 : 16, UI.RarityColor(4));
-                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(big ? 76 : 68, big ? 18 : 16));
-                for (int i = 0; i < f4.Count; i++)
-                {
-                    var ch = f4[i];
-                    var fr = UI.Image(col.transform, UI.RarityColor(4), UI.Rounded, ch.id);
-                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - i * step), new Vector2(pw, pw));
-                    var pb = Widgets.PortraitBox(fr.transform, ch.portrait, Color.white);
-                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                    HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(ch)); // tap: class, personality and moves
-                    float es = big ? 34 : 28;
-                    var ei = UI.ElementIcon(fr.transform, ch.element, es);
-                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(es, es));
-                    var nm = UI.Text(col.transform, ch.ShortName, big ? 22 : 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
-                    UI.Shadow(nm, 2);
-                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - pw - 4 - i * step), new Vector2(cw - 4, 28));
-                    LongPress.Add(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));   // hold: his page (a tap is his pop-up; a second tap handler on the same portrait failed and stopped the list after the first hero, owner screenshot 22 Dec)
-                }
-            }
-            if (!b.limited && b.featured5 == null && cfg.WishlistOpen)
-            {
-                // the standard banner's wishlist: pick one 5-star; each 5-star is 50% that hero, and if not, the next one is
-                var wish = Gacha.WishHero(Game.DB, p);
-                var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "Wishlist");
-                var crt = col.rectTransform;
-                crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-                crt.sizeDelta = new Vector2(170, 236); crt.anchoredPosition = new Vector2(-14, 20);
-                UI.Trim(col, UI.RarityColor(5), true);   // owner, 23 Dec: the thin trim; the carved border ran over the labels
-                var lbl = UI.Text(col.transform, "Wishlist", 20, UI.RarityColor(5), TextAnchor.UpperCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(170, 26));
-                var fr = UI.Image(col.transform, UI.RarityColor(5), UI.Rounded, "Pick");
-                UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -40), new Vector2(130, 130));
-                if (wish != null)
-                {
-                    var pb = Widgets.PortraitBox(fr.transform, wish.portrait, Color.white);
-                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                }
-                else
-                {
-                    fr.color = new Color(UI.RarityColor(5).r, UI.RarityColor(5).g, UI.RarityColor(5).b, 0.35f);
-                    var plus = UI.Text(fr.transform, "+", 72, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(plus.rectTransform);
-                }
-                var nm = UI.Text(col.transform, wish != null ? wish.ShortName : "Choose a 5-star", 18, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Bold);
-                UI.Shadow(nm, 2);
-                UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -178), new Vector2(162, 50));
-                UI.Click(fr, () => ShowWishlist(b));
-                UI.Click(col, () => ShowWishlist(b));
-                f4.Add(null); // keeps the trial button and caption clear of the panel, like a rate-up column
-            }
-            if (Trials.Has(b))
-            {
-                // trial battle: fight with the featured heroes before summoning
-                var tb = UI.Button(art.transform, "Trial battle" + (Trials.Done(b) ? "" : "\n<size=19>+" + Trials.FirstWinGems + " gems first win</size>"), () => Trials.Start(b), BtnStyle.Gold, 28);
-                // bottom-right, beside the rate-up column, so it never covers the banner art's own title and stars
-                var tbr = tb.GetComponent<RectTransform>();
-                tbr.anchorMin = tbr.anchorMax = new Vector2(1, 0); tbr.pivot = new Vector2(1, 0);
-                tbr.sizeDelta = new Vector2(280, 100); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? (f4.Count <= 3 ? -216 : -178) : -18, 18);
-                Fit(tb);
-                bn.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 510 : 316), bn.rectTransform.offsetMax.y);
-                bs.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 510 : 316), bs.rectTransform.offsetMax.y);
-                var tle = tb.gameObject.AddComponent<LayoutElement>(); tle.ignoreLayout = true;
-            }
+            BannerStrip(left, b, p, cfg);
             GachaSequence.Shrine(art);
             var pr = Widgets.Row(left, PullH, 14);   // one line under the banner: the two summons and the pity (27 Dec)
             var one = UI.Button(pr, "Summon ×1\n<size=18>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 34);
@@ -181,6 +95,80 @@ namespace Aetherweave
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, PityW);
             // under the list of banners (27 Dec); the lines of small print that stood here are in the Rates window
             Foot("Rates", () => ShowRates(b), "Rebate\n<size=20>" + GameRoot.Short(Game.Save.moonglints) + " Moonglints</size>", ShowRebate, true);
+        }
+
+        /// <summary>Under the picture: the banner's name and line, then its boosted 4-stars (or the wishlist), then the trial battle.</summary>
+        void BannerStrip(RectTransform left, BannerData b, PitySave p, GachaConfig cfg)
+        {
+            var strip = UI.Image(left, UI.PanelColor, UI.RoundedSmall, "Strip");
+            UI.Trim(strip, UI.SandstoneDark);
+            UI.Size(strip, -1, 170);
+            float right = 24f;
+            if (Trials.Has(b))
+            {
+                // trial battle: fight with the featured heroes before summoning
+                var tb = UI.Button(strip.transform, "Trial battle" + (Trials.Done(b) ? "" : "\n<size=22>+" + Trials.FirstWinGems + " gems first win</size>"), () => Trials.Start(b), BtnStyle.Gold, 29);
+                UI.Place(tb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-right, 0), new Vector2(270, 124));
+                Fit(tb);
+                right += 286f;
+            }
+            var f4 = new List<CharacterData>();
+            foreach (var f in b.featured4) if (f != null) f4.Add(f);
+            string hint = "";
+            if (f4.Count > 0)
+            {
+                hint = "More likely 4-stars: tap one to see him.";
+                float pw = f4.Count <= 3 ? 104f : 84f;
+                for (int i = f4.Count - 1; i >= 0; i--)
+                {
+                    var ch = f4[i];
+                    var fr = UI.Image(strip.transform, UI.RarityColor(4), UI.White, ch.id);
+                    UI.Place(fr.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-right, -16), new Vector2(pw, 104));
+                    UI.Fill(Widgets.PortraitBox(fr.transform, ch.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                    var ei = UI.ElementIcon(fr.transform, ch.element, 30);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(30, 30));
+                    HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(ch)); // tap: class, personality and moves
+                    LongPress.Add(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));   // hold: his page
+                    var nm = UI.Text(strip.transform, ch.ShortName, 23, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Place(nm.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-right + 6, 14), new Vector2(pw + 12, 32));
+                    nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 14; nm.resizeTextMaxSize = 24; nm.verticalOverflow = VerticalWrapMode.Truncate;
+                    right += pw + 16f;
+                }
+            }
+            else if (!b.limited && b.featured5 == null && cfg.WishlistOpen)
+            {
+                // the standard banner's wishlist: pick one 5-star; each 5-star is 50% that hero, and if not, the next one is
+                var wish = Gacha.WishHero(Game.DB, p);
+                hint = wish != null ? "Wishlist: half of the 5-stars here are " + wish.ShortName + "." : "Tap + to choose the 5-star you wish for.";
+                var fr = UI.Image(strip.transform, wish != null ? UI.RarityColor(5) : (Color)UI.Panel2, wish != null ? UI.White : UI.RoundedSmall, "Pick");
+                UI.Place(fr.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-right, 0), new Vector2(124, 124));
+                if (wish != null) UI.Fill(Widgets.PortraitBox(fr.transform, wish.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                else
+                {
+                    UI.Trim(fr, UI.GoldBright);
+                    var plus = UI.Text(fr.transform, "+", 72, UI.GoldBright, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(plus.rectTransform);
+                }
+                UI.Click(fr, () => ShowWishlist(b));
+                right += 140f;
+            }
+            var bn = UI.Text(strip.transform, b.name, 36, UI.GoldBright, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            bn.rectTransform.anchorMin = new Vector2(0, 0.5f); bn.rectTransform.anchorMax = Vector2.one; bn.rectTransform.offsetMin = new Vector2(30, 2); bn.rectTransform.offsetMax = new Vector2(-right, -22);
+            bn.resizeTextForBestFit = true; bn.resizeTextMinSize = 20; bn.resizeTextMaxSize = 36; bn.verticalOverflow = VerticalWrapMode.Truncate;
+            var bs = UI.Text(strip.transform, b.subtitle + (hint.Length > 0 ? "\n" + hint : ""), 24, UI.Mute, TextAnchor.UpperLeft);
+            bs.rectTransform.anchorMin = Vector2.zero; bs.rectTransform.anchorMax = new Vector2(1, 0.5f); bs.rectTransform.offsetMin = new Vector2(30, 14); bs.rectTransform.offsetMax = new Vector2(-right, -2);
+            bs.resizeTextForBestFit = true; bs.resizeTextMinSize = 15; bs.resizeTextMaxSize = 25; bs.verticalOverflow = VerticalWrapMode.Truncate;
+        }
+
+        /// <summary>A banner's name and one short line in the list (Kyle, 28 Dec: they were squeezed).</summary>
+        static void ListText(Button tab, string name, string line, bool on)
+        {
+            var n = UI.Text(tab.transform, name, 28, on ? (Color)new Color32(22, 13, 2, 255) : UI.GoldBright, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            n.rectTransform.anchorMin = new Vector2(0, 0.5f); n.rectTransform.anchorMax = Vector2.one; n.rectTransform.offsetMin = new Vector2(202, 0); n.rectTransform.offsetMax = new Vector2(-18, -16);
+            n.resizeTextForBestFit = true; n.resizeTextMinSize = 17; n.resizeTextMaxSize = 28; n.verticalOverflow = VerticalWrapMode.Truncate;
+            var l = UI.Text(tab.transform, line, 25, on ? (Color)new Color32(42, 26, 4, 255) : UI.Ink, TextAnchor.UpperLeft);
+            l.rectTransform.anchorMin = Vector2.zero; l.rectTransform.anchorMax = new Vector2(1, 0.5f); l.rectTransform.offsetMin = new Vector2(202, 14); l.rectTransform.offsetMax = new Vector2(-18, -2);
+            l.resizeTextForBestFit = true; l.resizeTextMinSize = 17; l.resizeTextMaxSize = 26; l.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         const float PullH = 124f, FootH = 100f, ListW = 530f;   // the list is as wide as the currencies above it
@@ -240,12 +228,11 @@ namespace Aetherweave
             GameRoot.I.StartCoroutine(ShowPicked(right.GetComponentInParent<ScrollRect>(), weaponMode || Tutorial.FreeForge));
             if (Tutorial.BeginnerAvailable)
             {
-                var bt = UI.Button(right, null, () => { beginnerMode = true; weaponMode = false; Rebuild(); }, beginnerMode ? BtnStyle.Gold : BtnStyle.Teal);
+                var bt = UI.Button(right, null, () => { beginnerMode = true; weaponMode = false; Rebuild(); }, beginnerMode ? BtnStyle.Gold : BtnStyle.Dark);
                 UI.Size(bt, -1, 120);
-                var bth = Widgets.PortraitBox(bt.transform, Tutorial.Pick != null ? Tutorial.Pick.portrait : Game.DB.keyArt, Color.white, "Thumb");
+                var bth = Widgets.PortraitBox(bt.transform, Resources.Load<Sprite>("Banners/first_light") ?? Game.DB.keyArt, Color.white, "Thumb");
                 UI.Place(bth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(172, 92));
-                var btn = UI.Text(bt.transform, Tutorial.BeginnerName + "\n<size=18>Beginner · one free ten-summon</size>", 26, beginnerMode ? UI.DarkText : Color.white, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Fill(btn.rectTransform, 200, 12, 18, 12); FitText(btn);
+                ListText(bt, Tutorial.BeginnerName, "Free ten-summon", beginnerMode);
             }
             for (int i = 0; i < banners.Count; i++)
             {
@@ -256,8 +243,7 @@ namespace Aetherweave
                 UI.Size(tab, -1, 120);
                 var th = Widgets.PortraitBox(tab.transform, bb.image, Color.white, "Thumb");
                 UI.Place(th.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(172, 92));
-                var tn = UI.Text(tab.transform, bb.name + "\n<size=18>" + bb.subtitle + "</size>", 26, sel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Fill(tn.rectTransform, 200, 12, 18, 12); FitText(tn);
+                ListText(tab, bb.name, bb.mixWeapons ? "Test: weapons mixed in" : bb.featured5 != null ? bb.featured5.ShortName + (bb.limited ? " · limited" : "") : bb.limited ? "Limited" : "Always open", sel);
             }
             var cfg = Game.DB.gacha;
             var wl = UI.Text(right, "Weapons", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(wl, -1, 36);
@@ -283,9 +269,7 @@ namespace Aetherweave
                     if (wic.sprite == null) wic.color = Color.clear;
                     UI.Fill(wic.rectTransform, 2, 2, 2, 2);
                 }
-                string sub = !string.IsNullOrEmpty(fb.subtitle) ? fb.subtitle : wf != null ? "Featured: " + wf.displayName : "Weapon summons";
-                var wn = UI.Text(wt.transform, fb.name + "\n<size=18>" + sub + "</size>", 26, fsel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Fill(wn.rectTransform, 200, 12, 18, 12); FitText(wn);
+                ListText(wt, fb.name, wf != null ? (wf.signatureOwner != null ? wf.signatureOwner.ShortName + "'s weapon" : wf.displayName) : "Weapons · always open", fsel);
             }
         }
 
@@ -436,7 +420,7 @@ namespace Aetherweave
             KeepTop(art);
             art.GetComponent<LayoutElement>().minHeight = 360;
             // owner, 23 Dec: the wide First Light art shows whole; the box takes the picture's shape (shorter than 800)
-            if (bannerArt != null) art.gameObject.AddComponent<HeightFromWidth>().aspect = bannerArt.rect.width / Mathf.Max(1f, bannerArt.rect.height);
+            if (bannerArt != null) { var hw = art.gameObject.AddComponent<HeightFromWidth>(); hw.aspect = bannerArt.rect.width / Mathf.Max(1f, bannerArt.rect.height); hw.most = 370f; }
             UI.Outline(art, new Color32(92, 214, 214, 255), 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
@@ -444,28 +428,80 @@ namespace Aetherweave
             var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var bn = UI.Text(capBg.transform, Tutorial.BeginnerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(bn.rectTransform, 38, 0, 38, 64);   // clear of the carved border (owner, 23 Dec)
-            var bs = UI.Text(capBg.transform, pick != null ? "Tenth summon: " + pick.displayName + " (4-star " + ClassInfo.Name(pick.Class) + ")" : "Choose the 4-star your tenth summon brings", 26, new Color32(150, 236, 236, 255), TextAnchor.LowerLeft, true, FontStyle.Italic);
+            var bs = UI.Text(capBg.transform, "Ten free summons. You choose the 4-star hero the tenth one brings.", 26, new Color32(150, 236, 236, 255), TextAnchor.LowerLeft, true, FontStyle.Italic);
             UI.Fill(bs.rectTransform, 38, 84, 38, 30);
-            var pr = Widgets.Row(left, PullH, 14);
-            if (pick == null)
-            {
-                var choose = UI.Button(pr, "Choose your hero", () => TutorialCoach.ShowPicker(Rebuild), BtnStyle.Banner, 34);
-                UI.Size(choose, 420, PullH);
-                TutorialCoach.Mark("beginner_choose", choose);
-            }
-            var pull = UI.Button(pr, "Summon ×10\n<size=20>Free · once</size>", () =>
+            PickRow(left, pick);
+            var pr = Widgets.Row(left, 146, 24);
+            var pull = UI.Button(pr, "Summon ×10\n<size=25>Free · once</size>", () =>
             {
                 var results = Tutorial.BeginnerPull();
                 if (results.Count == 0) return;
                 beginnerMode = false; bannerIndex = 0;
                 GameRoot.I.StartCoroutine(GachaSequence.Play(results, null, () => { GameRoot.I.Navigate(ScreenId.Summon); Tutorial.Signal("beginner_done"); }));
-            }, pick != null ? BtnStyle.Teal : BtnStyle.Dark, 34); // aether once the hero is chosen
-            UI.Size(pull, 320, PullH);
+            }, pick != null ? BtnStyle.Teal : BtnStyle.Dark, 40); // aether once the hero is chosen
+            UI.Size(pull, 480, 146);
             pull.interactable = pick != null;
             TutorialCoach.Mark("beginner_pull", pull);
-            var note = UI.Text(pr, pick != null ? "No gems or tickets needed. Pity on the other banners isn't affected." : "Pick a hero first. You can't change the choice later.", 22, UI.Mute);
-            UI.Size(note, Mathf.Min(600f, GameRoot.Room(ListW + 100 + 320 + 30 + (pick == null ? 434 : 0))), 110);
-            Footnote(left, "Your first ten summons are free. There are no 5-stars on this banner: nine 3-stars, and the tenth is the 4-star you choose. It disappears once used.");
+            string say = pick == null ? "<b>Tap a hero above.</b> Your ten summons bring nine 3-star heroes and the 4-star you choose."
+                : "<color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + "><b>" + pick.ShortName + "</b></color>, " + Tutorial.RoleLine(pick.Class) + "\n<color=#cbb99e>You can change your choice until you summon. Tap here to see his moves.</color>";
+            var note = UI.Text(pr, say, 25, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(note, 0, 146, 1);
+            note.resizeTextForBestFit = true; note.resizeTextMinSize = 16; note.resizeTextMaxSize = 26; note.verticalOverflow = VerticalWrapMode.Truncate;
+            if (pick != null) HeroInfoPopups.TapArea(note, () => HeroInfoPopups.ShowHero(pick));
+        }
+
+        [AutoStaticsCleanup] static float pickScroll;   // where the row of heroes was swiped to
+
+        /// <summary>The 4-stars to choose from, right on the page (Kyle, 28 Dec): swipe the row, tap one. The choice can change until the
+        /// ten summons are made.</summary>
+        void PickRow(RectTransform left, CharacterData pick)
+        {
+            var opts = Tutorial.PickOptions();
+            if (pick != null && !opts.Contains(pick)) opts.Insert(0, pick);
+            var head = Widgets.Row(left, 44, 12);
+            UI.Size(UI.Text(head, "Choose your 4-star", 33, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), 0, 44, 1);
+            const float CardW = 210f, Gap = 14f;
+            bool more = opts.Count * (CardW + Gap) - Gap > GameRoot.Room(40 + ListW + 60);
+            if (more) UI.Size(UI.Text(head, "Swipe to see all " + opts.Count + " ›", 25, UI.Mute, TextAnchor.MiddleRight), 380, 44);
+            var view = UI.Node("Heroes", left);
+            UI.Size(view, -1, 380, -1, 1);
+            var hit = view.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0);
+            view.gameObject.AddComponent<RectMask2D>();
+            var row = UI.Node("Row", view);
+            row.anchorMin = new Vector2(0, 0); row.anchorMax = new Vector2(0, 1); row.pivot = new Vector2(0, 0.5f);
+            row.sizeDelta = new Vector2(Mathf.Max(0f, opts.Count * (CardW + Gap) - Gap), 0); row.anchoredPosition = Vector2.zero;
+            var sr = view.gameObject.AddComponent<ScrollRect>();
+            sr.viewport = view; sr.content = row; sr.horizontal = true; sr.vertical = false; sr.movementType = ScrollRect.MovementType.Elastic; sr.scrollSensitivity = 40;
+            for (int i = 0; i < opts.Count; i++)
+            {
+                var c = opts[i]; bool on = c == pick;
+                var card = UI.Button(row, null, () =>
+                {
+                    pickScroll = sr != null ? row.anchoredPosition.x : 0f;
+                    bool first = Tutorial.Pick == null;
+                    Game.Save.beginnerPick = c.id; Game.Commit();
+                    Rebuild();
+                    if (first) Tutorial.Signal("beginner_picked");
+                }, BtnStyle.Dark);
+                var rt = card.GetComponent<RectTransform>();
+                rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 0.5f);
+                rt.sizeDelta = new Vector2(CardW, 0); rt.anchoredPosition = new Vector2(i * (CardW + Gap), 0);
+                var pb = Widgets.PortraitBox(card.transform, c.portrait, on || pick == null ? Color.white : new Color(0.74f, 0.72f, 0.7f, 1f)); pb.raycastTarget = false;
+                UI.Fill(pb.rectTransform, 9, 9, 9, 9);
+                var plate = UI.Image(card.transform, new Color(0.045f, 0.03f, 0.02f, 0.9f), UI.White, "Plate"); plate.raycastTarget = false;
+                plate.rectTransform.anchorMin = Vector2.zero; plate.rectTransform.anchorMax = new Vector2(1, 0); plate.rectTransform.offsetMin = new Vector2(10, 10); plate.rectTransform.offsetMax = new Vector2(-10, 104);
+                var nm = UI.Text(plate.transform, c.ShortName, 30, on ? UI.GoldBright : UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold); UI.Fill(nm.rectTransform, 8, 6, 8, 42);
+                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 18; nm.resizeTextMaxSize = 30; nm.verticalOverflow = VerticalWrapMode.Truncate;
+                var st = UI.Text(plate.transform, on ? "✓ Chosen" : ClassInfo.Name(c.Class), 24, on ? UI.JadeBright : UI.Mute, TextAnchor.UpperCenter, false, FontStyle.Bold); UI.Fill(st.rectTransform, 6, 54, 6, 4);
+                st.resizeTextForBestFit = true; st.resizeTextMinSize = 16; st.resizeTextMaxSize = 25; st.verticalOverflow = VerticalWrapMode.Truncate;
+                var ei = UI.ElementIcon(card.transform, c.element, 44);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -16), new Vector2(44, 44));
+                var old = card.transform.Find(UI.TrimName); if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+                UI.Trim(card.GetComponent<Image>(), on ? Color.white : UI.SandstoneDark);
+                UI.TrimToFront(card.GetComponent<Image>());
+            }
+            row.anchoredPosition = new Vector2(more ? pickScroll : 0f, 0f);
+            TutorialCoach.Mark("beginner_choose", view);
         }
 
         void PullWeapons(int n)
@@ -1404,6 +1440,8 @@ namespace Aetherweave
     public class HeightFromWidth : UnityEngine.EventSystems.UIBehaviour
     {
         public float aspect = 3f;
+        /// <summary>No taller than this (0: as tall as the shape asks): a long phone crops the picture instead.</summary>
+        public float most;
         LayoutElement le;
         protected override void OnEnable() { base.OnEnable(); Apply(); }
         protected override void OnRectTransformDimensionsChange() { Apply(); }
@@ -1413,6 +1451,7 @@ namespace Aetherweave
             var rt = transform as RectTransform;
             if (le == null || rt == null || aspect <= 0f || rt.rect.width <= 0f) return;
             float h = Mathf.Round(rt.rect.width / aspect);
+            if (most > 0f) h = Mathf.Min(h, most);
             if (Mathf.Abs(le.preferredHeight - h) < 1f) return;
             le.preferredHeight = h; le.minHeight = h; le.flexibleHeight = 0f;
         }

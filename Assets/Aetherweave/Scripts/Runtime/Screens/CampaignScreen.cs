@@ -149,43 +149,31 @@ namespace Aetherweave
         {
             if (s.waves.Count == 0) { PrepareStory(s); return; }
             StageRules.Focus(s);   // a trial fighter picked for another stage is forgotten
-            var m = GameRoot.I.Modal(1300);
+            // Kyle, 28 Dec, from the picture he approved: enemies with their weakness, who joins, the team as cards, a big Battle
+            bool extras = StageRules.RequiredLine(s) != null || StageRules.Offers(s).Count > 0 || StageRules.GoalLine(s) != null;   // more rows to come: the smaller team strip
+            const float CardW = 1520f;
+            var m = GameRoot.I.Modal(CardW);
+            { var ml = m.GetComponent<VerticalLayoutGroup>(); if (ml != null) ml.spacing = 12; }
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, s.waves.Count + (s.waves.Count == 1 ? " wave" : " waves") + " · enemy level " + s.level, 24, UI.Mute);
-            var enemies = Widgets.Row(m, 150, 14);
-            var seen = new HashSet<EnemyData>();
-            foreach (var w in s.waves)
-                foreach (var e in w.enemies)
-                {
-                    if (e == null || !seen.Add(e)) continue;
-                    var cell = UI.Node(e.id, enemies);
-                    UI.Size(cell, e.isBoss ? 150 : 116, 150);
-                    float sz = e.isBoss ? 118 : 92;
-                    var fr = UI.Image(cell, e.isBoss ? (Color)new Color32(232, 64, 58, 255) : ElementInfo.Color(e.element), UI.Rounded, "Frame");
-                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(sz, sz));
-                    var pb = Widgets.PortraitBox(fr.transform, e.portrait, e.tint);
-                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                    var ei = UI.ElementIcon(fr.transform, e.element, 26);
-                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
-                    var nt = UI.Text(cell, (e.isBoss ? "<color=#ff8a7a>BOSS</color> " : "") + e.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
-                    UI.Place(nt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(e.isBoss ? 150 : 116, 40));
-                    var en = e;
-                    HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(en)); // tap: its weakness, trait and special
-                }
-            JoinLine(m, s);
+            EnemyRow(m, s, CardW - 80f);
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
             var solo = StageRules.SoloHero(s);   // Chapter XI's duels: one hero alone, the team isn't used
             int tp = solo != null ? StageRules.SoloPower(s) : StageRules.TeamPower(s), rp = solo != null ? StageRules.SoloRecommended(s) : s.RecommendedPower;
             float ratio = rp > 0 ? tp / (float)rp : 1f;
             string col = ratio >= 1f ? "#7fe08a" : ratio >= 0.8f ? "#ffc54a" : "#ff8a7a";
-            var tt = UI.Text(m, (solo != null ? solo.ShortName : "Your team") + "  ·  power <color=" + col + ">" + tp.ToString("N0") + "</color>   <size=22><color=#cbb99e>/  recommended " + rp.ToString("N0") + "</color></size>", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(tt, -1, 38);
-            string advice = solo != null && ratio >= 1f ? solo.ShortName + " is ready for this fight."
-                          : ratio >= 1f ? "Your team is ready for this fight."
-                          : ratio >= 0.8f ? "A close fight: it can be won, but levels, ascension or a better weapon would make it safer."
-                          : "Your team is under-powered here. Train or ascend your heroes, equip weapons, or swap in stronger heroes first.";
-            var adv = UI.Text(m, advice, 21, ratio >= 1f ? UI.Mute : (Color)new Color32(255, 200, 150, 255), TextAnchor.MiddleLeft);
-            UI.Size(adv, -1, 30);
+            var headRow = Widgets.Row(m, 42, 12);
+            UI.Size(UI.Text(headRow, solo != null ? solo.ShortName : "Your team", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), 440, 42);
+            var tt = UI.Text(headRow, "Power <color=" + col + ">" + tp.ToString("N0") + "</color>  <color=#cbb99e>·  recommended " + rp.ToString("N0") + "</color>  <color=" + col + ">" + (ratio >= 1f ? "✓ Ready" : ratio >= 0.8f ? "Close fight" : "Too weak") + "</color>", 29, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            UI.Size(tt, 0, 42, 1);
+            tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 20; tt.resizeTextMaxSize = 29; tt.verticalOverflow = VerticalWrapMode.Truncate;
+            if (ratio < 1f)
+            {
+                string advice = ratio >= 0.8f ? "A close fight: it can be won, but levels, ascension or a better weapon would make it safer."
+                              : "Your team is under-powered here. Train or ascend your heroes, equip weapons, or swap in stronger heroes first.";
+                var adv = UI.Text(m, advice, 24, new Color32(255, 200, 150, 255), TextAnchor.MiddleLeft);
+                UI.Size(adv, -1, 34); adv.resizeTextForBestFit = true; adv.resizeTextMinSize = 17; adv.resizeTextMaxSize = adv.fontSize; adv.verticalOverflow = VerticalWrapMode.Truncate;
+            }
             var team = Game.Team();
             string problem = StageRules.TeamProblem(s);   // a split team: who fought its pair can't fight here
             string story = StageRules.RequiredLine(s);   // the story's own fighter: which copy of him fights, and why
@@ -205,25 +193,83 @@ namespace Aetherweave
             if (solo == null)
             {
                 System.Action again = () => { GameRoot.I.CloseModal(); Prepare(s); };
-                var mini = Widgets.MiniTeam(m, again, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf, s);
+                var mini = Widgets.MiniTeam(m, again, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf, s, !extras);
                 if (offers.Count > 0) LoanRow(m, s, offers, again, mini);
                 else if (story != null) { var so = SitsOutLine(s); if (so != null) UI.Size(UI.Text(m, so, 20, UI.Mute, TextAnchor.MiddleLeft), -1, 30); }
                 if (problem != null) { var pt = UI.Text(m, problem, 21, new Color32(255, 154, 138, 255), TextAnchor.MiddleLeft); UI.Size(pt, -1, 30); }
             }
             if (s.introScene != null) playIntro = !Game.Save.seenIntros.Contains(s.id);
             var br = GameRoot.ButtonRow(m);
-            var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 34);
-            UI.Size(go, 280, 100);
-            go.interactable = solo != null || (team.Count > 0 && problem == null);
-            TutorialCoach.Mark("stage_battle", go);
+            UI.Size(br, -1, 124);
+            UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark, 32), 290, 112);
+            Button toggle = null;
             if (s.introScene != null)
             {
                 // the scene before the fight: on the first time, off after that (Edit team is in the team strip above)
-                var toggle = UI.Button(br, IntroLabel(s), null, BtnStyle.Dark, 28);
-                UI.Size(toggle, 300, 100);
+                toggle = UI.Button(br, IntroLabel(s), null, BtnStyle.Dark, 28);
+                UI.Size(toggle, 380, 112);
                 toggle.onClick.AddListener(() => { playIntro = !playIntro; toggle.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(s); });
             }
-            UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
+            UI.Size(UI.Node("Gap", br), 0, 10, 1);
+            var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 48);
+            UI.Size(go, 560, 124);
+            go.interactable = solo != null || (team.Count > 0 && problem == null);
+            TutorialCoach.Mark("stage_battle", go);
+        }
+
+        /// <summary>The enemies, each with its picture, name and weakness (tap for more), and beside them who joins on the first clear.</summary>
+        static void EnemyRow(RectTransform m, StageData s, float width)
+        {
+            const float H = 176f, Gap = 14f;
+            var seen = new List<EnemyData>();
+            foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && !seen.Contains(e)) seen.Add(e);
+            string line = MissionHeroes.Line(s);
+            float joinW = line != null ? (seen.Count > 3 ? 360f : 520f) : 0f;
+            float cell = Mathf.Min(350f, (width - (line != null ? joinW + Gap : 0f) - Gap * Mathf.Max(0, seen.Count - 1)) / Mathf.Max(1, seen.Count));
+            bool wide = cell >= 290f;   // room for the name and weakness beside the picture; else under it
+            var row = Widgets.Row(m, H, Gap);
+            foreach (var e in seen)
+            {
+                var en = e;
+                var card = UI.Image(row, UI.PanelColor, UI.RoundedSmall, e.id);
+                UI.Trim(card, e.isBoss ? (Color)UI.Red : UI.SandstoneDark);
+                UI.Size(card, cell, H);
+                float p = wide ? 136f : 96f;
+                var fr = UI.Image(card.transform, e.isBoss ? (Color)new Color32(232, 64, 58, 255) : ElementInfo.Color(e.element), UI.White, "Frame"); fr.raycastTarget = false;
+                if (wide) UI.Place(fr.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(p, p));
+                else UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(p, p));
+                var pb = Widgets.PortraitBox(fr.transform, e.portrait, e.tint);
+                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                var ei = UI.ElementIcon(fr.transform, e.element, wide ? 40 : 32);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), wide ? new Vector2(40, 40) : new Vector2(32, 32));
+                var weak = new List<string>();
+                foreach (Element a in System.Enum.GetValues(typeof(Element))) if (ElementInfo.Beats(a, e.element)) weak.Add(ElementInfo.Name(a));
+                string name = (e.isBoss ? "<color=#ff8a7a>Boss</color>  " : "") + "<b>" + e.displayName + "</b>";
+                var nt = UI.Text(card.transform, wide ? name + (weak.Count > 0 ? "\n<size=24><color=#35c48d>Weak to " + string.Join(", ", weak.ToArray()) + "</color></size>" : "") : name, 28, UI.Ink, wide ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter);
+                if (wide) UI.Fill(nt.rectTransform, 20 + p + 16, 14, 18, 14);
+                else { nt.rectTransform.anchorMin = Vector2.zero; nt.rectTransform.anchorMax = new Vector2(1, 0); nt.rectTransform.offsetMin = new Vector2(12, 12); nt.rectTransform.offsetMax = new Vector2(-12, 60); }
+                nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 15; nt.resizeTextMaxSize = 28; nt.verticalOverflow = VerticalWrapMode.Truncate;
+                HeroInfoPopups.TapArea(card, () => HeroInfoPopups.ShowEnemy(en)); // tap: its weakness, trait and special
+            }
+            if (line == null) return;
+            UI.Size(UI.Node("Gap", row), 0, 10, 1);
+            var join = UI.Image(row, UI.Panel2, UI.RoundedSmall, "Joins");
+            UI.Trim(join, Color.white);
+            UI.Size(join, joinW, H);
+            var who = MissionHeroes.For(s); float x = 20f; int faces = Mathf.Min(who.Count, seen.Count > 3 ? 1 : 2);
+            for (int i = 0; i < faces; i++)
+            {
+                if (who[i].portrait == null) continue;
+                var c = who[i];
+                var fr = UI.Image(join.transform, UI.RarityColor(c.rarity), UI.White, "Face");
+                UI.Place(fr.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, 0), new Vector2(112, 136));
+                UI.Fill(Widgets.PortraitBox(fr.transform, c.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(c));
+                x += 122f;
+            }
+            var jt = UI.Text(join.transform, "<color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + "><b>First clear</b></color>\n" + line.Replace("First clear: ", "") + "!", 28, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(jt.rectTransform, x + 6f, 14, 20, 14);
+            jt.resizeTextForBestFit = true; jt.resizeTextMinSize = 17; jt.resizeTextMaxSize = 28; jt.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         /// <summary>Who joins on the first clear (MissionHeroes), on the mission's card.</summary>
