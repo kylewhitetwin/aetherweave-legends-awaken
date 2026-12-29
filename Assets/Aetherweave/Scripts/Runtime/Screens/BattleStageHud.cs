@@ -41,8 +41,9 @@ namespace Aetherweave
         }
     }
 
-    /// <summary>The HD-2D stage battle's HUD (step 4): turn order strip (top centre), party cards (bottom left),
-    /// the four round action buttons (bottom right, the 3D battle's carved discs; owner, 23 Dec), speed/auto/pause (top
+    /// <summary>The HD-2D stage battle's HUD (step 4): turn order strip (top centre), the party in arches on a
+    /// carved ledge (bottom left), the action discs fanned round a big Ultimate (bottom right; Kyle, 29 Dec, "mix 2" with
+    /// round corner buttons), speed/auto/pause (top
     /// right), a boss bar under them, and small HP bars that follow each enemy's feet. Damage numbers and skill banners
     /// live elsewhere. Everything is drawn at the old size and scaled by <see cref="TargetScale"/> (the Battle Stage
     /// Layout's HUD slider, 2 by default), each row only as far as it fits the screen. Muse's art for it goes in
@@ -68,13 +69,14 @@ namespace Aetherweave
         // ------------------------------------------------------------------ layout (1920x1080 reference)
         const float Margin = 24f;
         const float PartyMaxW = 620f, CardMaxW = 118f, CardGap = 8f;
-        // the four discs, built at the 3D battle's sizes and drawn at half that at scale 1 (so scale 2 = the 3D battle)
-        static readonly float[] DiscSizes = { 112f, 112f, 150f, 100f };
-        const float DiscGap = 30f, CmdBase = 0.5f;
-        const float TopBtnW = 132f, TopBtnH = 78f, TopGap = 12f;
+        // the four discs, in enum order as built (Attack, Skill, Ultimate, Guard): size, and the middle from the block's bottom right
+        static readonly float[] DiscSizes = { 160f, 160f, 225f, 132f };
+        static readonly Vector2[] DiscAt = { new Vector2(-648f, 150f), new Vector2(-426f, 150f), new Vector2(-152f, 192f), new Vector2(-388f, 380f) };
+        const float CmdBase = 0.5f, CmdW = 758f, CmdH = 468f, CmdLow = 345f;   // CmdLow: without Guard, which stands above the row
+        const float TopBtn = 82f, TopGap = 9f;
         /// <summary>The top corners are drawn this much larger (Kyle, 27 Dec: buttons big enough for a phone; 109 units is 7 mm).</summary>
         public const float TopZoom = 1.4f;
-        const float TopSide = (TopBtnW * 3 + TopGap * 2) * TopZoom;   // the room each corner takes
+        const float TopSide = 588f;   // the room kept for each corner: the stage tablet on the left is the wider one
         const float NowSize = 104f, NextSize = 72f, OrderGap = 10f;
         const float EnemyBarW = 150f, EnemyBarH = 14f;
         const float BossBarW = 560f;
@@ -84,6 +86,7 @@ namespace Aetherweave
         static readonly Color HpGreen = new Color32(74, 214, 120, 255);
         static readonly Color HpBack = new Color(0.05f, 0.04f, 0.035f, 0.92f);
         static readonly Color ShieldBlue = new Color(0.72f, 0.88f, 1f, 0.75f);
+        static readonly Color EnergyBlue = new Color32(110, 200, 255, 255);
         static readonly Color EnergyGold = new Color32(255, 200, 64, 255);
         static readonly Color InkPanel = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f);
 
@@ -112,12 +115,14 @@ namespace Aetherweave
             public float raise;
             // owner, 23 Dec (party bar "B"): the hit trail, flash and shake, the window's rim, the KO mark
             public Image trailFill, flash, rim, ko;
+            public Text hpText;
+            public int hpShown = -1;
             public float trail = 1f, lastHp = -1f, hit, shake;
         }
 
-        // the party bar: one carved frame, a bust window per hero (owner, 23 Dec)
-        const float WinW = 92f, WinH = 80f, WinGap = 6f, BarPad = 8f;
-        RectTransform partyFrame;
+        // the party bar: a bust in an arch per hero, on one carved gold ledge that holds their health and energy (Kyle, 29 Dec)
+        const float WinW = 90f, WinH = 80f, WinGap = 10f, BarPad = 14f, LedgeH = 56f, Tuck = 14f;   // Tuck: how far an arch goes down behind the ledge
+        RectTransform partyFrame, partySun;
 
         class EnemyBar
         {
@@ -126,6 +131,7 @@ namespace Aetherweave
             public Image fill, shield;
             public RectTransform dots;
             public string dotKey = "";
+            public Text name;
             public CanvasGroup group;
             public Vector2 at;      // under his feet, this frame
             public float drop;      // pushed down this far to clear another bar
@@ -136,8 +142,7 @@ namespace Aetherweave
             public ActionKind kind;
             public Button btn;
             public Text label, sub;
-            public Image lockIcon, glow, disc, rim, icon, plate;
-            public CanvasGroup group;
+            public Image lockIcon, glow, disc, rim, icon, charge;
             public RectTransform discRt;
             public float size;
             public bool ready, on;
@@ -184,18 +189,23 @@ namespace Aetherweave
 
             // ---- top right: speed, auto, pause
             topRight = UI.Node("TopRight", hud);
-            float trW = TopBtnW * 3 + TopGap * 2;
-            UI.Place(topRight, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10), new Vector2(trW, TopBtnH));
+            float trW = TopBtn * 3 + TopGap * 2;
+            UI.Place(topRight, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10), new Vector2(trW, TopBtn));
             speedBtn = TopButton("1x", 0, () => { if (OnSpeed != null) OnSpeed(); });
             speedLabel = speedBtn.GetComponentInChildren<Text>(true);
             autoBtn = TopButton("Auto", 1, () => { if (OnAuto != null) OnAuto(); });
             TutorialCoach.Mark("battle_auto", autoBtn);
-            pauseBtn = TopButton("Pause", 2, () => { if (OnPause != null) OnPause(); });
+            pauseBtn = TopButton("", 2, () => { if (OnPause != null) OnPause(); });
+            for (int i = -1; i <= 1; i += 2)
+            {
+                var bar = UI.Image(pauseBtn.transform, UI.Parchment, UI.White, "Bar"); bar.raycastTarget = false;
+                UI.Place(bar.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i * 8f, 0), new Vector2(8, 28));
+            }
             SetAuto(autoOn);
 
             // ---- top right, under the buttons: boss bar (hidden until a boss is on the field)
             bossBar = UI.Node("BossBar", hud);
-            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtnH - 6), new Vector2(BossBarW, 74));
+            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtn - 6), new Vector2(BossBarW, 74));
             var bTab = UI.Image(bossBar, InkPanel, UI.RoundedSmall, "Tablet");
             UI.Fill(bTab.rectTransform);
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
@@ -217,15 +227,13 @@ namespace Aetherweave
             partyRow = UI.Node("Party", hud);
             UI.Place(partyRow, new Vector2(0, 0), new Vector2(0, 0), new Vector2(Margin, Margin), new Vector2(PartyMaxW, 190));
 
-            // ---- bottom right: the four round action buttons in a row (as the 3D battle)
+            // ---- bottom right: Attack and Skill beside a big Ultimate, Guard above them
             cmdBlock = UI.Node("Commands", hud);
-            cmdW = -DiscGap; cmdH = 0;
-            foreach (var d in DiscSizes) { cmdW += d * 1.3f + 6 + DiscGap; cmdH = Mathf.Max(cmdH, d * 1.3f + 46); }
+            cmdW = CmdW; cmdH = CmdH;
             UI.Place(cmdBlock, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-Margin, Margin), new Vector2(cmdW, cmdH));
-            float cx = 0;
             var kinds = new[] { ActionKind.Attack, ActionKind.Skill, ActionKind.Ultimate, ActionKind.Defend };
             string[] labels = { "Attack", "Skill", "Ultimate", "Guard" };   // owner, 23 Dec: "Guard" (matches its description)
-            for (int i = 0; i < 4; i++) { AddCmd(kinds[i], labels[i], cx, DiscSizes[i]); cx += DiscSizes[i] * 1.3f + 6 + DiscGap; }
+            for (int i = 0; i < 4; i++) AddCmd(kinds[i], labels[i], DiscAt[i], DiscSizes[i]);
             cmdBlock.gameObject.SetActive(false);
 
             // ---- the long-press description line, just above the buttons
@@ -254,8 +262,26 @@ namespace Aetherweave
 
         Button TopButton(string label, int i, Action a)
         {
-            var b = UI.Button(topRight, label, a, BtnStyle.Dark, 24);
-            UI.Place((RectTransform)b.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(i * (TopBtnW + TopGap), 0), new Vector2(TopBtnW, TopBtnH));
+            // round, with a gold ring (Kyle, 29 Dec)
+            var img = UI.Image(topRight, Color.white, UI.Circle, "Top" + i);
+            img.raycastTarget = true;
+            UI.Place(img.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(i * (TopBtn + TopGap), 0), new Vector2(TopBtn, TopBtn));
+            img.gameObject.AddComponent<UIGradient>();
+            var edge = UI.Image(img.transform, new Color32(34, 21, 11, 255), UI.Ring, "Edge"); edge.raycastTarget = false;
+            UI.Fill(edge.rectTransform, -2, -2, -2, -2);
+            var ring = UI.Image(img.transform, UI.Gold, UI.Ring, "Ring"); ring.raycastTarget = false;
+            UI.Fill(ring.rectTransform);
+            var ring2 = UI.Image(img.transform, new Color32(150, 104, 40, 255), UI.Ring, "Ring2"); ring2.raycastTarget = false;
+            UI.Fill(ring2.rectTransform, 2, 2, 2, 2);
+            var t = UI.Text(img.transform, label, 25, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 9, 6, 9, 6);
+            t.raycastTarget = false;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 25; t.verticalOverflow = VerticalWrapMode.Truncate;
+            var b = img.gameObject.AddComponent<Button>();
+            b.targetGraphic = img;
+            b.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (a != null) a(); });
+            img.gameObject.AddComponent<PressScale>();
+            UI.SetStyle(b, BtnStyle.Dark);
             return b;
         }
 
@@ -283,23 +309,33 @@ namespace Aetherweave
 
         /// <summary>One carved disc with its label plate underneath (the 3D battle's look): a coloured face, the gold
         /// rim, a mark (diamond, star, shield), and over it the cooldown, energy or seal when there is one.</summary>
-        void AddCmd(ActionKind k, string label, float x, float size)
+        void AddCmd(ActionKind k, string label, Vector2 at, float size)
         {
             var c = new Cmd { kind = k, size = size };
             int idx = (int)k;
             var cell = UI.Node(label, cmdBlock);
-            UI.Place(cell, Vector2.zero, Vector2.zero, new Vector2(x, 0), new Vector2(size * 1.3f + 6, size * 1.3f + 46));
-            c.group = cell.gameObject.AddComponent<CanvasGroup>();
+            float whole = size * 1.3f + 6;
+            UI.Place(cell, new Vector2(1, 0), new Vector2(0.5f, 0), new Vector2(at.x, at.y - whole / 2 - 40), new Vector2(whole, whole + 40));
 
             c.glow = UI.Image(cell, new Color(1f, 0.82f, 0.35f, 0f), UI.Soft, "Glow");
-            UI.Place(c.glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -size * 0.15f - size / 2), new Vector2(size * 2.1f, size * 2.1f));
+            UI.Place(c.glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -whole / 2), new Vector2(size * 2.1f, size * 2.1f));
             c.glow.raycastTarget = false;
             c.glow.gameObject.SetActive(false);
+
+            if (k == ActionKind.Ultimate)
+            {
+                // the charge runs round the edge of the disc
+                var back = UI.Image(cell, new Color(0.1f, 0.07f, 0.045f, 0.9f), UI.Circle, "ChargeBack"); back.raycastTarget = false;
+                UI.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -whole / 2), new Vector2(whole + 34, whole + 34));
+                c.charge = UI.Image(cell, UI.GoldBright, UI.Circle, "Charge"); c.charge.raycastTarget = false;
+                UI.Place(c.charge.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -whole / 2), new Vector2(whole + 30, whole + 30));
+                c.charge.type = Image.Type.Filled; c.charge.fillMethod = Image.FillMethod.Radial360; c.charge.fillOrigin = 2; c.charge.fillClockwise = true; c.charge.fillAmount = 0;
+            }
 
             var face = Art("hud_disc_" + Slug(k));
             c.disc = UI.Image(cell, Color.white, face != null ? face : UI.Circle, "Disc");
             c.discRt = c.disc.rectTransform;
-            UI.Place(c.discRt, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -size * 0.15f), new Vector2(size, size));
+            UI.Place(c.discRt, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -whole / 2), new Vector2(size, size));
             if (face == null) { var g = c.disc.gameObject.AddComponent<UIGradient>(); g.top = DiscTops[Mathf.Clamp(idx, 0, 3)]; g.bottom = UI.Obsidian; }
             c.disc.raycastTarget = true;
 
@@ -331,6 +367,7 @@ namespace Aetherweave
 
             c.btn = c.disc.gameObject.AddComponent<Button>();
             c.btn.targetGraphic = c.disc;
+            c.btn.transition = Selectable.Transition.None;   // RefreshCommands darkens what can't be used
             c.btn.onClick.AddListener(() => { HideDesc(); if (OnCommand != null) OnCommand(k); });
             TutorialCoach.Mark("battle_" + (k == ActionKind.Attack ? "attack" : k == ActionKind.Skill ? "skill" : k == ActionKind.Ultimate ? "ult" : "defend"), c.btn);
             c.disc.gameObject.AddComponent<PressScale>();
@@ -338,15 +375,11 @@ namespace Aetherweave
             hold.onHold = () => ShowDesc(Describe(k));
             hold.onRelease = () => descLeft = Mathf.Min(descLeft, 0.6f);
 
-            var plateArt = Art("hud_plate");
-            c.plate = UI.Image(cell, plateArt != null ? Color.white : new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), plateArt ?? UI.Pill, "LabelPlate");
-            if (plateArt == null) UI.Trim(c.plate, UI.SandstoneDark);
-            c.plate.raycastTarget = false;
-            UI.Place(c.plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size + 44, 38));
-            c.label = UI.Text(cell, label, 22, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(c.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size + 40, 38));
+            // the name stands under the disc on its own, with a dark edge (no plate: Kyle's pick, 29 Dec)
+            c.label = UI.Text(cell, label, 34, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(c.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(Mathf.Max(whole, 230f), 42));
             c.label.raycastTarget = false;
-            UI.Shadow(c.label, 2);
+            var lo = c.label.gameObject.AddComponent<Outline>(); lo.effectColor = new Color(0.06f, 0.035f, 0.02f, 0.95f); lo.effectDistance = new Vector2(2.5f, -2.5f);
             cmds.Add(c);
         }
 
@@ -360,7 +393,7 @@ namespace Aetherweave
             float s = Mathf.Clamp(TargetScale, 0.5f, 3f);
 
             // bottom: the party (its full width, so a sixth hero never pushes into the buttons) and the buttons
-            float sb = Mathf.Min(s, (W - Margin * 3f) / (PartyMaxW + cmdW * CmdBase));
+            float sb = Mathf.Min(s, (W - Margin * 3f) / (PartyMaxW + CmdW * CmdBase));
             // top: the turn order is centred; Back + wave on the left, the three buttons on the right
             // measured for a full row, however few are left to act: the faces grew as the turn went on (Kyle, 29 Dec)
             float half = OrderWidth(OrderMost()) * 0.5f;
@@ -382,7 +415,7 @@ namespace Aetherweave
             if (bossBar.gameObject.activeSelf) bossScale = Mathf.Min(bossScale, Mathf.Max(0.6f, Mathf.Min(st, (W * 0.5f - Margin - 16f - half * st) / BossBarW)));
             float sBoss = Mathf.Min(1.3f, Mathf.Min(st, bossScale));   // 1.3: it ends above the scenery's set pieces
             bossBar.localScale = new Vector3(sBoss, sBoss, 1f);
-            bossBar.anchoredPosition = new Vector2(-Margin, -10 - TopBtnH * sc - 6);
+            bossBar.anchoredPosition = new Vector2(-Margin, -10 - TopBtn * sc - 6);
             popup.localScale = vt;
             popup.anchoredPosition = new Vector2(0, -14 - (NowSize + 40) * st);
 
@@ -394,7 +427,7 @@ namespace Aetherweave
             descPanel.localScale = new Vector3(ds, ds, 1f);
             descPanel.anchoredPosition = new Vector2(-Margin, Margin + cmdH * cs + 12);
             foreach (var b in bars) if (b.rt != null) b.rt.localScale = vb;
-            BottomHeight = Margin + Mathf.Max(WinH + 24f + BarPad * 2f + 30f, cmdH * CmdBase) * sb;
+            BottomHeight = Margin + Mathf.Max(LedgeH + WinH + 24f, CmdLow * CmdBase) * sb;
         }
 
         // ================================================================== top right
@@ -424,31 +457,41 @@ namespace Aetherweave
             if (heroes == null || heroes.Count == 0) return;
             int n = heroes.Count;
             float w = Mathf.Min(WinW, (PartyMaxW - BarPad * 2 - (n - 1) * WinGap) / n);
-            // one carved frame behind all the windows
-            var fr = UI.Image(partyRow, InkPanel, UI.RoundedSmall, "PartyBar");
+            float wide = BarPad * 2 + n * w + (n - 1) * WinGap;
+            // the sun behind whoever acts
+            if (partySun != null) UnityEngine.Object.Destroy(partySun.gameObject);
+            var sun = UI.Image(partyRow, UI.SunMedallion != null ? Color.white : new Color(1f, 0.82f, 0.35f, 0.7f), UI.SunMedallion != null ? UI.SunMedallion : UI.Soft, "Sun");
+            sun.raycastTarget = false; sun.preserveAspect = true;
+            partySun = sun.rectTransform;
+            UI.Place(partySun, Vector2.zero, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(WinW * 1.72f, WinW * 1.72f));
+            partySun.gameObject.SetActive(false);
+            // the ledge, drawn at half size so its carving stays slim
+            partyFrame = UI.Node("Ledge", partyRow);
+            UI.Place(partyFrame, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(wide, LedgeH));
+            var fr = UI.Image(partyFrame, new Color32(32, 23, 16, 255), UI.RoundedSmall, "Stone");
             fr.raycastTarget = false;
-            partyFrame = fr.rectTransform;
-            UI.Place(partyFrame, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(BarPad * 2 + n * w + (n - 1) * WinGap, WinH + 24f + BarPad * 2));
-            UI.Trim(fr, UI.Gold);
-            partyFrame.SetAsFirstSibling();
+            UI.Place(fr.rectTransform, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(wide * 2f, LedgeH * 2f));
+            fr.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);
+            UI.Trim(fr, Color.white);
             for (int i = 0; i < n; i++)
             {
                 var u = heroes[i];
                 if (u == null) continue;
                 cards.Add(MakeCard(u, BarPad + i * (w + WinGap), w));
             }
+            partyFrame.SetAsLastSibling();   // the arches stand behind the ledge
             SetActing(acting);
         }
 
-        /// <summary>One hero in the party bar: his right-facing bust (Resources/Sides/&lt;id&gt;_bust_r, else his battle art) in
-        /// a window, the ultimate gauge up its right edge, HP under it (green, amber, red) with a trail that drains after a
-        /// hit, status icons over the top. Tap: his pop-up (or his ultimate when it's ready on his turn).</summary>
+        /// <summary>One hero of the party: his right-facing bust (Resources/Sides/&lt;id&gt;_bust_r, else his battle art) in an
+        /// arch; on the ledge under it his health with its number (green, amber, red, with a trail that drains after a hit) and
+        /// his energy. Tap: his pop-up (or his ultimate when it's ready on his turn).</summary>
         Card MakeCard(BattleUnit u, float x, float w)
         {
             var c = new Card { u = u };
-            float h = WinH + 24f;
+            float h = WinH + Tuck;
             c.rt = UI.Node("Card_" + u.name, partyRow);
-            UI.Place(c.rt, Vector2.zero, Vector2.zero, new Vector2(x, BarPad), new Vector2(w, h));
+            UI.Place(c.rt, Vector2.zero, Vector2.zero, new Vector2(x, LedgeH - Tuck), new Vector2(w, h));
             c.group = c.rt.gameObject.AddComponent<CanvasGroup>();
 
             c.glow = UI.Image(c.rt, new Color(1f, 0.82f, 0.35f, 0f), UI.Soft, "UltGlow");
@@ -458,11 +501,11 @@ namespace Aetherweave
 
             // the window: his element's colour behind the bust
             var ec = ElementInfo.Color(u.element);
-            c.tablet = UI.Image(c.rt, new Color(ec.r * 0.32f, ec.g * 0.32f, ec.b * 0.32f, 1f), UI.White, "Window");
+            c.tablet = UI.Image(c.rt, new Color(ec.r * 0.36f, ec.g * 0.36f, ec.b * 0.36f, 1f), Art("hud_arch") != null ? Art("hud_arch") : UI.White, "Window");
             c.tablet.raycastTarget = true;
             var wrt = c.tablet.rectTransform;
-            UI.Place(wrt, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, WinH));
-            c.tablet.gameObject.AddComponent<RectMask2D>();
+            UI.Place(wrt, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, h));
+            c.tablet.gameObject.AddComponent<Mask>().showMaskGraphic = true;
             Sprite bust = u.hero != null ? Resources.Load<Sprite>("Sides/" + u.hero.id + "_bust_r") : null;
             var art = UI.Image(wrt, u.Tint, bust != null ? bust : u.Art, "Bust");
             art.raycastTarget = false; art.preserveAspect = true;
@@ -470,10 +513,10 @@ namespace Aetherweave
             var art_rt = art.rectTransform;
             if (bust != null)
             {
-                var fr = SideArt.HeadFrame(u.hero.id, bust.rect.size, w, WinH, 9f);   // 9: the ultimate gauge
+                var fr = SideArt.HeadFrame(u.hero.id, bust.rect.size, w, WinH, 0f);
                 art_rt.anchorMin = art_rt.anchorMax = art_rt.pivot = new Vector2(0, 1);
                 art_rt.sizeDelta = fr.size;
-                art_rt.anchoredPosition = new Vector2(fr.x, -fr.y);
+                art_rt.anchoredPosition = new Vector2(fr.x, -fr.y - 7f);   // his ears stay under the arch
             }
             else
             {
@@ -493,37 +536,32 @@ namespace Aetherweave
             c.flash = UI.Image(wrt, new Color(1f, 0.15f, 0.1f, 0f), UI.White, "HitFlash");
             UI.Fill(c.flash.rectTransform); c.flash.raycastTarget = false;
 
-            // the ultimate gauge up the right edge
-            var gb = UI.Image(wrt, new Color(0, 0, 0, 0.6f), UI.White, "UltBack");
-            gb.raycastTarget = false;
-            var gbr = gb.rectTransform; gbr.anchorMin = new Vector2(1, 0); gbr.anchorMax = new Vector2(1, 1); gbr.pivot = new Vector2(1, 0.5f);
-            gbr.offsetMin = new Vector2(-9, 4); gbr.offsetMax = new Vector2(-3, -4);
-            c.energyFill = UI.Image(gbr, new Color32(110, 200, 255, 255), UI.White, "Ult");
-            c.energyFill.raycastTarget = false;
-            c.energyFill.type = Image.Type.Filled; c.energyFill.fillMethod = Image.FillMethod.Vertical; c.energyFill.fillOrigin = 0;
-            UI.Fill(c.energyFill.rectTransform, 1, 1, 1, 1);
-
-            var el = UI.ElementIcon(wrt, u.element, 22);
-            el.raycastTarget = false;
-            UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(22, 22));
-
-            // the window's own rim (gold on his turn)
-            c.rim = UI.Image(c.rt, Color.white, UI.White, "Rim");
+            // the arch's own rim (bright gold on his turn), and his element at its top
+            var rimArt = Art("hud_arch_rim");
+            c.rim = UI.Image(c.rt, rimArt != null ? Color.white : Color.clear, rimArt, "Rim");
             c.rim.raycastTarget = false;
-            UI.Place(c.rim.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, WinH));
-            c.rim.gameObject.AddComponent<Outline>();
-            c.rim.color = new Color(0, 0, 0, 0.004f);
-            var ro = c.rim.GetComponent<Outline>(); ro.effectDistance = new Vector2(2, -2); ro.effectColor = UI.SandstoneDark;
+            UI.Place(c.rim.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, h));
+            var el = UI.ElementIcon(c.rt, u.element, 26);
+            el.raycastTarget = false;
+            UI.Place(el.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -1), new Vector2(26, 26));
 
             c.dots = UI.Node("Effects", c.rt);
-            UI.Place(c.dots, new Vector2(0, 1), new Vector2(0, 0), new Vector2(2, 4), new Vector2(w - 4, 18));
+            UI.Place(c.dots, Vector2.zero, Vector2.zero, new Vector2(5, Tuck + 2), new Vector2(w - 10, 18));   // on his chest, clear of his face
 
-            // HP under the window: a trail (what the last hit took, draining) under the colour
-            var hpBack = UI.Image(c.rt, HpBack, UI.Pill, "HpBack");
-            UI.Place(hpBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(w, 18));
+            // on the ledge: health (a trail of what the last hit took, draining, under the colour), its number, and energy
+            var hpBack = UI.Image(partyFrame, HpBack, UI.Pill, "HpBack"); hpBack.raycastTarget = false;
+            UI.Place(hpBack.rectTransform, Vector2.zero, Vector2.zero, new Vector2(x, 24), new Vector2(w, 20));
             c.trailFill = BarFill(hpBack.rectTransform, new Color32(255, 236, 200, 255), "Trail");
             c.hpFill = BarFill(hpBack.rectTransform, HpGreen, "Hp");
             c.shieldFill = BarFill(hpBack.rectTransform, ShieldBlue, "Shield");
+            c.hpText = UI.Text(hpBack.transform, "", 28, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
+            c.hpText.raycastTarget = false;
+            UI.Place(c.hpText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w * 2f, 40));
+            c.hpText.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);
+            var ho = c.hpText.gameObject.AddComponent<Outline>(); ho.effectColor = new Color(0, 0, 0, 0.9f); ho.effectDistance = new Vector2(2, -2);
+            var enBack = UI.Image(partyFrame, HpBack, UI.Pill, "EnergyBack"); enBack.raycastTarget = false;
+            UI.Place(enBack.rectTransform, Vector2.zero, Vector2.zero, new Vector2(x + 4, 12), new Vector2(w - 8, 10));
+            c.energyFill = BarFill(enBack.rectTransform, EnergyBlue, "Energy");
 
             var cc = c;
             UI.Click(c.tablet, () => CardTapped(cc));
@@ -546,8 +584,6 @@ namespace Aetherweave
         public void SetActing(BattleUnit u)
         {
             acting = u;
-            foreach (var c in cards)
-                if (c.rim != null) c.rim.GetComponent<Outline>().effectColor = c.u == u ? UI.GoldBright : UI.SandstoneDark;
         }
 
         void RefreshCard(Card c, float time)
@@ -572,12 +608,16 @@ namespace Aetherweave
             float sx = Mathf.Sin(time * 60f) * 4f * c.shake;
 
             float ult = u.ultCost > 0 ? u.energy / u.ultCost : 0;
-            if (c.energyFill != null) c.energyFill.fillAmount = Mathf.Clamp01(ult);
+            SetBar(c.energyFill, u.dead ? 0 : ult);
+            int hpNow = u.dead ? 0 : Mathf.CeilToInt(Mathf.Max(0, u.hp));
+            if (hpNow != c.hpShown) { c.hpShown = hpNow; c.hpText.text = hpNow.ToString("N0"); }
 
             // lifted on his turn
-            float target = u == acting && !u.dead ? 8f : 0f;
+            bool now = u == acting && !u.dead;
+            float target = now ? 10f : 0f;
             c.raise = Mathf.MoveTowards(c.raise, target, dt * 80f);
-            var p = c.rt.anchoredPosition; p.y = BarPad + c.raise; c.rt.anchoredPosition = p;
+            var p = c.rt.anchoredPosition; p.y = LedgeH - Tuck + c.raise; c.rt.anchoredPosition = p;
+            if (now && partySun != null) partySun.anchoredPosition = new Vector2(p.x + c.rt.sizeDelta.x * 0.5f, LedgeH + WinH * 0.5f + c.raise);
             if (c.tablet != null) { var tp = c.tablet.rectTransform.anchoredPosition; tp.x = sx; c.tablet.rectTransform.anchoredPosition = tp; }
 
             // knocked out: grey with KO
@@ -588,18 +628,18 @@ namespace Aetherweave
             // a full ultimate: the gauge pulses gold, a soft glow behind the window
             bool ready = UltReady(u);
             if (c.glow.gameObject.activeSelf != ready) c.glow.gameObject.SetActive(ready);
-            var ro = c.rim != null ? c.rim.GetComponent<Outline>() : null;
+            var bronze = new Color(0.72f, 0.62f, 0.52f, 1f);
             if (ready)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin(time * 5f);
                 c.glow.color = new Color(1f, 0.82f, 0.35f, 0.3f + 0.4f * pulse);
                 if (c.energyFill != null) c.energyFill.color = Color.Lerp(EnergyGold, Color.white, pulse * 0.5f);
-                if (ro != null) ro.effectColor = Color.Lerp(UI.Gold, UI.GoldBright, pulse);
+                if (c.rim.sprite != null) c.rim.color = Color.Lerp(bronze, Color.white, now ? 1f : pulse);
             }
             else
             {
-                if (c.energyFill != null) c.energyFill.color = new Color32(110, 200, 255, 255);
-                if (ro != null) ro.effectColor = u == acting && !u.dead ? UI.GoldBright : UI.SandstoneDark;
+                if (c.energyFill != null) c.energyFill.color = EnergyBlue;
+                if (c.rim.sprite != null) c.rim.color = now ? Color.white : bronze;
             }
 
             UpdateDots(u, c.dots, ref c.dotKey, 16f);
@@ -651,6 +691,11 @@ namespace Aetherweave
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(-4, -EnemyBarH / 2), new Vector2(22, 22));
             b.dots = UI.Node("Effects", b.rt);
             UI.Place(b.dots, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 4), new Vector2(w, 16));
+            b.name = UI.Text(b.rt, u.name, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
+            b.name.raycastTarget = false;
+            b.name.resizeTextForBestFit = true; b.name.resizeTextMinSize = 20; b.name.resizeTextMaxSize = 30; b.name.verticalOverflow = VerticalWrapMode.Truncate;
+            b.name.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);
+            var no = b.name.gameObject.AddComponent<Outline>(); no.effectColor = new Color(0, 0, 0, 0.9f); no.effectDistance = new Vector2(2, -2);
             b.rt.gameObject.SetActive(false);
             return b;
         }
@@ -690,7 +735,7 @@ namespace Aetherweave
             float left = -total / 2;
             orderStrip.sizeDelta = new Vector2(total + 40, NowSize + 30);
 
-            var back = UI.Image(orderStrip, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.72f), UI.Pill, "Back");
+            var back = UI.Image(orderStrip, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.RoundedSmall, "Back");
             UI.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -NowSize / 2), new Vector2(total + 34, NextSize + 18));
             UI.Trim(back, UI.SandstoneDark);
             orderItems.Add(back.rectTransform);
@@ -714,6 +759,11 @@ namespace Aetherweave
                 UI.Place(item, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(left + xs[i], -NowSize / 2), new Vector2(s, s));
                 orderItems.Add(item);
 
+                if (i == 0 && UI.SunMedallion != null)
+                {
+                    var sun = UI.Image(item, Color.white, UI.SunMedallion, "Sun"); sun.raycastTarget = false; sun.preserveAspect = true;
+                    UI.Fill(sun.rectTransform, -16, -16, -16, -16);   // the sun marks whose turn it is
+                }
                 var face = UI.Image(item, Color.white, UI.Circle, "Mask");
                 UI.Fill(face.rectTransform, 5, 5, 5, 5);
                 face.gameObject.AddComponent<Mask>().showMaskGraphic = true;
@@ -743,14 +793,6 @@ namespace Aetherweave
                 var ei = UI.ElementIcon(item, u.element, i == 0 ? 28 : 22);
                 ei.raycastTarget = false;
                 UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(s * 0.15f, -s * 0.15f), new Vector2(i == 0 ? 28 : 22, i == 0 ? 28 : 22));
-
-                if (i == 0)
-                {
-                    var tag = UI.Image(item, UI.Gold, UI.Pill, "Now");
-                    UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(70, 24));
-                    var tt = UI.Text(tag.transform, "NOW", 16, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(tt.rectTransform);
-                }
 
                 var hit = UI.Image(item, new Color(0, 0, 0, 0), null, "Hit");
                 UI.Fill(hit.rectTransform, -4, -4, -4, -4);
@@ -794,7 +836,6 @@ namespace Aetherweave
             var plain = Art("hud_rim") ?? UI.SkillRim;
             if (plain != null) c.rim.sprite = (on || c.ready) && ready != null ? ready : plain;
             c.label.color = on ? UI.GoldBright : c.ready ? UI.GoldLight : UI.Ink;
-            if (c.plate.sprite == UI.Pill) UI.Trim(c.plate, on ? UI.GoldBright : c.ready ? UI.Gold : UI.SandstoneDark);
             c.discRt.localScale = on ? new Vector3(1.08f, 1.08f, 1f) : Vector3.one;
         }
 
@@ -806,23 +847,25 @@ namespace Aetherweave
             {
                 bool can = eng != null ? eng.CanUse(u, c.kind) : !u.dead;
                 if (c.btn.interactable != can) c.btn.interactable = can;
-                float alpha = can ? 1f : 0.55f;
-                if (Mathf.Abs(c.group.alpha - alpha) > 0.001f) c.group.alpha = alpha;
+                // what can't be used now is dark but solid (it used to turn see-through and vanish against the ground)
+                c.disc.color = can ? Color.white : new Color(0.42f, 0.4f, 0.38f, 1f);
+                c.rim.color = can ? Color.white : new Color(0.66f, 0.62f, 0.56f, 1f);
+                if (c.charge != null) c.charge.fillAmount = u.ultCost > 0 ? Mathf.Clamp01(u.energy / u.ultCost) : 0f;
                 bool sealedNow = false;
                 string sub = "";
-                int subSize = 22;
+                int subSize = 38;
                 switch (c.kind)
                 {
                     case ActionKind.Skill:
                         sealedNow = u.sealLeft > 0;
                         if (sealedNow) sub = u.sealLeft.ToString();
-                        else if (u.cooldown > 0) { sub = u.cooldown.ToString(); subSize = 46; }
+                        else if (u.cooldown > 0) { sub = u.cooldown + (u.cooldown == 1 ? " turn" : " turns"); subSize = 38; }
                         break;
                     case ActionKind.Ultimate:
                         sealedNow = u.ultSealed > 0;
                         int pct = u.ultCost > 0 ? Mathf.Clamp(Mathf.FloorToInt(u.energy / u.ultCost * 100f), 0, 100) : 0;
                         if (sealedNow) sub = u.ultSealed.ToString();
-                        else if (pct < 100) { sub = pct + "%"; subSize = 30; }
+                        else if (pct < 100) { sub = pct + "%"; subSize = 50; }
                         break;
                 }
                 if (c.sub.text != sub) c.sub.text = sub;
@@ -997,6 +1040,11 @@ namespace Aetherweave
 
             Fit();
             foreach (var c in cards) RefreshCard(c, time);
+            if (partySun != null)
+            {
+                bool lit = acting != null && !acting.dead && cards.Exists(c => c.u == acting);
+                if (partySun.gameObject.activeSelf != lit) partySun.gameObject.SetActive(lit);
+            }
             if (cmdUnit != null && cmdBlock.gameObject.activeSelf) RefreshCommands(time);
 
             // bars under the enemies
@@ -1018,6 +1066,9 @@ namespace Aetherweave
                 SetBar(b.fill, u.hp / max);
                 SetBar(b.shield, u.shield / max);
                 UpdateDots(u, b.dots, ref b.dotKey, 15f);
+                // his name under the bar, to the right of any effects
+                float wide = b.rt.sizeDelta.x, from = Mathf.Min(6, b.dotKey.Length) * 17f;
+                UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(from, -EnemyBarH - 1), new Vector2(Mathf.Max(60f, wide - from) * 2f, 40));
             }
 
             SeparateBars(udt);
@@ -1054,7 +1105,7 @@ namespace Aetherweave
             barOrder.Clear();
             foreach (var b in bars) if (b.rt.gameObject.activeSelf) barOrder.Add(b);
             barOrder.Sort(HigherBarFirst);
-            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 10f) * BottomScale;
+            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 24f) * BottomScale;
             for (int i = 0; i < barOrder.Count; i++)
             {
                 var b = barOrder[i];
@@ -1079,8 +1130,10 @@ namespace Aetherweave
         {
             if (hud == null) return false;
             if (Over(orderStrip, screenPos) || Over(topRight, screenPos) || Over(bossBar, screenPos)) return true;
-            if (Over(cmdBlock, screenPos) || Over(descPanel, screenPos) || Over(popup, screenPos)) return true;
+            if (Over(descPanel, screenPos) || Over(popup, screenPos)) return true;
+            if (Over(partyFrame, screenPos)) return true;
             foreach (var c in cards) if (Over(c.rt, screenPos)) return true;
+            foreach (var c in cmds) if (Over(c.discRt, screenPos)) return true;   // each disc: an enemy may stand between them
             return false;
         }
 
@@ -1096,7 +1149,7 @@ namespace Aetherweave
         {
             if (hud != null) UnityEngine.Object.Destroy(hud.gameObject);
             hud = null;
-            orderStrip = partyRow = cmdBlock = topRight = enemyLayer = popup = descPanel = bossBar = null;
+            orderStrip = partyRow = partyFrame = partySun = cmdBlock = topRight = enemyLayer = popup = descPanel = bossBar = null;
             speedBtn = autoBtn = pauseBtn = null;
             speedLabel = null;
             cards.Clear(); bars.Clear(); cmds.Clear(); orderItems.Clear();
