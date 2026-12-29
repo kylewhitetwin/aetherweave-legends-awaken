@@ -297,7 +297,7 @@ namespace Aetherweave
                 "He keeps a list of everything he owes. There's one thing on it, and it's a kingdom.") },
             { "vesper", P("Black panther",
                 "29",
-                "Unknown. He lets us celebrate the night he came back",
+                "13 October, the night he came back. Nobody knows the real one",
                 "6'1\" (185 cm)",
                 "168 lb (76 kg)",
                 "AB",
