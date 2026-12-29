@@ -90,17 +90,17 @@ namespace Aetherweave
         static int On(bool useOwned) { return (rarityF > 0 ? 1 : 0) + (elementF >= 0 ? 1 : 0) + (persF >= 0 ? 1 : 0) + (useOwned && ownedOnly ? 1 : 0) + (ShowShift ? 1 : 0); }
 
         /// <summary>The Filter and Sort buttons. useOwned offers "Owned only" (the Heroes list); Build Team lists owned heroes only.</summary>
-        public static void Bar(Transform row, Action rebuild, bool useOwned, Func<CharacterData, bool> counted, float height)
+        public static void Bar(Transform row, Action rebuild, bool useOwned, float height)
         {
             int on = On(useOwned);
-            var f = UI.Button(row, on > 0 ? "Filter (" + on + ")" : "Filter", () => Window(rebuild, useOwned, counted), on > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            var f = UI.Button(row, on > 0 ? "Filter (" + on + ")" : "Filter", () => Window(rebuild, useOwned), on > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
             UI.Size(f, 210, height);
             var so = UI.Button(row, "Sort: " + Sorts[sortMode], () => { sortMode = (sortMode + 1) % Sorts.Length; rebuild(); }, BtnStyle.Dark, 28);
             UI.Size(so, 280, height);
         }
 
         /// <summary>The filter window: rarity, element and class as named chips. Each tap shows at once on the list behind.</summary>
-        static void Window(Action rebuild, bool useOwned, Func<CharacterData, bool> counted)
+        static void Window(Action rebuild, bool useOwned)
         {
             var m = GameRoot.I.Modal(1640);
             GameRoot.ModalTitle(m, "Filter heroes");
@@ -111,21 +111,21 @@ namespace Aetherweave
             {
                 UI.Clear(body);
                 var r = FilterRow(body, "Rarity");
-                Chip(r, null, "All", rarityF == 0, () => pick(() => rarityF = 0), 0);
-                for (int i = 5; i >= 3; i--) { int k = i; Chip(r, UI.StarFilled != null ? UI.StarFilled : UI.Star, k + "-star", rarityF == k, () => pick(() => rarityF = rarityF == k ? 0 : k), Count(c => c.rarity == k && counted(c))); }
-                if (useOwned) { UI.Size(UI.Node("Gap", r), 24, 10); Chip(r, null, "Owned only", ownedOnly, () => pick(() => ownedOnly = !ownedOnly), 0, 200); }
+                Chip(r, null, "All", rarityF == 0, () => pick(() => rarityF = 0));
+                for (int i = 5; i >= 3; i--) { int k = i; Chip(r, UI.StarFilled != null ? UI.StarFilled : UI.Star, k + "-star", rarityF == k, () => pick(() => rarityF = rarityF == k ? 0 : k)); }
+                if (useOwned) { UI.Size(UI.Node("Gap", r), 24, 10); Chip(r, null, "Owned only", ownedOnly, () => pick(() => ownedOnly = !ownedOnly), 200); }
                 // hidden until Act 2; the Heroes list and Build Team share the setting (owner, 23 Dec)
-                if (Game.Act2Started) { bool on = ShowShift; Chip(r, null, "Show shift", on, () => pick(() => ShowShift = !on), 0, 200); }
+                if (Game.Act2Started) { bool on = ShowShift; Chip(r, null, "Show shift", on, () => pick(() => ShowShift = !on), 200); }
                 r = FilterRow(body, "Element");
-                Chip(r, null, "All", elementF < 0, () => pick(() => elementF = -1), 0);
-                foreach (Element e in Enum.GetValues(typeof(Element))) { int k = (int)e; var ee = e; Chip(r, Game.DB.ElementIcon(e), ElementInfo.Name(e), elementF == k, () => pick(() => elementF = elementF == k ? -1 : k), Count(c => c.element == ee && counted(c))); }
+                Chip(r, null, "All", elementF < 0, () => pick(() => elementF = -1));
+                foreach (Element e in Enum.GetValues(typeof(Element))) { int k = (int)e; Chip(r, Game.DB.ElementIcon(e), ElementInfo.Name(e), elementF == k, () => pick(() => elementF = elementF == k ? -1 : k)); }
                 r = FilterRow(body, "Class");
-                Chip(r, null, "All", persF < 0, () => pick(() => persF = -1), 0);
+                Chip(r, null, "All", persF < 0, () => pick(() => persF = -1));
                 var icons = Game.DB.personalityIcons;
                 foreach (Personality pe in Enum.GetValues(typeof(Personality)))
                 {
-                    int k = (int)pe; var pp = pe;
-                    Chip(r, icons != null && k < icons.Length ? icons[k] : null, ClassInfo.Name(ClassInfo.Of(pe)), persF == k, () => pick(() => persF = persF == k ? -1 : k), Count(c => ClassInfo.Archetype(c.Class) == pp && counted(c)));
+                    int k = (int)pe;
+                    Chip(r, icons != null && k < icons.Length ? icons[k] : null, ClassInfo.Name(ClassInfo.Of(pe)), persF == k, () => pick(() => persF = persF == k ? -1 : k));
                 }
             };
             fill();
@@ -144,8 +144,8 @@ namespace Aetherweave
             return row;
         }
 
-        /// <summary>One chip of the window: its picture over its name, and how many heroes it finds.</summary>
-        static void Chip(Transform row, Sprite icon, string name, bool on, Action onClick, int count, float width = ChipW)
+        /// <summary>One chip of the window: its picture over its name (no counts: Kyle, 29 Dec).</summary>
+        static void Chip(Transform row, Sprite icon, string name, bool on, Action onClick, float width = ChipW)
         {
             var b = UI.Button(row, null, onClick, on ? BtnStyle.ChipOn : BtnStyle.Chip);
             UI.Size(b, width, ChipH);
@@ -154,17 +154,10 @@ namespace Aetherweave
                 var ic = UI.Image(b.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
                 UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(60, 60));
             }
-            var t = UI.Text(b.transform, name + (count > 0 ? "  <size=20>" + count + "</size>" : ""), 24, on ? UI.DarkText : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            var t = UI.Text(b.transform, name, 24, on ? UI.DarkText : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             if (icon != null) { t.rectTransform.anchorMin = Vector2.zero; t.rectTransform.anchorMax = new Vector2(1, 0); t.rectTransform.pivot = new Vector2(0.5f, 0); t.rectTransform.offsetMin = new Vector2(8, 10); t.rectTransform.offsetMax = new Vector2(-8, 50); }
             else UI.Fill(t.rectTransform, 8, 6, 8, 6);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 26; t.verticalOverflow = VerticalWrapMode.Truncate;
-        }
-
-        static int Count(Func<CharacterData, bool> f)
-        {
-            int n = 0;
-            foreach (var c in Game.DB.characters) if (c != null && Game.CardFace(c) && f(c)) n++;
-            return n;
         }
 
         /// <summary>What the fast scrollbar's bubble says (owner, 23 Dec): the hero nearest the middle of the view, in the
@@ -237,7 +230,7 @@ namespace Aetherweave
             bool oneLine = GameRoot.Room(72) >= 1860f;
             var line = Widgets.HeroTabs(header, 0);
             if (oneLine) UI.Size(UI.Node("Gap", line), 20, 10); else line = Widgets.Row(header, 100, 12);
-            HeroFilter.Bar(line, Rebuild, true, c => true, 100);
+            HeroFilter.Bar(line, Rebuild, true, 100);
             var content = UI.Scroll(root, 14, 36);
             content.GetComponent<VerticalLayoutGroup>().padding.top = 8;
             var view = content.GetComponentInParent<ScrollRect>().GetComponent<RectTransform>();
@@ -1942,7 +1935,7 @@ namespace Aetherweave
             var line = Widgets.HeroTabs(header, 1);
             bool twoLines = GameRoot.Room(60) < 1860f;   // as on the Heroes list
             if (!twoLines) UI.Size(UI.Node("Gap", line), 20, 10); else line = Widgets.Row(header, 100, 12);
-            HeroFilter.Bar(line, Rebuild, false, c => Game.Owned(c.id) != null, 100);
+            HeroFilter.Bar(line, Rebuild, false, 100);
             // 16:9 (Kyle, 28 Dec): the space beside Filter and Sort says what the formation and the elements do
             RectTransform brings = null;
             if (twoLines)
