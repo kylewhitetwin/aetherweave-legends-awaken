@@ -41331,8 +41331,33 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Just before dawn. They walk across the great plaza with torches in their hands, as slowly as they can bear to. Somewhere behind them, forty-three people are holding on to a cord.",
+     "text": "Just before dawn, in the great plaza.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Slowly. Hold the torches up. He has to see us.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Kusi will be at the gate by now. Forty-three people on one cord.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I've never walked TOWARD a losing hand before.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
@@ -41341,15 +41366,27 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At the far side, Aldent's soldiers are drawn up in front of the pyramid. One of them walks forward to meet the prince. He comes straight across the rows. A pair of small sandals goes skidding over the stones.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Soldiers, in front of the pyramid. One of them's coming over.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "He's walking straight through the rows.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Noct stops playing.",
+     "text": "A pair of small sandals goes skidding over the stones. Noct stops playing.",
      "choices": []
     },
     {
@@ -41408,19 +41445,22 @@
      "at": "right"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Above them, the pyramid goes up and up into the dark. Right at the top, there's one light.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "hector",
-     "text": "He's seen us.",
+     "text": "Look up. There's a light, right at the top.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He's seen us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
