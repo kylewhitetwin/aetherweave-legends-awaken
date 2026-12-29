@@ -24790,7 +24790,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A slim mockingbird in fine grey robes. A boar the size of a hut, laughing at something. A tiger in black-and-steel armour, silent. And behind them, a black panther in chains of light, his eyes empty.",
+     "text": "A slim mockingbird in fine grey robes. A boar the size of a hut, laughing at something. A tiger in red and gold, silent. And behind them, a black panther in chains of light, his eyes empty.",
      "choices": []
     },
     {
@@ -25711,7 +25711,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. The enormous boar eats like three people. The tiger in black-and-steel armour stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
+     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. The enormous boar eats like three people. The tiger in red and gold stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
      "choices": []
     },
     {
@@ -26375,7 +26375,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the middle of the bridge stands the tiger in black-and-steel armour, sword drawn.",
+     "text": "In the middle of the bridge stands the tiger in red and gold, sword drawn.",
      "choices": []
     },
     {
@@ -32033,7 +32033,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between it and the crew, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
+     "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between it and the crew, on a spit of white sand, stands a tiger in red and gold, sword drawn.",
      "choices": []
     },
     {
@@ -35965,7 +35965,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the middle of the ash, a tiger in a dark coat is filling a clay pot from the river, carrying it to the last hut that still has a roof, and pouring it over the flames. Then he goes back for more. His hands are burned.",
+     "text": "In the middle of the ash, a tiger in red and gold is filling a clay pot from the river, carrying it to the last hut that still has a roof, and pouring it over the flames. Then he goes back for more. His hands are burned.",
      "choices": []
     },
     {
@@ -36022,7 +36022,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He came five days ago, alone, asking for food. We gave him fish. He tried to pay in iron. \"You can't eat iron,\" we said, and we gave him more fish. He taught my grandson to bow. The next day the others came down the river behind him. A great bald bird in a red coat.",
+     "text": "He came five days ago, alone, asking for food. We gave him fish. He tried to pay in iron. \"You can't eat iron,\" we said, and we gave him more fish. He taught my grandson to bow. Yesterday the others came down the river behind him. A great bald bird in a red coat.",
      "choices": [],
      "name": "Moema",
      "enter": "fade",
@@ -36281,7 +36281,7 @@
      "speaker": "tezca_prince",
      "text": "On the beach, you looked at Tzayul's picture for a long time. The heroes in chains. What were you looking for?",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36294,14 +36294,14 @@
      "speaker": "tezca_prince",
      "text": "You weren't in chains.",
      "choices": [],
-     "emotion": "Confused"
+     "emotion": "confused"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "No. That was the worst part.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -36314,21 +36314,21 @@
      "speaker": "kael",
      "text": "Somebody has to hold the other end.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Then why did you stay with him?",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "I owed him a life. I paid with this. One cut, and one cut, and one cut. I never asked what he was buying.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36347,7 +36347,7 @@
      "speaker": "kael",
      "text": "A little girl's boat.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -36360,12 +36360,12 @@
      "speaker": "kael",
      "text": "Debt. Paid.",
      "choices": [],
-     "emotion": "Determined"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Across the river, a branch cracks like a bone. Reyn is on his feet before anyone else.",
+     "text": "On the far bank, a branch cracks like a bone. Reyn is on his feet before anyone else.",
      "choices": []
     },
     {
@@ -36405,7 +36405,7 @@
      "speaker": "kael",
      "text": "He says he knows the way to the lagoon now. Two days through the forest, and his men are already walking.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36452,7 +36452,7 @@
      "speaker": "tezca_prince",
      "text": "How long is it by water?",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36481,21 +36481,21 @@
      "speaker": "kael",
      "text": "I know how he camps. I know when he sleeps. I can be useful.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "The last time you were useful, a village burned.",
      "choices": [],
-     "emotion": "Angry"
+     "emotion": "angry"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "Yes.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -36508,14 +36508,14 @@
      "speaker": "reyn",
      "text": "I don't trust him, Tezca.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I know. So trust me.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Choice",
@@ -36555,7 +36555,7 @@
      "speaker": "reyn",
      "text": "Then I'll watch him.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -36568,7 +36568,7 @@
      "speaker": "reyn",
      "text": "...Good?",
      "choices": [],
-     "emotion": "Confused"
+     "emotion": "confused"
     },
     {
      "kind": "Say",
@@ -36614,7 +36614,7 @@
      "speaker": "jasper",
      "text": "So when do they find us?",
      "choices": [],
-     "emotion": "Frightened",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -36623,14 +36623,14 @@
      "speaker": "reyn",
      "text": "They already have. Look up.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Harpy eagles are sitting on the branches overhead, grey and silent, with spears across their knees. Then canoes slide out from behind the trees on every side, full of giant otters. Pink river dolphins come up out of the black water. Every spear turns toward the tiger in the dark coat.",
+     "text": "Harpy eagles are sitting on the branches overhead, grey and silent, with spears across their knees. Then canoes slide out from behind the trees on every side, full of giant otters. Pink river dolphins come up out of the black water. Every spear turns toward the tiger in red and gold.",
      "choices": []
     },
     {
@@ -36647,7 +36647,7 @@
      "speaker": "hector",
      "text": "He's not with them. He's with us!",
      "choices": [],
-     "emotion": "Determined",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     },
@@ -36659,11 +36659,17 @@
      "name": "River Warrior"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca only knows one person who comes from a river as big as this.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Moema sent us! We're friends of Ari Riverdrum!",
      "choices": [],
-     "emotion": "Surprised",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "center"
     },
@@ -36715,7 +36721,7 @@
      "speaker": "tezca_prince",
      "text": "He's loud! He feeds everybody! He tells the one about the caiman!",
      "choices": [],
-     "emotion": "Yelling",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -36782,7 +36788,7 @@
      "speaker": "tezca_prince",
      "text": "How do you know that?",
      "choices": [],
-     "emotion": "Surprised"
+     "emotion": "surprised"
     },
     {
      "kind": "Choice",
@@ -36804,7 +36810,7 @@
      "speaker": "tezca_prince",
      "text": "He never told us he had a crew. He only said that he likes to sing.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -36831,7 +36837,7 @@
      "speaker": "kusi",
      "text": "I've never met him! But everybody says he's VERY alive!",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -36889,7 +36895,7 @@
      "speaker": "kusi",
      "text": "My teachers said this place wasn't real.",
      "choices": [],
-     "emotion": "Awe",
+     "emotion": "awe",
      "enter": "fade",
      "at": "left"
     },
@@ -36977,7 +36983,7 @@
      "speaker": "tezca_prince",
      "text": "He sang all the way to Ek'chan. I couldn't hear out of this ear for two days.",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
     },
@@ -36999,7 +37005,7 @@
      "speaker": "tezca_prince",
      "text": "Queen Jaci, there's a vulture on his way to your lagoon. Carrasco.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -37025,7 +37031,7 @@
      "speaker": "tezca_prince",
      "text": "The same thing.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -37045,7 +37051,7 @@
      "speaker": "tezca_prince",
      "text": "I'm not asking you to give it to me. I'm asking who pays for it, if it stays.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -37058,7 +37064,7 @@
      "speaker": "tezca_prince",
      "text": "We came past a village. He asked them the way eleven times. There's one roof left. And it wasn't even their stone.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -37072,7 +37078,7 @@
      "speaker": "kael",
      "text": "Moema's.",
      "choices": [],
-     "emotion": "Sad",
+     "emotion": "sad",
      "enter": "fade",
      "at": "center"
     },
@@ -37126,7 +37132,7 @@
      "speaker": "kael",
      "text": "I ate their fish, and I brought them fire. I won't ask your pardon. Let me stand in front of your lagoon.",
      "choices": [],
-     "emotion": "Determined"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -37152,7 +37158,7 @@
      "speaker": "reyn",
      "text": "He carried water until his hands bled. ...I'm still watching.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
@@ -37172,7 +37178,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I promise you nothing about the stone, little prince. Get the vulture out of my water. Then ask me again.",
+     "text": "I promise you nothing about the stone, boy. Get the vulture out of my water. Then ask me again.",
      "choices": [],
      "name": "Queen Jaci"
     },
@@ -37181,14 +37187,14 @@
      "speaker": "tezca_prince",
      "text": "That's fair.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "He'll reach the lagoon tonight. He'll start at first light. He doesn't like deep water in the dark.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -37251,7 +37257,7 @@
      "speaker": "kusi",
      "text": "How deep is it?",
      "choices": [],
-     "emotion": "Awe",
+     "emotion": "awe",
      "enter": "fade",
      "at": "right"
     },
@@ -37267,7 +37273,7 @@
      "speaker": "kael",
      "text": "Crossbows on the left. They're watching the water, not the trees. So we go by the trees.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -37282,7 +37288,7 @@
      "speaker": "reyn",
      "text": "...He's right.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
     },
@@ -37327,7 +37333,7 @@
      "speaker": "kael",
      "text": "That one was mine.",
      "choices": [],
-     "emotion": "Surprised",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "left"
     },
@@ -37418,7 +37424,7 @@
      "speaker": "hector",
      "text": "What did you say to him?",
      "choices": [],
-     "emotion": "Surprised",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -37439,14 +37445,14 @@
      "speaker": "kael",
      "text": "He says my lord gave me a life. He's come to fetch it back.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Tell him it's been paid for.",
      "choices": [],
-     "emotion": "Determined",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     },
@@ -37507,7 +37513,7 @@
      "speaker": "reyn",
      "text": "That's all he said?",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -37526,7 +37532,7 @@
      "speaker": "tezca_prince",
      "text": "You said I should ask you again.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -37550,7 +37556,7 @@
      "speaker": "tezca_prince",
      "text": "If we take it, does that go out?",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -37564,7 +37570,7 @@
      "speaker": "tezca_prince",
      "text": "...It's so beautiful.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -37604,7 +37610,7 @@
      "speaker": "tezca_prince",
      "text": "I promise. And if I forget, send Ari to shout at me.",
      "choices": [],
-     "emotion": "Determined"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -37653,7 +37659,7 @@
      "speaker": "reyn",
      "text": "We haven't got forty.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "right"
     },
@@ -37680,7 +37686,7 @@
      "speaker": "ari",
      "text": "WEAVER! LITTLE PRINCE! THERE YOU ARE!",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -37695,14 +37701,14 @@
      "speaker": "ari",
      "text": "A whole moon, something's been tugging at my ribs! South, south, south, like a fishhook! And I said, Ari, that's the Weaver! They've got lost at the bottom of the world, and they need a captain!",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
      "text": "The thread! Master Yupanqui said! The Weaver's threads don't pull, they...",
      "choices": [],
-     "emotion": "Surprised",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "centerright"
     },
@@ -37711,7 +37717,7 @@
      "speaker": "ari",
      "text": "Who are you? I love you already!",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -37724,7 +37730,7 @@
      "speaker": "ari",
      "text": "...Auntie.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -37740,7 +37746,7 @@
      "speaker": "ari",
      "text": "There was a light! And a lake! And a merchant prince, and a race, and...",
      "choices": [],
-     "emotion": "Embarrassed"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -37754,7 +37760,7 @@
      "speaker": "ari",
      "text": "I sang. Every night. I thought that the river might bring it to you.",
      "choices": [],
-     "emotion": "Sad"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -37780,7 +37786,7 @@
      "speaker": "ari",
      "text": "And look, Auntie! My crew! They were at the river's mouth, with a fire going! I told everybody they'd be fine! Didn't I say?",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -37859,7 +37865,7 @@
      "speaker": "ari",
      "text": "...Here.",
      "choices": [],
-     "emotion": "Teary",
+     "emotion": "teary",
      "enter": "fade",
      "at": "right"
     },
@@ -37897,7 +37903,7 @@
      "speaker": "ari",
      "text": "The mockingbird's sword?",
      "choices": [],
-     "emotion": "Surprised"
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -37922,7 +37928,7 @@
      "speaker": "ari",
      "text": "You'll learn! Everybody in! We'll have you home in one moon, if we sing!",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -37938,12 +37944,12 @@
      "speaker": "ari",
      "text": "I know, Auntie. But they'd get lost.",
      "choices": [],
-     "emotion": "Embarrassed"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She straightens his collar. It doesn't need it.",
+     "text": "She straightens his beads. They don't need it.",
      "choices": []
     },
     {
@@ -37994,7 +38000,7 @@
      "speaker": "ari",
      "text": "Together, Mateo! TOGETHER!",
      "choices": [],
-     "emotion": "Yelling",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -38023,7 +38029,7 @@
      "speaker": "reyn",
      "text": "That's not a rock.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
     }
@@ -38047,7 +38053,7 @@
      "speaker": "jasper",
      "text": "First thing you'll do when we get home. Go. Mine's soup.",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
@@ -38056,7 +38062,7 @@
      "speaker": "kusi",
      "text": "Your market! Is it true there are sixty thousand people in it? I'm going to say hello to all of them.",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "right"
     },
@@ -38079,7 +38085,7 @@
      "speaker": "tezca_prince",
      "text": "Is that the stick? From the hill road? You've still got it?",
      "choices": [],
-     "emotion": "Surprised",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "centerright"
     },
@@ -38088,7 +38094,7 @@
      "speaker": "hector",
      "text": "I took it to the well for her. Four times.",
      "choices": [],
-     "emotion": "Embarrassed",
+     "emotion": "embarrassed",
      "enter": "fade",
      "at": "center"
     },
@@ -38103,7 +38109,7 @@
      "speaker": "hector",
      "text": "...\"Good morning.\"",
      "choices": [],
-     "emotion": "Embarrassed"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
@@ -38116,7 +38122,7 @@
      "speaker": "tezca_prince",
      "text": "I'll come with you. I'll stand behind the well.",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -38167,7 +38173,7 @@
      "speaker": "jasper",
      "text": "I said soup.",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -38258,7 +38264,7 @@
      "speaker": "rowan",
      "text": "Hands. Now.",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
@@ -38273,7 +38279,7 @@
      "speaker": "rowan",
      "text": "...Ten. Good. Tlachi?",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -38292,7 +38298,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Beside him is Tochin, with a piece of bark paper and a bit of charcoal. He makes four ticks, pressing very hard. Then he sees Kusi and Mateo, and his ears go up.",
+     "text": "Beside him is Tochin, with a piece of bark paper and a bit of charcoal. He ticks them off one by one, pressing very hard. Then he sees Kusi and Mateo, and his ears go up.",
      "choices": []
     },
     {
@@ -38300,7 +38306,7 @@
      "speaker": "pip",
      "text": "You're new! Hold still. I have to draw you.",
      "choices": [],
-     "emotion": "Happy",
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -38353,7 +38359,7 @@
      "speaker": "kusi",
      "text": "It's bigger than the city in the clouds. Don't tell the king I said so.",
      "choices": [],
-     "emotion": "Awe",
+     "emotion": "awe",
      "enter": "fade",
      "at": "center"
     },
@@ -38427,7 +38433,7 @@
      "speaker": "tezca_prince",
      "text": "I read it a lot of times.",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -38440,7 +38446,7 @@
      "speaker": "hector",
      "text": "Great Chief, he...",
      "choices": [],
-     "emotion": "Serious",
+     "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
     },
@@ -38450,7 +38456,7 @@
      "text": "I know who he is.",
      "choices": [],
      "name": "Balam",
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -38464,7 +38470,7 @@
      "text": "You fought my son. Twice.",
      "choices": [],
      "name": "Balam",
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -38486,7 +38492,7 @@
      "speaker": "kael",
      "text": "Yes. That's why I'm here.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -38500,14 +38506,14 @@
      "text": "And your lord. What will he do now?",
      "choices": [],
      "name": "Balam",
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "He won't come here first. He never breaks down a door if somebody will open it for him.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -38570,7 +38576,7 @@
      "speaker": "reyn",
      "text": "You were right. I'll follow your calls from now on. Most of them.",
      "choices": [],
-     "emotion": "Serious"
+     "emotion": "serious"
     },
     {
      "kind": "Choice",
@@ -38592,7 +38598,7 @@
      "speaker": "reyn",
      "text": "Don't let it go to your head, prince.",
      "choices": [],
-     "emotion": "Happy"
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",

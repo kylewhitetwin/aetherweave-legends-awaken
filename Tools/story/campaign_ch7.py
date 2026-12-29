@@ -218,7 +218,7 @@ stage("7-7", "Boss: the Jadeheart Golem", 55, 1.3, [[HG, HG], [JG]], "",
 
 stage("7-8", "Boss: Mateo again", 57, 1.3, [[KA]], "",
       ("Boss: Mateo again", "fishers_dock", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between it and the crew, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between it and the crew, on a spit of white sand, stands a tiger in red and gold, sword drawn.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "He's been standing there since noon! He didn't touch the boat! He just waited! It's very unsettling!", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "Stone.", "choices": [], "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "On the bridge you let us go. You said next time you wouldn't.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
