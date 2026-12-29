@@ -37257,21 +37257,9 @@
    "background": "sacred_lagoon",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Before sunrise, a line of canoes slides between the flooded trees without a single torch. They have to reach the sacred lagoon before Carrasco gets the shard out of it. Nobody paddles hard enough to splash.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "They push through one last curtain of roots, and there it is: a perfectly round lagoon, so still that the last stars are lying in it. One of the lights isn't a star. It's gold, and it's very far down.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "",
-     "text": "My mother brought me here when I was small. \"You may look,\" she said. \"You mustn't want.\"",
+     "text": "No torches. Nobody splashes. We're nearly there.",
      "choices": [],
      "name": "Queen Jaci",
      "enter": "fade",
@@ -37280,13 +37268,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "An axe rings out. On the far shore, Carrasco's men have cut down a whole row of trees. They've tied them into rafts, and they're letting iron hooks down into the water on long ropes. Every time a hook goes in, the light shivers.",
+     "text": "They push through one last curtain of roots.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "How deep is it?",
+     "text": "...Oh. It's full of stars.",
      "choices": [],
      "emotion": "awe",
      "enter": "fade",
@@ -37294,24 +37282,95 @@
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "One of them's gold.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "That one isn't a star. That's the stone. It's a long way down.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My mother brought me here when I was small. \"You may look,\" she said. \"You mustn't want.\"",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An axe rings out, on the far shore.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "They've cut down the trees!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "They've made rafts of them. What have they got on those ropes?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Hooks. He means to drag it up.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Look at the light. It shivers, every time a hook goes in.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "How deep is it?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
      "speaker": "",
      "text": "Deeper than their ropes. But they've got more rope.",
      "choices": [],
-     "name": "Queen Jaci"
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "Crossbows on the left. They're watching the water, not the trees. So we go by the trees.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "serious"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Reyn doesn't take his word for it. He looks for himself. It takes him a while.",
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I'll look for myself, thanks.",
      "choices": []
     },
     {
@@ -37319,9 +37378,7 @@
      "speaker": "reyn",
      "text": "...He's right.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "surprised"
     },
     {
      "kind": "Choice",
@@ -37348,33 +37405,51 @@
    "background": "sacred_lagoon",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The last rope slides into the water. The rafts drift apart, empty, turning slowly. On the shore, the men in iron boots are backing away.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "There's a crossbow bolt stuck in what's left of Tlachi's shield. Mateo looks at it. Then he looks at where he was standing.",
-     "choices": []
-    },
-    {
      "kind": "Say",
-     "speaker": "kael",
-     "text": "That one was mine.",
+     "speaker": "kusi",
+     "text": "That's the last rope! They've got nothing left to pull with!",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "You were in front of me.",
+     "speaker": "tezca_prince",
+     "text": "They're backing off!",
      "choices": [],
+     "emotion": "happy",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Tlachi. There is a bolt in your shield.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "In what's left of it. Yes.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "That one was mine.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You were in front of me.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -37391,14 +37466,40 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo thinks about this. Then he bows to him, just a little, the way you bow to an equal.",
+     "text": "Mateo bows to him, just a little, the way you bow to an equal.",
      "choices": []
     },
     {
-     "kind": "Narrate",
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Why have they stopped running? They're grinning.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
      "speaker": "",
-     "text": "On the shore, the men have stopped backing away. They're all looking at a dead tree at the edge of the water. Somebody is sitting at the very top of it. He must have climbed up there in the night. And the men are starting to grin.",
-     "choices": []
+     "text": "The dead tree. Look at the top.",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How long has he been sitting up there?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "All night. He likes to climb up high, and watch other people work.",
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   },
