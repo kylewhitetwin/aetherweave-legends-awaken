@@ -620,13 +620,24 @@ stage("10-13", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
       ]))
 
 stage("10-14", "The Lake in Sight", 86, 1.0, [], "road",
-      ("The Lake in Sight", "dusk", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its torches coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.", "choices": []}),
+      ("The Lake in Sight", "night", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The last hill, in the middle of the night. And there it is. The lake, and on the lake, Tonatitlan, with its torches burning on the water. Behind them, along the road, the army's fires go back as far as they can see.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "It looks so peaceful from here.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I lost the stones. What do I tell my father?", "choices": [], "emotion": "teary", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Say", "speaker": "hector", "text": "The truth. He's had worse news from you.", "choices": [], "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody laughs. But Tezca almost smiles.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then let's get home before he does.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody wants to be the first to move.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "That's the west gate. My father puts his torch on the left. Everybody else puts it on the right.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "There's a light in Mazātl's garden. He'll have put the cups out.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "noct", "text": "What does it sound like? When it's happy?", "choices": [], "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Loud.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Noct turns one long ear toward the water, and listens.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "noct", "text": "It still does. Somebody's singing. Good. I'd like it to stay that way.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca sits down in the grass. His hand goes to the place where the satchel used to hang.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I lost the stones. What do I tell my father?", "choices": [], "emotion": "teary"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "The truth. He's had worse news from you.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "When?", "choices": [], "emotion": "confused"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "\"Father, I woke the Sunstone.\"", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "...That's fair.", "choices": [], "emotion": "embarrassed"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He nearly laughs. Then he looks at the lights again. He looks at all of it: the gate, and the garden, and the ball court, and the smoke from ten thousand kitchens. Then he gets up, and holds out a hand to the Weaver.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Come on. Let's get home before he does.", "choices": [], "emotion": "determined"}),
       ]))
 
 def main():
