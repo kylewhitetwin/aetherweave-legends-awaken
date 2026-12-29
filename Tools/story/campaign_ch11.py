@@ -1000,7 +1000,7 @@ stage("11-25", "The Last Night", 54, 1.0, [],
       ("The Last Night", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Later that night, at the top of the Sun Temple. From here you can see everything. The whole city is asleep on the steps, all the way down to the water: families under one blanket, guards with their helmets for pillows, the canal boys curled up against a basket of peppers.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The bridge is gone. On the other side of the canal, the lower city is still glowing, street after street, like the last coals of a fire. And beyond it, all round the lake, are the lights of Aldent's army.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Balam sits on the top step with his jade sword across his knees. Tezca sits down beside him.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Balam sits on the top step, with his jade sword on the stone behind him. Tezca sits down beside him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "When I was your age, my father brought me up here to see the Sunstone. Asleep, covered in dust. He said, a chief keeps it sleeping. That's all. Keeps it sleeping.", "choices": [], "name": "Balam", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "And I woke it.", "choices": [], "emotion": "grieving", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "", "text": "You woke it to find a friend. Not to start a war. Those aren't the same thing, whatever anyone tells you.", "choices": [], "name": "Balam", "emotion": "serious"}),
