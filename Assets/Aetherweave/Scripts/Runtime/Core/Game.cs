@@ -484,7 +484,7 @@ namespace Aetherweave
         {
             var h = Owned(id);
             if (h != null) return h;
-            if (DB.Lent(id) != null) return null;   // only ever lent (Balam): he can't join
+            if (DB.Lent(id) != null) return null;   // only ever lent (Huemac): he can't join
             h = new HeroSave { id = id };
             var c = DB.Character(id);
             // a card that already shows a form keeps showing it when a new form joins (the player switches on the hero page)

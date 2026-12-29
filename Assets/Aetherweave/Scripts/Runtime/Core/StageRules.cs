@@ -134,7 +134,7 @@ namespace Aetherweave
             return Fighter(st.soloHero);
         }
 
-        /// <summary>A stage's own fighter: a hero, or one who is only ever lent (Balam). The one place that asks for the latter.</summary>
+        /// <summary>A stage's own fighter: a hero, or one who is only ever lent (Huemac). The one place that asks for the latter.</summary>
         static CharacterData Fighter(string id) { return Game.DB.Character(id) ?? Game.DB.Lent(id); }
 
         public static bool IsSolo(StageData st) { return SoloHero(st) != null; }

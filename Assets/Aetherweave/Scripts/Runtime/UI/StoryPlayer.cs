@@ -505,7 +505,7 @@ namespace Aetherweave
                     pitch = en.bossHero != null ? en.bossHero.voicePitch * 0.85f : 0.7f;
                 }
                 if (!string.IsNullOrEmpty(line.speakerNameOverride)) speaker = line.speakerNameOverride;
-                // a named speaker who is not a hero or monster (Itzel, Balam...) shows only if their art is in Resources/Story/Cast
+                // a named speaker who is not a hero or monster (Itzel, Huemac...) shows only if their art is in Resources/Story/Cast
                 if (line.speaker == null && line.enemySpeaker == null && !string.IsNullOrEmpty(speaker))
                 {
                     face = NpcArt(NpcKey(speaker), line.emotion, false);
@@ -869,6 +869,7 @@ namespace Aetherweave
         static readonly System.Collections.Generic.Dictionary<string, string> NpcArtAlias = new System.Collections.Generic.Dictionary<string, string>
         {
             { "atlaco", "coralgate_lord" },
+            { "huemac", "balam" },   // the Great Chief was called Balam until 29 Dec; his id and picture files keep that name
             { "farmer", "farmer_deer" },   // the hurt farmer of 1-2 and 1-4: the chinampa farmer from the townsfolk
             { "village_woman", "adult_coati_woman" },   // the mother at the burning granary (2-7)
         };
@@ -882,7 +883,7 @@ namespace Aetherweave
             return null;
         }
 
-        /// <summary>Art for a named person who is not a hero (Itzel, Balam...): Resources/Story/Cast/&lt;name&gt;_full.png stands on
+        /// <summary>Art for a named person who is not a hero (Itzel, Huemac...): Resources/Story/Cast/&lt;name&gt;_full.png stands on
         /// stage; &lt;name&gt;_&lt;emotion&gt;.png (or &lt;name&gt;_neutral.png) is their bust. Null when there is none yet.</summary>
         internal static Sprite NpcArt(string key, Emotion e, bool stageArt)
         {

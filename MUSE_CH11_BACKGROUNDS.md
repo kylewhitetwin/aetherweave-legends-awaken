@@ -1,6 +1,6 @@
 # For Muse: Chapter 11 pictures, the siege
 
-Follow the Sunweaver style sheet. Chapter 11 is all in **Tonatitlan**, the island city on the lake, during nine days of siege. These places use stand-ins in the game now. `reference/` shows the style, the stand-ins, and Balam and Tezca.
+Follow the Sunweaver style sheet. Chapter 11 is all in **Tonatitlan**, the island city on the lake, during nine days of siege. These places use stand-ins in the game now. `reference/` shows the style, the stand-ins, and Huemac and Tezca.
 
 **For every background:** PNG, 2560x1440. No characters, no animals, no readable text. Keep the lower middle of the picture open, because heroes stand there. The natives have no wheels, no glass, no lanterns and no doors on hinges: torches, fire bowls, and cloth across the doorways.
 
@@ -20,7 +20,7 @@ Follow the Sunweaver style sheet. Chapter 11 is all in **Tonatitlan**, the islan
 PNG, 2560x1440, like `cg_04_blanket` and `cg_08_far_shore`. No text.
 
 - **The view:** night, from the very top of the Sun Temple, looking down the great stair and out over Tonatitlan and the lake.
-- **In front:** Balam and Tezca from behind, small, sitting side by side on the top step. Balam's jade sword lies across his knees. He isn't wearing his feathered cloak. Both match their art.
+- **In front:** Huemac and Tezca from behind, small, sitting side by side on the top step. Huemac's jade sword lies across his knees. He isn't wearing his feathered cloak. Both match their art.
 - **On the steps:** the whole city asleep, all the way down to the water: families under shared blankets, guards with their helmets for pillows, two small boys curled up against a basket of red peppers. A few low torches.
 - **At the foot of the hill:** the wide black canal, with the broken ends of a wooden bridge on each side.
 - **Across the canal:** the lower city, burned out and glowing street by street, like the last coals of a fire. Smoke drifts across the stars.

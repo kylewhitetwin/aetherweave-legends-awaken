@@ -36,7 +36,7 @@ namespace Aetherweave
         }
         public string gameSubtitle = "Threads of Dawn";
         public List<CharacterData> characters = new List<CharacterData>();
-        /// <summary>Fighters who are only ever lent for a fight (Balam at 11-27). They are kept out of characters on purpose: every
+        /// <summary>Fighters who are only ever lent for a fight (Huemac at 11-27). They are kept out of characters on purpose: every
         /// hero list, pool, count, bond, farm and Hearth table walks characters or asks Character(id), so none of them can meet one.
         /// Only StageRules asks for them, by Lent(id).</summary>
         public List<CharacterData> lent = new List<CharacterData>();

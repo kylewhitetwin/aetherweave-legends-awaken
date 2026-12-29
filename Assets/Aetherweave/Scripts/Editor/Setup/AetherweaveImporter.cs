@@ -16,7 +16,7 @@ namespace Aetherweave.EditorTools
         /// <summary>Tileable textures for the 3D Lodge's city (tex_*.png), loaded at run time; they replace the code-made ones.</summary>
         public const string CityTexRoot = "Assets/Aetherweave/Resources/Textures/Lodge3D";
 
-        /// <summary>Story art for named people who are not heroes (Itzel, Balam...), loaded as sprites while a scene plays.</summary>
+        /// <summary>Story art for named people who are not heroes (Itzel, Huemac...), loaded as sprites while a scene plays.</summary>
         public const string CastRoot = "Assets/Aetherweave/Resources/Story/Cast";
         /// <summary>Full-screen story pictures (StoryLineKind.Picture), cg_&lt;nn&gt;_&lt;name&gt;.png: 2048 wide.</summary>
         public const string StoryPictureRoot = "Assets/Aetherweave/Resources/Story/Pictures";
@@ -46,7 +46,7 @@ namespace Aetherweave.EditorTools
         public const string LodgeMapRoot = "Assets/Aetherweave/Resources/LodgeMap";   // the 3D Lodge's baked city map (25 Dec)
         public const string TacticsRoot = "Assets/Aetherweave/Resources/Tactics";     // Tactics battle scene backgrounds (25 Dec)
         public const string LodgeWeatherRoot = "Assets/Aetherweave/Resources/LodgeWeather";   // 3D Lodge weather icons and effects (25 Dec)
-        /// <summary>Pictures of a fighter who is only ever lent (Balam: &lt;id&gt;_portrait.png, &lt;id&gt;_full.png), in the PC-only Private folder; GameDatabase.Lent finds them.</summary>
+        /// <summary>Pictures of a fighter who is only ever lent (Huemac: &lt;id&gt;_portrait.png, &lt;id&gt;_full.png), in the PC-only Private folder; GameDatabase.Lent finds them.</summary>
         public const string PrivateLentRoot = "Assets/Aetherweave/Private/Resources/Lent";
         /// <summary>The events' mini-game pictures (Resources/EventGame), loaded by name.</summary>
         public const string EventGameRoot = "Assets/Aetherweave/Resources/EventGame/";

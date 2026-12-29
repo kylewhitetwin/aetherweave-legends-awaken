@@ -1,4 +1,4 @@
-"""Clear leftover white background from a cut-out whose own art also has white feathers and fur (Balam, 27 Dec).
+"""Clear leftover white background from a cut-out whose own art also has white feathers and fur (Huemac, 27 Dec).
 
 Usage: python3 Tools/art/clean_white_edges.py [--check out_dir] file.png ...
 The background is pure, flat white; painted whites are creamier. So:
@@ -17,7 +17,7 @@ GAP = 40          # px: an enclosed pure-white patch at least this big is a trap
 HOLES = {"balam_full.png": [(151, 904), (763, 355), (475, 408), (475, 378), (830, 412), (82, 927), (677, 90), (625, 92), (300, 1658)],
          "balam_sad.png": [(82, 347), (334, 209)]}
 
-# a gap closed off by a stray thin line (beside Balam's left braid): x0, y0, x1, y1; white and thin lines in it go
+# a gap closed off by a stray thin line (beside Huemac's left braid): x0, y0, x1, y1; white and thin lines in it go
 THIN = {"balam_full.png": (464, 396, 482, 424)}
 BUST_THIN = (68, 322, 94, 360)
 

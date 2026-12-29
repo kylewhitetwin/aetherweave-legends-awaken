@@ -83,11 +83,11 @@ namespace Aetherweave
             { "10-1", new Vector2(-20f, -40f) },     // One Day: the steam bath and the market
             { "10-2", new Vector2(39f, -82f) },      // the great ball court, then Mazātl's garden
             { "10-3", new Vector2(-14f, 66f) },      // Kanek's confession, then the council
-            { "11-1", new Vector2(4f, 64f) }, // home over the south causeway; Balam forgives Tezca on the palace steps
+            { "11-1", new Vector2(4f, 64f) }, // home over the south causeway; Huemac forgives Tezca on the palace steps
             { "11-2", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour; then Kanek's cell
             { "11-3", new Vector2(172f, 12f) }, // the timber yard on the east shore
             { "11-4", new Vector2(120f, 22f) }, // the eastern wall: Aldent's answer
-            { "11-5", new Vector2(30f, 140f) }, // Tochin and Balam on the north wall
+            { "11-5", new Vector2(30f, 140f) }, // Tochin and Huemac on the north wall
             { "11-6", new Vector2(-20f, 150f) }, // Bartholomew at the last cut of the north causeway
             { "11-7", new Vector2(60f, 92f) }, // night on the walls
             { "11-8", new Vector2(-150f, -4f) }, // Tezca can't sleep, on the west wall

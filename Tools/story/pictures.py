@@ -22,8 +22,8 @@ PLACES = [
  ("stage_11-4", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),
  ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the shard", "The Weaver closes both hands round the shard"),
  ("stage_11-25", "cg_21_city_from_the_temple", "Later that night, at the top of the Sun Temple", "They watch the fires for a while."),
- ("stage_11-25", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
- ("stage_11-27b_after", "cg_07_father_falls", "Balam's eyes are open.", None),
+ ("stage_11-25", "cg_19_last_embrace", "Huemac stands, and pulls his son up", "Huemac stands, and pulls his son up"),
+ ("stage_11-27b_after", "cg_07_father_falls", "Huemac's eyes are open.", None),
  ("stage_11-28b_after", "cg_20_wheel_breaks", "But the Sunstone is still burning", "Half of the Sunstone vanishes into light"),
  ("stage_11-30", "cg_08_far_shore", "The far shore of the lake, at sunrise.", "End of Act 1."),
 ]

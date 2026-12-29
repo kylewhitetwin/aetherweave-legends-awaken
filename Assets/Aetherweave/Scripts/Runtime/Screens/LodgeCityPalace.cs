@@ -12,7 +12,7 @@ namespace Aetherweave
     /// the Grand Audience Hall, the Inner Court with its reflecting pool and painted galleries (one mural panel
     /// chiselled away), the round Council Chamber (west), the House of Birds (east), the kitchens and stores
     /// (south-west yard), the guard yard (south-east), the Royal Gardens on two terraces with a stream, falls, pools
-    /// and a pavilion, the closed north gate, and the royal wing in the north-east (Balam's rooms, closed, and Tezca's
+    /// and a pavilion, the closed north gate, and the royal wing in the north-east (Huemac's rooms, closed, and Tezca's
     /// room, which comes in the next update).
     ///
     /// Districts: the walls, towers and big roofs (what you see from afar) are always built; everything inside is a
@@ -288,18 +288,18 @@ namespace Aetherweave
             Round("CouncilFinial", mGold, s, CouncilC + new Vector3(0, CouncilH + 2.1f, 0), 0.6f, 1f, 12, 1f, false);
         }
 
-        // ---------- the royal wing: Balam's rooms (closed) and Tezca's room (next update), x 24..46, z 84..104;
+        // ---------- the royal wing: Huemac's rooms (closed) and Tezca's room (next update), x 24..46, z 84..104;
         // both doors face west onto the gardens: Tezca's on the lawn, his father's on the upper terrace ----------
 
         // Tezca's room: x 24..33.4, z 84..94.8 (inside 24.4..33, 84.4..94.4), door in the west wall at z 88.7..91.3,
-        // a window in the south wall over the House of Birds; Balam's rooms fill the rest of the wing (solid for now)
+        // a window in the south wall over the House of Birds; Huemac's rooms fill the rest of the wing (solid for now)
         const float TRx0 = 24.4f, TRx1 = 33f, TRz0 = 84.4f, TRz1 = 94.4f, TRh = 5f;
 
         void RoyalWingShell(Transform s)
         {
             float x1 = PX1 - WallT * 0.5f, z1 = PZ1 - WallT * 0.5f;
             const float h = 7.5f;
-            // Balam's rooms (solid) and the strip north of Tezca's room
+            // Huemac's rooms (solid) and the strip north of Tezca's room
             Block("BalamWing", mPlaster, s, TRx1, x1, 0f, h, 84f, z1, 3f);
             Block("RoyalNorth", mPlaster, s, 24f, TRx1, 0f, h, TRz1, z1, 3f);
             // Tezca's room: west wall with the doorway, south wall with the window, the roof over it
@@ -322,19 +322,19 @@ namespace Aetherweave
                 Block("RoyalCrest", mPlaster, s, x - 0.6f, x + 0.6f, h + 0.3f, h + 1.3f, 83.8f, 84.6f, 1f, false);
                 Block("RoyalCrestTop", mGold, s, x - 0.25f, x + 0.25f, h + 1.3f, h + 1.7f, 84f, 84.4f, 1f, false);
             }
-            // Tezca's doorway (open) and Lord Balam's great door (closed), both facing the gardens
+            // Tezca's doorway (open) and Lord Huemac's great door (closed), both facing the gardens
             Block("TezcaDoorFrame", mGold, s, 23.75f, 24.05f, 3.1f, 3.4f, 88.4f, 91.6f, 1f, false);
             Block("TezcaDoorJamb", mGold, s, 23.75f, 24.05f, 0f, 3.1f, 88.4f, 88.7f, 1f, false);
             Block("TezcaDoorJamb", mGold, s, 23.75f, 24.05f, 0f, 3.1f, 91.3f, 91.6f, 1f, false);
             Block("BalamDoorFrame", mGold, s, 23.7f, 24f, TerraceY, TerraceY + 5.4f, 94.6f, 99.4f, 1f, false);
             Block("BalamDoor", mDarkDoor, s, 23.6f, 23.75f, TerraceY, TerraceY + 5f, 95f, 99f, 1f, false);
             Block("BalamJaguar", mGold, s, 23.55f, 23.62f, TerraceY + 3.6f, TerraceY + 4.4f, 96.6f, 97.4f, 1f, false);
-            AddAct("Knock on Lord Balam's door", new Vector3(22.4f, TerraceY, 97f), 2.4f, () => GameRoot.I.Toast("No answer. Lord Balam's rooms are closed."));
+            AddAct("Knock on Lord Huemac's door", new Vector3(22.4f, TerraceY, 97f), 2.4f, () => GameRoot.I.Toast("No answer. Lord Huemac's rooms are closed."));
             NameRoom("Tezca's Room", TRx0, TRx1, TRz0, TRz1);
         }
 
         /// <summary>A band round the royal wing's outside faces (west and south; the east and north meet the walls),
-        /// broken where it would cross Tezca's doorway or Lord Balam's door.</summary>
+        /// broken where it would cross Tezca's doorway or Lord Huemac's door.</summary>
         void WingStrips(Transform s, Material m, float y0, float y1, float t, float uv)
         {
             float x1 = PX1 - WallT * 0.5f, z1 = PZ1 - WallT * 0.5f;
@@ -875,11 +875,11 @@ namespace Aetherweave
             AddSeat(new Vector3(31.3f, 0.62f, 91.1f), 180f);
             LookAt("Look at the bed", new Vector3(29.2f, 0f, 91.8f), "The blanket has slid half onto the floor. From the dent in the pillow, he sleeps the way he does everything: all at once and at full speed.");
 
-            // Balam's cloak, hung like a banner over the bed, and the sun medallion on its hook
+            // Huemac's cloak, hung like a banner over the bed, and the sun medallion on its hook
             LBlock("CloakRod", mGold, s, 30.1f, 32.6f, 4.45f, 4.55f, 94.25f, 94.37f, 1f);
             var cloak = Piece("JaguarCloak", Meshes.Quad(2.3f, 3.1f, 1f), Unlit(jaguar, Dim(Color.white), 2001), s);
             cloak.transform.position = new Vector3(31.35f, 4.45f, 94.36f);
-            LookAt("Look at the cloak", new Vector3(29.3f, 0f, 93.7f), "Lord Balam's old ceremonial cloak, hung on the wall like a banner. Its hem would drag a full stride behind Tezca. He has hung it where it's the first thing he sees each morning.");
+            LookAt("Look at the cloak", new Vector3(29.3f, 0f, 93.7f), "Lord Huemac's old ceremonial cloak, hung on the wall like a banner. Its hem would drag a full stride behind Tezca. He has hung it where it's the first thing he sees each morning.");
             LBlock("MedalHook", mWood, s, 28.25f, 28.35f, 3.3f, 3.4f, 94.2f, 94.4f, 1f);
             LBlock("MedalCord", Lit(null, C(150, 40, 30)), s, 28.28f, 28.32f, 2.85f, 3.32f, 94.33f, 94.36f, 1f);
             var medal = Piece("SunMedallion", Meshes.Disc(0.2f, 16, 1f), mGold, s);
@@ -1027,7 +1027,7 @@ namespace Aetherweave
             // the north gate's jambs, carved
             foreach (var jx in new[] { -4.8f, 4.8f })
                 Block("GateRelief", relief, s, jx - 0.66f, jx + 0.66f, 1.6f, 4.6f, PZ1 - 1.17f, PZ1 + 1.17f, 1.6f, false);
-            // the royal wing: Balam's windows on the south face (Tezca's window is the open one), and a carved panel by his door
+            // the royal wing: Huemac's windows on the south face (Tezca's window is the open one), and a carved panel by his door
             for (int k = 0; k < 3; k++)
             {
                 float x = 36f + k * 3.6f;
@@ -1072,7 +1072,7 @@ namespace Aetherweave
             int q = Mathf.Clamp(Quality, 0, 2);
             var rng = new System.Random(20261221);
             var soldiers = Citizens.OfRole(CitizenRole.Soldier);
-            // guards: the hall doors and Lord Balam's door always; the north gate from Medium; the lookout on High
+            // guards: the hall doors and Lord Huemac's door always; the north gate from Medium; the lookout on High
             var posts = new List<Vector3> { new Vector3(-8.6f, 0f, AHz0 + 1.4f), new Vector3(8.6f, 0f, AHz0 + 1.4f),
                                             new Vector3(22.7f, TerraceY, 94.2f), new Vector3(22.7f, TerraceY, 99.8f) };
             if (q >= 1) { posts.Add(new Vector3(-3f, TerraceY, PZ1 - 1.8f)); posts.Add(new Vector3(3f, TerraceY, PZ1 - 1.8f)); }

@@ -14416,14 +14416,14 @@
      "speaker": "",
      "text": "He has.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam is standing in the doorway. He looks at his son: red feathers, honey to the elbows, a small serpent asleep around his neck.",
+     "text": "Huemac is standing in the doorway. He looks at his son: red feathers, honey to the elbows, a small serpent asleep around his neck.",
      "choices": []
     },
     {
@@ -14431,7 +14431,7 @@
      "speaker": "",
      "text": "You haven't slept.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -14446,7 +14446,7 @@
      "speaker": "",
      "text": "Yes. You did that.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -14460,7 +14460,7 @@
      "speaker": "",
      "text": "The council is waiting.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Stage",
@@ -14468,7 +14468,7 @@
      "text": "",
      "exit": "fade",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Narrate",
@@ -14799,7 +14799,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind Tezca, someone picks up the headdress. Balam is soaked to the skin. He must have climbed the whole way in the storm.",
+     "text": "Behind Tezca, someone picks up the headdress. Huemac is soaked to the skin. He must have climbed the whole way in the storm.",
      "choices": []
     },
     {
@@ -14814,7 +14814,7 @@
      "speaker": "",
      "text": "No. She made me promise to see you wear it. I have been afraid of this day for fifteen years.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad",
      "enter": "fade",
      "at": "centerleft"
@@ -14837,7 +14837,7 @@
      "speaker": "",
      "text": "It fits. She said it would. Happy birthday, rising sun.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -14858,7 +14858,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "There is one terrible second of silence. Then Tezca starts to laugh, and then Balam does, and then everyone.",
+     "text": "There is one terrible second of silence. Then Tezca starts to laugh, and then Huemac does, and then everyone.",
      "choices": []
     },
     {
@@ -17040,7 +17040,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Enough.",
      "choices": []
     },
@@ -17059,7 +17059,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Tell me I am wrong. Tell me it was not your hand on the Sunstone.",
      "choices": []
     },
@@ -17074,7 +17074,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "The Sunstone is forbidden. Not discouraged. Not unwise. Forbidden, by my word and by my father's before me. And you waited until the temple slept and woke it, as if it were a child's game.",
      "choices": []
     },
@@ -17088,7 +17088,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "You thought.",
      "choices": []
     },
@@ -17102,7 +17102,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "I do not have time for this. The council is gathering. You will come. Now.",
      "choices": []
     },
@@ -17116,7 +17116,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Who?",
      "choices": []
     },
@@ -17143,7 +17143,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "That is a story for children.",
      "choices": []
     },
@@ -17163,7 +17163,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Then you are coming too, stranger. If this is what my son has done, the council should see it for themselves.",
      "choices": []
     },
@@ -17204,14 +17204,14 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Yaotl will close the eastern gate before more come through. Every spear we have. Itzel, open the temple to anyone who needs shelter.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Tezca. Stay in the temple with the stranger. Please. Today of all days, let me know where you are.",
      "choices": []
     },
@@ -17225,7 +17225,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Inside.",
      "choices": []
     },
@@ -17241,7 +17241,7 @@
      "text": "",
      "exit": "stride",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Background",
@@ -17925,13 +17925,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam sits at its head. He does not invite his son to sit.",
+     "text": "Huemac sits at its head. He does not invite his son to sit.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "I asked you to stay inside.",
      "choices": []
     },
@@ -17945,13 +17945,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the dust on his son's clothes, and says nothing for a long moment.",
+     "text": "Huemac looks at the dust on his son's clothes, and says nothing for a long moment.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Speak plainly, all of you. My son has woken the Sunstone. Tell me what it costs.",
      "choices": []
     },
@@ -18078,20 +18078,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "text": "Huemac rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Look at me, rising sun.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
      "choices": []
     },
@@ -18105,27 +18105,27 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam lets out a tired breath, almost a laugh.",
+     "text": "Huemac lets out a tired breath, almost a laugh.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "The day they came, I put the whole city on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "No one asked me either, at your age. I swore I would do better by you.",
      "choices": []
     },
@@ -18150,21 +18150,21 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "I know. What is done is done. No one can sing the Sunstone back to sleep.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
      "choices": []
     },
@@ -18174,7 +18174,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
+     "text": "Tezca wipes his eyes and stands. Huemac rises with him, and the Great Chief returns to his face.",
      "choices": []
     },
     {
@@ -18185,7 +18185,7 @@
     {
      "kind": "Choice",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "And you, stranger. My son pulled you into this. What are you?",
      "choices": [
       {
@@ -18215,7 +18215,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Enough. Whatever you are, stranger, you stay in the palace until we know.",
      "choices": []
     },
@@ -18848,7 +18848,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber, open to the sky. Balam sits at the head of the ring of stone seats, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
+     "text": "The council chamber, open to the sky. Huemac sits at the head of the ring of stone seats, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
      "choices": []
     },
     {
@@ -18894,7 +18894,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The councillors murmur. Tezca stands very straight and waits for the storm. It doesn't come. Balam picks up the arrowhead and turns it over.",
+     "text": "The councillors murmur. Tezca stands very straight and waits for the storm. It doesn't come. Huemac picks up the arrowhead and turns it over.",
      "choices": []
     },
     {
@@ -18902,7 +18902,7 @@
      "speaker": "",
      "text": "Where?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
@@ -18919,13 +18919,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the arrowhead for a long time.",
+     "text": "Huemac looks at the arrowhead for a long time.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And the stranger walks where it pleases, the day after it stepped out of the Sunstone. It cannot wander unwatched, Balam.",
+     "text": "And the stranger walks where it pleases, the day after it stepped out of the Sunstone. It cannot wander unwatched, Huemac.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry"
@@ -18935,7 +18935,7 @@
      "speaker": "",
      "text": "No. It cannot. You brought the Weaver here, Tezca. You found this. Then you'll carry what comes with it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -18943,7 +18943,7 @@
      "speaker": "",
      "text": "From today you are the Weaver's keeper. Whatever they do is on your head.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -19001,7 +19001,7 @@
      "speaker": "",
      "text": "At least one of you is thinking ahead.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -19050,13 +19050,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam holds the arrowhead out to his son.",
+     "text": "Huemac holds the arrowhead out to his son.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "name": "Balam",
+     "name": "Huemac",
      "text": "Keep it. Show it to anyone who might know where it was made.",
      "choices": [],
      "emotion": "serious"
@@ -19066,7 +19066,7 @@
      "speaker": "",
      "text": "The city needs calming, and you need to learn it. Help where you're needed. Take the Weaver with you. And come back before dark.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -19994,7 +19994,7 @@
      "speaker": "",
      "text": "I cannot leave the council. Not now.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -20010,7 +20010,7 @@
      "speaker": "",
      "text": "Tezca. You will go, in my name. Tlachi goes with you. Reyn. Mazātl, to heal. And the Weaver, since you are their keeper and they are yours.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -20027,7 +20027,7 @@
      "speaker": "",
      "text": "You carried the Weaver through a whole day without losing them. Carry this.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Narrate",
@@ -20040,7 +20040,7 @@
      "speaker": "",
      "text": "And come home.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -21151,7 +21151,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Chief Yaretzi. I'm Tezca, son of Balam. He sent me in his name.",
+     "text": "Chief Yaretzi. I'm Tezca, son of Huemac. He sent me in his name.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21793,13 +21793,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi unfurls Balam's jaguar banner on his tepoztopilli.",
+     "text": "Tlachi unfurls Huemac's jaguar banner on his tepoztopilli.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I am Tezca, son of Balam of Tonatitlan. Raiders burned a village under my father's protection, and their trail ends at your gate. I'm here to speak with Lord Cacamatl.",
+     "text": "I am Tezca, son of Huemac of Tonatitlan. Raiders burned a village under my father's protection, and their trail ends at your gate. I'm here to speak with Lord Cacamatl.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21970,7 +21970,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The son of Balam, in my hall, with a handful of strays and a stranger. Your father must think very little of me.",
+     "text": "The son of Huemac, in my hall, with a handful of strays and a stranger. Your father must think very little of me.",
      "choices": [],
      "name": "Cacamatl",
      "enter": "fade",
@@ -22191,7 +22191,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "\"At first light, the son of Balam will be held as a guest of Tetzcatlan, until Balam gives up his eastern villages.\" And if he refuses, the prince goes to the lord's friends from across the sea.",
+     "text": "\"At first light, the son of Huemac will be held as a guest of Tetzcatlan, until Huemac gives up his eastern villages.\" And if he refuses, the prince goes to the lord's friends from across the sea.",
      "choices": [],
      "emotion": "serious"
     },
@@ -23181,7 +23181,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber. Balam stands as they come in, and so does everyone else. Ollin is by the pillars, trying very hard not to cry, and failing.",
+     "text": "The council chamber. Huemac stands as they come in, and so does everyone else. Ollin is by the pillars, trying very hard not to cry, and failing.",
      "choices": []
     },
     {
@@ -23208,7 +23208,7 @@
      "speaker": "",
      "text": "Chief Yaretzi's runner already brought me her words. But I want to hear them from you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -23223,7 +23223,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the floor, then at his son.",
+     "text": "Silence. Elder Ameyal looks at Huemac. Huemac looks at the floor, then at his son.",
      "choices": []
     },
     {
@@ -23231,7 +23231,7 @@
      "speaker": "",
      "text": "She's right.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -23239,7 +23239,7 @@
      "speaker": "",
      "text": "Yaotl. Grain and seed to Cuauhtla before the next moon. And build her walls. Stone, not reeds.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23253,7 +23253,7 @@
      "speaker": "",
      "text": "Then send him fifty pairs of hands.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23269,7 +23269,7 @@
      "speaker": "",
      "text": "From the causeways. A promise kept costs less than one broken.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23386,7 +23386,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam goes very still.",
+     "text": "Huemac goes very still.",
      "choices": []
     },
     {
@@ -23394,7 +23394,7 @@
      "speaker": "",
      "text": "He meant to sell my son.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "angry",
      "enter": "fade",
      "at": "left"
@@ -23410,7 +23410,7 @@
      "speaker": "",
      "text": "Then Tonatitlan thanks you, herald.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23436,7 +23436,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later. The chamber has emptied. Balam stays in his seat, with only Tezca and the Weaver before him.",
+     "text": "Later. The chamber has emptied. Huemac stays in his seat, with only Tezca and the Weaver before him.",
      "choices": []
     },
     {
@@ -23452,7 +23452,7 @@
      "speaker": "",
      "text": "I sent a boy to that village.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "right"
     },
@@ -23467,7 +23467,7 @@
      "speaker": "",
      "text": "A prince came home.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -23490,14 +23490,14 @@
        "reply": ""
       }
      ],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
      "speaker": "",
      "text": "Yes. He did. Get some sleep, rising sun. Tomorrow we decide what to do about Tetzcatlan, and about friends from across the sea.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     }
    ]
@@ -23520,7 +23520,7 @@
      "speaker": "",
      "text": "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws and the captain is a liar. He pays us no tribute, so I can't punish him alone. The other cities would have to agree.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
@@ -23540,7 +23540,7 @@
      "speaker": "",
      "text": "We watch him.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23607,7 +23607,7 @@
      "speaker": "",
      "text": "Not a boy.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23619,9 +23619,9 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tezca, son of Balam. From today you are my envoy to the city-states. You speak in my name. Seek the shards, keep the tribute towns safe, and learn who our friends are, and who is buying iron.",
+     "text": "Tezca, son of Huemac. From today you are my envoy to the city-states. You speak in my name. Seek the shards, keep the tribute towns safe, and learn who our friends are, and who is buying iron.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -23629,7 +23629,7 @@
      "speaker": "",
      "text": "And you, Weaver. Keep him, as he keeps you.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Choice",
@@ -23645,7 +23645,7 @@
        "reply": ""
       }
      ],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -24457,7 +24457,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I'm Tezca, son of Balam. His envoy. I've come to see your lord.",
+     "text": "I'm Tezca, son of Huemac. His envoy. I've come to see your lord.",
      "choices": [],
      "emotion": "serious"
     },
@@ -24669,7 +24669,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Balam's son. Here. In my court. ...Speak slowly. I am old, and you are young, and the young talk too fast.",
+     "text": "Huemac's son. Here. In my court. ...Speak slowly. I am old, and you are young, and the young talk too fast.",
      "choices": [],
      "name": "Maxixcatl",
      "enter": "fade",
@@ -25706,7 +25706,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Hear me, people of Tlaxcatlan! Tezca, son of Balam, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?",
+     "text": "Hear me, people of Tlaxcatlan! Tezca, son of Huemac, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?",
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
@@ -26551,7 +26551,7 @@
      "speaker": "",
      "text": "Xico of Tlaxcatlan. Your city has fought mine for forty years.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
@@ -26566,7 +26566,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long pause. Then Balam laughs, once, short.",
+     "text": "A long pause. Then Huemac laughs, once, short.",
      "choices": []
     },
     {
@@ -26574,7 +26574,7 @@
      "speaker": "",
      "text": "No. You haven't. Why are you here?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -26596,7 +26596,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam goes very still.",
+     "text": "Huemac goes very still.",
      "choices": []
     },
     {
@@ -26604,7 +26604,7 @@
      "speaker": "",
      "text": "Then he already knows your face.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -26619,7 +26619,7 @@
      "speaker": "",
      "text": "Rest first. Both of you. Envoy. ...Captain.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -27375,7 +27375,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I'm Tezca, son of Balam, prince of Tonatitlan. We're not here to take anyone. Somebody was taken from us. I'd like to ask your king to give him back.",
+     "text": "I'm Tezca, son of Huemac, prince of Tonatitlan. We're not here to take anyone. Somebody was taken from us. I'd like to ask your king to give him back.",
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
@@ -27499,7 +27499,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The son of Balam. My captain says you've come to ask for someone.",
+     "text": "The son of Huemac. My captain says you've come to ask for someone.",
      "choices": [],
      "name": "K'inich",
      "enter": "fade",
@@ -28623,7 +28623,7 @@
      "speaker": "",
      "text": "K'inich of Ek'chan calls us friends. What did you promise him?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -28640,7 +28640,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long pause. Then Balam laughs.",
+     "text": "A long pause. Then Huemac laughs.",
      "choices": []
     },
     {
@@ -28648,7 +28648,7 @@
      "speaker": "",
      "text": "I'll keep that promise. I'll even mean it. Don't tell Yaotl I said so.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -28663,7 +28663,7 @@
      "speaker": "",
      "text": "Then she has every reason to hate us.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -28731,7 +28731,7 @@
      "speaker": "",
      "text": "Rest. One night. Then we talk about Chalchapan.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -28767,7 +28767,7 @@
      "speaker": "",
      "text": "Chalchapan. Three days south, on the coast. It has sent us salt, fish and shell since my grandfather's day.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
@@ -28820,7 +28820,7 @@
      "speaker": "",
      "text": "Not you, Tlachi. Every guard in this city learned to fight obsidian. You've fought steel. Teach them.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -29518,7 +29518,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "We're not his. I'm Tezca, son of Balam.",
+     "text": "We're not his. I'm Tezca, son of Huemac.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -29533,7 +29533,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Balam's boy. Come to make sure your father's salt still arrives?",
+     "text": "Huemac's boy. Come to make sure your father's salt still arrives?",
      "choices": [],
      "name": "Atlaco"
     },
@@ -32256,7 +32256,7 @@
      "speaker": "",
      "text": "My son. You've been gone...",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "right"
     },
@@ -32346,7 +32346,7 @@
      "speaker": "",
      "text": "Did you promise this in my name?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32359,7 +32359,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam is silent for a long time. When he was a boy chief, others made a promise in his name, and broke it in his name too. Forty years of war came out of it.",
+     "text": "Huemac is silent for a long time. When he was a boy chief, others made a promise in his name, and broke it in his name too. Forty years of war came out of it.",
      "choices": []
     },
     {
@@ -32367,7 +32367,7 @@
      "speaker": "",
      "text": "...Chalchapan's tribute ends. From today.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32383,7 +32383,7 @@
      "speaker": "",
      "text": "With a price. If the treasury runs short, my son answers for it. Not Atlaco. Not his fishers. My son.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32462,7 +32462,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the drawing. Then he looks at the sword across his own knees.",
+     "text": "Huemac looks at the drawing. Then he looks at the sword across his own knees.",
      "choices": []
     },
     {
@@ -32470,7 +32470,7 @@
      "speaker": "",
      "text": "This came from my father, and his father, and his. Nobody ever told me where it began.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "surprised",
      "enter": "fade",
      "at": "left"
@@ -32489,7 +32489,7 @@
      "speaker": "",
      "text": "Because nobody ever told me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32502,7 +32502,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam is quiet for a long time. For the first time, the son is teaching the father.",
+     "text": "Huemac is quiet for a long time. For the first time, the son is teaching the father.",
      "choices": []
     },
     {
@@ -32510,7 +32510,7 @@
      "speaker": "",
      "text": "...And you woke it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32525,7 +32525,7 @@
      "speaker": "",
      "text": "You woke it. And you've carried it across half the world, and you are still carrying it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32539,7 +32539,7 @@
      "speaker": "",
      "text": "And this one?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32552,7 +32552,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the five shards, and his pride turns, slowly, into something closer to fear.",
+     "text": "Huemac looks at the five shards, and his pride turns, slowly, into something closer to fear.",
      "choices": []
     },
     {
@@ -32560,7 +32560,7 @@
      "speaker": "",
      "text": "Go to bed, Tezca.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32573,7 +32573,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That night. In the dark corridor outside Tezca's room, Balam lowers himself to the floor in his armour, the jade sword across his knees, the way he did when Tezca was small and sick.",
+     "text": "That night. In the dark corridor outside Tezca's room, Huemac lowers himself to the floor in his armour, the jade sword across his knees, the way he did when Tezca was small and sick.",
      "choices": []
     },
     {
@@ -32593,7 +32593,7 @@
      "speaker": "",
      "text": "...You are asleep, I expect.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
@@ -32609,7 +32609,7 @@
      "speaker": "",
      "text": "Good. Then I can talk.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32617,7 +32617,7 @@
      "speaker": "",
      "text": "You asked my council who pays. I have sat on that seat since I was younger than you, and nobody ever asked me that. I wanted to be angry. I was ashamed.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32625,7 +32625,7 @@
      "speaker": "",
      "text": "I'll tell you who I see when I paint the list. I see this city. There are more people inside these walls than I could count in a year. They wake up hungry. Every one of them, every morning. And they look up at the palace, because they believe I have the answer.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32633,7 +32633,7 @@
      "speaker": "",
      "text": "So I ask Chalchapan for salt. I ask the hills for maize. I tell myself it's for the children here. It is for the children here. And I never once said out loud that there are children there.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32641,7 +32641,7 @@
      "speaker": "",
      "text": "I love them, Tezca. I love them so much that it frightens me. The old women who shout at me in the market. The boys who fall in the canal every single summer. I know the sound this city makes when it's happy. I lie awake and listen for it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -32649,7 +32649,7 @@
      "speaker": "",
      "text": "And the gods. Itzel says the sun rises because we give. So every morning it comes up, I think: was it enough? And every morning I think: what if one day it isn't? I have carried that since I was a boy. I have never told anyone. A chief isn't allowed to wonder.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32663,7 +32663,7 @@
      "speaker": "",
      "text": "When I was young, the world ended at the far shore of the lake. I knew everything there was to be afraid of. I knew its name. I knew what it wanted.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32671,7 +32671,7 @@
      "speaker": "",
      "text": "I don't know what these people want. They have beasts I've never seen, and blades that don't break. They sell to my enemies, and smile at my friends. I've fought wars for forty years. And I am scared, my son. I am more scared than I have ever been in my life.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "frightened"
     },
     {
@@ -32685,15 +32685,15 @@
      "speaker": "",
      "text": "I was raised to give you the world my father gave me. It's gone. I looked round one day, and it was gone. I don't know how to teach you to rule the one that's coming. I think... I think you may have to teach me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You used to fit in the crook of one arm. Your mother held you for one morning. One. She counted your fingers, and she laughed, and she said, \"Balam, he's got your frown.\" Then she made me promise to let you be braver than I was.",
+     "text": "You used to fit in the crook of one arm. Your mother held you for one morning. One. She counted your fingers, and she laughed, and she said, \"Huemac, he's got your frown.\" Then she made me promise to let you be braver than I was.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32707,7 +32707,7 @@
      "speaker": "",
      "text": "I have not kept that promise well. I say \"no\", and \"wait\", and \"not yet\". What I mean is: I have already lost her. Don't make me stand here and lose you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32721,7 +32721,7 @@
      "speaker": "",
      "text": "She gave everything so you could be here. I will not let that stone take what she paid for.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32735,7 +32735,7 @@
      "speaker": "",
      "text": "I am so proud of you that I don't know where to put it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -32799,7 +32799,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the painting for a long time. There's a blanket folded on the seat beside him.",
+     "text": "Huemac looks at the painting for a long time. There's a blanket folded on the seat beside him.",
      "choices": []
     },
     {
@@ -32807,7 +32807,7 @@
      "speaker": "",
      "text": "...Go.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -32824,7 +32824,7 @@
      "speaker": "",
      "text": "That's all. And Tlachi goes with you. The guards can finish learning without him.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -32841,7 +32841,7 @@
      "speaker": "",
      "text": "Bring him back.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -33167,7 +33167,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Balam's son. You're smaller than I expected. Good shoulders. You don't look at the floor. I like that.",
+     "text": "Huemac's son. You're smaller than I expected. Good shoulders. You don't look at the floor. I like that.",
      "choices": [],
      "name": "Aldent"
     },
@@ -38652,14 +38652,14 @@
      "speaker": "",
      "text": "The day after tomorrow. Give him one day first.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at the shards for a moment. He looks at his son for much longer.",
+     "text": "Huemac looks at the shards for a moment. He looks at his son for much longer.",
      "choices": []
     },
     {
@@ -38667,7 +38667,7 @@
      "speaker": "",
      "text": "You're late.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -38680,7 +38680,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam studies the floor.",
+     "text": "Huemac studies the floor.",
      "choices": []
     },
     {
@@ -38688,7 +38688,7 @@
      "speaker": "",
      "text": "It was a short one.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -38700,7 +38700,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For a moment they're only a father and a son. Then Balam looks past him, at the tiger standing by the last pillar.",
+     "text": "For a moment they're only a father and a son. Then Huemac looks past him, at the tiger standing by the last pillar.",
      "choices": []
     },
     {
@@ -38717,7 +38717,7 @@
      "speaker": "",
      "text": "I know who he is.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -38731,7 +38731,7 @@
      "speaker": "",
      "text": "You fought my son. Twice.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -38747,7 +38747,7 @@
      "speaker": "",
      "text": "Then you know what he is.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -38767,7 +38767,7 @@
      "speaker": "",
      "text": "And your lord. What will he do now?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -38780,7 +38780,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody in the chamber likes that answer. Balam nods slowly.",
+     "text": "Nobody in the chamber likes that answer. Huemac nods slowly.",
      "choices": []
     },
     {
@@ -38788,7 +38788,7 @@
      "speaker": "",
      "text": "Tlachi. Find him a room near yours.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -38801,7 +38801,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Something that might almost be a smile crosses Balam's face, and is gone.",
+     "text": "Something that might almost be a smile crosses Huemac's face, and is gone.",
      "choices": []
     },
     {
@@ -38900,7 +38900,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next morning. There's one shard left to find, and nobody knows where Aldent is. But Balam gave them one day, so for one day, nobody is waiting for them anywhere.",
+     "text": "The next morning. There's one shard left to find, and nobody knows where Aldent is. But Huemac gave them one day, so for one day, nobody is waiting for them anywhere.",
      "choices": []
     },
     {
@@ -40115,7 +40115,7 @@
      "speaker": "",
      "text": "Ehecatepec has never opened its gates to anyone. Not even to us.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -40185,7 +40185,7 @@
      "speaker": "",
      "text": "Who will be with him, if you're right?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -40200,12 +40200,12 @@
      "speaker": "",
      "text": "Then you'll take Bram. He's the only man I know who was hit by that boar, and asked him to do it again. Somebody wake him. Stand well back.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at Kusi.",
+     "text": "Huemac looks at Kusi.",
      "choices": []
     },
     {
@@ -40213,7 +40213,7 @@
      "speaker": "",
      "text": "You've only just arrived, runner. This isn't your road.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -40242,7 +40242,7 @@
      "speaker": "",
      "text": "...Then run in front.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -40254,7 +40254,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at his son for a long time. One day. He'd given him one day.",
+     "text": "Huemac looks at his son for a long time. One day. He'd given him one day.",
      "choices": []
     },
     {
@@ -40262,7 +40262,7 @@
      "speaker": "",
      "text": "...Go. All of you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     },
     {
@@ -40294,7 +40294,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam turns to Kanek, who has come in last, and is standing by a pillar with his ears down.",
+     "text": "Huemac turns to Kanek, who has come in last, and is standing by a pillar with his ears down.",
      "choices": []
     },
     {
@@ -40302,7 +40302,7 @@
      "speaker": "",
      "text": "And this one?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -40325,7 +40325,7 @@
      "speaker": "",
      "text": "He stays in the palace, under guard. When you come home, we'll talk about charts.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -40340,7 +40340,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the top of the steps, Balam takes his son by the shoulder.",
+     "text": "At the top of the steps, Huemac takes his son by the shoulder.",
      "choices": []
     },
     {
@@ -40348,7 +40348,7 @@
      "speaker": "",
      "text": "You're always late. Be late again, if you have to. But come home.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "sad"
     }
    ]
@@ -43562,7 +43562,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The city wakes all at once. By the time the crew reaches the palace, the steps are packed with people, and Balam stands at the top of them.",
+     "text": "The city wakes all at once. By the time the crew reaches the palace, the steps are packed with people, and Huemac stands at the top of them.",
      "choices": []
     },
     {
@@ -43583,13 +43583,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam holds up a hand. He looks at his son for a long moment: the torn sash, the bare hip where the satchel used to hang, the crew behind him, every one of them standing.",
+     "text": "Huemac holds up a hand. He looks at his son for a long moment: the torn sash, the bare hip where the satchel used to hang, the crew behind him, every one of them standing.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca braces for the storm, as he did the morning he laid the arrowhead at his father's feet. It doesn't come. Balam turns to the crowd.",
+     "text": "Tezca braces for the storm, as he did the morning he laid the arrowhead at his father's feet. It doesn't come. Huemac turns to the crowd.",
      "choices": []
     },
     {
@@ -43597,7 +43597,7 @@
      "speaker": "",
      "text": "My son brought them back alive. That's enough.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -43605,7 +43605,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The crowd goes quiet. Balam puts a hand on Tezca's shoulder. To the city it looks like a chief's hand, steady and sure. Only Tezca can feel it shaking. Balam says, low, only for him:",
+     "text": "The crowd goes quiet. Huemac puts a hand on Tezca's shoulder. To the city it looks like a chief's hand, steady and sure. Only Tezca can feel it shaking. Huemac says, low, only for him:",
      "choices": []
     },
     {
@@ -43613,7 +43613,7 @@
      "speaker": "",
      "text": "Now help me keep the rest of them alive.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Choice",
@@ -43635,7 +43635,7 @@
      "speaker": "",
      "text": "Stand up straight. They're watching you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -43647,7 +43647,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Everyone on the steps is watching the prince. Behind Balam, only Yaotl is watching the sails.",
+     "text": "Everyone on the steps is watching the prince. Behind Huemac, only Yaotl is watching the sails.",
      "choices": []
     },
     {
@@ -43711,7 +43711,7 @@
      "speaker": "",
      "text": "Then we have until they finish. Call the council.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     }
    ]
@@ -43726,7 +43726,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber. The crew still has the mud of the causeway on its legs. There is no time for ceremony: Balam has drawn the lake on the floor in maize flour from Renzo's stall.",
+     "text": "The council chamber. The crew still has the mud of the causeway on its legs. There is no time for ceremony: Huemac has drawn the lake on the floor in maize flour from Renzo's stall.",
      "choices": []
     },
     {
@@ -43770,7 +43770,7 @@
      "speaker": "",
      "text": "Three causeways. The water. The aqueduct. So that's how he'll come. He will try all five.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -43795,7 +43795,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Yaotl's guards carry the soldier out. Balam turns back to the map.",
+     "text": "Yaotl's guards carry the soldier out. Huemac turns back to the map.",
      "choices": []
     },
     {
@@ -43883,7 +43883,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at his son. Then at Reyn, who gives a small nod.",
+     "text": "Huemac looks at his son. Then at Reyn, who gives a small nod.",
      "choices": []
     },
     {
@@ -43891,7 +43891,7 @@
      "speaker": "",
      "text": "Tonight.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -43962,7 +43962,7 @@
      "speaker": "",
      "text": "Do it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -44056,7 +44056,7 @@
      "speaker": "",
      "text": "Tonatitlan has stood on this lake for two hundred years. It will stand tomorrow.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
@@ -44091,7 +44091,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam and Tezca stand outside the poles, looking past him at the wall.",
+     "text": "Huemac and Tezca stand outside the poles, looking past him at the wall.",
      "choices": []
     },
     {
@@ -44106,7 +44106,7 @@
      "speaker": "",
      "text": "Why should I trust a chart of yours?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -44121,7 +44121,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam waves the guard aside and lifts the bar from the door himself.",
+     "text": "Huemac waves the guard aside and lifts the bar from the door himself.",
      "choices": []
     },
     {
@@ -44135,7 +44135,7 @@
      "speaker": "",
      "text": "There. We've talked about charts.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -44149,7 +44149,7 @@
      "speaker": "",
      "text": "My son says you told the truth when you didn't have to. That's worth a door.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -44584,7 +44584,7 @@
      "speaker": "",
      "text": "Then we fight our friends.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -44649,7 +44649,7 @@
      "speaker": "",
      "text": "Is it only for guards?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy",
      "enter": "fade",
      "at": "right"
@@ -44664,7 +44664,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam drinks it all. He gives the cup back with both hands, the way you'd give it to a lord.",
+     "text": "Huemac drinks it all. He gives the cup back with both hands, the way you'd give it to a lord.",
      "choices": []
     },
     {
@@ -44672,7 +44672,7 @@
      "speaker": "",
      "text": "You're the one with the list.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -44687,7 +44687,7 @@
      "speaker": "",
      "text": "Am I on it?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -44702,7 +44702,7 @@
      "speaker": "",
      "text": "No need, little one. I'm not going anywhere. I'll be right here.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -44723,7 +44723,7 @@
      "speaker": "",
      "text": "That was the right answer.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -44738,7 +44738,7 @@
      "speaker": "",
      "text": "And what would you tell him now?",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -44750,7 +44750,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks out at the far shore, where the white armour is shining at the end of its chain.",
+     "text": "Huemac looks out at the far shore, where the white armour is shining at the end of its chain.",
      "choices": []
     },
     {
@@ -44767,7 +44767,7 @@
        "reply": "...Thank you. That's the kindest thing anyone's done for me today."
       }
      ],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -44781,7 +44781,7 @@
      "speaker": "",
      "text": "Tlachi's right.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -45718,7 +45718,7 @@
      "speaker": "",
      "text": "Both at once. He's learned we can't be everywhere.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -45782,7 +45782,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi looks at Balam. Balam nods.",
+     "text": "Tlachi looks at Huemac. Huemac nods.",
      "choices": []
     },
     {
@@ -46588,7 +46588,7 @@
      "speaker": "",
      "text": "Put them down, Yaotl. They're thirsty. They're not the enemy.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -46604,7 +46604,7 @@
      "speaker": "",
      "text": "You! With the peppers! You've shouted at me every market day for thirty years. Shout for me now.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "yelling"
     },
     {
@@ -46628,7 +46628,7 @@
      "speaker": "",
      "text": "Thank you. ...The water's gone. I won't tell you it isn't. We have what's in the jars, and we have each other. So this is what we'll do.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -46636,7 +46636,7 @@
      "speaker": "",
      "text": "Ollin. You've counted every jar in this city. From now on, you say who drinks, and how much. If I ask for more than my share, tell me no.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -46653,7 +46653,7 @@
      "speaker": "",
      "text": "Loudly.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46661,7 +46661,7 @@
      "speaker": "",
      "text": "Mazātl. The fever mats drink first. Before the guards. Before me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -46669,7 +46669,7 @@
      "speaker": "",
      "text": "Renzo. You feed forty a day. Today it's four hundred. Take my cooks, and take my maize.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -46686,7 +46686,7 @@
      "speaker": "",
      "text": "They'll learn.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46694,7 +46694,7 @@
      "speaker": "",
      "text": "Tzayul. The north quarter can't hear me from here. Tell them what I said. All of it, even the part about telling me no.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -46710,7 +46710,7 @@
      "speaker": "",
      "text": "Start with the peppers.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46724,7 +46724,7 @@
      "speaker": "",
      "text": "You two. You fall in the canal every summer. Which canal?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -46742,7 +46742,7 @@
      "speaker": "",
      "text": "Then nobody knows this city's water better. There are old wells here with stones on top, from my grandfather's time. Find them for me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46768,7 +46768,7 @@
      "speaker": "",
      "text": "Reyn. You've never asked me for anything. What do you need?",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -46784,7 +46784,7 @@
      "speaker": "",
      "text": "Take the boat. You'll have twenty-nine.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46799,7 +46799,7 @@
      "speaker": "",
      "text": "I can count.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46818,7 +46818,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "By noon they've stripped Aldent's boat to the ribs. The planks come in along the causeway on people's shoulders. Balam is standing in the mud with everybody else, wet through, with a beam as long as a canoe at his feet.",
+     "text": "By noon they've stripped Aldent's boat to the ribs. The planks come in along the causeway on people's shoulders. Huemac is standing in the mud with everybody else, wet through, with a beam as long as a canoe at his feet.",
      "choices": []
     },
     {
@@ -46835,7 +46835,7 @@
      "speaker": "",
      "text": "Yes. So I'd better take the heavy end.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy",
      "enter": "fade",
      "at": "right"
@@ -46859,7 +46859,7 @@
      "speaker": "",
      "text": "Nobody's told me that since I was a boy.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46872,7 +46872,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam laughs so hard that he nearly drops it.",
+     "text": "Huemac laughs so hard that he nearly drops it.",
      "choices": []
     },
     {
@@ -46887,7 +46887,7 @@
      "speaker": "",
      "text": "I didn't. I only know who's good at what. The rest, they know better than I do.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -46904,7 +46904,7 @@
        "reply": "Good. Never tell them it isn't. Lift your end."
       }
      ],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Narrate",
@@ -46988,7 +46988,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They work until dark. The two brothers who mend roofs crawl out along the beams. The potter packs the cracks with clay. Balam has gone back down to the city, where he's needed. Mateo holds the last beam steady with his good hand, while Reyn ties the rope.",
+     "text": "They work until dark. The two brothers who mend roofs crawl out along the beams. The potter packs the cracks with clay. Huemac has gone back down to the city, where he's needed. Mateo holds the last beam steady with his good hand, while Reyn ties the rope.",
      "choices": []
     },
     {
@@ -47204,7 +47204,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next in line is Balam. He has waited since dawn, like everybody else. He drinks his cup, and looks into the bottom of it.",
+     "text": "The next in line is Huemac. He has waited since dawn, like everybody else. He drinks his cup, and looks into the bottom of it.",
      "choices": []
     },
     {
@@ -47212,7 +47212,7 @@
      "speaker": "",
      "text": "Is there any more?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "right"
     },
@@ -47234,7 +47234,7 @@
      "speaker": "",
      "text": "I can't hear you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -47247,7 +47247,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Somebody in the line laughs. It's a dry, cracked sort of laugh, and it's the first one in three days. Balam gives back the cup, and winks at him.",
+     "text": "Somebody in the line laughs. It's a dry, cracked sort of laugh, and it's the first one in three days. Huemac gives back the cup, and winks at him.",
      "choices": []
     },
     {
@@ -47383,7 +47383,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind the council chamber, Balam catches Itzel by the arm.",
+     "text": "Behind the council chamber, Huemac catches Itzel by the arm.",
      "choices": []
     },
     {
@@ -47391,7 +47391,7 @@
      "speaker": "",
      "text": "Itzel. Not in front of the people.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -47399,7 +47399,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The people are thirsty, Balam. They want a reason.",
+     "text": "The people are thirsty, Huemac. They want a reason.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -47409,7 +47409,7 @@
      "speaker": "",
      "text": "Then give them water. Not a reason.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "angry"
     }
    ]
@@ -47461,7 +47461,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the mat by the door is an old man called Necalli. He hadn't been asked to do anything for years, until the morning Balam called out his name in the plaza. He carried wood up that hill till dark. He's told everybody about it.",
+     "text": "On the mat by the door is an old man called Necalli. He hadn't been asked to do anything for years, until the morning Huemac called out his name in the plaza. He carried wood up that hill till dark. He's told everybody about it.",
      "choices": []
     },
     {
@@ -47917,7 +47917,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: dawn on the palace steps. Children drinking from the jars, two hands round each cup. The crowd that turned to look at Tezca yesterday is looking at him again. Someone starts to cheer, then everyone. On the steps above, Balam watches his son.",
+     "text": "Afterwards: dawn on the palace steps. Children drinking from the jars, two hands round each cup. The crowd that turned to look at Tezca yesterday is looking at him again. Someone starts to cheer, then everyone. On the steps above, Huemac watches his son.",
      "choices": []
     },
     {
@@ -47925,7 +47925,7 @@
      "speaker": "",
      "text": "That was your plan.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy",
      "enter": "fade",
      "at": "left"
@@ -47944,13 +47944,13 @@
      "speaker": "",
      "text": "Yes. You knew who was good at what.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Behind Balam, Itzel watches without a word. Beside her, Yaotl does not cheer.",
+     "text": "Behind Huemac, Itzel watches without a word. Beside her, Yaotl does not cheer.",
      "choices": []
     },
     {
@@ -48309,7 +48309,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Noon on the ninth day. Balam has given the order: before dark, the whole city goes up to the temple hill. But there are soldiers on the hill road already, in every other house, and somebody has to clear it first.",
+     "text": "Noon on the ninth day. Huemac has given the order: before dark, the whole city goes up to the temple hill. But there are soldiers on the hill road already, in every other house, and somebody has to clear it first.",
      "choices": []
     },
     {
@@ -48709,7 +48709,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam stands on the far side, at the foot of the bridge, on the city's side. He's been there since noon.",
+     "text": "Huemac stands on the far side, at the foot of the bridge, on the city's side. He's been there since noon.",
      "choices": []
     },
     {
@@ -48727,7 +48727,7 @@
      "speaker": "",
      "text": "How many are still over here?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
@@ -48746,7 +48746,7 @@
      "speaker": "",
      "text": "Then it stays up.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined"
     },
     {
@@ -48762,7 +48762,7 @@
      "speaker": "",
      "text": "They are the city, Yaotl. The rest is only stone.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined"
     },
     {
@@ -48776,7 +48776,7 @@
      "speaker": "",
      "text": "Leave the peppers!",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "yelling"
     },
     {
@@ -48794,7 +48794,7 @@
      "speaker": "",
      "text": "...No. Of course not. Mind the step.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -48816,7 +48816,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam gets down on one knee, so that their eyes are level.",
+     "text": "Huemac gets down on one knee, so that their eyes are level.",
      "choices": []
     },
     {
@@ -48824,7 +48824,7 @@
      "speaker": "",
      "text": "I don't know. But look who's over there. Your mother. Your street. The lady with the peppers. Wherever they are, that's it. That's home.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -48914,7 +48914,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Now, Balam! Cut it!",
+     "text": "Now, Huemac! Cut it!",
      "choices": [],
      "name": "Yaotl",
      "emotion": "yelling",
@@ -48926,7 +48926,7 @@
      "speaker": "",
      "text": "Get them over first. Tezca, with me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined",
      "enter": "fade",
      "at": "left"
@@ -48945,7 +48945,7 @@
        "reply": "No. I'm last. That's what the seat is for."
       }
      ],
-     "name": "Balam"
+     "name": "Huemac"
     }
    ]
   },
@@ -48959,7 +48959,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The street is clear, for a moment. Balam sends them over, one by one, and then his son. He walks backward across the bridge himself, with the jade sword in his hand, looking at his city the whole way.",
+     "text": "The street is clear, for a moment. Huemac sends them over, one by one, and then his son. He walks backward across the bridge himself, with the jade sword in his hand, looking at his city the whole way.",
      "choices": []
     },
     {
@@ -48973,7 +48973,7 @@
      "speaker": "",
      "text": "Give it to me. You shouldn't have to remember doing this.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
@@ -49000,7 +49000,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Across the canal, the roofs begin to catch, street after street. Balam stands and watches. He knows the name of every one. There's no sound but the fire.",
+     "text": "Across the canal, the roofs begin to catch, street after street. Huemac stands and watches. He knows the name of every one. There's no sound but the fire.",
      "choices": []
     },
     {
@@ -49044,7 +49044,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam shuts his eyes.",
+     "text": "Huemac shuts his eyes.",
      "choices": []
     },
     {
@@ -49052,7 +49052,7 @@
      "speaker": "",
      "text": "...There it is.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     }
    ]
@@ -49090,7 +49090,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam sits on the top step, with his jade sword on the stone behind him. Tezca sits down beside him.",
+     "text": "Huemac sits on the top step, with his jade sword on the stone behind him. Tezca sits down beside him.",
      "choices": []
     },
     {
@@ -49098,7 +49098,7 @@
      "speaker": "",
      "text": "When I was your age, my father brought me up here to see the Sunstone. Asleep, covered in dust. He said, a chief keeps it sleeping. That's all. Keeps it sleeping.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "enter": "fade",
      "at": "left"
     },
@@ -49116,7 +49116,7 @@
      "speaker": "",
      "text": "You woke it to find a friend. Not to start a war. Those aren't the same thing, whatever anyone tells you.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49133,7 +49133,7 @@
      "speaker": "",
      "text": "I used to say a ruler keeps his people safe. In the mountains, you told a king that a ruler keeps them together. Tlachi told me. You were right, and I was too proud to say it.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -49146,7 +49146,7 @@
      "speaker": "",
      "text": "I'm saying it now.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -49167,7 +49167,7 @@
      "speaker": "",
      "text": "No?",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -49179,7 +49179,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It takes Balam a moment to answer.",
+     "text": "It takes Huemac a moment to answer.",
      "choices": []
     },
     {
@@ -49187,7 +49187,7 @@
      "speaker": "",
      "text": "Then I'll put it off as long as I can.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49195,7 +49195,7 @@
      "speaker": "",
      "text": "But when you're very old, and I'm even older, and I finally let you have a turn. What's the first thing you'll do?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -49210,7 +49210,7 @@
      "speaker": "",
      "text": "Everybody?",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -49223,7 +49223,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam laughs, quietly, because of all the people sleeping.",
+     "text": "Huemac laughs, quietly, because of all the people sleeping.",
      "choices": []
     },
     {
@@ -49231,7 +49231,7 @@
      "speaker": "",
      "text": "That's better than any of mine.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -49245,7 +49245,7 @@
      "speaker": "",
      "text": "Tomorrow they come up these steps. All of them. Tlachi, you hold the steps with my son. Whatever happens, bring him back.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49270,7 +49270,7 @@
      "speaker": "",
      "text": "I'll be at the Sunstone. If he wants it, he comes through me.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49288,7 +49288,7 @@
      "speaker": "",
      "text": "Mateo. You fought my son twice and lost twice. Tomorrow, fight beside him, and win.",
      "choices": [],
-     "name": "Balam"
+     "name": "Huemac"
     },
     {
      "kind": "Say",
@@ -49319,7 +49319,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam stands, and pulls his son up with him, and holds him for a long moment.",
+     "text": "Huemac stands, and pulls his son up with him, and holds him for a long moment.",
      "choices": []
     },
     {
@@ -49546,7 +49546,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In front of the Sunstone stands Lord Aldent, pulling off his gloves. Between him and the stone stands Balam, alone, with the jade sword in his hand.",
+     "text": "In front of the Sunstone stands Lord Aldent, pulling off his gloves. Between him and the stone stands Huemac, alone, with the jade sword in his hand.",
      "choices": []
     },
     {
@@ -49563,7 +49563,7 @@
      "speaker": "",
      "text": "Tezca. Stay back.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
@@ -49615,7 +49615,7 @@
      "speaker": "",
      "text": "They knew you were hungry.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49629,7 +49629,7 @@
      "speaker": "",
      "text": "That's how we greet anybody who's come a long way. We'd have done it for a lost fisherman. They weren't kneeling to you. They were making you welcome.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49648,7 +49648,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks at his father. Balam doesn't look away from Aldent.",
+     "text": "Tezca looks at his father. Huemac doesn't look away from Aldent.",
      "choices": []
     },
     {
@@ -49656,7 +49656,7 @@
      "speaker": "",
      "text": "No. I sat on that seat for forty years, and I thought that whatever was put into my hands was mine. Then my son laid a fishing net on my floor, and asked me who pays.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49671,7 +49671,7 @@
      "speaker": "",
      "text": "That he was right. It was never mine. You only carry it for them.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "serious"
     },
     {
@@ -49686,7 +49686,7 @@
      "speaker": "",
      "text": "For my city.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined"
     },
     {
@@ -49701,7 +49701,7 @@
      "speaker": "",
      "text": "That's only stone. My city's in the courtyard, looking after its children.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined"
     },
     {
@@ -49729,7 +49729,7 @@
      "speaker": "",
      "text": "Then you walked right past it.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined"
     },
     {
@@ -49750,7 +49750,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent is bigger, and he has slept, and his sword is steel. He fights the way he talks: slowly, politely, one thing at a time. His boots click on the stone. Balam gives ground, and gives ground again. He isn't running away. He's looking at the sword.",
+     "text": "Aldent is bigger, and he has slept, and his sword is steel. He fights the way he talks: slowly, politely, one thing at a time. His boots click on the stone. Huemac gives ground, and gives ground again. He isn't running away. He's looking at the sword.",
      "choices": []
     },
     {
@@ -49767,7 +49767,7 @@
      "speaker": "",
      "text": "I've been tired for forty years.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "determined",
      "enter": "fade",
      "at": "right"
@@ -49775,7 +49775,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Garrick told the guards where a steel sword breaks. A hand above the grip. Balam was listening. He takes the next blow on the jade, and turns it, and hits the steel just there, with everything he has.",
+     "text": "Garrick told the guards where a steel sword breaks. A hand above the grip. Huemac was listening. He takes the next blow on the jade, and turns it, and hits the steel just there, with everything he has.",
      "choices": []
     },
     {
@@ -49789,7 +49789,7 @@
      "speaker": "",
      "text": "The shards, Tezca! Get them out of the stone!",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "yelling"
     },
     {
@@ -50115,7 +50115,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi sees Balam. He can't make his legs move.",
+     "text": "Tlachi sees Huemac. He can't make his legs move.",
      "choices": []
     },
     {
@@ -50463,7 +50463,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "...I'm Balam's son.",
+     "text": "...I'm Huemac's son.",
      "choices": [],
      "emotion": "teary"
     },
@@ -50614,7 +50614,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The middle of the night. Tlachi comes up the temple steps three at a time, black with smoke, with his arm hanging. He gets to the Sun Chamber, and stops. There's nobody there but Balam. Somebody has put a blanket over him, and tucked in the corner. There's one orange feather on his chest.",
+     "text": "The middle of the night. Tlachi comes up the temple steps three at a time, black with smoke, with his arm hanging. He gets to the Sun Chamber, and stops. There's nobody there but Huemac. Somebody has put a blanket over him, and tucked in the corner. There's one orange feather on his chest.",
      "choices": []
     },
     {
@@ -51031,7 +51031,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi stands on the last step, looking out at the empty lake, and shouts it anyway, the order Balam gave him.",
+     "text": "Tlachi stands on the last step, looking out at the empty lake, and shouts it anyway, the order Huemac gave him.",
      "choices": []
     },
     {
@@ -51933,19 +51933,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam is not young, and he hasn't slept, and he fights the way the city has fought for nine days. He drives Aldent back one step, then another, and for a moment he is winning. Behind him the Weaver has both hands on a shard, and it's beginning to move. The light flickers.",
+     "text": "Huemac is not young, and he hasn't slept, and he fights the way the city has fought for nine days. He drives Aldent back one step, then another, and for a moment he is winning. Behind him the Weaver has both hands on a shard, and it's beginning to move. The light flickers.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent looks past Balam, at the boy. Balam sees him look. He glances at his son, just once, to be sure he's far enough away.",
+     "text": "Aldent looks past Huemac, at the boy. Huemac sees him look. He glances at his son, just once, to be sure he's far enough away.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's enough. Aldent's broad sword goes past the jade one. Balam falls in front of the Sunstone, and the jade sword rings on the floor.",
+     "text": "It's enough. Aldent's broad sword goes past the jade one. Huemac falls in front of the Sunstone, and the jade sword rings on the floor.",
      "choices": []
     },
     {
@@ -51966,7 +51966,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent steps over Balam. The shard is halfway out. One big hand closes over the Weaver's hands, and pushes it back in, quite gently. He looks at the Weaver, the way he looked at the Weaver on the pyramid, and smiles.",
+     "text": "Aldent steps over Huemac. The shard is halfway out. One big hand closes over the Weaver's hands, and pushes it back in, quite gently. He looks at the Weaver, the way he looked at the Weaver on the pyramid, and smiles.",
      "choices": []
     },
     {
@@ -52072,7 +52072,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam's eyes are open. He's looking for him.",
+     "text": "Huemac's eyes are open. He's looking for him.",
      "choices": []
     },
     {
@@ -52087,7 +52087,7 @@
      "speaker": "",
      "text": "You're always late.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
@@ -52103,7 +52103,7 @@
      "speaker": "",
      "text": "You came home.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -52122,7 +52122,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam smiles. It takes him some time.",
+     "text": "Huemac smiles. It takes him some time.",
      "choices": []
     },
     {
@@ -52130,7 +52130,7 @@
      "speaker": "",
      "text": "...I know. Somebody tucked me in.",
      "choices": [],
-     "name": "Balam",
+     "name": "Huemac",
      "emotion": "happy"
     },
     {
@@ -57826,7 +57826,7 @@
  "lent": [
   {
    "id": "balam",
-   "name": "Balam",
+   "name": "Huemac",
    "title": "Great Chief",
    "rarity": 5,
    "element": "solar",
