@@ -78,17 +78,7 @@ stage("10-2", "The Race Begins", 78, 1.4, [[W, W], [W, DH]], "road",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Out over the causeway at midnight, at a run. Beasts on the shore road, driven out of the hills by the marching of something big.", "choices": []}),
       ]))
 
-stage("10-3", "The Highland Road", 79, 1.45, [[SD, C], [SD, SD, C]], "road",
-      ("The Highland Road", "sky", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Up out of the valley onto the high road east, between the two great snow mountains. The air is cold and thin. Kusi says it's nothing. Kusi is lying.", "choices": []}),
-      ]))
-
-stage("10-4", "Smoke on the Horizon", 79, 1.45, [[RW, NM], [RW, RW, NM]], "road",
-      ("Smoke on the Horizon", "dawn", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "On the third morning, from the top of the pass, they can see it: the great pyramid of Ehecatepec, a mountain made by hands in a green plain. Smoke is rising over the city at its foot.", "choices": []}),
-      ]))
-
-stage("10-5", "Too Late", 80, 1.0, [], "",
+stage("10-3", "Too Late", 80, 1.0, [], "",
       ("Too Late", "market_eve", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Ehecatepec. The gates stand open. No guards, no traders, no music. The streets toward the great plaza are empty, and the closer they come, the quieter the crew goes.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The great plaza is empty too, except for what was left behind: flower garlands trodden into the stones, sandals, an overturned drum, a feast table on its side. Over everything, the pyramid, and on its summit a thin thread of smoke.", "choices": []}),
@@ -104,7 +94,7 @@ stage("10-5", "Too Late", 80, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Movement. The storehouses, east side. Someone's hiding.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
       ]))
 
-stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
+stage("10-4", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
       ("The Survivors", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "In a storehouse behind the temple courts, among the sacks of maize, a few dozen people sit in the dark: temple servants, market sellers, children. An old grey fox with a broom across her knees gets up to face the crew.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "If you're his, take what you want and go. There's nothing left to burn.", "choices": [], "name": "Coyolli", "enter": "fade", "at": "left"}),
@@ -132,27 +122,17 @@ stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Say", "speaker": "bram", "text": "I will.", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
       ]))
 
-stage("10-7", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
+stage("10-5", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
       ("The Great Plaza", "market_eve", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Back across the great plaza, past the overturned tables. Aldent's soldiers hold it now, and they don't expect anyone to come back.", "choices": []}),
       ]))
 
-stage("10-8", "The Temple Courts", 81, 1.5, [[IS, IH], [IS, IS, IH]], "",
-      ("The Temple Courts", "sanctum", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Up through the temple courts, one walled garden after another, each emptier than the last. Painted serpents with feathers watch from every wall.", "choices": []}),
-      ]))
-
-stage("10-9", "The Pyramid's Foot", 82, 1.55, [[IH, IH], [IH, IH, HD]], "",
-      ("The Pyramid's Foot", "steps", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "At the foot of the pyramid, war-hounds in steel collars, chained to the first step like guard dogs at a door.", "choices": []}),
-      ]))
-
-stage("10-10", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
+stage("10-6", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
       ("The Pyramid Stair", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The long stair, hundreds of steps straight up the side of a mountain made by hands. Soldiers above, the wind getting stronger, and at the top, the temple of the wind, and smoke.", "choices": []}),
       ]))
 
-stage("10-11", "Boss: Durgan", 83, 1.6, [[DB]], "",
+stage("10-7", "Boss: Durgan", 83, 1.6, [[DB]], "",
       ("Boss: Durgan", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The summit. The temple of the wind is round, open to the sky, and the wind tears at everything. Lord Aldent stands at its door in black and red, watching the plain below. Neli is at his shoulder. At his belt, on a silver chain, hangs Ehecatepec's shard, and a thread of light runs from it to the great boar standing between them and the crew. Durgan's sword is in his hands. His eyes are empty.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "Boar.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -179,7 +159,7 @@ stage("10-11", "Boss: Durgan", 83, 1.6, [[DB]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Before anyone can move, a gloved hand closes over the Weaver's. Aldent takes the shard back as easily as taking a cup from a child, and hangs it on his belt again.", "choices": []}),
       ]))
 
-stage("10-12", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
+stage("10-8", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
       ("Boss: Aldent", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Mateo.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Mateo.", "choices": [], "name": "Aldent", "enter": "fade", "at": "left"}),
@@ -190,7 +170,7 @@ stage("10-12", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Together!", "reply": "All of us together. He's only one bull!"}, {"text": "Guard the Weaver!", "reply": "Tlachi, Mateo, keep him off the Weaver!"}]}),
       ]))
 
-stage("10-13", "Beaten", 84, 1.0, [], "",
+stage("10-9", "Beaten", 84, 1.0, [], "",
       ("Beaten", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards: Aldent goes down on one knee. For a moment the summit is silent. Then he gets up.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Iron boots on the stair, a great many of them. Soldiers pour onto the summit from every side, and war-hounds with them. In a few breaths the crew is surrounded by a ring of spears.", "choices": []}),
@@ -218,17 +198,17 @@ stage("10-13", "Beaten", 84, 1.0, [], "",
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "We go home. Now.", "reply": "We go home. Tonight. We get there before he does."}, {"text": "Rest an hour first.", "reply": "An hour. Then we run, and we get there before he does."}]}),
       ]))
 
-stage("10-14", "The Long Road Home", 85, 1.55, [[W, NM], [W, W, NM]], "road",
+stage("10-10", "The Long Road Home", 85, 1.55, [[W, NM], [W, W, NM]], "road",
       ("The Long Road Home", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "West, back over the high road, as fast as wounded legs will go. Beasts on the road, and nobody in the mood for them.", "choices": []}),
       ]))
 
-stage("10-15", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
+stage("10-11", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
       ("Aldent's Army", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Below the pass, the road is full: Aldent's army, marching west toward the lake. Iron, banners, war-hounds, and long carts loaded with cut timber. The crew has to fight its way past the scouts to get ahead of it.", "choices": []}),
       ]))
 
-stage("10-16", "The Lake in Sight", 86, 1.0, [], "road",
+stage("10-12", "The Lake in Sight", 86, 1.0, [], "road",
       ("The Lake in Sight", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its torches coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "It looks so peaceful from here.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),

@@ -22,7 +22,7 @@ RULES = {
     "3-12": {"joins": ["ollin"], "joinLines": ["I always waited at the water stairs and counted you all home. Now I can count from the boat."]},
     "4-13": {"joins": ["xico"], "joinLines": ["I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."], "requiredHero": "tezca_prince"},
     "6-10": {"soloHero": "bram"},
-    "10-11": {"requiredHero": "bram"},
+    "10-7": {"requiredHero": "bram"},
     "11-26": {"requiredHero": "kael"},
 }
 
@@ -63,7 +63,7 @@ _set(9, 1, 3, "hector", "kusi", "jasper")
 _set(9, 5, 7, "hector", "kusi", "kael")           # Mateo changes sides at 9-4
 _set(9, 8, 8, "kael", "hector", "reyn")
 _set(9, 10, 10, "ari", "kusi", "kael")
-_set(10, 2, 15, "bram", "kael", "hector")
+_set(10, 2, 11, "bram", "kael", "hector")
 _set(11, 2, 2, "hector", "reyn", "bram")
 _set(11, 5, 5, "reyn", "xico", "kael")
 _set(11, 6, 6, "ari", "xico", "kael")

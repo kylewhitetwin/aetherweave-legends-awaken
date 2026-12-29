@@ -5924,88 +5924,24 @@
   },
   {
    "id": "10-3",
-   "name": "The Highland Road",
-   "chapter": 9,
-   "level": 44,
-   "boss": false,
-   "intro": "stage_10-3",
-   "outro": "",
-   "place": "road",
-   "power": 0.58,
-   "attack": 1.046,
-   "waves": [
-    {
-     "enemies": [
-      "cragroller",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "stormdrake",
-      "cragroller",
-      "cinderbat"
-     ]
-    }
-   ],
-   "loans": [
-    "bram",
-    "kael",
-    "hector"
-   ]
-  },
-  {
-   "id": "10-4",
-   "name": "Smoke on the Horizon",
-   "chapter": 9,
-   "level": 44,
-   "boss": false,
-   "intro": "stage_10-4",
-   "outro": "",
-   "place": "road",
-   "power": 0.41,
-   "attack": 0.613,
-   "waves": [
-    {
-     "enemies": [
-      "rootwyrm",
-      "nightmaw"
-     ]
-    },
-    {
-     "enemies": [
-      "rootwyrm",
-      "rootwyrm",
-      "nightmaw"
-     ]
-    }
-   ],
-   "loans": [
-    "bram",
-    "kael",
-    "hector"
-   ]
-  },
-  {
-   "id": "10-5",
    "name": "Too Late",
    "chapter": 9,
    "level": 44,
    "boss": false,
-   "intro": "stage_10-5",
+   "intro": "stage_10-3",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "10-6",
+   "id": "10-4",
    "name": "The Survivors",
    "chapter": 9,
    "level": 44,
    "boss": false,
-   "intro": "stage_10-6",
-   "outro": "stage_10-6_after",
+   "intro": "stage_10-4",
+   "outro": "stage_10-4_after",
    "place": "",
    "power": 0.32,
    "attack": 0.765,
@@ -6031,12 +5967,12 @@
    ]
   },
   {
-   "id": "10-7",
+   "id": "10-5",
    "name": "The Great Plaza",
    "chapter": 9,
    "level": 45,
    "boss": false,
-   "intro": "stage_10-7",
+   "intro": "stage_10-5",
    "outro": "",
    "place": "",
    "power": 0.28,
@@ -6064,76 +6000,12 @@
    ]
   },
   {
-   "id": "10-8",
-   "name": "The Temple Courts",
-   "chapter": 9,
-   "level": 45,
-   "boss": false,
-   "intro": "stage_10-8",
-   "outro": "",
-   "place": "",
-   "power": 0.3,
-   "attack": 0.902,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_soldier",
-      "ironshod_surgeon"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_shieldman",
-      "ironshod_surgeon",
-      "ironshod_hound"
-     ]
-    }
-   ],
-   "loans": [
-    "bram",
-    "kael",
-    "hector"
-   ]
-  },
-  {
-   "id": "10-9",
-   "name": "The Pyramid's Foot",
-   "chapter": 9,
-   "level": 45,
-   "boss": false,
-   "intro": "stage_10-9",
-   "outro": "",
-   "place": "",
-   "power": 0.38,
-   "attack": 0.67,
-   "waves": [
-    {
-     "enemies": [
-      "ironshod_hound",
-      "ironshod_hound"
-     ]
-    },
-    {
-     "enemies": [
-      "ironshod_hound",
-      "ironshod_hound",
-      "warhound_tracker"
-     ]
-    }
-   ],
-   "loans": [
-    "bram",
-    "kael",
-    "hector"
-   ]
-  },
-  {
-   "id": "10-10",
+   "id": "10-6",
    "name": "The Pyramid Stair",
    "chapter": 9,
    "level": 45,
    "boss": false,
-   "intro": "stage_10-10",
+   "intro": "stage_10-6",
    "outro": "",
    "place": "",
    "power": 0.36,
@@ -6160,13 +6032,13 @@
    ]
   },
   {
-   "id": "10-11",
+   "id": "10-7",
    "name": "Boss: Durgan",
    "chapter": 9,
    "level": 46,
    "boss": true,
-   "intro": "stage_10-11",
-   "outro": "stage_10-11_after",
+   "intro": "stage_10-7",
+   "outro": "stage_10-7_after",
    "place": "",
    "power": 0.68,
    "attack": 0.774,
@@ -6180,12 +6052,12 @@
    "requiredHero": "bram"
   },
   {
-   "id": "10-12",
+   "id": "10-8",
    "name": "Boss: Aldent",
    "chapter": 9,
    "level": 46,
    "boss": true,
-   "intro": "stage_10-12",
+   "intro": "stage_10-8",
    "outro": "",
    "place": "",
    "power": 0.38,
@@ -6210,24 +6082,24 @@
    ]
   },
   {
-   "id": "10-13",
+   "id": "10-9",
    "name": "Beaten",
    "chapter": 9,
    "level": 46,
    "boss": false,
-   "intro": "stage_10-13",
+   "intro": "stage_10-9",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "10-14",
+   "id": "10-10",
    "name": "The Long Road Home",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-14",
+   "intro": "stage_10-10",
    "outro": "",
    "place": "road",
    "power": 0.43,
@@ -6254,12 +6126,12 @@
    ]
   },
   {
-   "id": "10-15",
+   "id": "10-11",
    "name": "Aldent's Army",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-15",
+   "intro": "stage_10-11",
    "outro": "",
    "place": "road",
    "power": 0.34,
@@ -6286,12 +6158,12 @@
    ]
   },
   {
-   "id": "10-16",
+   "id": "10-12",
    "name": "The Lake in Sight",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-16",
+   "intro": "stage_10-12",
    "outro": "",
    "power": 1.0,
    "place": "road",
@@ -38859,36 +38731,6 @@
    "id": "stage_10-3",
    "owner": "",
    "episode": -1,
-   "title": "The Highland Road",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Up out of the valley onto the high road east, between the two great snow mountains. The air is cold and thin. Kusi says it's nothing. Kusi is lying.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_10-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Smoke on the Horizon",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "On the third morning, from the top of the pass, they can see it: the great pyramid of Ehecatepec, a mountain made by hands in a green plain. Smoke is rising over the city at its foot.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_10-5",
-   "owner": "",
-   "episode": -1,
    "title": "Too Late",
    "background": "market_eve",
    "lines": [
@@ -38977,7 +38819,7 @@
    ]
   },
   {
-   "id": "stage_10-6",
+   "id": "stage_10-4",
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
@@ -39132,7 +38974,7 @@
    ]
   },
   {
-   "id": "stage_10-6_after",
+   "id": "stage_10-4_after",
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
@@ -39165,7 +39007,7 @@
    ]
   },
   {
-   "id": "stage_10-7",
+   "id": "stage_10-5",
    "owner": "",
    "episode": -1,
    "title": "The Great Plaza",
@@ -39180,37 +39022,7 @@
    ]
   },
   {
-   "id": "stage_10-8",
-   "owner": "",
-   "episode": -1,
-   "title": "The Temple Courts",
-   "background": "sanctum",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Up through the temple courts, one walled garden after another, each emptier than the last. Painted serpents with feathers watch from every wall.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_10-9",
-   "owner": "",
-   "episode": -1,
-   "title": "The Pyramid's Foot",
-   "background": "steps",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At the foot of the pyramid, war-hounds in steel collars, chained to the first step like guard dogs at a door.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_10-10",
+   "id": "stage_10-6",
    "owner": "",
    "episode": -1,
    "title": "The Pyramid Stair",
@@ -39225,7 +39037,7 @@
    ]
   },
   {
-   "id": "stage_10-11",
+   "id": "stage_10-7",
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan",
@@ -39317,7 +39129,7 @@
    ]
   },
   {
-   "id": "stage_10-11_after",
+   "id": "stage_10-7_after",
    "owner": "",
    "episode": -1,
    "title": "Durgan",
@@ -39402,7 +39214,7 @@
    ]
   },
   {
-   "id": "stage_10-12",
+   "id": "stage_10-8",
    "owner": "",
    "episode": -1,
    "title": "Boss: Aldent",
@@ -39472,7 +39284,7 @@
    ]
   },
   {
-   "id": "stage_10-13",
+   "id": "stage_10-9",
    "owner": "",
    "episode": -1,
    "title": "Beaten",
@@ -39658,7 +39470,7 @@
    ]
   },
   {
-   "id": "stage_10-14",
+   "id": "stage_10-10",
    "owner": "",
    "episode": -1,
    "title": "The Long Road Home",
@@ -39673,7 +39485,7 @@
    ]
   },
   {
-   "id": "stage_10-15",
+   "id": "stage_10-11",
    "owner": "",
    "episode": -1,
    "title": "Aldent's Army",
@@ -39688,7 +39500,7 @@
    ]
   },
   {
-   "id": "stage_10-16",
+   "id": "stage_10-12",
    "owner": "",
    "episode": -1,
    "title": "The Lake in Sight",

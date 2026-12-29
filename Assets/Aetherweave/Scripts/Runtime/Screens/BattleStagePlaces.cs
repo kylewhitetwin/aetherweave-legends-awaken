@@ -19,8 +19,8 @@ namespace Aetherweave
         {
             "Courtyard Day Clear 1-7 1-8 6-10",
             "Courtyard Night Clear 3-5 5-9",
-            "Courtyard Dusk Smoke 10-7",
-            "Courtyard Day Smoke 10-8 10-9 10-10 10-11 10-12",
+            "Courtyard Dusk Smoke 10-5",
+            "Courtyard Day Smoke 10-6 10-7 10-8",
             "Courtyard Dusk War 11-23",
             "Courtyard Dawn War 11-25",
             "Courtyard Day War 11-26",
@@ -49,15 +49,13 @@ namespace Aetherweave
             // the mountains: a stone road over a drop, terraced slopes across it...
             "Mountains Dawn Clear 11-17",
             "Mountains Day Clear 8-5 8-7",
-            "Mountains Dusk Clear 2-10 10-15",
+            "Mountains Dusk Clear 2-10 10-11",
             "Mountains Night Clear 8-4",
             // ...a rope bridge over a gorge, fought on the bridge itself...
             "RopeBridge Dawn Clear 4-14 8-10 8-11",
             "RopeBridge Day Clear 8-6",
             // ...and the snow-dusted high pass (the towers' summit too)
-            "HighPass Day Clear 10-3",
-            "HighPass Dawn Smoke 10-4",
-            "HighPass Dusk Clear 10-14",
+            "HighPass Dusk Clear 10-10",
 
             // indoors and underground: a stone hall or passage...
             "Halls Night Clear 3-4 4-5 7-6",
@@ -78,7 +76,7 @@ namespace Aetherweave
             "City Day Clear+Upset 1-1",
             "City Day Clear 1-9",
             "City Dusk Clear 1-10",
-            "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
+            "City Night Smoke+Held+Upset 10-4",           // plundered: nothing left to burn
             "City Dusk War+Held+Upset 11-20 11-21 11-22",
             // ...and the garden plots on the water at the city's edge
             "Gardens Day Clear 1-2 1-4 1-5 1-6",
