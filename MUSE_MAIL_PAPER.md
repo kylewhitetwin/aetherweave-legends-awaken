@@ -44,13 +44,14 @@ Each is one simple sign, painted the way the old Mexican painted books were: **a
 
 | File | Size | What he's doing |
 |---|---|---|
-| `mapach_courier.png` | 1536 x 1536 | The large picture, shown **from the knees up**. He holds out a folded bark-paper letter tied with red cord, and his satchel is full of more. Sly half-smile: he has read it. |
-| `jasper_chibi/mail_carry.png` | 1024 x 1024 | The small battle figure, full body, mid-run, with a folded letter held up in one hand and the full satchel at his side. |
+| `mapach_courier.png` | 1536 x 1536 | The large picture, shown **from the knees up**. One hand holds out a folded bark-paper letter tied with red cord, and more folded letters stick out of his small shoulder bag. Sly half-smile: he has read it. |
+| `jasper_chibi/mail_carry.png` | 1024 x 1024 | The small battle figure, full body, mid-run, with a folded letter held up in one hand and the full bag at his side. |
 
-- **Start from his pictures** in `reference/`. Keep his face, fur, mask, orange hooded cape, satchel, gold earring, proportions and drawing style exactly.
+- **Start from his pictures** in `reference/`. This is his **new design**: woven headband, plait with a purple ribbon, gold earring, maguey vest with purple trim, white hip wrap, sandals and a small bag. Keep all of it, and his proportions and drawing style, exactly.
+- **His big stone slab is his weapon, not a letter.** Leave it out of both pictures, and put paper letters in his bag instead of small stones.
 - The large picture faces **left**, toward the letter. The bottom edge of the picture may cut him off at the knees; nothing else is cut off.
 - The small figure faces **right**, like its reference, at the same size and with his feet at the same height.
-- No knives in his hands. The ones on his belt can stay.
+- No knives, and no orange cape. That was his old look.
 
 ## New World things only
 
