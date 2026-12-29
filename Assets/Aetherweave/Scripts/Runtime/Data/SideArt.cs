@@ -37,7 +37,7 @@ namespace Aetherweave
             { "brannoc", new Vector2(0.622f, 0.998f) }, { "breno", new Vector2(0.624f, 0.982f) }, { "caelum", new Vector2(0.577f, 0.943f) }, { "corin", new Vector2(0.544f, 0.996f) },
             { "cuica", new Vector2(0.545f, 0.993f) }, { "durgan", new Vector2(0.541f, 0.998f) }, { "elden", new Vector2(0.670f, 0.919f) }, { "finn", new Vector2(0.566f, 1.000f) },
             { "garrick", new Vector2(0.561f, 0.998f) }, { "griff", new Vector2(0.552f, 0.996f) }, { "hector", new Vector2(0.549f, 0.996f) }, { "hildergrant", new Vector2(0.681f, 0.966f) },
-            { "ishan", new Vector2(0.585f, 0.996f) }, { "jasper", new Vector2(0.574f, 0.996f) }, { "kael", new Vector2(0.638f, 0.976f) }, { "kemmet", new Vector2(0.645f, 0.993f) },
+            { "ishan", new Vector2(0.585f, 0.996f) }, { "jasper", new Vector2(0.635f, 0.998f) }, { "kael", new Vector2(0.638f, 0.976f) }, { "kemmet", new Vector2(0.645f, 0.993f) },
             { "kesh", new Vector2(0.620f, 0.988f) }, { "kusi", new Vector2(0.687f, 0.990f) }, { "lanu", new Vector2(0.589f, 0.962f) }, { "lin", new Vector2(0.619f, 0.997f) },
             { "lucien", new Vector2(0.589f, 0.997f) }, { "lumen", new Vector2(0.529f, 0.995f) }, { "marrek", new Vector2(0.600f, 0.997f) }, { "nilo", new Vector2(0.575f, 1.000f) },
             { "noct", new Vector2(0.453f, 0.906f) }, { "ollin", new Vector2(0.510f, 1.000f) }, { "ozric", new Vector2(0.581f, 0.972f) }, { "pip", new Vector2(0.579f, 0.969f) },
