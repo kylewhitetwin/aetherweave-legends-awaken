@@ -25,13 +25,13 @@ RULES = {
     "4-13": {"joins": ["xico"], "joinLines": ["I gave my old lord everything, and he sent a knife. You held out a hand. I know which one I'd follow."], "requiredHero": "tezca_prince"},
     "6-10": {"soloHero": "bram"},
     "10-9": {"requiredHero": "bram"},
-    "11-7": {"joins": ["garrick", "griff"]},
-    "11-11": {"joins": ["ari"]},                 # with his oar (Act1Gift)
-    "11-12": {"joins": ["ishan"]},
+    "11-7": {"joins": ["garrick", "griff"], "joinLines": ["I made swords for a man who never left his castle. This time I'll see who I'm making them for.", "I broke my own chain with a rock. Let's see what I can do with a hammer."]},
+    "11-11": {"joins": ["ari"], "joinLines": ["There's always room in my boat. Now let's see if there's room in yours!"]},                 # with his oar (Act1Gift)
+    "11-12": {"joins": ["ishan"], "joinLines": ["I've put you on my map. That means I can always find you. Mostly."]},
     "11-20": {"requiredHero": "tavi"},           # he carries the news down the street
     "11-24": {"requiredHero": "balam"},          # he holds the last bridge with the crew
     "11-26": {"requiredHero": "kael"},
-    "11-29": {"joins": ["bartholomew"]},
+    "11-29": {"joins": ["bartholomew"], "joinLines": ["You gave me back my name, small one. Let me stand in front of you for a while."]},
 }
 
 # hector = Tlachi, kael = Mateo, marrek = Kanek. Only heroes who are on the crew and in that scene, never one who is the enemy there.

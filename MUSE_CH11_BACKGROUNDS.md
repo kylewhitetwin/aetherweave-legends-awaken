@@ -1,8 +1,8 @@
 # For Muse: Chapter 11 pictures, the siege
 
-Follow the Sunweaver style sheet. Chapter 11 is all in **Tonatitlan**, the island city on the lake, during nine days of siege. These places use stand-ins in the game now. Not sent yet.
+Follow the Sunweaver style sheet. Chapter 11 is all in **Tonatitlan**, the island city on the lake, during nine days of siege. These places use stand-ins in the game now. `reference/` shows the style, the stand-ins, and Balam and Tezca.
 
-**For every background:** PNG, 2560x1440. No characters, no animals, no readable text. Keep the lower middle of the picture open, because heroes stand there. The natives have no wheels, no glass, no metal lanterns and no doors on hinges: torches, fire bowls, and cloth across the doorways.
+**For every background:** PNG, 2560x1440. No characters, no animals, no readable text. Keep the lower middle of the picture open, because heroes stand there. The natives have no wheels, no glass, no lanterns and no doors on hinges: torches, fire bowls, and cloth across the doorways.
 
 1. `bg_city_wall_night.png`: the top of the city wall at night, small fires along it, the dark lake below, and tiny enemy campfires on the far shore (11-5, 11-7, 11-8, 11-9). Now: `night`, `dusk`.
 2. `bg_house_of_wood.png`: a cage of timber poles under the palace, against a stone wall covered with a charcoal drawing of a lake. One small splinter torch (11-2). Now: `herald_passage`.

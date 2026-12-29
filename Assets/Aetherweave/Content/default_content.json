@@ -6329,6 +6329,10 @@
    "joins": [
     "garrick",
     "griff"
+   ],
+   "joinLines": [
+    "I made swords for a man who never left his castle. This time I'll see who I'm making them for.",
+    "I broke my own chain with a rock. Let's see what I can do with a hammer."
    ]
   },
   {
@@ -6414,6 +6418,9 @@
    "joins": [
     "ari"
    ],
+   "joinLines": [
+    "There's always room in my boat. Now let's see if there's room in yours!"
+   ],
    "loans": [
     "ari",
     "marrek",
@@ -6446,6 +6453,9 @@
    "attack": 0.873,
    "joins": [
     "ishan"
+   ],
+   "joinLines": [
+    "I've put you on my map. That means I can always find you. Mostly."
    ],
    "loans": [
     "ari",
@@ -6852,6 +6862,9 @@
    "waves": [],
    "joins": [
     "bartholomew"
+   ],
+   "joinLines": [
+    "You gave me back my name, small one. Let me stand in front of you for a while."
    ]
   },
   {
