@@ -38,40 +38,9 @@ namespace Aetherweave
 
         // ---------- the kitchen ----------
 
-        public static void Kitchen()
-        {
-            var m = GameRoot.I.Modal(1640);
-            GameRoot.ModalTitle(m, "Palace Kitchen");
-            GameRoot.ModalText(m, "Cook what the Chinampa Fields grow. " + (Farm.CookBatch > 1 ? "Up to " + Farm.CookBatch + " at a time." : "One at a time (bigger batches at account level 10)."), 24, UI.Mute);
-            // two dishes across, so every one shows without scrolling and each Cook button is thumb-sized (Kyle, 27 Dec)
-            const float cw = 772f, ch = 136f;
-            var grid = Widgets.GridCols(m, new Vector2(cw, ch), Farm.Dishes.Length, 2, 12);
-            foreach (var d in Farm.Dishes)
-            {
-                var dd = d;
-                var card = UI.Panel(grid, new Color(0.07f, 0.058f, 0.049f, 0.94f));
-                int can = Farm.CanCook(d);
-                var kp = Pic(card.rectTransform, Farm.DishArt(d), 104);
-                if (kp != null) { UI.Place(kp.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(104, 104)); HeroInfoPopups.TapArea(kp, () => ShowDish(dd)); }
-                var t = UI.Text(card.transform, "<b>" + d.name + "</b>  ×" + Farm.Count(Farm.DishId(d.id)) + "\n<size=22>" + Ingredients(d) + "\n" + Effect(d) + "</size>", 27, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, 130, 6, 226, 6);
-                t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 28; t.verticalOverflow = VerticalWrapMode.Truncate;
-                HeroInfoPopups.TapArea(t, () => ShowDish(dd));
-                int n = Mathf.Min(can, Farm.CookBatch);
-                var b = UI.Button(card.transform, n > 1 ? "Cook ×" + n : "Cook", () =>
-                {
-                    int made = Farm.Cook(dd, Farm.CookBatch);
-                    if (made <= 0) return;
-                    AudioManager.I.Sfx("buff");
-                    GameRoot.I.Toast("Cooked " + made + " " + dd.name + ".");
-                    GameRoot.I.CloseModal(); Kitchen();
-                }, can > 0 ? BtnStyle.Gold : BtnStyle.Dark, 28);
-                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(200, 104));
-                b.interactable = can > 0;
-            }
-            GameRoot.ModalText(m, Pantry(), 22, UI.Mute);
-            Close(m);
-        }
+        /// <summary>The palace kitchen and its stores, one full page (KitchenRoom).</summary>
+        public static void Kitchen() { KitchenRoom.Open(false); }
+        public static void Stores() { KitchenRoom.Open(true); }
 
         /// <summary>What's in the stores: crops you hold.</summary>
         public static string Pantry()

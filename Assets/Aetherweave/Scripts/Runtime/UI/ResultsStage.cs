@@ -212,7 +212,7 @@ namespace Aetherweave
         // ------------------------------------------------------------------ the parts
 
         /// <summary>A 1920x1080 frame that shrinks to fit the screen.</summary>
-        static RectTransform Frame(RectTransform screen, string name)
+        internal static RectTransform Frame(RectTransform screen, string name)
         {
             var l = UI.Node(name, screen);
             UI.Place(l, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(DesignW, DesignH));
@@ -221,10 +221,10 @@ namespace Aetherweave
         }
 
         /// <summary>Puts something at a spot of the frame, counted from its top-left corner.</summary>
-        static void At(RectTransform rt, float x, float y, float w, float h) { UI.Place(rt, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, -y), new Vector2(w, h)); }
+        internal static void At(RectTransform rt, float x, float y, float w, float h) { UI.Place(rt, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, -y), new Vector2(w, h)); }
 
         /// <summary>A text that shrinks to its box rather than run out of it.</summary>
-        static Text Line(Transform parent, string s, int size, Color c, float x, float y, float w, float h, bool title, TextAnchor a = TextAnchor.MiddleCenter, float shadow = 2)
+        internal static Text Line(Transform parent, string s, int size, Color c, float x, float y, float w, float h, bool title, TextAnchor a = TextAnchor.MiddleCenter, float shadow = 2)
         {
             var t = UI.Text(parent, s ?? "", size, c, a, title);
             At(t.rectTransform, x, y, w, h);
@@ -302,7 +302,7 @@ namespace Aetherweave
 
         /// <summary>A hero standing with his feet at a spot: his battle figure in this pose, or his standing picture when he has none.
         /// side: how big his square picture is drawn.</summary>
-        static void Figure(RectTransform layer, Hero p, string pose, float cx, float foot, float side, int order, bool cheer, Color tint)
+        internal static void Figure(RectTransform layer, Hero p, string pose, float cx, float foot, float side, int order, bool cheer, Color tint)
         {
             var sh = UI.Image(layer, new Color(0, 0, 0, 0.5f), UI.Soft, "Shadow"); sh.raycastTarget = false;
             At(sh.rectTransform, cx - side * 0.32f, foot - side * 0.07f, side * 0.64f, side * 0.14f);

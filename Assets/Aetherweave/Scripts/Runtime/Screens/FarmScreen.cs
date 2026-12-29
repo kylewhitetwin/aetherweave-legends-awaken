@@ -212,7 +212,7 @@ namespace Aetherweave
             UI.Size(harvestBtn, 350, 108);
             UI.Size(UI.Button(bar, "Auto-assign", () => { Farm.AutoAssign(); AudioManager.I.Sfx("click"); GameRoot.I.Toast("The best crew is at work."); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 30), 320, 108);
             UI.Size(UI.Button(bar, "Kitchen", FarmUI.Kitchen, BtnStyle.Dark, 30), 250, 108);   // cooking from the farm too (owner, 22 Dec)
-            UI.Size(UI.Button(bar, "Stores", ShowStores, BtnStyle.Dark, 30), 230, 108);
+            UI.Size(UI.Button(bar, "Stores", FarmUI.Stores, BtnStyle.Dark, 30), 230, 108);
             ShowHud();
         }
 
@@ -488,46 +488,6 @@ namespace Aetherweave
             GameRoot.ModalText(m, "Cook it in the Kitchen, or sell it at the Tianguis in the Market.", 20, UI.Mute);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Nice", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
-        }
-
-        void ShowStores()
-        {
-            var m = GameRoot.I.Modal(1500);
-            GameRoot.ModalTitle(m, "Stores");
-            // a big tile for every crop, seed and dish you hold, with how many (Kyle, 27 Dec: was small chips and three lists)
-            var tiles = new List<System.Action<Transform>>();
-            foreach (var c in Farm.Crops)
-            {
-                int n = Farm.Count(Farm.CropId(c.id)), sd = Farm.Count(Farm.SeedId(c.id));
-                if (n + sd <= 0) continue;
-                var cc = c;
-                tiles.Add(g => StoreTile(g, c.name, (n > 0 ? "×" + n : "none") + (sd > 0 ? "  ·  " + sd + (sd == 1 ? " seed" : " seeds") : ""), Farm.CropArt(cc), () => FarmUI.ShowCrop(cc)));
-            }
-            foreach (var d in Farm.Dishes)
-            {
-                int n = Farm.Count(Farm.DishId(d.id));
-                if (n <= 0) continue;
-                var dd = d;
-                tiles.Add(g => StoreTile(g, dd.name, "×" + n + "  ·  dish", Farm.DishArt(dd), () => FarmUI.ShowDish(dd)));
-            }
-            if (tiles.Count == 0) GameRoot.ModalText(m, "The stores are empty. Buy everyday seeds at the Tianguis in the Market; rare ones come from bosses and events.", 24, UI.Ink);
-            else
-            {
-                GameRoot.ModalText(m, "Tap one for details.", 22, UI.Mute);
-                int rows = (tiles.Count + 2) / 3;
-                var holder = UI.Node("Tiles", m); UI.Size(holder, -1, Mathf.Min(640f, rows * 122f));
-                var grid = Widgets.GridCols(UI.Scroll(holder, 0, 0), new Vector2(452, 110), tiles.Count, 3, 12);
-                foreach (var t in tiles) t(grid);
-            }
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Kitchen", () => { GameRoot.I.CloseModal(); FarmUI.Kitchen(); }, BtnStyle.Gold, 28), 220, 100);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 220, 100);
-        }
-
-        static void StoreTile(Transform grid, string name, string line, Sprite art, System.Action open)
-        {
-            var b = UI.Button(grid, name + "\n<size=22>" + line + "</size>", () => open(), BtnStyle.Dark, 27);
-            UI.IconLabel(b, art, 84);
         }
 
         void Intro()

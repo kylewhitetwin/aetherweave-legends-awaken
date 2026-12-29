@@ -717,7 +717,7 @@ namespace Aetherweave
         }
 
         /// <summary>A modal grid of owned heroes. The action runs on the picked hero, then the screen refreshes.</summary>
-        static void PickHero(string title, Action<CharacterData> act, Func<CharacterData, bool> filter = null)
+        internal static void PickHero(string title, Action<CharacterData> act, Func<CharacterData, bool> filter = null, bool refresh = true)
         {
             var m = GameRoot.I.Modal(1560);
             GameRoot.ModalTitle(m, title + "...");
@@ -730,7 +730,7 @@ namespace Aetherweave
             foreach (var c in owned)
             {
                 var ch = c;
-                Widgets.HeroCard(grid, c, () => { GameRoot.I.CloseModal(); act(ch); GameRoot.I.RefreshScreen(); });
+                Widgets.HeroCard(grid, c, () => { GameRoot.I.CloseModal(); act(ch); if (refresh) GameRoot.I.RefreshScreen(); });
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
