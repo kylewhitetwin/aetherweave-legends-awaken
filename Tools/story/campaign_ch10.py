@@ -245,7 +245,7 @@ stage("10-4", "The Race East", 78, 1.4, [[W, W], [W, DH]], "road",
           ("L", {"kind": "Say", "speaker": "hector", "text": "From what?", "choices": [], "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "From where we're going.", "choices": [], "emotion": "serious"}),
       ]),
-      ("The Pass", "high_road", [
+      ("The Pass", "snow_pass", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The third morning. The pass between the two snow mountains. The air is so cold and so thin that it hurts to breathe it. Bram stopped complaining yesterday. That's how tired they are.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Isn't it LOVELY? Proper air!", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody else is able to answer him.", "choices": []}),
@@ -259,7 +259,7 @@ stage("10-4", "The Race East", 78, 1.4, [[W, W], [W, DH]], "road",
       ]))
 
 stage("10-5", "Too Late", 80, 1.0, [], "",
-      ("Too Late", "market_eve", [
+      ("Too Late", "wind_plaza", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Evening. The gates of Ehecatepec are standing open, and nobody is guarding them.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It's the city of the wind. Every house has a little clay whistle on its roof, so that the wind can sing when it goes by. They're all still singing. It's the only sound there is.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In every doorway, the curtain is tied back. There's supper on the mats, days old. In one house, there's a board game on the floor, with the beans still on it. Somebody was winning. In another, there's a ball of maize dough with one small handprint in it.", "choices": []}),
@@ -309,7 +309,7 @@ stage("10-5", "Too Late", 80, 1.0, [], "",
       ]))
 
 stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
-      ("The Survivors", "depths", [
+      ("The Survivors", "storehouse", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night. Behind the temple there's a row of storehouses. Noct stops at the third one, and points at it with one ear.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Inside, it smells of maize and too many people. There are a few dozen of them, sitting in the dark among the sacks: temple servants, market sellers, children. An old grey fox stands up in front of them, holding a broom like a spear.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "If you're his, take what you want and go. There's nothing left to burn.", "choices": [], "name": "Coyolli", "enter": "fade", "at": "left"}),
@@ -348,7 +348,7 @@ stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Iron boots, in the courtyard.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Hold the doorway!", "reply": "Nobody gets through it!"}, {"text": "Don't let the children hear.", "reply": "Noct, keep playing. Whatever happens."}]}),
       ]),
-      ("The Survivors", "temple_court", [
+      ("The Survivors", "wind_plaza_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The courtyard is quiet. Inside, Noct is still playing. The children have slept through all of it.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Hildergrant has picked up a sword from the stones. There's a small mark near the handle. He turns it to the torchlight, and he can't look away from it.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "What is it?", "choices": [], "enter": "fade", "at": "left"}),
@@ -359,7 +359,7 @@ stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Say", "speaker": "hildergrant", "text": "I'd like to buy them back. All forty. I don't suppose anybody can tell me what they cost.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi bends down, and pulls something out of a soldier's pack. It's a very good boot. He holds it out.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "You lost on purpose, every night. Put this on. We're not finished.", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "depths", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "storehouse", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They sit down in a ring on the storehouse floor. There are forty-three people in here, and one gate.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "It's a trap. We take these people, and we run.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He will see you. From up there, he sees every road.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -376,7 +376,7 @@ stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
       ]))
 
 stage("10-7", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
-      ("The Great Plaza", "market_eve", [
+      ("The Great Plaza", "wind_plaza_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Just before dawn. They walk across the great plaza with torches in their hands, as slowly as they can bear to. Somewhere behind them, forty-three people are holding on to a cord.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They step between the rows of sandals. Nobody has to be told.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "At the far side, Aldent's soldiers are drawn up in front of the pyramid. One of them walks forward to meet the prince. He comes straight across the rows. A pair of small sandals goes skidding over the stones.", "choices": []}),
@@ -385,7 +385,7 @@ stage("10-7", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "The soldier laughs.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "noct", "text": "I'm not going to ask twice. I have such a lot to do.", "choices": [], "emotion": "angry"}),
       ]),
-      ("The Great Plaza", "market_eve", [
+      ("The Great Plaza", "wind_plaza_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Noct walks back across the plaza until he finds them. He puts them where they were, side by side. Tezca gets down on his knees, and straightens the ones next to them.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "How many have you still got to do?", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "noct", "text": "That depends on you, I think. I'd like it to stop at these.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -395,14 +395,14 @@ stage("10-7", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
       ]))
 
 stage("10-8", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
-      ("The Pyramid Stair", "sky", [
+      ("The Pyramid Stair", "pyramid_stair_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "There are two hundred and sixty steps, one for every day of the priests' sacred year. Painted serpents with feathers watch from both sides. The wind gets stronger with every terrace, until the torches go out.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "War-hounds are chained to the first step, like guard dogs at a door. Above them there are soldiers. But not very many.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "He's got four hundred men in this city. I count twenty.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "hildergrant", "text": "I know this game. That's what it looks like when somebody wants you to win the first hand.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we win it slowly.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerleft"}),
       ]),
-      ("The Pyramid Stair", "dawn", [
+      ("The Pyramid Stair", "pyramid_stair", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Two hundred steps up, Tlachi stops, and turns round, and grabs Tezca's arm.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The sun is coming up. Far below, on the white road to the west, there's a line of tiny figures. They're all holding on to something. In front goes a tall one, with a small one on his back.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They watch until the line goes in under the trees.", "choices": []}),
@@ -417,7 +417,7 @@ stage("10-8", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
       ]))
 
 stage("10-9", "Boss: Durgan", 83, 1.6, [[DB]], "",
-      ("Boss: Durgan", "sky", [
+      ("Boss: Durgan", "wind_temple", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The top of the pyramid. Kusi and the forty-three are safe on the road, so there's only one reason left to be here. He's standing in front of them.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Durgan the boar has fought Bram twice: once through a feast, and once into a fountain. Both times he laughed all the way down. He promised Bram a mead for it. He isn't laughing now. His great sword is in his hands, and his eyes are empty.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind him is the temple of the wind. It's round, so that the wind never has to turn a corner. Lord Aldent stands at its door in black and red, with his back to them, looking at the view. Neli is at his shoulder. On a silver chain at his belt hangs Ehecatepec's shard, and a thread of light runs from it, straight into Durgan's chest.", "choices": []}),
@@ -437,7 +437,7 @@ stage("10-9", "Boss: Durgan", 83, 1.6, [[DB]], "",
           ("L", {"kind": "Say", "speaker": "bram", "text": "Then I'll go and get it.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Choice", "speaker": "bram", "text": "", "choices": [{"text": "Bram, the belt!", "reply": "Keep the boar busy! And be gentle! He's a friend!"}, {"text": "Durgan, hold on!", "reply": "You heard the Weaver, boar! Hold on!"}]}),
       ]),
-      ("Durgan", "sky", [
+      ("Durgan", "wind_temple", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Durgan is stronger than all of them. But every time his sword comes down on Bram, it comes down a little more slowly. His arms are shaking. He's fighting too. He's fighting his own hands.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "Now... croc... NOW...", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Bram goes past him, straight at Aldent. He gets one fist round the silver chain, and rips it off the bull's belt. He throws the shard. It goes up into the wind, end over end, and the Weaver catches it, and presses it against the thread.", "choices": []}),
@@ -461,7 +461,7 @@ stage("10-9", "Boss: Durgan", 83, 1.6, [[DB]], "",
       ]))
 
 stage("10-10", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
-      ("Boss: Aldent", "sky", [
+      ("Boss: Aldent", "wind_temple", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "So this is him, close up. Lord Aldent, of the Sable Crown. He sold steel to one city after another, so that they'd fight each other. He took Neli from her home. He put chains on heroes, and he wants to put them on everybody else. For that he needs the whole Sunstone.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He needs all eight shards. He has one. Tezca has two in his bag. The other five are at home, in Tonatitlan.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He takes off his gloves, one finger at a time, and gives them to Neli to hold. He draws a broad steel sword. He looks at the crew politely, one after another, like a man choosing from a tray. He stops at the tiger who used to stand behind his chair.", "choices": []}),
@@ -478,7 +478,7 @@ stage("10-10", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
       ]))
 
 stage("10-11", "Beaten", 84, 1.0, [], "",
-      ("Beaten", "sky", [
+      ("Beaten", "wind_temple", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Lord Aldent goes down on one knee. His sword rings on the stones. Nobody breathes. They've done it. Tlachi has started to smile.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then they hear a sound. It's quiet, and it's quite friendly. The bull is laughing.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He gets up, and dusts off his knee. And there are iron boots on the stair. Not twenty of them. Hundreds. They pour up on to the summit from every side, until the crew is standing in a ring of spears.", "choices": []}),
@@ -518,7 +518,7 @@ stage("10-11", "Beaten", 84, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "", "text": "...What?", "choices": [], "name": "Neli", "emotion": "surprised"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Your brushes. You asked me if they were clean. They were. Ix Kanul has looked after them all this time.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Her eyes fill. She wipes them quickly, before anybody can see. Then a voice calls her name from below, and she goes.", "choices": []}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night_ridge", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "snow_pass_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night, on the pass between the two snow mountains. There are small fires among the rocks, and people round every one. Kusi is running from fire to fire with bandages.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Forty-three! I counted them at the bottom, and I counted them at the top! We did it! We got there bef...", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then he sees their faces, and Tezca's empty shoulder.", "choices": []}),
@@ -580,7 +580,7 @@ stage("10-12", "The Long Road Home", 85, 1.55, [[W, NM], [W, W, NM]], "road",
       ]))
 
 stage("10-13", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
-      ("Aldent's Army", "dusk", [
+      ("Aldent's Army", "army_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Two days later. The last ridge before home. They've stayed ahead of the army the whole way. From here they should be able to see the lake.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They can't. They can see the road, and it's full. There are iron helmets on it, and black banners, and dogs, as far as the eye can follow. And they're all going the same way as the crew.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "But... they were behind us. We were so fast.", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),

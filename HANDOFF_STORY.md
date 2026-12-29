@@ -6,10 +6,10 @@ For the next chat. Read this first, then the top of `HANDOFF.md`. Kyle is on his
 You are Kyle's game tester and developer for **Sunweaver: Threads of Dawn**. Finish the story continuity and pacing pass: **Chapter IX (from 9-4), then X, then XI**. Then **tell Kyle that Act 1 is finished**, and write a handoff for **battle balancing**, which gets its own chat.
 
 ## Where it stands
-- Content **v334**. Chapters I to X are done, reread line by line, and on Kyle's PC. All tests pass. `CampaignVersion` 13; the next cut (Chapter XI) uses 14.
+- Content **v335**. Chapters I to X are done, reread line by line, and on Kyle's PC. All tests pass. `CampaignVersion` 13; the next cut (Chapter XI) uses 14.
 - **Kyle said "don't move on to chapter 11" (28 Dec, evening). Chapter XI is NOT started. Wait for his word.**
 - Not seen in Unity by Kyle yet: he runs **Aetherweave > Setup > Apply Content Update**.
-- Muse: Chapter IX's pictures are in; `MUSE_CH10_BACKGROUNDS.md` (six pictures) has been given to Kyle.
+- Muse: Chapter IX and X pictures are in. One fix is waiting: the small lantern on the left wall of `bg_wind_plaza`.
 
 ## Chapter XI: 22 missions, approved by Kyle (28 Dec), not cut yet
 1 The Warning, 2 The War Council (with Kanek's Chart, old 11-4), 3 The Timber Yard, 4 Aldent's Answer, 5 White Warrior, 6 Night on the Walls, 7 Vesper, 8 The Split, 9 Aurelian, 10 Caelum, 11 The Aqueduct, 12 Thirst, 13 The Spring Run, 14 Elden, 15 The Hill Road, 16 Durgan, 17 The Last Night, 18 Carrasco, 19 The Sunstone, 20 Aldent, 21 The Burning City, 22 The Exile.

@@ -39912,7 +39912,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Pass",
-   "background": "high_road",
+   "background": "snow_pass",
    "lines": [
     {
      "kind": "Narrate",
@@ -39992,7 +39992,7 @@
    "owner": "",
    "episode": -1,
    "title": "Too Late",
-   "background": "market_eve",
+   "background": "wind_plaza",
    "lines": [
     {
      "kind": "Narrate",
@@ -40311,7 +40311,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
-   "background": "depths",
+   "background": "storehouse",
    "lines": [
     {
      "kind": "Narrate",
@@ -40590,7 +40590,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
-   "background": "temple_court",
+   "background": "wind_plaza_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -40664,7 +40664,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "depths",
+     "bg": "storehouse",
      "choices": []
     },
     {
@@ -40774,7 +40774,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Great Plaza",
-   "background": "market_eve",
+   "background": "wind_plaza_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -40829,7 +40829,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Great Plaza",
-   "background": "market_eve",
+   "background": "wind_plaza_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -40884,7 +40884,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Pyramid Stair",
-   "background": "sky",
+   "background": "pyramid_stair_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -40932,7 +40932,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Pyramid Stair",
-   "background": "dawn",
+   "background": "pyramid_stair",
    "lines": [
     {
      "kind": "Narrate",
@@ -41027,7 +41027,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan",
-   "background": "sky",
+   "background": "wind_temple",
    "lines": [
     {
      "kind": "Narrate",
@@ -41174,7 +41174,7 @@
    "owner": "",
    "episode": -1,
    "title": "Durgan",
-   "background": "sky",
+   "background": "wind_temple",
    "lines": [
     {
      "kind": "Narrate",
@@ -41320,7 +41320,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Aldent",
-   "background": "sky",
+   "background": "wind_temple",
    "lines": [
     {
      "kind": "Narrate",
@@ -41428,7 +41428,7 @@
    "owner": "",
    "episode": -1,
    "title": "Beaten",
-   "background": "sky",
+   "background": "wind_temple",
    "lines": [
     {
      "kind": "Narrate",
@@ -41704,7 +41704,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night_ridge",
+     "bg": "snow_pass_night",
      "choices": []
     },
     {
@@ -42121,7 +42121,7 @@
    "owner": "",
    "episode": -1,
    "title": "Aldent's Army",
-   "background": "dusk",
+   "background": "army_road",
    "lines": [
     {
      "kind": "Narrate",
