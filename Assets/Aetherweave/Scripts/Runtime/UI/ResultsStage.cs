@@ -32,8 +32,15 @@ namespace Aetherweave
             public Sprite place;             // the painted place to use then
         }
 
-        [AutoStaticsCleanup] static Sprite lakeArt;
-        static Sprite LakeArt { get { if (lakeArt == null) lakeArt = Resources.Load<Sprite>("Hearth/bg_chinampas"); return lakeArt; } }
+        /// <summary>One of the big Hearth paintings (they are kept as textures, not sprites) filling the whole screen.</summary>
+        internal static void Painting(RectTransform parent, string name, Color tint)
+        {
+            var tex = Resources.Load<Texture2D>("Hearth/" + name);
+            if (tex == null) return;
+            var raw = UI.Node("Place", parent).gameObject.AddComponent<RawImage>();
+            raw.texture = tex; raw.color = tint; raw.raycastTarget = false;
+            var cs = raw.gameObject.AddComponent<CoverScreen>(); cs.aspect = tex.width / Mathf.Max(1f, tex.height); cs.Apply();
+        }
 
         static RectTransform Staged(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
             List<string> notes, Btn left, Btn middle, Btn main, int stars, string[] starLabels, string stageTag, bool[] lit, Fight f)
@@ -47,7 +54,8 @@ namespace Aetherweave
             veil.raycastTarget = true;
             if (!live)
             {
-                var spr = f.place != null ? f.place : LakeArt;
+                var spr = f.place;
+                if (spr == null) Painting(screen, "bg_chinampas", Color.white);
                 if (spr != null)
                 {
                     var pic = UI.Image(screen, Color.white, spr, "Place"); pic.raycastTarget = false; pic.type = Image.Type.Simple;

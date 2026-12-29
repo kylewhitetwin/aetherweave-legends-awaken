@@ -32,10 +32,8 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(900);
             var page = (RectTransform)m.parent;
             m.gameObject.SetActive(false);   // a page of its own in place of the window's tablet
-            var bg = UI.Image(page, new Color(0.62f, 0.6f, 0.58f, 1f), Resources.Load<Sprite>("Hearth/bg_kitchens"), "Room");
-            bg.type = Image.Type.Simple; bg.raycastTarget = true;
-            if (bg.sprite != null) { var cs = bg.gameObject.AddComponent<CoverScreen>(); cs.aspect = bg.sprite.rect.width / Mathf.Max(1f, bg.sprite.rect.height); cs.Apply(); }
-            else { bg.color = new Color(0.09f, 0.065f, 0.05f, 1f); CoverScreen.On(bg); }
+            var back = CoverScreen.On(UI.Image(page, new Color(0.09f, 0.065f, 0.05f, 1f), UI.White, "Back")); back.raycastTarget = true;
+            ResultsUI.Painting(page, "bg_kitchens", new Color(0.66f, 0.64f, 0.62f, 1f));
             var k = page.gameObject.AddComponent<KitchenRoom>();
             k.frame = ResultsUI.Frame(page, "Kitchen"); k.stores = stores;
             open = k;
@@ -103,7 +101,7 @@ namespace Aetherweave
             var cook = Game.DB.Character("renzo");
             if (cook != null)
             {
-                ResultsUI.Figure(frame, new ResultsUI.Hero { c = cook }, cheer ? "victory" : "idle", 226, 1030, 560, 0, cheer, Color.white);
+                ResultsUI.Figure(frame, new ResultsUI.Hero { c = cook }, cheer ? "victory" : "idle", cheer ? 246 : 226, 1030, cheer ? 450 : 560, 0, cheer, Color.white);
                 var say = UI.Image(frame, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Says"); say.raycastTarget = false;
                 At(say.rectTransform, 40, 262, 410, 168); UI.BubblePaper(say, 168); UI.Trim(say, UI.Sandstone, true);
                 var nm = ResultsUI.Line(say.transform, cook.ShortName, 26, new Color32(138, 74, 26, 255), 30, 14, 350, 36, false, TextAnchor.MiddleLeft, 0); nm.fontStyle = FontStyle.Bold;
