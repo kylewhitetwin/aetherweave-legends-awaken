@@ -408,7 +408,7 @@ stage("10-8", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "It's true. They could. Nobody moves.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Bram is looking at the top of the stair.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "You lot go. I mean it. He said no, and there was nobody standing next to him.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca looks at the crocodile. He looks at the light up there. Then he starts to climb again.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca looks at the alligator. He looks at the light up there. Then he starts to climb again.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "There will be this time.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Choice", "speaker": "bram", "text": "", "choices": [{"text": "We're with you, Bram.", "reply": "...Don't make me cry on a staircase."}, {"text": "One more staircase, Bram.", "reply": "I hate that one, too."}]}),
       ]))
