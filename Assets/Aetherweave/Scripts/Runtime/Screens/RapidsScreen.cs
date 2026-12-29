@@ -106,6 +106,13 @@ namespace Aetherweave
             Light(0f); Draw(0f, 0f);
         }
 
+        /// <summary>The Home page's jewel hearts, full and empty.</summary>
+        static Sprite Believed(bool on)
+        {
+            var art = Resources.Load<Sprite>(on ? "Rail/heart_on" : "Rail/heart_off");
+            return art != null ? art : UI.Heart != null ? UI.Heart : UI.Circle;
+        }
+
         void BuildHud()
         {
             var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 30);
@@ -117,7 +124,7 @@ namespace Aetherweave
             // who still believes him: three bowls, one goes over at every bump
             for (int i = 0; i < L.bumps; i++)
             {
-                var h = UI.Image(root, Color.white, UI.Heart != null ? UI.Heart : UI.Circle, "Believe"); h.preserveAspect = true; h.raycastTarget = false;
+                var h = UI.Image(root, Color.white, Believed(true), "Believe"); h.preserveAspect = true; h.raycastTarget = false;
                 UI.Place(h.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30 - i * 62, -24), new Vector2(54, 54));
                 hearts.Add(h);
             }
@@ -267,7 +274,7 @@ namespace Aetherweave
                 scoreText.text = game.Score.ToString();
                 streakText.text = full ? "FULL STROKE!" : game.streak > 0 ? "On the beat  " + game.streak % RapidsGame.StreakFull + " / " + RapidsGame.StreakFull : "";
                 timeFill.fillAmount = game.Share;
-                for (int i = 0; i < hearts.Count; i++) hearts[i].color = i < game.Left ? Color.white : new Color(0.25f, 0.2f, 0.18f, 0.6f);
+                for (int i = 0; i < hearts.Count; i++) hearts[i].sprite = Believed(i < game.Left);
             }
         }
 

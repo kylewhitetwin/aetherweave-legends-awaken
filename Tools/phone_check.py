@@ -52,4 +52,10 @@ for f, (b, t) in now.items():
     ob, ot = old.get(f, [0, 0])
     if b > ob or t > ot: bad += 1; print(f'FAIL phone check: {f} has {b} small buttons (was {ob}) and {t} small texts (was {ot})')
 print(f"phone check: {sum(v[0] for v in now.values())} small buttons, {sum(v[1] for v in now.values())} small texts left to do" + ('' if bad else ', none new'))
+# a drawn surface (MaskableGraphic) without a CanvasRenderer is invisible in Unity, with no error: the 2D battle's figures on 27 Dec, the river on 28 Dec
+for f in glob.glob(os.path.join(ROOT, 'Assets/Aetherweave/Scripts/Runtime/**/*.cs'), recursive=True):
+    src = open(f, encoding='utf-8-sig').read()
+    for m in re.finditer(r'class (\w+)\s*:\s*(?:MaskableGraphic|Graphic)\b', src):
+        if 'RequireComponent(typeof(CanvasRenderer))' not in src[max(0, m.start() - 260):m.start()]:
+            bad = True; print('%s: %s needs [RequireComponent(typeof(CanvasRenderer))], or Unity draws nothing' % (os.path.basename(f), m[1]))
 sys.exit(1 if bad else 0)

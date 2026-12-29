@@ -81,6 +81,7 @@ def main():
         p = Pic('rapids_tree%d' % (n + 1), 512, 768); p.path([(226, 760), (240, 420), (270, 420), (296, 760)]); p.fill((.46, .32, .2), (.26, .17, .12), 400, 760, 6); r = random.Random(n + 4)
         for X, Y, R in ((150, 330, 120), (360, 320, 126), (256, 210, 150), (200, 420, 90), (330, 430, 92), (256, 340, 120)):
             pts = [(X + math.cos(t) * R * r.uniform(.86, 1.06), Y + math.sin(t) * R * .84 * r.uniform(.86, 1.06)) for t in [k * math.pi / 6 for k in range(12)]]; p.path(pts); p.fill(a, b, Y - R, Y + R, 5)
+        p.x.set_operator(c.OPERATOR_ATOP)   # the light on the leaves stays on the leaves
         for k in range(26): p.oval(r.uniform(90, 420), r.uniform(100, 440), 16, 8, r.uniform(-1, 1)); p.flat((.75, .9, .45), .35)
         p.save()
     # the canoe from behind, with Ari standing in the stern

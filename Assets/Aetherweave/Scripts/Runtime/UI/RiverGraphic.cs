@@ -8,6 +8,7 @@ namespace Aetherweave
     /// edges and streaks on the current. Everything on it is placed with <see cref="At"/>, so the pictures and the water agree.
     /// Coordinates are canvas pixels, x from the middle, y up from the bottom of the parent.
     /// </summary>
+    [RequireComponent(typeof(CanvasRenderer))]   // without it Unity draws nothing (28 Dec: the river was invisible)
     public class RiverGraphic : MaskableGraphic
     {
         /// <summary>Metres already behind, how hard the river bends (-1 to 1), and how far the view tips up (0 to 1).</summary>
