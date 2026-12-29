@@ -29,7 +29,8 @@ namespace Aetherweave
             if (d == null || d.floors.Count == 0) { GameRoot.I.Navigate(ScreenId.Events); return; }
             Cavern(root, d, 1f);
             // the path lies on a dark foot across the whole screen, the title on a dark brow
-            Shade(root, 0f, 0.26f, new Color(0.012f, 0.045f, 0.04f, 0f), new Color(0.012f, 0.045f, 0.04f, 1f));
+            var ink = new Color(0.012f, 0.045f, 0.04f, 1f); var clear = ink; clear.a = 0f;
+            Shade(root, 0.17f, 0.31f, clear, ink); Shade(root, 0f, 0.17f, ink, ink);   // whole where the painting ends
             Shade(root, 0.83f, 1f, new Color(0.012f, 0.045f, 0.045f, 0.88f), new Color(0.012f, 0.045f, 0.045f, 0f));
             frame = ResultsUI.Frame(root, "Roots");
             Draw();
@@ -127,7 +128,7 @@ namespace Aetherweave
             if (TestMode.On)
             {
                 // test mode only: see the way down without fighting it
-                if (st.started && !st.finished && st.offer.Count == 0) Press(frame, "Test: win floor", () => { DungeonSys.TestWin(); looked = -1; Draw(); if (DungeonSys.State.offer.Count > 0) ShowBlessings(false); }, BtnStyle.Ghost, 24, 1390, 28, 240, 104);
+                if (!st.finished && st.offer.Count == 0) Press(frame, "Test: win floor", () => { DungeonSys.Start(); DungeonSys.TestWin(); looked = -1; Draw(); if (DungeonSys.State.offer.Count > 0) ShowBlessings(false); }, BtnStyle.Ghost, 24, 1390, 28, 240, 104);
                 Press(frame, "Test: new day", () => { DungeonSys.TestReset(); looked = -1; Draw(); }, BtnStyle.Ghost, 24, 1640, 28, 240, 104);
             }
         }
@@ -187,6 +188,7 @@ namespace Aetherweave
         {
             var counts = new Dictionary<int, int>(); var kinds = new List<int>();
             foreach (var x in st.blessings) { int n; if (!counts.TryGetValue(x, out n)) kinds.Add(x); counts[x] = n + 1; }
+            if (kinds.Count == 0 && st.finished) return;
             Line(frame, kinds.Count > 0 ? "Your blessings" : "No blessings yet", 30, UI.GoldBright, 44, 170, 500, 44, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
             for (int i = 0; i < kinds.Count; i++)
             {
