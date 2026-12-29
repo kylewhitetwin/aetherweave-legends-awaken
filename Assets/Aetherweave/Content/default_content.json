@@ -41479,16 +41479,41 @@
    "background": "pyramid_stair_night",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "There are two hundred and sixty steps, one for every day of the priests' sacred year. Painted serpents with feathers watch from both sides. The wind gets stronger with every terrace, until the torches go out.",
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "How many steps is that?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Two hundred and sixty. Coyolli told me. One for every day of the priests' sacred year.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I didn't want a real answer.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "War-hounds are chained to the first step, like guard dogs at a door. Above them there are soldiers. But not very many.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The wind's put my torch out.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Hounds. He's chained them to the first step, like dogs at a door.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -41497,16 +41522,14 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "hildergrant",
      "text": "I know this game. That's what it looks like when somebody wants you to win the first hand.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -41515,7 +41538,7 @@
      "choices": [],
      "emotion": "determined",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     }
    ]
   },
@@ -41529,14 +41552,42 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Two hundred steps up, Tlachi stops, and turns round, and grabs Tezca's arm.",
+     "text": "Two hundred steps up, the sun rises.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The sun is coming up. Far below, on the white road to the west, there's a line of tiny figures. They're all holding on to something. In front goes a tall one, with a small one on his back.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Tezca! Down there! On the white road!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It's people. It's a whole line of them. They're all holding on to something.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "There's a tall one in front, with a small one on his back.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Go on, Kusi. Go on, go on...",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
@@ -41549,17 +41600,13 @@
      "speaker": "hector",
      "text": "...He got there before him.",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "That's it, then. It worked. We can go down.",
-     "choices": [],
-     "enter": "fade",
-     "at": "right"
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -41568,24 +41615,16 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Bram is looking at the top of the stair.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "bram",
      "text": "You lot go. I mean it. He said no, and there was nobody standing next to him.",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks at the alligator. He looks at the light up there. Then he starts to climb again.",
+     "text": "Tezca starts to climb again.",
      "choices": []
     },
     {
@@ -41593,9 +41632,7 @@
      "speaker": "tezca_prince",
      "text": "There will be this time.",
      "choices": [],
-     "emotion": "determined",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
