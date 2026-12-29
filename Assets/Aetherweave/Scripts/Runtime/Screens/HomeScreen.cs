@@ -414,11 +414,11 @@ namespace Aetherweave
 
         static GameDatabase db() { return Game.DB; }
 
-        // ---- the right side of Home (Kyle, 28 Dec): Continue first, a smaller summon card under it, then the four banners.
+        // ---- the right side of Home (Kyle, 28 Dec): Continue first, the events box under it, then the four banners.
         // Everything you tap here is at least MinTap tall, about 7 mm on a phone (Tools/sim test: they fit 1080).
-        public const float MinTap = 112f, ColW = 620f, PlayTop = 140f, PlayH = 480f, PlayBtnH = 124f, ColGap = 16f, SummonH = 196f, SummonBtnH = 124f, PlateH = 128f;
-        /// <summary>How far down the summon card reaches (the banners hang from there).</summary>
-        public const float ColFoot = PlayTop + PlayH + ColGap + SummonH;
+        public const float MinTap = 112f, ColW = 620f, PlayTop = 140f, PlayH = 480f, PlayBtnH = 124f, ColGap = 16f, EventH = 196f, PlateH = 128f;
+        /// <summary>How far down the events box reaches (the banners hang from there).</summary>
+        public const float ColFoot = PlayTop + PlayH + ColGap + EventH;
 
         /// <summary>The thin drawn trim in place of the carved one: the big gold frame is for the Continue card alone.</summary>
         static void Thin(Component host, Color c)
@@ -436,11 +436,16 @@ namespace Aetherweave
             column = UI.Node("Column", root);
             UI.Place(column, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -PlayTop), new Vector2(ColW + 80f, ColFoot - PlayTop + 230f));
             bool waiting = false;
-            var low = PlayCard();
-            if (Unlocks.Has(Feature.Summon) || TestMode.On) low = SummonCard();
-            if (HomeBanner.HasArt) waiting = CardMenu(low);
+            var events = Unlocks.Has(Feature.Events) || TestMode.On ? EventsScreen.Listed() : new List<EventData>();
+            bool box = events.Count > 0;
+            // without the events box the banners' sun sits on the Story card itself: a deeper foot keeps it off Continue
+            float foot = box ? 0f : 44f;
+            var low = PlayCard(foot);
+            float playFoot = PlayH + foot;
+            if (box) low = EventBox(events);
+            CardBanners menu = HomeBanner.HasArt ? CardMenu(low, out waiting) : null;
 
-            // the sun on the top edge: rolls the column up into a scroll and down again (owner, 23 Dec; back on 28 Dec)
+            // the sun on the top edge: rolls everything up, the banners, then the events, then the story, and down again (Kyle, 28 Dec)
             var sun = Relic.Sun(root, SunSize, 6f);
             sun.anchorMin = sun.anchorMax = new Vector2(1, 1); sun.anchoredPosition = new Vector2(-40f - ColW * 0.5f, -PlayTop);
             var hit = UI.Image(sun, new Color(0, 0, 0, 0.004f), UI.Circle, "Tap");
@@ -450,7 +455,7 @@ namespace Aetherweave
             sb.targetGraphic = hit; sb.transition = Selectable.Transition.None;
             var dot = Relic.GemDot(sun, HomeDot);
             var roll = column.gameObject.AddComponent<ColumnRoll>();
-            roll.Setup(root, column, sun, dot, waiting);
+            roll.Setup(root, column, sun, dot, waiting, menu, playFoot, box ? ColFoot - PlayTop : playFoot);
             sb.onClick.AddListener(roll.Toggle);
         }
         RectTransform column;
@@ -467,13 +472,13 @@ namespace Aetherweave
 
         /// <summary>The next stage with its picture and one big Continue button; both open the Story map. When every stage is
         /// won (or none is open) it is simply the way to the Story.</summary>
-        RectTransform PlayCard()
+        RectTransform PlayCard(float foot)
         {
             const float pad = 28f, w = ColW - pad * 2f, artH = PlayH - pad * 2f - PlayBtnH - 12f;
             int at = CampaignScreen.NextIndex();
             var stage = at >= 0 ? Game.DB.stages[at] : null;
             Action go = () => GameRoot.I.Navigate(ScreenId.Campaign);
-            var card = ColumnCard(PlayTop, PlayH, true, "PlayCard");
+            var card = ColumnCard(PlayTop, PlayH + foot, true, "PlayCard");
             var pic = stage == null ? null : stage.background != null ? stage.background : stage.introScene != null ? stage.introScene.background : null;
             var art = Widgets.PortraitBox(card, pic != null ? pic : DefaultBackdrop(), Color.white, "Art");
             UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -pad), new Vector2(w, artH));
@@ -492,29 +497,65 @@ namespace Aetherweave
             OneLine(name, 20);
             var b = UI.Button(card, stage != null ? "Continue" : "Story", go, BtnStyle.Gold, 46);
             Thin(b, UI.GoldBright);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, pad), new Vector2(w, PlayBtnH));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, pad + foot), new Vector2(w, PlayBtnH));
             return card;
         }
 
-        /// <summary>The featured banner, small: its picture, its name and the Summon button.</summary>
-        RectTransform SummonCard()
+        /// <summary>The events, one at a time (Kyle, 28 Dec, in place of the summon card): swipe left or right, or wait and they
+        /// turn by themselves; a tap goes to the event, or says when a shut one opens.</summary>
+        RectTransform EventBox(List<EventData> events)
         {
-            BannerData featured = null;
-            foreach (var bn in Game.DB.gacha.OpenBanners()) if (bn.limited) { featured = bn; break; }
-            if (featured == null) foreach (var bn in Game.DB.gacha.OpenBanners()) { featured = bn; break; }
-            Action go = () => GameRoot.I.Navigate(ScreenId.Summon);
-            const float pad = 12f, artW = 252f, x = pad + artW + 14f, w = ColW - x - pad;
-            var card = ColumnCard(PlayTop + PlayH + ColGap, SummonH, false, "SummonCard");
-            var art = Widgets.PortraitBox(card, featured != null ? featured.image : Game.DB.keyArt, Color.white, "Art");
-            UI.Place(art.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(pad, 0), new Vector2(artW, SummonH - pad * 2f));
-            UI.Click(art, go);
-            var title = UI.Text(card, featured != null ? featured.name : "Summon", 32, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, -pad), new Vector2(w, 42));
-            OneLine(title, 18);
-            var b = UI.Button(card, "Summon", go, BtnStyle.Teal, 36);
-            Thin(b, UI.AetherDeep);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(x, pad), new Vector2(w, SummonBtnH));
+            const float pad = 12f;
+            var card = ColumnCard(PlayTop + PlayH + ColGap, EventH, false, "EventBox");
+            var view = UI.Node("View", card);
+            UI.Place(view, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(ColW - pad * 2f, EventH - pad * 2f));
+            var pages = new List<RectTransform>();
+            foreach (var e in events) pages.Add(EventPage(view, e));
+            // dots at the lower left, clear of the sun in the middle of the edge
+            var dots = new List<Image>();
+            for (int i = 0; i < events.Count && events.Count > 1; i++)
+            {
+                var d = UI.Image(view, UI.ParchmentDim, UI.Circle, "Dot"); d.raycastTarget = false;
+                UI.Place(d.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0.5f), new Vector2(28 + i * 26, 24), new Vector2(14, 14));
+                dots.Add(d);
+            }
+            // one clear sheet over it all takes the taps and the swipes
+            var pad2 = UI.Image(view, new Color(0, 0, 0, 0.004f), UI.White, "Touch");
+            UI.Fill(pad2.rectTransform); pad2.raycastTarget = true;
+            pad2.gameObject.AddComponent<EventReel>().Setup(view, pages, dots, i =>
+            {
+                var e = events[i];
+                if (!EventSys.Open(e)) { GameRoot.I.Toast(EventSys.Opens(e)); return; }
+                EventScreen.StartTab = 0;
+                GameRoot.I.Navigate(ScreenId.Event, e);
+            });
             return card;
+        }
+
+        static RectTransform EventPage(RectTransform view, EventData e)
+        {
+            bool open = EventSys.Open(e);
+            var page = UI.Node("Event_" + e.id, view);
+            UI.Fill(page);
+            var art = Widgets.PortraitBox(page, e.background != null ? e.background : DefaultBackdrop(), open ? Color.white : new Color(0.55f, 0.52f, 0.5f, 1f), "Art");
+            UI.Fill(art.rectTransform);
+            if (e.featuredHero != null)
+            {
+                var who = UI.FadedArt(art.transform, e.featuredHero.portrait, open ? Color.white : new Color(0.6f, 0.58f, 0.56f, 1f));
+                UI.Place(who.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(4, 6), new Vector2(250, 250));   // his face; the box cuts the rest
+            }
+            // dark behind the words, thinning toward the picture
+            var shade = UI.Image(art.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Soft, "Shade"); shade.raycastTarget = false;
+            UI.Place(shade.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(120, 10), new Vector2(1000, 560));
+            string when = !open ? EventSys.Opens(e) : e.DaysLeft > 0 ? "Open now  ·  " + e.DaysLeft + (e.DaysLeft == 1 ? " day left" : " days left") : "Open now";
+            var tag = UI.Text(art.transform, when, 28, open ? UI.GoldBright : UI.ParchmentDim, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Shadow(tag, 3);
+            UI.Place(tag.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -14), new Vector2(390, 36));
+            var name = UI.Text(art.transform, e.displayName, 36, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Shadow(name, 3);
+            UI.Place(name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -52), new Vector2(400, 52));
+            OneLine(name, 20);
+            return page;
         }
 
         /// <summary>Keeps a name on one line: it shrinks to fit its box, no smaller than least.</summary>
@@ -526,8 +567,8 @@ namespace Aetherweave
         }
 
         /// <summary>The home menu as short red banners hanging in a row from the card above (Codex, Mail, Events, Farm), one
-        /// charm each. True when one of them has something waiting (the sun shows it while they're rolled up).</summary>
-        bool CardMenu(RectTransform card)
+        /// charm each, rolled up and down together by the sun on the card's edge. waiting: one of them has something new.</summary>
+        CardBanners CardMenu(RectTransform card, out bool waiting)
         {
             var host = UI.Node("CardBanners", card);
             host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1);
@@ -552,8 +593,13 @@ namespace Aetherweave
             var farm = FarmIcon(host);
             if (farm != null) items.Add(farm.GetComponent<RectTransform>());
 
-            host.gameObject.AddComponent<CardBanners>().Setup(root, items);
-            return CodexUI.AnyDot || MailSys.Waiting > 0 || (farm != null && Farm.ReadyCount() > 0);
+            waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || (farm != null && Farm.ReadyCount() > 0);
+            var knob = UI.Button(host, null, null, BtnStyle.Dark);
+            var dot = Relic.GemDot(knob.transform, HomeDot);
+            var bn = host.gameObject.AddComponent<CardBanners>();
+            bn.Setup(root, items, knob.GetComponent<RectTransform>(), dot, waiting);
+            knob.onClick.AddListener(bn.Toggle);
+            return bn;
         }
 
         /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
@@ -1180,16 +1226,21 @@ namespace Aetherweave
     }
 
     /// <summary>
-    /// Home's menu: short red banners in a row under the card above, one charm each (Muse's cloth, tassels, charms, as
-    /// HomeBanner). They roll up with the whole column (ColumnRoll).
-    /// Shrinks to fit when the screen is short.
+    /// Option B's menu (owner, 23 Dec): short red banners in a row under the card above, one charm each, rolled up into
+    /// little rolls under its edge and unrolled together by the sun knob on the edge. The same pieces as HomeBanner
+    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short. Remembers open or closed.
     /// </summary>
     public class CardBanners : MonoBehaviour
     {
+        const string Key = "aw.home.cardbanners";
+        const float Dur = 0.4f, Stagger = 0.05f;
+
         class Strand
         {
-            public RectTransform swing;
+            public RectTransform swing, clip, roll, item;
+            public RectMask2D mask;
             public Image tassels;
+            public CanvasGroup group;
             public float seed, kick = 9f, tasLag;   // owner, 23 Dec: idle sway phase, tap swing clock, tassels' lagging angle
         }
 
@@ -1206,12 +1257,13 @@ namespace Aetherweave
 
         readonly List<Strand> strands = new List<Strand>();
         RectTransform screen;
-        bool fitted;
-        float w, fullH, tasH;
+        Image arrowDot;
+        bool open, anyDot, animating, fitted;
+        float t = 9f, w, fullH, tasH, swayT = 99f;
 
-        public void Setup(RectTransform screenRoot, List<RectTransform> items)
+        public void Setup(RectTransform screenRoot, List<RectTransform> items, RectTransform knob, Image dot, bool dotInside)
         {
-            screen = screenRoot;
+            screen = screenRoot; arrowDot = dot; anyDot = dotInside;
             bool phone = UI.Phone;
             var host = (RectTransform)transform;
             float cardW = host.sizeDelta.x;
@@ -1230,7 +1282,11 @@ namespace Aetherweave
                 st.swing = UI.Node("Strand" + i, host);
                 st.swing.anchorMin = st.swing.anchorMax = new Vector2(0.5f, 1); st.swing.pivot = new Vector2(0.5f, 1);
                 st.swing.anchoredPosition = new Vector2(x, 0); st.swing.sizeDelta = new Vector2(w, fullH);
-                var cloth = UI.Image(st.swing, Color.white, Art("banner_cloth"), "Cloth");
+                st.clip = UI.Node("Clip", st.swing);
+                st.clip.anchorMin = st.clip.anchorMax = new Vector2(0.5f, 1); st.clip.pivot = new Vector2(0.5f, 1);
+                st.clip.anchoredPosition = Vector2.zero;
+                st.mask = st.clip.gameObject.AddComponent<RectMask2D>();
+                var cloth = UI.Image(st.clip, Color.white, Art("banner_cloth"), "Cloth");
                 cloth.raycastTarget = false;
                 var crt = cloth.rectTransform;
                 crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 1); crt.pivot = new Vector2(0.5f, 1);
@@ -1247,12 +1303,16 @@ namespace Aetherweave
                 }
 
                 var b = items[i];
-                b.SetParent(st.swing, false);
+                b.SetParent(st.clip, false);
                 b.anchorMin = b.anchorMax = new Vector2(0.5f, 1); b.pivot = new Vector2(0.5f, 1);
                 b.sizeDelta = new Vector2(w - 4f, charm + labelH);
                 b.anchoredPosition = new Vector2(0, -topPad);
                 b.localScale = Vector3.one;
                 HomeBanner.Charm(b, charm, labelH);
+                // left of the middle the waiting dot sits on the charm's left shoulder: on the right one the knob covered Mail's (Kyle, 27 Dec)
+                if (x < 0f) foreach (Transform ch in b) if (ch.name == "GemDot") { var dr = (RectTransform)ch; dr.anchoredPosition = new Vector2(-dr.anchoredPosition.x, dr.anchoredPosition.y); }
+                st.item = b;
+                st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
                 st.seed = i * 1.9f + UnityEngine.Random.value * 0.6f;   // each banner on its own timing
                 var poke = b.gameObject.AddComponent<Poke>(); poke.owner = this; poke.index = i;
 
@@ -1263,17 +1323,78 @@ namespace Aetherweave
                 trt.sizeDelta = new Vector2(w, tasH);
                 trt.anchoredPosition = new Vector2(0, -fullH + tasH * 14f / 85f);
 
+                var ri = UI.Image(st.swing, Color.white, Art("banner_roll"), "Roll");
+                ri.raycastTarget = false;
+                st.roll = ri.rectTransform;
+                st.roll.anchorMin = st.roll.anchorMax = new Vector2(0.5f, 1); st.roll.pivot = new Vector2(0.5f, 0.5f);
+                st.roll.sizeDelta = new Vector2(w + 14f, (w + 14f) * 120f / 400f);
                 strands.Add(st);
             }
+
+            // the knob over the middle of the card's edge
+            float ks = phone ? 84f : 56f;
+            knob.SetAsLastSibling();
+            knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
+            knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);
+            var ki = knob.GetComponent<Image>();
+            if (ki != null) { ki.color = new Color(0, 0, 0, 0.004f); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }   // only the sun shows (owner: no yellow square)
+            var ktr = knob.Find(UI.TrimName); if (ktr != null) ktr.gameObject.SetActive(false);
+            var sun = Relic.Sun(knob, ks + 14f, 0f);
+            sun.SetAsFirstSibling();
+            sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.5f); sun.anchoredPosition = Vector2.zero;
+            var tap = knob.Find("TouchPad") as RectTransform;
+            if (tap != null) UI.Fill(tap, -14, -14, -14, -14);   // a thumb's size round the sun
+            if (arrowDot != null) { var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da; }
+
+            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            t = 9f;
+            Apply();
         }
+
+        public void Toggle()
+        {
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            Haptics.Tick();
+            Set(!open, true);
+        }
+
+        /// <summary>Whether the player left the banners down (what the card restores when it unrolls).</summary>
+        public bool WantOpen { get { return PlayerPrefs.GetInt(Key, 1) == 1; } }
+        public bool IsOpen { get { return open; } }
+        /// <summary>The time a full roll takes, every strand included.</summary>
+        public float RollTime { get { return Dur + Stagger * strands.Count; } }
+
+        /// <summary>Rolls the banners up or down; remember = false when the card's crown does it (the player's choice stays).</summary>
+        public void Set(bool down, bool remember)
+        {
+            if (down == open) return;
+            open = down;
+            if (remember) PlayerPrefs.SetInt(Key, open ? 1 : 0);
+            t = Settings.BatterySaver ? 9f : 0f;
+            animating = true;
+            swayT = 99f;
+            foreach (var st in strands) st.swing.localEulerAngles = Vector3.zero;
+            Apply();
+        }
+
+        /// <summary>Straight to rolled up, no animation (the card starts rolled).</summary>
+        public void SnapUp() { open = false; t = 9f; animating = false; Apply(); }
 
         void Update()
         {
             if (!fitted) Fit();
             float dt = Time.unscaledDeltaTime;
+            if (animating)
+            {
+                t += dt;
+                if (t >= Dur + Stagger * strands.Count) { animating = false; if (open && !Settings.BatterySaver) swayT = 0f; }
+                Apply();
+            }
             // owner, 23 Dec: the banners hang and sway like the card's side pennants (RelicSway: 1.6 degrees, slow), each on its
-            // own timing; a tap's swing adds on top; the tassels follow the cloth a beat late. Still on Battery saver.
-            bool still = Settings.BatterySaver;
+            // own timing; the drop's settling swing and a tap's swing add on top; the tassels follow the cloth a beat late.
+            // Still while rolling, while rolled up, and on Battery saver.
+            if (swayT < 1f) swayT += dt;
+            bool still = animating || !open || Settings.BatterySaver;
             float now = Time.unscaledTime;
             for (int i = 0; i < strands.Count; i++)
             {
@@ -1282,6 +1403,8 @@ namespace Aetherweave
                 if (!still)
                 {
                     a = Mathf.Sin(now * 0.8f + st.seed) * 1.6f;
+                    float s = swayT - i * 0.06f;
+                    if (s > 0f && swayT < 1f) a += 2.6f * Mathf.Sin(s * 11f) * Mathf.Exp(-s * 4.5f);
                     if (st.kick < 1.5f) { st.kick += dt; a += 3f * Mathf.Sin(st.kick * 9f) * Mathf.Exp(-st.kick * 3.5f); }
                 }
                 st.swing.localEulerAngles = new Vector3(0, 0, a);
@@ -1302,28 +1425,175 @@ namespace Aetherweave
             float k = Mathf.Clamp(top / need, 0.55f, 1f);
             foreach (var st in strands) st.swing.localScale = new Vector3(k, k, 1f);
         }
+
+        void Apply()
+        {
+            for (int i = 0; i < strands.Count; i++)
+            {
+                var st = strands[i];
+                // opening unrolls left to right; closing rolls up right to left
+                float delay = (open ? i : strands.Count - 1 - i) * Stagger;
+                float k = Mathf.Clamp01((t - delay) / Dur);
+                k = k * k * (3f - 2f * k);
+                float p = open ? k : 1f - k;
+                float h = fullH * p;
+                st.clip.sizeDelta = new Vector2(w + 2f, h);
+                st.mask.enabled = p < 0.999f;   // no mask while it sways (RectMask2D clips rotated content square)
+                st.roll.anchoredPosition = new Vector2(0, -h);
+                st.roll.gameObject.SetActive(p < 0.999f);
+                float tk = Mathf.Clamp01((p - 0.9f) / 0.1f);
+                st.tassels.color = new Color(1, 1, 1, tk);
+                st.tassels.gameObject.SetActive(tk > 0f);
+                bool shown = p > 0.75f;
+                st.group.blocksRaycasts = st.group.interactable = shown;
+            }
+            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
+        }
     }
 
     /// <summary>
-    /// The right column rolls up into a scroll under its sun and down again (owner, 23 Dec: "collapse the summon banner by
-    /// tapping the sun on top"; for the new column, 28 Dec). The column is clipped from the bottom, so nothing squashes, and
-    /// Muse's rolled cloth leads the edge and stays as the scroll. Remembers rolled or open; no motion on Battery saver.
+    /// The events box's moving part: one page shows, the others wait beside it, round and round. Follows the finger, turns by
+    /// itself every few seconds (not while a finger is on it, a window is open or the column is rolled up), and waits longer
+    /// after a swipe. Battery saver: it changes without sliding.
+    /// </summary>
+    public class EventReel : MonoBehaviour, UnityEngine.EventSystems.IPointerDownHandler, UnityEngine.EventSystems.IPointerUpHandler, UnityEngine.EventSystems.IPointerClickHandler, UnityEngine.EventSystems.IBeginDragHandler, UnityEngine.EventSystems.IDragHandler, UnityEngine.EventSystems.IEndDragHandler
+    {
+        public const float Every = 5f, AfterSwipe = 10f;
+        RectTransform view;
+        RectMask2D mask;
+        List<RectTransform> pages;
+        List<Image> dots;
+        Action<int> onTap;
+        CanvasGroup group;
+        float pos, next, startX, startPos;   // pos: which page is in the middle (2.5 = halfway from the third to the next)
+        int target;                          // counts on past the last page; Wrap finds the real one
+        bool held, dragging, dragged;
+
+        public void Setup(RectTransform viewRt, List<RectTransform> pageList, List<Image> dotList, Action<int> tap)
+        {
+            view = viewRt; pages = pageList; dots = dotList; onTap = tap;
+            mask = view.gameObject.AddComponent<RectMask2D>();
+            next = Time.unscaledTime + Every;
+            Place();
+        }
+
+        /// <summary>The page a running count stands on.</summary>
+        public static int Wrap(int i, int n) { return n <= 0 ? 0 : ((i % n) + n) % n; }
+        /// <summary>How many page widths page i is from the middle, the short way round.</summary>
+        public static float Offset(int i, float at, int n) { return n <= 1 ? 0f : Mathf.Repeat(i - at + n * 0.5f, n) - n * 0.5f; }
+
+        float Width { get { return Mathf.Max(1f, view.rect.width); } }
+
+        float LocalX(UnityEngine.EventSystems.PointerEventData e)
+        {
+            Vector2 p;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(view, e.position, e.pressEventCamera, out p);
+            return p.x;
+        }
+
+        public void OnPointerDown(UnityEngine.EventSystems.PointerEventData e) { held = true; dragged = false; }
+        public void OnPointerUp(UnityEngine.EventSystems.PointerEventData e) { held = false; next = Mathf.Max(next, Time.unscaledTime + Every); }
+        public void OnPointerClick(UnityEngine.EventSystems.PointerEventData e)
+        {
+            if (dragged || onTap == null) return;   // the end of a swipe is not a tap
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            onTap(Wrap(target, pages.Count));
+        }
+
+        public void OnBeginDrag(UnityEngine.EventSystems.PointerEventData e)
+        {
+            dragged = true;
+            if (pages.Count < 2) return;
+            dragging = true; startX = LocalX(e); startPos = pos;
+        }
+        public void OnDrag(UnityEngine.EventSystems.PointerEventData e)
+        {
+            if (!dragging) return;
+            pos = startPos - Mathf.Clamp((LocalX(e) - startX) / Width, -1f, 1f);
+            Place();
+        }
+        public void OnEndDrag(UnityEngine.EventSystems.PointerEventData e)
+        {
+            if (!dragging) return;
+            dragging = false; held = false;
+            float moved = pos - startPos;
+            int was = target;
+            // a fifth of the way is enough
+            target = Mathf.RoundToInt(startPos) + (moved > 0.18f ? 1 : moved < -0.18f ? -1 : 0);
+            if (target != was) { if (AudioManager.I != null) AudioManager.I.Sfx("blip"); Haptics.Tick(); }
+            next = Time.unscaledTime + AfterSwipe;
+        }
+
+        void Update()
+        {
+            if (pages == null || pages.Count < 2 || dragging) return;
+            float now = Time.unscaledTime;
+            if (group == null) group = GetComponentInParent<CanvasGroup>();
+            if (held || GameRoot.I.ModalOpen || (group != null && !group.interactable)) next = Mathf.Max(next, now + Every);
+            else if (now >= next) { target++; next = now + Every; }
+            if (pos == target) return;
+            pos = Settings.BatterySaver ? target : Mathf.Lerp(pos, target, 1f - Mathf.Exp(-Time.unscaledDeltaTime * 9f));
+            if (Mathf.Abs(pos - target) < 0.002f) pos = target;
+            Place();
+        }
+
+        void Place()
+        {
+            int n = pages.Count;
+            bool still = pos == target && !dragging;
+            for (int i = 0; i < n; i++)
+            {
+                float off = Offset(i, pos, n);
+                bool near = Mathf.Abs(off) < 0.999f;
+                if (pages[i].gameObject.activeSelf != near) pages[i].gameObject.SetActive(near);
+                pages[i].anchoredPosition = new Vector2(off * Width, 0);
+            }
+            mask.enabled = !still;   // a single page fits its box; only the moving ones need cutting
+            int at = Wrap(Mathf.RoundToInt(pos), n);
+            for (int i = 0; i < dots.Count; i++)
+            {
+                dots[i].color = i == at ? UI.GoldBright : new Color(UI.ParchmentDim.r, UI.ParchmentDim.g, UI.ParchmentDim.b, 0.55f);
+                dots[i].rectTransform.sizeDelta = i == at ? new Vector2(18, 18) : new Vector2(13, 13);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The top sun rolls the whole right column up into a scroll, one part after another, and down again in reverse (Kyle, 28
+    /// Dec): the banners roll up first (CardBanners), then the edge climbs past the events, rests a beat, and climbs past the
+    /// story. The column is clipped from the bottom, so nothing squashes; Muse's rolled cloth leads the edge and stays as the
+    /// scroll. Remembers rolled or open; no motion on Battery saver.
     /// </summary>
     public class ColumnRoll : MonoBehaviour
     {
         const string Key = "aw.home.cardrolled";
-        const float Dur = 0.42f, MinH = 34f;
+        const float EventsT = 0.34f, RestT = 0.1f, StoryT = 0.42f, MinH = 34f, SunRoom = 60f;
         RectTransform column, roll;
         CanvasGroup group;
         RectMask2D mask;
         Image dot;
+        CardBanners banners;
         bool rolled, animating, waiting;
-        float fullH, t = Dur;
+        float storyFoot, foot, total, t, wait;
 
-        public void Setup(RectTransform screen, RectTransform col, RectTransform sun, Image sunDot, bool anyWaiting)
+        /// <summary>How far down the column shows, at time at of rolling up.</summary>
+        public static float Height(float at, float foot, float storyFoot)
         {
-            column = col; dot = sunDot; waiting = anyWaiting;
-            fullH = col.sizeDelta.y;
+            float top = foot + SunRoom;   // the banners' little rolls and their sun still hang under the edge at the start
+            if (foot > storyFoot + 1f)
+            {
+                if (at < EventsT) return Mathf.Lerp(top, storyFoot, Ease(at / EventsT));
+                at -= EventsT + RestT;
+                return at <= 0f ? storyFoot : Mathf.Lerp(storyFoot, MinH, Ease(at / StoryT));
+            }
+            return Mathf.Lerp(top, MinH, Ease(at / StoryT));
+        }
+        static float Ease(float k) { k = Mathf.Clamp01(k); return k * k * (3f - 2f * k); }
+
+        public void Setup(RectTransform screen, RectTransform col, RectTransform sun, Image sunDot, bool anyWaiting, CardBanners menu, float storyBottom, float bottom)
+        {
+            column = col; dot = sunDot; waiting = anyWaiting; banners = menu; storyFoot = storyBottom; foot = bottom;
+            total = foot > storyFoot + 1f ? EventsT + RestT + StoryT : StoryT;
             group = col.gameObject.AddComponent<CanvasGroup>();
             mask = col.gameObject.AddComponent<RectMask2D>();
             var ri = UI.Image(screen, Color.white, Resources.Load<Sprite>("Rail/banner_roll"), "Scroll");
@@ -1332,39 +1602,54 @@ namespace Aetherweave
             UI.Place(roll, new Vector2(1, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(HomeScreen.ColW + 40f, 96f));
             sun.SetAsLastSibling();   // over the scroll
             rolled = PlayerPrefs.GetInt(Key, 0) == 1;
+            t = rolled ? total : 0f;
+            if (rolled && banners != null) banners.SnapUp();
             Apply();
         }
 
         public void Toggle()
         {
+            if (animating) return;
             if (AudioManager.I != null) AudioManager.I.Sfx("click");
             Haptics.Tick();
             rolled = !rolled;
             PlayerPrefs.SetInt(Key, rolled ? 1 : 0);
-            t = Settings.BatterySaver ? Dur : 0f;
-            animating = !Settings.BatterySaver;
+            wait = 0f;
+            if (Settings.BatterySaver)
+            {
+                t = rolled ? total : 0f;
+                if (banners != null) { if (rolled) banners.SnapUp(); else if (banners.WantOpen) banners.Set(true, false); }
+                Apply();
+                return;
+            }
+            if (rolled && banners != null && banners.IsOpen) { banners.Set(false, false); wait = banners.RollTime * 0.85f; }
+            animating = true;
             Apply();
         }
 
         void Update()
         {
             if (!animating) return;
-            t += Time.unscaledDeltaTime;
-            if (t >= Dur) { t = Dur; animating = false; }
+            float dt = Time.unscaledDeltaTime;
+            if (wait > 0f) { wait -= dt; return; }
+            t = Mathf.Clamp(t + (rolled ? dt : -dt), 0f, total);
+            if (t <= 0f || t >= total)
+            {
+                animating = false;
+                if (!rolled && banners != null && banners.WantOpen) banners.Set(true, false);
+            }
             Apply();
         }
 
         void Apply()
         {
-            float k = Mathf.Clamp01(t / Dur);
-            k = k * k * (3f - 2f * k);
-            float p = rolled ? k : 1f - k;   // 0 open, 1 rolled up
-            float h = Mathf.Lerp(fullH, MinH, p);
+            float h = Height(t, foot, storyFoot);
+            bool moving = t > 0f;
             column.sizeDelta = new Vector2(column.sizeDelta.x, h);
-            mask.enabled = p > 0.001f;   // off while open: a RectMask2D would clip the swaying banners square
-            group.alpha = p < 0.999f ? 1f : 0f;
-            group.blocksRaycasts = group.interactable = p < 0.001f;
-            roll.gameObject.SetActive(p > 0.001f);
+            mask.enabled = moving;   // off while open: a RectMask2D would clip the swaying banners square
+            group.alpha = t < total ? 1f : 0f;
+            group.blocksRaycasts = group.interactable = !moving && !animating;
+            roll.gameObject.SetActive(moving);
             roll.anchoredPosition = new Vector2(-40f - HomeScreen.ColW * 0.5f, -HomeScreen.PlayTop - h);
             if (dot != null) dot.gameObject.SetActive(waiting && rolled);
         }
