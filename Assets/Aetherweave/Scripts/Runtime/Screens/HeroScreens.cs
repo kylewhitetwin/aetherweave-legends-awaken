@@ -1458,7 +1458,7 @@ namespace Aetherweave
                     gain = was;   // the page draws itself again and counts up from here
                     AudioManager.I.Sfx("reveal5");
                     if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
-                    else GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
+                    // a plain rank says nothing more: the page counts it up, and the message lay over his face (Kyle, 28 Dec)
                     Rebuild();
                 }, BtnStyle.Free, 36);   // jade: the kit's growth action
                 UI.Size(b, leftW, 112);
