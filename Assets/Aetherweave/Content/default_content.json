@@ -37513,7 +37513,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The dead tree leans out over the lagoon, white as bone. Carrasco is sitting at the very top in his red coat, with his shoulders hunched, watching his men lose. He's been there the whole time. He shouts down, and Mateo translates.",
+     "text": "Carrasco shouts down from the top of the white tree. Mateo translates.",
      "choices": []
     },
     {
@@ -37542,19 +37542,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo tells him. It takes a lot longer than it took her.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Carrasco stops laughing.",
+     "text": "Mateo tells him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "What did you say to him?",
+     "text": "That took a lot longer than it took her. What did you say to him?",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
@@ -37567,10 +37561,36 @@
      "choices": []
     },
     {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He's stopped laughing.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "He's climbing down! He's coming down HEAD FIRST!",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The vulture comes down the tree head first, claw under claw, tearing off long strips of white bark, and jumps the last of the way. The ground shakes. He isn't looking at the stone any more. He's looking at Mateo.",
+     "text": "The vulture jumps the last of the way. The ground shakes.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He's not even looking at the stone. Mateo, he's looking at you.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -37584,9 +37604,7 @@
      "speaker": "tezca_prince",
      "text": "Tell him it's been paid for.",
      "choices": [],
-     "emotion": "determined",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -37613,24 +37631,50 @@
    "background": "sacred_lagoon",
    "lines": [
     {
-     "kind": "Narrate",
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "He's down! He's in the water!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Where are all his men?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Running. Look up in the trees.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
      "speaker": "",
-     "text": "Carrasco goes over backwards into the shallows, with his coat in ribbons. He looks round for his men. But in every tree round the lagoon, the harpy eagles are standing up on their branches, all at once, with their spears. His men are already running.",
-     "choices": []
+     "text": "My eagles have stood up. It often has that effect.",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He drags himself out of the water, and goes up the bank in three great ugly hops. He climbs into the trees, and scrambles away, claw over claw, from branch to branch, until all that's left is a scrap of red cloth on a twig. From somewhere behind it, he shouts one last thing.",
+     "text": "Carrasco drags himself up the bank in three great ugly hops, and scrambles away into the trees, claw over claw. He shouts one last thing.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "What did he say?",
-     "choices": [],
-     "enter": "fade",
-     "at": "left"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -37638,7 +37682,7 @@
      "text": "That this isn't finished.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -37654,39 +37698,25 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "It gets quiet. The water goes still again. Then everybody looks at the Queen.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You said I should ask you again.",
+     "text": "Queen Jaci. You said I should ask you again.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "",
      "text": "So ask.",
      "choices": [],
-     "name": "Queen Jaci",
-     "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca looks at the light, a long way down. He doesn't ask.",
-     "choices": []
+     "name": "Queen Jaci"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "If we take it, does that go out?",
+     "text": "...If we take it, does that light go out?",
      "choices": [],
      "emotion": "sad"
     },
@@ -37700,7 +37730,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "...It's so beautiful.",
+     "text": "It's so beautiful.",
      "choices": [],
      "emotion": "sad"
     },
@@ -37724,7 +37754,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It takes a long time. Far down, the light begins to move. Then she comes up in the middle of the lagoon with the shard in both paws, and gold running down her arms like water.",
+     "text": "Far down, the light begins to move. Then she comes up in the middle of the lagoon with the shard in both paws, and gold running down her arms like water.",
      "choices": []
     },
     {
@@ -37745,21 +37775,38 @@
      "emotion": "determined"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Behind her, the lagoon has gone dark. It's only water now. Nobody says so.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then the sun comes up over the trees, and shines straight down into it, all the way to the bottom. For a moment it looks as if nothing has been taken at all.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It's gone dark down there.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...Well. That's where it came from.",
+     "text": "It's only water now.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then the sun comes up over the trees, and shines straight down into it, all the way to the bottom.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...It looks as if it's still there.",
+     "choices": [],
+     "emotion": "awe"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Well. That's where it came from.",
      "choices": [],
      "name": "Queen Jaci"
     }
