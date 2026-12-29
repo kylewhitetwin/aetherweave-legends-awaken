@@ -55,7 +55,7 @@ namespace Aetherweave
                 }
             }
             if (!won) CoverScreen.On(UI.Image(screen, new Color(0.05f, 0.035f, 0.06f, 0.66f), UI.White, "Dusk")).raycastTarget = false;
-            else if (f.big) CoverScreen.On(UI.Image(screen, new Color(0.05f, 0.03f, 0.015f, 0.3f), UI.White, "Dusk")).raycastTarget = false;
+            else CoverScreen.On(UI.Image(screen, new Color(0.05f, 0.03f, 0.015f, f.big ? 0.34f : 0.2f), UI.White, "Dusk")).raycastTarget = false;
 
             // under everything: rays behind the winners, and a dark foot so the words read
             var under = Frame(screen, "Under");
@@ -67,9 +67,15 @@ namespace Aetherweave
                 rays.gameObject.AddComponent<ResultsMotion>().spin = 2.2f;
             }
             var foot = UI.Image(screen, Color.white, UI.White, "Foot"); foot.raycastTarget = false;
-            foot.rectTransform.anchorMin = Vector2.zero; foot.rectTransform.anchorMax = new Vector2(1, won ? 0.44f : 0.55f);
+            foot.rectTransform.anchorMin = Vector2.zero; foot.rectTransform.anchorMax = new Vector2(1, won ? 0.40f : 0.55f);
             foot.rectTransform.offsetMin = new Vector2(-500, -200); foot.rectTransform.offsetMax = new Vector2(500, 0);
             var fg = foot.gameObject.AddComponent<UIGradient>(); fg.top = new Color(0.063f, 0.035f, 0.016f, 0f); fg.bottom = new Color(0.063f, 0.035f, 0.016f, 1f);
+            if (won)
+            {
+                var low = UI.Image(screen, new Color(0.063f, 0.035f, 0.016f, 0.62f), UI.White, "Shelf"); low.raycastTarget = false;
+                low.rectTransform.anchorMin = Vector2.zero; low.rectTransform.anchorMax = new Vector2(1, 0.225f);
+                low.rectTransform.offsetMin = new Vector2(-500, -200); low.rectTransform.offsetMax = new Vector2(500, 0);
+            }
 
             var layer = Frame(screen, "Frame");
             Action close = () => { if (screen != null) UnityEngine.Object.Destroy(screen.gameObject); };
@@ -89,9 +95,9 @@ namespace Aetherweave
             Btn left, Btn middle, Btn main, int stars, string[] starLabels, string stageTag, bool[] lit, Action close)
         {
             Ribbon(layer, headline ?? "Victory", true, 960, -6, 800);
-            var place = Line(layer, stageLabel, 34, UI.Parchment, 460, 218, 1000, 48, true);
-            if (!string.IsNullOrEmpty(stageTag)) Stamp(layer, stageTag, 960 + Mathf.Min(500f, place.preferredWidth * 0.5f) + 26, 220);
-            if (stars >= 0) Stars(layer, stars, starLabels, lit, 960, 268, 260);
+            float wide = NamePlate(layer, stageLabel, 960, 214);
+            if (!string.IsNullOrEmpty(stageTag)) Stamp(layer, stageTag, 960 + wide * 0.5f - 30, 200);
+            if (stars >= 0) Stars(layer, stars, starLabels, lit, 960, 272, 260);
 
             // the team, the middle one a step nearer; the outer ones are drawn first so nobody's face is covered
             int n = Mathf.Min(5, party.Count);
@@ -171,7 +177,7 @@ namespace Aetherweave
         static void Lost(RectTransform layer, string headline, string stageLabel, List<Hero> party, List<string> notes, Btn left, Btn middle, Btn main, Fight f, Action close)
         {
             Ribbon(layer, headline ?? "Defeat", false, 960, -6, 740);
-            Line(layer, stageLabel + (string.IsNullOrEmpty(f.reached) ? "" : "  ·  " + f.reached), 32, UI.Parchment, 260, 204, 1400, 46, false);
+            NamePlate(layer, stageLabel + (string.IsNullOrEmpty(f.reached) ? "" : "  ·  " + f.reached), 960, 200);
             int n = Mathf.Min(5, party.Count);
             for (int i = 0; i < n; i++)
                 Figure(layer, party[i], string.IsNullOrEmpty(party[i].pose) ? "idle" : party[i].pose, 960 + (i - (n - 1) * 0.5f) * 280, 590, 320, i, false, new Color(0.8f, 0.77f, 0.8f, 1f));
@@ -242,6 +248,20 @@ namespace Aetherweave
             t.fontStyle = FontStyle.Bold;
             if (won) { var g = t.gameObject.AddComponent<UIGradient>(); g.top = UI.GoldBright; g.bottom = UI.GoldDeep; }
             var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color32(60, 20, 8, 255); o.effectDistance = new Vector2(3, -3);
+        }
+
+        /// <summary>The stage's name on a dark tablet as wide as it needs (it was lost on a pale wall). Returns the width.</summary>
+        static float NamePlate(RectTransform layer, string text, float cx, float y)
+        {
+            var pl = UI.Image(layer, new Color(0.08f, 0.055f, 0.038f, 0.94f), UI.Pill, "Stage"); pl.raycastTarget = false;
+            var t = Line(pl.transform, text, 32, UI.Parchment, 34, 2, 1200, 50, true);
+            t.resizeTextForBestFit = false;
+            float w = Mathf.Clamp(t.preferredWidth + 84f, 420f, 1300f);
+            t.resizeTextForBestFit = true;
+            At(pl.rectTransform, cx - w * 0.5f, y, w, 54);
+            At(t.rectTransform, 34, 2, w - 68, 50);
+            UI.Trim(pl, UI.GoldDeep);
+            return w;
         }
 
         static void Stamp(RectTransform layer, string text, float x, float y)

@@ -417,13 +417,13 @@ namespace Aetherweave
                 int behind = stage != null ? Mathf.RoundToInt(stage.level - sum / mine.Count) : 0;
                 var lowest = Game.DB.Character(low.id);
                 if (behind >= 1 && low.level < Game.LevelCap && lowest != null && Unlocks.Has(Feature.LevelUp))
-                    tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("heroes"), title = mine.Count == 1 ? "Raise his level" : "Raise your levels", text = (mine.Count == 1 ? "He is " : "Your team is ") + (behind == 1 ? "a level" : behind + " levels") + " under theirs.", action = "Train " + lowest.ShortName, onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, lowest) });
+                    tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("heroes"), title = mine.Count == 1 ? "Raise his level" : "Raise your levels", text = (mine.Count == 1 ? "He is " : "Your team is ") + (behind == 1 ? "a level" : behind + " levels") + " under theirs. " + (mine.Count > 1 ? "Start with " + lowest.ShortName + "." : ""), action = "Train", onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, lowest) });
                 if (tips.Count < 3 && Unlocks.Has(Feature.Ascend))
                     foreach (var h in mine)
                     {
                         var c = Game.DB.Character(h.id); int cost; string why;
                         if (c == null || !Ascension.CanAscend(c, out cost, out why)) continue;
-                        tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("shop_totems"), title = c.ShortName + " can ascend", text = "You already have the Totems for it.", action = "See " + c.ShortName, onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, c) });
+                        tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("shop_totems"), title = c.ShortName + " can ascend", text = "You already have the Totems for it.", action = "Ascend", onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, c) });
                         break;
                     }
                 if (own && tips.Count < 3 && !eng.heroes.Exists(h => h != null && h.cls == Role.Healer) && Game.Save.heroes.Exists(h => { var c = Game.DB.Character(h.id); return c != null && c.Class == Role.Healer; }))

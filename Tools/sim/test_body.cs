@@ -90,6 +90,18 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
   var b=new BattleEngine(st,team,cfg,9); b.NextWave(); var tx=new List<string>();
   while(!b.over && b.totalTurns<400){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave();continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current; List<BattleEvent> ev; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); ev=b.HeroAct(u,k,t);} else ev=b.EnemyAct(u); foreach(var e in ev) if(e.text!=null) tx.Add(e.text); b.EndTurn(u);} return tx; };
+{ // the health bars follow the hits (29 Dec): what each event says is left, played in order, ends at the real health
+  int acts=0, off=0, rises=0; string first="";
+  foreach(var ids in new[]{ new[]{"vesper","griff","reyn","caelum","hildergrant"}, new[]{"hector","durgan","tezca","elden","rowan"}, new[]{"bartholomew","ollin","aurelian","kael","kemmet"}, new[]{"lanu","bram","corin","thane","cuica"} })
+  { var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); for(int w=0;w<3;w++){var wave=new EnemyWave(); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);}
+    var team=new List<HeroEntry>(); foreach(var id in ids) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,30,0,0)});
+    for(int seed=1;seed<6;seed++){ var b=new BattleEngine(st,team,cfg,seed); b.NextWave(); var bar=new Dictionary<BattleUnit,float>(); foreach(var x in b.All) bar[x]=x.hp;
+      Action<List<BattleEvent>> Run=ev=>{ foreach(var e in ev){ if(e.target==null) continue; float was; if(!bar.TryGetValue(e.target,out was)) was=e.target.hp;
+            if(e.type==BattleEventType.Damage){ if(e.hpNow>was+0.5f) rises++; bar[e.target]=e.hpNow; } else if(e.type==BattleEventType.Heal||e.type==BattleEventType.Shield||e.type==BattleEventType.Revive) bar[e.target]=e.hpNow; else if(e.type==BattleEventType.Death) bar[e.target]=0; else if(e.type==BattleEventType.Trait&&!e.deadNow&&e.hpNow>was) bar[e.target]=e.hpNow; }
+          acts++; foreach(var x in b.All){ float hp=x.dead?0:x.hp, v; if(bar.TryGetValue(x,out v)&&Math.Abs(v-hp)>1f){ off++; if(first=="") first=x.name+" bar "+v+" real "+hp; } bar[x]=hp; } };
+      while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave(); foreach(var x in b.All) bar[x]=x.hp; continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; Run(b.turnStart); var u=b.current; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); Run(b.HeroAct(u,k,t));} else Run(b.EnemyAct(u)); b.EndTurn(u); foreach(var x in b.All) bar[x]=x.dead?0:x.hp; } } }
+  Console.WriteLine("health bars: "+acts+" turns played, "+off+" bars needed catching up at the end, "+rises+" hits raised a bar "+first);
+  Check(acts>500&&off*100<=acts&&rises==0,"health bars follow each hit and end at the real health"); }
 var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Nsaku paralyzes; Noct seals now (seal tests below)
 Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
 Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");

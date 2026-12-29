@@ -54,6 +54,46 @@ namespace Aetherweave
         public Action<ActionKind> OnCommand;
         public Action<BattleUnit> OnUltimateTap;
         public Action OnSpeed, OnAuto, OnPause;
+
+        // ---------- what the bars show ----------
+        // The engine works a whole turn out at once; its hits are played one by one afterwards. While a turn plays (Hold), a bar
+        // shows the health he had before it and changes only as each hit, heal or shield lands on him (Landed).
+        class Shown { public float hp, shield; public bool dead, seen; }
+        readonly Dictionary<BattleUnit, Shown> shown = new Dictionary<BattleUnit, Shown>();
+        bool hold;
+        public bool Hold
+        {
+            get { return hold; }
+            set
+            {
+                hold = value;
+                foreach (var kv in shown) { kv.Value.seen = false; if (!hold) Match(kv.Key, kv.Value); }
+            }
+        }
+        static void Match(BattleUnit u, Shown s) { s.hp = u.hp; s.shield = u.shield; s.dead = u.dead; }
+        Shown Of(BattleUnit u)
+        {
+            Shown s;
+            if (!shown.TryGetValue(u, out s)) { s = new Shown(); shown[u] = s; Match(u, s); }
+            else if (!hold) Match(u, s);
+            return s;
+        }
+        /// <summary>Whether he has fallen as far as the player has seen.</summary>
+        public bool Down(BattleUnit u) { return u != null && Of(u).dead; }
+        /// <summary>One event of the turn has just been played: the bar of whoever it happened to follows.</summary>
+        public void Landed(BattleEvent e)
+        {
+            if (e == null || e.target == null) return;
+            var s = Of(e.target);
+            s.seen = true;
+            switch (e.type)
+            {
+                case BattleEventType.Damage: case BattleEventType.Heal: case BattleEventType.Shield: s.hp = e.hpNow; s.shield = e.shieldNow; break;
+                case BattleEventType.Death: s.hp = 0; s.shield = 0; s.dead = true; break;
+                case BattleEventType.Revive: s.hp = e.hpNow; s.shield = e.shieldNow; s.dead = false; break;
+                case BattleEventType.Trait: if (!e.deadNow && e.hpNow > s.hp) s.hp = e.hpNow; break;   // held on at 1 HP
+            }
+        }
         /// <summary>How big the HUD should be (1 = the old size). Each row grows only as far as it fits.</summary>
         public float TargetScale = 2f;
         /// <summary>The screen's own top-left group (Back and the wave tablet): scaled with the top row.</summary>
@@ -599,9 +639,10 @@ namespace Aetherweave
         {
             var u = c.u;
             if (u == null || c.rt == null) return;
+            var v = Of(u);
             float dt = Time.unscaledDeltaTime;
             float max = Mathf.Max(1f, u.maxHp);
-            float hp = u.dead ? 0f : u.hp / max;
+            float hp = v.dead ? 0f : v.hp / max;
             // a hit: flash red, a quick shake, and the trail holds the old health then drains down to it
             if (c.lastHp >= 0f && hp < c.lastHp - 0.001f) { c.hit = 1f; c.shake = 1f; }
             if (hp > c.trail) c.trail = hp;
@@ -610,19 +651,19 @@ namespace Aetherweave
             if (c.hit <= 0.5f) c.trail = Mathf.MoveTowards(c.trail, hp, dt * 0.6f);
             SetBar(c.hpFill, hp);
             SetBar(c.trailFill, c.trail);
-            SetBar(c.shieldFill, u.dead ? 0 : u.shield / max);
+            SetBar(c.shieldFill, v.dead ? 0 : v.shield / max);
             c.hpFill.color = hp > 0.5f ? HpGreen : hp > 0.25f ? (Color)new Color32(240, 180, 60, 255) : (Color)new Color32(230, 70, 60, 255);
             if (c.flash != null) c.flash.color = new Color(1f, 0.15f, 0.1f, 0.45f * c.hit);
             c.shake = Mathf.MoveTowards(c.shake, 0f, dt * 4f);
             float sx = Mathf.Sin(time * 60f) * 4f * c.shake;
 
             float ult = u.ultCost > 0 ? u.energy / u.ultCost : 0;
-            SetBar(c.energyFill, u.dead ? 0 : ult);
-            int hpNow = u.dead ? 0 : Mathf.CeilToInt(Mathf.Max(0, u.hp));
+            SetBar(c.energyFill, v.dead ? 0 : ult);
+            int hpNow = v.dead ? 0 : Mathf.CeilToInt(Mathf.Max(0, v.hp));
             if (hpNow != c.hpShown) { c.hpShown = hpNow; c.hpText.text = hpNow.ToString("N0"); }
 
             // lifted on his turn
-            bool now = u == acting && !u.dead;
+            bool now = u == acting && !v.dead;
             float target = now ? 10f : 0f;
             c.raise = Mathf.MoveTowards(c.raise, target, dt * 80f);
             var p = c.rt.anchoredPosition; p.y = LedgeH - Tuck + c.raise; c.rt.anchoredPosition = p;
@@ -630,9 +671,9 @@ namespace Aetherweave
             if (c.tablet != null) { var tp = c.tablet.rectTransform.anchoredPosition; tp.x = sx; c.tablet.rectTransform.anchoredPosition = tp; }
 
             // knocked out: grey with KO
-            c.group.alpha = u.dead ? 0.7f : 1f;
-            if (c.art != null) c.art.color = u.dead ? new Color(0.32f, 0.32f, 0.32f, 1f) : u.Tint;
-            if (c.ko != null && c.ko.gameObject.activeSelf != u.dead) c.ko.gameObject.SetActive(u.dead);
+            c.group.alpha = v.dead ? 0.7f : 1f;
+            if (c.art != null) c.art.color = v.dead ? new Color(0.32f, 0.32f, 0.32f, 1f) : u.Tint;
+            if (c.ko != null && c.ko.gameObject.activeSelf != v.dead) c.ko.gameObject.SetActive(v.dead);
 
             // a full ultimate: the gauge pulses gold, a soft glow behind the window
             bool ready = UltReady(u);
@@ -651,7 +692,7 @@ namespace Aetherweave
                 if (c.rim.sprite != null) c.rim.color = now ? Color.white : bronze;
             }
 
-            UpdateDots(u, c.dots, ref c.dotKey, 16f);
+            if (!hold || v.seen) UpdateDots(u, c.dots, ref c.dotKey, 16f);
         }
 
         // ================================================================== enemies
@@ -1060,7 +1101,7 @@ namespace Aetherweave
             foreach (var b in bars)
             {
                 var u = b.u;
-                Vector3? w = u != null && !u.dead && feet != null ? feet(u) : null;
+                Vector3? w = u != null && !Of(u).dead && feet != null ? feet(u) : null;
                 bool show = w.HasValue && cam != null && !(u.isBoss && u == bossUnit);   // a boss shows only his long bar up top
                 Vector2 local = Vector2.zero;
                 if (show)
@@ -1072,9 +1113,10 @@ namespace Aetherweave
                 if (!show) continue;
                 b.at = local + new Vector2(0, -14);
                 float max = Mathf.Max(1f, u.maxHp);
-                SetBar(b.fill, u.hp / max);
-                SetBar(b.shield, u.shield / max);
-                UpdateDots(u, b.dots, ref b.dotKey, 15f);
+                var v = Of(u);
+                SetBar(b.fill, v.hp / max);
+                SetBar(b.shield, v.shield / max);
+                if (!hold || v.seen) UpdateDots(u, b.dots, ref b.dotKey, 15f);
                 // his name under the bar, to the right of any effects
                 float wide = b.rt.sizeDelta.x, from = Mathf.Min(6, b.dotKey.Length) * 17f;
                 UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(from, -EnemyBarH - 1), new Vector2(Mathf.Max(60f, wide - from) * 2f, 40));
@@ -1085,12 +1127,13 @@ namespace Aetherweave
             // the boss's long bar
             if (bossUnit != null && bossBar.gameObject.activeSelf)
             {
+                var v = Of(bossUnit);
                 float max = Mathf.Max(1f, bossUnit.maxHp);
-                SetBar(bossFill, bossUnit.dead ? 0 : bossUnit.hp / max);
-                SetBar(bossShield, bossUnit.dead ? 0 : bossUnit.shield / max);
-                UpdateDots(bossUnit, bossDots, ref bossDotKey, 18f);
-                bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, bossUnit.hp)) + " / " + Mathf.CeilToInt(bossUnit.maxHp);
-                if (bossUnit.dead) bossBar.gameObject.SetActive(false);
+                SetBar(bossFill, v.dead ? 0 : v.hp / max);
+                SetBar(bossShield, v.dead ? 0 : v.shield / max);
+                if (!hold || v.seen) UpdateDots(bossUnit, bossDots, ref bossDotKey, 18f);
+                bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, v.hp)) + " / " + Mathf.CeilToInt(bossUnit.maxHp);
+                if (v.dead) bossBar.gameObject.SetActive(false);
             }
 
             // timed popups

@@ -670,7 +670,7 @@ namespace Aetherweave
             }
             // face the camera (round the upright axis), then squash, flip and lean round his middle
             var p = f.pose.pos;
-            if (f.hover > 0f && !f.u.dead) p.y += f.hover + Mathf.Sin(time * 2.1f + f.home.x) * 0.12f;   // a flyer floats and bobs
+            if (f.hover > 0f && !(hud != null ? hud.Down(f.u) : f.u.dead)) p.y += f.hover + Mathf.Sin(time * 2.1f + f.home.x) * 0.12f;   // a flyer floats and bobs
             var to = p - cam.transform.position; to.y = 0f;
             var look = to.sqrMagnitude > 0.001f ? Quaternion.LookRotation(to) : Quaternion.identity;
             float roll = f.pose.spin + f.pose.lean;   // both signed by StageMove (positive = anticlockwise on screen)
@@ -850,7 +850,7 @@ namespace Aetherweave
                 }
                 var u = eng.current;
                 if (hud != null) { hud.SetTurnOrder(eng.TurnOrder(10), -1); hud.SetActing(u.isHero ? u : null); }
-                if (eng.turnStart.Count > 0) yield return Play(new List<BattleEvent>(eng.turnStart));
+                if (eng.turnStart.Count > 0) yield return Shown(new List<BattleEvent>(eng.turnStart));
                 List<BattleEvent> events;
                 if (step == BattleStep.HeroTurn)
                 {
@@ -891,7 +891,7 @@ namespace Aetherweave
                     yield return Wait(Mathf.Max(0.3f, Game.DB.battle.turnDelay));
                     events = eng.EnemyAct(u);
                 }
-                yield return Play(events);
+                yield return Shown(events);
                 yield return TellWeak();
                 eng.EndTurn(u);
                 yield return Wait(0.2f);
@@ -985,6 +985,17 @@ namespace Aetherweave
             }
             return null;
         }
+
+        /// <summary>Plays a turn with the health bars following it: each hit takes its own health as it lands (StageHud.Hold).</summary>
+        IEnumerator Shown(List<BattleEvent> events)
+        {
+            if (hud != null) hud.Hold = true;
+            yield return Play(events);
+            if (hud != null) hud.Hold = false;   // whatever wasn't shown on its own is caught up here
+        }
+
+        /// <summary>This event is on the screen now: the bars may show it.</summary>
+        void Landed(BattleEvent e) { if (hud != null) hud.Landed(e); }
 
         /// <summary>
         /// Plays one turn's events with movement (doc, "Movement"):
@@ -1082,6 +1093,7 @@ namespace Aetherweave
                     }
 
                     case BattleEventType.Trait:
+                        Landed(e);
                         if (sf != null && e.text == "Counter!")
                         {
                             // the counter: a quick dash to whoever hit him
@@ -1138,6 +1150,7 @@ namespace Aetherweave
                         }
                         var col = HitColour(e.source);
                         bool big = e.crit || e.weak;
+                        Landed(e);
                         fx.Impact(Chest(tf), col, big);
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
@@ -1155,6 +1168,7 @@ namespace Aetherweave
 
                     case BattleEventType.Heal:
                         if (tf == null) break;
+                        Landed(e);
                         fx.Number(Head(tf), "+" + e.amount, UI.Green, false);
                         if (sf != tf && tf.actor != null && tf.actor.Action == "" && !tf.u.dead) tf.actor.Play("cheer");
                         AudioManager.I.Sfx("heal");
@@ -1162,11 +1176,13 @@ namespace Aetherweave
                         break;
 
                     case BattleEventType.Shield:
+                        Landed(e);
                         if (tf != null) fx.Number(Head(tf), "Shield", new Color32(191, 228, 255, 255), false);
                         yield return Wait(0.08f);
                         break;
 
                     case BattleEventType.Buff:
+                        Landed(e);
                         if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), (e.amount >= 0 ? "+" : "") + e.amount + "% " + e.text, e.amount >= 0 ? UI.GoldLight : (Color)new Color32(255, 140, 120, 255), false);
                         yield return Wait(0.08f);
                         break;
@@ -1178,6 +1194,7 @@ namespace Aetherweave
                         break;
 
                     case BattleEventType.Death:
+                        Landed(e);
                         if (tf == null) break;
                         if (tf.u.fled)
                         {
@@ -1202,6 +1219,7 @@ namespace Aetherweave
                         break;
 
                     case BattleEventType.Revive:
+                        Landed(e);
                         if (tf == null) break;
                         tf.fade = 1f;
                         if (tf.shadow != null) tf.shadow.gameObject.SetActive(true);

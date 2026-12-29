@@ -143,7 +143,13 @@ namespace Aetherweave
     public class BattleEvent
     {
         public BattleEventType type;
-        public BattleUnit source, target;
+        public BattleUnit source;
+        BattleUnit to;
+        /// <summary>Whom it happened to. Setting it also notes his health, shield and whether he had fallen right then, so the bars
+        /// can follow the hits as they are played instead of jumping to the turn's end (Kyle, 29 Dec).</summary>
+        public BattleUnit target { get { return to; } set { to = value; if (value != null) { hpNow = value.hp; shieldNow = value.shield; deadNow = value.dead; } } }
+        public float hpNow, shieldNow;
+        public bool deadNow;
         public int amount;
         public bool crit, weak, resisted, guarded;
         public string text;
