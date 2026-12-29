@@ -6,39 +6,19 @@ For the next chat. Read this first, then the top of `HANDOFF.md`. Kyle is on his
 You are Kyle's game tester and developer for **Sunweaver: Threads of Dawn**. Finish the story continuity and pacing pass: **Chapter IX (from 9-4), then X, then XI**. Then **tell Kyle that Act 1 is finished**, and write a handoff for **battle balancing**, which gets its own chat.
 
 ## Where it stands
-- Content **v315**. Chapters I to VIII are done. All tests pass.
-- Chapter IX is cut to 11 missions (`CampaignVersion` 12; the next cut, Chapter X, uses 13). 9-1, 9-2 and 9-3 are rewritten and in the game. 9-4 to 9-11 still have the **old text**.
-- Not seen in Unity by Kyle yet. On his PC he runs **Aetherweave > Setup > Apply Content Update** once the files are copied over.
-- The PC has v311. v312 to v315 still have to be copied (see "Copying to the PC").
+- Content **v334**. Chapters I to X are done, reread line by line, and on Kyle's PC. All tests pass. `CampaignVersion` 13; the next cut (Chapter XI) uses 14.
+- **Kyle said "don't move on to chapter 11" (28 Dec, evening). Chapter XI is NOT started. Wait for his word.**
+- Not seen in Unity by Kyle yet: he runs **Aetherweave > Setup > Apply Content Update**.
+- Muse: Chapter IX's pictures are in; `MUSE_CH10_BACKGROUNDS.md` (six pictures) has been given to Kyle.
 
-## Do this first: 9-4, 9-5, 9-6
-Kyle approved drafts of these three, but the exact wording was lost when the last chat got too long. Only the points below survive. **Write them again from these points and show them to him before they go in. Say why he is seeing them twice.**
-
-**9-4 Mateo Turns** (story)
-- Night, the fire by the burned village. Mateo went ahead to look for food, was fed, told Carrasco, and Carrasco burned it. The old text of 9-4 repeats much of 9-3's new scene, so do not explain it twice.
-- He picked up Tzayul's copies of the murals in 7-8. He looked for himself in the picture of the chained heroes.
-- Tezca: "You weren't in chains." Mateo: **"No. That was the worst part."** (Kyle's choice.)
-- His debt to Aldent for his life is paid: "Debt. Paid." Reyn does not trust him: "Then I'll watch him."
-- **Carrasco does not fly.** Agreed: "Across the river, something huge climbs up into a dead tree, claw over claw: a vulture in a red coat, bald-headed." At the end: "The vulture laughs, a sound like gravel, and climbs down into the dark." Mateo translates him.
-
-**9-5 Warriors of the River** (fight)
-- The warriors do not believe Tezca knows Ari. **The Weaver sings the twenty names** that Ari sings at night (overheard in 5-3; the Weaver was awake). That stops the canoes.
-- Stand-in background `jungle_river`. Harpy eagles sit on branches.
-
-**9-6 Queen Jaci** (story)
-- The old scene's bones stay. New Tezca line: **"I'm asking who pays for it, if it stays."**
-- Stand-in background `reeds`. Harpy eagles sit, they do not fly.
-
-## Then 9-7 to 9-11
-- 9-7 is only two sentences today. 9-8: Carrasco drops out of a tree, and at the end "rises above the trees": both must go. He climbs, jumps and hops.
-- **Mateo joins after 9-8.** Offer Kyle four honest, warm lines, recommended first. He still needs his wall print: a function in `Tools/art/paw_print.py` (big cat, id `kael`) and a weight in `MuralReveal.cs` `Weight()`.
-- 9-9: Ari's twenty names are sung back to him. It must still land after the Weaver sang them in 9-5.
-- 9-11: Balam and Mateo face to face; Reyn says he will follow Tezca's calls.
-- A second, quieter campfire for the boys goes in Chapter IX or X.
-- Picture anchors: `cg_16_lagoon_shard` is in 9-8 after. `python3 Tools/story/pictures.py` must print "20 pictures placed".
+## Chapter XI: 22 missions, approved by Kyle (28 Dec), not cut yet
+1 The Warning, 2 The War Council (with Kanek's Chart, old 11-4), 3 The Timber Yard, 4 Aldent's Answer, 5 White Warrior, 6 Night on the Walls, 7 Vesper, 8 The Split, 9 Aurelian, 10 Caelum, 11 The Aqueduct, 12 Thirst, 13 The Spring Run, 14 Elden, 15 The Hill Road, 16 Durgan, 17 The Last Night, 18 Carrasco, 19 The Sunstone, 20 Aldent, 21 The Burning City, 22 The Exile.
+- **Out:** old 11-2, 11-6, 11-8, 11-11, 11-14, 11-20, 11-25 (and 11-4, merged). The numbers in "Chapter XI, already decided" below are the OLD ones.
+- **Who joins: Kyle wants to decide later.** My idea was Garrick and Nsaku after 6, Acoatl after 12, Ishan after 13, Lucien after 14, Bartholomew after 21, Ari at the end.
+- **To pay off from Chapter X:** Mateo's broken sword hand (he fights left-handed); "why would an army carry so much wood?" (Mateo answers at 2); the girl's knock (tock, tock-tock, tock: "come out and play") and her carrying stick; Tezca doesn't want to be chief because it means his father is dead; Mazatl's two cups; Tezca's law, one day like that every week; Ayo and the 43 are in Tlaxcatlan; Aldent has three shards, the city five.
 
 ## How Kyle works
-- Show scene text with SendUserMessage, then one card with ready options, recommended first. Two or three missions a round. **He approves every new line and every big change first.**
+- Show scene text with SendUserMessage, then one card with ready options, recommended first. **One mission at a time (Kyle, 28 Dec).** Say what a new player needs to know, and check `Tools/story/repeats.py`. **He approves every new line and every big change first.**
 - "Needs more" or "I want to change something" with no detail: ask what, with a multi-select card.
 - If he does not answer something, use the recommended option and tell him.
 - In every scene: where they are, where they are going, and why. Clear, interesting, no filler. He likes long scenes and kept Chapter VIII's long ones.
