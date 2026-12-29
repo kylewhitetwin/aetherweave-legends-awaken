@@ -36589,44 +36589,105 @@
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Day. The river spreads out into a forest that stands in water to its knees, black and still as glass. No birds. No wind. Kusi stops talking, which has never happened before.",
+     "text": "Two days by canoe, and they hardly stop. On the second afternoon the river forgets where its banks are. It spreads out under the trees, black and still as glass, until the whole forest is standing in it up to the knees.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then canoes slide out of the trees on every side: giant otters with spears, river dolphins rising pink out of the black water round the canoe, harpy eagles silent on the branches overhead. Every spear turns toward the tiger in the dark coat.",
+     "text": "\"Then stop,\" Moema said, \"and let them find you.\" So they stop. There's no wind. Kusi has stopped talking, which has never happened before.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "A tiger with iron at his belt. The vulture sends his kittens now?",
+     "speaker": "jasper",
+     "text": "So when do they find us?",
      "choices": [],
-     "name": "River Warrior",
+     "emotion": "Frightened",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "We're not with him!",
+     "speaker": "reyn",
+     "text": "They already have. Look up.",
      "choices": [],
-     "emotion": "yelling",
+     "emotion": "Serious",
      "enter": "fade",
      "at": "right"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Harpy eagles are sitting on the branches overhead, grey and silent, with spears across their knees. Then canoes slide out from behind the trees on every side, full of giant otters. Pink river dolphins come up out of the black water. Every spear turns toward the tiger in the dark coat.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "Then you won't mind dying apart from him.",
+     "text": "Iron at his belt. We counted forty like him in the forest this morning.",
+     "choices": [],
+     "name": "River Warrior",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He's not with them. He's with us!",
+     "choices": [],
+     "emotion": "Determined",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then you're with them.",
      "choices": [],
      "name": "River Warrior"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Moema sent us! We're friends of Ari Riverdrum!",
+     "choices": [],
+     "emotion": "Surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "That makes it worse. A growl goes round the ring of canoes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Three summers he's been gone. And now strangers come with iron, and say his name to get past us.",
+     "choices": [],
+     "name": "River Warrior"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Don't hurt them!",
+       "reply": "Nobody gets hurt! Just hold them off!"
+      },
+      {
+       "text": "Stay in the canoe!",
+       "reply": "I'd love to! They're tipping it over!"
+      }
+     ]
     }
    ]
   },
@@ -36635,53 +36696,172 @@
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the warriors circle again, spears up. Tezca shouts the only name he knows from this part of the world.",
+     "text": "The canoe is upside down. The crew stands back to back, up to their chests in black water, and the ring is closing again. There are twice as many as before.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "We're friends of Ari Riverdrum!",
+     "text": "He's loud! He feeds everybody! He tells the one about the caiman!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "Yelling",
      "enter": "fade",
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Every canoe stops.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "",
-     "text": "...Ari? Ari the loud? Ari who sings at the stern so the whole river has to listen?",
+     "text": "Everyone on this river knows the one about the caiman.",
      "choices": [],
      "name": "River Warrior",
      "enter": "fade",
      "at": "right"
     },
     {
-     "kind": "Say",
-     "speaker": "kusi",
-     "text": "That's him! I've never met him, but that's him!",
-     "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerleft"
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca has nothing else.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then, behind him, somebody starts to sing.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's the Weaver. It isn't a good voice, and it's shaking with cold. And it isn't the rowing song. It's the quiet one, the one Ari sings by the canoe at night, when he thinks everybody's asleep.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's only names. One, and then a stop. Another one, and a stop, as if somebody were supposed to answer.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A spear goes down into the water. Then another.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the ninth name, one of the paddlers puts his hand over his mouth. Nobody interrupts. The Weaver sings all twenty.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Take them to the Queen.",
+     "text": "...That's his crew. That's the order they sit in.",
      "choices": [],
      "name": "River Warrior"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca turns round and stares at the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How do you know that?",
+     "choices": [],
+     "emotion": "Surprised"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "He sings it every night.",
+       "reply": "Every night? ...I was always asleep."
+      },
+      {
+       "text": "I was awake. On the beach.",
+       "reply": "By the white cliffs? I didn't hear a thing."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He never told us he had a crew. He only said that he likes to sing.",
+     "choices": [],
+     "emotion": "Sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My brother's in that song. Second bench. He's been at the river's mouth for three summers, waiting for that loud idiot to come home.",
+     "choices": [],
+     "name": "River Warrior"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His voice goes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He's alive? Ari?",
+     "choices": [],
+     "name": "River Warrior"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I've never met him! But everybody says he's VERY alive!",
+     "choices": [],
+     "emotion": "Happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The warrior laughs as if he'd forgotten how. He reaches down, and pulls the Weaver up out of the water.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Spears up! And somebody turn that canoe over. The Queen has to hear this.",
+     "choices": [],
+     "name": "River Warrior"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at Mateo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And him?",
+     "choices": [],
+     "name": "River Warrior"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He's mine. I'm watching him.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
     }
    ]
   },
@@ -36690,94 +36870,229 @@
    "owner": "",
    "episode": -1,
    "title": "Queen Jaci",
-   "background": "palace",
+   "background": "reeds",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Deep in the flooded forest, the trees open on a black lake, and on the lake there is a city: houses on great rafts lashed together, bridges of vine between them, carved poles where harpy eagles sit like guards, dolphins sliding under the boardwalks. A city outsiders swear isn't there.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Tlachi.",
+     "text": "Deep in the flooded forest, the trees stop. There's a black lake with the evening sky lying in it, and on the lake there's a city: houses on great rafts, and bridges of vine between them. Harpy eagles sit on the carved posts like guards. Dolphins slide along under the boardwalks, to get a better look at the visitors.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "My warriors say you speak the name of my sister's son. Say it again.",
+     "speaker": "kusi",
+     "text": "My teachers said this place wasn't real.",
      "choices": [],
-     "name": "Queen Jaci",
+     "emotion": "Awe",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Ari Riverdrum. He's a canoe captain on our lake, in the north. He took us across the sea to Ek'chan.",
+     "speaker": "",
+     "text": "Good.",
      "choices": [],
+     "name": "River Warrior",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Queen sits back, slowly.",
+     "text": "People come out of their houses to see. When Mateo walks past, a mother pulls her little boy indoors. He keeps his eyes on the boards.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls, and a spear taller than Tlachi across her knees. The warrior bends down and says one thing in her ear.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She doesn't move. But the pearls have started to shake.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Three summers ago, a light came down on the river at dawn and took him out of the stern of his own canoe. His crew have waited at the river's mouth ever since. They light a fire every night so he can find his way home.",
+     "text": "They tell me that one of you knows a song. Who taught it to you?",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Ari did. He doesn't know it.",
+       "reply": "No. He'd have told you it was a rowing song."
+      },
+      {
+       "text": "Nobody. I heard him at night.",
+       "reply": "At night. Yes. He never could sleep without saying goodnight to all of them."
+      }
+     ],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Ari is my sister's son. Three summers ago a light came down on the river at dawn, and lifted him out of his own canoe. He was in the middle of a verse.",
      "choices": [],
      "name": "Queen Jaci"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And he is... well?",
+     "text": "His crew went down to the river's mouth, and lit a fire, so that he could find his way back. I've ordered them home four times. They send me back a fish.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She's holding the spear very tightly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So tell me the truth, boy, even if it's hard. Is he well?",
      "choices": [],
      "name": "Queen Jaci"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He's the loudest person I know.",
+     "text": "He sang all the way to Ek'chan. I couldn't hear out of this ear for two days.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "Happy",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Something in the Queen's face breaks, and then she laughs.",
+     "text": "Something in the Queen's face breaks. Then she laughs, until she has to wipe her eyes.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Then it is him.",
+     "text": "That's him.",
      "choices": [],
      "name": "Queen Jaci"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Queen Jaci, a vulture called Carrasco is going to your lagoon. We came to stop him.",
+     "text": "Queen Jaci, there's a vulture on his way to your lagoon. Carrasco.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The laugh goes. She looks past Tezca, at Mateo.",
+     "text": "The laugh goes.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "So you want the sun's stone too. Everyone does. And this one came with the vulture.",
+     "text": "I know. My eagles have counted his men. And I know what he wants. What do you want?",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca could say it nicely. He thinks about it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The same thing.",
+     "choices": [],
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "All round the platform, the spears come up again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "That stone has slept in our water since before my grandmother's grandmother. It never hurt anybody. Why should it leave, because strangers want it?",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm not asking you to give it to me. I'm asking who pays for it, if it stays.",
+     "choices": [],
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's very quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We came past a village. He asked them the way eleven times. There's one roof left. And it wasn't even their stone.",
+     "choices": [],
+     "emotion": "Sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "We saw the smoke. ...Whose village?",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Moema's.",
+     "choices": [],
+     "emotion": "Sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Queen shuts her eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Moema taught me to paddle.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "When she opens them, she's looking at Mateo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And this one came with the vulture.",
      "choices": [],
      "name": "Queen Jaci"
     },
@@ -36785,9 +37100,7 @@
      "kind": "Say",
      "speaker": "kael",
      "text": "Yes.",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -36799,61 +37112,95 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo unbuckles his sword and lays it on the boards at her feet.",
+     "text": "He unbuckles his sword, and lays it on the boards at her feet.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "I ate your people's fish and brought them fire. I won't ask your pardon. Let me stand in front of your lagoon.",
+     "text": "I ate their fish, and I brought them fire. I won't ask your pardon. Let me stand in front of your lagoon.",
      "choices": [],
-     "emotion": "determined"
+     "emotion": "Determined"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For a long moment the Queen says nothing. Then she pushes the sword back to him with her foot.",
+     "text": "She doesn't answer him. She looks at Reyn.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Stand, then. And you, prince. Why should I let a boy from the north anywhere near the sun's stone?",
+     "text": "They say you watch him. What have you seen?",
      "choices": [],
      "name": "Queen Jaci"
     },
     {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "We'll fight beside you.",
-       "reply": "I'm not here to take it from you. I'm here to stand with you."
-      },
-      {
-       "text": "Because Ari would.",
-       "reply": "Because Ari would. You know he would."
-      }
-     ]
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn takes his time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He carried water until his hands bled. ...I'm still watching.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Queen pushes the sword back to Mateo with her foot.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...My sister's son always did pick his crew well.",
+     "text": "Stand, then.",
      "choices": [],
      "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I promise you nothing about the stone, little prince. Get the vulture out of my water. Then ask me again.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's fair.",
+     "choices": [],
+     "emotion": "Serious"
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "Carrasco is one day ahead.",
+     "text": "He'll reach the lagoon tonight. He'll start at first light. He doesn't like deep water in the dark.",
+     "choices": [],
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then eat, and sleep. We leave before the sun does.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She stands up, and she's even taller than the spear.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Outsiders say my city doesn't exist. Good. Let the vulture find out it does.",
+     "text": "Outsiders say my city doesn't exist. Good. Let the vulture find out that it does.",
      "choices": [],
      "name": "Queen Jaci"
     }
