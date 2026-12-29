@@ -690,11 +690,14 @@ namespace Aetherweave
 
         public void Toast(string s)
         {
-            var p = UI.Panel(toastLayer, new Color32(23, 19, 16, 245));
-            UI.Place(p.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -120 - toastLayer.childCount * 70), new Vector2(900, 60));
+            // tall enough for its carved frame, and the small frame (Kyle's farm, 29 Dec: the words lay on the gold)
+            var p = UI.Image(toastLayer, new Color32(23, 19, 16, 245), UI.RoundedSmall, "Toast");
+            UI.Trim(p, UI.SandstoneDark);
+            UI.Place(p.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -132 - toastLayer.childCount * 96), new Vector2(900, 86));
             p.raycastTarget = false;
             var t = UI.Text(p.transform, s, 26, UI.Ink, TextAnchor.MiddleCenter);
-            UI.Fill(t.rectTransform, 16, 0, 16, 0);
+            UI.Fill(t.rectTransform, 30, 14, 30, 14);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate;
             var cg = p.gameObject.AddComponent<CanvasGroup>();
             cg.blocksRaycasts = false;
             StartCoroutine(ToastLife(p.gameObject, cg));

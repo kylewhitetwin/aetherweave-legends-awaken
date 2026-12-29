@@ -262,7 +262,7 @@ namespace Aetherweave
             float h = FarmArt.CardHeight(c.id) * new[] { 0.6f, 0.72f, 0.85f, 0.9f, 0.95f }[Mathf.Clamp(v.stage, 0, 4)];
             var rng = new System.Random(v.i * 31 + v.stage);
             // two double rows with the tender's path between them, thick as a real field (Kyle, 29 Dec: they looked thin)
-            var across = quality == 0 ? new[] { -0.85f, 0.85f } : new[] { -1.06f, -0.7f, 0.7f, 1.06f };
+            var across = new[] { -1.06f, -0.7f, 0.7f, 1.06f };
             int deep = quality == 0 ? 4 : 5;
             for (int r = 0; r < deep; r++)
                 for (int k = 0; k < across.Length; k++)
