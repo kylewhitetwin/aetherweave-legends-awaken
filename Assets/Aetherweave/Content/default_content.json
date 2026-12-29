@@ -40312,7 +40312,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "He can't come. The clinic's full of fever from the coast. He's put bandages in every bag, though. And in my helmet.",
+     "text": "He can't come. The clinic's full of fever from the coast. He's put bandages in every bag, though. And in my belt.",
      "choices": [],
      "enter": "fade",
      "at": "centerright"
@@ -40514,66 +40514,86 @@
    "background": "wind_plaza",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Evening. The gates of Ehecatepec are standing open, and nobody is guarding them.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "The gates are open.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Where are the guards?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's the city of the wind. Every house has a little clay whistle on its roof, so that the wind can sing when it goes by. They're all still singing. It's the only sound there is.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "In every doorway, the curtain is tied back. There's supper on the mats, days old. In one house, there's a board game on the floor, with the beans still on it. Somebody was winning. In another, there's a ball of maize dough with one small handprint in it.",
+     "text": "Ehecatepec is the city of the wind. Every house has a little clay whistle on its roof, so that the wind can sing when it goes by. They're all still singing. It's the only sound there is.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "Hello?",
+     "text": "Hello? ...Hello?",
      "choices": [],
-     "emotion": "frightened",
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Three days ago I was saying hello to a whole market.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There's supper on the mats in here. It's days old.",
+     "choices": [],
+     "emotion": "sad",
      "enter": "fade",
-     "at": "left"
+     "at": "centerleft"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "It comes back to him off the walls. Three days ago, he was saying hello to a whole market.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Reyn has crouched down in the middle of the street. He runs one finger along the stones, and looks at it.",
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "They were playing a game in this one. The beans are still on the board. Somebody was winning.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And somebody was making dough. There's a handprint in it. It's so small.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
      "speaker": "reyn",
-     "text": "This has been swept. Today.",
+     "text": "This street's been swept. Today.",
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
-     "at": "right"
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "Who'd sweep an empty city?",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Reyn doesn't know. But he stops putting his feet down so hard.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I don't know. Walk quietly.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -40584,7 +40604,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Flower garlands, trodden into the stones. An overturned drum. A long feast table, on its side, and a whole roast turkey that nobody ever cut. There's still copal burning in one bowl, sweet and thin. And sandals. There are hundreds and hundreds of sandals, in every size.",
+     "text": "Flower garlands, trodden into the stones. A feast that nobody ate. And sandals. There are hundreds and hundreds of sandals, in every size.",
      "choices": []
     },
     {
@@ -40592,14 +40612,12 @@
      "speaker": "tezca_prince",
      "text": "Where is everyone?",
      "choices": [],
-     "emotion": "frightened",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "frightened"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody answers him. Kusi sits down on the steps, very suddenly, as if his legs had stopped.",
+     "text": "Kusi sits down on the steps, very suddenly, as if his legs had stopped.",
      "choices": []
     },
     {
@@ -40651,7 +40669,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks something up from the stones: a scabbard, long enough for a sword that's taller than Tochin. The strap has snapped.",
+     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up a long scabbard. The strap has snapped.",
      "choices": []
     },
     {
@@ -40667,15 +40685,30 @@
      "kind": "Picture"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then they hear it. It's very low, and it's coming from the far side of the plaza. It isn't a drum, and it isn't a flute. None of them has ever heard anything like it.",
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Listen. What is that?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It isn't a drum.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It isn't a flute.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A black hare in torn black and red is sitting on the temple steps, playing on something made of bone. One of his long ears is turned toward them. The other one is turned toward the plaza, as if somebody there were still talking. In front of him, the sandals have been put in rows. They're in pairs.",
+     "text": "A black hare in torn black and red is sitting on the temple steps, playing on something made of bone. In front of him, the sandals have been put in rows. They're in pairs.",
      "choices": []
     },
     {
@@ -40684,18 +40717,12 @@
      "text": "You'll be looking for this.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He's holding out one very small sandal.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca walks over, and puts the other one down next to it. He does it very carefully.",
+     "text": "He's holding out one very small sandal. Tezca puts the other one down next to it, very carefully.",
      "choices": []
     },
     {
@@ -40716,7 +40743,9 @@
      "speaker": "tezca_prince",
      "text": "Did you see what happened?",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -40737,7 +40766,9 @@
      "speaker": "bram",
      "text": "What are you playing them?",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -40746,10 +40777,11 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He plays three notes. Somehow, it does sound like bread.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "...It does sound like bread.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -40770,7 +40802,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -40779,15 +40811,22 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He lays his hand flat on the strings. They listen. There's the wind. There's a loose curtain. And then, a long way off to the east, there's one tiny cough, with a hand over it.",
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I can't hear anything.",
      "choices": []
     },
     {
      "kind": "Say",
+     "speaker": "reyn",
+     "text": "...I can. That was a cough. Somebody put a hand over it.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
      "speaker": "noct",
-     "text": "The storehouses. They're trying very hard not to be heard. I didn't go in. I'm told that I don't have a comforting face.",
+     "text": "The storehouses, to the east. They're trying very hard not to be heard. I didn't go in. I'm told that I don't have a comforting face.",
      "choices": []
     },
     {
@@ -40806,12 +40845,6 @@
      ]
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He gets up, and looks back at the rows.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "noct",
      "text": "Excuse me. I won't be long.",
@@ -40820,7 +40853,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He isn't talking to the crew.",
+     "text": "He isn't talking to the crew. He's talking to the rows.",
      "choices": []
     }
    ]
