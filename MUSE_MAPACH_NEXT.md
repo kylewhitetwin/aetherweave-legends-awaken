@@ -30,7 +30,7 @@ The big sheet you sent is lovely, and it's in the game as it is. These should lo
 
 ## 3. One more small figure
 
-`jasper_chibi/mail_carry.png`, 1024 x 1024, transparent: mid-run, facing right, the bundle of letters on his back with the strap across his forehead, and one folded letter held up. No knife in his hand. Same size as `idle_good.png`, feet on y = 980.
+`jasper_chibi/mail_carry.png`, 1024 x 1024, transparent: mid-run, facing right, the bundle of letters on his back with the strap across his forehead, and one folded letter held up. No knife in his hand. Same size as `idle.png`, feet on y = 980.
 
 ## 4. His Ultimate video
 
