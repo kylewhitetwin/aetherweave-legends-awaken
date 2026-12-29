@@ -274,6 +274,7 @@ namespace Aetherweave
                 case "renzo": return 1.25f;
                 case "thane": return 1.35f;
                 case "kael": return 1.2f;
+                case "noct": return 0.9f;
                 case "bram": return 1.5f;
             }
             return 1f;
