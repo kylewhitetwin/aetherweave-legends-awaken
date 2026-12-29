@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Aetherweave
 {
     /// <summary>
-    /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the first twelve are in the review doc under "Favours", the last three are only here): three a day at the
-    /// Hearth, one of them for a pair. Somebody asks, you pick who helps, he gets his line (or the favour's "anyone else" line),
+    /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the first twelve are in the review doc under "Favours", the last three are only here): two a day at the
+    /// Hearth, one of them for a pair (Kyle, 28 Dec: was three, at 20 beans each). Somebody asks, you pick who helps, he gets his line (or the favour's "anyone else" line),
     /// and one small choice changes the reply. The right hero earns more bond, and the right pair counts toward their pair scene
     /// (step 6). A hero helps once a day. These are Act 1's, set in the city; in Act 2 the camp's people ask their own (Camp.cs).
     /// </summary>
@@ -31,7 +31,7 @@ namespace Aetherweave
             public int beansA;
         }
 
-        public const int Daily = 3, RightBond = 30, OtherBond = 15, AskerBond = 10, Beans = 20;
+        public const int Daily = 2, RightBond = 30, OtherBond = 15, AskerBond = 10, Beans = 30;
 
         static readonly List<Favour> all = Build();
         public static List<Favour> All { get { return all; } }
@@ -154,7 +154,7 @@ namespace Aetherweave
             s.favourDay = Game.Today; s.favoursDone.Clear(); s.favourHelpers.Clear();
         }
 
-        /// <summary>A day's three: a pair favour and two for one hero, going round the whole list before any comes back.</summary>
+        /// <summary>A day's two: one for one hero and one for a pair, each going round the whole list before any comes back.</summary>
         public static List<Favour> OnDay(int day) { return OnDay(day, all); }
 
         /// <summary>The same from a list of its own (the camp's).</summary>
@@ -162,7 +162,7 @@ namespace Aetherweave
         {
             var pairs = from.FindAll(f => f.pair); var solos = from.FindAll(f => !f.pair);
             int d = ((day % 10000) + 10000) % 10000;
-            return new List<Favour> { solos[(d * 2) % solos.Count], solos[(d * 2 + 1) % solos.Count], pairs[d % pairs.Count] };
+            return new List<Favour> { solos[d % solos.Count], pairs[d % pairs.Count] };
         }
 
         /// <summary>Today's favours: the city's, or the camp's in Act 2 (none when the camp's words aren't in this build). TEST MODE (remove before release): all of them.</summary>
@@ -173,7 +173,7 @@ namespace Aetherweave
             return TestMode.On ? new List<Favour>(from) : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, from);
         }
 
-        /// <summary>The three who stand in the favours view (test mode lists every favour, but only three fit).</summary>
+        /// <summary>The two who stand in the favours view (test mode lists every favour, but only two fit).</summary>
         public static List<Favour> Here()
         {
             var l = Today();

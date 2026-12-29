@@ -9,11 +9,10 @@ namespace Aetherweave
 {
     /// <summary>
     /// The Hearth (owner, 26 Dec 2026: "The Hearth plan", step 3): three heroes stand by the fire, big and close (HearthDay picks
-    /// them: the pinned favourite in the middle, then news, then the day's draw). One greets you, then two trade a line. A
-    /// townsperson with news stands at the edge. Tap a hero to talk, spend time or pin him; "All heroes" pulls up the roster
+    /// them: the pinned favourite in the middle, then news, then the day's draw). One greets you, then two trade a line. Tap a hero to talk, spend time or pin him; "All heroes" pulls up the roster
     /// drawer; "Places" lists the places with open scenes and who is there; "Keepsakes" opens their shelf.
     /// Kyle, 26 Dec: swipe (or the arrows) to look another way, in the plaza (Act 1) or the camp (Act 2). On the left a pair stand
-    /// talking (HearthDay.PairHere; tap them for their scenes); on the right are the people with the day's favours. "Favours"
+    /// talking (HearthDay.PairHere; tap them for their scenes); on the right are the people with the day's favours, and a townsperson with news at the edge. "Favours"
     /// looks that way, and there it opens the whole list.
     /// </summary>
     public partial class HearthScreen : GameScreen
@@ -35,8 +34,7 @@ namespace Aetherweave
         [AutoStaticsCleanup] static HearthPlaces.View? back;
         float W, H;
 
-        // where each stands, by importance: the middle, the left, the right (share of the screen's width)
-        static readonly float[] SpotX = { 0.535f, 0.29f, 0.79f };
+        HearthFit.Spot[] spots;   // where each by the fire stands, in fire's order (the middle, the left, the right)
 
         public override void Build()
         {
@@ -68,14 +66,24 @@ namespace Aetherweave
             GameRoot.I.StartCoroutine(Arrive(chat));
         }
 
-        /// <summary>Three heroes, big and close, and a townsperson with news.</summary>
+        /// <summary>Three heroes, big and close, each with room for his own width (HearthFit).</summary>
         void Middle(RectTransform view)
         {
-            Citizens.Type who = null; string title = null, news = null;
-            if (Hearth.Act2 ? Camp.ExileLine(HearthDay.Roll("town"), out who, out title, out news) : LodgeCityScreen.TownNews(HearthDay.Roll("town"), out who, out title, out news)) Townsperson(view, who, title, news);
+            var row = fire.Count >= 3 ? new[] { 1, 0, 2 } : fire.Count == 2 ? new[] { 1, 0 } : new[] { 0 };   // left to right
+            spots = new HearthFit.Spot[fire.Count];
+            if (fire.Count == 0) return;
+            var names = new List<string>(); var scale = new List<float>();
+            foreach (var i in row)
+            {
+                var h = Game.Owned(fire[i].id);
+                var p = fire[i].GetPortrait(h != null ? h.costume : 0);
+                names.Add(p != null ? p.name : null); scale.Add(i == 0 ? 1f : 0.94f);
+            }
+            var at = HearthFit.Row(names, scale, 24f, W - 24f, Mathf.Min(820f, H * 0.78f), 520f);
+            for (int k = 0; k < row.Length; k++) spots[row[k]] = at[k];
             // the sides first, so the one in the middle stands in front
             for (int i = fire.Count - 1; i >= 0; i--) Stand(view, fire[i], i);
-            for (int i = 0; i < fire.Count; i++) Nameplate(view, fire[i], SpotX[i] * W);
+            for (int i = 0; i < fire.Count; i++) Nameplate(view, fire[i], spots[i].body);
         }
 
         // ---------- looking around ----------
@@ -119,9 +127,9 @@ namespace Aetherweave
         GameObject Arrow(int dir)
         {
             var v = views[at + dir];
-            var side = new Vector2(dir < 0 ? 0f : 1f, 0.55f);
+            var side = new Vector2(dir < 0 ? 0f : 1f, 1f);
             var holder = UI.Node("Arrow", root);
-            UI.Place(holder, side, side, new Vector2(dir < 0 ? 18 : -18, 0), new Vector2(170, 170));
+            UI.Place(holder, side, side, new Vector2(dir < 0 ? 18 : -18, -258), new Vector2(170, 170));   // under the talk bubble, above whoever stands at the edge
             var b = UI.Button(holder, dir < 0 ? "‹" : "›", () => Look(at + dir), BtnStyle.Dark, 50);
             UI.Place((RectTransform)b.transform, new Vector2(side.x, 1), new Vector2(side.x, 1), Vector2.zero, new Vector2(112, 112));
             var name = UI.Text(holder, HearthPlaces.ViewName(Hearth.Act2, v), 24, UI.Parchment, dir < 0 ? TextAnchor.UpperLeft : TextAnchor.UpperRight, false, FontStyle.Bold);
@@ -186,14 +194,17 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
 
-        /// <summary>The day's three favours: whoever asks stands here with a mark over the name, until it's done.</summary>
+        /// <summary>The day's favours: whoever asks stands here, in the middle, with a mark over the name until it's done; a
+        /// townsperson with news stands at the right edge (Kyle, 28 Dec: moved from the fire, where the heroes need the room).</summary>
         void FavourView(RectTransform view)
         {
             var list = Favours.Here();
+            Citizens.Type who = null; string title = null, news = null;
+            if (Hearth.Act2 ? Camp.ExileLine(HearthDay.Roll("town"), out who, out title, out news) : LodgeCityScreen.TownNews(HearthDay.Roll("town"), out who, out title, out news)) Townsperson(view, who, title, news);
             for (int i = 0; i < list.Count; i++)
             {
                 var f = list[i];
-                float x = W * (list.Count == 1 ? 0.5f : 0.25f + 0.5f * i / (list.Count - 1));
+                float x = W * (list.Count == 1 ? 0.5f : 0.36f + 0.26f * i / (list.Count - 1));
                 bool done = Favours.Done(f);
                 Sprite s = null; float tall = 1.75f;
                 var hero = string.IsNullOrEmpty(f.hero) ? null : Game.DB.Character(f.hero);
@@ -270,15 +281,15 @@ namespace Aetherweave
             int costume = h != null ? h.costume : 0;
             var portrait = c.GetPortrait(costume);
             var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
-            float size = Mathf.Min(820f, H * 0.78f) * (spot == 0 ? 1f : 0.9f);
+            float size = spots[spot].size;
             // his picture stops at its own edges (a cape, a sword): both sides fade out, so there's no straight cut beside the next hero
             var stand = UI.Node("Stand_" + c.id, view);
             stand.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(Mathf.RoundToInt(size * 0.09f), 0);
             var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
             UI.Fill(art.rectTransform);
-            UI.Place(stand, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(SpotX[spot] * W, 0), new Vector2(size, size));
+            UI.Place(stand, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(spots[spot].art, 0), new Vector2(size, size));
             UI.Click(art, () => HeroMenu(c));
-            standing.Add(new Standing { c = c, art = stand, x = SpotX[spot] * W, phase = spot * 1.9f });
+            standing.Add(new Standing { c = c, art = stand, x = spots[spot].body, phase = spot * 1.9f });
         }
 
         void Nameplate(RectTransform view, CharacterData c, float x)
@@ -304,8 +315,8 @@ namespace Aetherweave
         {
             var s = Citizens.Full(t.key);
             if (s == null) return;
-            float h = H * 0.56f * Mathf.Clamp(t.height / 1.8f, 0.6f, 1.1f), w = h * s.rect.width / Mathf.Max(1f, s.rect.height), x = W * 0.105f;
-            var img = UI.Image(view, new Color(0.86f, 0.82f, 0.8f, 1f), s, "Townsperson");   // a step back from the fire
+            float h = H * 0.56f * Mathf.Clamp(t.height / 1.8f, 0.6f, 1.1f), w = h * s.rect.width / Mathf.Max(1f, s.rect.height), x = W * 0.88f;
+            var img = UI.Image(view, new Color(0.86f, 0.82f, 0.8f, 1f), s, "Townsperson");   // a step back from the others
             img.preserveAspect = true;
             UI.Place(img.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0), new Vector2(x, 134), new Vector2(w, h));
             UI.Click(img, () => { int id = ++chat; GameRoot.I.StartCoroutine(Alone(id, Citizens.Voice(t), title, line, x)); });
@@ -352,7 +363,7 @@ namespace Aetherweave
         IEnumerator Opening(int id)
         {
             var first = fire[0];
-            yield return Say(id, first, first.ShortName, Game.DB.Greeting(first, DateTime.Now.Hour), SpotX[0] * W);
+            yield return Say(id, first, first.ShortName, Game.DB.Greeting(first, DateTime.Now.Hour), spots[0].body);
             foreach (var s in HearthDay.Banter(fire))
             {
                 var at = standing.Find(x => x.c == s.who);

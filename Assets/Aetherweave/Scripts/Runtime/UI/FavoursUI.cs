@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// The favour board (the Hearth plan, step 5): today's three, the asking, and who helps. You can back out until you press Send;
+    /// The favour board (the Hearth plan, step 5): today's two, the asking, and who helps. You can back out until you press Send;
     /// then the Hearth plays the scene (HearthScreen.PlayFavour).
     /// </summary>
     public static class FavoursUI
@@ -17,7 +17,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(960);
             GameRoot.ModalTitle(m, "Favours");
             var today = Favours.Today();
-            GameRoot.ModalText(m, "Three a day. Pick who helps.", 22, UI.Mute);
+            GameRoot.ModalText(m, "Two a day. Pick who helps.", 22, UI.Mute);
             var list = HearthScene.ListIn(m, today.Count);
             foreach (var f in today)
             {
