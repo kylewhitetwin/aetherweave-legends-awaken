@@ -53,6 +53,7 @@ namespace Aetherweave
                     for (int i = 0; i < 8; i++) int.TryParse(parts[i], out v[i]);
                     Write(s, v);
                 }
+                RestoreLevels(s);
                 RestoreTotems(s);
                 RemoveLentHeroes(s);
                 PlayerPrefs.SetInt(Key, 0);
@@ -88,10 +89,54 @@ namespace Aetherweave
             var v = Read(s);
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
             if (FillTotems(s)) changed = true;
+            if (MaxLevels && FillLevels(s)) changed = true;
             if (Farm.Count(Farm.SeedId("maize")) < 99) { Farm.FillForTest(); changed = true; }
             if (!changed) return;
             Write(s, v);
             Game.Commit();
+        }
+
+        // ---------- every hero at the top level (Kyle, 29 Dec) ----------
+
+        const string MaxKey = "aw.test.maxlevel", LevelsKey = "aw.test.levels";
+
+        /// <summary>Settings switch under Test mode: every hero stands at the level cap while both are on. Each hero's real level and EXP
+        /// are remembered and come back when either is turned off (EXP earned meanwhile doesn't count).</summary>
+        public static bool MaxLevels
+        {
+            get { return PlayerPrefs.GetInt(MaxKey, 0) == 1; }
+            set
+            {
+                PlayerPrefs.SetInt(MaxKey, value ? 1 : 0); PlayerPrefs.Save();
+                if (Game.Save == null || !On) return;
+                if (value) TopUp(); else { RestoreLevels(Game.Save); Game.Commit(); }
+            }
+        }
+
+        static bool FillLevels(SaveData s)
+        {
+            int cap = Game.LevelCap; bool changed = false; string kept = null;
+            foreach (var h in s.heroes)
+            {
+                if (h == null || h.level >= cap) continue;
+                if (kept == null) kept = PlayerPrefs.GetString(LevelsKey, "");
+                if (!("," + kept).Contains("," + h.id + ":")) kept += (kept.Length > 0 ? "," : "") + h.id + ":" + h.level + ":" + h.xp;   // his real level, the first time only
+                h.level = cap; h.xp = 0; changed = true;
+            }
+            if (changed) { PlayerPrefs.SetString(LevelsKey, kept); PlayerPrefs.Save(); }
+            return changed;
+        }
+
+        static void RestoreLevels(SaveData s)
+        {
+            foreach (var part in PlayerPrefs.GetString(LevelsKey, "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                var p = part.Split(':'); int level, xp;
+                if (p.Length != 3 || !int.TryParse(p[1], out level) || !int.TryParse(p[2], out xp)) continue;
+                var h = s.heroes.Find(x => x != null && x.id == p[0]);
+                if (h != null) { h.level = level; h.xp = xp; }
+            }
+            PlayerPrefs.DeleteKey(LevelsKey); PlayerPrefs.Save();
         }
 
         /// <summary>Tops up the three general Totems. The first time, it remembers your real ones, each hero's own ones and his stars and rank

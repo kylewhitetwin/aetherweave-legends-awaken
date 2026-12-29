@@ -28,9 +28,6 @@ namespace Aetherweave
             var d = DungeonSys.Dungeon;
             if (d == null || d.floors.Count == 0) { GameRoot.I.Navigate(ScreenId.Events); return; }
             Cavern(root, d, 1f);
-            // the path lies on a dark foot across the whole screen, the title on a dark brow
-            var ink = new Color(0.012f, 0.045f, 0.04f, 1f); var clear = ink; clear.a = 0f;
-            Shade(root, 0.17f, 0.31f, clear, ink); Shade(root, 0f, 0.17f, ink, ink);   // whole where the painting ends
             Shade(root, 0.83f, 1f, new Color(0.012f, 0.045f, 0.045f, 0.88f), new Color(0.012f, 0.045f, 0.045f, 0f));
             frame = ResultsUI.Frame(root, "Roots");
             Draw();
@@ -52,6 +49,9 @@ namespace Aetherweave
             var pic = UI.Image(back.transform, new Color(light, light, light, 1f), d.background, "Cavern");
             pic.type = Image.Type.Simple; pic.raycastTarget = false;
             pic.gameObject.AddComponent<RootsCover>();
+            // it ends above the bottom of the screen: a dark foot takes over, whole where the painting stops
+            var ink = new Color(0.012f, 0.045f, 0.04f, 1f); var clear = ink; clear.a = 0f;
+            Shade(parent, 0.17f, 0.31f, clear, ink); Shade(parent, 0f, 0.17f, ink, ink);
         }
 
         static void Shade(RectTransform parent, float from, float to, Color top, Color bottom)
@@ -115,7 +115,7 @@ namespace Aetherweave
             }
             else if (!st.finished)
             {
-                Press(frame, st.cleared > 0 ? "Stop here, keep the relic" : "Stop here", AskStop, BtnStyle.Dark, 32, 1440, 784, 440, 106);
+                Press(frame, st.cleared > 0 ? "Stop with the relic" : "Stop here", AskStop, BtnStyle.Dark, 32, 1440, 784, 440, 106);
                 if (st.offer.Count > 0) Press(frame, "Choose a blessing", () => ShowBlessings(false), BtnStyle.Gold, 42, 1440, 904, 440, 130);
                 else Press(frame, "Fight floor " + (st.cleared + 1), DungeonSys.Fight, BtnStyle.Gold, 46, 1440, 904, 440, 130, DungeonSys.Alive > 0);
             }

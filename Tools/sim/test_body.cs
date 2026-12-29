@@ -90,6 +90,12 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
   var b=new BattleEngine(st,team,cfg,9); b.NextWave(); var tx=new List<string>();
   while(!b.over && b.totalTurns<400){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave();continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current; List<BattleEvent> ev; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); ev=b.HeroAct(u,k,t);} else ev=b.EnemyAct(u); foreach(var e in ev) if(e.text!=null) tx.Add(e.text); b.EndTurn(u);} return tx; };
+{ // test mode's max level switch gives every hero's real level back (29 Dec)
+  bool tm=TestMode.On, mx=TestMode.MaxLevels; TestMode.Set(false); TestMode.MaxLevels=false; var SV=Game.Save; bool mine=SV.heroes.Count==0; if(mine) SV.heroes.Add(new HeroSave{id="tezca"}); var a0=SV.heroes[0]; int l0=a0.level, x0=a0.xp; a0.level=7; a0.xp=33; int n0=SV.heroes.Count;
+  TestMode.Set(true); bool plain=a0.level==7; TestMode.MaxLevels=true; bool all=SV.heroes.TrueForAll(h=>h.level==Game.LevelCap)&&SV.heroes.Count>n0; TestMode.MaxLevels=false; bool back=a0.level==7&&a0.xp==33;
+  TestMode.MaxLevels=true; TestMode.TopUp(); TestMode.Set(false); bool back2=a0.level==7&&a0.xp==33&&SV.heroes.Count==n0;
+  Check(plain&&all&&back&&back2,"test mode: max level heroes on and off, real levels back ("+plain+all+back+back2+")");
+  TestMode.MaxLevels=mx; a0.level=l0; a0.xp=x0; if(mine) SV.heroes.Remove(a0); TestMode.Set(tm); }
 { // the health bars follow the hits (29 Dec): what each event says is left, played in order, ends at the real health
   int acts=0, off=0, rises=0; string first="";
   foreach(var ids in new[]{ new[]{"vesper","griff","reyn","caelum","hildergrant"}, new[]{"hector","durgan","tezca","elden","rowan"}, new[]{"bartholomew","ollin","aurelian","kael","kemmet"}, new[]{"lanu","bram","corin","thane","cuica"} })
