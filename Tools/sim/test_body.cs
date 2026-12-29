@@ -1375,7 +1375,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<int,string[],SaveData> Fresh=(lv,ids)=>{ var sv=new SaveData(); foreach(var id in ids) sv.heroes.Add(new HeroSave{id=id,level=lv}); sv.team=new List<string>(ids); while(sv.team.Count<5) sv.team.Add(""); Use(sv); StageRules.Focus(null); return sv; };
   Func<SaveData,string> Json=sv=>string.Join(",",sv.team.ToArray())+"|"+string.Join(",",sv.heroes.ConvertAll(h=>h.id+h.level+"/"+h.xp+"/"+h.bond+"/"+h.bondPoints).ToArray())+"|"+string.Join(",",sv.presets.ConvertAll(q=>string.Join("+",q.members.ToArray())).ToArray());
   Func<List<HeroEntry>,string> Ids=l=>string.Join(",",l.ConvertAll(e=>e.character.id+(e.loan?"*":"")).ToArray());
-  StageData s419=db.Stage("4-13"), s617=db.Stage("6-10"), s1011=db.Stage("10-7"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-3"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
+  StageData s419=db.Stage("4-13"), s617=db.Stage("6-10"), s1011=db.Stage("10-9"), s1123=db.Stage("11-23"), s1126=db.Stage("11-26"), s1128=db.Stage("11-28"), s24=db.Stage("2-3"), s1116=db.Stage("11-16"), s11=db.Stage("1-1");
   Check(s419!=null&&s419.requiredHero=="tezca_prince"&&s617.soloHero=="bram"&&s1011.requiredHero=="bram"&&s1123.soloHero=="bram"&&s1126.requiredHero=="kael"&&s1128.soloHero=="tezca_prince"&&db.stages.FindAll(x=>StageRules.Required(x)!=null).Count==8,"loans: the story picks the fighter in Kyle's seven fights and Balam's, and no others");
   { var s110=db.Stage("1-10"); Fresh(5,new[]{"tezca_prince","pip","rowan","hector","reyn"}); var e110=Game.StageEntries(s110); var b110=e110.Find(x=>x.character.id=="bram"); int w110=0; for(int k=0;k<300;k++) if(BattleEngine.Simulate(s110,Game.StageEntries(s110),cfg,k,3000).won) w110++;
     Check(s110.isBoss&&s110.requiredHero=="bram"&&s110.joins.Count==1&&s110.joins[0]=="bram"&&s110.waves[1].enemies[0].id=="iron_boar"&&e110.Count==5&&b110!=null&&b110.loan&&w110>=240,"1-10: Bram takes one of the five places against the Iron-Stung Boar (level "+b110.level+"), then joins; a level 5 team wins "+w110+" of 300"); }
@@ -1413,7 +1413,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 
   // 4. required, with the team
   var sv4=Fresh(40,f5); sv4.heroes.Find(h=>h.id=="reyn").level=5; string was=Json(sv4); CharacterData so; var fl=Game.StageEntries(s1011); StageRules.Lineup(s1011,out so);
-  Check(fl.Count==5&&Ids(fl)=="pip,hector,bram*,rowan,renzo"&&fl[2].slot==2&&so!=null&&so.id=="reyn","loans 4: Bram joins a full team at 10-7 and the weakest sits out ("+Ids(fl)+")");
+  Check(fl.Count==5&&Ids(fl)=="pip,hector,bram*,rowan,renzo"&&fl[2].slot==2&&so!=null&&so.id=="reyn","loans 4: Bram joins a full team at 10-9 and the weakest sits out ("+Ids(fl)+")");
   StageRules.SitOut(s1011,CH["pip"]); fl=Game.StageEntries(s1011); Check(Ids(fl)=="bram*,hector,reyn,rowan,renzo","loans 4: or whoever you choose sits out");
   Check(Json(sv4)==was&&Game.Owned("bram")==null&&!sv4.team.Contains("bram"),"loans 4: the saved team, presets and roster never change");
   bool fill=true; for(int n=1;n<5;n++){ var ids=new string[n]; Array.Copy(f5,ids,n); Fresh(40,ids); fl=Game.StageEntries(s1011); var sl=new HashSet<int>(); foreach(var e in fl) sl.Add(e.slot); StageRules.Lineup(s1011,out so); if(fl.Count!=n+1||sl.Count!=n+1||!fl.Exists(e=>e.character.id=="bram")||so!=null) fill=false; }
@@ -1571,7 +1571,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(fights==94&&named==fights,"Stages: all "+fights+" campaign fights are in the table"+lost);
   Check(Pl(new BattleRequest{stage=St("2-3",1)}).kind==StageKind.Jungle&&Pl(new BattleRequest{stage=St("2-7",1)}).mood==StageMood.Smoke&&Pl(new BattleRequest{stage=St("3-9",2)}).Equals(new StageChoice(StageKind.Fields,StageHour.Night))&&BattleStagePlaces.For(BattleStagePlaces.ModeOf(null),St("2-3",1)).kind==StageKind.Jungle,"Stages: the jungle road, the burning village, the night march, the test fight");
   // events, towers and the Depths all carry chapter 9, Chapter X's number: what the fight is for comes first
-  var smoky=Pl(new BattleRequest{stage=St("10-7",9)}); bool trap=smoky.mood==StageMood.Smoke; foreach(var t in new[]{"starlit","prism"}){ int n=t=="starlit"?starlit.Count:prism.Count; for(int i=1;i<=n;i++){ var c=Pl(new BattleRequest{stage=St(t+"-"+i,9),tower=tw,floor=i-1}); if(c.kind!=StageKind.HighPass||c.mood!=StageMood.Clear||c.hour!=(t=="starlit"?StageHour.Night:StageHour.Day)) trap=false; } }
+  var smoky=Pl(new BattleRequest{stage=St("10-9",9)}); bool trap=smoky.mood==StageMood.Smoke; foreach(var t in new[]{"starlit","prism"}){ int n=t=="starlit"?starlit.Count:prism.Count; for(int i=1;i<=n;i++){ var c=Pl(new BattleRequest{stage=St(t+"-"+i,9),tower=tw,floor=i-1}); if(c.kind!=StageKind.HighPass||c.mood!=StageMood.Clear||c.hour!=(t=="starlit"?StageHour.Night:StageHour.Day)) trap=false; } }
   for(int i=1;i<=dfl.Count;i++) if(Pl(new BattleRequest{stage=St("wyrmroot-"+i,9),dungeon=dn}).kind!=StageKind.Roots) trap=false;
   int evs=0; string badPlace=""; foreach(var kv in EVPLACE){ evs++; StageChoice pc; if(!BattleStagePlaces.Parse(kv.Value,out pc)||BattleStagePlaces.Words(pc)!=kv.Value) { badPlace+=" "+kv.Key; continue; } var c=Pl(new BattleRequest{stage=new StageData{id="dawnfeather-"+kv.Key,chapter=9,battlePlace=kv.Value},ev=ev,mission=ms}); if(!c.Equals(pc)) trap=false; } Check(badPlace=="","Stages: every event fight names a place the game knows"+badPlace); if(!Pl(new BattleRequest{stage=St("dawnfeather-old",9),ev=ev,mission=ms}).Equals(new StageChoice(StageKind.Courtyard,StageHour.Day))) trap=false;
   Check(trap&&evs==30&&Pl(new BattleRequest{stage=St("trial",-1),trial=bn}).Equals(new StageChoice(StageKind.Courtyard,StageHour.Day)),"Stages: towers, the Depths, "+evs+" event fights and the trial aren't taken for Chapter X");
@@ -1653,7 +1653,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Prism Spire takes its floor's colour, Starlit Ascent and a fight that is no tower floor take none
   var towersWas=Game.DB.towers; var pt2=new TowerData{id="prism",rule=TowerRule.SingleElement}; foreach(Element el in Enum.GetValues(typeof(Element))) pt2.floors.Add(new TowerFloor{stage=new StageData{id="prism-"+((int)el+1),chapter=9},requiredElement=el}); pt2.floors.Add(null); Game.DB.towers=new List<TowerData>{null,pt2};
   bool hue=true; foreach(var fl in pt2.floors) if(fl!=null){ var c=BattleStagePlaces.For(BattleStagePlaces.Mode.Tower,fl.stage); var want=ElementInfo.Color(fl.requiredElement); if(c.tint.a<=0f||c.tint.r!=want.r||c.tint.g!=want.g||c.tint.b!=want.b) hue=false; }
-  if(BattleStagePlaces.For(BattleStagePlaces.Mode.Tower,new StageData{id="starlit-1",chapter=9}).tint.a!=0f||BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id="10-10",chapter=9}).tint.a!=0f) hue=false;
+  if(BattleStagePlaces.For(BattleStagePlaces.Mode.Tower,new StageData{id="starlit-1",chapter=9}).tint.a!=0f||BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id="10-12",chapter=9}).tint.a!=0f) hue=false;
   Game.DB.towers=towersWas; Check(hue,"Prism Spire: each floor is lit in its element's colour, nothing else is");
 }
 { // the drowned ruins and the owner's three heads (27 Dec)
@@ -1672,7 +1672,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 { // the cities, the canal gardens, the flooded storerooms; and no fight left without its place (27 Dec)
   Func<string,int,StageChoice> C=(id,ch)=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=ch});
   // the fights that are meant to be in the temple courtyard; any other that lands there fell back by accident
-  var yard=new HashSet<string>("1-7 1-8 6-10 3-5 5-9 10-5 10-6 10-7 10-8 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
+  var yard=new HashSet<string>("1-7 1-8 6-10 3-5 5-9 10-7 10-8 10-9 10-10 11-23 11-25 11-26".Split(' ')); string stray="", unbuilt="", gone=""; int seen=0, streets=0, plots=0; var met=new HashSet<string>();
   for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; seen++; var c=C(CAMPN[i],ch-1); if(c.kind==StageKind.City) streets++; if(c.kind==StageKind.Gardens) plots++;
     if(!BattleStagePlaces.Built(c.kind)) unbuilt+=" "+CAMPN[i]; if(BattleStagePlaces.Shown(c).kind==StageKind.Courtyard){ if(!yard.Contains(CAMPN[i])||!BattleStagePlaces.Named(CAMPN[i])) stray+=" "+CAMPN[i]; else met.Add(CAMPN[i]); } }
   foreach(var y in yard) if(!met.Contains(y)) gone+=" "+y;

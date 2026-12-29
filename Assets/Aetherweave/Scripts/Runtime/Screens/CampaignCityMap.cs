@@ -80,7 +80,9 @@ namespace Aetherweave
             { "7-10", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
             { "9-11", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
-            { "10-1", new Vector2(-14f, 66f) },      // Kanek's confession at the palace steps, then the council
+            { "10-1", new Vector2(-20f, -40f) },     // One Day: the steam bath and the market
+            { "10-2", new Vector2(39f, -82f) },      // the great ball court, then Mazātl's garden
+            { "10-3", new Vector2(-14f, 66f) },      // Kanek's confession, then the council
             { "11-1", new Vector2(4f, 64f) },   // home over the south causeway; Balam forgives Tezca on the palace steps
             { "11-2", new Vector2(30f, -175f) }, // scouts on the south causeway
             { "11-3", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour

@@ -5880,7 +5880,7 @@
   },
   {
    "id": "10-1",
-   "name": "Kanek's Confession",
+   "name": "One Day",
    "chapter": 9,
    "level": 43,
    "boss": false,
@@ -5892,11 +5892,35 @@
   },
   {
    "id": "10-2",
-   "name": "The Race Begins",
+   "name": "The Whole Evening",
    "chapter": 9,
    "level": 43,
    "boss": false,
    "intro": "stage_10-2",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "10-3",
+   "name": "Kanek's Confession",
+   "chapter": 9,
+   "level": 43,
+   "boss": false,
+   "intro": "stage_10-3",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "10-4",
+   "name": "The Race Begins",
+   "chapter": 9,
+   "level": 43,
+   "boss": false,
+   "intro": "stage_10-4",
    "outro": "",
    "place": "road",
    "power": 0.45,
@@ -5923,25 +5947,25 @@
    ]
   },
   {
-   "id": "10-3",
+   "id": "10-5",
    "name": "Too Late",
    "chapter": 9,
    "level": 44,
    "boss": false,
-   "intro": "stage_10-3",
+   "intro": "stage_10-5",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "10-4",
+   "id": "10-6",
    "name": "The Survivors",
    "chapter": 9,
    "level": 44,
    "boss": false,
-   "intro": "stage_10-4",
-   "outro": "stage_10-4_after",
+   "intro": "stage_10-6",
+   "outro": "stage_10-6_after",
    "place": "",
    "power": 0.32,
    "attack": 0.765,
@@ -5967,12 +5991,12 @@
    ]
   },
   {
-   "id": "10-5",
+   "id": "10-7",
    "name": "The Great Plaza",
    "chapter": 9,
    "level": 45,
    "boss": false,
-   "intro": "stage_10-5",
+   "intro": "stage_10-7",
    "outro": "",
    "place": "",
    "power": 0.28,
@@ -6000,12 +6024,12 @@
    ]
   },
   {
-   "id": "10-6",
+   "id": "10-8",
    "name": "The Pyramid Stair",
    "chapter": 9,
    "level": 45,
    "boss": false,
-   "intro": "stage_10-6",
+   "intro": "stage_10-8",
    "outro": "",
    "place": "",
    "power": 0.36,
@@ -6032,13 +6056,13 @@
    ]
   },
   {
-   "id": "10-7",
+   "id": "10-9",
    "name": "Boss: Durgan",
    "chapter": 9,
    "level": 46,
    "boss": true,
-   "intro": "stage_10-7",
-   "outro": "stage_10-7_after",
+   "intro": "stage_10-9",
+   "outro": "stage_10-9_after",
    "place": "",
    "power": 0.68,
    "attack": 0.774,
@@ -6052,12 +6076,12 @@
    "requiredHero": "bram"
   },
   {
-   "id": "10-8",
+   "id": "10-10",
    "name": "Boss: Aldent",
    "chapter": 9,
    "level": 46,
    "boss": true,
-   "intro": "stage_10-8",
+   "intro": "stage_10-10",
    "outro": "",
    "place": "",
    "power": 0.38,
@@ -6082,24 +6106,24 @@
    ]
   },
   {
-   "id": "10-9",
+   "id": "10-11",
    "name": "Beaten",
    "chapter": 9,
    "level": 46,
    "boss": false,
-   "intro": "stage_10-9",
+   "intro": "stage_10-11",
    "outro": "",
    "power": 1.0,
    "place": "",
    "waves": []
   },
   {
-   "id": "10-10",
+   "id": "10-12",
    "name": "The Long Road Home",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-10",
+   "intro": "stage_10-12",
    "outro": "",
    "place": "road",
    "power": 0.43,
@@ -6126,12 +6150,12 @@
    ]
   },
   {
-   "id": "10-11",
+   "id": "10-13",
    "name": "Aldent's Army",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-11",
+   "intro": "stage_10-13",
    "outro": "",
    "place": "road",
    "power": 0.34,
@@ -6158,12 +6182,12 @@
    ]
   },
   {
-   "id": "10-12",
+   "id": "10-14",
    "name": "The Lake in Sight",
    "chapter": 9,
    "level": 47,
    "boss": false,
-   "intro": "stage_10-12",
+   "intro": "stage_10-14",
    "outro": "",
    "power": 1.0,
    "place": "road",
@@ -38260,7 +38284,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "In the morning. Let him sit down first.",
+     "text": "The day after tomorrow. Give him one day first.",
      "choices": [],
      "name": "Balam",
      "enter": "fade",
@@ -38475,13 +38499,843 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the foot of the steps, somebody is waiting for them. It's Kanek, turning his tally book over and over in his hands. For once, he isn't smiling.",
+     "text": "They watch the city light its torches, one by one.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "What are we doing tomorrow?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Nothing. My father said so.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "...I've never done that before.",
+     "choices": [],
+     "emotion": "surprised"
     }
    ]
   },
   {
    "id": "stage_10-1",
+   "owner": "",
+   "episode": -1,
+   "title": "One Day",
+   "background": "bathhouse",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next morning. There's one shard left to find, and nobody knows where Aldent is. But Balam gave them one day, so for one day, nobody is waiting for them anywhere.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn is asleep, with both eyes shut. Mapach is showing Kusi the city. That leaves five of them, and Mazātl marches them all to the temazcal.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's a low stone dome with a doorway you have to crawl through. They sit in a ring in cotton wraps, in the dark, with their knees touching. It smells of wet stone and herbs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "My mother had a rule. One pour of water, one true thing. You say it out loud, and the steam takes it away. Tochin, you're the smallest. You start.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He pours. The hot stones roar.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We had a blanket in our doorway. At home. I can't remember what colour it was.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tries to say the next bit in a normal voice.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I remember the hill, and the smoke. I've been trying all week. I think it was blue.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Then it was blue.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You weren't there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "No. But now I'll remember it too. If you forget, ask me. Blue.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He pours again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I put out two cups every morning. One's for my mother. I know she isn't coming. I just can't be the one who puts it away.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody tells him that he should. Somebody's shoulder leans against his in the dark, and stays there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The third pour. It takes so long that they think Mateo has gone to sleep.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "My mother sweeps the steps. Every morning, before the bells. The day I left, she had just finished. I stepped over the clean part. I told her I'd be home for supper.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "When was that?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Tochin was not born.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's very quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She'll have kept you some.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo makes a sound. It's short and rusty, and it takes them a moment to understand that it was a laugh.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...Yes. She would.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fourth pour. Tezca has his arms round his knees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Everybody says, \"When you're chief\". When you're chief, you'll sit there. When you're chief, you'll know what to do. They say it as if it were a present.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He swallows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "If I'm chief, it means that he's dead. So I don't want it. I don't ever want it. I've never told anybody that.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi doesn't say \"young lord\". He just puts his hand on the back of Tezca's neck, and leaves it there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last pour. There isn't much water left.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I don't think we can win.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He says it the way he'd report it at the gate.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I've counted. Ships. Steel. Dogs. We've got four hundred guards who learned last month where a sword breaks. I'll stand there anyway. I just don't know if it'll be enough. And I look at all of you, and I count again.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Me neither.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Mateo? You know him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He has never lost.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The stones tick as they cool.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I ate at his table for years. It's a long table. Everybody at it is afraid. Nobody sits with their knees touching. If he were lost in the dark, a thousand men would look for him, because he'd have them whipped if they didn't.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "You counted ships. Count this too.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. But nobody moves his knees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Tlachi? Is it true what you shouted on that mountain?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...No.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "ALDENT HAS STUPID CLOTHES!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In a stone dome, it's extremely loud. They come out through the little doorway in a heap, pink and steaming and crying with laughter, and fall straight into the cold pool.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "market",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody can be sad and that hungry at the same time. In the market, Tochin and Mazātl have found out that Mateo doesn't know what he likes to eat. They put something new in his hands every ten steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Well?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...The small one. With legs.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The grasshopper? NOBODY says the grasshopper!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca isn't looking at the food. He's looking at everything else: the old woman shouting about peppers, two boys falling in the canal, the smoke going straight up from ten thousand kitchens.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He said that this was the heart. He'd counted the guards, and the roads, and the gold. He never said one word about anybody in it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I want to remember it just like this. Today.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the greens stall, a girl of Tochin's age looks up. She's got a basket ready. It's bigger than usual.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You didn't come last market day. I kept it for you. The cakes are new. I ate the old ones.",
+     "choices": [],
+     "name": "Girl with the Basket",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She smiles. It's the same smile as always. Tochin has seen it every market day for a year. He opens his mouth to say thank you, and then something happens to his ears.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Th. Thank. Basket.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns round, walks away with great dignity, and goes straight into a post.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She's nice to EVERYBODY, I said!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Yes. You did say that.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By the west gate there's a well. A girl is filling two big jars. Tlachi has been standing twenty steps away for some time, holding a stick. Behind the well, something with an orange feather is trying to look like a bush.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Good morning, shield-bearer.",
+     "choices": [],
+     "name": "The Girl from the West Gate",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Good m...",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops. Then he walks right up to her, and holds out the stick.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "When you stopped coming to play, I asked my father if you could. I asked everybody. I never asked you. I'm sorry. Did you want to stop?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody has ever asked her that. It takes her a moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No.",
+     "choices": [],
+     "name": "The Girl from the West Gate"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She takes the stick. She looks down the length of it. She spins it, once, so quickly that you can't see it, and it stops a hair away from his thumb. She knocks it on the stone of the well: tock. Tock-tock. Tock.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He knows that knock. It used to mean \"come out and play\".",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It's a good one.",
+     "choices": [],
+     "name": "The Girl from the West Gate"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I looked for a good one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I can't play fight any more, Tlachi.",
+     "choices": [],
+     "name": "The Girl from the West Gate"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's the first time in years that she's said his name.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She looks at the stick a little longer. Then she bends down, and hangs one jar from each end of it. She gets her shoulder under the middle, and stands up. It balances perfectly. Not one drop spills.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "But look. It's stronger than it was. Now it can carry something.",
+     "choices": [],
+     "name": "The Girl from the West Gate"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She walks away with it across the square, very straight. At the corner she looks back at him, over the water, and smiles.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi stands there until long after she's gone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The bush behind the well clears its throat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Well? What did she say?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...She said my name.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm glad you asked her.",
+       "reply": "So am I. It only took me nine years."
+      },
+      {
+       "text": "What about the bush?",
+       "reply": "What bush? ...Oh. Yes. I saw him straight away. Don't tell him."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_10-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Whole Evening",
+   "background": "ball_court",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Late afternoon, at the city's ball court. The rules are simple. The ball is solid rubber, and as heavy as a baby. You may only hit it with your hip. High on each wall is a stone ring, just wider than the ball. If you put it through the ring, you win on the spot. Nobody ever does.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There are six of them, with the Weaver, so they draw straws for three pairs. Tezca and Tlachi draw the long one, so they'll wait in the final. The losers cook supper. The old tortoise who keeps the court climbs up on the wall to call the points. He's had nobody to shout at since the festival.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "MAZĀTL THE HEALER AND THE WEAVER! AGAINST TOCHIN THE BRAVE, AND... WHO'S THE STRIPY ONE?",
+     "choices": [],
+     "name": "Court Keeper",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Mateo.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Weaver turns out to be quite good at it. But whenever somebody falls over, Mazātl stops the game to look at the knee.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "HE'S ON THE OTHER TEAM, HEALER!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's still a knee!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "So it's the final. Tezca and Tlachi against Tochin and Mateo. By now, half the market has come to watch. Up on the terrace, somebody is holding an empty basket.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They play until the sun is on the wall. Tezca falls down, and gets up, and falls down. Tlachi stands in front of the ring like a gate. Six to six. The next point wins.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo watches the ball come down. He's counted everything. He turns his hip, one cut, perfectly clean. It hits the wall just where he meant it to, and flies back toward the ring.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's going to miss, by the width of a hand.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then Tochin sees who is up on the terrace. He turns round to wave.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The ball hits him squarely on the bottom, goes straight up in the air, and drops through the ring.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody makes a sound.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...THROUGH THE RING! FIFTY YEARS, AND NOBODY EVER! AND HE DOES IT WITH HIS BOTTOM!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The whole court goes mad. Mateo picks Tochin up, and puts him on his shoulders. He doesn't seem to have thought about it first.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I MEANT TO DO THAT!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You did NOT!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "mazatl_garden_night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl lives at the end of a lane by the canal, in a small house full of drying herbs. There isn't room for six people. So they carry all the mats out, and lie down in the garden, between the marigolds.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca and Tlachi have cooked. Everybody has been very kind about it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's very... warm. The food. Well done.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "It's not that it's burned. It's that it's burned AND raw.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm a prince. I've never met an onion before.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It gets late. One by one, they stop talking. There are frogs in the canal. Somewhere in the city, a long way off, somebody is singing a child to sleep.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Was this the best day?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody answers straight away. They're all really thinking about it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Yes.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Can we have another one?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "When it's over, we'll have one every week. I'll make it a law.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'd like that law.",
+       "reply": "Good. It's your day too."
+      },
+      {
+       "text": "Every week?",
+       "reply": "Twice a week. I'm the prince."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl gets up, and walks along the row in the dark, counting under his breath. He does it every night. Usually there are a lot of gaps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "...Everybody. That's everybody.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stands there a little longer than he needs to. Then he lies down, and pulls the end of Tochin's blanket over himself.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They sleep. For one whole night, nobody dreams about boots.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Or nearly the whole night. Long before dawn, the Weaver wakes up. Somebody is standing at the garden gate. He's been there for some time, watching them sleep. It's Kanek, turning his tally book over and over in his hands. He isn't smiling.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-3",
    "owner": "",
    "episode": -1,
    "title": "Kanek's Confession",
@@ -38713,7 +39567,7 @@
    ]
   },
   {
-   "id": "stage_10-2",
+   "id": "stage_10-4",
    "owner": "",
    "episode": -1,
    "title": "The Race Begins",
@@ -38728,7 +39582,7 @@
    ]
   },
   {
-   "id": "stage_10-3",
+   "id": "stage_10-5",
    "owner": "",
    "episode": -1,
    "title": "Too Late",
@@ -38819,7 +39673,7 @@
    ]
   },
   {
-   "id": "stage_10-4",
+   "id": "stage_10-6",
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
@@ -38974,7 +39828,7 @@
    ]
   },
   {
-   "id": "stage_10-4_after",
+   "id": "stage_10-6_after",
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
@@ -39007,7 +39861,7 @@
    ]
   },
   {
-   "id": "stage_10-5",
+   "id": "stage_10-7",
    "owner": "",
    "episode": -1,
    "title": "The Great Plaza",
@@ -39022,7 +39876,7 @@
    ]
   },
   {
-   "id": "stage_10-6",
+   "id": "stage_10-8",
    "owner": "",
    "episode": -1,
    "title": "The Pyramid Stair",
@@ -39037,7 +39891,7 @@
    ]
   },
   {
-   "id": "stage_10-7",
+   "id": "stage_10-9",
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan",
@@ -39129,7 +39983,7 @@
    ]
   },
   {
-   "id": "stage_10-7_after",
+   "id": "stage_10-9_after",
    "owner": "",
    "episode": -1,
    "title": "Durgan",
@@ -39214,7 +40068,7 @@
    ]
   },
   {
-   "id": "stage_10-8",
+   "id": "stage_10-10",
    "owner": "",
    "episode": -1,
    "title": "Boss: Aldent",
@@ -39284,7 +40138,7 @@
    ]
   },
   {
-   "id": "stage_10-9",
+   "id": "stage_10-11",
    "owner": "",
    "episode": -1,
    "title": "Beaten",
@@ -39470,7 +40324,7 @@
    ]
   },
   {
-   "id": "stage_10-10",
+   "id": "stage_10-12",
    "owner": "",
    "episode": -1,
    "title": "The Long Road Home",
@@ -39485,7 +40339,7 @@
    ]
   },
   {
-   "id": "stage_10-11",
+   "id": "stage_10-13",
    "owner": "",
    "episode": -1,
    "title": "Aldent's Army",
@@ -39500,7 +40354,7 @@
    ]
   },
   {
-   "id": "stage_10-12",
+   "id": "stage_10-14",
    "owner": "",
    "episode": -1,
    "title": "The Lake in Sight",

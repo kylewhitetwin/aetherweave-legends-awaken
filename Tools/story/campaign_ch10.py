@@ -41,7 +41,129 @@ def card(name, bg, text):
     return (name, bg, [("N", text)])
 
 
-stage("10-1", "Kanek's Confession", 78, 1.0, [], "home",
+stage("10-1", "One Day", 78, 1.0, [], "home",
+      ("One Day", "bathhouse", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The next morning. There's one shard left to find, and nobody knows where Aldent is. But Balam gave them one day, so for one day, nobody is waiting for them anywhere.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn is asleep, with both eyes shut. Mapach is showing Kusi the city. That leaves five of them, and Mazātl marches them all to the temazcal.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It's a low stone dome with a doorway you have to crawl through. They sit in a ring in cotton wraps, in the dark, with their knees touching. It smells of wet stone and herbs.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "My mother had a rule. One pour of water, one true thing. You say it out loud, and the steam takes it away. Tochin, you're the smallest. You start.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He pours. The hot stones roar.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "We had a blanket in our doorway. At home. I can't remember what colour it was.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He tries to say the next bit in a normal voice.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "I remember the hill, and the smoke. I've been trying all week. I think it was blue.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Then it was blue.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "You weren't there.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "No. But now I'll remember it too. If you forget, ask me. Blue.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He pours again.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "I put out two cups every morning. One's for my mother. I know she isn't coming. I just can't be the one who puts it away.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody tells him that he should. Somebody's shoulder leans against his in the dark, and stays there.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The third pour. It takes so long that they think Mateo has gone to sleep.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "My mother sweeps the steps. Every morning, before the bells. The day I left, she had just finished. I stepped over the clean part. I told her I'd be home for supper.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "When was that?", "choices": [], "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "Tochin was not born.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It's very quiet.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "She'll have kept you some.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mateo makes a sound. It's short and rusty, and it takes them a moment to understand that it was a laugh.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "...Yes. She would.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The fourth pour. Tezca has his arms round his knees.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Everybody says, \"When you're chief\". When you're chief, you'll sit there. When you're chief, you'll know what to do. They say it as if it were a present.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He swallows.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "If I'm chief, it means that he's dead. So I don't want it. I don't ever want it. I've never told anybody that.", "choices": [], "emotion": "teary"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi doesn't say \"young lord\". He just puts his hand on the back of Tezca's neck, and leaves it there.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The last pour. There isn't much water left.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "I don't think we can win.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He says it the way he'd report it at the gate.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "I've counted. Ships. Steel. Dogs. We've got four hundred guards who learned last month where a sword breaks. I'll stand there anyway. I just don't know if it'll be enough. And I look at all of you, and I count again.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "...Me neither.", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Mateo? You know him.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "He has never lost.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The stones tick as they cool.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "I ate at his table for years. It's a long table. Everybody at it is afraid. Nobody sits with their knees touching. If he were lost in the dark, a thousand men would look for him, because he'd have them whipped if they didn't.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "You counted ships. Count this too.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody says anything. But nobody moves his knees.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Tlachi? Is it true what you shouted on that mountain?", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "...No.", "choices": [], "emotion": "embarrassed"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "ALDENT HAS STUPID CLOTHES!", "choices": [], "emotion": "yelling"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "In a stone dome, it's extremely loud. They come out through the little doorway in a heap, pink and steaming and crying with laughter, and fall straight into the cold pool.", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "market", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody can be sad and that hungry at the same time. In the market, Tochin and Mazātl have found out that Mateo doesn't know what he likes to eat. They put something new in his hands every ten steps.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Well?", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "...The small one. With legs.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "The grasshopper? NOBODY says the grasshopper!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca isn't looking at the food. He's looking at everything else: the old woman shouting about peppers, two boys falling in the canal, the smoke going straight up from ten thousand kitchens.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He said that this was the heart. He'd counted the guards, and the roads, and the gold. He never said one word about anybody in it.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I want to remember it just like this. Today.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "At the greens stall, a girl of Tochin's age looks up. She's got a basket ready. It's bigger than usual.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "You didn't come last market day. I kept it for you. The cakes are new. I ate the old ones.", "choices": [], "name": "Girl with the Basket", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "She smiles. It's the same smile as always. Tochin has seen it every market day for a year. He opens his mouth to say thank you, and then something happens to his ears.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Th. Thank. Basket.", "choices": [], "emotion": "embarrassed"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He turns round, walks away with great dignity, and goes straight into a post.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "She's nice to EVERYBODY, I said!", "choices": [], "emotion": "yelling"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "Yes. You did say that.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "By the west gate there's a well. A girl is filling two big jars. Tlachi has been standing twenty steps away for some time, holding a stick. Behind the well, something with an orange feather is trying to look like a bush.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Good morning, shield-bearer.", "choices": [], "name": "The Girl from the West Gate", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "Good m...", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He stops. Then he walks right up to her, and holds out the stick.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "When you stopped coming to play, I asked my father if you could. I asked everybody. I never asked you. I'm sorry. Did you want to stop?", "choices": [], "emotion": "sad"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody has ever asked her that. It takes her a moment.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "No.", "choices": [], "name": "The Girl from the West Gate"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "She takes the stick. She looks down the length of it. She spins it, once, so quickly that you can't see it, and it stops a hair away from his thumb. She knocks it on the stone of the well: tock. Tock-tock. Tock.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He knows that knock. It used to mean \"come out and play\".", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "It's a good one.", "choices": [], "name": "The Girl from the West Gate"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "I looked for a good one.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "I can't play fight any more, Tlachi.", "choices": [], "name": "The Girl from the West Gate"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It's the first time in years that she's said his name.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "She looks at the stick a little longer. Then she bends down, and hangs one jar from each end of it. She gets her shoulder under the middle, and stands up. It balances perfectly. Not one drop spills.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "But look. It's stronger than it was. Now it can carry something.", "choices": [], "name": "The Girl from the West Gate"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "She walks away with it across the square, very straight. At the corner she looks back at him, over the water, and smiles.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi stands there until long after she's gone.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The bush behind the well clears its throat.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Well? What did she say?", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Say", "speaker": "hector", "text": "...She said my name.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Choice", "speaker": "hector", "text": "", "choices": [{"text": "I'm glad you asked her.", "reply": "So am I. It only took me nine years."}, {"text": "What about the bush?", "reply": "What bush? ...Oh. Yes. I saw him straight away. Don't tell him."}]}),
+      ]))
+
+stage("10-2", "The Whole Evening", 78, 1.0, [], "home",
+      ("The Whole Evening", "ball_court", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Late afternoon, at the city's ball court. The rules are simple. The ball is solid rubber, and as heavy as a baby. You may only hit it with your hip. High on each wall is a stone ring, just wider than the ball. If you put it through the ring, you win on the spot. Nobody ever does.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "There are six of them, with the Weaver, so they draw straws for three pairs. Tezca and Tlachi draw the long one, so they'll wait in the final. The losers cook supper. The old tortoise who keeps the court climbs up on the wall to call the points. He's had nobody to shout at since the festival.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "MAZĀTL THE HEALER AND THE WEAVER! AGAINST TOCHIN THE BRAVE, AND... WHO'S THE STRIPY ONE?", "choices": [], "name": "Court Keeper", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "Mateo.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The Weaver turns out to be quite good at it. But whenever somebody falls over, Mazātl stops the game to look at the knee.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "HE'S ON THE OTHER TEAM, HEALER!", "choices": [], "name": "Court Keeper"}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "It's still a knee!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "So it's the final. Tezca and Tlachi against Tochin and Mateo. By now, half the market has come to watch. Up on the terrace, somebody is holding an empty basket.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "They play until the sun is on the wall. Tezca falls down, and gets up, and falls down. Tlachi stands in front of the ring like a gate. Six to six. The next point wins.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mateo watches the ball come down. He's counted everything. He turns his hip, one cut, perfectly clean. It hits the wall just where he meant it to, and flies back toward the ring.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It's going to miss, by the width of a hand.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Then Tochin sees who is up on the terrace. He turns round to wave.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The ball hits him squarely on the bottom, goes straight up in the air, and drops through the ring.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody makes a sound.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "", "text": "...THROUGH THE RING! FIFTY YEARS, AND NOBODY EVER! AND HE DOES IT WITH HIS BOTTOM!", "choices": [], "name": "Court Keeper"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The whole court goes mad. Mateo picks Tochin up, and puts him on his shoulders. He doesn't seem to have thought about it first.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "I MEANT TO DO THAT!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You did NOT!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "center"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "mazatl_garden_night", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl lives at the end of a lane by the canal, in a small house full of drying herbs. There isn't room for six people. So they carry all the mats out, and lie down in the garden, between the marigolds.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca and Tlachi have cooked. Everybody has been very kind about it.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "It's very... warm. The food. Well done.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "It's not that it's burned. It's that it's burned AND raw.", "choices": [], "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I'm a prince. I've never met an onion before.", "choices": [], "emotion": "embarrassed", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It gets late. One by one, they stop talking. There are frogs in the canal. Somewhere in the city, a long way off, somebody is singing a child to sleep.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Was this the best day?", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody answers straight away. They're all really thinking about it.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Yes.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "pip", "text": "Can we have another one?", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "When it's over, we'll have one every week. I'll make it a law.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "I'd like that law.", "reply": "Good. It's your day too."}, {"text": "Every week?", "reply": "Twice a week. I'm the prince."}]}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl gets up, and walks along the row in the dark, counting under his breath. He does it every night. Usually there are a lot of gaps.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "rowan", "text": "...Everybody. That's everybody.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He stands there a little longer than he needs to. Then he lies down, and pulls the end of Tochin's blanket over himself.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "They sleep. For one whole night, nobody dreams about boots.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Or nearly the whole night. Long before dawn, the Weaver wakes up. Somebody is standing at the garden gate. He's been there for some time, watching them sleep. It's Kanek, turning his tally book over and over in his hands. He isn't smiling.", "choices": []}),
+      ]))
+
+stage("10-3", "Kanek's Confession", 78, 1.0, [], "home",
       ("Kanek's Confession", "steps", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night, at the foot of the palace steps, on the evening they came home. Kanek turns his tally book over in his hands, and doesn't open it.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "Little prince. I need to tell you something, and I need to tell it before I lose my nerve. Again.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -73,12 +195,12 @@ stage("10-1", "Kanek's Confession", 78, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "marrek", "text": "...Fair. More than fair.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerleft"}),
       ]))
 
-stage("10-2", "The Race Begins", 78, 1.4, [[W, W], [W, DH]], "road",
+stage("10-4", "The Race Begins", 78, 1.4, [[W, W], [W, DH]], "road",
       ("The Race Begins", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Out over the causeway at midnight, at a run. Beasts on the shore road, driven out of the hills by the marching of something big.", "choices": []}),
       ]))
 
-stage("10-3", "Too Late", 80, 1.0, [], "",
+stage("10-5", "Too Late", 80, 1.0, [], "",
       ("Too Late", "market_eve", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Ehecatepec. The gates stand open. No guards, no traders, no music. The streets toward the great plaza are empty, and the closer they come, the quieter the crew goes.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The great plaza is empty too, except for what was left behind: flower garlands trodden into the stones, sandals, an overturned drum, a feast table on its side. Over everything, the pyramid, and on its summit a thin thread of smoke.", "choices": []}),
@@ -94,7 +216,7 @@ stage("10-3", "Too Late", 80, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Movement. The storehouses, east side. Someone's hiding.", "choices": [], "emotion": "serious", "enter": "fade", "at": "center"}),
       ]))
 
-stage("10-4", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
+stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
       ("The Survivors", "night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "In a storehouse behind the temple courts, among the sacks of maize, a few dozen people sit in the dark: temple servants, market sellers, children. An old grey fox with a broom across her knees gets up to face the crew.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "If you're his, take what you want and go. There's nothing left to burn.", "choices": [], "name": "Coyolli", "enter": "fade", "at": "left"}),
@@ -122,17 +244,17 @@ stage("10-4", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Say", "speaker": "bram", "text": "I will.", "choices": [], "emotion": "determined", "enter": "fade", "at": "right"}),
       ]))
 
-stage("10-5", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
+stage("10-7", "The Great Plaza", 81, 1.5, [[IS, IS, IS], [IS, IS, IH]], "",
       ("The Great Plaza", "market_eve", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Back across the great plaza, past the overturned tables. Aldent's soldiers hold it now, and they don't expect anyone to come back.", "choices": []}),
       ]))
 
-stage("10-6", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
+stage("10-8", "The Pyramid Stair", 82, 1.55, [[IS, IS], [IS, IH, IS]], "",
       ("The Pyramid Stair", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The long stair, hundreds of steps straight up the side of a mountain made by hands. Soldiers above, the wind getting stronger, and at the top, the temple of the wind, and smoke.", "choices": []}),
       ]))
 
-stage("10-7", "Boss: Durgan", 83, 1.6, [[DB]], "",
+stage("10-9", "Boss: Durgan", 83, 1.6, [[DB]], "",
       ("Boss: Durgan", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The summit. The temple of the wind is round, open to the sky, and the wind tears at everything. Lord Aldent stands at its door in black and red, watching the plain below. Neli is at his shoulder. At his belt, on a silver chain, hangs Ehecatepec's shard, and a thread of light runs from it to the great boar standing between them and the crew. Durgan's sword is in his hands. His eyes are empty.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "Boar.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -159,7 +281,7 @@ stage("10-7", "Boss: Durgan", 83, 1.6, [[DB]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Before anyone can move, a gloved hand closes over the Weaver's. Aldent takes the shard back as easily as taking a cup from a child, and hangs it on his belt again.", "choices": []}),
       ]))
 
-stage("10-8", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
+stage("10-10", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
       ("Boss: Aldent", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Mateo.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Mateo.", "choices": [], "name": "Aldent", "enter": "fade", "at": "left"}),
@@ -170,7 +292,7 @@ stage("10-8", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Together!", "reply": "All of us together. He's only one bull!"}, {"text": "Guard the Weaver!", "reply": "Tlachi, Mateo, keep him off the Weaver!"}]}),
       ]))
 
-stage("10-9", "Beaten", 84, 1.0, [], "",
+stage("10-11", "Beaten", 84, 1.0, [], "",
       ("Beaten", "sky", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards: Aldent goes down on one knee. For a moment the summit is silent. Then he gets up.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Iron boots on the stair, a great many of them. Soldiers pour onto the summit from every side, and war-hounds with them. In a few breaths the crew is surrounded by a ring of spears.", "choices": []}),
@@ -198,17 +320,17 @@ stage("10-9", "Beaten", 84, 1.0, [], "",
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "We go home. Now.", "reply": "We go home. Tonight. We get there before he does."}, {"text": "Rest an hour first.", "reply": "An hour. Then we run, and we get there before he does."}]}),
       ]))
 
-stage("10-10", "The Long Road Home", 85, 1.55, [[W, NM], [W, W, NM]], "road",
+stage("10-12", "The Long Road Home", 85, 1.55, [[W, NM], [W, W, NM]], "road",
       ("The Long Road Home", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "West, back over the high road, as fast as wounded legs will go. Beasts on the road, and nobody in the mood for them.", "choices": []}),
       ]))
 
-stage("10-11", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
+stage("10-13", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
       ("Aldent's Army", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Below the pass, the road is full: Aldent's army, marching west toward the lake. Iron, banners, war-hounds, and long carts loaded with cut timber. The crew has to fight its way past the scouts to get ahead of it.", "choices": []}),
       ]))
 
-stage("10-12", "The Lake in Sight", 86, 1.0, [], "road",
+stage("10-14", "The Lake in Sight", 86, 1.0, [], "road",
       ("The Lake in Sight", "dusk", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its torches coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "It looks so peaceful from here.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
