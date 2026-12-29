@@ -258,7 +258,7 @@ namespace Aetherweave
             var mask = UI.Image(inner.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            if (c != null) { var av = UI.Image(mask.transform, Color.white, c.GetPortrait(0), "Avatar"); av.preserveAspect = true; UI.Fill(av.rectTransform, 0, 4, 0, -4);   /* the whole head shows (Kyle, 29 Dec) */ }
+            if (c != null) Widgets.FrameFace(UI.Image(mask.transform, Color.white, null, "Avatar"), c, size - 24f);   // the whole head shows (Kyle, 29 Dec)
             var ring = UI.Image(outer.transform, new Color(1, 1, 1, 0.5f), UI.Ring, "Ring");
             UI.Fill(ring.rectTransform, -6, -6, -6, -6);
             ring.color = new Color(fc.r, fc.g, fc.b, 0.7f);
@@ -487,6 +487,11 @@ namespace Aetherweave
                 string label = InvTabs[i] + (i == 1 ? "  (" + s.weapons.Count + ")" : i == 2 ? "  (" + s.relics.Count + ")" : "");
                 UI.Size(UI.Button(sub, label, () => { invTab = k; Rebuild(); }, i == invTab ? BtnStyle.Gold : BtnStyle.Dark, 28), 270, 100);
             }
+            if (invTab == 1)
+            {
+                UI.Size(UI.Node("Gap", sub), Mathf.Max(10f, Inner - 270f * 3f - 340f - 40f), 10);
+                UI.Size(UI.Button(sub, "Forge weapons ›", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }, BtnStyle.Dark, 28), 340, 100);
+            }
             if (invTab == 1) { WeaponsInv(content); return; }
             if (invTab == 2) { RelicsInv(content); return; }
             var ch = UI.Node("CurrencyHead", content); UI.Size(ch, -1, 46);
@@ -558,36 +563,67 @@ namespace Aetherweave
             }, c => c.rarity == rarity);
         }
 
+        /// <summary>The weapons, copies as one card with their number. The long words are in the pop-up (hold a card).</summary>
         void WeaponsInv(RectTransform content)
         {
             var s = Game.Save;
-            var head = Widgets.Row(content, 100, 16);
-            var h = UI.Text(head, "Weapons", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, 300, 60);
-            UI.Size(UI.Button(head, "Fangforge banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }, BtnStyle.Dark, 28), 340, 100);
-            if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Summon on the Fangforge weapon banner with Fang Crystals from the daily login calendar.", 24, UI.Mute); UI.Size(e, -1, 70); return; }
-            var list = new List<WeaponItem>(s.weapons);
+            if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Forge them with Fang Crystals from the daily login calendar.", 26, UI.Parchment); UI.Size(e, -1, 70); return; }
+            var list = new List<WeaponItem>(); var copies = new Dictionary<string, int>();
+            foreach (var w in s.weapons)
+            {
+                if (Weapons.Data(w) == null) continue;
+                // one a hero holds keeps a card of its own; the spare ones of one kind and rank share one
+                string key = Weapons.EquippedBy(w.uid) != null ? w.uid : w.id + "+" + w.asc;
+                int n; copies.TryGetValue(key, out n);
+                copies[key] = n + 1;
+                if (n == 0) list.Add(w);
+            }
             list.Sort((a, b) =>
             {
-                var da = Weapons.Data(a); var db = Weapons.Data(b);
-                int ra = da != null ? da.rarity : 0, rb = db != null ? db.rarity : 0;
-                return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
+                int ra = Weapons.Data(a).rarity, rb = Weapons.Data(b).rarity;
+                return ra != rb ? rb.CompareTo(ra) : a.asc != b.asc ? b.asc.CompareTo(a.asc) : string.CompareOrdinal(a.id + a.uid, b.id + b.uid);
             });
-            var grid = Widgets.GridOf(content, new Vector2(Half, 170), list.Count, Inner);
+            var grid = Widgets.GridOf(content, new Vector2(Half, 196), list.Count, Inner);
             foreach (var w in list)
             {
                 var d = Weapons.Data(w);
-                if (d == null) continue;
-                var row = UI.Panel(grid, new Color32(33, 27, 23, 230));
-                UI.Outline(row, UI.RarityColor(d.rarity), 2);
-                var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(130, 130));
                 var by = Weapons.EquippedBy(w.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
-                // who can wield it, as a picture on the right: the hero's faded portrait for a signature, else the class icon
-                float rightPad = HeroDetailScreen.WielderMark(row.transform, d, 166f);
-                var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc, false) + "\n<size=18><color=#cbb99e><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, 156, 8, rightPad, 8);
-                t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize;
+                int many = copies[bc != null ? w.uid : w.id + "+" + w.asc];
+                var row = Box(grid, "Weapon_" + w.id);
+                var glow = UI.Image(row.transform, new Color(1f, 0.8f, 0.35f, 0.28f), UI.Soft, "Glow"); glow.raycastTarget = false;
+                UI.Place(glow.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(170, 170));
+                var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(32, 0), new Vector2(132, 132));
+                if (many > 1)
+                {
+                    var tag = UI.Image(row.transform, new Color32(178, 38, 44, 255), UI.Pill, "Copies"); tag.raycastTarget = false;
+                    UI.Place(tag.rectTransform, Vector2.zero, Vector2.zero, new Vector2(118, 26), new Vector2(62, 40));
+                    UI.Fill(UI.Text(tag.transform, "×" + many, 25, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold).rectTransform);
+                }
+                const float L = 190f, R = 158f;
+                var nm = UI.Text(row.transform, d.displayName + (w.asc > 0 ? "  <color=#ffffff>+" + w.asc + "</color>" : ""), 28, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                OneLine(nm, 18, L, 26, R, 38);
+                var st = UI.Stars(row.transform, d.rarity, 24);
+                UI.Place((RectTransform)st.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(L, -68), new Vector2(d.rarity * 25f, 26));
+                OneLine(UI.Text(row.transform, "ATK +" + d.Atk(w.asc), 27, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold), 18, L, 98, R, 34);
+                var parts = new List<string>();
+                foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(w.asc)));
+                OneLine(UI.Text(row.transform, string.Join("  ·  ", parts.ToArray()), 24, UI.Ink, TextAnchor.MiddleLeft), 15, L, 134, R, 36);
+                // whose it is: the hero wearing it, else the one it was made for, else its class
+                var who = bc != null ? bc : d.IsSignature ? d.signatureOwner : null;
+                if (who != null)
+                {
+                    var face = Widgets.RoundFace(row.transform, who, 104);
+                    UI.Place(face, new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(-88, -26), new Vector2(104, 104));
+                }
+                else
+                {
+                    var ci = UI.PersonalityIcon(row.transform, ClassInfo.Archetype(d.forClass), 96); ci.raycastTarget = false;
+                    UI.Place(ci.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(-88, -30), new Vector2(96, 96));
+                }
+                var wn = UI.Text(row.transform, bc != null ? "Equipped" : who != null ? who.ShortName : d.anyClass ? "Any class" : ClassInfo.Name(d.forClass), 23, bc != null ? UI.Green : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Place(wn.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 1), new Vector2(-88, -134), new Vector2(136, 34));
                 var wi = w;
                 UI.Hold(row, () => GameRoot.I.Info(d.displayName, d.icon, Color.white,
                     HeroDetailScreen.WeaponLine(d, wi.asc) +
@@ -596,6 +632,15 @@ namespace Aetherweave
                     "\n\n<color=#e3b341><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forge duplicates into it in the Armory (Home) to raise it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "")));
             }
+        }
+
+        /// <summary>One line across a card: left, down from the top, right, height; it shrinks to fit.</summary>
+        static void OneLine(Text t, int least, float l, float top, float r, float h)
+        {
+            var rt = t.rectTransform;
+            rt.anchorMin = new Vector2(0, 1); rt.anchorMax = Vector2.one; rt.pivot = new Vector2(0, 1);
+            rt.offsetMin = new Vector2(l, -top - h); rt.offsetMax = new Vector2(-r, -top);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = least; t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         void RelicsInv(RectTransform content)

@@ -372,8 +372,7 @@ namespace Aetherweave
             Pin(staminaText);
             playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
-            avatar.sprite = comp != null ? comp.portrait : null;
-            avatar.color = comp != null ? Color.white : Color.clear;
+            Widgets.FrameFace(avatar, comp, ((RectTransform)avatar.transform.parent.parent).sizeDelta.x - 6f);
             goldText.text = Short(Game.Save.gold);
             Pin(gemsText); Pin(goldText);
             FitNavLabels();

@@ -650,9 +650,9 @@ namespace Aetherweave
 
         static readonly string[][] Basics =
         {
-            new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Guard halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
-            new[] { "Elements", "Ember beats Verdant, Verdant beats Tide, Tide beats Ember. Solar and Arcane beat each other. A WEAK hit deals 150% damage; a resisted hit deals 75%." },
-            new[] { "Classes", "Guardians protect, Strikers hit hard, Afflictors poison and paralyze, Controllers slow, Supports boost, Healers heal, Duelists crit and counter, and Specialists adapt to the fight." },
+            new[] { "Battle", "" },   // its page is drawn: BattlePage
+            new[] { "Elements", "" },   // its page is drawn: ElementsPage
+            new[] { "Classes", "" },   // its page is drawn: ClassesPage
             new[] { "Story", "Each stage you clear moves the story on and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
@@ -661,58 +661,174 @@ namespace Aetherweave
 
         public static void ShowCodex() { ShowCodex(null); }
 
-        /// <summary>Opens the Codex; with a section title (such as "Teams"), that section comes first and is highlighted.</summary>
+        /// <summary>Opens the Codex: the topics in a list, one page beside it (Kyle, 29 Dec: it was one column of long blocks). With
+        /// a topic's title (such as "Teams") it opens on that page.</summary>
         public static void ShowCodex(string first)
         {
-            var m = GameRoot.I.Modal(1400);
+            var m = GameRoot.I.Modal(1560);
             GameRoot.ModalTitle(m, "Weaver's Codex");
-            var box = UI.Node("Entries", m);
-            UI.Size(box, -1, 640);
-            var content = UI.Scroll(box, 10, 8);
-            var basics = new List<string[]>();
-            for (int i = 0; i < Basics.Length; i++)
+            var body = UI.Node("Codex", m);
+            UI.Size(body, -1, 640);
+            var left = UI.Node("Topics", body);
+            left.anchorMin = Vector2.zero; left.anchorMax = new Vector2(0, 1); left.pivot = new Vector2(0, 0.5f);
+            left.offsetMin = Vector2.zero; left.offsetMax = new Vector2(420, 0);
+            var list = UI.Scroll(left, 10, 0);
+            var frame = UI.Image(body, new Color(0.055f, 0.04f, 0.03f, 0.97f), UI.RoundedSmall, "Page");
+            UI.Fill(frame.rectTransform, 440, 0, 0, 0);
+            UI.Trim(frame, UI.SandstoneDark);
+            var hold = UI.Node("Hold", frame.transform); UI.Fill(hold, 30, 24, 30, 24);
+
+            var topics = new List<string>(); var pages = new List<Action<RectTransform>>();
+            Action<string, Action<RectTransform>> add = (t, p) => { topics.Add(t); pages.Add(p); };
+            foreach (var b in Basics)
             {
-                basics.Add(Basics[i]);
-                if (Basics[i][0] == "Elements") basics.Add(new[] { "Teams", TeamsText() });
+                var e = b;
+                if (e[0] == "Battle") add(e[0], BattlePage);
+                else if (e[0] == "Elements") { add(e[0], ElementsPage); add("Teams", p => Lines(p, TeamsText())); }
+                else if (e[0] == "Classes") add(e[0], ClassesPage);
+                else add(e[0], p => Lines(p, e[1]));
             }
-            if (first != null)
-            {
-                int at = basics.FindIndex(e => e[0] == first);
-                if (at > 0) { var e = basics[at]; basics.RemoveAt(at); basics.Insert(0, e); }
-            }
-            foreach (var e in basics) Entry(content, e[0], e[1], null, e[0] == first);
             foreach (var r in Unlocks.Rules)
             {
                 if (r.feature == Feature.Summon || r.feature == Feature.Weapons || r.feature == Feature.LevelUp) continue; // covered above
-                bool open = Unlocks.Has(r.feature);
-                Entry(content, r.name, open ? r.desc : "<color=#9a8fb0>" + Unlocks.LockText(r.feature) + ".</color>", open ? r.scene : null);
+                var rule = r;
+                add(r.name, p =>
+                {
+                    bool open = Unlocks.Has(rule.feature);
+                    Lines(p, open ? rule.desc : Unlocks.LockText(rule.feature) + ".");
+                    if (!open || rule.scene == null) return;
+                    var row = Widgets.Row(p, 104, 10);
+                    UI.Size(UI.Button(row, "Replay scene", () =>
+                    {
+                        var sc = Game.DB.Story(rule.scene);
+                        if (sc != null) { GameRoot.I.CloseModal(); GameRoot.I.Story.Play(sc, () => { }, -1, null, sc.title); }
+                    }, BtnStyle.Dark, 28), 320, 104);
+                });
             }
+            var tabs = new List<Button>();
+            Action<int> show = i =>
+            {
+                for (int k = 0; k < tabs.Count; k++) UI.SetStyle(tabs[k], k == i ? BtnStyle.Gold : BtnStyle.Dark);
+                UI.Clear(hold);
+                var page = UI.Scroll(hold, 12, 6);
+                UI.Size(UI.Text(page, topics[i], 40, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 56);
+                pages[i](page);
+            };
+            for (int i = 0; i < topics.Count; i++)
+            {
+                int k = i;
+                var b = UI.Button(list, topics[i], () => show(k), BtnStyle.Dark, 28);
+                UI.Size(b, -1, 104);
+                var t = b.GetComponentInChildren<Text>(true);
+                UI.Fill(t.rectTransform, 22, 8, 22, 8);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate;
+                tabs.Add(b);
+            }
+            UI.AddScrollBar(list);
+            int at = first != null ? topics.IndexOf(first) : 0;
+            show(Mathf.Max(0, at));
+
             var br = GameRoot.ButtonRow(m);
-            if (Tutorial.Active && I != null) UI.Size(UI.Button(br, "Skip tutorial", () => { GameRoot.I.CloseModal(); I.SkipAll(); }, BtnStyle.Dark, 22), 240, 60);
+            if (Tutorial.Active && I != null) UI.Size(UI.Button(br, "Skip tutorial", () => { GameRoot.I.CloseModal(); I.SkipAll(); }, BtnStyle.Dark, 28), 320, 104);
             if (!Tutorial.Active && Game.Save.tutorialVersion >= 1 && Game.Save.tutorialSkipped && !Game.Save.allUnlocked)
-                UI.Size(UI.Button(br, "Turn guidance back on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Tezca will guide you again"); }, BtnStyle.Dark, 22), 340, 60);
+                UI.Size(UI.Button(br, "Turn guidance on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Tezca will guide you again"); }, BtnStyle.Dark, 28), 400, 104);
             // the battle lesson again, as a practice fight without rewards (not while a fight or a lesson is on)
             if (GameRoot.I.CurrentId == ScreenId.Account && (!Tutorial.Active || Tutorial.Done("battle")) && (I == null || I.lesson == null) && Game.DB.Stage("1-1") != null)
-                UI.Size(UI.Button(br, "Battle lesson", () => { GameRoot.I.CloseModal(); BattleStageScreen.PracticeNext = true; GameRoot.I.Navigate(ScreenId.BattleStage); }, BtnStyle.Dark, 22), 240, 60);
-            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
+                UI.Size(UI.Button(br, "Battle lesson", () => { GameRoot.I.CloseModal(); BattleStageScreen.PracticeNext = true; GameRoot.I.Navigate(ScreenId.BattleStage); }, BtnStyle.Dark, 28), 330, 104);
+            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold, 30), 300, 104);
         }
 
-        static void Entry(Transform content, string title, string body, string scene, bool lit = false)
+        /// <summary>A page of plain sentences, each a line of its own.</summary>
+        static void Lines(RectTransform page, string words)
         {
-            var p = UI.Panel(content);
-            UI.Size(p, -1, body.Length > 300 ? 210 : 150);
-            if (lit) UI.Outline(p, UI.Gold, 3);
-            var t = UI.Text(p.transform, "<b>" + title + "</b>\n<size=21><color=#e8dccb>" + body + "</color></size>", 28, UI.Gold, TextAnchor.UpperLeft, true);
-            UI.Fill(t.rectTransform, 20, 12, scene != null ? 220 : 20, 10);
-            if (scene != null)
+            foreach (var raw in words.Split(new[] { ". " }, StringSplitOptions.RemoveEmptyEntries))
             {
-                var b = UI.Button(p.transform, "Replay scene", () =>
-                {
-                    var sc = Game.DB.Story(scene);
-                    if (sc != null) { GameRoot.I.CloseModal(); GameRoot.I.Story.Play(sc, () => { }, -1, null, sc.title); }
-                }, BtnStyle.Dark, 20);
-                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(190, 54));
+                string s = raw.Trim(); if (s.Length == 0) continue;
+                if (!s.EndsWith(".")) s += ".";
+                Row(page, null, null, s);
             }
         }
+
+        static void BattlePage(RectTransform page)
+        {
+            var cfg = Game.DB.battle;
+            Row(page, null, null, "Heroes act in speed order. Tap an enemy to target it, and hold anything for details.");
+            Move(page, "attack", "Attack", "Builds " + Mathf.RoundToInt(cfg.energyOnAttack) + " energy.");
+            Move(page, "skill", "Skill", "Hits harder, then waits 3 to 5 turns.");
+            Move(page, "ultimate", "Ultimate", "His strongest move. It needs full energy.");
+            Move(page, "defend", "Guard", "Takes " + Mathf.RoundToInt(cfg.defendDamageReduction * 100) + "% less damage until his next turn, and builds " + Mathf.RoundToInt(cfg.energyOnDefend) + " energy.");
+        }
+
+        static void Move(RectTransform page, string slug, string name, string what)
+        {
+            var disc = Row(page, Resources.Load<Sprite>("BattleHud/hud_disc_" + slug), name, what);
+            if (disc == null) return;
+            var mark = UI.Image(disc.transform, Color.white, Resources.Load<Sprite>("BattleHud/hud_icon_" + slug), "Mark"); mark.preserveAspect = true; mark.raycastTarget = false;
+            UI.Fill(mark.rectTransform, 9, 9, 9, 9);
+        }
+
+        static void ElementsPage(RectTransform page)
+        {
+            Row(page, Game.DB.ElementIcon(Element.Ember), "Ember", "Beats Verdant.");
+            Row(page, Game.DB.ElementIcon(Element.Verdant), "Verdant", "Beats Tide.");
+            Row(page, Game.DB.ElementIcon(Element.Tide), "Tide", "Beats Ember.");
+            Row(page, Game.DB.ElementIcon(Element.Solar), "Solar and Arcane", "Beat each other.");
+            Row(page, null, null, "A weak hit deals 150% damage; a resisted hit deals 75%.");
+        }
+
+        static void ClassesPage(RectTransform page)
+        {
+            foreach (Personality p in Enum.GetValues(typeof(Personality)))
+            {
+                var icons = Game.DB.personalityIcons; int k = (int)p;
+                string name = ClassInfo.Name(ClassInfo.Of(p)), what;
+                switch (name)
+                {
+                    case "Guardian": what = "Protects the team."; break;
+                    case "Striker": what = "Hits hard."; break;
+                    case "Afflictor": what = "Poisons and paralyzes."; break;
+                    case "Controller": what = "Slows enemies."; break;
+                    case "Support": what = "Boosts the team."; break;
+                    case "Healer": what = "Heals."; break;
+                    case "Duelist": what = "Lands critical hits and counters."; break;
+                    default: what = "Adapts to the fight."; break;
+                }
+                Row(page, icons != null && k < icons.Length ? icons[k] : null, name, what);
+            }
+        }
+
+        /// <summary>One line of a page: a picture with a name and what it does, or a plain sentence with a gold diamond.</summary>
+        static Image Row(RectTransform page, Sprite icon, string name, string what)
+        {
+            var row = UI.Node("Row", page);
+            Image ic = null;
+            if (name == null)
+            {
+                UI.Size(row, -1, 16f + Mathf.CeilToInt(what.Length / 52f) * 38f);
+                var dot = UI.Image(row, UI.Gold, UI.Diamond, "Dot"); dot.raycastTarget = false;
+                UI.Place(dot.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -18), new Vector2(18, 18));
+                var t = UI.Text(row, what, 28, UI.Ink, TextAnchor.UpperLeft);
+                UI.Fill(t.rectTransform, 38, 6, 6, 0);
+                Shrinks(t);
+                return null;
+            }
+            UI.Size(row, -1, 110);
+            var rule = UI.Image(row, new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.28f), UI.White, "Rule"); rule.raycastTarget = false;
+            rule.rectTransform.anchorMin = new Vector2(0, 1); rule.rectTransform.anchorMax = Vector2.one; rule.rectTransform.pivot = new Vector2(0.5f, 1);
+            rule.rectTransform.anchoredPosition = Vector2.zero; rule.rectTransform.sizeDelta = new Vector2(0, 2);
+            if (icon != null)
+            {
+                ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(88, 88));
+            }
+            var n = UI.Text(row, name, 31, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Fill(n.rectTransform, 118, 10, 6, 60);
+            var w = UI.Text(row, what, 27, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(w.rectTransform, 118, 52, 6, 4);
+            Shrinks(w);
+            return ic;
+        }
+
+        static void Shrinks(Text t) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate; }
     }
 }

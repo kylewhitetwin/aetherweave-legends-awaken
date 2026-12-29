@@ -409,6 +409,40 @@ namespace Aetherweave
         /// one fewer where the side menu leaves less room).</summary>
         public static int Across(float cell, float gap, float margins) { return Mathf.Max(1, Mathf.FloorToInt((GameRoot.Room(margins) + gap) / (cell + gap))); }
 
+        /// <summary>A hero's face in a gold ring: his side bust, framed so the whole head shows (Kyle, 29 Dec: a portrait cut to a
+        /// circle lost the tall heroes' heads); his portrait when he has no bust. Returns the ring's node.</summary>
+        public static RectTransform RoundFace(Transform parent, CharacterData c, float size, bool ring = true)
+        {
+            var node = UI.Node("Face", parent);
+            node.sizeDelta = new Vector2(size, size);
+            var back = UI.Image(node, new Color32(62, 44, 74, 255), UI.Circle, "Back"); back.raycastTarget = false;
+            UI.Fill(back.rectTransform);
+            back.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            var art = UI.Image(back.transform, Color.white, null, "Art"); art.raycastTarget = false;
+            FrameFace(art, c, size);
+            if (ring)
+            {
+                var r = UI.Image(node, UI.Gold, UI.Ring, "Ring"); r.raycastTarget = false; UI.Fill(r.rectTransform);
+                var r2 = UI.Image(node, UI.GoldDeep, UI.Ring, "Ring2"); r2.raycastTarget = false; UI.Fill(r2.rectTransform, 2, 2, 2, 2);
+            }
+            return node;
+        }
+
+        /// <summary>Puts a hero's face into a picture that sits in a round window of this size.</summary>
+        public static void FrameFace(Image art, CharacterData c, float size)
+        {
+            var bust = SideArt.Get(c, true, true);
+            art.sprite = bust != null ? bust : c != null ? c.GetPortrait(0) : null;
+            art.color = art.sprite != null ? Color.white : Color.clear;
+            art.type = Image.Type.Simple;
+            art.preserveAspect = true;
+            if (bust == null) { UI.Fill(art.rectTransform); return; }
+            // a little smaller and lower than the square frame, so the ears stay inside the circle
+            var f = SideArt.HeadFrame(c.id, bust.rect.size, size, size, size * 0.08f);
+            float k = 0.9f;
+            UI.Place(art.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(f.x * k + size * 0.05f, -size * 0.1f), f.size * k * 1.02f);
+        }
+
         /// <summary>A grid with a fixed number of columns.</summary>
         public static RectTransform GridCols(Transform parent, Vector2 cell, int count, int cols, float spacing = 16)
         {

@@ -42,7 +42,7 @@ namespace Aetherweave
     }
 
     /// <summary>The HD-2D stage battle's HUD (step 4): turn order strip (top centre), the party in arches on a
-    /// carved ledge (bottom left), the action discs fanned round a big Ultimate (bottom right; Kyle, 29 Dec, "mix 2" with
+    /// carved ledge (bottom left), the action discs in a row ending in a big Ultimate (bottom right; Kyle, 29 Dec, "mix 2" with
     /// round corner buttons), speed/auto/pause (top
     /// right), a boss bar under them, and small HP bars that follow each enemy's feet. Damage numbers and skill banners
     /// live elsewhere. Everything is drawn at the old size and scaled by <see cref="TargetScale"/> (the Battle Stage
@@ -68,11 +68,11 @@ namespace Aetherweave
 
         // ------------------------------------------------------------------ layout (1920x1080 reference)
         const float Margin = 24f;
-        const float PartyMaxW = 620f, CardMaxW = 118f, CardGap = 8f;
+        const float PartyMaxW = 540f, CardMaxW = 118f, CardGap = 8f;
         // the four discs, in enum order as built (Attack, Skill, Ultimate, Guard): size, and the middle from the block's bottom right
         static readonly float[] DiscSizes = { 160f, 160f, 225f, 132f };
-        static readonly Vector2[] DiscAt = { new Vector2(-648f, 150f), new Vector2(-426f, 150f), new Vector2(-152f, 192f), new Vector2(-388f, 380f) };
-        const float CmdBase = 0.5f, CmdW = 758f, CmdH = 468f, CmdLow = 345f;   // CmdLow: without Guard, which stands above the row
+        static readonly Vector2[] DiscAt = { new Vector2(-648f, 150f), new Vector2(-426f, 150f), new Vector2(-152f, 192f), new Vector2(-862f, 133f) };
+        const float CmdBase = 0.5f, CmdW = 960f, CmdH = 362f;
         const float TopBtn = 82f, TopGap = 9f;
         /// <summary>The top corners are drawn this much larger (Kyle, 27 Dec: buttons big enough for a phone; 109 units is 7 mm).</summary>
         public const float TopZoom = 1.4f;
@@ -227,7 +227,7 @@ namespace Aetherweave
             partyRow = UI.Node("Party", hud);
             UI.Place(partyRow, new Vector2(0, 0), new Vector2(0, 0), new Vector2(Margin, Margin), new Vector2(PartyMaxW, 190));
 
-            // ---- bottom right: Attack and Skill beside a big Ultimate, Guard above them
+            // ---- bottom right: Guard, Attack, Skill and a big Ultimate in one row (Kyle, 29 Dec: Guard at the left end)
             cmdBlock = UI.Node("Commands", hud);
             cmdW = CmdW; cmdH = CmdH;
             UI.Place(cmdBlock, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-Margin, Margin), new Vector2(cmdW, cmdH));
@@ -427,7 +427,7 @@ namespace Aetherweave
             descPanel.localScale = new Vector3(ds, ds, 1f);
             descPanel.anchoredPosition = new Vector2(-Margin, Margin + cmdH * cs + 12);
             foreach (var b in bars) if (b.rt != null) b.rt.localScale = vb;
-            BottomHeight = Margin + Mathf.Max(LedgeH + WinH + 24f, CmdLow * CmdBase) * sb;
+            BottomHeight = Margin + Mathf.Max(LedgeH + WinH + 24f, CmdH * CmdBase) * sb;
         }
 
         // ================================================================== top right

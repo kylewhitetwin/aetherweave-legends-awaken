@@ -102,7 +102,7 @@ namespace Aetherweave
         /// <summary>The filter window: rarity, element and class as named chips. Each tap shows at once on the list behind.</summary>
         static void Window(Action rebuild, bool useOwned)
         {
-            var m = GameRoot.I.Modal(1640);
+            var m = GameRoot.I.Modal(1710);
             GameRoot.ModalTitle(m, "Filter heroes");
             var body = UI.Node("Filters", m); UI.VLayout(body, 14);
             Action fill = null;
@@ -112,7 +112,7 @@ namespace Aetherweave
                 UI.Clear(body);
                 var r = FilterRow(body, "Rarity");
                 Chip(r, null, "All", rarityF == 0, () => pick(() => rarityF = 0));
-                for (int i = 5; i >= 3; i--) { int k = i; Chip(r, UI.StarFilled != null ? UI.StarFilled : UI.Star, k + "-star", rarityF == k, () => pick(() => rarityF = rarityF == k ? 0 : k)); }
+                for (int i = 5; i >= 3; i--) { int k = i; Chip(r, UI.StarFilled != null ? UI.StarFilled : UI.Star, k + "-star", rarityF == k, () => pick(() => rarityF = rarityF == k ? 0 : k), ChipW, k); }
                 if (useOwned) { UI.Size(UI.Node("Gap", r), 24, 10); Chip(r, null, "Owned only", ownedOnly, () => pick(() => ownedOnly = !ownedOnly), 200); }
                 // hidden until Act 2; the Heroes list and Build Team share the setting (owner, 23 Dec)
                 if (Game.Act2Started) { bool on = ShowShift; Chip(r, null, "Show shift", on, () => pick(() => ShowShift = !on), 200); }
@@ -130,11 +130,11 @@ namespace Aetherweave
             };
             fill();
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Clear all", () => pick(() => { rarityF = 0; elementF = persF = -1; ownedOnly = false; if (ShowShift) ShowShift = false; }), BtnStyle.Dark, 28), 260, 100);
-            UI.Size(UI.Button(row, "Done", GameRoot.I.CloseModal, BtnStyle.Gold, 28), 260, 100);
+            UI.Size(UI.Button(row, "Clear all", () => pick(() => { rarityF = 0; elementF = persF = -1; ownedOnly = false; if (ShowShift) ShowShift = false; }), BtnStyle.Dark, 32), 330, 112);
+            UI.Size(UI.Button(row, "Done", GameRoot.I.CloseModal, BtnStyle.Gold, 32), 330, 112);
         }
 
-        const float ChipH = 124f, ChipW = 150f;
+        const float ChipH = 146f, ChipW = 158f;
 
         static RectTransform FilterRow(Transform parent, string label)
         {
@@ -145,17 +145,26 @@ namespace Aetherweave
         }
 
         /// <summary>One chip of the window: its picture over its name (no counts: Kyle, 29 Dec).</summary>
-        static void Chip(Transform row, Sprite icon, string name, bool on, Action onClick, float width = ChipW)
+        static void Chip(Transform row, Sprite icon, string name, bool on, Action onClick, float width = ChipW, int stars = 1)
         {
             var b = UI.Button(row, null, onClick, on ? BtnStyle.ChipOn : BtnStyle.Chip);
             UI.Size(b, width, ChipH);
-            if (icon != null)
+            if (icon != null && stars > 1)
+            {
+                float s = Mathf.Min(27f, (width - 36f) / stars);
+                for (int i = 0; i < stars; i++)
+                {
+                    var st = UI.Image(b.transform, Color.white, icon, "Star"); st.preserveAspect = true; st.raycastTarget = false;
+                    UI.Place(st.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2((i - (stars - 1) * 0.5f) * s, -38), new Vector2(s, s));
+                }
+            }
+            else if (icon != null)
             {
                 var ic = UI.Image(b.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
-                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(60, 60));
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -17), new Vector2(74, 74));
             }
             var t = UI.Text(b.transform, name, 24, on ? UI.DarkText : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            if (icon != null) { t.rectTransform.anchorMin = Vector2.zero; t.rectTransform.anchorMax = new Vector2(1, 0); t.rectTransform.pivot = new Vector2(0.5f, 0); t.rectTransform.offsetMin = new Vector2(8, 10); t.rectTransform.offsetMax = new Vector2(-8, 50); }
+            if (icon != null) { t.rectTransform.anchorMin = Vector2.zero; t.rectTransform.anchorMax = new Vector2(1, 0); t.rectTransform.pivot = new Vector2(0.5f, 0); t.rectTransform.offsetMin = new Vector2(14, 17); t.rectTransform.offsetMax = new Vector2(-14, 50); }
             else UI.Fill(t.rectTransform, 8, 6, 8, 6);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 26; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
@@ -1790,7 +1799,7 @@ namespace Aetherweave
 
         /// <summary>
         /// Who can wield a weapon, as a picture at the right edge of its row: a signature shows its hero's portrait,
-        /// faded into a soft circle (with the hero's name under it when nameLabel); any other weapon shows its class icon,
+        /// his whole head in a gold ring (with the hero's name under it when nameLabel); any other weapon shows its class icon,
         /// plain, at about the same size. Returns how much room it takes from the right edge, for the row's text.
         /// </summary>
         public static float WielderMark(Transform parent, WeaponData d, float height, float rightInset = 4f, bool nameLabel = true)
@@ -1798,8 +1807,9 @@ namespace Aetherweave
             if (d == null) return 0f;
             if (d.IsSignature && d.signatureOwner != null && d.signatureOwner.portrait != null)   // no portrait yet: the class icon instead of a blank square
             {
-                var face = UI.FadedArt(parent, d.signatureOwner.portrait, Color.white);
-                UI.Place(face.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-rightInset, 0), new Vector2(height, height));
+                float fs = nameLabel ? height - 26f : height - 6f;
+                var face = Widgets.RoundFace(parent, d.signatureOwner, fs);
+                UI.Place(face, new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-rightInset - height * 0.5f, nameLabel ? 11f : 0f), new Vector2(fs, fs));
                 face.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 if (nameLabel)
                 {

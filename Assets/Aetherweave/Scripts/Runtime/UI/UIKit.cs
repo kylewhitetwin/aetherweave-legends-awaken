@@ -75,7 +75,7 @@ namespace Aetherweave
         public static readonly Color Red = new Color32(255, 90, 110, 255);         // readable red for warning text
         public static readonly Color Green = JadeBright;
         public static readonly Color Pink = new Color32(255, 90, 110, 255);        // bond hearts (red gems)
-        public static readonly Color DarkText = new Color32(58, 39, 3, 255);
+        public static readonly Color DarkText = new Color32(22, 13, 2, 255);   // words on gold (Kyle, 29 Dec: the brown was hard to read)
 
         /// <summary>One stair of a stepped corner, in reference pixels: tablets 10, buttons and small tablets 7, chips and plaques 6.</summary>
         public const int Step = 10, StepSmall = 7, StepChip = 6;
