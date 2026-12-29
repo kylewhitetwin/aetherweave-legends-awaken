@@ -1,4 +1,4 @@
-"""Places the 20 story pictures in the campaign's scenes as Picture lines (label = file name; empty = put away).
+"""Places the 21 story pictures in the campaign's scenes as Picture lines (label = file name; empty = put away).
 Safe to run again, and to run after a campaign_ch*.py script has rebuilt its chapter: old Picture lines are removed first.
 Each entry: scene, picture, the line it comes up before, the last line it stays for (None: to the end of the scene).
 Usage: python3 Tools/story/pictures.py [--check]"""
@@ -21,6 +21,7 @@ PLACES = [
  ("stage_10-11", "cg_05_ring_of_spears", "Aldent walks through the ring", "My lord says: you carried his stones"),
  ("stage_11-4", "cg_06_six_in_chains", "A grey wolf warrior in white armour", "...The white warrior."),
  ("stage_11-23_after", "cg_18_a_hair_away", "The Weaver closes both hands round the shard", "The Weaver closes both hands round the shard"),
+ ("stage_11-25", "cg_21_city_from_the_temple", "Later that night, at the top of the Sun Temple", "They watch the fires for a while."),
  ("stage_11-25", "cg_19_last_embrace", "Balam stands, and pulls his son up", "Balam stands, and pulls his son up"),
  ("stage_11-27b_after", "cg_07_father_falls", "Balam's eyes are open.", None),
  ("stage_11-28b_after", "cg_20_wheel_breaks", "But the Sunstone is still burning", "Half of the Sunstone vanishes into light"),
@@ -28,7 +29,7 @@ PLACES = [
 ]
 
 # faces low in the picture: it slides up while the text box is open
-UP = {"cg_07_father_falls": "up", "cg_08_far_shore": "up", "cg_02_father_kneels": "nudge", "cg_05_ring_of_spears": "nudge"}
+UP = {"cg_21_city_from_the_temple": "up", "cg_07_father_falls": "up", "cg_08_far_shore": "up", "cg_02_father_kneels": "nudge", "cg_05_ring_of_spears": "nudge"}
 
 def place(lines, name, first, last, blank):
     def find(t, a=0):

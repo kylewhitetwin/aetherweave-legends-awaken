@@ -44057,7 +44057,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "herald_passage",
+     "bg": "house_of_wood",
      "choices": []
     },
     {
@@ -44619,7 +44619,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Water Jar",
-   "background": "night",
+   "background": "city_wall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -44789,7 +44789,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: The White Warrior",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -44884,7 +44884,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: The White Warrior",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -44982,7 +44982,7 @@
    "owner": "",
    "episode": -1,
    "title": "Night on the Walls",
-   "background": "night",
+   "background": "city_wall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -45497,7 +45497,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Vesper",
-   "background": "dusk",
+   "background": "city_wall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -45612,7 +45612,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Vesper",
-   "background": "dusk",
+   "background": "city_wall_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -46179,7 +46179,7 @@
    "owner": "",
    "episode": -1,
    "title": "Don't Look Round",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -46387,7 +46387,7 @@
    "owner": "",
    "episode": -1,
    "title": "Don't Look Round",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -46426,7 +46426,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Caelum",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -46494,7 +46494,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Caelum",
-   "background": "sky",
+   "background": "causeway_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -46523,7 +46523,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Heavy End",
-   "background": "market",
+   "background": "great_plaza_basin",
    "lines": [
     {
      "kind": "Narrate",
@@ -46776,7 +46776,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "sky",
+     "bg": "causeway_siege",
      "choices": []
     },
     {
@@ -46883,7 +46883,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Aqueduct",
-   "background": "dusk",
+   "background": "aqueduct_gap",
    "lines": [
     {
      "kind": "Narrate",
@@ -47015,6 +47015,13 @@
      "emotion": "determined"
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "aqueduct_hill",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "They roll the stones aside. The water comes to the edge of the wood, and seems to stop and think about it. Then it runs: out over the gap, along the planks of Aldent's own boat, and into the stone on the other side. It goes away down the hill in the dark, toward the lake.",
@@ -47045,7 +47052,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "aqueduct_night",
      "choices": []
     },
     {
@@ -47111,7 +47118,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Aqueduct",
-   "background": "night",
+   "background": "aqueduct_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -47376,7 +47383,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Fever",
-   "background": "renzo_stall",
+   "background": "clinic_street",
    "lines": [
     {
      "kind": "Narrate",
@@ -47711,7 +47718,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "city_wall_night",
      "choices": []
     },
     {
@@ -47938,7 +47945,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Short Way",
-   "background": "school",
+   "background": "archive_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -48261,7 +48268,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Hill Road",
-   "background": "steps",
+   "background": "hill_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -48361,7 +48368,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Hill Road",
-   "background": "steps",
+   "background": "hill_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -48457,7 +48464,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan",
-   "background": "steps",
+   "background": "hill_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -48525,7 +48532,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Durgan",
-   "background": "steps",
+   "background": "hill_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -48649,7 +48656,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Last Bridge",
-   "background": "market_eve",
+   "background": "last_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -48785,13 +48792,6 @@
      "emotion": "serious"
     },
     {
-     "kind": "Background",
-     "speaker": "",
-     "text": "",
-     "bg": "night",
-     "choices": []
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
      "text": "It gets dark. The smoke is so thick now that the end of the street has gone. The last families are over. Tezca comes down from the hill at a run, with Bram and Xico behind him.",
@@ -48918,7 +48918,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Last Bridge",
-   "background": "night",
+   "background": "last_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -48952,6 +48952,13 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Nobody can cross to the hill tonight. Nobody can go back.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
      "choices": []
     },
     {
@@ -49022,6 +49029,11 @@
    "background": "night",
    "lines": [
     {
+     "kind": "Picture",
+     "label": "cg_21_city_from_the_temple",
+     "at": "up"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Later that night, at the top of the Sun Temple. From here you can see everything. The whole city is asleep on the steps, all the way down to the water: families under one blanket, guards with their helmets for pillows, the canal boys curled up against a basket of peppers.",
@@ -49070,6 +49082,9 @@
      "speaker": "",
      "text": "They watch the fires for a while.",
      "choices": []
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",
@@ -50034,7 +50049,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "sanctum",
+     "bg": "sun_chamber_broken",
      "choices": []
     },
     {
@@ -50552,7 +50567,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Exile",
-   "background": "palace_hall_night",
+   "background": "sun_chamber_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -50568,6 +50583,13 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace_hall_night",
+     "choices": []
     },
     {
      "kind": "Narrate",

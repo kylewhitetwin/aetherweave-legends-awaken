@@ -149,7 +149,7 @@ stage("11-2", "The War Council", 48, 1.0, [],
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tochin opens his mouth, sees Tlachi's face, and closes it.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "We hold every bridge.", "reply": "We hold every bridge. Every street."}, {"text": "We make him pay for every step.", "reply": "We make him pay for every step he takes."}]}),
           ("L", {"kind": "Say", "speaker": "", "text": "Tonatitlan has stood on this lake for two hundred years. It will stand tomorrow.", "choices": [], "name": "Balam", "emotion": "serious", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "herald_passage", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "house_of_wood", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "That afternoon, in the cuauhcalli, the house of wood: a great cage of timber poles under the palace, lashed together and set against a stone wall.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The guard has given Kanek a few burning splinters of ocote pine and a stick of charcoal, and Kanek has covered the whole wall with the lake. Down the air shaft, faint and steady, comes the sound of hammering from the eastern shore.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "Couldn't sleep. So I drew.", "choices": [], "enter": "fade", "at": "left"}),
@@ -233,7 +233,7 @@ stage("11-4", "Aldent's Answer", 49, 1.0, [],
       None, boss=False)
 
 stage("11-5", "The Water Jar", 49, 1.0, [],
-      ("The Water Jar", "night", [
+      ("The Water Jar", "city_wall_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "That night, on the north wall. Tochin goes from guard to guard with a water jar nearly as big as he is. At the far end somebody is standing alone, watching the chains of light across the lake. Tochin holds up the cup before he sees who it is.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Water, sir? ...Great Chief!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Is it only for guards?", "choices": [], "name": "Balam", "emotion": "happy", "enter": "fade", "at": "right"}),
@@ -261,7 +261,7 @@ stage("11-5", "The Water Jar", 49, 1.0, [],
 # ---------------------------------------------------------------- the first three days
 
 stage("11-6", "Boss: The White Warrior", 50, 0.35, [["ironshod_shieldman", "ironshod_surgeon"], ["boss_bartholomew_returned"]],
-      ("Boss: The White Warrior", "sky", [
+      ("Boss: The White Warrior", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The first day. Aldent's soldiers come along the north causeway in a long column with a warrior in white armour at their head. The bridges go up and down as Yaotl planned, and Xico's canoes hit the column from both sides.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "At the last cut before the city, the column stops. The white warrior walks on alone across the bridge. His eyes are empty. On the wall above, Tochin drops his water jar.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "White warrior!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
@@ -274,7 +274,7 @@ stage("11-6", "Boss: The White Warrior", 50, 0.35, [["ironshod_shieldman", "iron
           ("L", {"kind": "Say", "speaker": "hector", "text": "Tochin! Behind me! Now!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Choice", "speaker": "hector", "text": "", "choices": [{"text": "Tochin, get back!", "reply": "Back, Tochin! Shield up, and stay behind me!"}, {"text": "Tlachi, cover him!", "reply": "I've got him! Everyone, on the warrior!"}]}),
       ]),
-      ("Boss: The White Warrior", "sky", [
+      ("Boss: The White Warrior", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the warrior goes down on one knee on the causeway stones. Tezca runs toward him, and the chain of light pulls tight.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It drags the warrior backward along the causeway, armour scraping, toward the shore and Aldent's lines, while Tezca grabs at nothing. His eyes stay on the plume in Tochin's hand until the smoke closes over him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I can't hold it! The shard's not in anyone's hand but his!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
@@ -291,7 +291,7 @@ stage("11-6", "Boss: The White Warrior", 50, 0.35, [["ironshod_shieldman", "iron
       ]), boss=True, attack=1.011)
 
 stage("11-7", "Night on the Walls", 50, 1.0, [],
-      ("Night on the Walls", "night", [
+      ("Night on the Walls", "city_wall_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night. The city doesn't sleep. Fires along the walls, and between them, the defenders in pairs.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the north wall, Bram and Xico sit with their backs to the parapet.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Tomorrow, or the day after, it'll be the boar.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -369,7 +369,7 @@ stage("11-8", "The Window", 50, 1.0, [],
       None, boss=False)
 
 stage("11-9", "Boss: Vesper", 51, 0.44, [["ironshod_hound", "ironshod_hound"], ["boss_vesper_returned"]],
-      ("Boss: Vesper", "dusk", [
+      ("Boss: Vesper", "city_wall_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The second day, at dusk. The west causeway, and the torches along it going out one by one, as if something is walking past them.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The last torch goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tezca is still asleep against the wall. Tochin, beside him with Tlachi, knows the panther at once.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Vesper!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
@@ -385,7 +385,7 @@ stage("11-9", "Boss: Vesper", 51, 0.44, [["ironshod_hound", "ironshod_hound"], [
           ("L", {"kind": "Say", "speaker": "hector", "text": "He's still in there. Bring him down gently if you can!", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Choice", "speaker": "hector", "text": "", "choices": [{"text": "Surround him!", "reply": "Ring him with shields! Don't let him in the dark!"}, {"text": "Light the torches!", "reply": "Torches! Every torch! He can't hide in the light!"}]}),
       ]),
-      ("Boss: Vesper", "dusk", [
+      ("Boss: Vesper", "city_wall_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the panther falls among the torches. One of his daggers is standing in the ground, a finger's width from Tezca's ear.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He missed.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "He doesn't miss.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -473,7 +473,7 @@ stage("11-12", "Boss: Aurelian", 52, 0.35, [["ironshod_crossbow", "ironshod_sold
       ]), boss=True, attack=0.873)
 
 stage("11-13", "Don't Look Round", 52, 0.27, [["ironshod_shieldman", "ironshod_soldier", "ironshod_crossbow"], ["ironshod_standard", "ironshod_soldier", "ironshod_hound"]],
-      ("Don't Look Round", "sky", [
+      ("Don't Look Round", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The same morning, on the south causeway. Bram's line stands right across the stones, shield to shield. Tlachi is in the middle of the front row, with one of Garrick's new steel shields. There isn't a scratch on it yet. Every few breaths, he looks back over his shoulder.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "He's not there.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "I know.", "choices": [], "enter": "fade", "at": "right"}),
@@ -503,7 +503,7 @@ stage("11-13", "Don't Look Round", 52, 0.27, [["ironshod_shieldman", "ironshod_s
           ("L", {"kind": "Say", "speaker": "hector", "text": "Shields up! Close the gaps! Here they come!", "choices": []}),
           ("L", {"kind": "Label", "speaker": "", "text": "", "label": "b1_end", "choices": []}),
       ]),
-      ("Don't Look Round", "sky", [
+      ("Don't Look Round", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The first rush breaks against the shields, and falls back. The new steel is dented all over, and it hasn't bent. Tlachi's arm is shaking. All his life, there's been somebody behind him. He can feel the empty place between his shoulders, like a cold wind.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He doesn't look round.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "And because he isn't looking, he hears it. Behind him, a long way back, there's a woman shouting about peppers. There's a baby crying. There's a splash, and then a boy's voice, yelling that he was pushed.", "choices": []}),
@@ -512,7 +512,7 @@ stage("11-13", "Don't Look Round", 52, 0.27, [["ironshod_shieldman", "ironshod_s
       ]), boss=False, attack=0.595)
 
 stage("11-14", "Boss: Caelum", 52, 0.41, [["ironshod_standard", "ironshod_hound"], ["boss_caelum_returned"]],
-      ("Boss: Caelum", "sky", [
+      ("Boss: Caelum", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "A snow leopard in a long dark coat walks out of the smoke. He stops in front of Bram's line, and bows, deep and elegant.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "caelum", "text": "Forgive the rudeness. Again.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "His eyes find Tlachi, and something like a smile pulls at his empty face.", "choices": []}),
@@ -521,7 +521,7 @@ stage("11-14", "Boss: Caelum", 52, 0.41, [["ironshod_standard", "ironshod_hound"
           ("L", {"kind": "Say", "speaker": "bram", "text": "Everybody, on the cat!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Choice", "speaker": "bram", "text": "", "choices": [{"text": "Tlachi, take the front!", "reply": "Tlachi, front! Mateo, his left! I'll take the middle!"}, {"text": "Bram, hit him!", "reply": "Gladly!"}]}),
       ]),
-      ("Boss: Caelum", "sky", [
+      ("Boss: Caelum", "causeway_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the snow leopard falls on the causeway. Far out on the lake, Ari's crew are still singing the rowing song. As the chain drags him away, his fingers tap it out on the stones. One, two, three. One, two, three. He looks back at Tlachi.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "caelum", "text": "Don't lose it.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "At sunset, both teams come back to the palace. Every one of them.", "choices": []}),
@@ -530,7 +530,7 @@ stage("11-14", "Boss: Caelum", 52, 0.41, [["ironshod_standard", "ironshod_hound"
 # ---------------------------------------------------------------- the water
 
 stage("11-15", "The Heavy End", 52, 1.0, [],
-      ("The Heavy End", "market", [
+      ("The Heavy End", "great_plaza_basin", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn on the fourth day. In the great plaza, the water from the hills has run into a stone basin for longer than anyone can remember. This morning it runs thin. Then it drips. Then it stops. Drums are beating on the western hill.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A woman holds her jar under the spout, and waits. Behind her, more people come, and more. Somebody at the back shouts that there's no water, and then everybody is shouting. Hundreds of people push toward the basin. A jar breaks. A child starts to cry.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Spears to the basin! Nobody drinks until I say so!", "choices": [], "name": "Yaotl", "emotion": "yelling", "enter": "fade", "at": "left"}),
@@ -563,7 +563,7 @@ stage("11-15", "The Heavy End", 52, 1.0, [],
           ("L", {"kind": "Say", "speaker": "reyn", "text": "I said thirty.", "choices": [], "emotion": "confused"}),
           ("L", {"kind": "Say", "speaker": "", "text": "I can count.", "choices": [], "name": "Balam", "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He climbs down, unties his feathered cloak, and gives it to Yaotl to hold. Yaotl folds it over his arm. He looks at it for a little too long.", "choices": []}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "sky", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "causeway_siege", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "By noon they've stripped Aldent's boat to the ribs. The planks come in along the causeway on people's shoulders. Balam is standing in the mud with everybody else, wet through, with a beam as long as a canoe at his feet.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Father. You're the Great Chief.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Yes. So I'd better take the heavy end.", "choices": [], "name": "Balam", "emotion": "happy", "enter": "fade", "at": "right"}),
@@ -580,7 +580,7 @@ stage("11-15", "The Heavy End", 52, 1.0, [],
       None, boss=False)
 
 stage("11-16", "The Aqueduct", 52, 0.27, [["ironshod_soldier", "ironshod_shieldman", "warhound_tracker"], ["ironshod_soldier", "ironshod_surgeon", "ironshod_crossbow"]],
-      ("The Aqueduct", "dusk", [
+      ("The Aqueduct", "aqueduct_gap", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Late that afternoon. The western hill, where the aqueduct leaves the springs. Carrasco's soldiers broke it before dawn, and they've gone.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A long stretch of the stone channel is missing, as if something had bitten it out. The spring is still running. It pours off the broken end, and away down the hillside, into the mud.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn is standing with the water running over his feet. He hasn't moved for some time.", "choices": []}),
@@ -600,10 +600,11 @@ stage("11-16", "The Aqueduct", 52, 0.27, [["ironshod_soldier", "ironshod_shieldm
           ("L", {"kind": "Say", "speaker": "reyn", "text": "We had a dry year. Every night he gave me the cup, and he told me he'd already had his.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He ties the knot a second time.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Open it.", "choices": [], "emotion": "determined"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "aqueduct_hill", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They roll the stones aside. The water comes to the edge of the wood, and seems to stop and think about it. Then it runs: out over the gap, along the planks of Aldent's own boat, and into the stone on the other side. It goes away down the hill in the dark, toward the lake.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They wait. After a long while, very faint, from the city, comes the sound of cheering.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "reyn", "text": "", "choices": [{"text": "You did it.", "reply": "It leaks. ...Yes. We did."}, {"text": "(Cup your hands, and give him the first drink.)", "reply": "...You were listening."}]}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "aqueduct_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn drinks. Then he lifts his head, and looks at the trees.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Why did nobody stop us?", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "...He was waiting. He wanted us to finish it.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -613,7 +614,7 @@ stage("11-16", "The Aqueduct", 52, 0.27, [["ironshod_soldier", "ironshod_shieldm
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Mateo, take the left. Tezca, the right. Nobody touches those people.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "Good. The left is all I have.", "choices": []}),
       ]),
-      ("The Aqueduct", "night", [
+      ("The Aqueduct", "aqueduct_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The line breaks, and the workers begin to run. Reyn looks up. The water is still going over their heads, and Carrasco is strolling along the planks above it. He puts one foot in the water, to see what they'll do.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Reyn, wait for us!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn doesn't wait. He's already climbing.", "choices": []}),
@@ -702,7 +703,7 @@ stage("11-17", "Thirst", 53, 1.0, [],
       None, boss=False)
 
 stage("11-18", "The Fever", 53, 1.0, [],
-      ("The Fever", "renzo_stall", [
+      ("The Fever", "clinic_street", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The same evening, in the clinic behind Renzo's stall. The mats have spilled out of the door and down the street. There's no wind. Pots of marigolds stand along the wall, and all of them are brown. Mazātl used to ask them every morning how they'd slept. He hasn't said a word to them for three days.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "They're drinking the lake. I told them not to. It's salt, and it makes the fever worse, and they drink it anyway.", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "renzo", "text": "They're thirsty.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -750,7 +751,7 @@ stage("11-18", "The Fever", 53, 1.0, [],
           ("L", {"kind": "Narrate", "speaker": "", "text": "Mazātl laughs, and then he has to turn away. He puts the cup back on the shelf, next to his own. Both of them are empty. That has never happened before.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In the doorway, Renzo ties a knot in his cord.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "renzo", "text": "One more.", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "city_wall_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the north wall, the wind turns. Pizo lifts his nose, and lifts it again.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "Prince. There's sweet water on the wind.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "The aqueduct's gone.", "choices": [], "emotion": "sad", "enter": "fade", "at": "right"}),
@@ -788,7 +789,7 @@ stage("11-19", "The Spring Run", 53, 0.37, [["ironshod_soldier", "ironshod_surge
 # ---------------------------------------------------------------- the city falls
 
 stage("11-20", "The Short Way", 53, 0.22, [["ironshod_shieldman", "ironshod_soldier", "ironshod_hound"], ["ironshod_shieldman", "ironshod_standard", "ironshod_hound"]],
-      ("The Short Way", "school", [
+      ("The Short Way", "archive_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The evening of the eighth day. The palace archive is dark, and it smells of old bark paper. Tavi is sitting in Elden's big chair, with the Weaver beside him. There are two cups on the desk. The cacao in them went cold eight days ago.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tavi", "text": "I've been going the long way round for eight days. I didn't want to see his window dark.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A folded book lies open next to the cups. It's one of Elden's own, and he's painted tiny notes all down the edge. In the corner of the page there's a very small mouse, running.", "choices": []}),
@@ -841,7 +842,7 @@ stage("11-21", "Boss: Elden", 53, 0.43, [["ironshod_crossbow", "ironshod_surgeon
       ]), boss=True, attack=1.066)
 
 stage("11-22", "The Hill Road", 53, 0.25, [["ironshod_shieldman", "ironshod_soldier", "ironshod_crossbow"], ["ironshod_soldier", "ironshod_surgeon", "ironshod_hound"]],
-      ("The Hill Road", "steps", [
+      ("The Hill Road", "hill_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Noon on the ninth day. Balam has given the order: before dark, the whole city goes up to the temple hill. But there are soldiers on the hill road already, in every other house, and somebody has to clear it first.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Xico is at the front. Bram is right behind him, with a clay jar tied to his back.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "What's in the jar?", "choices": [], "emotion": "confused", "enter": "fade", "at": "left"}),
@@ -855,7 +856,7 @@ stage("11-22", "The Hill Road", 53, 0.25, [["ironshod_shieldman", "ironshod_sold
           ("L", {"kind": "Say", "speaker": "bram", "text": "He said no to that bull, in front of everybody. Somebody ought to buy him a drink.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Choice", "speaker": "xico", "text": "", "choices": [{"text": "Stay behind me, then.", "reply": "Stay behind me. If you break it, I'm not going back for another."}, {"text": "I'll go left. Mind the jar.", "reply": "I'll take the left. You take the right. The jar goes in the middle."}]}),
       ]),
-      ("The Hill Road", "steps", [
+      ("The Hill Road", "hill_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "At every door Xico roars the one name he's been waiting to shout.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "ALDENT!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the road is clear behind them, all the way down to the bridge. The first families are already starting up it. Bram reaches round to feel his back, and his hand comes away wet.", "choices": []}),
@@ -872,7 +873,7 @@ stage("11-22", "The Hill Road", 53, 0.25, [["ironshod_shieldman", "ironshod_sold
       ]), boss=False, attack=0.641)
 
 stage("11-23", "Boss: Durgan", 54, 0.16, [["boss_durgan_returned"]],
-      ("Boss: Durgan", "steps", [
+      ("Boss: Durgan", "hill_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The gates of the temple hill. A great boar is standing between them, with his sword in both hands. His eyes are empty. A chain of light runs back from his chest to a soldier behind him, who holds a glowing shard on a pole, like a lantern.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Bram steps out alone.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "Boar. Just you and me.", "choices": [], "emotion": "determined", "enter": "fade", "at": "left"}),
@@ -882,7 +883,7 @@ stage("11-23", "Boss: Durgan", 54, 0.16, [["boss_durgan_returned"]],
           ("L", {"kind": "Say", "speaker": "durgan", "text": "Hit harder... crocodile. I can't... stop my arm.", "choices": [], "emotion": "angry", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "ALLIGATOR!", "choices": [], "emotion": "yelling"}),
       ]),
-      ("Boss: Durgan", "steps", [
+      ("Boss: Durgan", "hill_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The first blow takes a piece out of the gatepost. The second one would have taken Bram's head, but it comes a moment late. So does the third.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Durgan is slowing every one of them down, and the veins are standing out on his neck. Bram goes in under the sword, and they crash together from one side of the gateway to the other.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Xico is watching the soldier with the pole. He puts the jar down on the wall, very carefully, with the hole at the top. Then he slips round the edge of the fight, with the Weaver behind him, and knocks the soldier flat.", "choices": []}),
@@ -940,7 +941,7 @@ second("11-23", 0.16, [["boss_durgan_returned"]],
       ]), boss=True, attack=0.02, soloHero='bram', winAt=0.25)
 
 stage("11-24", "The Last Bridge", 54, 0.32, [["ironshod_soldier", "ironshod_hound"], ["ironshod_shieldman", "ironshod_crossbow", "ironshod_crossbow"]],
-      ("The Last Bridge", "market_eve", [
+      ("The Last Bridge", "last_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The evening of the ninth day. The eastern wall is down. Between the lower city and the temple hill runs the great canal, and over it there's one wide wooden bridge.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Everybody who is left is trying to cross it: families, guards, grandmothers with turkeys under their arms. Behind them the smoke is coming up the streets.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Balam stands on the far side, at the foot of the bridge, on the city's side. He's been there since noon.", "choices": []}),
@@ -958,7 +959,6 @@ stage("11-24", "The Last Bridge", 54, 0.32, [["ironshod_soldier", "ironshod_houn
           ("L", {"kind": "Say", "speaker": "", "text": "When are we coming home?", "choices": [], "name": "Canal Boy", "emotion": "sad", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Balam gets down on one knee, so that their eyes are level.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "I don't know. But look who's over there. Your mother. Your street. The lady with the peppers. Wherever they are, that's it. That's home.", "choices": [], "name": "Balam", "emotion": "serious"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It gets dark. The smoke is so thick now that the end of the street has gone. The last families are over. Tezca comes down from the hill at a run, with Bram and Xico behind him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Where's Tlachi?", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "He went back for the wounded, at the west gate. He should have been here by now.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -975,12 +975,13 @@ stage("11-24", "The Last Bridge", 54, 0.32, [["ironshod_soldier", "ironshod_houn
           ("L", {"kind": "Say", "speaker": "", "text": "Get them over first. Tezca, with me.", "choices": [], "name": "Balam", "emotion": "determined", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "Together, Father.", "reply": "Together. Don't get in front of me."}, {"text": "You go. I'll hold them.", "reply": "No. I'm last. That's what the seat is for."}], "name": "Balam"}),
       ]),
-      ("The Last Bridge", "night", [
+      ("The Last Bridge", "last_bridge", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The street is clear, for a moment. Balam sends them over, one by one, and then his son. He walks backward across the bridge himself, with the jade sword in his hand, looking at his city the whole way.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the other side, a guard is waiting with an axe. His hands are shaking.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Give it to me. You shouldn't have to remember doing this.", "choices": [], "name": "Balam", "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He cuts the ropes himself. It takes four blows. The bridge folds up in the middle, and goes down into the black water.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody can cross to the hill tonight. Nobody can go back.", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Across the canal, the roofs begin to catch, street after street. Balam stands and watches. He knows the name of every one. There's no sound but the fire.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He's listening for something. Tezca knows what it is. He heard his father say it once, through a curtain.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then, behind them, on the temple steps, somebody treads on somebody's foot in the dark.", "choices": []}),
@@ -1228,7 +1229,7 @@ stage("11-29", "The Burning City", 56, 1.0, [],
           ("L", {"kind": "Narrate", "speaker": "", "text": "Something small and bright comes down out of the smoke, and rings on the deck beside her foot. Nobody else has seen it. It's still warm.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "She bends down. When she stands up again, her hands are folded, just as they always are. But now there's something in them.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "By noon the ship has turned for home, and there's nobody standing at the rail.", "choices": []}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "sanctum", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "sun_chamber_broken", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Part of the roof has come down across the doorway. It takes them until evening to dig through.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca is on the floor, beside his father. He's been lying there all day. Half the Sunstone is lying cracked in front of them. The slab in the floor is shut again.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Yaotl is the first one in, with Tlachi and Mateo behind him. On his way up the steps he has picked something up. He has the Great Chief's cloak over his arm again.", "choices": []}),
@@ -1306,9 +1307,10 @@ stage("11-29", "The Burning City", 56, 1.0, [],
       None, boss=False)
 
 stage("11-30", "The Exile", 56, 1.0, [],
-      ("The Exile", "palace_hall_night", [
+      ("The Exile", "sun_chamber_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The middle of the night. Tlachi comes up the temple steps three at a time, black with smoke, with his arm hanging. He gets to the Sun Chamber, and stops. There's nobody there but Balam. Somebody has put a blanket over him, and tucked in the corner. There's one orange feather on his chest.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Tezca? I'm back. I said I'd come back.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "palace_hall_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He runs all the way to the palace. The curtain is drawn across the doorway of Tezca's room. There's a small copper bell sewn to the edge of it. He puts out his hand to pull it back, and then he thinks better of it.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "...All right. You sleep. I'm here.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He sits down on the floor outside, with his back against the wall, the way he always does. If Tezca comes out, he'll hear the bell. He sits there all night. It doesn't ring.", "choices": []}),
