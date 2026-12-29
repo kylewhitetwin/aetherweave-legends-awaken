@@ -35912,46 +35912,60 @@
    "background": "burned_village",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "It used to stand on stilts over the river. Now it's black posts in the water, still smoking. A cooking pot is still hanging over a fire that isn't there. A small wooden boat, a toy, bumps against a post, over and over.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "On the bank sit the people who are left: giant otters, two old turtles, children wrapped in leaves. They don't look up. They've stopped being surprised by strangers.",
-     "choices": []
-    },
-    {
      "kind": "Say",
-     "speaker": "kusi",
-     "text": "...I'll need more bandages.",
+     "speaker": "tezca_prince",
+     "text": "There was a village here.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "In the middle of the ash, a tiger in red and gold is filling a clay pot from the river, carrying it to the last hut that still has a roof, and pouring it over the flames. Then he goes back for more. His hands are burned.",
-     "choices": []
-    },
-    {
      "kind": "Say",
-     "speaker": "reyn",
-     "text": "Mateo.",
+     "speaker": "kusi",
+     "text": "Those black posts were houses. Look. That's somebody's cooking pot.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "sad",
      "enter": "fade",
      "at": "right"
     },
     {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "There are people on the bank. Children.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...I'll need more bandages.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "One hut's still burning, and somebody's trying to save it. Tezca. Look who it is.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi steps in front of Tezca. The tiger doesn't turn round. He fills the pot again.",
+     "text": "A tiger in red and gold is carrying a clay pot of water up from the river. His hands are burned.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Mateo! Get behind me, young lord.",
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -35959,21 +35973,19 @@
      "text": "Not today.",
      "choices": [],
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Did you do this?",
      "choices": [],
-     "emotion": "angry",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "angry"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He pours. He stops.",
+     "text": "He pours the water on the flames. He stops.",
      "choices": []
     },
     {
@@ -35984,19 +35996,13 @@
      "emotion": "sad"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "An old otter gets up from the bank, leaning on her paddle.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "",
      "text": "He came five days ago, alone, asking for food. We gave him fish. He tried to pay in iron. \"You can't eat iron,\" we said, and we gave him more fish. He taught my grandson to bow. Yesterday the others came down the river behind him. A great bald bird in a red coat.",
      "choices": [],
      "name": "Moema",
      "enter": "fade",
-     "at": "center"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -36008,20 +36014,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He wanted the way to the sacred lagoon. We wouldn't tell him. So he burned a house. And he asked again. And he burned another one.",
-     "choices": [],
-     "name": "Moema"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Her voice doesn't change at all.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "He was very polite about it. He asked eleven times.",
+     "text": "He wanted the way to the sacred lagoon. We wouldn't tell him. So he burned a house. And he asked again. And he burned another one. He was very polite about it. He asked eleven times.",
      "choices": [],
      "name": "Moema"
     },
@@ -36033,10 +36026,11 @@
      "emotion": "sad"
     },
     {
-     "kind": "Narrate",
+     "kind": "Say",
      "speaker": "",
-     "text": "Moema looks along the bank. A very small otter is sitting at the end of it, with her back to everybody, holding the string of a toy boat that isn't there any more.",
-     "choices": []
+     "text": "That little one, at the end of the bank. She's still holding the string of her toy boat. The boat's gone.",
+     "choices": [],
+     "name": "Moema"
     },
     {
      "kind": "Say",
@@ -36048,13 +36042,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca can't say anything.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mateo puts the pot down. He walks along the bank, and gets down on one knee in the mud beside the little one, so that his face is lower than hers.",
+     "text": "Mateo puts the pot down. He walks along the bank, and gets down on one knee in the mud, so that his face is lower than hers.",
      "choices": []
     },
     {
@@ -36063,12 +36051,6 @@
      "text": "It was not you.",
      "choices": [],
      "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "She doesn't look at him.",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -36080,26 +36062,55 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He wades out into the river, up to his chest, in his good coat. He comes back with the little boat, and puts it in her lap.",
+     "text": "He wades out into the river, up to his chest. He comes back with the little boat, and puts it in her lap.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "(whispering) I didn't know he knew that many words.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Iron boots! At the far end! They've come back!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "They're taking the last canoes!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Mateo! Which side are you on?",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's the most any of them has ever heard him say.",
+     "text": "Mateo draws his sword.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then there's shouting, from the far end of the village. Men in iron boots are dragging away the last canoes, with torches in their hands. They've come back for what's left.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mateo stands up, and draws his sword. For the first time, it isn't pointing at Tezca.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "This one.",
+     "choices": [],
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -36126,25 +36137,22 @@
    "background": "burned_village",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The looters run for their boats. They leave three canoes behind.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Kusi catches Mateo by the wrist as he goes past, and turns his hands over. The palms are raw.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They've run for it! They left three canoes behind!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "Sit.",
+     "text": "Mateo. Show me your hands.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -36152,38 +36160,91 @@
      "text": "There is still a fire.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "There are six of us. Sit.",
+     "text": "They're raw. Sit.",
      "choices": [],
      "emotion": "serious"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mateo looks at the hut. Tezca has found a cracked bowl in the ash, and he's already on his way to the river. Mapach has a boot. Reyn, who doesn't trust anybody, has picked up the pot.",
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "There is still a fire.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "And there are six of us. SIT.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I've found a bowl!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I've found a boot! It holds quite a lot!",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Give me the pot.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "You don't trust me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "No. Sit down.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He sits.",
+     "text": "He sits. They carry water until it's dark.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "They carry water until it's dark. When the last flame goes out, the roof is still there.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's out. The roof's still there.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
     },
     {
-     "kind": "Narrate",
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It's only one roof.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
      "speaker": "",
-     "text": "It isn't much. It's one roof. That night, forty people sleep under it.",
-     "choices": []
+     "text": "Tonight, forty people will sleep under it.",
+     "choices": [],
+     "name": "Moema",
+     "enter": "fade",
+     "at": "centerright"
     }
    ]
   },
