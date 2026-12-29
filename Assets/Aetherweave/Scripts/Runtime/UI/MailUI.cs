@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// The mailbox (Kyle, 29 Dec: "have a slab with a glyph on it and the raccoon delivering it"): one page. Every letter is a
-    /// carved stone slab with a glyph; the list is on the left, the open one in the middle, and Mapach, the city's courier, beside it.
-    /// Pictures: Resources/Mail (slab_large, slab_small, glyph_*; mapach_courier when Muse has drawn him, till then his cut-out).
+    /// The mailbox (Kyle, 29 Dec: "the raccoon delivering it", and on bark paper, as the Aztecs sent messages): one page. Every
+    /// letter is a sheet of amate with a painted sign; unread ones are folded and tied. The list is on the left, the open one in the
+    /// middle, and Mapach, the city's courier, hands it over. Pictures: Resources/Mail (paper_*, glyph_*, mapach_courier).
     /// </summary>
     public class MailUI : MonoBehaviour
     {
@@ -26,9 +26,9 @@ namespace Aetherweave
 
         static readonly string[] Lines =
         {
-            "Heaviest letter in the city. I didn't read it. ...Much.",
-            "Stone doesn't tear. Stone doesn't fold. Stone doesn't fit through windows.",
-            "Tavi gets the roads. I get the rocks.",
+            "Folded twice, tied once. I didn't read it. ...Much.",
+            "That knot was already loose. I'd remember.",
+            "Tavi gets the roads. I get the rooftops.",
             "I only checked that it was the right one. Twice.",
         };
 
@@ -72,12 +72,12 @@ namespace Aetherweave
             return i;
         }
 
-        static Image Slab(Transform p, string name, float x, float y, float w, float h)
+        static Image Sheet(Transform p, string name, float x, float y, float w, float h)
         {
             var s = Art(name);
-            var i = UI.Image(p, s != null ? Color.white : UI.Parchment, s != null ? s : UI.ParchmentTablet, "Slab"); if (s != null) i.type = Image.Type.Simple;
+            var i = UI.Image(p, s != null ? Color.white : UI.Parchment, s != null ? s : UI.ParchmentTablet, "Sheet"); if (s != null) i.type = Image.Type.Simple;
             At(i.rectTransform, x, y, w, h);
-            UI.Shadow(i, 9);
+            UI.Shadow(i, 6);
             return i;
         }
 
@@ -129,33 +129,33 @@ namespace Aetherweave
         {
             bool on = x == cur, gift = x.HasRewards && !x.claimed;
             var cell = UI.Node("Letter", parent); UI.Size(cell, -1, 172);
-            float left = on ? 34 : 12;
+            float left = on ? 34 : 12; bool tied = !x.read;   // an unread letter is still folded and tied
             if (on)
             {
                 var glow = UI.Image(cell, new Color(1f, 0.84f, 0.42f, 0.55f), UI.Soft, "Glow"); glow.raycastTarget = false; At(glow.rectTransform, left - 34, -26, 596, 230);
             }
-            var s = Slab(cell, "slab_small", left, 0, 532, 164);
-            if (!on && !gift && x.read) s.color = new Color(0.68f, 0.66f, 0.64f, 1f);
+            var s = Sheet(cell, tied ? "paper_folded" : "paper_small", left, 0, 532, 166);
+            if (!on && !gift && x.read) s.color = new Color(0.74f, 0.71f, 0.68f, 1f);
             UI.Click(s, () => { if (cur == x) return; cur = x; says = null; Read(); Draw(); });
             Pic(s.transform, Art("glyph_" + MailSys.GlyphOf(x)), 20, 24, 112, 112);
             var t = ResultsUI.Line(s.transform, x.title, 29, Ink, 146, 20, 366, 44, false, TextAnchor.MiddleLeft, 0); t.fontStyle = FontStyle.Bold;
             ResultsUI.Line(s.transform, x.from, 27, Clay, 146, 64, 250, 38, false, TextAnchor.MiddleLeft, 0);
             if (x.HasRewards && x.claimed) ResultsUI.Line(s.transform, "Claimed", 26, new Color32(28, 106, 76, 255), 146, 102, 250, 38, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
-            if (gift) Pic(s.transform, AccountScreen.IconFor(x.rewards[0].kind), 424, 70, 76, 76);
+            if (gift && !tied) Pic(s.transform, AccountScreen.IconFor(x.rewards[0].kind), 424, 70, 76, 76);
             if (gift || !x.read) Pic(s.transform, UI.Circle, 494, 10, 28, 28).color = new Color32(200, 34, 28, 255);
         }
 
         void DrawLetter()
         {
-            const float X = 622, Y = 60, W = 800, H = 988;
-            var s = Slab(frame, "slab_large", X, Y, W, H); s.raycastTarget = true;
+            const float X = 622, Y = 34, W = 800, H = 1024;
+            var s = Sheet(frame, "paper_large", X, Y, W, H); s.raycastTarget = true;
             var p = s.transform;
-            Pic(p, Art("glyph_" + MailSys.GlyphOf(cur)), W * 0.5f - 105, 26, 210, 210);
-            ResultsUI.Line(p, cur.title, 42, Paint, 60, 242, W - 120, 58, true, TextAnchor.MiddleCenter, 0).fontStyle = FontStyle.Bold;
+            Pic(p, Art("glyph_" + MailSys.GlyphOf(cur)), W * 0.5f - 92, 36, 184, 184);
+            ResultsUI.Line(p, cur.title, 42, Paint, 60, 232, W - 120, 58, true, TextAnchor.MiddleCenter, 0).fontStyle = FontStyle.Bold;
 
             // the words: one block for each paragraph; the last line is the name, a little larger
             bool gifts = cur.HasRewards;
-            var holder = UI.Node("Words", p); At(holder, 58, 314, W - 116, gifts ? 480 : 620);
+            var holder = UI.Node("Words", p); At(holder, 66, 302, W - 132, gifts ? 440 : 580);
             var words = UI.Scroll(holder, 14, 4);
             var paras = new List<string>();
             foreach (var line in (cur.body ?? "").Split('\n')) if (line.Trim() != "") paras.Add(line.Trim());
@@ -174,7 +174,7 @@ namespace Aetherweave
             for (int i = 0; i < n; i++)
             {
                 var r = cur.rewards[i];
-                var box = UI.Image(p, new Color(0.23f, 0.14f, 0.07f, 0.92f), UI.RoundedSmall, "Gift"); At(box.rectTransform, 44 + i * (cw + 8), 822, cw, 128);
+                var box = UI.Image(p, new Color(0.23f, 0.14f, 0.07f, 0.92f), UI.RoundedSmall, "Gift"); At(box.rectTransform, 44 + i * (cw + 8), 764, cw, 128);
                 UI.Trim(box, UI.GoldDeep);
                 var icon = Pic(box.transform, AccountScreen.IconFor(r.kind), n == 1 ? 16 : cw * 0.5f - 38, n == 1 ? 14 : 8, n == 1 ? 100 : 76, n == 1 ? 100 : 76);
                 if (cur.claimed) icon.color = new Color(1f, 1f, 1f, 0.45f);
@@ -191,10 +191,10 @@ namespace Aetherweave
             var b = UI.Button(p, cur.claimed ? "Claimed" : "Claim", () =>
             {
                 Claimed(MailSys.Claim(cur));
-                says = "Signed for. My back says thank you.";
+                says = "One less on my back. Thank you.";
                 Draw();
             }, cur.claimed ? BtnStyle.Dark : BtnStyle.Gold, 44);
-            At((RectTransform)b.transform, bx, 822, W - 44 - bx, 128); b.interactable = !cur.claimed;
+            At((RectTransform)b.transform, bx, 764, W - 44 - bx, 128); b.interactable = !cur.claimed;
         }
 
         static string Many(MailReward r)
@@ -213,12 +213,12 @@ namespace Aetherweave
             if (art != null)
             {
                 body = HomeScreen.CutoutArt(frame, art, Color.white);
-                At(body.rectTransform, own ? 1290 : 1370, own ? 330 : 400, own ? 750 : 700, own ? 750 : 700);
+                At(body.rectTransform, own ? 1368 : 1340, own ? 476 : 420, own ? 604 : 680, own ? 604 : 680);
             }
             var bub = UI.Image(frame, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble"); At(bub.rectTransform, 1452, 160, 440, 210);
             UI.BubblePaper(bub, 210); UI.Trim(bub, UI.Sandstone, true);
             ResultsUI.Line(bub.transform, "Mapach", 27, new Color32(138, 74, 26, 255), 28, 16, 380, 34, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
-            string line = says ?? (cur == null ? "Nothing today. I checked every pocket." : Lines[sayAt % Lines.Length]);
+            string line = says ?? (cur == null ? "Nothing today. I checked the whole bundle." : Lines[sayAt % Lines.Length]);
             var t = ResultsUI.Line(bub.transform, line, 31, Ink, 28, 54, 386, 138, false, TextAnchor.UpperLeft, 0); t.fontStyle = FontStyle.Italic;
             if (body == null) return;
             body.raycastTarget = true;

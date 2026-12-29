@@ -43,7 +43,7 @@ def home(a):
     a[..., 3] = (a[..., 3] * f).round().astype(np.uint8); return a
 
 wr("Art/FullBody/jasper.png", trim(tidy(floor(rd("jasper_full.png"), .82))))
-wr("Art/Portraits/jasper.png", size(rd("jasper_portrait.png")[114:1024, 0:910], 768, 768))   # closer, his face in the middle: narrow cards cut the sides
+wr("Art/Portraits/jasper.png", size(rd("jasper_portrait.png")[52:1024, 24:996], 768, 768))   # a little closer, with the whole knife in it
 wr("Resources/HomeCutouts/jasper.png", home(rd("jasper_home.png"))); wr("Resources/Reactions/jasper_pleased.png", home(rd("jasper_pleased.png")))
 for e in ("neutral", "happy", "serious", "surprised", "angry", "sad", "embarrassed", "confused"): wr("Art/Expressions/jasper_%s.png" % e, tidy(rd("jasper_%s.png" % e), 900))
 b = rd("jasper_battle.png"); wr("Art/BattleArt/jasper.png", size(b[:, 330:330 + b.shape[0]], 768, 768))

@@ -20,7 +20,7 @@ namespace Aetherweave
         public string from = "Aetherweave";
         public string title = "";
         [TextArea(3, 10)] public string body = "";
-        [Tooltip("The sign carved on its slab: sun, fire, maize, water, road, heart, star or feather. Empty: chosen from the sender and the gift.")] public string glyph = "";
+        [Tooltip("The sign painted on it: sun, fire, maize, water, road, heart, star or feather. Empty: chosen from the sender and the gift.")] public string glyph = "";
         public List<MailReward> rewards = new List<MailReward>();
     }
 
@@ -70,7 +70,7 @@ namespace Aetherweave
             rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1500 }, new MailReward { kind = ShopItemKind.SummonTicket, amount = 5 } },
         };
 
-        /// <summary>The sign on a letter's slab: its own, else by who wrote it, else by what comes with it.</summary>
+        /// <summary>The sign on a letter: its own, else by who wrote it, else by what comes with it.</summary>
         public static string GlyphOf(MailSave m)
         {
             if (m == null) return "sun";

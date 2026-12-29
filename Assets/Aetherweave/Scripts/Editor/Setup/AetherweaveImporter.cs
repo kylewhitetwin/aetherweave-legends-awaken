@@ -50,7 +50,7 @@ namespace Aetherweave.EditorTools
         public const string PrivateLentRoot = "Assets/Aetherweave/Private/Resources/Lent";
         /// <summary>The events' mini-game pictures (Resources/EventGame), loaded by name.</summary>
         public const string EventGameRoot = "Assets/Aetherweave/Resources/EventGame/";
-        /// <summary>The mail's stone slabs, glyphs and Mapach (Resources/Mail).</summary>
+        /// <summary>The mail's bark paper, painted signs and Mapach (Resources/Mail).</summary>
         public const string MailRoot = "Assets/Aetherweave/Resources/Mail/";
         static bool IsExtraRoot(string p) { return p.StartsWith(MailRoot) || p.StartsWith(PrivateLentRoot) || p.StartsWith(EventGameRoot) || p.StartsWith(TacticsRoot) || p.StartsWith(LodgeWeatherRoot) || p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot) || p.StartsWith(KeepsakeRoot); }
 
