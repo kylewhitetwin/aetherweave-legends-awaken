@@ -134,13 +134,13 @@ namespace Aetherweave
             art.raycastTarget = false;
             UI.Fill(art.rectTransform);
             if (!Settings.ReduceMotion) UI.Tween(0.45f, k => { if (hold != null) hold.anchoredPosition = new Vector2(-60 - 90 * (1 - UI.EaseOut(k)), -60); });
-            var say = UI.Image(layer, Color.white, UI.RoundedSmall, "Says"); say.raycastTarget = false;
+            var say = UI.Image(layer, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Says"); say.raycastTarget = false;
             At(say.rectTransform, 50, 896, 800, 136);
             UI.BubblePaper(say, 136);
-            UI.Trim(say, UI.GoldDeep);
-            var who = Line(say.transform, c.ShortName + ", best of the fight", 27, new Color32(138, 74, 26, 255), 32, 14, 736, 36, true, TextAnchor.MiddleLeft, 0);
+            UI.Trim(say, UI.Sandstone, true);
+            var who = Line(say.transform, c.ShortName + ", best of the fight", 27, new Color32(138, 74, 26, 255), 36, 16, 728, 36, false, TextAnchor.MiddleLeft, 0);
             who.fontStyle = FontStyle.Bold;
-            Line(say.transform, f.line, 33, new Color32(42, 26, 16, 255), 32, 52, 736, 70, false, TextAnchor.MiddleLeft, 0);
+            Line(say.transform, f.line, 33, new Color32(42, 26, 16, 255), 36, 54, 728, 68, false, TextAnchor.MiddleLeft, 0);
 
             // the carved panel: ribbon, stars, the team, the rewards
             var pan = UI.Image(layer, new Color(0.07f, 0.05f, 0.036f, 0.95f), UI.Rounded, "Panel"); pan.raycastTarget = false;

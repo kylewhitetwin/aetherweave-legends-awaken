@@ -266,9 +266,11 @@ namespace Aetherweave
             if (gems > 0) { rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems")); notes.Add("<color=#ffc54a>First trial win!</color>"); }
             else if (won) notes.Add("The first-win gems for this trial were already claimed.");
             else notes.Add("Trials give no other rewards and cost nothing, so try again any time.");
-            if (won) ShowResults(true, trial.name, Party(null, null), rewards, notes,
+            var guests = Party(null, null);
+            foreach (var g in guests) g.fill = -1f;   // a trial gives no EXP
+            if (won) ShowResults(true, trial.name, guests, rewards, notes,
                 default(ResultsUI.Btn), new ResultsUI.Btn("Again", Retry), new ResultsUI.Btn("Summon", Leave), "Trial won");
-            else ShowResults(false, trial.name, Party(null, null), rewards, notes,
+            else ShowResults(false, trial.name, guests, rewards, notes,
                 new ResultsUI.Btn("Summon", Leave), default(ResultsUI.Btn), new ResultsUI.Btn("Try again", Retry), "Defeat");
         }
 
