@@ -295,7 +295,7 @@ namespace Aetherweave
         {
             WeaponItem s = null;
             foreach (var it in Copies(id))
-                if (it != keep && EquippedBy(it.uid) == null && (s == null || it.asc < s.asc)) s = it;
+                if (it != keep && EquippedBy(it.uid) == null && !TestMode.Untouchable(it) && (s == null || it.asc < s.asc)) s = it;
             return s;
         }
 
@@ -306,7 +306,7 @@ namespace Aetherweave
         public static bool Forge(WeaponItem target, WeaponItem fodder)
         {
             if (target == null || fodder == null || target == fodder || target.id != fodder.id) return false;
-            if (target.asc >= WeaponData.MaxAscension || EquippedBy(fodder.uid) != null) return false;
+            if (target.asc >= WeaponData.MaxAscension || EquippedBy(fodder.uid) != null || TestMode.Untouchable(fodder)) return false;
             target.asc = Mathf.Min(WeaponData.MaxAscension, target.asc + 1 + fodder.asc);
             Game.Save.weapons.Remove(fodder);
             WeeklyQuests.Count("forge");
@@ -336,7 +336,7 @@ namespace Aetherweave
         /// <summary>Melds a weapon into Forge Embers. Equipped weapons are never melded.</summary>
         public static int Meld(WeaponItem w)
         {
-            if (w == null || EquippedBy(w.uid) != null || !Game.Save.weapons.Contains(w)) return 0;
+            if (w == null || EquippedBy(w.uid) != null || TestMode.Untouchable(w) || !Game.Save.weapons.Contains(w)) return 0;
             int e = MeldValue(w);
             Game.Save.weapons.Remove(w);
             Game.Save.forgeEmbers += e;
@@ -348,6 +348,7 @@ namespace Aetherweave
         public static List<WeaponItem> Extras()
         {
             var l = new List<WeaponItem>();
+            if (TestMode.Lending) return l;   // test mode's lent weapons are out: the real copies are not extras
             var seen = new HashSet<string>();
             foreach (var it in Game.Save.weapons)
             {

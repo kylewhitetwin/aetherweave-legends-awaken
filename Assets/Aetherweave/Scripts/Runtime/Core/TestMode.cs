@@ -53,6 +53,7 @@ namespace Aetherweave
                     for (int i = 0; i < 8; i++) int.TryParse(parts[i], out v[i]);
                     Write(s, v);
                 }
+                RestoreWeapons(s);
                 RestoreLevels(s);
                 RestoreTotems(s);
                 RemoveLentHeroes(s);
@@ -90,6 +91,7 @@ namespace Aetherweave
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
             if (FillTotems(s)) changed = true;
             if (MaxLevels && FillLevels(s)) changed = true;
+            if (MaxWeapons && LendWeapons(s)) changed = true;
             if (Farm.Count(Farm.SeedId("maize")) < 99) { Farm.FillForTest(); changed = true; }
             if (!changed) return;
             Write(s, v);
@@ -137,6 +139,83 @@ namespace Aetherweave
                 if (h != null) { h.level = level; h.xp = xp; }
             }
             PlayerPrefs.DeleteKey(LevelsKey); PlayerPrefs.Save();
+        }
+
+        // ---------- every hero with his signature weapon at full rank (Kyle, 29 Dec) ----------
+
+        const string ArmsKey = "aw.test.maxweapons", WornKey = "aw.test.worn", LentUid = "test-";
+
+        /// <summary>Settings switch under Test mode: every hero is lent his signature weapon (or, without one, the best weapon of his
+        /// class) at the highest rank, and wears it. What he wore is remembered; off takes the lent ones away and puts it back.</summary>
+        public static bool MaxWeapons
+        {
+            get { return PlayerPrefs.GetInt(ArmsKey, 0) == 1; }
+            set
+            {
+                PlayerPrefs.SetInt(ArmsKey, value ? 1 : 0); PlayerPrefs.Save();
+                if (Game.Save == null || !On) return;
+                if (value) TopUp(); else { RestoreWeapons(Game.Save); Game.Commit(); }
+            }
+        }
+
+        /// <summary>True while lent weapons are out: "meld all extras" rests, or it would melt the real copies beneath them.</summary>
+        public static bool Lending { get { return PlayerPrefs.GetString(WornKey, "") != ""; } }
+
+        /// <summary>A weapon that can't be melded or fed to another: a lent one, or the real one a hero gets back afterwards.</summary>
+        public static bool Untouchable(WeaponItem w)
+        {
+            if (w == null || string.IsNullOrEmpty(w.uid)) return false;
+            return w.uid.StartsWith(LentUid) || ("," + PlayerPrefs.GetString(WornKey, "") + ",").Contains(":" + w.uid + ",");
+        }
+
+        /// <summary>The weapon lent to a hero: his own signature, else the rarest his class can wear.</summary>
+        public static WeaponData BestFor(CharacterData c)
+        {
+            WeaponData best = null;
+            if (c == null || Game.DB == null) return null;
+            foreach (var w in Game.DB.weapons)
+            {
+                if (w == null || !w.CanEquip(c)) continue;
+                if (w.IsSignature) return w;
+                if (best == null || w.rarity > best.rarity) best = w;
+            }
+            return best;
+        }
+
+        /// <summary>Each hero once: afterwards you can still give him something else to wear.</summary>
+        static bool LendWeapons(SaveData s)
+        {
+            string worn = null; bool changed = false;
+            foreach (var h in s.heroes)
+            {
+                if (h == null) continue;
+                if (worn == null) worn = "," + PlayerPrefs.GetString(WornKey, "");
+                if (worn.Contains("," + h.id + ":")) continue;
+                var w = BestFor(Game.DB.Character(h.id));
+                worn += (worn.Length > 1 ? "," : "") + h.id + ":" + h.weapon;
+                changed = true;
+                if (w == null) continue;
+                s.weapons.Add(new WeaponItem { uid = LentUid + h.id, id = w.id, asc = WeaponData.MaxAscension });
+                h.weapon = LentUid + h.id;
+            }
+            if (changed) { PlayerPrefs.SetString(WornKey, worn.Substring(1)); PlayerPrefs.Save(); }
+            return changed;
+        }
+
+        static void RestoreWeapons(SaveData s)
+        {
+            s.weapons.RemoveAll(w => w != null && w.uid != null && w.uid.StartsWith(LentUid));
+            foreach (var part in PlayerPrefs.GetString(WornKey, "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                int at = part.IndexOf(':'); if (at < 0) continue;
+                string id = part.Substring(0, at), had = part.Substring(at + 1);
+                var h = s.heroes.Find(x => x != null && x.id == id);
+                if (h == null || !string.IsNullOrEmpty(h.weapon) && !h.weapon.StartsWith(LentUid)) continue;   // he was given a real one since
+                bool free = had != "" && s.weapons.Exists(w => w != null && w.uid == had) && !s.heroes.Exists(x => x != null && x != h && x.weapon == had);
+                h.weapon = free ? had : "";
+            }
+            foreach (var h in s.heroes) if (h != null && h.weapon != null && h.weapon.StartsWith(LentUid)) h.weapon = "";
+            PlayerPrefs.DeleteKey(WornKey); PlayerPrefs.Save();
         }
 
         /// <summary>Tops up the three general Totems. The first time, it remembers your real ones, each hero's own ones and his stars and rank

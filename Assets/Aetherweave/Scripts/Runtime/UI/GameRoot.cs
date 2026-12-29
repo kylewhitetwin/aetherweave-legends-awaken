@@ -831,13 +831,14 @@ namespace Aetherweave
                 var id = CurrentId;
                 if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
             });
-            ToggleRow(pg, "Test: max level heroes", "While test mode is on, every hero stands at the top level. Off puts each hero's real level and EXP back.", TestMode.MaxLevels, v =>
+            Action again = () =>
             {
-                TestMode.MaxLevels = v;
-                if (v && !TestMode.On) Toast("It starts when test mode is on.");
+                if (!TestMode.On) Toast("It starts when test mode is on.");
                 var id = CurrentId;   // the hero pages behind show it at once; battles and 3D screens when next opened
                 if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
-            });
+            };
+            ToggleRow(pg, "Test: max level heroes", "While test mode is on, every hero stands at the top level. Off puts each hero's real level and EXP back.", TestMode.MaxLevels, v => { TestMode.MaxLevels = v; again(); });
+            ToggleRow(pg, "Test: max signature weapons", "While test mode is on, every hero wears his signature weapon at +" + WeaponData.MaxAscension + ". Off puts back what he wore.", TestMode.MaxWeapons, v => { TestMode.MaxWeapons = v; again(); });
 
             // 3D Lodge
             pg = pages[3];

@@ -96,6 +96,16 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   TestMode.MaxLevels=true; TestMode.TopUp(); TestMode.Set(false); bool back2=a0.level==7&&a0.xp==33&&SV.heroes.Count==n0;
   Check(plain&&all&&back&&back2,"test mode: max level heroes on and off, real levels back ("+plain+all+back+back2+")");
   TestMode.MaxLevels=mx; a0.level=l0; a0.xp=x0; if(mine) SV.heroes.Remove(a0); TestMode.Set(tm); }
+{ // test mode's signature weapons: lent at full rank, and everyone's own put back (29 Dec)
+  bool tm=TestMode.On, mw=TestMode.MaxWeapons; TestMode.Set(false); TestMode.MaxWeapons=false; var SV=Game.Save; bool mine=SV.heroes.Count==0; if(mine) SV.heroes.Add(new HeroSave{id="tezca"}); var a0=SV.heroes[0]; string w0=a0.weapon; int n0=SV.weapons.Count;
+  WeaponData own=null; foreach(var w in db.weapons) if(!w.IsSignature&&w.CanEquip(db.Character(a0.id))) { own=w; break; } var real=new WeaponItem{uid="wTest1",id=own.id,asc=2}; SV.weapons.Add(real); a0.weapon="wTest1";
+  TestMode.Set(true); TestMode.MaxWeapons=true; int sigN=0, clsN=0; bool all=true;
+  foreach(var h in SV.heroes){ if(Game.Owned(h.id)!=h) continue; /* an earlier test adds a second Kael; the game never does */ var it=Weapons.Item(h.weapon); var d=Weapons.Data(it); if(d==null||it.asc!=WeaponData.MaxAscension||!d.CanEquip(db.Character(h.id))) all=false; else if(d.IsSignature) sigN++; else clsN++; }
+  Weapons.MeldAllExtras(); bool safe=Weapons.Meld(real)==0&&SV.weapons.Contains(real)&&Weapons.Extras().Count==0;
+  TestMode.MaxWeapons=false; bool back=a0.weapon=="wTest1"&&real.asc==2&&SV.weapons.Count==n0+1;
+  TestMode.MaxWeapons=true; TestMode.TopUp(); TestMode.Set(false); bool back2=a0.weapon=="wTest1"&&SV.weapons.Count==n0+1;
+  Check(all&&sigN>20&&safe&&back&&back2,"test mode: signature weapons lent at full rank ("+sigN+" signatures, "+clsN+" class weapons) and real ones back ("+all+safe+back+back2+")");
+  SV.weapons.Remove(real); a0.weapon=w0; TestMode.MaxWeapons=mw; if(mine) SV.heroes.Remove(a0); TestMode.Set(tm); }
 { // the health bars follow the hits (29 Dec): what each event says is left, played in order, ends at the real health
   int acts=0, off=0, rises=0; string first="";
   foreach(var ids in new[]{ new[]{"vesper","griff","reyn","caelum","hildergrant"}, new[]{"hector","durgan","tezca","elden","rowan"}, new[]{"bartholomew","ollin","aurelian","kael","kemmet"}, new[]{"lanu","bram","corin","thane","cuica"} })
