@@ -1,29 +1,14 @@
-# For Muse: Mapach fixes, and the rest of the mail pictures
+# For Muse: Mapach's last pieces and the mail pictures
 
-Follow the Sunweaver style sheet.
+Follow the Sunweaver style sheet. The five redrawn battle poses came out great and are in the game. This is everything that's left.
 
-The new Mapach looks great, and the courier with his bundle of letters is perfect. Most of the package is in the game already. These few need another pass.
+**Mapach now:** a relay runner. Cream maguey vest with purple step-fret trim, purple woven headband, plait with a purple ribbon, white hip wrap, bare feet. He fights with dark obsidian Courier Knives with purple grips. `mapach_now.png` shows him.
 
-## 1. Battle poses to redraw (see `problems.png`)
+**His letters:** folded bark paper tied with red maguey cord. `letter_look.png` shows the idea.
 
-Please draw each as **one fresh, complete picture**, not a patch over the old one. The patches are what went wrong.
+## 1. The painted signs
 
-| File | What's wrong | What we need |
-|---|---|---|
-| `jasper_chibi/strike.png` | Two bodies are pasted together: an extra arm, a cut ear, two sashes, a cut knife tip | He lunges forward and stabs with one Courier Knife, his other arm back |
-| `jasper_chibi/guard.png` | A piece of the old stone is still there, and there are black patches | He braces with two knives crossed in front of his chest |
-| `jasper_chibi/skill.png` | The knife's tip is cut flat | The same pose with the whole blade and its point |
-| `jasper_chibi/victory.png` | The knife is cut in half | The same pose with the whole blade and its point |
-| `jasper_chibi/ultimate.png` | His right arm has a hard cut near the elbow | The same pose with a whole arm |
-
-- 1024 x 1024, transparent, facing **right**, same size and same ground line (y = 980) as `idle_good.png`.
-- Leave room so no blade touches the edge of the picture.
-- The gaps between his arms, body and tail must be see-through, not white or black.
-- The same outfit in every picture: knife spares at his belt, folded paper edge in his bag.
-
-## 2. The painted signs
-
-The first two signs, the sun and the fire, came out as carved stone. The letters are paper now, so please make all eight **painted**: an even black outline and flat colors (red, gold, turquoise, green, cream), like the old Mexican painted books. No stone, no bevel, no shading. `reference/signs_look.png` shows the idea; yours can be much finer.
+The first two signs, the sun and the fire, came out as carved stone. The letters are paper, so please make all eight **painted**: an even black outline and flat colors (red, gold, turquoise, green, cream), like the old Mexican painted books. No stone, no bevel, no shading. `signs_look.png` shows the idea; yours can be much finer.
 
 `glyph_sun`, `glyph_fire`, `glyph_maize`, `glyph_water` (a curling stream with drops and shells), `glyph_road` (footprints on a path), `glyph_heart` (the old painted style, not a Valentine heart), `glyph_star` (a round eye with points), `glyph_feather` (one long green quetzal feather)
 
@@ -31,23 +16,36 @@ The first two signs, the sun and the fire, came out as carved stone. The letters
 - Each must still read when it is as small as a fingernail on a phone.
 - Your own designs. Please don't copy a real painted book.
 
-## 3. Two more sheets of the same paper
+## 2. Three letters on the same paper
 
-The big sheet you sent as `slab_large.png` is lovely, and it's in the game as it is. These two should look cut from the same paper:
+The big sheet you sent is lovely, and it's in the game as it is. These should look cut from the same paper:
 
 | File | Size | What it is |
 |---|---|---|
 | `paper_small.png` | 1500 x 480 | An opened letter in the list: a low, wide sheet with one upright fold line about a quarter of the way from the left |
 | `paper_folded.png` | 1500 x 480 | An unread letter: folded into a neat packet, tied near its right end with red maguey cord and a small knot |
+| `letter_tied.png` | 1024 x 1024 | The Home Mail button, and Mapach's keepsake: one folded packet tied both ways with red cord, tilted a little. It must read at the size of a fingernail |
 
-- Transparent background, no words or signs. Leave the left end empty.
+- Transparent background, no words or signs. In the two wide ones, leave the left end empty.
 
-## 4. One more small figure
+## 3. One more small figure
 
-`jasper_chibi/mail_carry.png`, 1024 x 1024: mid-run, facing right, the bundle of letters on his back with the strap across his forehead, and one folded letter held up. No knife in his hand.
+`jasper_chibi/mail_carry.png`, 1024 x 1024, transparent: mid-run, facing right, the bundle of letters on his back with the strap across his forehead, and one folded letter held up. No knife in his hand. Same size as `idle_good.png`, feet on y = 980.
+
+## 4. His Ultimate video
+
+`ult_jasper.mp4`, 8 seconds, 1280 x 720, 24 frames a second, with sound. It's called **Smoke and Mirrors**. The old one shows his orange coat, a steel dagger, and an envelope with a wax seal.
+
+Please keep the same beats and the purple smoke, with the new Mapach:
+
+1. Close on his face as he spins one obsidian knife and grins.
+2. He winks.
+3. He darts across the screen, leaving smoke and copies of himself.
+4. He holds up a folded letter tied with red cord, then flicks it at the viewer. It fills the screen and bursts into purple smoke.
+5. He drops out of the smoke into a crouch, a knife in each hand.
 
 ## New World things only
 
-No envelopes, wax seals, rollers, quills, buckles, wheels or metal tools.
+No envelopes, wax seals, rollers, quills, buckles, wheels, steel or other metal tools.
 
-Please send section 1 first, so his battles look right. The rest can follow.
+The signs and letters first, please. The video can come last.

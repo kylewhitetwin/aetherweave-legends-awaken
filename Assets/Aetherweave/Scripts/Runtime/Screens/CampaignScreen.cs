@@ -40,8 +40,9 @@ namespace Aetherweave
             var list = new List<int>();
             for (int i = 0; i < stages.Count; i++) if (stages[i] != null && stages[i].chapter == chapter) list.Add(i);
             int cols = Widgets.Across(344, 18, 96);
-            var grid = Widgets.GridCols(content, new Vector2(Mathf.Floor((GameRoot.Room(96) - (cols - 1) * 18f) / cols), 214), list.Count, cols, 18);
-            foreach (int i in list) StageCard(grid, i, power);
+            float cardW = Mathf.Floor((GameRoot.Room(96) - (cols - 1) * 18f) / cols);
+            var grid = Widgets.GridCols(content, new Vector2(cardW, 226), list.Count, cols, 18);
+            foreach (int i in list) StageCard(grid, i, power, cardW);
         }
 
         [AutoStaticsCleanup] static int chapter = -1, chapterFor = -1;   // the chapter shown, and the one you were in when it was picked
@@ -78,27 +79,33 @@ namespace Aetherweave
             UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }
 
-        void StageCard(Transform grid, int index, int power)
+        /// <summary>One stage of the list (Kyle, 29 Dec: the words sat on the gold frame). Three lines well inside the frame:
+        /// its number and how it stands, its name, then the enemies' elements and the power it asks for.</summary>
+        void StageCard(Transform grid, int index, int power, float w)
         {
+            const float padX = 34f;
             var s = Game.DB.stages[index];
-            bool open = Game.IsStageOpen(index);
-            bool cleared = Game.Save.cleared.Contains(s.id);
+            bool open = Game.IsStageOpen(index), cleared = Game.Save.cleared.Contains(s.id), isNext = index == NextIndex();
+            float room = w - padX * 2f;
             var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.1f, 0.083f, 0.07f, 0.8f));
-            if (s.isBoss) UI.Outline(card, new Color(0.91f, 0.25f, 0.23f, 0.9f), 3);
-            UI.VLayout(card, 4, 16);
-            var id = UI.Text(card.transform, s.id + (s.isBoss ? "  ·  Boss" : ""), 24, open ? UI.Gold : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(id, -1, 30);
-            var n = UI.Text(card.transform, s.displayName, 30, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(n, -1, 38);
-            var els = Widgets.Row(card.transform, 30, 6);
+            if (isNext) UI.Trim(card, UI.GoldBright);   // the one to play now glows
+            ResultsUI.Line(card.transform, s.id + (s.isBoss ? "  ·  <color=#ff8a78>Boss</color>" : ""), 32, open ? UI.Gold : UI.Mute, padX, 30, room * 0.6f, 40, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            string status = cleared ? "<color=#35c48d>Cleared</color>" : !open ? "Locked" : isNext ? "<color=#ffc54a>Next</color>" : "";
+            if (status != "") ResultsUI.Line(card.transform, status, 28, UI.Mute, padX + room * 0.6f, 30, room * 0.4f, 40, false, TextAnchor.MiddleRight).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(card.transform, s.displayName, 34, open ? UI.Ink : UI.Mute, padX, 74, room, 74, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
             var seen = new HashSet<Element>();
-            foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
-            string status = cleared ? "<color=#35c48d><b>Cleared</b></color>" : open ? "" : "Locked";
+            float x = padX;
+            foreach (var wave in s.waves) foreach (var e in wave.enemies)
+                if (e != null && seen.Add(e.element))
+                {
+                    var ic = UI.ElementIcon(card.transform, e.element, 38); ic.raycastTarget = false;
+                    ResultsUI.At(ic.rectTransform, x, 155, 38, 38); x += 44;
+                }
             bool duel = StageRules.IsSolo(s);   // one hero against his own mark, not the team's
             int need = duel ? StageRules.SoloRecommended(s) : s.RecommendedPower;
             if (duel) power = StageRules.SoloPower(s);
-            var info = UI.Text(card.transform, (s.waves.Count == 0 ? "<color=#cbb99e>Story</color>" : "<color=" + (power >= need ? "#cbb99e" : "#ff9a8a") + ">Power " + need.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>") + "\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
-            UI.Size(info, -1, 50);
+            ResultsUI.Line(card.transform, s.waves.Count == 0 ? "Story" : "Power " + need.ToString("N0"), 28, s.waves.Count == 0 || power >= need ? UI.Mute : (Color)new Color32(255, 154, 138, 255),
+                x, 152, w - padX - x, 44, false, s.waves.Count == 0 ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight);
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {
                 if (Waiting()) return;

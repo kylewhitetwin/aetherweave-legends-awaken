@@ -17366,7 +17366,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "And every summon leaves Moonglints behind, little sparks from the Sunstone. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
+     "text": "And every summon leaves Moonglints behind, little sparks from the Sunstone. Trade them for tickets in the rebate exchange. First clears and the daily Tribute pay gems too.",
      "choices": [],
      "emotion": "happy"
     },
@@ -17379,7 +17379,7 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "text": "From today, the login calendar gives you gems and Fang Crystals every day. I'll keep count. And your mailbox may hold gifts.",
+     "text": "From today, the Tribute gives you gems and Fang Crystals every day. I'll keep count. And your mailbox may hold gifts.",
      "choices": []
     }
    ]
