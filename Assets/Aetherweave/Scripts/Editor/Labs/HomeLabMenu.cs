@@ -38,23 +38,6 @@ namespace Aetherweave
             if (GameRoot.I != null && Application.isPlaying) GameRoot.I.Navigate(ScreenId.Lodge3D);
         }
 
-        [MenuItem("Aetherweave/Labs/Home: roll the summon card")]
-        static void RollCard()
-        {
-            var r = Object.FindFirstObjectByType<CardRoll>();
-            if (r == null) { Debug.Log("[HomeLab] no CardRoll on screen"); return; }
-            r.Toggle();
-            Debug.Log("[HomeLab] CardRoll toggled");
-        }
-
-        [MenuItem("Aetherweave/Labs/Home: roll the menu banners")]
-        static void RollBanners()
-        {
-            var b = Object.FindFirstObjectByType<CardBanners>();
-            if (b == null) { Debug.Log("[HomeLab] no CardBanners on screen"); return; }
-            b.Toggle();
-        }
-
         [MenuItem("Aetherweave/Labs/Home: poke the companion (and report the reaction face)")]
         static void Poke()
         {

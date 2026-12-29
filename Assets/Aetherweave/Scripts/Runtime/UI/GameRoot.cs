@@ -299,7 +299,7 @@ namespace Aetherweave
             if (Mathf.Abs(le.minWidth - w) > 0.5f) le.minWidth = w;
         }
 
-        static int NavLabelSize { get { return UI.Phone ? 28 : 19; } }
+        static int NavLabelSize { get { return UI.Phone ? 32 : 19; } }
 
         /// <summary>A side menu tile with its icon on top and its label underneath.</summary>
         static void StackLabel(Button b, Sprite icon, bool phone)
@@ -318,6 +318,7 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;
+            UI.SetFontStyle(t, false, FontStyle.Bold);   // the plain face (Kyle, 28 Dec): the carved one ran edge to edge
             // light lettering with a black outline on every tab, so it reads on red, teal and dark alike (owner, 21 Dec)
             t.color = UI.Parchment;
             var o = t.gameObject.AddComponent<Outline>();
@@ -359,6 +360,7 @@ namespace Aetherweave
                     while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
                     shared = Mathf.Min(shared, bt.fontSize);
                 }
+            if (gearText != null) { gearText.fontSize = shared; while (gearText.fontSize > 12 && gearText.preferredWidth > w + 14f) gearText.fontSize--; }
             navFitted = navButtons.Count > 0;
         }
 
@@ -754,10 +756,12 @@ namespace Aetherweave
             var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 300, pageH);
             var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
             // the 3D page: while the 3D lodge is off (Hearth.Lodge3DEnabled) it keeps only the graphics quality the other 3D screens use
-            string[] names = { "Sound", "Display", "Game", Hearth.Lodge3DEnabled ? "3D Lodge" : "3D graphics", "Save data" };
-            var pages = new RectTransform[names.Length];
-            var holders = new RectTransform[names.Length];
-            for (int i = 0; i < names.Length; i++)
+            var names = new List<string> { "Sound", "Display", "Game", Hearth.Lodge3DEnabled ? "3D Lodge" : "3D graphics", "Save data" };
+            bool beta = sideMenu != null && sideMenu.gameObject.activeSelf;   // not in a battle: its buttons would leave the fight
+            if (beta) names.Add("Beta");
+            var pages = new RectTransform[names.Count];
+            var holders = new RectTransform[names.Count];
+            for (int i = 0; i < names.Count; i++)
             {
                 // owner, 23 Dec: the Game page grew past the panel and Test mode went out of reach. Each page now scrolls, with a bar.
                 holders[i] = UI.Fill(UI.Node(names[i], pagesNode));
@@ -855,13 +859,32 @@ namespace Aetherweave
             UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 28), 380, 100);
             UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 28), 400, 100);
 
+            // Beta: the work-in-progress features (moved here from Home, Kyle, 28 Dec)
+            if (beta)
+            {
+                pg = pages[5];
+                SettingsHeader(pg, "Beta features");
+                foreach (var e in BetaMenu.Entries())
+                {
+                    var open = e.open;
+                    var row = UI.Node(e.name, pg);
+                    UI.Size(row, -1, 120);
+                    var et = UI.Text(row, e.name + "\n<size=18><color=#cbb99e>" + e.line + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+                    UI.Fill(et.rectTransform, 0, 0, 230, 0);
+                    var ob = UI.Button(row, "Open", () => { close(); open(); }, BtnStyle.Dark, 30);
+                    UI.Place(ob.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 112));
+                }
+                // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
+                if (TestMode.On) ToggleRow(pg, "Risky normal fights", "Off: about 99% wins. On: about 90%.", TestMode.Risky, v => TestMode.Risky = v);
+            }
+
             // the tabs: the open one in gold; it opens on Sound every time
             Action<int> show = null;
             show = sel =>
             {
                 for (int i = 0; i < holders.Length; i++) holders[i].gameObject.SetActive(i == sel);
                 for (int i = tabs.childCount - 1; i >= 0; i--) { var c = tabs.GetChild(i).gameObject; c.SetActive(false); Destroy(c); }
-                for (int i = 0; i < names.Length; i++)
+                for (int i = 0; i < names.Count; i++)
                 {
                     int k = i;
                     var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;

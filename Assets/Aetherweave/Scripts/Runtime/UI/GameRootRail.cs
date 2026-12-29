@@ -12,7 +12,7 @@ namespace Aetherweave
     {
         /// <summary>The side menu's width, its tiles and the room round them (Tools/sim test: they fit 1080 and stay thumb-sized).</summary>
         public static float RailW { get { return 170f; } }
-        public const float TileH = 118f, GearH = 104f, RailPad = 14f, TileGap = 8f;
+        public const float TileH = 120f, GearH = 112f, RailPad = 14f, TileGap = 8f;
         public const int Tiles = 7;   // the portrait, Home and five tabs; the gear is extra
 
         /// <summary>The room the side menu takes from a menu screen.</summary>
@@ -21,6 +21,7 @@ namespace Aetherweave
         /// <summary>The width a menu screen has beside the side menu, less its own margins.</summary>
         public static float Room(float margins) { return ScreenFit.Width - FrameLeft - margins; }
 
+        Text gearText;   // "Settings", sized with the tabs' names
         RectTransform railPill;   // the currencies, top right, while the rail is on
 
         /// <summary>How far down the currency strip reaches at the top-right corner: whatever a screen has there starts below it.</summary>
@@ -64,7 +65,8 @@ namespace Aetherweave
             }
             else img.type = Image.Type.Simple;
             var ra = b.gameObject.AddComponent<RailTabArt>();
-            ra.img = img; ra.off = offArt; ra.on = RailArt(on) ?? RailArt("rail_tab_on") ?? offArt;
+            ra.img = img; ra.on = RailArt(on) ?? RailArt("rail_tab_on") ?? offArt;
+            ra.Set(false);
         }
 
         void BuildSideRail()
@@ -88,6 +90,10 @@ namespace Aetherweave
             if (railBg != null) edge.enabled = false;
             UI.Place(edge.rectTransform, new Vector2(1, 0), new Vector2(1, 0.5f), Vector2.zero, new Vector2(phone ? 5 : 4, 0));
             edge.rectTransform.anchorMax = new Vector2(1, 1); edge.rectTransform.sizeDelta = new Vector2(phone ? 5 : 4, 0);
+
+            // a quiet dark strip down the middle of the carved column, so the bare icons and names read
+            var strip = UI.Image(sideMenu, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.6f), UI.White, "Strip"); strip.raycastTarget = false;
+            UI.Fill(strip.rectTransform, 13, 0, 13, 0);
 
             var col = UI.Node("Column", sideMenu);
             // centred on the column (owner, 23 Dec: "a color change on the right side of the menu buttons"): Muse's pillar has a
@@ -160,15 +166,11 @@ namespace Aetherweave
             var spacer = UI.Node("Spacer", col);
             var sle = spacer.gameObject.AddComponent<LayoutElement>(); sle.flexibleHeight = 1; sle.minHeight = 0;
             // settings at the foot
-            var gear = UI.Button(col, null, ShowSettings, BtnStyle.Dark);
+            var gear = UI.Button(col, "Settings", ShowSettings, BtnStyle.Dark, NavLabelSize);
             UI.Size(gear, tile, GearH);
-            SkinTab(gear, "rail_tab", "rail_tab");
-            if (UI.SettingsIcon != null)
-            {
-                var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 82 : 48, phone ? 82 : 48));
-            }
-            else UI.Gear(gear.transform, phone ? 60 : 40, UI.Gold);
+            SkinTab(gear, "rail_tab", "rail_tab_on");
+            StackLabel(gear, UI.SettingsIcon, phone);
+            gearText = gear.GetComponentInChildren<Text>(true);
 
             BuildRailPill();
         }
@@ -197,7 +199,6 @@ namespace Aetherweave
             var stBtn = stSeg.gameObject.AddComponent<Button>();
             stBtn.transition = Selectable.Transition.None;
             stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
-            if (phone) UI.TouchPad(stSeg, 6);
             LongPress.Add(stSeg, () => ItemInfo.ShowCurrency("Stamina", UI.StaminaIcon, Account.Stamina + " / " + Account.MaxStamina));
             staminaText.verticalOverflow = VerticalWrapMode.Overflow;
             staminaText.lineSpacing = 0.8f;
@@ -215,15 +216,18 @@ namespace Aetherweave
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
             gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Cacao Beans  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            // each counter catches a thumb over the strip's whole height and a little past it (Kyle, 28 Dec)
+            if (phone) foreach (var seg in new[] { stSeg, gemSeg, goldSeg }) UI.Fill(UI.TouchPad(seg, 5).rectTransform, -5, -31, -5, -31);
             LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Cacao Beans", UI.GoldIcon, Game.Save.gold.ToString("N0")));
         }
     }
 
-    /// <summary>A rail tile's two painted frames (Muse): swapped when its tab is the one you're on.</summary>
+    /// <summary>A rail tile's painted frame, worn only by the tab you're on (Kyle, 28 Dec: less gold); the others are just their
+    /// icon and name. The frame stays as a near-clear picture, so the whole tile still catches the tap.</summary>
     public class RailTabArt : MonoBehaviour
     {
         public Image img;
-        public Sprite off, on;
-        public void Set(bool picked) { if (img != null) img.sprite = picked && on != null ? on : off; }
+        public Sprite on;
+        public void Set(bool picked) { if (img != null) { img.sprite = on; img.color = picked ? Color.white : new Color(1, 1, 1, 0.004f); } }
     }
 }
