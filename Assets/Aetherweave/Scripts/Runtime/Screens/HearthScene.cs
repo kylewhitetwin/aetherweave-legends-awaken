@@ -284,21 +284,23 @@ namespace Aetherweave
 
         /// <summary>The backdrop for an outing: its painting (Resources/Hearth, HearthPlaces.Art) when Muse has painted it, else the
         /// campaign background that stands in. An any-time scene takes the clock's time. tint: the light that takes the picture to that hour.</summary>
-        static Texture Backdrop(LodgeCityScreen.InviteOption o, out Color tint, out Rect uv)
+        static Texture Backdrop(LodgeCityScreen.InviteOption o, out Color tint, out Rect uv) { return Backdrop(o.place, o.outing, o.Time, out tint, out uv); }
+
+        internal static Texture Backdrop(string place, string outing, HearthPlaces.Time time, out Color tint, out Rect uv)
         {
             uv = new Rect(0, 0, 1, 1); tint = Color.white;
-            var now = o.Time != HearthPlaces.Time.Any ? o.Time : HearthPlaces.At(DateTime.Now.Hour);
-            foreach (var n in HearthPlaces.Art(o.place, o.outing, now))
+            var now = time != HearthPlaces.Time.Any ? time : HearthPlaces.At(DateTime.Now.Hour);
+            foreach (var n in HearthPlaces.Art(place, outing, now))
             {
                 var own = Resources.Load<Texture2D>("Hearth/bg_" + n);
                 if (own == null) continue;
-                tint = HearthPlaces.Light(o.place, HearthPlaces.Shown(o.place, n), now);
+                tint = HearthPlaces.Light(place, HearthPlaces.Shown(place, n), now);
                 return own;
             }
             var db = Game.DB;
             if (db == null) return null;
-            var key = HearthPlaces.StandIn(o.place, o.Time);
-            tint = HearthPlaces.Light(o.place, HearthPlaces.ShownStandIn(key), now);
+            var key = HearthPlaces.StandIn(place, time);
+            tint = HearthPlaces.Light(place, HearthPlaces.ShownStandIn(key), now);
             Sprite s = null;
             foreach (var b in db.backgrounds) if (b != null && b.key == key) { s = b.sprite; break; }
             if (s == null) s = db.Background("palace");

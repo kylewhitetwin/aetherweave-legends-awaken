@@ -587,7 +587,7 @@ namespace Aetherweave
             if (wb != null && wb.featured4.Count > 0) s += "\nFeatured 4-stars: 50% of 4-star results";
             s += "\nAll weapon banners share one pity. A lost 50/50 on a signature banner makes the next 5-star on a signature banner its featured weapon.";
             if (wb != null && wb.limited && !string.IsNullOrEmpty(wb.endDate)) s += "\nOpen until " + wb.endDate + ".";
-            s += "\nEach forge costs " + cfg.weaponCost + " Fang Crystal (you have " + Game.Save.fangCrystals + "). They come from the login calendar, events and the Moonglint rebate.";
+            s += "\nEach forge costs " + cfg.weaponCost + " Fang Crystal (you have " + Game.Save.fangCrystals + "). They come from the daily " + LoginUI.Title.ToLowerInvariant() + ", events and the Moonglint rebate.";
             s += "\nEach one also fills the forge rebate by " + cfg.forgeRebatePerPull + "; at " + cfg.forgeRebatePerTicket + " it trades for a Summon Ticket.";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
             UI.Size(t, -1, 380);

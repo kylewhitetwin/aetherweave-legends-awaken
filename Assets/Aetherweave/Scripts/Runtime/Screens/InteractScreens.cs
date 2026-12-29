@@ -15,9 +15,9 @@ namespace Aetherweave
         RawImage art;
         RectTransform artRt;
         Text bubbleText, heartNote;
-        RectTransform heartsRow, poolHolder;
+        RectTransform heartsRow;
         Image bondFill;
-        Text bondText;
+        Text bondText, stage;
         Coroutine typing;
         int lastTap = -1;
         // the tap motion, as on the home screen (owner, 23 Dec): one hop with a stretch and a soft landing squash, a lean
@@ -39,15 +39,26 @@ namespace Aetherweave
         {
             var h = Game.Owned(c.id);
             if (h == null) { GameRoot.I.Navigate(ScreenId.Interact); return; }
-            UI.Cover(root, Background(), Color.white);
+            // his own place, in the light of the hour (Kyle, 29 Dec); the storeroom when he has none
+            Color light; Rect uv; var home = HearthPlaces.HomeOf(c);
+            var place = home != null ? HearthScene.Backdrop(home, "", HearthPlaces.Time.Any, out light, out uv) : null;
+            if (place == null) UI.Cover(root, Background(), Color.white);
+            else
+            {
+                HearthScene.Backdrop(home, "", HearthPlaces.Time.Any, out light, out uv);
+                var holder = UI.Fill(UI.Node("Place", root)); holder.gameObject.AddComponent<RectMask2D>();
+                var pic = UI.Node("Art", holder).gameObject.AddComponent<RawImage>();
+                pic.texture = place; pic.uvRect = uv; pic.color = light; pic.raycastTarget = false;
+                var fit = pic.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = place.width * uv.width / Mathf.Max(1f, place.height * uv.height);
+            }
             var warm = UI.Image(root, Color.white, UI.White, "Warm");
             UI.Fill(warm.rectTransform);
-            var g = warm.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.1f, 0.05f, 0.02f, 0.05f); g.bottom = new Color(0.1f, 0.04f, 0.02f, 0.55f);
+            var g = warm.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.06f, 0.035f, 0.02f, 0.1f); g.bottom = new Color(0.06f, 0.03f, 0.02f, 0.4f);
 
             var area = UI.Node("Hero", root);
-            area.anchorMin = new Vector2(0, 0); area.anchorMax = new Vector2(0.66f, 1);
-            area.offsetMin = Vector2.zero; area.offsetMax = Vector2.zero;
-            var glow = UI.Image(area, new Color(1f, 0.75f, 0.45f, 0.35f), UI.Soft, "Glow");
+            area.anchorMin = new Vector2(0, 0); area.anchorMax = Vector2.one;
+            area.offsetMin = Vector2.zero; area.offsetMax = new Vector2(-PanelW - 34, 0);
+            var glow = UI.Image(area, new Color(1f, 0.8f, 0.55f, 0.22f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(980, 900));
             // the home screen's cut-out (only he moves) when there is one, else the faded portrait
             var portrait = c.GetPortrait(h.costume);
@@ -55,7 +66,7 @@ namespace Aetherweave
             art = cut != null ? HomeScreen.CutoutArt(area, cut, c.GetTint(h.costume)) : UI.FadedArt(area, portrait, c.GetTint(h.costume));
             artRt = art.rectTransform;
             baseTint = art.color;
-            UI.Place(artRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(840, 840));
+            UI.Place(artRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(870, 870));
             UI.Click(art, Tap, false);
             // the pleased face over the picture, hidden until a tap (as on the home screen)
             if (h.costume == 0)
@@ -75,86 +86,120 @@ namespace Aetherweave
                 }
             }
 
-            var bubble = UI.Image(area, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
-            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(820, 140));
-            UI.Shadow(bubble, 6);
-            var tail = UI.Image(bubble.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
-            UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
-            var bn = UI.Text(bubble.transform, c.ShortName, 20, new Color32(138, 90, 32, 255), TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Fill(bn.rectTransform, 26, 12, 26, 96);
-            bubbleText = UI.Text(bubble.transform, "", 30, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
-            UI.Fill(bubbleText.rectTransform, 26, 42, 26, 10);
+            var back = UI.Button(root, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 32);
+            UI.Place((RectTransform)back.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -24), new Vector2(234, 108));
+            var bubble = UI.Image(root, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble");
+            UI.Place(bubble.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(284, -24), new Vector2(Mathf.Min(900f, GameRoot.Room(PanelW + 34 + 284 + 10)), 156));
+            UI.BubblePaper(bubble, 156); UI.Trim(bubble, UI.Sandstone, true);
+            var bn = UI.Text(bubble.transform, c.ShortName, 27, new Color32(138, 74, 26, 255), TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Fill(bn.rectTransform, 30, 14, 26, 104);
+            bubbleText = UI.Text(bubble.transform, "", 32, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, false, FontStyle.Italic);
+            UI.Fill(bubbleText.rectTransform, 30, 50, 26, 12);
+            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 20; bubbleText.resizeTextMaxSize = 32; bubbleText.verticalOverflow = VerticalWrapMode.Truncate;
 
-            heartNote = UI.Text(area, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            UI.Shadow(heartNote, 2);
-            UI.Place(heartNote.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(800, 36));
+            var prev = UI.Button(area, "‹", () => Step(-1), BtnStyle.Dark, 60);
+            UI.Place((RectTransform)prev.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, -30), new Vector2(108, 156));
+            var next = UI.Button(area, "›", () => Step(1), BtnStyle.Dark, 60);
+            UI.Place((RectTransform)next.transform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-10, -30), new Vector2(108, 156));
+
+            var chip = UI.Image(area, new Color(0.07f, 0.045f, 0.03f, 0.9f), UI.Pill, "Hearts today"); chip.raycastTarget = false;
+            UI.Trim(chip, UI.GoldDeep);
+            UI.Place(chip.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(560, 84));
+            var hi = UI.HeartImage(chip.transform, true); hi.raycastTarget = false; ResultsUI.At(hi.rectTransform, 26, 17, 50, 50);
+            heartNote = ResultsUI.Line(chip.transform, "", 30, UI.Parchment, 88, 16, 446, 52, false);
+            heartNote.fontStyle = FontStyle.Bold;
 
             BuildPanel(h);
             Say(Game.DB.Greeting(c, DateTime.Now.Hour));
-            if (heartNote.text == "") heartNote.text = "Tap " + c.ShortName + " for a heart: +" + Game.DB.interactBondPerTap + " bond, up to " + Game.DB.interactTapsPerDay + " a day";
+            heartNote.text = HeartsLine();
             RefreshHearts();
         }
 
+        const float PanelW = 590f, PanelH = 916f;
+
+        /// <summary>The line on the heart chip: how many taps still count.</summary>
+        string HeartsLine()
+        {
+            var h = Game.Owned(c.id);
+            if (h != null && h.bond >= Game.BondCap(h.id)) return "Tap " + c.ShortName;
+            int all = Game.HeartsLeftToday(), his = Game.PetsLeft(c.id);
+            return all <= 0 ? "Today's hearts are all given" : his <= 0 ? c.ShortName + " has his for today" : "Tap " + c.ShortName + ".  " + all + " left today";
+        }
+
+        RectTransform panel;
+
+        /// <summary>Beside him: his name, the bond, two gifts that are given with one tap, time together and his stories.</summary>
         void BuildPanel(HeroSave h)
         {
-            var panel = UI.Panel(root, new Color32(30, 18, 14, 225));
-            var rt = panel.rectTransform;
-            rt.anchorMin = new Vector2(1, 0); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(1, 0.5f);
+            var bg = UI.Image(root, new Color(0.098f, 0.074f, 0.058f, 0.95f), UI.Rounded, "Panel");
+            panel = bg.rectTransform;
             // owner, 23 Dec: the panel starts under the currency pill, so the Lodge and arrow buttons aren't covered
-            rt.offsetMin = new Vector2(-630, 30); rt.offsetMax = new Vector2(-30, -30 - GameRoot.PillClear);
-            UI.VLayout(panel, 10, 24);   // 916 high on a phone: every button thumb-sized (27 Dec), so the hint sits under the hero instead
+            UI.Place(panel, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -30 - GameRoot.PillClear), new Vector2(PanelW, PanelH));
+            UI.Trim(bg, Color.white);
+            var nm = ResultsUI.Line(panel, c.displayName, 44, UI.GoldBright, 34, 28, PanelW - 68, 58, true); nm.fontStyle = FontStyle.Bold;
+            ResultsUI.Line(panel, c.title, 28, UI.Parchment, 34, 86, PanelW - 68, 38, false).fontStyle = FontStyle.Italic;
+            heartsRow = UI.Node("Hearts", panel); ResultsUI.At(heartsRow, 34, 180, PanelW - 68, 50);
+            var barHolder = UI.Node("BondBar", panel); ResultsUI.At(barHolder, 38, 246, PanelW - 76, 26);
+            bondFill = Widgets.Bar(barHolder, 0, UI.Pink, 26);
+            UI.Fill((RectTransform)bondFill.transform.parent);
+            stage = ResultsUI.Line(panel, "", 34, UI.Ink, 34, 130, PanelW - 68, 46, false); stage.fontStyle = FontStyle.Bold;
+            bondText = ResultsUI.Line(panel, "", 28, UI.Parchment, 30, 278, PanelW - 60, 42, false);
 
-            var top = Widgets.Row(panel.transform, 100, 10);
-            UI.Size(UI.Button(top, "‹ Hearth", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 28), 240, 100);
-            var sp = UI.Node("Spacer", top); UI.Size(sp, -1, -1, 1);
-            UI.Size(UI.Button(top, "‹", () => Step(-1), BtnStyle.Dark, 44), 112, 100);
-            UI.Size(UI.Button(top, "›", () => Step(1), BtnStyle.Dark, 44), 112, 100);
+            float gw = (PanelW - 60 - 12) * 0.5f;
+            GiftTile(Gift.Treat, 30, gw, h); GiftTile(Gift.Gold, 30 + gw + 12, gw, h);
 
-            var nameRow = Widgets.Row(panel.transform, 60, 12);
-            UI.ElementIcon(nameRow, c.element, 48);
-            var nm = UI.Text(nameRow, c.displayName, 40, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 24; nm.resizeTextMaxSize = 40;
-            UI.Size(nm, 470, 60);
-            var title = UI.Text(panel.transform, c.title, 26, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Size(title, -1, 36);
-
-            heartsRow = Widgets.Row(panel.transform, 40, 10);
-            var barHolder = UI.Node("BondBar", panel.transform);
-            UI.Size(barHolder, -1, 14);
-            bondFill = Widgets.Bar(barHolder, 0, UI.Pink, 14);
-            UI.Fill(bondFill.transform.parent.GetComponent<RectTransform>());
-            bondText = UI.Text(panel.transform, "", 21, UI.Mute);
-            UI.Size(bondText, -1, 30);
-
-            poolHolder = UI.Node("Pool", panel.transform);
-            UI.Size(poolHolder, -1, 56);
-            UI.VLayout(poolHolder, 0);
-            ScenesWatched(panel.transform);
-            GiftsPanel(panel.transform, h);
-            int unread = Game.Unread(c);
-            var two = Widgets.Row(panel.transform, 100, 12);   // side by side
-            var sb = UI.Button(two, unread > 0 ? "Stories  <color=#ffd36a>(" + unread + ")</color>" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 28);
-            UI.Size(sb, 270, 100);
             // the Hearth (owner, 26 Dec): Spend time plays one of his outing scenes here (HearthScene), once a day
             var opts = LodgeCityScreen.InviteOptions(c.id);
             bool open = !LodgeCityScreen.InviteSpentToday && opts.Exists(o => string.IsNullOrEmpty(o.why));
             var pairs = LodgeCityScreen.PairOptions(c.id, false);   // they don't use the day's invitation (step 6)
             bool pairOpen = pairs.Exists(o => string.IsNullOrEmpty(o.why)), pairFresh = pairs.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
             bool fresh = pairFresh || open && opts.Exists(o => string.IsNullOrEmpty(o.why) && !o.seen);
-            var spend = UI.Button(two, "Spend time" + (fresh ? "\n<size=22><color=" + (open || pairOpen ? "#7a2415" : "#ffd36a") + ">new</color></size>" : ""), SpendTime, open || pairOpen ? BtnStyle.Gold : BtnStyle.Dark, 28);
-            UI.Size(spend, 270, 100);
+            var spend = UI.Button(panel, "Spend time", SpendTime, open || pairOpen ? BtnStyle.Gold : BtnStyle.Dark, 44);
+            ResultsUI.At((RectTransform)spend.transform, 30, 612, PanelW - 60, 136);
+            if (fresh) Tag(spend.transform, "New", PanelW - 60 - 104);
+
+            StoriesTile();
+
             // the 3D Lodge (beta), behind the switch (Hearth.Lodge3DEnabled; retired for 1.0): walk the palace of Tonatitlan
             if (Hearth.Lodge3DEnabled)
             {
-                var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Dark, 22);
-                UI.Size(city, -1, 100);
+                var city = UI.Button(root, "3D Lodge", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Dark, 26);
+                UI.Place((RectTransform)city.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -148), new Vector2(234, 100));
             }
             // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down; hidden for 1.0 (Hearth.City2DEnabled, owner 26 Dec)
             if (Hearth.City2DEnabled)
             {
-                var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
-                UI.Size(city2, -1, 100);
+                var city2 = UI.Button(root, "2D City", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 26);
+                UI.Place((RectTransform)city2.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -260), new Vector2(234, 100));
             }
+        }
+
+        static void Tag(Transform on, string text, float x)
+        {
+            var g = UI.Image(on, UI.Jade, UI.RoundedSmall, "Tag"); g.raycastTarget = false;
+            ResultsUI.At(g.rectTransform, x, -12, 116, 44);
+            UI.Trim(g, UI.Gold);
+            ResultsUI.Line(g.transform, text, 26, Color.white, 6, 2, 104, 40, false).fontStyle = FontStyle.Bold;
+        }
+
+        /// <summary>His stories: how much of him you've seen (owner, 25 Dec: every bond story, bonus story and Hearth scene counts,
+        /// even locked ones; the bathhouse and your room never count for a hero under 18). A tap opens them, holding lists them all.</summary>
+        void StoriesTile()
+        {
+            int storyRead, storyAll, sceneSeen, sceneAll;
+            CountScenes(out storyRead, out storyAll, out sceneSeen, out sceneAll);
+            int all = storyAll + sceneAll, seen = storyRead + sceneSeen, unread = Game.Unread(c);
+            bool done = all > 0 && seen >= all;
+            float w = PanelW - 60;
+            var tile = UI.Image(panel, new Color(0.075f, 0.055f, 0.04f, 0.97f), UI.RoundedSmall, "Stories"); ResultsUI.At(tile.rectTransform, 30, 764, w, 122);
+            UI.Trim(tile, done ? Color.white : UI.SandstoneDark);
+            UI.Click(tile, () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); });
+            UI.Hold(tile, ShowScenesWatched);
+            ResultsUI.Line(tile.transform, "Stories", 38, UI.Ink, 34, 16, 210, 54, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(tile.transform, done ? "All seen" : seen + " of " + all + " seen", 28, UI.GoldBright, w - 264, 20, 230, 46, false, TextAnchor.MiddleRight).fontStyle = FontStyle.Bold;
+            var bar = UI.Node("Bar", tile.transform); ResultsUI.At(bar, 34, 78, w - 68, 20);
+            UI.Fill((RectTransform)Widgets.Bar(bar, all > 0 ? seen / (float)all : 0f, UI.Gold, 20).transform.parent);
+            if (unread > 0) Tag(tile.transform, unread + " new", w - 104);
         }
 
         HearthScene player;
@@ -182,15 +227,18 @@ namespace Aetherweave
             if (h == null || heartsRow == null) return;
             UI.Clear(heartsRow);
             int cap = Game.BondCap(h.id);
-            UI.Hearts(heartsRow, Mathf.Min(h.bond, cap), cap, 36);
+            for (int i = 0; i < Game.MaxBond; i++)
+            {
+                var ht = UI.HeartImage(heartsRow, i < h.bond); ht.raycastTarget = false;
+                if (i >= cap) ht.color = new Color(ht.color.r, ht.color.g, ht.color.b, 0.35f);   // these open later
+                float step = (PanelW - 68) / Game.MaxBond;
+                ResultsUI.At(ht.rectTransform, i * step + (step - 46) * 0.5f, 2, 46, 46);
+            }
             bondFill.fillAmount = h.bond >= cap ? 1 : h.bondPoints / (float)Game.BondNeed(h.bond);
             string why = Game.BondCapReason(h.id);
-            bondText.text = h.bond >= Game.MaxBond ? "Bond 10. Kin. " + c.ShortName + " trusts you completely."
-                : h.bond >= cap ? "Bond " + h.bond + ". " + Game.BondStage(h.bond) + ". " + (why != "" ? why : c.ShortName + " trusts you.")
-                : Game.BondStage(h.bond) + "  ·  " + h.bondPoints + " / " + Game.BondNeed(h.bond) + " to Bond " + (h.bond + 1);
-            // take the old bar out at once (Destroy waits for the end of the frame)
-            for (int i = poolHolder.childCount - 1; i >= 0; i--) { var old = poolHolder.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); UnityEngine.Object.Destroy(old); }
-            Widgets.HeartPool(poolHolder, 56);
+            stage.text = Game.BondStage(h.bond);
+            bondText.text = h.bond >= Game.MaxBond ? c.ShortName + " trusts you completely." : h.bond >= cap ? (why != "" ? why : c.ShortName + " trusts you.")
+                : (Game.BondNeed(h.bond) - h.bondPoints) + " more to Bond " + (h.bond + 1);
         }
 
         void Step(int dir)
@@ -233,7 +281,7 @@ namespace Aetherweave
             {
                 AudioManager.I.Sfx("heart");
                 for (int i = 0; i < 6; i++) SpawnHeart(i, 1.3f);
-                heartNote.text = "+" + Game.DB.interactBondPerTap + " bond";
+                heartNote.text = "+" + Game.DB.interactBondPerTap + " bond  ·  " + Game.HeartsLeftToday() + " left today";
                 if (bondUp) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond + "! New stories may be open."); }
                 RefreshHearts();
             }
@@ -241,53 +289,16 @@ namespace Aetherweave
             {
                 AudioManager.I.Sfx("click");
                 SpawnHeart(0, 0.8f);
-                heartNote.text = Game.HeartsLeftToday() <= 0 ? "All " + Game.DB.interactDailyTotal + " of today's hearts are given. Come back tomorrow!" : c.ShortName + " has had all " + Game.DB.interactTapsPerDay + " hearts today. Visit someone else!";
+                heartNote.text = HeartsLine();
             }
         }
 
         // ---------- gifts ----------
 
         enum Gift { Treat, Gold }   // Wild Tonics are EXP only
-        [AutoStaticsCleanup] static Gift pick = Gift.Treat;   // the picked gift, kept between heroes
 
-        static int Have(Gift g) { return g == Gift.Treat ? Game.Save.treats : Game.Save.gold; }
-        static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Have(g) > 0; }
+        static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Game.Save.treats > 0; }
         int Bond(Gift g) { return Shop.GiftBond(c.id, g == Gift.Treat); }
-
-        /// <summary>The Gifts panel: Honey Treat and a gold gift (count or cost, bond it gives), then Give Gift.</summary>
-        /// <summary>
-        /// Owner, 25 Dec: how much of this hero's story you've seen: his bond stories (and bonus story) read, plus his Lodge
-        /// outing scenes watched to the end. Every scene he has counts, even ones still locked, so 100% means all of it; the
-        /// bathhouse and your room never count for a hero under 18. Tap for the list.
-        /// </summary>
-        void ScenesWatched(Transform parent)
-        {
-            int storyRead, storyAll, sceneSeen, sceneAll;
-            CountScenes(out storyRead, out storyAll, out sceneSeen, out sceneAll);
-            int all = storyAll + sceneAll, seen = storyRead + sceneSeen;
-            if (all == 0) return;
-            float pct = (float)seen / all;
-            bool done = seen >= all;
-            var box = UI.Panel(parent, new Color32(22, 14, 10, 235), false);
-            UI.Trim(box, done ? UI.GoldBright : UI.Sandstone, true);
-            UI.Size(box, -1, 76);
-            var lab = UI.Text(box.transform, (done ? "<color=#ffd36a>✓</color>  " : "") + "Scenes watched", 23, done ? UI.GoldBright : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            lab.rectTransform.anchorMin = new Vector2(0, 0.42f); lab.rectTransform.anchorMax = new Vector2(0.6f, 1f);
-            lab.rectTransform.offsetMin = new Vector2(18, 0); lab.rectTransform.offsetMax = new Vector2(0, -4);
-            var num = UI.Text(box.transform, seen + " / " + all + "  ·  <b>" + Mathf.RoundToInt(pct * 100) + "%</b>", 23, done ? UI.GoldBright : UI.GoldLight, TextAnchor.MiddleRight);
-            num.rectTransform.anchorMin = new Vector2(0.5f, 0.42f); num.rectTransform.anchorMax = new Vector2(1f, 1f);
-            num.rectTransform.offsetMin = Vector2.zero; num.rectTransform.offsetMax = new Vector2(-18, -4);
-            var track = UI.Image(box.transform, new Color(0.2f, 0.15f, 0.12f, 1f), UI.Pill, "Track");
-            track.rectTransform.anchorMin = new Vector2(0, 0); track.rectTransform.anchorMax = new Vector2(1, 0);
-            track.rectTransform.pivot = new Vector2(0.5f, 0);
-            track.rectTransform.offsetMin = new Vector2(18, 10); track.rectTransform.offsetMax = new Vector2(-18, 19);
-            var fill = UI.Image(track.transform, UI.GoldBright, UI.Pill, "Fill");
-            fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.02f, pct), 1f);
-            fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
-            fill.enabled = seen > 0;
-            box.raycastTarget = true;
-            UI.Click(box, ShowScenesWatched);
-        }
 
         void CountScenes(out int storyRead, out int storyAll, out int sceneSeen, out int sceneAll)
         {
@@ -332,44 +343,34 @@ namespace Aetherweave
             }
             var m = GameRoot.I.Modal(820);
             GameRoot.ModalTitle(m, c.ShortName + ": scenes watched");
-            GameRoot.ModalText(m, sb.ToString().TrimEnd(), 22, UI.Ink);
+            GameRoot.ModalText(m, sb.ToString().TrimEnd(), 26, UI.Ink);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
 
-        void GiftsPanel(Transform parent, HeroSave h)
+        /// <summary>A gift, given with one tap (Kyle, 29 Dec). Without a treat it leads to the shop.</summary>
+        void GiftTile(Gift g, float x, float w, HeroSave h)
         {
-            var row = Widgets.Row(parent, 130, 14);
-            GiftTile(row, Gift.Treat);
-            GiftTile(row, Gift.Gold);
-            bool maxed = h.bond >= Game.BondCap(h.id), can = CanGive(pick);
-            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough beans" : "Get Honey Treats in the Shop";
-            var give = UI.Button(parent, label, () =>
+            bool treat = g == Gift.Treat, maxed = h.bond >= Game.BondCap(h.id), can = CanGive(g);
+            var tile = UI.Image(panel, new Color(0.075f, 0.055f, 0.04f, 0.97f), UI.RoundedSmall, g.ToString()); ResultsUI.At(tile.rectTransform, x, 332, w, 264);
+            UI.Trim(tile, can && !maxed ? UI.Gold : UI.SandstoneDark);
+            var pic = treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : UI.GoldIcon;
+            var ic = UI.Image(tile.transform, can && !maxed ? Color.white : new Color(0.6f, 0.58f, 0.56f, 1f), pic != null ? pic : UI.Diamond, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+            ResultsUI.At(ic.rectTransform, w * 0.5f - 56, 14, 112, 112);
+            ResultsUI.Line(tile.transform, treat ? "Honey Treat" : "Cacao gift", 30, UI.Ink, 10, 128, w - 20, 40, false).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(tile.transform, treat ? (Game.Save.treats > 0 ? "You have " + Game.Save.treats : "You have none") : Game.DB.giftCost.ToString("N0") + " beans", 26, UI.Parchment, 10, 166, w - 20, 36, false);
+            var tag = UI.Image(tile.transform, maxed ? new Color(0.25f, 0.2f, 0.18f, 1f) : can ? (Color)new Color32(150, 40, 74, 255) : new Color(0.34f, 0.27f, 0.17f, 1f), UI.Pill, "Bond"); tag.raycastTarget = false;
+            ResultsUI.At(tag.rectTransform, w * 0.5f - 86, 206, 172, 44);
+            ResultsUI.Line(tag.transform, maxed ? "Bond full" : can ? "+" + Bond(g) + " bond" : treat ? "Get some" : "Too few", 26, Color.white, 8, 2, 156, 40, false).fontStyle = FontStyle.Bold;
+            UI.Click(tile, () =>
             {
-                if (!CanGive(pick)) { if (pick != Gift.Gold) GameRoot.I.Navigate(ScreenId.Shop); return; }
-                GiveGift();
-            }, can && !maxed ? BtnStyle.Teal : BtnStyle.Dark, 28);
-            UI.Size(give, -1, 100);
-            give.interactable = !maxed && (can || pick != Gift.Gold);
+                if (maxed) { GameRoot.I.Toast(c.ShortName + "'s bond is full for now"); return; }
+                if (!CanGive(g)) { if (treat) GameRoot.I.Navigate(ScreenId.Shop); else GameRoot.I.Toast("Not enough cacao beans"); return; }
+                GiveGift(g);
+            });
         }
 
-        void GiftTile(Transform row, Gift g)
-        {
-            bool picked = pick == g;
-            var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, g.ToString());
-            UI.Size(tile, 265, 130);
-            UI.Trim(tile, picked ? (Color)new Color32(46, 211, 198, 255) : UI.SandstoneDark);   // the picked gift glows aether
-            var icon = g == Gift.Treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : UI.GoldIcon;
-            var ic = UI.Image(tile.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
-            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(64, 64));
-            string name = g == Gift.Treat ? "Honey Treat" : "Cacao gift";
-            string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " beans" : "×" + Have(g);
-            var t = UI.Text(tile.transform, name + "\n<size=18><color=#cbb99e>" + amount + "  ·  +" + Bond(g) + "</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 4, 74, 4, 8);
-            UI.Click(tile, () => { pick = g; Rebuild(); });
-        }
-
-        void GiveGift()
+        void GiveGift(Gift pick)
         {
             bool used, up;
             if (pick == Gift.Treat) up = Shop.UseTreat(c.id, out used);

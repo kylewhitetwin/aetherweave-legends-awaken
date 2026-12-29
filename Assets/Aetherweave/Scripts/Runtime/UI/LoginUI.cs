@@ -4,13 +4,18 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// The daily login (Kyle, 29 Dec, from the picture he approved): the home hero greets you, and the week's seven gifts stand as
+    /// The daily login (Kyle, 29 Dec, from the picture he approved): a different hero greets you each day (Greeter), and the week's seven gifts stand as
     /// tiles, today's glowing and the seventh the largest. The same tiles are the Codex's Login tab. Rewards: Login.Check.
     /// </summary>
     public static class LoginUI
     {
-        public static void Show(int day)
+        /// <summary>What the daily login is called wherever the player sees it (Kyle, 29 Dec).</summary>
+        public const string Title = "Tribute";
+
+        /// <summary>next: Settings > Testing goes through the greeters one by one.</summary>
+        public static void Show(int day, bool next = false)
         {
+            var c = next ? Greeter.Next() : Greeter.Today();
             var m = GameRoot.I.Modal(900);
             var page = (RectTransform)m.parent;
             m.gameObject.SetActive(false);
@@ -18,7 +23,7 @@ namespace Aetherweave
             UI.Cover(page, HomeScreen.HomeBackground(), new Color(0.5f, 0.46f, 0.43f, 1f)).raycastTarget = false;
             var f = ResultsUI.Frame(page, "Login");
 
-            var c = Game.Companion(); var h = c != null ? Game.Owned(c.id) : null;
+            var h = c != null ? Game.Owned(c.id) : null;
             if (h != null)
             {
                 var portrait = c.GetPortrait(h.costume); var tint = c.GetTint(h.costume);
@@ -38,8 +43,8 @@ namespace Aetherweave
             }
             var pan = UI.Image(f, new Color(0.098f, 0.078f, 0.066f, 0.97f), UI.Rounded, "Panel"); ResultsUI.At(pan.rectTransform, 700, 50, 1180, 980);
             UI.Trim(pan, Color.white);
-            ResultsUI.Line(pan.transform, "Day " + day, 60, UI.GoldBright, 60, 30, 1060, 74, true).fontStyle = FontStyle.Bold;
-            ResultsUI.Line(pan.transform, "Today's gift is in your inventory.", 30, UI.Parchment, 60, 106, 1060, 44, false);
+            ResultsUI.Line(pan.transform, Title + " received", 58, UI.GoldBright, 60, 30, 1060, 74, true).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(pan.transform, "Day " + day + ". It's in your inventory.", 30, UI.Parchment, 60, 106, 1060, 44, false);
             Days(pan.transform, 40, 170, 1100, 610, day);
             var b = UI.Button(pan.transform, "Thank you!", GameRoot.I.CloseModal, BtnStyle.Gold, 42);
             ResultsUI.At((RectTransform)b.transform, 365, 812, 450, 130);

@@ -568,7 +568,7 @@ namespace Aetherweave
         void WeaponsInv(RectTransform content)
         {
             var s = Game.Save;
-            if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Forge them with Fang Crystals from the daily login calendar.", 26, UI.Parchment); UI.Size(e, -1, 70); return; }
+            if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Forge them with Fang Crystals from the daily " + LoginUI.Title.ToLowerInvariant() + ".", 26, UI.Parchment); UI.Size(e, -1, 70); return; }
             var list = new List<WeaponItem>(); var copies = new Dictionary<string, int>();
             foreach (var w in s.weapons)
             {

@@ -869,7 +869,7 @@ namespace Aetherweave
             if (beta && TestMode.On)
             {
                 pg = pages[5];
-                var see = UI.Button(SettingRow(pg, "Daily login", "See the greeting again. It gives nothing."), "Show", () => { close(); LoginUI.Show(Mathf.Max(1, Game.Save.loginDay)); }, BtnStyle.Dark, 32);
+                var see = UI.Button(SettingRow(pg, LoginUI.Title, "See the next hero's greeting. It gives nothing."), "Show", () => { close(); LoginUI.Show(Mathf.Max(1, Game.Save.loginDay), true); }, BtnStyle.Dark, 32);
                 UI.Place(see.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
             }
             // the unfinished features (Beta; moved here from Home, Kyle, 28 Dec)

@@ -96,6 +96,13 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   TestMode.MaxLevels=true; TestMode.TopUp(); TestMode.Set(false); bool back2=a0.level==7&&a0.xp==33&&SV.heroes.Count==n0;
   Check(plain&&all&&back&&back2,"test mode: max level heroes on and off, real levels back ("+plain+all+back+back2+")");
   TestMode.MaxLevels=mx; a0.level=l0; a0.xp=x0; if(mine) SV.heroes.Remove(a0); TestMode.Set(tm); }
+{ // the daily gift's greeter: everyone once before anyone twice, never twice in a row, a new hero next (29 Dec)
+  var SG=new SaveData(); var gr=new System.Random(5); var pool=new List<CharacterData>(); foreach(var cc in db.characters) if(cc!=null&&cc.FormGroup==cc.id&&pool.Count<9) pool.Add(cc); var extra=pool[8]; pool.RemoveAt(8);
+  bool once=true, row=true; string last=null; for(int k=0;k<40;k++){ var turn=new HashSet<string>(); for(int q=0;q<8;q++){ var gh=Greeter.Draw(SG,pool,gr); if(!turn.Add(gh.id)) once=false; if(gh.id==last) row=false; last=gh.id; } }
+  Greeter.Draw(SG,pool,gr); pool.Add(extra); bool next=Greeter.Draw(SG,pool,gr)==extra; int rest=0; var left=new HashSet<string>(); for(int q=0;q<7;q++) if(left.Add(Greeter.Draw(SG,pool,gr).id)) rest++;
+  var solo=new SaveData(); var one=new List<CharacterData>{extra}; bool alone=Greeter.Draw(solo,one,gr)==extra&&Greeter.Draw(solo,one,gr)==extra;
+  Check(once&&row&&next&&rest==7&&!left.Contains(extra.id)&&alone,"daily greeter: a full round before a repeat, never twice running, a new hero next ("+once+row+next+rest+alone+")");
+  int homes=0; string miss=""; foreach(var cc in db.characters) if(cc!=null){ if(HearthPlaces.Get(HearthPlaces.HomeOf(cc.id))!=null) homes++; else miss+=cc.id+" "; } Check(miss=="","every hero has a place for his room ("+homes+") "+miss); }
 { // test mode's signature weapons: lent at full rank, and everyone's own put back (29 Dec)
   bool tm=TestMode.On, mw=TestMode.MaxWeapons; TestMode.Set(false); TestMode.MaxWeapons=false; var SV=Game.Save; bool mine=SV.heroes.Count==0; if(mine) SV.heroes.Add(new HeroSave{id="tezca"}); var a0=SV.heroes[0]; string w0=a0.weapon; int n0=SV.weapons.Count;
   WeaponData own=null; foreach(var w in db.weapons) if(!w.IsSignature&&w.CanEquip(db.Character(a0.id))) { own=w; break; } var real=new WeaponItem{uid="wTest1",id=own.id,asc=2}; SV.weapons.Add(real); a0.weapon="wTest1";

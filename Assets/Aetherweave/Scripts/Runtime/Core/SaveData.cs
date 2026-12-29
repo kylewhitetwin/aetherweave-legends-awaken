@@ -212,6 +212,10 @@ namespace Aetherweave
         public PitySave weaponPity = new PitySave { bannerId = "weapon" };
         public string loginDate = "";
         public int loginDay;
+        /// <summary>The daily gift's greeter (Greeter): who it is, the day he was picked, who has had his turn this round, and the
+        /// heroes seen so far (a new one is next).</summary>
+        public string greeter = "", greetDate = "";
+        public List<string> greeted = new List<string>(), greetKnown = new List<string>();
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();
         public int migrated;

@@ -258,7 +258,7 @@ namespace Aetherweave
             var now = DateTime.Now;
             int full = Account.SecondsToFull;
             if (full > 60) Send("Stamina is full", "Your " + Account.MaxStamina + " stamina is ready. Time for another battle, Weaver.", now.AddSeconds(full));
-            Send("A new dawn in Tonatitlan", "Your login reward, daily supply and dungeon run are ready.", now.Date.AddDays(1).AddMinutes(5));
+            Send("A new dawn in Tonatitlan", "Your " + LoginUI.Title.ToLowerInvariant() + " and dungeon run are ready.", now.Date.AddDays(1).AddMinutes(5));
             var ev = Game.DB.ActiveEvent;
             DateTime end;
             if (ev != null && !string.IsNullOrEmpty(ev.endDate) && DateTime.TryParse(ev.endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end))

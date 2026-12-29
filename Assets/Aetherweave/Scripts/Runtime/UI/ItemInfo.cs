@@ -45,7 +45,7 @@ namespace Aetherweave
             {
                 case ShopItemKind.Gems:
                     does = "The premium currency. " + pull + " gems buy one summon on a hero banner (" + (pull * 10).ToString("N0") + " for ten). Also refills stamina and buys Totems and Fang Crystals in the Shop.";
-                    get = "The daily login (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
+                    get = "The daily " + LoginUI.Title.ToLowerInvariant() + " (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
                 case ShopItemKind.Gold:
                     does = "The money of Tonatitlan, \"beans\" for short: real cacao beans, counted out in every market. Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
                     get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
@@ -87,7 +87,7 @@ namespace Aetherweave
                     get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 30 beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
                 case ShopItemKind.FangCrystal:
                     does = "Pays for summons on the Fangforge weapon banner, which forges weapons and signature weapons.";
-                    get = "The daily login calendar, events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
+                    get = "The daily " + LoginUI.Title.ToLowerInvariant() + ", events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
                 case ShopItemKind.Moonglint:
                     does = "A rebate from summoning. Trade Moonglints for Summon Tickets and Fang Crystals in Summon > Rebate exchange.";
                     get = "Every hero summon earns some, and duplicates earn more."; break;

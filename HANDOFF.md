@@ -952,3 +952,6 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
   - **Stamina** (`StaminaUI.ShowRefill`): one window everywhere; the dropdown is gone.
   - **Settings**: Sound, Display, Battle, Phone, Save data, Testing (test switches, then the unfinished features). Every setting is a `SettingRow`.
 - New pictures in a new Resources folder: copy the importer's code to the PC and let Unity compile it before copying the pictures, or they import as plain textures.
+- **Tribute (Kyle, 29 Dec): the daily login's name**, in one place (`LoginUI.Title`). Two story lines (the tutorial after the first summon) still say "daily logins" and "login calendar". **Open question to him:** in the campaign, tribute is the burden Tezca ends (7-9, Chalchapan), so the name may clash.
+- **Who greets at the Tribute (`Core/Greeter.cs`):** one owned hero a day like a shuffled deck: a full round before a repeat, never twice running, a new hero next. Settings > Testing > Tribute flips to the next one. The home hero stays the player's pick.
+- **The hero's room (`InteractRoomScreen`, seen in Unity 29 Dec):** each hero in his own painted place (`HearthPlaces.HomeOf`) in the hour's light, gifts given with one tap, Stories with its progress (hold it for the list). Later forms use the shared greetings of their personality until they have lines.

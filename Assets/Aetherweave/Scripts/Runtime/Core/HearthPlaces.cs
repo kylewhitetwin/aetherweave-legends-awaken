@@ -134,6 +134,35 @@ namespace Aetherweave
             return d;
         }
 
+        /// <summary>Where each hero is at home, for his room (Kyle, 29 Dec): his own place, else the shared one he likes best
+        /// (HeroProfiles).</summary>
+        static readonly Dictionary<string, string> homes = new Dictionary<string, string>
+        {
+            { "tezca", "Tezca's Room" }, { "tezca_prince", "Tezca's Room" }, { "hildergrant", "Hildergrant's Parlour" }, { "bartholomew", "Bartholomew's Workshop" },
+            { "caelum", "Caelum's Pavilion" }, { "aurelian", "Aurelian's Water Steps" }, { "vesper", "Vesper's Nook" }, { "kael", "Mateo's Salle" },
+            { "brannoc", "Suamo's Guest House" }, { "rowan", "Mazātl's Herb Garden" }, { "marrek", "Kanek's Home" }, { "lucien", "Lucien's Moon Terrace" },
+            { "noct", "Noct's Tower" }, { "thane", "Thane's Grove" }, { "lumen", "Lumen's Stage" }, { "garrick", "Garrick's Forge" }, { "pip", "Tochin's Loft" },
+            { "toma", "Ming's Lantern Workshop" }, { "bram", "Bram's Training Yard" }, { "hector", "The Warden's Table" }, { "ozric", "Acoatl's Home" },
+            { "corin", "Huo's Clinic" }, { "nilo", "The Dawn Mural" }, { "tzayul", "The Drum Loft" },
+            { "elden", "The School" }, { "durgan", "The Carving Yard" }, { "ishan", "The Star Platform" }, { "griff", "The Tavern" }, { "reyn", "Gatehouse Lookout" },
+            { "finn", "The Fishers' Dock" }, { "jasper", "The Market Rooftops" }, { "breno", "The Market Rooftops" }, { "kesh", "The Market Gate" },
+            { "tavi", "The Palace Stair" }, { "renzo", "Renzo's Stall" }, { "lanu", "The Night Garden" }, { "pizo", "The Reed Shallows" }, { "ari", "The Racing Reach" },
+            { "ollin", "The Palace Kitchens" }, { "kemmet", "The Palace Roof" }, { "lin", "The Temple Plaza" }, { "xico", "The Great Ball Court" },
+            { "cuica", "The Festival Steps" }, { "kusi", "The West Gate" },
+        };
+
+        /// <summary>The name of a hero's place, or null.</summary>
+        public static string HomeOf(string heroId) { string p; return heroId != null && homes.TryGetValue(heroId, out p) ? p : null; }
+
+        /// <summary>The same for any form of a hero: a later form with a place in the camp stands there, the others where the card does.</summary>
+        public static string HomeOf(CharacterData c)
+        {
+            if (c == null) return null;
+            if (c.id != c.FormGroup && c.FormGroup == "ollin") return "Ollin's Stores";
+            if (c.id != c.FormGroup && c.FormGroup == "hector") return "Tlachi's Place";
+            return HomeOf(c.id) ?? HomeOf(c.FormGroup);
+        }
+
         /// <summary>A place by its name, or null.</summary>
         public static Place Get(string name) { Place p; return name != null && all.TryGetValue(name, out p) ? p : null; }
 

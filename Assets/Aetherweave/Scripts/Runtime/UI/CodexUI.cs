@@ -53,7 +53,7 @@ namespace Aetherweave
             var tabs = Widgets.Row(m, 100, 12);
             TabButton(tabs, "Missions", Tab.Missions, tab, MissionsDot, !MissionsOpen);
             TabButton(tabs, "Weekly", Tab.Weekly, tab, WeeklyDot, !MissionsOpen);
-            TabButton(tabs, "Login", Tab.Login, tab, false, false);
+            TabButton(tabs, LoginUI.Title, Tab.Login, tab, false, false);
             if (WeaversPath.Available) TabButton(tabs, "Weaver's Path", Tab.Path, tab, PathDot, false);
 
             if (tab == Tab.Path)
