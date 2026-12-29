@@ -291,7 +291,7 @@ namespace Aetherweave
         }
 
         class Mote { public Transform t; public Vector3 home; public float seed, speed; public Material m; public Color c; }
-        readonly List<Mote> butterflies = new List<Mote>(), fireflies = new List<Mote>(), sparkles = new List<Mote>(), rings = new List<Mote>(), smoke = new List<Mote>(), mist = new List<Mote>();
+        readonly List<Mote> butterflies = new List<Mote>(), fireflies = new List<Mote>(), sparkles = new List<Mote>(), drops = new List<Mote>(), rings = new List<Mote>(), smoke = new List<Mote>(), mist = new List<Mote>();
         float nextRing;
 
         void BuildLife(Transform root)
@@ -390,6 +390,7 @@ namespace Aetherweave
             // copal smoke from the shrine by day
             if ((tod == Tod.Day || tod == Tod.Dawn) && quality >= 1 && Random.value < dt * 1.4f) Smoke(shrineFire);
             Step(sparkles, dt, (m, a) => { m.t.position += Vector3.up * dt * 0.7f; m.t.rotation = Quaternion.LookRotation(m.t.position - toCam); m.m.color = new Color(1f, 0.9f, 0.5f, Mathf.Sin(a * Mathf.PI) * 0.9f); });
+            Step(drops, dt, (m, a) => { m.t.position += Vector3.down * dt * 1.9f; m.t.rotation = Quaternion.LookRotation(m.t.position - toCam); m.m.color = new Color(0.62f, 0.86f, 1f, (1f - a * a) * 0.9f); });
             Step(rings, dt, (m, a) => { float sc = 0.3f + a * 1.5f; m.t.localScale = new Vector3(sc, 1f, sc); var c = Color.white * shade; c.a = (1f - a) * 0.45f; m.m.color = c; });
             Step(smoke, dt, (m, a) => { m.t.position += new Vector3(0.12f, 0.45f, 0.05f) * dt; m.t.rotation = Quaternion.LookRotation(m.t.position - toCam); float sc = 0.3f + a * 0.9f; m.t.localScale = Vector3.one * sc; m.m.color = new Color(0.9f, 0.88f, 0.84f, Mathf.Sin(a * Mathf.PI) * 0.3f); });
         }

@@ -136,6 +136,7 @@ namespace Aetherweave
             float t = Time.time;
             UpdateCamera(t, Time.deltaTime);
             UpdateWalkers(t, Time.deltaTime);
+            UpdateVisit(t, Time.deltaTime);
             UpdateLife(t, Time.deltaTime);
             UpdateLights(t, Time.deltaTime);
             UpdateWater(Time.deltaTime);
@@ -218,6 +219,9 @@ namespace Aetherweave
             over.gameObject.SetActive(focus < 0);
             near.gameObject.SetActive(focus >= 0);
             UI.Clear(near); nearTime = null; nearBar = null;
+            StopTalk();
+            foreach (var pc in picked) if (pc != null) pc.gameObject.SetActive(true);   // left half picked: the rest of the job waits
+            picked.Clear();
             if (focus >= 0) BuildNear(focus);
             nearDone = focus >= 0 && Farm.Ready(focus);
             RefreshHud();
@@ -246,6 +250,7 @@ namespace Aetherweave
             bool ready = Farm.Ready(i);
             var hero = string.IsNullOrEmpty(p.tender) ? null : Game.DB.Character(p.tender);
             var tr = hero != null ? Farm.TraitOf(hero.id) : null;
+            if (ready) SwipeArea(i);   // first, so it lies under the buttons
             string plotName = i == Farm.SunPlot ? "The Sun Plot" : i == Farm.LindenPlot ? "Mazātl's herb bed" : "Plot " + (i + 1);
 
             var back = UI.Button(near, "‹ All plots", () => Look(-1), BtnStyle.Dark, 30);
@@ -312,9 +317,24 @@ namespace Aetherweave
                 UI.Place(tip.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(In, y), new Vector2(W, 124));
             }
 
+            // water once a crop, and a word with whoever tends it; above the gold button when there is one
+            float up = c == null || ready ? 188f : TestMode.On ? 160f : 40f;
+            bool grows = c != null && !ready, wide = !grows || hero == null;
+            if (grows)
+            {
+                var wb = UI.Button(t, p.watered ? "Watered" : "Water", () => WaterPlot(i), BtnStyle.Dark, 32);
+                UI.Place(wb.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero, new Vector2(In - 8, up), new Vector2(wide ? W + 16 : 221, 112));
+                wb.interactable = Farm.CanWater(i);
+            }
+            if (hero != null)
+            {
+                var tb = UI.Button(t, "Talk", () => TalkTo(i), BtnStyle.Dark, 32);
+                UI.Place(tb.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-In + 8, up), new Vector2(wide ? W + 16 : 221, 112));
+            }
+
             if (c == null || ready)
             {
-                var go = UI.Button(t, ready ? "Harvest" : "Plant a seed", () => { if (ready) HarvestAll(i); else PlantWindow(i); }, BtnStyle.Gold, 40);
+                var go = UI.Button(t, ready ? "Harvest" : "Plant a seed", () => { if (ready) PickAll(i); else PlantWindow(i); }, BtnStyle.Gold, 40);
                 UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(W + 16, 132));
             }
             else if (TestMode.On)
@@ -395,7 +415,7 @@ namespace Aetherweave
             {
                 var c = Farm.Crop(Farm.Plot(focus).crop);
                 bool done = c != null && Farm.Ready(focus);
-                nearTime.text = c == null ? "Empty" : done ? "Ready to harvest" : Short(Farm.Left(focus)) + " left" + (c.night ? ", grows after dark" : "");
+                nearTime.text = c == null ? "Empty" : done ? (picked.Count > 0 ? "Picked " + picked.Count + " of " + views[focus].cards.Count : "Swipe to pick") : Short(Farm.Left(focus)) + " left" + (c.night ? ", grows after dark" : "");
                 nearTime.color = done ? UI.Green : UI.Ink;
                 if (nearBar != null) nearBar.fillAmount = done ? 1f : Farm.Progress(focus);
                 if (done != nearDone) { nearDone = done; ShowHud(); return; }   // it ripened while you watched

@@ -264,6 +264,10 @@ namespace Aetherweave
         public string farmBondDay = "", farmJasperDay = "", staminaDay = "";
         public int staminaUses;
         public bool farmSeen;
+        /// <summary>The farm's small daily things (Kyle, 29 Dec): the day they count for, who has been talked to, and how many finds were caught.</summary>
+        public string farmVisitDay = "";
+        public List<string> farmTalked = new List<string>();
+        public int farmFinds;
         /// <summary>Ari, the gift for finishing Act 1 (Lin until 27 Dec), has been given (Act1Gift; once per save).</summary>
         public bool act1Gift;
         /// <summary>The stages whose hero rewards have been given (MissionHeroes; once per save).</summary>

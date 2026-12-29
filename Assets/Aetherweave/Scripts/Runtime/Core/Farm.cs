@@ -425,7 +425,7 @@ namespace Aetherweave
             var p = Plot(i);
             float h = Hours(i, c);
             var now = DateTime.UtcNow;
-            p.crop = crop; p.hours = c.hours; p.plantedAt = now.Ticks; p.readyAt = ReadyTicks(c, h, now);
+            p.crop = crop; p.hours = c.hours; p.watered = false; p.plantedAt = now.Ticks; p.readyAt = ReadyTicks(c, h, now);
             Game.Commit();
             return true;
         }
@@ -547,6 +547,60 @@ namespace Aetherweave
         {
             foreach (var p in S.farmBondToday) if (p.id == id) { p.count += n; return; }
             S.farmBondToday.Add(new PurchaseCount { id = id, count = n });
+        }
+
+        // ---------- small things to do on a visit (Kyle, 29 Dec) ----------
+
+        /// <summary>The share of a crop's whole growing time that watering takes off, once a crop.</summary>
+        public const float WaterShare = 0.1f;
+        public const int TalkBond = 3, FindsADay = 3, FindBeans = 25;
+
+        public static bool CanWater(int i) { return Unlocked(i) && Growing(i) && !Ready(i) && !Plot(i).watered; }
+
+        public static bool Water(int i)
+        {
+            if (!CanWater(i)) return false;
+            var p = Plot(i);
+            p.readyAt = Math.Max(DateTime.UtcNow.Ticks, p.readyAt - (long)((p.readyAt - p.plantedAt) * (double)WaterShare));
+            p.watered = true;
+            Game.Commit();
+            return true;
+        }
+
+        static void ResetVisitDay()
+        {
+            if (S.farmTalked == null) S.farmTalked = new List<string>();
+            if (S.farmVisitDay == Today) return;
+            S.farmVisitDay = Today; S.farmTalked.Clear(); S.farmFinds = 0;
+        }
+
+        /// <summary>A word with the hero on plot i: a little bond the first time each day (inside the farm's 20 a day). Returns the bond given.</summary>
+        public static int Talk(int i)
+        {
+            ResetVisitDay(); ResetBondDay();
+            var id = Plot(i).tender;
+            if (string.IsNullOrEmpty(id)) return 0;
+            string card = Game.Card(id);
+            if (S.farmTalked.Contains(card)) return 0;
+            S.farmTalked.Add(card);
+            int pts = Mathf.Clamp(TalkBond, 0, Math.Max(0, 20 - BondToday(card)));
+            if (pts > 0) { AddBondToday(card, pts); Game.AddBond(id, pts); }
+            Game.Commit();
+            return pts;
+        }
+
+        public static bool FindLeft { get { ResetVisitDay(); return S.farmFinds < FindsADay; } }
+
+        /// <summary>The golden butterfly (or firefly) was caught: a seed one time in three, else a few beans. Returns what it gave, or null.</summary>
+        public static string Catch()
+        {
+            if (!FindLeft) return null;
+            S.farmFinds++;
+            string got;
+            if (Random.value < 0.34f) { var r = CommonRoll(); Add(SeedId(r), 1); got = "+1 " + Crop(r).name + " seed"; }
+            else { S.gold += FindBeans; got = "+" + FindBeans + " cacao beans"; }
+            Game.Commit();
+            return got;
         }
 
         /// <summary>Jasper brings back a common seed once a day while he tends a plot. Returns the note, or null.</summary>
@@ -720,5 +774,6 @@ namespace Aetherweave
         public string crop = "", tender = "";
         public long plantedAt, readyAt;   // UTC ticks
         public float hours;               // the crop's base hours (tending bond)
+        public bool watered;              // this crop has had its water (once each)
     }
 }

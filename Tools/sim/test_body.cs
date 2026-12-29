@@ -583,6 +583,11 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Farm.Assign(4,"rowan"); Check(Farm.Speed(1,maguey)<=0.5f+1e-4f,"growth is at most 50% faster ("+Farm.Speed(1,maguey)+")");
   Check(Farm.Plot(0).tender=="garrick" && Farm.Plot(2).tender=="kesh","a hero tends one plot at a time");
   Farm.Add("seed:maize",5); Check(Farm.Plant(1,"maize") && Farm.Growing(1) && !Farm.Ready(1),"planting takes a seed and starts growing");
+  { long whole=Farm.Plot(1).readyAt-Farm.Plot(1).plantedAt, was=Farm.Plot(1).readyAt; bool w1=Farm.Water(1), w2=Farm.Water(1);
+    Check(w1&&!w2&&Math.Abs((was-Farm.Plot(1).readyAt)/(double)whole-0.1)<0.001,"water takes a tenth off a crop's time, once a crop");
+    string wasTender=Farm.Plot(1).tender; Farm.Assign(1,"rowan"); int b1=Farm.Talk(1), b2=Farm.Talk(1); Check(b1==Farm.TalkBond&&b2==0,"a word gives a hero bond once a day ("+b1+", "+b2+")"); Farm.Assign(1,wasTender==""?null:wasTender);
+    int caught=0; for(int k=0;k<6;k++) if(Farm.Catch()!=null) caught++; Check(caught==Farm.FindsADay&&!Farm.FindLeft,"three golden finds a day ("+caught+")");
+    Farm.Plot(1).watered=false; Farm.Plot(1).plantedAt=DateTime.UtcNow.Ticks; Farm.Plot(1).readyAt=Farm.Plot(1).plantedAt+whole; }
   Farm.Plot(1).readyAt=DateTime.UtcNow.Ticks-1; int had=Farm.Count("crop:maize"), want=Farm.Yield(1,maize); var haul=Farm.HarvestAll();
   Check(haul.plots==1 && Farm.Count("crop:maize")>=had+want,"Harvest all picks the ready plot ("+haul.Summary().Replace("\n"," ")+")");
   Check(Farm.Cook(Farm.Dish("atole"),1)==1,"the kitchen cooks Atole from maize");
