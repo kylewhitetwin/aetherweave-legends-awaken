@@ -28,7 +28,7 @@ namespace Aetherweave.EditorTools
                 if (GUILayout.Button("+ New dungeon", GUILayout.Width(160))) { d = LabUtil.CreateAsset<DungeonData>("Assets/Aetherweave/Data/Dungeons", "Dungeon"); db.dungeons.Add(d); LabUtil.Dirty(db); }
                 return;
             }
-            EditorGUILayout.HelpBox("One run a day: floors are drawn from the monster pool by tier and reshuffled each day. HP and energy carry between floors; a blessing is chosen after each. The run gives one relic: 3-star up to floor 5, then the 4/5-star odds below, and a 5-star for clearing every floor.", MessageType.None);
+            EditorGUILayout.HelpBox("One run a day: floors are drawn from the monster pool by tier and reshuffled each day. HP and energy carry between floors; a blessing is chosen after each. The run gives one relic: 3-star up to floor 2, then the 4/5-star odds below, and a 5-star for clearing every floor.", MessageType.None);
             if (dso == null || dso.targetObject != d) dso = new SerializedObject(d);
             dso.Update();
             dScroll = EditorGUILayout.BeginScrollView(dScroll);
@@ -38,7 +38,7 @@ namespace Aetherweave.EditorTools
             LabUtil.Header("Relic odds by floors cleared");
             for (int i = 1; i <= d.floors.Count; i++)
             {
-                string o = i >= d.floors.Count ? "5★ guaranteed" : i <= 5 ? "3★" : "5★ " + (d.chance5.Length > i ? d.chance5[i] * 100 : 0).ToString("0") + "%  ·  4★ " + (d.chance4.Length > i ? d.chance4[i] * 100 : 0).ToString("0") + "%";
+                string o = i >= d.floors.Count ? "5★ guaranteed" : i <= 2 ? "3★" : "5★ " + (d.chance5.Length > i ? d.chance5[i] * 100 : 0).ToString("0") + "%  ·  4★ " + (d.chance4.Length > i ? d.chance4[i] * 100 : 0).ToString("0") + "%";
                 EditorGUILayout.LabelField("Floor " + i + ": enemy level " + d.floors[i - 1].level + "   →   " + o);
             }
             if (GUILayout.Button("Reset today's run (play mode or saved game)", GUILayout.Width(320)) && Game.Save != null)

@@ -152,6 +152,45 @@ namespace Aetherweave
             return b + "|";
         }
 
+        /// <summary>The blessing in plain words for its card (Kyle, 29 Dec), naming the heroes it would raise.</summary>
+        public static string Plain(Blessing b)
+        {
+            switch (b)
+            {
+                case Blessing.Ferocity: return "Every hero hits 15% harder.";
+                case Blessing.Bulwark: return "15% more defense and 10% more health for everyone.";
+                case Blessing.Swiftness: return "Everyone is faster, so their turns come sooner.";
+                case Blessing.KeenEye: return "Critical hits come 10% more often.";
+                case Blessing.Savagery: return "Critical hits do 30% more damage.";
+                case Blessing.Kindling: return "Everyone starts each floor with 30 more energy.";
+                case Blessing.Mending: return "Everyone still standing heals 40% of his health.";
+                case Blessing.Rekindle:
+                    var down = new List<string>();
+                    for (int i = 0; i < S.team.Count; i++) if (S.hp[i] <= 0) { var c = Game.DB.Character(S.team[i]); if (c != null) down.Add(c.ShortName); }
+                    return down.Count == 0 ? "Nobody has fallen, so everyone heals 20% instead."
+                        : down.Count == 1 ? down[0] + " gets back up with half his health." : string.Join(", ", down.GetRange(0, down.Count - 1).ToArray()) + " and " + down[down.Count - 1] + " get back up with half their health.";
+                case Blessing.SkillSurge: return "Skills are 20% stronger.";
+                case Blessing.UltSurge: return "Ultimates are 20% stronger.";
+                case Blessing.Thickhide: return "Everyone takes 10% less damage.";
+                case Blessing.Lifebloom: return "Healing is 25% stronger.";
+            }
+            return "";
+        }
+        /// <summary>Works at once and is then gone; the others last the run and stack.</summary>
+        public static bool AtOnce(Blessing b) { return b == Blessing.Mending || b == Blessing.Rekindle; }
+
+        /// <summary>Test mode: a won floor without the fight, the team a little worse for it.</summary>
+        public static void TestWin()
+        {
+            var s = S;
+            if (!s.started || s.finished || s.offer.Count > 0) return;
+            var rng = new System.Random();
+            for (int i = 0; i < s.hp.Count; i++) if (s.hp[i] > 0) s.hp[i] = Mathf.Max(i == 0 ? 0.1f : 0f, s.hp[i] - (float)rng.NextDouble() * 0.45f);
+            Win(new List<BattleUnit>());
+        }
+        /// <summary>Test mode: today's descent can be made again.</summary>
+        public static void TestReset() { Game.Save.dungeon = new DungeonSave { date = Game.Today }; Game.Commit(); }
+
         /// <summary>Records a won floor. Returns true if the run continues (a blessing choice is waiting).</summary>
         public static bool Win(List<BattleUnit> heroes)
         {
