@@ -476,19 +476,21 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>Picks every ready plot. Replant (account level 30) sows the same seed again where you have one.</summary>
-        public static Haul HarvestAll()
+        /// <summary>Picks every ready plot, or just one. Replant (account level 30) sows the same seed again where you have one.</summary>
+        public static Haul HarvestAll(int only = -1)
         {
             var haul = new Haul();
             var crew = Crew();
             var ready = new List<int>();
             for (int i = 0; i < PlotSlots; i++) if (Unlocked(i) && Ready(i)) ready.Add(i);
+            int waiting = ready.Count;
+            if (only >= 0) ready.RemoveAll(i => i != only);   // one plot by hand
             if (ready.Count == 0) return haul;
             var yields = new Dictionary<int, int>();
             foreach (int i in ready) yields[i] = Yield(i, Crop(Plot(i).crop));
             // Kemmet: the smallest harvest this round gets +1 (still within its cap)
             bool kemmet = AnyTender("kemmet", crew);
-            if (kemmet && ready.Count > 0)
+            if (kemmet && ready.Count == waiting)   // his +1 is for a whole round, not for each plot picked on its own
             {
                 int low = ready[0];
                 foreach (int i in ready) if (yields[i] < yields[low]) low = i;

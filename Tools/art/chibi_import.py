@@ -25,7 +25,7 @@ OVR_ROOT = os.path.join(ROOT, "Tools", "art", "chibi_overrides")
 # Heroes have 10 poses (owner, 23 Dec: cut from 16 for APK size and a shorter art pipeline). The six cut poses
 # (skill_windup, idle_low, stunned, dodge, cheer, recover) fall back in the game; DROPPED skips them if a folder has them.
 POSES = ["idle", "windup", "strike", "hurt", "skill", "ultimate", "downed", "victory", "guard", "entrance",
-         "attack"]   # attack: the enemy template's one strike pose (enemies: idle, attack, hurt, downed)
+         "attack", "farm_dig", "farm_carry"]   # farm_*: the chinampas (29 Dec); attack: the enemy template's one strike pose (enemies: idle, attack, hurt, downed)
 DROPPED = ["skill_windup", "idle_low", "stunned", "dodge", "cheer", "recover"]
 LEGACY = {"attack1_windup": "windup", "attack2_strike": "strike"}
 CANVAS = 1024

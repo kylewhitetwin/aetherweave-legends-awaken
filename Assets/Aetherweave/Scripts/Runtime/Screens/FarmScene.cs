@@ -7,13 +7,12 @@ using Random = UnityEngine.Random;
 namespace Aetherweave
 {
     /// <summary>
-    /// The Chinampa Fields' world (owner, 23 Dec: real materials, living chinampas, better crops, life and light).
-    /// Your ten plots are floating gardens: woven-reed sides held by stakes, furrowed soil, crops as painted plants
-    /// (FarmArt). Around them: canals with lily pads, reeds and an egret, willows (ahuejotes) on the back and side
-    /// edges, the farmer's thatched hut and shade roof on the right, the marigold shrine on the left, the dock with a
-    /// canoe at the front, and the neighbours' fields fading back into the haze. The light follows the clock (dawn,
-    /// day, dusk, night) with butterflies by day, fireflies and the glowing Metzxochitl at night, mist at dawn, fish
-    /// rings in the canals and a sparkle over every ready plot. Fewer extras on Low graphics or battery saver.
+    /// The Chinampa Fields' world (owner, 23 Dec: real materials, living chinampas, better crops, life and light; the look
+    /// of 29 Dec is in FarmWorld.cs). Ten plots on the lake with crops as painted plants (FarmArt), lily pads, reeds and
+    /// egrets between them, and the painted lake and city behind. The light follows the clock (dawn, day, dusk, night) with
+    /// butterflies by day, fireflies and the glowing Metzxochitl at night, mist at dawn, fish rings in the canals and a
+    /// sparkle over every ready plot. Fewer extras on Low graphics or battery saver.
+    /// New World things only (Kyle, 29 Dec): pine torches, gourds, clay, reed and cane; no paper lanterns, metal or clover.
     /// </summary>
     public partial class FarmScreen
     {
@@ -62,8 +61,11 @@ namespace Aetherweave
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = fogC;
             cam.fieldOfView = 42f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 400f;
-            cam.transform.position = new Vector3(0f, 11.5f, -11.2f);
-            cam.transform.LookAt(new Vector3(0f, 0f, 2.6f));
+            // lower and nearer than before, so the lake and the city show behind the plots (Kyle, 29 Dec); a narrow window sees wider
+            float wide = Screen.height > 0 ? Screen.width / (float)Screen.height : 16f / 9f;
+            if (wide < 1.77f) cam.fieldOfView = 2f * Mathf.Atan2(Mathf.Tan(21f * Mathf.Deg2Rad) * 1.778f, Mathf.Max(1f, wide)) * Mathf.Rad2Deg;
+            cam.transform.position = OverPos;
+            cam.transform.rotation = Quaternion.Euler(OverTilt, 0f, 0f);
 
             var sunGo = new GameObject("Sun"); sunGo.transform.SetParent(world.transform, false);
             var sun = sunGo.AddComponent<Light>();
@@ -97,11 +99,12 @@ namespace Aetherweave
         void BuildScene()
         {
             var root = world.transform;
-            mSoil = FarmArt.Surface("farm_soil", FarmArt.Soil(), new Color(0.42f, 0.31f, 0.21f), 2.5f, 0.06f, 1.4f, new Color(0.85f, 0.8f, 0.76f));
+            mSoil = FarmArt.Surface("farm_soil", FarmArt.Soil(), new Color(0.42f, 0.31f, 0.21f), 1.5f, 0.06f, 1.4f, new Color(0.85f, 0.8f, 0.76f));
             mSunSoil = FarmArt.Surface("farm_soil", FarmArt.Soil(), new Color(0.72f, 0.52f, 0.24f), 2.5f, 0.3f, 1.2f, new Color(1.2f, 0.95f, 0.6f));
             RenderKit.Emit(mSunSoil, new Color(0.18f, 0.1f, 0f));
             mWattle = FarmArt.Surface("farm_wattle", FarmArt.Wattle(), Color.white, 1f, 0.08f, 1.6f);
             mGrass = FarmArt.Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.5f, 0.78f, 0.4f), 4f, 0.08f, 0.9f);
+            mBank = FarmArt.Surface("farm_grass", ProtoTextures.Grass(), new Color(0.5f, 0.7f, 0.35f), 1.6f, 0.06f, 1f);
             mWood = FarmArt.Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 1f, 0.2f, 1.2f);
             mBark = FarmArt.Surface(null, ProtoTextures.Bark(), new Color(0.5f, 0.42f, 0.34f), 0.6f, 0.06f, 1.5f);
             mWillow = FarmArt.Surface(null, ProtoTextures.Leaves(), new Color(0.48f, 0.7f, 0.36f), 0.8f, 0.2f, 1.2f);
@@ -115,9 +118,9 @@ namespace Aetherweave
             urpWater = mWater != null;
             if (urpWater) mWater.SetFloat("_PatternStrength", lakeTex != null ? 0.28f : 0.12f);
             else { mWater = RenderKit.Lit(lakeTex ?? CityTex.Water(), new Color(0.5f, 0.72f, 0.72f), 0.8f); mWater.mainTextureScale = new Vector2(0.15f, 0.15f); }
-            var water = Piece("Water", Meshes.FlatQuad(160f, 160f), mWater, root, new Vector3(0f, -0.12f, 16f));
+            var water = Piece("Water", Meshes.FlatQuad(160f, 40f), mWater, root, new Vector3(0f, WaterY, BackZ - 20f));
             water.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            Piece("LakeBed", Meshes.FlatQuad(160f, 160f), RenderKit.Lit(ProtoTextures.Dirt(), new Color(0.2f, 0.18f, 0.12f)), root, new Vector3(0f, -1.3f, 16f));
+            Piece("LakeBed", Meshes.FlatQuad(160f, 40f), RenderKit.Lit(ProtoTextures.Dirt(), new Color(0.2f, 0.18f, 0.12f)), root, new Vector3(0f, -1.3f, BackZ - 20f));
 
             // your plots
             for (int i = 0; i < Farm.PlotSlots; i++)
@@ -128,26 +131,19 @@ namespace Aetherweave
                 go.transform.localPosition = PlotPos(i);
                 v.root = go.transform;
                 bool open = Farm.Unlocked(i), sunPlot = i == Farm.SunPlot;
-                Raft(go.transform, 2.7f, 3.2f, open ? (sunPlot ? mSunSoil : mSoil) : mGrass, true, i * 7 + 1);
+                Chinampa(go.transform, 2.75f, 3.3f, sunPlot ? mSunSoil : mSoil, i * 7 + 1, open);
                 if (sunPlot && open)
                 {
                     var glow = RenderKit.Lit(null, new Color(1f, 0.8f, 0.3f), 0.6f);
                     RenderKit.Emit(glow, new Color(0.6f, 0.4f, 0.05f));
                     Piece("SunStone", Meshes.Cylinder(0.22f, 0.45f, 10, 1f), glow, go.transform, new Vector3(-1.18f, 0.24f, 1.4f));
                 }
-                if (!open) Tufts(go.transform, i);
                 var crops = new GameObject("Crops"); crops.transform.SetParent(go.transform, false); v.crops = crops.transform;
                 views[i] = v;
             }
 
-            // willows (ahuejotes) along the back and the sides, as on real chinampas (none in front: they'd hide the plots)
-            foreach (float x in new[] { -4.95f, -1.65f, 1.65f, 4.95f }) Willow(root, new Vector3(x, 0f, 7.35f), 100 + (int)(x * 10));   // in the canal gaps behind
-            Willow(root, new Vector3(-9.3f, 0f, 6.2f), 201); Willow(root, new Vector3(9.3f, 0f, 6.2f), 211);
-
-            Hut(root, new Vector3(12.6f, 0f, 2.4f));
-            Shrine(root, new Vector3(-12.4f, 0f, 2.4f));
-            Dock(root, new Vector3(-9.2f, 0f, -3.1f));
-            Neighbours(root);
+            Backdrop(root);
+            Torches(root);
             CanalLife(root);
             BuildLife(root);
             RefreshAll();
@@ -166,29 +162,21 @@ namespace Aetherweave
                     Piece("Stake", stake, mBark, parent, new Vector3(x, -0.12f, z));
         }
 
-        void Tufts(Transform parent, int seed)
-        {
-            var reed = PlantMat(FarmArt.ReedCard());
-            var rng = new System.Random(seed);
-            for (int k = 0; k < 3; k++)
-            {
-                var t = Card(parent, reed, 0.55f, 0.72f, new Vector3((float)rng.NextDouble() * 1.8f - 0.9f, 0.22f, (float)rng.NextDouble() * 2.2f - 1.1f));
-                t.localScale = new Vector3(rng.Next(2) == 0 ? 1f : -1f, 1f, 1f);
-            }
-        }
-
         /// <summary>A standing picture leaning back a little towards the camera (plants, reeds, birds).</summary>
+        Mesh unitCard;
         Transform Card(Transform parent, Material m, float w, float h, Vector3 at)
         {
             var g = new GameObject("Card");
             g.transform.SetParent(parent, false);
             g.transform.localPosition = at;
             var q = new GameObject("Pic"); q.transform.SetParent(g.transform, false);
-            q.AddComponent<MeshFilter>().sharedMesh = Meshes.Quad(w, h, 0f);
+            q.transform.localScale = new Vector3(w, h, 1f);
+            q.AddComponent<MeshFilter>().sharedMesh = unitCard ?? (unitCard = Meshes.Quad(1f, 1f, 0f));   // one mesh for every plant
             var r = q.AddComponent<MeshRenderer>(); r.sharedMaterial = m;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var d = cam.transform.position - g.transform.position; d.y = 0f;
-            if (d.sqrMagnitude > 0.01f) g.transform.rotation = Quaternion.LookRotation(-d) * Quaternion.Euler(22f, 0f, 0f);
+            if (d.sqrMagnitude > 0.01f) g.transform.rotation = Quaternion.LookRotation(-d) * Quaternion.Euler(9f, 0f, 0f);
+            facing.Add(g.transform);
             return g.transform;
         }
 
@@ -205,88 +193,6 @@ namespace Aetherweave
                 c.transform.localScale = new Vector3(1f, 2.1f, 1f);
             }
             willows.Add(g.transform);
-        }
-
-        void Hut(Transform root, Vector3 at)
-        {
-            var g = new GameObject("Homestead"); g.transform.SetParent(root, false); g.transform.localPosition = at;
-            Raft(g.transform, 5.4f, 6f, mGrass, true, 3);
-            // the hut: plaster walls, a dark door, a high thatched roof
-            Piece("Walls", Meshes.Box(2.8f, 1.9f, 2.3f, 1f), mPlaster, g.transform, new Vector3(0.6f, 0.22f, 1.2f));
-            var door = Piece("Door", Meshes.Quad(0.7f, 1.3f, 0f), RenderKit.Lit(null, new Color(0.16f, 0.11f, 0.08f)), g.transform, new Vector3(0.3f, 0.22f, 0.04f - 0.01f));
-            door.transform.localRotation = Quaternion.identity;
-            var roof = Piece("Roof", Meshes.Cone(2.05f, 0.05f, 1.7f, 4, 3, true), mThatch, g.transform, new Vector3(0.6f, 2.12f, 1.2f));
-            roof.transform.localRotation = Quaternion.Euler(0f, 45f, 0f); roof.transform.localScale = new Vector3(1.15f, 1f, 1f);
-            // the shade roof (ramada) with the day's baskets
-            foreach (var p in new[] { new Vector2(-1.9f, -2.2f), new Vector2(-0.1f, -2.2f), new Vector2(-1.9f, -0.8f), new Vector2(-0.1f, -0.8f) })
-                Piece("Pole", Meshes.Cylinder(0.06f, 1.7f, 6, 1f), mBark, g.transform, new Vector3(p.x, 0.22f, p.y));
-            Piece("Shade", Meshes.Box(2.3f, 0.12f, 1.9f, 1f), mThatch, g.transform, new Vector3(-1f, 1.95f, -1.5f));
-            var basket = Meshes.Cylinder(0.26f, 0.32f, 10, 1f);
-            var crops = new[] { "maize", "squash", "chili", "beans" };
-            for (int k = 0; k < 4; k++)
-            {
-                var b = new Vector3(-1.55f + (k % 2) * 0.7f, 0.22f, -1.85f + (k / 2) * 0.65f);
-                Piece("Basket", basket, mWattle, g.transform, b);
-                var c = Farm.Crop(crops[k]);
-                var heap = Piece("Heap", Meshes.Rock(0.22f, 40 + k, 0.35f), RenderKit.Lit(null, c != null ? c.color : Color.yellow, 0.3f), g.transform, b + new Vector3(0f, 0.32f, 0f));
-                heap.transform.localScale = new Vector3(1f, 0.6f, 1f);
-            }
-            Piece("Jar", Meshes.Rock(0.3f, 77, 0.05f), RenderKit.Lit(CityTex.Plaster(), new Color(0.72f, 0.42f, 0.28f), 0.2f), g.transform, new Vector3(1.9f, 0.22f, -0.3f)).transform.localScale = new Vector3(1f, 1.5f, 1f);
-            // a lantern by the door that lights at dusk
-            if (tod == Tod.Dusk || tod == Tod.Night)
-            {
-                var lampM = RenderKit.Lit(null, new Color(1f, 0.75f, 0.35f), 0.4f);
-                RenderKit.Emit(lampM, new Color(1.6f, 0.9f, 0.3f));
-                Piece("Lantern", Meshes.Box(0.16f, 0.22f, 0.16f, 1f), lampM, g.transform, new Vector3(-0.35f, 1.3f, -0.05f));
-                Glow(g.transform, new Vector3(-0.35f, 1.4f, -0.2f), 1.4f, new Color(1f, 0.72f, 0.3f, 0.55f));
-            }
-        }
-
-        void Shrine(Transform root, Vector3 at)
-        {
-            var g = new GameObject("Shrine"); g.transform.SetParent(root, false); g.transform.localPosition = at;
-            Raft(g.transform, 5f, 5.4f, mGrass, true, 5);
-            Piece("Step", Meshes.Box(1.5f, 0.4f, 1.3f, 1f), mStone, g.transform, new Vector3(0.6f, 0.22f, 0.4f));
-            Piece("Altar", Meshes.Box(1.0f, 0.55f, 0.85f, 1f), mStone, g.transform, new Vector3(0.6f, 0.62f, 0.45f));
-            // a marigold garland round the altar top and an offering bowl
-            var mari = RenderKit.Lit(null, new Color(1f, 0.55f, 0.08f), 0.2f);
-            var flower = Meshes.Rock(0.07f, 9, 0.3f);
-            for (int k = 0; k < 16; k++)
-            {
-                float a = k / 16f * Mathf.PI * 2f;
-                Piece("Marigold", flower, mari, g.transform, new Vector3(0.6f + Mathf.Cos(a) * 0.52f, 1.17f, 0.45f + Mathf.Sin(a) * 0.44f));
-            }
-            Piece("Bowl", Meshes.Cylinder(0.16f, 0.1f, 10, 1f), RenderKit.Lit(null, new Color(0.62f, 0.36f, 0.24f), 0.2f), g.transform, new Vector3(0.6f, 1.18f, 0.45f));
-            // copal smoke by day, a little flame after dark
-            shrineFire = new Vector3(at.x + 0.6f, 1.34f, at.z + 0.45f);
-            if (tod == Tod.Dusk || tod == Tod.Night) Glow(g.transform, new Vector3(0.6f, 1.45f, 0.45f), 1.1f, new Color(1f, 0.62f, 0.25f, 0.6f));
-            // marigolds planted round it
-            var m = PlantMat(FarmArt.Plant("marigold", 2));
-            for (int k = 0; k < 4; k++) Card(g.transform, m, 0.55f, 0.6f, new Vector3(-1.4f + k * 1.1f, 0.22f, -1.7f));
-        }
-        Vector3 shrineFire;
-
-        Transform canoe;
-        void Dock(Transform root, Vector3 at)
-        {
-            var g = new GameObject("Dock"); g.transform.SetParent(root, false); g.transform.localPosition = at;
-            Piece("Planks", Meshes.Box(2.6f, 0.1f, 1.1f, 1f), mWood, g.transform, new Vector3(0f, 0.18f, 0f));
-            foreach (var p in new[] { new Vector2(-1.2f, -0.5f), new Vector2(1.2f, -0.5f), new Vector2(-1.2f, 0.5f), new Vector2(1.2f, 0.5f) })
-                Piece("Post", Meshes.Cylinder(0.07f, 1.1f, 6, 1f), mBark, g.transform, new Vector3(p.x, -0.8f, p.y));
-            // the canoe tied alongside: a hull (an upturned dome, long and narrow) with a basket of maize
-            var c = new GameObject("Canoe"); c.transform.SetParent(g.transform, false); c.transform.localPosition = new Vector3(0.2f, -0.12f, -1.0f);
-            Piece("Hull", Meshes.Box(2.4f, 0.3f, 0.62f, 1f), mWood, c.transform, new Vector3(0f, -0.12f, 0f));
-            Piece("Inside", Meshes.Box(2.2f, 0.02f, 0.44f, 1f), RenderKit.Lit(null, new Color(0.3f, 0.2f, 0.13f)), c.transform, new Vector3(0f, 0.17f, 0f));
-            foreach (float e in new[] { -1f, 1f })
-            {
-                var bow = Piece("Bow", Meshes.Cone(0.31f, 0.02f, 0.5f, 4, 2, true), mWood, c.transform, new Vector3(e * 1.2f, 0.03f, 0f));
-                bow.transform.localRotation = Quaternion.Euler(0f, 0f, -e * 90f) * Quaternion.Euler(0f, 45f, 0f);
-                bow.transform.localScale = new Vector3(1f, 1f, 0.75f);
-            }
-            Piece("Basket", Meshes.Cylinder(0.2f, 0.22f, 8, 1f), mWattle, c.transform, new Vector3(0.6f, 0f, 0f));
-            Piece("Maize", Meshes.Rock(0.17f, 4, 0.3f), RenderKit.Lit(null, new Color(0.98f, 0.82f, 0.3f), 0.3f), c.transform, new Vector3(0.6f, 0.22f, 0f));
-            Piece("Pole", Meshes.Cylinder(0.03f, 2.6f, 5, 1f), mBark, c.transform, new Vector3(-0.8f, 0.05f, 0.05f)).transform.localRotation = Quaternion.Euler(0f, 0f, 80f);
-            canoe = c.transform;
         }
 
         /// <summary>The neighbours' fields behind yours, fading into the haze, and the far shore's tree line.</summary>
@@ -319,11 +225,11 @@ namespace Aetherweave
         {
             // reeds along the front canal and round the homestead and shrine
             var reed = PlantMat(FarmArt.ReedCard());
-            var reedAt = new[] { new Vector3(-7.9f, -0.12f, -2.6f), new Vector3(7.9f, -0.12f, -2.4f), new Vector3(-15.4f, -0.12f, -0.4f), new Vector3(15.6f, -0.12f, 5.2f),
-                                 new Vector3(-15.6f, -0.12f, 4.6f), new Vector3(9.6f, -0.12f, -0.9f), new Vector3(-4.9f, -0.12f, 7.8f), new Vector3(4.9f, -0.12f, 7.9f) };
+            var reedAt = new[] { new Vector3(-9.1f, -0.12f, -1.2f), new Vector3(9.1f, -0.12f, -1.0f), new Vector3(-9.6f, -0.12f, 8.2f), new Vector3(9.8f, -0.12f, 8.1f),
+                                 new Vector3(-12.4f, -0.12f, 8.4f), new Vector3(12.8f, -0.12f, 8.3f), new Vector3(-10.3f, -0.12f, 8.0f), new Vector3(10.6f, -0.12f, 7.9f) };
             for (int k = 0; k < reedAt.Length; k++) Card(root, reed, 1.0f, 1.3f, reedAt[k]).localScale = new Vector3(k % 2 == 0 ? 1f : -1f, 1f, 1f);
             // lily pads in the canals between the plots
-            var lily = RenderKit.Unlit(FarmArt.Lily(), shade, 2502);
+            var lily = RenderKit.Unlit(FarmArt.Lily(), shade, 2504);
             var rng = new System.Random(11);
             var pads = new[] { new Vector3(-1.65f, 0f, 1.2f), new Vector3(1.65f, 0f, 3.6f), new Vector3(-4.95f, 0f, 4.8f), new Vector3(4.95f, 0f, 0.4f), new Vector3(0f, 0f, 2.2f),
                                new Vector3(-3.3f, 0f, 2.3f), new Vector3(6.6f, 0f, 2.1f), new Vector3(-8.4f, 0f, 2.6f), new Vector3(3.1f, 0f, -2.6f), new Vector3(-2.2f, 0f, -2.8f) };
@@ -353,13 +259,16 @@ namespace Aetherweave
             if (c == null || v.stage < 0) return;
             var m = PlantMat(FarmArt.Plant(c.id, FarmArt.ArtStage(v.stage)));
             if (m == null) return;
-            float h = FarmArt.CardHeight(c.id) * 1.0f * new[] { 0.85f, 0.85f, 1f, 0.95f, 1f }[Mathf.Clamp(v.stage, 0, 4)];   // bigger than life so they read from the high camera
+            float h = FarmArt.CardHeight(c.id) * new[] { 0.6f, 0.72f, 0.85f, 0.9f, 0.95f }[Mathf.Clamp(v.stage, 0, 4)];
             var rng = new System.Random(v.i * 31 + v.stage);
-            for (int r = 0; r < 3; r++)
-                for (int k = 0; k < 2; k++)
+            // two double rows with the tender's path between them, thick as a real field (Kyle, 29 Dec: they looked thin)
+            var across = quality == 0 ? new[] { -0.78f, 0.78f } : new[] { -1.0f, -0.55f, 0.55f, 1.0f };
+            int deep = quality == 0 ? 4 : 5;
+            for (int r = 0; r < deep; r++)
+                for (int k = 0; k < across.Length; k++)
                 {
-                    var at = new Vector3(-0.6f + k * 1.2f + ((float)rng.NextDouble() - 0.5f) * 0.12f, 0.22f, -1f + r * 1f + ((float)rng.NextDouble() - 0.5f) * 0.12f);
-                    float s = 0.9f + (float)rng.NextDouble() * 0.2f;
+                    var at = new Vector3(across[k] + ((float)rng.NextDouble() - 0.5f) * 0.12f, 0.235f, Mathf.Lerp(-0.72f, 1.2f, r / (deep - 1f)) + ((float)rng.NextDouble() - 0.5f) * 0.14f);
+                    float s = 0.88f + (float)rng.NextDouble() * 0.24f;
                     var card = Card(v.crops, m, h * FarmArt.CardAspect * s, h * s, at);
                     card.localScale = new Vector3(rng.Next(2) == 0 ? 1f : -1f, 1f, 1f);
                     v.cards.Add(card);
@@ -440,11 +349,6 @@ namespace Aetherweave
             }
             for (int i = 0; i < willows.Count; i++)
                 if (willows[i] != null) willows[i].localRotation = Quaternion.Euler(Mathf.Sin(t * 0.7f + i) * 0.8f, 0f, Mathf.Sin(t * 0.55f + i * 1.3f) * 1.1f);
-            if (canoe != null)
-            {
-                canoe.localPosition = new Vector3(0.2f, -0.12f + Mathf.Sin(t * 1.1f) * 0.03f, -1.0f);
-                canoe.localRotation = Quaternion.Euler(Mathf.Sin(t * 0.9f) * 2f, Mathf.Sin(t * 0.3f) * 3f, Mathf.Sin(t * 1.2f) * 1.5f);
-            }
             for (int i = 0; i < egrets.Count; i++)
             {
                 var pic = egrets[i].GetChild(0);

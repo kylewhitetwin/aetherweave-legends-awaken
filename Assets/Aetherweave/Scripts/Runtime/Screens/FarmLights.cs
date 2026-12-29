@@ -7,8 +7,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// The Chinampa Fields' lighting (owner, 24 Dec: "can I get a lighting engine here going").
-    /// - Lamps: the shrine's flame (always lit, small by day), and after dusk a lantern on the hut's porch, one on the
-    ///   dock and paper lanterns floating in the canals between the plots. Each is a real point light while the
+    /// - Lamps, after dusk: two pitch-pine torches behind the plots and gourd bowls with a flame floating in the canals. Each is a real point light while the
     ///   quality budget allows (Low 2, Medium 4, High 7) and always a glowing lantern you can see.
     /// - Flicker: the flames breathe and flutter; the floating lanterns drift and bob.
     /// - Fireflies give off light: a few carry a tiny real light (Medium 3, High 6) and all of them light the plants they pass.
@@ -47,17 +46,15 @@ namespace Aetherweave
             int budget = quality <= 0 ? 2 : quality == 1 ? 4 : 7;
             var warm = new Color(1f, 0.66f, 0.32f);
             // the shrine's flame first, so it always gets a real light
-            AddLamp(root, shrineFire + new Vector3(0f, 0.12f, 0f), warm, dark ? 7.5f : 4.5f, dark ? 2.4f : 0.9f, 1f, false, ref budget, false);
+            if (dark) AddLamp(root, shrineFire + new Vector3(0f, 0.12f, 0f), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
             if (dark)
             {
-                // the hut's porch lantern and the dock's, on posts
-                AddLamp(root, new Vector3(11.1f, 1.9f, 0.9f), warm, 7f, 2.1f, 0.35f, false, ref budget, true);
-                AddLamp(root, new Vector3(-7.9f, 1.25f, -2.7f), warm, 6f, 1.8f, 0.35f, false, ref budget, true);
-                // paper lanterns floating in the canal between your two rows, and at the front
+                // the other torch, and gourd bowls with a pitch-pine flame set floating in the canals
+                AddLamp(root, new Vector3(1.5f * SpanX, 1.72f, 6.9f), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
                 var spots = new List<Vector3> {
-                    new Vector3(-1.5f * SpanX, 0.12f, RowZ * 0.5f), new Vector3(0.5f * SpanX, 0.12f, RowZ * 0.5f),
-                    new Vector3(-0.5f * SpanX, 0.12f, RowZ * 0.5f + 0.3f), new Vector3(1.5f * SpanX, 0.12f, RowZ * 0.5f - 0.2f),
-                    new Vector3(-0.9f * SpanX, 0.12f, -2.3f), new Vector3(1.1f * SpanX, 0.12f, -2.4f) };
+                    new Vector3(-1.5f * SpanX, 0.02f, RowZ * 0.5f), new Vector3(0.5f * SpanX, 0.02f, RowZ * 0.5f),
+                    new Vector3(-0.5f * SpanX, 0.02f, RowZ * 0.5f + 0.2f), new Vector3(1.5f * SpanX, 0.02f, RowZ * 0.5f - 0.2f),
+                    new Vector3(-0.9f * SpanX, 0.02f, -2.4f), new Vector3(1.1f * SpanX, 0.02f, -2.5f) };
                 int n = quality <= 0 ? 2 : quality == 1 ? 4 : 6;
                 for (int k = 0; k < n; k++)
                     AddLamp(root, spots[k], new Color(1f, 0.58f + 0.08f * (k % 2), 0.3f), 4.6f, 1.5f, 0.5f, true, ref budget, false);
@@ -97,16 +94,16 @@ namespace Aetherweave
             var lp = new Lamp { t = go.transform, col = col, range = range, power = power, flicker = flicker, seed = Random.value * 50f, home = at, floats = floats };
             if (post)
             {
-                // a carved post with the lantern hung from its arm
+                // a post
                 var p = Piece("Post", Meshes.Cylinder(0.06f, at.y + 0.3f, 6, 1f), mBark, root, new Vector3(at.x, 0f, at.z));
                 p.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
-            // the lantern itself: a small shade that glows, and a soft halo round it
-            var body = RenderKit.Lit(null, new Color(0.95f, 0.6f, 0.3f), 0.2f);
-            RenderKit.Emit(body, col * (floats ? 1.6f : 2.2f));
-            var shadeGo = Piece("Shade", floats ? Meshes.Box(0.24f, 0.26f, 0.24f, 1f) : Meshes.Cylinder(0.13f, 0.3f, 8, 1f), body, go.transform, floats ? new Vector3(0f, 0.13f, 0f) : new Vector3(0f, -0.15f, 0f));
+            // the flame, and the gourd bowl it floats in
+            var body = RenderKit.Lit(null, new Color(1f, 0.7f, 0.3f), 0.2f);
+            RenderKit.Emit(body, col * 2.2f);
+            var shadeGo = Piece("Flame", Meshes.Cone(0.06f, 0.01f, floats ? 0.2f : 0.34f, 7, 3), body, go.transform, new Vector3(0f, floats ? 0.06f : -0.16f, 0f));
             shadeGo.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (floats) Piece("Raft", Meshes.Box(0.34f, 0.04f, 0.34f, 1f), mWood, go.transform, Vector3.zero);
+            if (floats) Piece("Gourd", Meshes.Cylinder(0.15f, 0.09f, 12, 1f), RenderKit.Lit(null, new Color(0.62f, 0.38f, 0.16f), 0.25f), go.transform, new Vector3(0f, -0.04f, 0f));
             lp.glowCol = new Color(col.r, col.g, col.b, floats ? 0.5f : 0.6f);
             lp.glow = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, lp.glowCol, 3000);
             var halo = Piece("Halo", Meshes.Quad(floats ? 1.3f : 1.6f, floats ? 1.3f : 1.6f, 0.5f), lp.glow, go.transform, new Vector3(0f, floats ? 0.15f : -0.1f, 0f));
