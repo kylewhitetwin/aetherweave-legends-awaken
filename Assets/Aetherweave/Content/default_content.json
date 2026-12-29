@@ -39341,7 +39341,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Or nearly the whole night. Long before dawn, the Weaver wakes up. Somebody is standing at the garden gate. He's been there for some time, watching them sleep. It's Kanek, turning his tally book over and over in his hands. He isn't smiling.",
+     "text": "Or nearly the whole night. Before dawn, the Weaver wakes up. Somebody is standing at the garden gate. He's been there for some time, watching them sleep. It's Kanek, turning his tally book over and over in his hands. He isn't smiling.",
      "choices": []
     }
    ]
@@ -39833,6 +39833,12 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mazātl has stuffed bandages into every bag. He can't come with them. The clinic is full of fever from the coast.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
      "text": "The runner said \"boar\". I had one boot on before he'd finished.",
@@ -40018,7 +40024,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It comes back to him off the walls. Four days ago, he was saying hello to a whole market.",
+     "text": "It comes back to him off the walls. Three days ago, he was saying hello to a whole market.",
      "choices": []
     },
     {
@@ -40272,7 +40278,7 @@
      "choices": [
       {
        "text": "Come and play for the living.",
-       "reply": "...They're a much harder audience."
+       "reply": "The living. Hm. They do talk through the slow bits."
       },
       {
        "text": "You can finish it after.",
@@ -40508,7 +40514,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then something scratches at the door-mat. It lifts a crack, and a fox slides in sideways. He has no coin, no cloak, and only one boot.",
+     "text": "Then something scratches at the mat over the doorway. One corner lifts, and a fox slides in sideways. He has no coin, no cloak, and only one boot.",
      "choices": []
     },
     {
@@ -41527,7 +41533,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...He says that he took in a starving boy, and raised him. He says that he taught him to read, and to bow, and to hold a sword. He's asking if that was nothing.",
+     "text": "...He says that he took in a starving boy, and raised him. He says that he taught him to read, and to bow, and gave him his first real sword. He's asking if that was nothing.",
      "choices": [],
      "name": "Neli",
      "emotion": "sad"
@@ -41643,7 +41649,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn bends down, and picks up Mateo's sword. He doesn't say anything. He's going to carry it all the way home.",
+     "text": "Reyn bends down, and picks up Mateo's sword. He doesn't say anything. He's going to look after it.",
      "choices": []
     },
     {
@@ -42120,7 +42126,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last ridge before home. They've stayed ahead of the army the whole way. From here they should be able to see the lake.",
+     "text": "Two days later. The last ridge before home. They've stayed ahead of the army the whole way. From here they should be able to see the lake.",
      "choices": []
     },
     {
@@ -42141,7 +42147,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Those are behind us. This is another one.",
+     "text": "Those are behind us. This is another one. They've come up the coast road.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -42150,7 +42156,7 @@
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "He sent them before the feast. He never waits for an answer.",
+     "text": "Straight from the ships. He sent them before the feast. He never waits for an answer.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -42387,17 +42393,26 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hildergrant has a bundle of cloth under his arm. He shakes it out. It's his own cloak.",
+     "text": "Hildergrant is wearing a very good cloak. He wasn't wearing one this morning.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "The officer was wearing it. The NERVE.",
+     "speaker": "hector",
+     "text": "Where did you get that?",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "surprised",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The officer and I had a small game, while we walked. ...I WON. It felt wonderful.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -42406,7 +42421,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -42538,7 +42553,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He nearly laughs. Then he looks at the lights again. He looks at all of it: the gate, and the garden, and the ball court, and the smoke from ten thousand kitchens. Then he gets up, and holds out a hand to the Weaver.",
+     "text": "He nearly laughs. Then he looks at the lights again. He looks at all of it: the gate, and the garden, and the ball court, and ten thousand small lights. Then he gets up, and holds out a hand to the Weaver.",
      "choices": []
     },
     {
