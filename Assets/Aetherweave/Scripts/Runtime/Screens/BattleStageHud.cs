@@ -286,14 +286,23 @@ namespace Aetherweave
         }
 
         /// <summary>A bar fill inside a bar back: anchored left, its width set by anchorMax.x.</summary>
-        static Image BarFill(RectTransform back, Color c, string name)
+        static Image BarFill(RectTransform back, Color c, string name, bool flat = false)
         {
-            var f = UI.Image(back, c, UI.Pill, name);
+            var f = UI.Image(back, c, flat ? UI.White : UI.Pill, name);
             var rt = f.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 1);
             rt.offsetMin = new Vector2(2, 2); rt.offsetMax = new Vector2(-2, -2);
-            f.type = Image.Type.Sliced;
+            if (flat) { f.raycastTarget = false; var g = f.gameObject.AddComponent<UIGradient>(); g.top = Color.white; g.bottom = new Color(0.72f, 0.72f, 0.72f, 1f); }
+            else f.type = Image.Type.Sliced;
             return f;
+        }
+
+        /// <summary>A plain dark bar with a thin bronze edge: the party's small bars (the carved bar's stepped ends ate a third of them).</summary>
+        static Image FlatBack(RectTransform parent, string name)
+        {
+            var b = UI.Image(parent, HpBack, UI.White, name); b.raycastTarget = false;
+            var o = b.gameObject.AddComponent<Outline>(); o.effectColor = new Color32(150, 108, 48, 255); o.effectDistance = new Vector2(1, -1);
+            return b;
         }
 
         static void SetBar(Image fill, float ratio)
@@ -549,19 +558,19 @@ namespace Aetherweave
             UI.Place(c.dots, Vector2.zero, Vector2.zero, new Vector2(5, Tuck + 2), new Vector2(w - 10, 18));   // on his chest, clear of his face
 
             // on the ledge: health (a trail of what the last hit took, draining, under the colour), its number, and energy
-            var hpBack = UI.Image(partyFrame, HpBack, UI.Pill, "HpBack"); hpBack.raycastTarget = false;
+            var hpBack = FlatBack(partyFrame, "HpBack");
             UI.Place(hpBack.rectTransform, Vector2.zero, Vector2.zero, new Vector2(x, 24), new Vector2(w, 20));
-            c.trailFill = BarFill(hpBack.rectTransform, new Color32(255, 236, 200, 255), "Trail");
-            c.hpFill = BarFill(hpBack.rectTransform, HpGreen, "Hp");
-            c.shieldFill = BarFill(hpBack.rectTransform, ShieldBlue, "Shield");
+            c.trailFill = BarFill(hpBack.rectTransform, new Color32(255, 236, 200, 255), "Trail", true);
+            c.hpFill = BarFill(hpBack.rectTransform, HpGreen, "Hp", true);
+            c.shieldFill = BarFill(hpBack.rectTransform, ShieldBlue, "Shield", true);
             c.hpText = UI.Text(hpBack.transform, "", 28, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
             c.hpText.raycastTarget = false;
             UI.Place(c.hpText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w * 2f, 40));
             c.hpText.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);
             var ho = c.hpText.gameObject.AddComponent<Outline>(); ho.effectColor = new Color(0, 0, 0, 0.9f); ho.effectDistance = new Vector2(2, -2);
-            var enBack = UI.Image(partyFrame, HpBack, UI.Pill, "EnergyBack"); enBack.raycastTarget = false;
+            var enBack = FlatBack(partyFrame, "EnergyBack");
             UI.Place(enBack.rectTransform, Vector2.zero, Vector2.zero, new Vector2(x + 4, 12), new Vector2(w - 8, 10));
-            c.energyFill = BarFill(enBack.rectTransform, EnergyBlue, "Energy");
+            c.energyFill = BarFill(enBack.rectTransform, EnergyBlue, "Energy", true);
 
             var cc = c;
             UI.Click(c.tablet, () => CardTapped(cc));

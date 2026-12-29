@@ -146,6 +146,7 @@ namespace Aetherweave
             UI.Place(strip.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(960, 8));
 
             // avatar in its frame
+            UI.TrimToFront(card);   // the gold rim over the picture
             int fi = Mathf.Clamp(s.frame, 0, Account.FrameColors.Length - 1);
             AvatarFrame(card.transform, new Vector2(40, -40), 200, fi, Account.AvatarHero());
 

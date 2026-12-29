@@ -1437,7 +1437,7 @@ namespace Aetherweave
             UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(Real || practice ? 17 : 175, -7), new Vector2(Real || practice ? 295 : 230, 78));
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
+            UI.Fill(waveText.rectTransform, 18, 12, 18, 12);   // clear of the carved frame
             waveText.resizeTextForBestFit = true; waveText.resizeTextMinSize = 14; waveText.resizeTextMaxSize = 24; waveText.verticalOverflow = VerticalWrapMode.Truncate;   // so a long name shrinks to fit
 
             // the camera panel, bottom left
