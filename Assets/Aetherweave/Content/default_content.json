@@ -5761,7 +5761,7 @@
    "level": 41,
    "boss": false,
    "intro": "stage_9-7",
-   "outro": "",
+   "outro": "stage_9-7_after",
    "place": "",
    "power": 0.34,
    "attack": 0.896,
@@ -5814,6 +5814,12 @@
     "kael",
     "hector",
     "reyn"
+   ],
+   "joins": [
+    "kael"
+   ],
+   "joinLines": [
+    "I saved my words for years. I think I was saving them for you."
    ]
   },
   {
@@ -37211,12 +37217,150 @@
    "owner": "",
    "episode": -1,
    "title": "The Sacred Lagoon",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A round lagoon so still it holds the whole sky. Far down in its centre, something glows like a sunken sun. On the shore, Carrasco's men are lashing rafts together and lowering ropes and iron hooks into the water.",
+     "text": "Before sunrise, a line of canoes slides between the flooded trees without a single torch. They have to reach the sacred lagoon before Carrasco gets the shard out of it. Nobody paddles hard enough to splash.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They push through one last curtain of roots, and there it is: a perfectly round lagoon, so still that the last stars are lying in it. One of the lights isn't a star. It's gold, and it's very far down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My mother brought me here when I was small. \"You may look,\" she said. \"You mustn't want.\"",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An axe rings out. On the far shore, Carrasco's men have cut down a whole row of trees. They've tied them into rafts, and they're letting iron hooks down into the water on long ropes. Every time a hook goes in, the light shivers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "How deep is it?",
+     "choices": [],
+     "emotion": "Awe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Deeper than their ropes. But they've got more rope.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Crossbows on the left. They're watching the water, not the trees. So we go by the trees.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn doesn't take his word for it. He looks for himself. It takes him a while.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "...He's right.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Cut the ropes first!",
+       "reply": "The ropes! Don't let them pull anything up!"
+      },
+      {
+       "text": "Stay together!",
+       "reply": "Together! And quietly, until we can't be!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_9-7_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Sacred Lagoon",
+   "background": "jungle_river",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last rope slides into the water. The rafts drift apart, empty, turning slowly. On the shore, the men in iron boots are backing away.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's a crossbow bolt stuck in what's left of Tlachi's shield. Mateo looks at it. Then he looks at where he was standing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "That one was mine.",
+     "choices": [],
+     "emotion": "Surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You were in front of me.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I cut you. On the bridge.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I know. It still itches.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo thinks about this. Then he bows to him, just a little, the way you bow to an equal.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the shore, the men have stopped backing away. They're all looking at a dead tree at the edge of the water. Somebody is sitting at the very top of it. He must have climbed up there in the night. And the men are starting to grin.",
      "choices": []
     }
    ]
@@ -37226,18 +37370,18 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Captain Carrasco",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Mateo translates.",
+     "text": "The dead tree leans out over the lagoon, white as bone. Carrasco is sitting at the very top in his red coat, with his shoulders hunched, watching his men lose. He's been there the whole time. He shouts down, and Mateo translates.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "He says thank you for coming. It saves him hunting us.",
+     "text": "He says thank you for coming. It saves him the walk.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -37245,42 +37389,70 @@
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "He says the stone is his. The river is his. And the queen can be his supper.",
+     "text": "He says the stone is his. The river is his. And the Queen can be his supper.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tell him to come down and try.",
+     "text": "Tell him I'm old, and I'm tough, and he'll choke.",
      "choices": [],
      "name": "Queen Jaci",
      "enter": "fade",
      "at": "right"
     },
     {
-     "kind": "Say",
-     "speaker": "kael",
-     "text": "I already did.",
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo tells him. It takes a lot longer than it took her.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Carrasco drops out of the tree like a falling stone.",
+     "text": "Carrasco stops laughing.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Kusi, stay with the Weaver!",
+     "text": "What did you say to him?",
      "choices": [],
-     "emotion": "yelling",
+     "emotion": "Surprised",
      "enter": "fade",
      "at": "centerleft"
     },
     {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I dare not repeat it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The vulture comes down the tree head first, claw under claw, tearing off long strips of white bark, and jumps the last of the way. The ground shakes. He isn't looking at the stone any more. He's looking at Mateo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He says my lord gave me a life. He's come to fetch it back.",
+     "choices": [],
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tell him it's been paid for.",
+     "choices": [],
+     "emotion": "Determined",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
      "kind": "Choice",
-     "speaker": "hector",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
@@ -37288,8 +37460,8 @@
        "reply": "Nobody touches the water!"
       },
       {
-       "text": "Bring him down!",
-       "reply": "Then we bring him down together!"
+       "text": "Stand with Mateo!",
+       "reply": "All of us! He's not taking anybody!"
       }
      ]
     }
@@ -37300,12 +37472,18 @@
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Carrasco crashes into the shallows with his coat torn and half his feathers gone. Jaci's harpy eagles come down out of the canopy all at once. He beats his great wings, rises above the trees screaming in his own tongue, and is gone. His men run after him down their road of stumps.",
+     "text": "Carrasco goes over backwards into the shallows, with his coat in ribbons. He looks round for his men. But in every tree round the lagoon, the harpy eagles are standing up on their branches, all at once, with their spears. His men are already running.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drags himself out of the water, and goes up the bank in three great ugly hops. He climbs into the trees, and scrambles away, claw over claw, from branch to branch, until all that's left is a scrap of red cloth on a twig. From somewhere behind it, he shouts one last thing.",
      "choices": []
     },
     {
@@ -37329,7 +37507,7 @@
      "speaker": "reyn",
      "text": "That's all he said?",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Say",
@@ -37338,23 +37516,85 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It gets quiet. The water goes still again. Then everybody looks at the Queen.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You said I should ask you again.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So ask.",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks at the light, a long way down. He doesn't ask.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "If we take it, does that go out?",
+     "choices": [],
+     "emotion": "Sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Yes.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...It's so beautiful.",
+     "choices": [],
+     "emotion": "Sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "\"You mustn't want.\" I've told every child in my city the same thing. And I've come here every week of my life, to look at it. I never once noticed that I wanted it, too.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
      "kind": "Picture",
      "label": "cg_16_lagoon_shard"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Queen Jaci sets down her spear, walks into the lagoon, and dives. A long time later she comes up in the middle of it with the light in her paws. She swims back and holds it out to Tezca: a shard, glowing gold.",
+     "text": "Queen Jaci sets down her spear, takes off her pearls, and walks into the lagoon until the water closes over her head.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It takes a long time. Far down, the light begins to move. Then she comes up in the middle of the lagoon with the shard in both paws, and gold running down her arms like water.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "For longer than anyone remembers, this stone slept in my water and harmed no one. Now it brings vultures to my rivers and fire to my villages. A stone like that is no gift to keep. Take it far from here, prince, and keep it better than the vulture would have.",
+     "text": "For longer than anyone remembers, it slept here, and harmed no one. Now it brings vultures to my rivers, and fire to my villages. You asked me who pays for it, if it stays. Not them. Not again. Take it a long way from here. And don't want it too much.",
      "choices": [],
-     "name": "Queen Jaci",
-     "enter": "fade",
-     "at": "centerleft"
+     "name": "Queen Jaci"
     },
     {
      "kind": "Picture"
@@ -37362,11 +37602,28 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I will, Queen Jaci. I promise.",
+     "text": "I promise. And if I forget, send Ari to shout at me.",
      "choices": [],
-     "emotion": "determined",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "Determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind her, the lagoon has gone dark. It's only water now. Nobody says so.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then the sun comes up over the trees, and shines straight down into it, all the way to the bottom. For a moment it looks as if nothing has been taken at all.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Well. That's where it came from.",
+     "choices": [],
+     "name": "Queen Jaci"
     }
    ]
   },

@@ -94,6 +94,13 @@ def kusi(c):   # a llama's foot: two long soft pads, side by side, with a blunt 
         c.curve_to(x + s * 26, 430, x - s * 30, 430, x - s * 38, 400); c.fill(); blob(c, x + s * 2, 172, 17, 26, s * 6)
 
 
+def kael(c):   # a tiger's paw: the big cat's, broad and heavy, with the burns from the village across the pad
+    cat(c, toe=1.12); c.set_operator(cairo.OPERATOR_CLEAR); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for w, x0, y0, x1, y1, x2, y2 in ((13, 172, 366, 236, 336, 300, 350), (9, 206, 398, 262, 376, 336, 392), (6, 236, 300, 266, 292, 296, 304)):
+        c.set_line_width(w); c.move_to(x0, y0); c.curve_to(x0 + 20, y0 - 14, x1, y1, x2, y2); c.stroke()
+    c.set_operator(cairo.OPERATOR_OVER)
+
+
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
     blob(c, 256, 300, 50, 46)
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
