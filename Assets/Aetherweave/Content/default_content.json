@@ -37060,7 +37060,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Ari is my sister's son. Three summers ago a light came down on the river at dawn, and lifted him out of his own canoe. He was in the middle of a verse.",
+     "text": "Ari is my sister's son. Three summers ago there was a light out at sea, at dawn, like somebody signalling for help. He told his crew to wait at the river's mouth, and he went to look. He was in the middle of a verse.",
      "choices": [],
      "name": "Queen Jaci"
     },
@@ -40183,7 +40183,7 @@
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "Durgan. The boar. He is always at my lord's side.",
+     "text": "Durgan. The boar. He was the first one my lord ever called out of a stone. He never needed a chain. He likes the fighting, and the dinners.",
      "choices": [],
      "emotion": "serious"
     },
@@ -45175,6 +45175,34 @@
      "text": "Hotter coals. And every one of these you can carry.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hildergrant comes up the street with his arms full of broken swords, and tips them on to the heap.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Thirty-one. They've all got my mark on. Nine to go.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "What do you want for them?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Nothing. Make them into something that keeps people alive.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
