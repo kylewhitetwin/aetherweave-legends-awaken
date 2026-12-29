@@ -283,21 +283,26 @@ namespace Aetherweave
         public override void Build()
         {
             if (!EventSys.Open(e)) { GameRoot.I.Navigate(ScreenId.Events); return; }
-            UI.Cover(root, e.background, new Color(0.55f, 0.5f, 0.55f, 1f));
-            var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
-            UI.Fill(dim.rectTransform);
+            if (tab == 2 && !e.HasLevels || e.IsSmall && !e.HasLevels) GamePlace();   // the game's own painted place, in full
+            else
+            {
+                UI.Cover(root, e.background, new Color(0.55f, 0.5f, 0.55f, 1f));
+                var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
+                UI.Fill(dim.rectTransform);
+            }
             BuildHeader();
             if (e.IsSmall) { SmallPage(); return; }
             var tabsRow = UI.Node("Tabs", root);
-            UI.Place(tabsRow, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -126), new Vector2(1000, 100));
+            UI.Place(tabsRow, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -126), new Vector2(1040, 100));
             UI.HLayout(tabsRow, 12);
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
                 if (!HasTab(i)) continue;
-                var b = UI.Button(tabsRow, Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 30);
-                UI.Size(b, 280, 100);
-                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 58);
+                var b = UI.Button(tabsRow, i == 2 ? e.miniGameName : Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 30);
+                UI.Size(b, i == 2 ? Mathf.Clamp(160 + e.miniGameName.Length * 20, 290, 490) : 272, 100);
+                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 58).rectTransform.anchoredPosition = new Vector2(22, 0);
+                var tl = b.GetComponentInChildren<Text>(true); if (tl != null) UI.Fill(tl.rectTransform, 88, 2, 14, 2);
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
@@ -321,14 +326,14 @@ namespace Aetherweave
             var back = UI.Button(head, "‹ Events", EventsScreen.OpenEvents, BtnStyle.Dark, 28);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(214, 100));
             if (e.IsSmall) return;   // no currency
-            var chip = UI.Image(head, new Color(0, 0, 0, 0.55f), UI.Pill, "Currency");
-            UI.Outline(chip, UI.Gold, 2);
-            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -112), new Vector2(430, 100));
+            var chip = UI.Image(head, new Color(0.095f, 0.067f, 0.047f, 0.95f), UI.RoundedSmall, "Currency");
+            UI.Trim(chip, UI.Gold);
+            UI.Place(chip.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -112), new Vector2(350, 100));
             var ic = UI.Image(chip.transform, Color.white, e.currencyIcon, "Icon");
             ic.preserveAspect = true;
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(70, 70));
-            var ct = UI.Text(chip.transform, EventSys.Currency(e).ToString("N0") + " <size=20>" + e.currencyName + "s</size>", 32, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(ct.rectTransform, 92, 0, 26, 0);
+            ResultsUI.At(ic.rectTransform, 22, 12, 76, 76);
+            ResultsUI.Line(chip.transform, EventSys.Currency(e).ToString("N0"), 40, UI.Ink, 112, 10, 218, 48, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(chip.transform, e.currencyName + "s", 25, UI.Parchment, 112, 54, 218, 34, false, TextAnchor.MiddleLeft);
             UI.Hold(chip, () => ItemInfo.Show(ShopItemKind.EventCurrency, EventSys.Currency(e))); // hold: what it buys, where it comes from
             // (27 Dec: no Stamina button here; the currencies above it show it, and tapping them refills it)
         }
@@ -342,10 +347,13 @@ namespace Aetherweave
                 var art = UI.FadedArt(area, e.featuredHero.portrait, Color.white);
                 UI.Place(art.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(-40, -30), new Vector2(560, 560));
                 var bub = UI.Image(area, new Color32(255, 248, 234, 240), UI.ParchmentTablet, "Bubble");
-                UI.Place(bub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -6), new Vector2(440, 150));
+                UI.Place(bub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -8), new Vector2(436, 150));
+                UI.BubblePaper(bub, 150);
+                UI.Trim(bub, UI.Sandstone, true);
                 string line = Talk(e);
-                var bt = UI.Text(bub.transform, "<b>" + e.featuredHero.ShortName + "</b>\n" + line, 22, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft);
-                UI.Fill(bt.rectTransform, 18, 10, 14, 8);
+                var bt = UI.Text(bub.transform, "<b>" + e.featuredHero.ShortName + "</b>\n" + line, 26, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft);
+                UI.Fill(bt.rectTransform, 26, 14, 22, 12);
+                bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 18; bt.resizeTextMaxSize = 26; bt.verticalOverflow = VerticalWrapMode.Truncate;
             }
             var right = UI.Node("Missions", area);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
@@ -632,47 +640,6 @@ namespace Aetherweave
             refresh();
         }
 
-        // ---------- store ----------
-
-        void StoreTab(RectTransform area)
-        {
-            var content = UI.Scroll(area, 14, 6);
-            var hd = UI.Text(content, "Spend " + e.currencyName + "s from event battles, trials" + (e.HasGame ? " and " + e.miniGameName : "") + ". Stock lasts for the whole event.", 24, UI.Mute);
-            UI.Size(hd, -1, 40);
-            var list = new List<ShopItem>();
-            foreach (var i in e.store) if (i != null && i.enabled) list.Add(i);
-            var grid = Widgets.GridOf(content, new Vector2(ShopScreen.ItemW, ShopScreen.CardH), list.Count, GameRoot.Room(60 + 24));
-            int have = EventSys.Currency(e);
-            foreach (var item in list)
-            {
-                var it = item;
-                int left = EventSys.Left(e, it);
-                string stock = left < 0 ? "" : left + " / " + it.lifetimeLimit + " left";
-                ShopScreen.ItemCard(grid, it, left, stock, it.price.ToString("N0"), e.currencyIcon, Color.white, have >= it.price, () => Buy(it));
-            }
-        }
-
-        void Buy(ShopItem it)
-        {
-            var m = GameRoot.I.Modal(760);
-            GameRoot.ModalTitle(m, it.displayName);
-            var art = Shop.Icon(it);
-            if (art != null) { var ic = UI.Image(m, Color.white, art, "Icon"); ic.preserveAspect = true; UI.Size(ic, it.kind == ShopItemKind.Costume ? 220 : 140, it.kind == ShopItemKind.Costume ? 220 : 140); }
-            GameRoot.ModalText(m, it.description, 24, UI.Mute);
-            GameRoot.ModalText(m, "Exchange for <b>" + it.price.ToString("N0") + " " + e.currencyName + "s</b>?  You have " + EventSys.Currency(e).ToString("N0") + ".", 26);
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Exchange", () =>
-            {
-                GameRoot.I.CloseModal();
-                string got = EventSys.Buy(e, it);
-                if (got == null) { GameRoot.I.Toast("Not enough " + e.currencyName + "s"); return; }
-                AudioManager.I.Sfx("coin"); GameRoot.I.Toast(got);
-                Rebuild();
-                if (it.kind == ShopItemKind.Selector) AccountScreen.ShowSelector();
-            }), 240, 64);
-            UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 240, 64);
-        }
-
         // ---------- mini-game ----------
 
         /// <summary>A small event's one page.</summary>
@@ -754,62 +721,9 @@ namespace Aetherweave
             string under = seen ? "Watch it again" : !open ? (m.afterGame ? "Reach the lake, or try " + EventSys.Tries + " times" : "Watch the scene before it") : m.firstClearGems > 0 ? "+" + m.firstClearGems + " Aether Gems" : "New";
             var b = UI.Button(parent, "Scene " + number + "  ·  " + m.displayName + "\n<size=24>" + under + "</size>", () => EventSys.Start(e, m), open && !seen ? BtnStyle.Gold : BtnStyle.Dark, 30);
             UI.Size(b, -1, 112);
+            var t = b.GetComponentInChildren<Text>(true);
+            if (t != null) { UI.Fill(t.rectTransform, 22, 12, 22, 12); t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 30; t.verticalOverflow = VerticalWrapMode.Truncate; }
             b.interactable = open;
-        }
-
-        /// <summary>The mini-game's page: a picture with Play on the left, the prizes on the right. The game itself is a full
-        /// screen of its own (FeatherCatchScreen, ScalesScreen, RapidsScreen). A small event has this page only, with its scenes over the prizes.</summary>
-        void MiniGameTab(RectTransform area)
-        {
-            const float side = 640f;
-            var s = EventSys.Save(e);
-            var box = UI.Image(area, Color.white, UI.Rounded, "Poster");
-            UI.Fill(box.rectTransform, 0, 0, side + 20, 0);
-            UI.Outline(box, UI.Gold, 3);
-            box.gameObject.AddComponent<Mask>();
-            bool other = e.miniGame != MiniGameKind.FeatherCatch;
-            var art = Resources.Load<Sprite>(e.miniGame == MiniGameKind.Scales ? "EventGame/scales_poster" : e.miniGame == MiniGameKind.FastWater ? "EventGame/rapids_poster" : "EventGame/poster");
-            var sky = other ? null : Game.DB.Background("dawn");
-            var bg = UI.Image(box.transform, Color.white, art != null ? art : sky != null ? sky : e.background, "Bg");
-            UI.Fill(bg.rectTransform);
-            var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
-            if (art == null && e.featuredHero != null)
-            {
-                var hero = UI.FadedArt(box.transform, e.featuredHero.portrait, Color.white);
-                UI.Place(hero.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -30), new Vector2(620, 620));
-            }
-            var foot = UI.Image(box.transform, new Color(0.04f, 0.032f, 0.027f, 0.78f), UI.White, "Foot");
-            foot.rectTransform.anchorMin = Vector2.zero; foot.rectTransform.anchorMax = new Vector2(1, 0); foot.rectTransform.pivot = new Vector2(0.5f, 0);
-            foot.rectTransform.sizeDelta = new Vector2(0, 150); foot.rectTransform.anchoredPosition = Vector2.zero;
-            var title = UI.Text(foot.transform, e.miniGameName, 48, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
-            UI.Shadow(title, 3);
-            UI.Fill(title.rectTransform, 30, 16, 340, 66);
-            UI.Fill(UI.Text(foot.transform, Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play as often as you like.", 24, UI.Parchment, TextAnchor.LowerLeft).rectTransform, 30, 80, 340, 22);
-            // a small event starts with its first scene: that is where the game is explained
-            var first = e.IsSmall && e.missions.Count > 0 && !EventSys.Cleared(e, e.missions[0]) ? e.missions[0] : null;
-            Action play = () => { if (first != null) EventSys.Start(e, first); else GameRoot.I.Navigate(ScreenId.EventGame, e); };
-            var go = UI.Button(foot.transform, first != null ? "Begin" : "Play", () => play(), BtnStyle.Gold, 38);
-            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-28, 0), new Vector2(290, 110));
-            UI.Click(box, () => play());
-
-            var panel = UI.Panel(area);
-            var srt = panel.rectTransform;
-            srt.anchorMin = new Vector2(1, 0); srt.anchorMax = Vector2.one; srt.pivot = new Vector2(1, 0.5f);
-            srt.sizeDelta = new Vector2(side, 0); srt.anchoredPosition = Vector2.zero;
-            UI.VLayout(panel, 12, 26);
-            if (e.IsSmall) { int n = 0; foreach (var m in e.missions) if (m != null) SceneRow(panel.transform, m, ++n); }
-            UI.Size(UI.Text(panel.transform, "Best score  <b>" + s.bestScore + "</b>", 34, UI.Ink), -1, 48);
-            UI.Size(UI.Text(panel.transform, "Prizes, one time each", 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold), -1, 36);
-            foreach (var r in e.miniGameRewards)
-            {
-                if (r == null) continue;
-                bool got = s.miniClaimed.Contains(r.score);
-                var row = UI.Image(panel.transform, got ? new Color(0.2f, 0.45f, 0.3f, 0.5f) : new Color(0, 0, 0, 0.35f), UI.Rounded, "Reward");
-                UI.Size(row, -1, 72);
-                UI.Fill(UI.Text(row.transform, "Score " + r.score + "   ·   " + EventSys.RewardText(e, r.kind, r.amount), 24, got ? UI.Green : UI.Ink, TextAnchor.MiddleLeft, false, got ? FontStyle.Normal : FontStyle.Bold).rectTransform, 18, 0, 120, 0);
-                UI.Fill(UI.Text(row.transform, got ? "Claimed" : "", 22, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold).rectTransform, 18, 0, 18, 0);
-            }
         }
     }
 }

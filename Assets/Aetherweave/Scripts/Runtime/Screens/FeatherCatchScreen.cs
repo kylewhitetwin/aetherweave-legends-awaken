@@ -147,8 +147,8 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(170, 66));
+            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 32);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(220, 104));
             scoreText = UI.Text(root, "", 76, UI.Gold, TextAnchor.UpperCenter, true, FontStyle.Bold); scoreText.raycastTarget = false;
             UI.Shadow(scoreText, 4);
             UI.Place(scoreText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(500, 92));
@@ -170,15 +170,24 @@ namespace Aetherweave
 
         void BuildStart()
         {
-            var panel = UI.Panel(root, new Color32(25, 20, 17, 235));
-            start = panel.rectTransform;
-            UI.Place(start, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(980, 440));
-            UI.VLayout(panel, 14, 34, TextAnchor.UpperCenter);
-            string who = e.featuredHero != null ? e.featuredHero.ShortName : "The runner";
-            UI.Size(UI.Text(start, e.miniGameName, 56, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold), -1, 72);
-            UI.Size(UI.Text(start, "The storm is giving the feathers back! Slide a finger anywhere to run.\nLong feathers are worth 3. Wasps take 3 away.\nCatch many in a row, and somebody small comes to help " + who + ".\nBump into a Snatcher for 5. Watch for the golden feather at the end!", 27, UI.Parchment, TextAnchor.MiddleCenter), -1, 190);
-            var row = UI.Node("Row", start); UI.Size(row, -1, 76); UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
-            UI.Size(UI.Button(row, "Start", Begin, BtnStyle.Gold, 34), 300, 76);
+            string who = e.featuredHero != null ? e.featuredHero.ShortName : "you";
+            hero.gameObject.SetActive(false);   // his feet stuck out under the card
+            start = EventScreen.HowTo(root, e.miniGameName, "Slide your finger to run.", new[]
+            {
+                new EventScreen.Sign("+1", "Feather", false, e.currencyIcon),
+                new EventScreen.Sign("+3", "Long feather", false, Art("feather_long")),
+                new EventScreen.Sign("+10", "Golden, at the end", false, Art("feather_golden")),
+                new EventScreen.Sign("+5", "Bump the Snatcher", false, SnatcherSign),
+                new EventScreen.Sign("−3", "Wasp", true, Art("wasp")),
+            }, "Catch many in a row, and somebody small comes to help " + who + ".", Begin);
+        }
+
+        static void SnatcherSign(RectTransform rt)
+        {
+            var art = Art("snatcher"); var set = art == null ? ChibiSet.Load("raider_badger_chibi") : null;
+            if (set == null) { var i = UI.Image(rt, Color.white, art, "Art"); i.preserveAspect = true; i.raycastTarget = false; UI.Fill(i.rectTransform, 24, 24, 24, 24); return; }
+            var g = ChibiGraphic.Make(rt, new ChibiActor(set), 160f); g.color = new Color(1f, 0.8f, 0.55f); g.raycastTarget = false;
+            UI.Place(g.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(160, 160));
         }
 
         void Leave() { if (finished || game == null) { Go(); return; } GameRoot.I.Confirm("Stop here?", "This round's score won't count.", "Stop", Go, "Keep playing"); }
@@ -187,6 +196,7 @@ namespace Aetherweave
         void Begin()
         {
             if (start != null) { Object.Destroy(start.gameObject); start = null; }
+            hero.gameObject.SetActive(true);
             half = Mathf.Max(400f, field.rect.width / 2f - 110f);
             game = new FeatherGame(e.miniGameSeconds, half, Mathf.Max(600f, field.rect.height), e.spawnRate, e.fallSpeed, e.thornChance, e.rainbowChance, System.Environment.TickCount);
             count = 1.6f;   // "Ready... Catch!"
@@ -355,11 +365,11 @@ namespace Aetherweave
             AudioManager.I.Sfx(lines.Count > 0 ? "victory" : "coin");
             var m = GameRoot.I.Modal(820);
             GameRoot.ModalTitle(m, "Good morning, sun!");
-            GameRoot.ModalText(m, "Score  <b>" + game.score + "</b>" + (game.score > before ? "   New best!" : "   Best " + EventSys.Save(e).bestScore) + "\nMost in a row  <b>" + game.bestStreak + "</b>", 30, UI.Ink);
-            if (lines.Count > 0) GameRoot.ModalText(m, "<b>Prizes</b>\n" + string.Join("\n", lines.ToArray()), 26, UI.Green);
+            UI.Size(GameRoot.ModalText(m, "Score  <b>" + game.score + "</b>" + (game.score > before ? "   New best!" : "   Best " + EventSys.Save(e).bestScore) + "\nMost in a row  <b>" + game.bestStreak + "</b>", 32, UI.Ink), -1, 96);
+            if (lines.Count > 0) UI.Size(GameRoot.ModalText(m, "<b>Prizes</b>\n" + string.Join("\n", lines.ToArray()), 28, UI.Green), -1, 38 * (lines.Count + 1) + 8);
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Play again", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }), 240, 66);
-            UI.Size(UI.Button(row, "Done", () => { GameRoot.I.CloseModal(); Go(); }, BtnStyle.Dark), 200, 66);
+            UI.Size(UI.Button(row, "Play again", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }, BtnStyle.Gold, 32), 300, 104);
+            UI.Size(UI.Button(row, "Done", () => { GameRoot.I.CloseModal(); Go(); }, BtnStyle.Dark, 32), 240, 104);
         }
 
         /// <summary>The storm and the Snatcher wait while the app is away.</summary>

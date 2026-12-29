@@ -168,8 +168,8 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(170, 66));
+            var back = UI.Button(root, "‹ Back", Leave, BtnStyle.Dark, 32);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -22), new Vector2(220, 104));
             scoreText = UI.Text(root, "", 76, UI.Gold, TextAnchor.UpperCenter, true, FontStyle.Bold); scoreText.raycastTarget = false;
             UI.Shadow(scoreText, 4);
             UI.Place(scoreText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(500, 92));
@@ -190,14 +190,47 @@ namespace Aetherweave
 
         void BuildStart()
         {
-            var panel = UI.Panel(root, new Color32(25, 20, 17, 240));
-            start = panel.rectTransform;
-            UI.Place(start, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 30), new Vector2(980, 440));
-            UI.VLayout(panel, 14, 34, TextAnchor.UpperCenter);
-            UI.Size(UI.Text(start, e.miniGameName, 56, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold), -1, 72);
-            UI.Size(UI.Text(start, "Slide a finger anywhere to move the gold weight, and keep the beam level.\nEvery level second is a point. Six in a row light the lamps, and points count double.\nTap scarabs to flick them off. Don't let a pan touch the floor.\nKesh says he's helping. He isn't.", 26, UI.Parchment, TextAnchor.MiddleCenter), -1, 200);
-            var row = UI.Node("Row", start); UI.Size(row, -1, 76); UI.HLayout(row, 16, 0, TextAnchor.MiddleCenter);
-            UI.Size(UI.Button(row, "Start", Begin, BtnStyle.Gold, 34), 300, 76);
+            field.gameObject.SetActive(false);   // the scale and its lamps come out when the round starts
+            start = EventScreen.HowTo(root, e.miniGameName, "Slide your finger to move the gold weight, and keep the beam level.", new[]
+            {
+                new EventScreen.Sign("+1", "Each level second", false, rt => Drawn(rt, 100, 78, 0.17f, 0f)),
+                new EventScreen.Sign("×2", "Level 6 in a row", false, rt => { var f = UI.Image(rt, new Color(1f, 0.72f, 0.28f, 0.95f), UI.Soft, "Fire"); f.raycastTarget = false; UI.Fill(f.rectTransform, 30, 10, 30, 50); Blob(rt, Gold2, 110, 50, 0, -34); Blob(rt, Dark, 88, 26, 0, -20); }),
+                new EventScreen.Sign("+" + ScalesGame.FeatherBonus, "Level for the feather", false, Art("scales_feather") != null ? Art("scales_feather") : Art("feather_long")),
+                new EventScreen.Sign("Tap", "Flick scarabs off", true, rt => { var h = UI.Node("Bug", rt); UI.Place(h, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(110, 110)); h.localScale = Vector3.one * 1.35f; Bug(h); }),
+                new EventScreen.Sign("−" + Mathf.RoundToInt(ScalesGame.FloorCost) + " sec", "A pan on the floor", true, rt => Drawn(rt, 100, 78, 0.17f, -20f)),
+            }, "Kesh says he's helping. He isn't.", Begin);
+        }
+
+        /// <summary>The scale as a picture (the event's page and the card): its beam's middle at a spot counted from the top left.</summary>
+        internal static void Drawn(RectTransform parent, float x, float y, float size, float turn)
+        {
+            var n = UI.Node("Scale", parent);
+            UI.Place(n, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -y), new Vector2(10, 10));
+            n.localScale = new Vector3(size, size, 1f);
+            const float arm = 300f, drop = 210f;
+            Slab(n, Gold2, 34, 290, 0, -140); Slab(n, Gold1, 14, 280, -5, -140); Slab(n, Gold2, 230, 34, 0, -286); Slab(n, Gold1, 180, 20, 0, -264);
+            float a = turn * Mathf.Deg2Rad;
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var tip = new Vector2(k * arm * Mathf.Cos(a), k * arm * Mathf.Sin(a)); float py = tip.y - drop * (turn == 0f ? 1f : 0.8f);
+                for (int c = -1; c <= 1; c += 2)
+                {
+                    var to = new Vector2(tip.x + c * 84f, py); var d = tip - to;
+                    var r = Slab(n, new Color32(196, 150, 74, 255), 6, d.magnitude, (tip.x + to.x) * 0.5f, (tip.y + to.y) * 0.5f);
+                    r.rectTransform.localEulerAngles = new Vector3(0, 0, -Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg);
+                }
+                Blob(n, Gold2, 190, 56, tip.x, py - 14); Blob(n, Gold1, 190, 30, tip.x, py); Blob(n, new Color32(92, 58, 22, 255), 164, 18, tip.x, py + 2);
+            }
+            var beam = UI.Node("Beam", n); UI.Place(beam, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(arm * 2f, 30)); beam.localEulerAngles = new Vector3(0, 0, turn);
+            Slab(beam, Gold2, arm * 2f + 24f, 28, 0, 0); Slab(beam, Gold1, arm * 2f + 12f, 13, 0, 4); Blob(beam, Gold1, 60, 60, 0, 0); Blob(beam, Gold2, 34, 34, 0, 0);
+        }
+
+        static void Bug(RectTransform rt)
+        {
+            var art = Art("scales_scarab");
+            if (art != null) { Pic(rt, art, 88, 88, 0, 0); return; }
+            for (int k = -1; k <= 1; k++) Slab(rt, Dark, 86, 6, 0, k * 17);
+            var body = Blob(rt, Dark, 62, 74, 0, 0); Blob(body.transform, new Color32(60, 92, 86, 255), 50, 54, 0, -7); Slab(body.transform, Dark, 4, 52, 0, -8); Blob(body.transform, Gold1, 34, 18, 0, 27);
         }
 
         void Leave() { if (finished || game == null) { Go(); return; } GameRoot.I.Confirm("Stop here?", "This round's score won't count.", "Stop", Go, "Keep playing"); }
@@ -206,6 +239,7 @@ namespace Aetherweave
         void Begin()
         {
             if (start != null) { Object.Destroy(start.gameObject); start = null; }
+            field.gameObject.SetActive(true);
             game = new ScalesGame(e.miniGameSeconds, System.Environment.TickCount);
             count = 1.6f;
             Note("Steady...", 0.8f);
@@ -317,13 +351,7 @@ namespace Aetherweave
                 Low(rt, new Vector2(110, 110), Vector2.zero);
                 var touch = UI.Image(rt, new Color(0, 0, 0, 0.001f), UI.White, "Touch"); touch.raycastTarget = true; UI.Fill(touch.rectTransform);
                 UI.Click(touch, () => Flick(l));
-                var art = Art("scales_scarab");
-                if (art != null) Pic(rt, art, 88, 88, 0, 0);
-                else
-                {
-                    for (int k = -1; k <= 1; k++) Slab(rt, Dark, 86, 6, 0, k * 17);
-                    var body = Blob(rt, Dark, 62, 74, 0, 0); Blob(body.transform, new Color32(60, 92, 86, 255), 50, 54, 0, -7); Slab(body.transform, Dark, 4, 52, 0, -8); Blob(body.transform, Gold1, 34, 18, 0, 27);
-                }
+                Bug(rt);
                 return rt;
             }
             float s = l.size == ScalesGame.Size.Small ? 62f : l.size == ScalesGame.Size.Medium ? 82f : 108f;
@@ -396,11 +424,11 @@ namespace Aetherweave
             AudioManager.I.Sfx(lines.Count > 0 ? "victory" : "coin");
             var m = GameRoot.I.Modal(820);
             GameRoot.ModalTitle(m, "Next, please!");
-            GameRoot.ModalText(m, "Score  <b>" + game.score + "</b>" + (game.score > before ? "   New best!" : "   Best " + EventSys.Save(e).bestScore) + "\nLongest level  <b>" + Mathf.FloorToInt(game.longest) + " seconds</b>", 30, UI.Ink);
-            if (lines.Count > 0) GameRoot.ModalText(m, "<b>Prizes</b>\n" + string.Join("\n", lines.ToArray()), 26, UI.Green);
+            UI.Size(GameRoot.ModalText(m, "Score  <b>" + game.score + "</b>" + (game.score > before ? "   New best!" : "   Best " + EventSys.Save(e).bestScore) + "\nLongest level  <b>" + Mathf.FloorToInt(game.longest) + " seconds</b>", 32, UI.Ink), -1, 96);
+            if (lines.Count > 0) UI.Size(GameRoot.ModalText(m, "<b>Prizes</b>\n" + string.Join("\n", lines.ToArray()), 28, UI.Green), -1, 38 * (lines.Count + 1) + 8);
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Play again", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }), 240, 66);
-            UI.Size(UI.Button(row, "Done", () => { GameRoot.I.CloseModal(); Go(); }, BtnStyle.Dark), 200, 66);
+            UI.Size(UI.Button(row, "Play again", () => { GameRoot.I.CloseModal(); Rebuild(); Begin(); }, BtnStyle.Gold, 32), 300, 104);
+            UI.Size(UI.Button(row, "Done", () => { GameRoot.I.CloseModal(); Go(); }, BtnStyle.Dark, 32), 240, 104);
         }
 
         public override void OnClose() { finished = true; }
