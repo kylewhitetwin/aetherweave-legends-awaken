@@ -6136,7 +6136,7 @@
    "level": 47,
    "boss": false,
    "intro": "stage_10-12",
-   "outro": "",
+   "outro": "stage_10-12_after",
    "place": "road",
    "power": 0.43,
    "attack": 0.67,
@@ -41482,10 +41482,28 @@
      "name": "Neli"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Aldent",
+     "text": "",
+     "enter": "fade",
+     "choices": [],
+     "at": "centerleft"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Aldent hangs the satchel on his belt. Then he looks round the ring for somebody. His boots have nails in them. Click. Click. Click. He stops in front of Mateo.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "kael",
+     "text": "",
+     "enter": "fade",
+     "emotion": "sad",
+     "choices": [],
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
@@ -41875,12 +41893,219 @@
    "owner": "",
    "episode": -1,
    "title": "The Long Road Home",
+   "background": "high_road",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next evening, on the high road west. They've been running since last night, to warn Tonatitlan. Aldent's army is on the same road, somewhere behind them.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At a fork, the survivors stop. North is Tlaxcatlan, one day's walk, with thick walls and full granaries. Straight on is the lake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "We'd only slow you down. Old Maxixcatl will take us in. He'll complain about it for a week. Slowly.",
+     "choices": [],
+     "name": "Coyolli",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tell him what you saw. All of it. Tell him that it won't stop with us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I'll tell him.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The small armadillo is holding on to one of Noct's ragged sleeves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Are you coming?",
+     "choices": [],
+     "name": "Small Child",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Not today. What's your name?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Ayo.",
+     "choices": [],
+     "name": "Small Child"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Ayo. Good. I usually learn them too late.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He lets go of the sleeve, one finger at a time. The people of Ehecatepec go north, holding on to their cord.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They've hardly gone out of sight when the bushes beside the road begin to shake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "More beasts. They're running from the army too.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "How far behind us is it?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Close enough to scare a wolf.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-12_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Long Road Home",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "West, back over the high road, as fast as wounded legs will go. Beasts on the road, and nobody in the mood for them.",
+     "text": "It's nearly dark. Nobody sits down, because nobody would get up again. Tlachi has fallen asleep standing. Bram picks him up, and puts him over his shoulder.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Put me down. I'm on guard.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "You're snoring.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...I'm on guard quietly.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's asleep again before he's finished saying it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo is walking with his bandaged hand held against his chest. Reyn walks beside him, with two swords on his belt.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "One of those is mine.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I know. I'm watching it for you.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca has dropped back to walk beside the Weaver. He doesn't say anything for some time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He said that he'd open the door for you.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm staying until this is over.",
+       "reply": "And after that? ...No. Don't tell me. One thing at a time."
+      },
+      {
+       "text": "Do you want me to go?",
+       "reply": "No! ...No. I want you to be able to. That's different."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They walk on. After a while, he holds out half of a very old tamale. It's the last thing in his bag.",
      "choices": []
     }
    ]
