@@ -42110,19 +42110,62 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Lord Aldent goes down on one knee. His sword rings on the stones. Nobody breathes. They've done it. Tlachi has started to smile.",
+     "text": "Lord Aldent goes down on one knee. His sword rings on the stones.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He's down! He's DOWN!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "No. Listen.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then they hear a sound. It's quiet, and it's quite friendly. The bull is laughing.",
+     "text": "The bull is laughing. It's quiet, and it's quite friendly. He gets up, and dusts off his knee.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Boots, on the stair.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "That isn't twenty of them.",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "No. That's all of them.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He gets up, and dusts off his knee. And there are iron boots on the stair. Not twenty of them. Hundreds. They pour up on to the summit from every side, until the crew is standing in a ring of spears.",
+     "text": "They pour up on to the summit from every side, until the crew is standing in a ring of spears.",
      "choices": []
     },
     {
@@ -42143,7 +42186,7 @@
      "choices": [],
      "name": "Neli",
      "enter": "fade",
-     "at": "left"
+     "at": "center"
     },
     {
      "kind": "Picture"
@@ -42155,7 +42198,7 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "right"
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -42171,7 +42214,7 @@
      "text": "",
      "enter": "fade",
      "choices": [],
-     "at": "centerleft"
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -42344,30 +42387,24 @@
      "emotion": "sad"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "She asked him a question once, in a tent in the mountains, about the paintbrushes she'd left at home. He never got to answer it.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "They were clean.",
+     "text": "You asked me something, in the tent in the mountains. I never got to answer.",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...What?",
+     "text": "...Not now. Please.",
      "choices": [],
      "name": "Neli",
-     "emotion": "surprised"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Your brushes. You asked me if they were clean. They were. Ix Kanul has looked after them all this time.",
+     "text": "Your brushes. They were clean. Ix Kanul has looked after them all this time.",
      "choices": [],
      "emotion": "serious"
     },
@@ -42387,7 +42424,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, on the pass between the two snow mountains. There are small fires among the rocks, and people round every one. Kusi is running from fire to fire with bandages.",
+     "text": "Night, on the pass. There are small fires among the rocks, and people round every one.",
      "choices": []
     },
     {
@@ -42400,16 +42437,27 @@
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then he sees their faces, and Tezca's empty shoulder.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...What's happened? Where's the bag?",
+     "choices": [],
+     "emotion": "frightened"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He doesn't ask. He sits down in front of Mateo, takes his hand, and starts to tie it to a splint.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He's got it.",
+     "choices": [],
+     "emotion": "grieving",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Mateo. Give me your hand.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -42424,21 +42472,19 @@
      "text": "I have another hand.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "What was it? The word you said to him?",
      "choices": [],
-     "emotion": "sad",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo looks at the bandage on his hand for a long time.",
+     "text": "Mateo looks at the bandage for a long time.",
      "choices": []
     },
     {
@@ -42494,10 +42540,11 @@
      "at": "center"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody says the rest of it. He's coming for the city.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then he's coming for the city.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -42509,33 +42556,29 @@
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca looks up at him.",
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You said you'd follow my calls.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I did. I never said they'd all be good.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I said I'd follow them. I never said they'd all be good.",
-     "choices": []
+     "text": "See those fires? That's forty-three people who'd be dead. That one was good.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He nods at the fires. By the nearest one, a very small armadillo is asleep on an old fox's lap. Noct is playing something, low and slow.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "reyn",
-     "text": "That one was good.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Bram is sitting apart from everybody, on a rock, with Durgan's empty scabbard across his knees.",
+     "text": "Bram is sitting apart from everybody, with Durgan's empty scabbard across his knees.",
      "choices": []
     },
     {
@@ -42552,7 +42595,7 @@
      "choices": [],
      "emotion": "grieving",
      "enter": "fade",
-     "at": "centerright"
+     "at": "centerleft"
     },
     {
      "kind": "Choice",
