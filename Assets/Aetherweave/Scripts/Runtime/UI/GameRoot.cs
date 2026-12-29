@@ -545,6 +545,7 @@ namespace Aetherweave
         {
             if (Story != null && Story.IsOpen) { Story.OnKey(KeyCode.Escape); return; }
             if (GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); return; }
+            if (MilestoneReveal.Busy) { MilestoneReveal.Back(); return; }
             if (ModalOpen) { if (current == null || !current.LockModals) CloseModal(); return; }
             if (Back()) return;
             if (current != null) current.OnKey(KeyCode.Escape);
@@ -1140,6 +1141,7 @@ namespace Aetherweave
                 if (!down) continue;
                 if (Story != null && Story.IsOpen) { Story.OnKey(k); continue; }
                 if (k == KeyCode.Escape && GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); continue; }
+                if (MilestoneReveal.Busy) { MilestoneReveal.Back(); continue; }
                 if (k == KeyCode.Escape && ModalOpen) { if (current == null || !current.LockModals) CloseModal(); continue; }
                 if (k == KeyCode.Escape && !ModalOpen && Back()) continue;
                 if (!ModalOpen && current != null) current.OnKey(k);

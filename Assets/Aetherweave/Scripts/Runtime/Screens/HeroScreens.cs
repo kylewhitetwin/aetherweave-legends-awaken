@@ -1405,6 +1405,7 @@ namespace Aetherweave
                 UI.Place(fill.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(pad, cy), new Vector2(span * Mathf.Clamp01((asc - 1f) / Mathf.Max(1f, max - 1f)), lineH));
             }
             int nextGem = -1;
+            RectTransform firstPip = null, nextPip = null;   // where the milestone scene's light starts and ends
             for (int r = 1; r <= max; r++)
             {
                 bool done = r <= asc;
@@ -1415,11 +1416,14 @@ namespace Aetherweave
                 if (art)
                 {
                     Sprite sp = starStep ? (done ? (starF ?? gemF) : (starE ?? gemE))
-                              : gem ? (done ? gemF : (r == nextGem && gemN != null ? gemN : gemE))
+                              : gem ? (done ? (tier >= 5 && r == max && starF != null ? starF : gemF) : (r == nextGem && gemN != null ? gemN : gemE))
                               : (done ? pipF : pipE);
-                    float sz = gem ? 46f : 30f;
+                    float sz = gem ? (done && tier >= 5 && r == max ? 58f : 46f) : 30f;
                     var im = UI.Image(track, Color.white, sp, "Rank" + r); im.raycastTarget = false; im.preserveAspect = true;
                     UI.Place(im.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, cy), new Vector2(sz, sz));
+                    if (gem && done) LivingGem.Attach(im, Ascension.Milestones(c.rarity, tier, r));
+                    if (r == 1) firstPip = im.rectTransform;
+                    if (r == asc + 1) nextPip = im.rectTransform;
                 }
                 else
                 {
@@ -1454,7 +1458,11 @@ namespace Aetherweave
                 var b = UI.Button(left, cost < 0 ? "Max rank reached" : starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1), () =>
                 {
                     var was = new Gain { stats = Game.Stats(c.id), power = Game.Power(c.id), open = Ascension.Milestones(c.rarity, tier, asc) };
+                    Vector3 lightFrom = firstPip != null ? firstPip.position : track.position, lightTo = nextPip != null ? nextPip.position : track.position;
                     if (!Ascension.Ascend(c)) return;
+                    // a milestone gets its own scene (Kyle, 28 Dec); the page draws again behind it and counts up as it leaves
+                    int nowOpen = Ascension.Milestones(c.rarity, Ascension.Tier(c), Game.Owned(c.id).awakening);
+                    if (nowOpen > was.open && MilestoneReveal.Play(c, nowOpen - 1, asc + 1, Ascension.LastStarUp, lightFrom, lightTo, () => { gain = was; Rebuild(); })) return;
                     gain = was;   // the page draws itself again and counts up from here
                     AudioManager.I.Sfx("reveal5");
                     if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
@@ -1576,7 +1584,7 @@ namespace Aetherweave
                     var crt = card.rectTransform;
                     counting.Add(k => { if (lit == null) return; float f = k >= 1f ? 0f : Mathf.Sin(k * Mathf.PI); var lc = lit.color; lc.a = 0.55f * f; lit.color = lc; crt.localScale = Vector3.one * (1f + 0.03f * f); });
                 }
-                Sprite gArt = AscArt(on ? "asc_gem_full" : next ? "asc_gem_next" : "asc_gem_empty");
+                Sprite gArt = AscArt(on ? (i == 2 ? "asc_star_gem_full" : "asc_gem_full") : next ? "asc_gem_next" : "asc_gem_empty");
                 var gem = UI.Image(card.transform, gArt != null ? Color.white : on ? UI.Gold : next ? UI.Sandstone : UI.SandstoneDark, gArt != null ? gArt : UI.Diamond, "Gem");
                 gem.preserveAspect = true;
                 gem.raycastTarget = false;
@@ -1932,8 +1940,18 @@ namespace Aetherweave
             var hl = UI.VLayout(header, 10, 30); hl.padding.top = 16; hl.padding.bottom = 6;
             UI.FitHeight(header);
             var line = Widgets.HeroTabs(header, 1);
-            if (GameRoot.Room(60) >= 1860f) UI.Size(UI.Node("Gap", line), 20, 10); else line = Widgets.Row(header, 100, 12);   // as on the Heroes list
+            bool twoLines = GameRoot.Room(60) < 1860f;   // as on the Heroes list
+            if (!twoLines) UI.Size(UI.Node("Gap", line), 20, 10); else line = Widgets.Row(header, 100, 12);
             HeroFilter.Bar(line, Rebuild, false, c => Game.Owned(c.id) != null, 100);
+            // 16:9 (Kyle, 28 Dec): the space beside Filter and Sort says what the formation and the elements do
+            RectTransform brings = null;
+            if (twoLines)
+            {
+                var bb = UI.Image(line, UI.PanelColor, UI.RoundedSmall, "Brings"); UI.Trim(bb, UI.SandstoneDark);
+                UI.Size(bb, 0, 100, 1);
+                brings = bb.rectTransform;
+                UI.HLayout(brings, 14, 0, TextAnchor.MiddleLeft).padding = new RectOffset(28, 24, 0, 0);
+            }
 
             // ---- the formation bar: the slots on the left, the numbers and the buttons beside them
             var bar = UI.Panel(header);
@@ -1943,7 +1961,7 @@ namespace Aetherweave
             var bcfg = Game.DB.battle;
             float sideX = edge + slotsW + 30f, sideW = GameRoot.Room(60) - sideX - edge;
             bool roomy = sideW >= 980f;   // a long phone: room to say what the formation does and which classes are in
-            float bw = roomy ? 216f : (sideW - 24f) / 3f;
+            float bw = roomy ? 216f : (sideW - 24f) / 3f, fbw = roomy ? bw : (sideW - 24f - 100f) / 2f;   // the ? is small, so the formations' names fit on one line
             var side = UI.Node("Side", bar.transform);
             UI.Place(side, new Vector2(0, 1), new Vector2(0, 1), new Vector2(sideX, -26), new Vector2(sideW, slotH + 32f));
             UI.VLayout(side, 6, 0, TextAnchor.UpperLeft);
@@ -1956,9 +1974,9 @@ namespace Aetherweave
             string wall = "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage";
             string arrowLine = "Back row +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK, +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing";
             bool walled = Game.Formation == Formation.ShieldWall;
-            var fw = Act(top, "Shield Wall", () => { Game.Formation = Formation.ShieldWall; if (!roomy) GameRoot.I.Toast(wall); Rebuild(); }, walled ? BtnStyle.Gold : BtnStyle.Dark, bw);
-            Act(top, "Arrow Line", () => { Game.Formation = Formation.ArrowLine; if (!roomy) GameRoot.I.Toast(arrowLine); Rebuild(); }, walled ? BtnStyle.Dark : BtnStyle.Gold, bw);
-            var help = Act(top, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, roomy ? 100f : bw);
+            var fw = Act(top, "Shield Wall", () => { Game.Formation = Formation.ShieldWall; if (!roomy && !twoLines) GameRoot.I.Toast(wall); Rebuild(); }, walled ? BtnStyle.Gold : BtnStyle.Dark, fbw);
+            Act(top, "Arrow Line", () => { Game.Formation = Formation.ArrowLine; if (!roomy && !twoLines) GameRoot.I.Toast(arrowLine); Rebuild(); }, walled ? BtnStyle.Dark : BtnStyle.Gold, fbw);
+            var help = Act(top, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 100f);
             TutorialCoach.Mark("team_help", help);
             if (roomy)
             {
@@ -1968,10 +1986,15 @@ namespace Aetherweave
                 HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm));
                 TutorialCoach.Mark("team_formation", fd);
             }
-            else TutorialCoach.Mark("team_formation", fw);
+            else if (!twoLines) TutorialCoach.Mark("team_formation", fw);
             var autoB = Act(acts, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Banner, bw);
             TutorialCoach.Mark("team_auto", autoB);
-            Act(acts, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, bw);
+            Act(acts, "Clear", () =>
+            {
+                if (!Game.Save.team.Exists(id => !string.IsNullOrEmpty(id))) return;
+                GameRoot.I.Confirm("Clear the team?", "This takes all your heroes out of the team. You keep the heroes, and Auto or a preset fills it again.", "Clear team",
+                    () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); });
+            }, BtnStyle.Dark, bw);
             Act(acts, "Presets", () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, BtnStyle.Dark, bw);
 
             // the slots: back row on the left, front row on the right (nearest the enemy, as in battle)
@@ -1990,7 +2013,7 @@ namespace Aetherweave
                 if (n == 5 - frontN) x += 36;   // a gap between the rows
                 if (n == 0 || n == 5 - frontN)
                 {
-                    var lab = UI.Text(slots, front ? "<b>Front row</b>  <size=18><color=#cbb99e>hit more · melee reach</color></size>" : "<b>Back row</b>  <size=18><color=#cbb99e>hit less</color></size>", 24, front ? UI.Gold : UI.Parchment, TextAnchor.LowerLeft);
+                    var lab = UI.Text(slots, front ? "<b>Front row</b>  <size=24><color=#cbb99e>hit more · melee reach</color></size>" : "<b>Back row</b>  <size=24><color=#cbb99e>hit less</color></size>", 24, front ? UI.Gold : UI.Parchment, TextAnchor.LowerLeft);
                     UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(420, 30));
                     if (front) TutorialCoach.Mark("team_front", lab);
                 }
@@ -2025,8 +2048,17 @@ namespace Aetherweave
                 x += slotW + 12; n++;
             }
             // what the team brings: elements (with their bonus) and classes
+            Text bringsText = null;
+            if (brings != null)
+            {
+                bringsText = UI.Text(brings, "", 25, UI.Ink, TextAnchor.MiddleLeft); UI.Size(bringsText, 0, 80, 1);
+                bringsText.resizeTextForBestFit = true; bringsText.resizeTextMinSize = 18; bringsText.resizeTextMaxSize = 27; bringsText.verticalOverflow = VerticalWrapMode.Truncate;
+                var form = Game.Formation;
+                HeroInfoPopups.TapArea(bringsText, () => HeroInfoPopups.ShowFormation(form));
+                TutorialCoach.Mark("team_formation", bringsText);
+            }
             var res = Game.Resonance(Game.Team());
-            var er = UI.Node("Elements", facts); UI.Size(er, -1, 44); UI.HLayout(er, 8, 0, TextAnchor.MiddleLeft);
+            var er = UI.Node("Elements", brings != null ? (Transform)brings : facts); UI.Size(er, -1, brings != null ? 84 : 44); UI.HLayout(er, 8, 0, TextAnchor.MiddleLeft);
             TutorialCoach.Mark("team_elements", er);
             foreach (var kv in res)
             {
@@ -2041,12 +2073,17 @@ namespace Aetherweave
             var parts = new List<string>();
             foreach (var kv in classes) parts.Add(kv.Value + " " + kv.Key + (kv.Value > 1 ? "s" : ""));
             string made = parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "Hold a hero below and drop him on a slot.";
-            if (roomy || parts.Count == 0)
+            if (bringsText != null)
+                bringsText.text = "<b><color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + ">" + (walled ? "Shield Wall" : "Arrow Line") + "</color></b>  " + (walled ? wall : arrowLine) + "\n<color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + made + "</color>";
+            else if (roomy || parts.Count == 0)
             {
                 // under the buttons' end on a long phone, where there is room beside Presets; on a short screen only the hint shows
                 var cl = UI.Text(roomy ? (Transform)acts : facts, made, 24, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Size(cl, roomy ? sideW - bw * 3f - 40f : sideW - 284f, roomy ? 90 : 44);
             }
+
+            // the lit buttons' words in near black: the kit's brown was faint on gold at this size (Kyle, 28 Dec)
+            foreach (var word in header.GetComponentsInChildren<Text>(true)) if (word.color == UI.DarkText) word.color = new Color32(22, 13, 2, 255);
 
             // ---- the roster: mini cards
             var content = UI.Scroll(root, 10, 30);
