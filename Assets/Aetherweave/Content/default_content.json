@@ -41661,19 +41661,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The top of the pyramid. Kusi and the forty-three are safe on the road, so there's only one reason left to be here. He's standing in front of them.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Durgan the boar has fought Bram twice: once through a feast, and once into a fountain. Both times he laughed all the way down. He promised Bram a mead for it. He isn't laughing now. His great sword is in his hands, and his eyes are empty.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Behind him is the temple of the wind. It's round, so that the wind never has to turn a corner. Lord Aldent stands at its door in black and red, with his back to them, looking at the view. Neli is at his shoulder. On a silver chain at his belt hangs Ehecatepec's shard, and a thread of light runs from it, straight into Durgan's chest.",
+     "text": "The top of the pyramid. Durgan is standing in front of the temple of the wind, with his great sword in his hands. His eyes are empty.",
      "choices": []
     },
     {
@@ -41686,23 +41674,26 @@
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nothing.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "You know him?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "It's me. It's the lizard.",
+     "text": "Durgan. We've fought twice. Once through a feast, and once into a fountain. He laughed all the way down. He owes me a mead.",
      "choices": [],
      "emotion": "sad"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Something moves, a long way down, behind Durgan's face. His jaw works, as if he had to dig out every word.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "It's me, boar. It's the lizard.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -41711,7 +41702,7 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -41723,7 +41714,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For half a breath, one corner of the boar's mouth goes up. Then the thread pulls tight, and it's gone.",
+     "text": "For half a breath, one corner of the boar's mouth goes up. Then a thread of light pulls tight in his chest, and it's gone.",
      "choices": []
     },
     {
@@ -41733,12 +41724,12 @@
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent speaks, without turning round. Neli puts it into their language. Her voice is very quiet.",
+     "text": "Behind him, at the temple door, Lord Aldent is looking at the view. He speaks without turning round. Neli puts it into their language.",
      "choices": []
     },
     {
@@ -41748,7 +41739,7 @@
      "choices": [],
      "name": "Neli",
      "enter": "fade",
-     "at": "centerright"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -41772,7 +41763,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "center"
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -41806,10 +41797,22 @@
    "background": "wind_temple",
    "lines": [
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Durgan is stronger than all of them. But every time his sword comes down on Bram, it comes down a little more slowly. His arms are shaking. He's fighting too. He's fighting his own hands.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He's too strong! We can't hold him!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Look at his arms! He's slowing the sword down! He's fighting his own hands!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -41818,24 +41821,33 @@
      "choices": [],
      "emotion": "yelling",
      "enter": "fade",
-     "at": "left"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bram goes past him, straight at Aldent. He gets one fist round the silver chain, and rips it off the bull's belt. He throws the shard. It goes up into the wind, end over end, and the Weaver catches it, and presses it against the thread.",
+     "text": "Bram goes past him, straight at Aldent, and rips the silver chain off the bull's belt.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Weaver! CATCH!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Weaver presses the shard against the thread, and it snaps.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The thread snaps.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The great sword hits the stones. Durgan blinks. He looks at his hands, and they do what he tells them. Then he looks down, over the edge, at the plaza far below, and the long rows of sandals.",
+     "text": "The great sword hits the stones. Durgan looks at his hands. Then he looks down, over the edge, at the long rows of sandals.",
      "choices": []
     },
     {
@@ -41850,9 +41862,7 @@
      "speaker": "bram",
      "text": "Everybody heard you.",
      "choices": [],
-     "emotion": "serious",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -41862,36 +41872,46 @@
      "emotion": "sad"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Bram takes him by the shoulder, and turns him round to face the west. On the hills, a long way off, a line of people is climbing toward the trees.",
-     "choices": []
-    },
-    {
      "kind": "Say",
      "speaker": "bram",
-     "text": "That's forty-three people who got out. One of them's an old fox with a broom. She told me, \"The boar said no. Remember that.\" And there's a little one, on the tall one's back.",
+     "text": "Come here. Look west. See that line of people, up on the hills? That's forty-three who got out. One of them's an old fox with a broom. She told me, \"The boar said no. Remember that.\"",
      "choices": [],
      "emotion": "serious"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Durgan shades his eyes with one big hand. He finds the little one.",
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "...There's a little one. On the tall one's back.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "You know him?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "That one rode on my shoulder at the feast. He pulled my ear all night.",
+     "text": "He rode on my shoulder at the feast. He pulled my ear all night.",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He laughs. It sounds as if it hurts. Light has started to rise round him, like heat over a fire. They've all seen this before. When a chain breaks, the hero goes back into the light he was called from.",
+     "text": "He laughs. It sounds as if it hurts. Light has started to rise round him, like heat over a fire.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The chain's broken. He's going back into the light, like the others.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -41930,7 +41950,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The shard is still glowing in the Weaver's hands. Then a black glove closes over them. Aldent takes it back, as easily as you'd take a cup from a child, and hangs it on his belt again. He's looking at the Weaver with great interest.",
+     "text": "A black glove closes over the Weaver's hands. Aldent takes the shard back, as easily as you'd take a cup from a child, and hangs it on his belt again.",
      "choices": []
     },
     {
@@ -41940,7 +41960,7 @@
      "choices": [],
      "name": "Neli",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "left"
     }
    ]
   },
