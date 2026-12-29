@@ -47,7 +47,7 @@ def card(name, bg, text):
 
 
 stage("9-1", "The Cloud Forest", 69, 1.35, [[G, C], [G, G, C]], "road",
-      ("The Cloud Forest", "jungle_river", [
+      ("The Cloud Forest", "cloud_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "East from the city in the clouds, and down, and down. The great road ends at the last runners' hut. After it, a path of mossy steps drops into fog. Kusi stops with his toes on the very last stone.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "This is it. The end of the road. I've never been past here.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "You said.", "choices": [], "enter": "fade", "at": "right"}),
@@ -57,7 +57,7 @@ stage("9-1", "The Cloud Forest", 69, 1.35, [[G, C], [G, G, C]], "road",
           ("L", {"kind": "Say", "speaker": "kusi", "text": "...It's just more ground.", "choices": [], "emotion": "surprised"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The trees have beards of moss, and there are flowers on every branch. The mist is so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in it, close and quiet. They aren't birds.", "choices": []}),
       ]),
-      ("The Cloud Forest", "jungle_river", [
+      ("The Cloud Forest", "cloud_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Lower down, the little streams run together and become a river, brown and fast, going east. Reyn crouches over the mud, and holds up one paw. Everybody stops.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "Iron boots. Forty pairs, maybe more. Hounds. And something with claws like hands, that hops. A bird. A very big one.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Aldent's men. How did they get in front of us?", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
@@ -95,7 +95,7 @@ stage("9-2", "Down the River", 70, 1.35, [[RJ, TB], [RJ, TB, TB]], "road",
       ]))
 
 stage("9-3", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
-      ("The Burned Village", "jungle_road", [
+      ("The Burned Village", "burned_village", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "It used to stand on stilts over the river. Now it's black posts in the water, still smoking. A cooking pot is still hanging over a fire that isn't there. A small wooden boat, a toy, bumps against a post, over and over.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the bank sit the people who are left: giant otters, two old turtles, children wrapped in leaves. They don't look up. They've stopped being surprised by strangers.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "...I'll need more bandages.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
@@ -126,7 +126,7 @@ stage("9-3", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Mateo stands up, and draws his sword. For the first time, it isn't pointing at Tezca.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Fight beside him!", "reply": "Together, then. Just this once."}, {"text": "Don't trust him.", "reply": "I don't! But they're taking the canoes!"}]}),
       ]),
-      ("The Burned Village", "jungle_road", [
+      ("The Burned Village", "burned_village", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The looters run for their boats. They leave three canoes behind.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Kusi catches Mateo by the wrist as he goes past, and turns his hands over. The palms are raw.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "Sit.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -139,7 +139,7 @@ stage("9-3", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
       ]))
 
 stage("9-4", "Mateo Turns", 72, 1.0, [], "",
-      ("Mateo Turns", "camp", [
+      ("Mateo Turns", "burned_village_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Night, on the riverbank. Moema's people are asleep under the one roof that's left. In the morning the crew goes on down the river, to reach the sacred lagoon before Carrasco does. So everybody ought to be asleep. Nobody is.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Mateo sits just outside the firelight, with Kusi's bandages round both hands, trying to sharpen his sword. He can't hold the stone.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca sits down next to him, takes the stone, and holds it still. After a moment, Mateo draws the blade along it.", "choices": []}),
@@ -197,7 +197,7 @@ stage("9-4", "Mateo Turns", 72, 1.0, [], "",
       ]))
 
 stage("9-5", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
-      ("Warriors of the River", "jungle_river", [
+      ("Warriors of the River", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Two days by canoe, and they hardly stop. On the second afternoon the river forgets where its banks are. It spreads out under the trees, black and still as glass, until the whole forest is standing in it up to the knees.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "\"Then stop,\" Moema said, \"and let them find you.\" So they stop. There's no wind. Kusi has stopped talking, which has never happened before.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "So when do they find us?", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
@@ -212,7 +212,7 @@ stage("9-5", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
           ("L", {"kind": "Say", "speaker": "", "text": "Three summers he's been gone. And now strangers come with iron, and say his name to get past us.", "choices": [], "name": "River Warrior"}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Don't hurt them!", "reply": "Nobody gets hurt! Just hold them off!"}, {"text": "Stay in the canoe!", "reply": "I'd love to! They're tipping it over!"}]}),
       ]),
-      ("Warriors of the River", "jungle_river", [
+      ("Warriors of the River", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The canoe is upside down. The crew stands back to back, up to their chests in black water, and the ring is closing again. There are twice as many as before.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He's loud! He feeds everybody! He tells the one about the caiman!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Everyone on this river knows the one about the caiman.", "choices": [], "name": "River Warrior", "enter": "fade", "at": "right"}),
@@ -239,7 +239,7 @@ stage("9-5", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
       ]))
 
 stage("9-6", "Queen Jaci", 73, 1.0, [], "",
-      ("Queen Jaci", "reeds", [
+      ("Queen Jaci", "floating_city", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Deep in the flooded forest, the trees stop. There's a black lake with the evening sky lying in it, and on the lake there's a city: houses on great rafts, and bridges of vine between them. Harpy eagles sit on the carved posts like guards. Dolphins slide along under the boardwalks, to get a better look at the visitors.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kusi", "text": "My teachers said this place wasn't real.", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Good.", "choices": [], "name": "River Warrior", "enter": "fade", "at": "right"}),
@@ -290,7 +290,7 @@ stage("9-6", "Queen Jaci", 73, 1.0, [], "",
       ]))
 
 stage("9-7", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
-      ("The Sacred Lagoon", "jungle_river", [
+      ("The Sacred Lagoon", "sacred_lagoon", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Before sunrise, a line of canoes slides between the flooded trees without a single torch. They have to reach the sacred lagoon before Carrasco gets the shard out of it. Nobody paddles hard enough to splash.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They push through one last curtain of roots, and there it is: a perfectly round lagoon, so still that the last stars are lying in it. One of the lights isn't a star. It's gold, and it's very far down.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "My mother brought me here when I was small. \"You may look,\" she said. \"You mustn't want.\"", "choices": [], "name": "Queen Jaci", "enter": "fade", "at": "left"}),
@@ -302,7 +302,7 @@ stage("9-7", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
           ("L", {"kind": "Say", "speaker": "reyn", "text": "...He's right.", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Cut the ropes first!", "reply": "The ropes! Don't let them pull anything up!"}, {"text": "Stay together!", "reply": "Together! And quietly, until we can't be!"}]}),
       ]),
-      ("The Sacred Lagoon", "jungle_river", [
+      ("The Sacred Lagoon", "sacred_lagoon", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The last rope slides into the water. The rafts drift apart, empty, turning slowly. On the shore, the men in iron boots are backing away.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "There's a crossbow bolt stuck in what's left of Tlachi's shield. Mateo looks at it. Then he looks at where he was standing.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "That one was mine.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
@@ -314,7 +314,7 @@ stage("9-7", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
       ]))
 
 stage("9-8", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
-      ("Boss: Captain Carrasco", "jungle_river", [
+      ("Boss: Captain Carrasco", "sacred_lagoon", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The dead tree leans out over the lagoon, white as bone. Carrasco is sitting at the very top in his red coat, with his shoulders hunched, watching his men lose. He's been there the whole time. He shouts down, and Mateo translates.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says thank you for coming. It saves him the walk.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says the stone is his. The river is his. And the Queen can be his supper.", "choices": []}),
@@ -328,7 +328,7 @@ stage("9-8", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Tell him it's been paid for.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Keep them off the lagoon!", "reply": "Nobody touches the water!"}, {"text": "Stand with Mateo!", "reply": "All of us! He's not taking anybody!"}]}),
       ]),
-      ("Captain Carrasco", "jungle_river", [
+      ("Captain Carrasco", "sacred_lagoon", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Carrasco goes over backwards into the shallows, with his coat in ribbons. He looks round for his men. But in every tree round the lagoon, the harpy eagles are standing up on their branches, all at once, with their spears. His men are already running.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He drags himself out of the water, and goes up the bank in three great ugly hops. He climbs into the trees, and scrambles away, claw over claw, from branch to branch, until all that's left is a scrap of red cloth on a twig. From somewhere behind it, he shouts one last thing.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "What did he say?", "choices": [], "enter": "fade", "at": "left"}),
@@ -355,8 +355,8 @@ stage("9-8", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
       ]))
 
 stage("9-9", "Ari Comes Upriver", 76, 1.0, [], "",
-      ("Ari Comes Upriver", "reeds", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.", "choices": []}),
+      ("Ari Comes Upriver", "floating_city", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The evening of the next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "jasper", "text": "I counted. Forty-one, if Kusi stops to talk to people.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "We haven't got forty.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then, from down the river, there are drums. Then there's singing. There's a lot of it, it's very loud, and some of it is in tune.", "choices": []}),
@@ -378,7 +378,7 @@ stage("9-9", "Ari Comes Upriver", 76, 1.0, [], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "She drops her spear, and hugs him. It takes both her arms, and most of his.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "And look, Auntie! My crew! They were at the river's mouth, with a fire going! I told everybody they'd be fine! Didn't I say?", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He says it very loudly. Behind him, a warrior has jumped straight into the lake with his spear still in his hand, and he's swimming for the second bench.", "choices": []}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "floating_city_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "That night there's a fire on every raft. Late, when it's gone quiet, Ari sits down at the end of the jetty with his back to everybody. He starts to sing. It isn't the rowing song.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "One name. Then he stops, the way he always does, and waits for nobody.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Here.", "choices": [], "name": "A Voice", "enter": "fade", "at": "left"}),
@@ -389,7 +389,7 @@ stage("9-9", "Ari Comes Upriver", 76, 1.0, [], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "He gets as far as the ninth before his voice stops working. So they sing the rest of it for him, all the way to twenty. And then they sing one more.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It's his.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "...Here.", "choices": [], "emotion": "teary", "enter": "fade", "at": "right"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "reeds", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "floating_city", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In the morning he's as loud as ever. He looks Mateo up and down.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "And who is this?", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "Mateo.", "choices": [], "enter": "fade", "at": "right"}),

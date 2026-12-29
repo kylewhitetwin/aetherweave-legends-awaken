@@ -35645,7 +35645,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Cloud Forest",
-   "background": "jungle_river",
+   "background": "cloud_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -35709,7 +35709,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Cloud Forest",
-   "background": "jungle_river",
+   "background": "cloud_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -35939,7 +35939,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
-   "background": "jungle_road",
+   "background": "burned_village",
    "lines": [
     {
      "kind": "Narrate",
@@ -36153,7 +36153,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Burned Village",
-   "background": "jungle_road",
+   "background": "burned_village",
    "lines": [
     {
      "kind": "Narrate",
@@ -36222,7 +36222,7 @@
    "owner": "",
    "episode": -1,
    "title": "Mateo Turns",
-   "background": "camp",
+   "background": "burned_village_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -36595,7 +36595,7 @@
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -36708,7 +36708,7 @@
    "owner": "",
    "episode": -1,
    "title": "Warriors of the River",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -36882,7 +36882,7 @@
    "owner": "",
    "episode": -1,
    "title": "Queen Jaci",
-   "background": "reeds",
+   "background": "floating_city",
    "lines": [
     {
      "kind": "Narrate",
@@ -37223,7 +37223,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Sacred Lagoon",
-   "background": "jungle_river",
+   "background": "sacred_lagoon",
    "lines": [
     {
      "kind": "Narrate",
@@ -37314,7 +37314,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Sacred Lagoon",
-   "background": "jungle_river",
+   "background": "sacred_lagoon",
    "lines": [
     {
      "kind": "Narrate",
@@ -37376,7 +37376,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Captain Carrasco",
-   "background": "jungle_river",
+   "background": "sacred_lagoon",
    "lines": [
     {
      "kind": "Narrate",
@@ -37478,7 +37478,7 @@
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
-   "background": "jungle_river",
+   "background": "sacred_lagoon",
    "lines": [
     {
      "kind": "Narrate",
@@ -37638,12 +37638,12 @@
    "owner": "",
    "episode": -1,
    "title": "Ari Comes Upriver",
-   "background": "reeds",
+   "background": "floating_city",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.",
+     "text": "The evening of the next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.",
      "choices": []
     },
     {
@@ -37798,7 +37798,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "floating_city_night",
      "choices": []
     },
     {
@@ -37873,7 +37873,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "reeds",
+     "bg": "floating_city",
      "choices": []
     },
     {
