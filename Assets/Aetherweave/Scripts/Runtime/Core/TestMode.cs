@@ -7,13 +7,14 @@ namespace Aetherweave
     /// TEST MODE (development only; remove before release). While ticked in Settings:
     /// Aether Gems, Gold, Summon Tickets, Fang Crystals, Forge Embers, Skill Scrolls, Skill Tomes and Atole (plus 99 of every seed, crop and dish)
     /// stay topped up at 999,999 (spending works as usual, then refills), and lodge hearts have no daily limit.
+    /// So are the Bronze, Silver and Gold Totems, which ascend any hero (Kyle, 28 Dec); the ranks climbed with them go back when it ends.
     /// Turning it on remembers your real amounts (in PlayerPrefs, so they survive a restart); turning it off puts them back.
     /// A red TEST MODE badge shows in the top bar while it is on.
     /// </summary>
     public static class TestMode
     {
         public const int Full = 999999;
-        const string Key = "aw.test.on", BackupKey = "aw.test.backup", HeroesKey = "aw.test.heroes";
+        const string Key = "aw.test.on", BackupKey = "aw.test.backup", HeroesKey = "aw.test.heroes", TotemsKey = "aw.test.totems";
 
         public static bool On { get { return PlayerPrefs.GetInt(Key, 0) == 1; } }
 
@@ -52,6 +53,7 @@ namespace Aetherweave
                     for (int i = 0; i < 8; i++) int.TryParse(parts[i], out v[i]);
                     Write(s, v);
                 }
+                RestoreTotems(s);
                 RemoveLentHeroes(s);
                 PlayerPrefs.SetInt(Key, 0);
                 PlayerPrefs.DeleteKey(BackupKey);
@@ -85,10 +87,49 @@ namespace Aetherweave
             bool changed = LendHeroes(s);
             var v = Read(s);
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
+            if (FillTotems(s)) changed = true;
             if (Farm.Count(Farm.SeedId("maize")) < 99) { Farm.FillForTest(); changed = true; }
             if (!changed) return;
             Write(s, v);
             Game.Commit();
+        }
+
+        /// <summary>Tops up the three general Totems. The first time, it remembers your real ones, each hero's own ones and his stars and rank
+        /// (kept apart from the other amounts, so a test mode that was already on when this came in is remembered too).</summary>
+        static bool FillTotems(SaveData s)
+        {
+            if (!PlayerPrefs.HasKey(TotemsKey))
+            {
+                var keep = new List<string>();
+                for (int r = 3; r <= 5; r++) keep.Add(Ascension.General(r).ToString());
+                foreach (var h in s.heroes) if (h != null) keep.Add(h.id + ":" + h.stars + ":" + h.awakening);
+                foreach (var t in s.totems) if (t != null) keep.Add(t.id + ":" + t.count);   // a hero's own Totems are spent first
+                PlayerPrefs.SetString(TotemsKey, string.Join(",", keep.ToArray()));
+                PlayerPrefs.Save();
+            }
+            bool changed = false;
+            for (int r = 3; r <= 5; r++) if (Ascension.General(r) < Full) { Ascension.AddGeneral(r, Full - Ascension.General(r)); changed = true; }
+            return changed;
+        }
+
+        /// <summary>Puts the real Totems back, and each hero to the stars and rank he had: those ranks were bought with test Totems.</summary>
+        static void RestoreTotems(SaveData s)
+        {
+            if (!PlayerPrefs.HasKey(TotemsKey)) return;
+            var parts = PlayerPrefs.GetString(TotemsKey, "").Split(',');
+            s.totems.Clear();
+            for (int i = 0; i < parts.Length; i++)
+            {
+                int n;
+                if (i < 3) { if (int.TryParse(parts[i], out n)) Ascension.AddGeneral(3 + i, n - Ascension.General(3 + i)); continue; }
+                var p = parts[i].Split(':');
+                int stars, rank;
+                if (p.Length == 2 && int.TryParse(p[1], out n)) { s.totems.Add(new PurchaseCount { id = p[0], count = n }); continue; }
+                if (p.Length != 3 || !int.TryParse(p[1], out stars) || !int.TryParse(p[2], out rank)) continue;
+                var h = s.heroes.Find(x => x != null && x.id == p[0]);
+                if (h != null) { h.stars = stars; h.awakening = rank; }
+            }
+            PlayerPrefs.DeleteKey(TotemsKey);
         }
 
         /// <summary>Test mode recruits every hero you don't have (owner, 21 Dec). The ones it adds are remembered, so
