@@ -39932,7 +39932,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then they come over the top. Below them is a wide green plain, and in the middle of it there's a mountain with corners. It takes Tezca a moment to understand that somebody built it.",
+     "text": "Then they come over the top. Below them is a wide green plain, and in the middle of it there's a mountain with corners. Tezca stares at it. Somebody built that.",
      "choices": []
     },
     {
@@ -40595,7 +40595,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hildergrant has picked up a sword from the stones. There's a small mark near the handle. He turns it to the torchlight, and he goes on looking at it.",
+     "text": "Hildergrant has picked up a sword from the stones. There's a small mark near the handle. He turns it to the torchlight, and he can't look away from it.",
      "choices": []
     },
     {
@@ -41427,13 +41427,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: Aldent goes down on one knee. For a moment the summit is silent. Then he gets up.",
+     "text": "Lord Aldent goes down on one knee. His sword rings on the stones. Nobody breathes. They've done it. Tlachi has started to smile.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Iron boots on the stair, a great many of them. Soldiers pour onto the summit from every side, and war-hounds with them. In a few breaths the crew is surrounded by a ring of spears.",
+     "text": "Then they hear a sound. It's quiet, and it's quite friendly. The bull is laughing.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He gets up, and dusts off his knee. And there are iron boots on the stair. Not twenty of them. Hundreds. They pour up on to the summit from every side, until the crew is standing in a ring of spears.",
      "choices": []
     },
     {
@@ -41444,7 +41450,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent walks through the ring to Tezca, slowly, and looks him over the way he did in Wayra's tent. He lifts the satchel off Tezca's shoulder, opens it, and looks at the two shards glowing inside.",
+     "text": "Aldent walks through the ring to Tezca. He lifts the satchel off the prince's shoulder, quite gently. He opens it. The light of two shards shines on his face.",
      "choices": []
     },
     {
@@ -41478,29 +41484,57 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent hangs the satchel at his own belt, beside Ehecatepec's shard. He looks at the Weaver for a long moment, and smiles. Then he speaks again, and Neli's voice goes flat.",
+     "text": "He hangs the satchel on his belt. Then he turns to the Weaver, and says something very softly. Neli waits before she translates it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "My lord says: go home, little prince. Tell your father he is coming. He wants him to wait for it.",
+     "text": "He says that you must miss your home. He says that when the Sunstone is whole, he'll open the door for you himself.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm not leaving them.",
+       "reply": "He says that everybody goes home, in the end."
+      },
+      {
+       "text": "(Say nothing.)",
+       "reply": "He says that you don't have to answer now."
+      }
+     ],
+     "name": "Neli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca doesn't look at the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My lord says: go home, little prince. Tell your father that he's coming. He'd like him to wait for it.",
      "choices": [],
      "name": "Neli"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent turns and walks away down the stair. The ring of spears opens. As Neli passes Tezca, she says something else, not his words but her own, so quietly that only he can hear.",
+     "text": "Aldent puts out a hand for his gloves, and walks away down the stair. The spears move apart.",
      "choices": []
     },
     {
-     "kind": "Stage",
+     "kind": "Narrate",
      "speaker": "",
-     "text": "",
-     "exit": "stride",
-     "choices": [],
-     "name": "Aldent"
+     "text": "Neli goes past last. She stops beside Tezca, with her eyes on the ground. These words are her own.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -41511,35 +41545,90 @@
      "emotion": "sad"
     },
     {
-     "kind": "Background",
-     "speaker": "",
-     "text": "",
-     "bg": "night",
-     "choices": []
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, on the pass above the plain. Nobody has spoken for a long time. Kusi is tying knots round Tlachi's arm. Bram sits apart, looking at nothing.",
+     "text": "She asked him a question once, in a tent in the mountains, about the paintbrushes she'd left at home. He never got to answer it.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Itzel told me to leave them. I didn't listen.",
+     "text": "They were clean.",
      "choices": [],
-     "emotion": "grieving",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...What?",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Your brushes. You asked me if they were clean. They were. Ix Kanul has looked after them all this time.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Her eyes fill. She wipes them quickly, before anybody can see. Then a voice calls her name from below, and she goes.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night_ridge",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, on the pass between the two snow mountains. There are small fires among the rocks, and people round every one. Kusi is running from fire to fire with bandages.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Forty-three! I counted them at the bottom, and I counted them at the top! We did it! We got there bef...",
+     "choices": [],
+     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then he sees their faces, and Tezca's empty shoulder.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He doesn't ask. He sits down by Tlachi, and starts to bandage his arm.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Itzel told me to leave them with her. I had such a good reason.",
+     "choices": [],
+     "emotion": "grieving",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
      "kind": "Say",
      "speaker": "hector",
-     "text": "And I didn't make you.",
+     "text": "It was a good reason. I'd have done the same.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -41547,7 +41636,22 @@
      "text": "He would have come for them anyway. Wherever they were.",
      "choices": [],
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "So he's got three shards now. You've got five at home. And he needs all eight.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says the rest of it. He's coming for the city.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -41556,18 +41660,36 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "centerright"
+     "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca looks up at him. Reyn holds his eyes.",
+     "text": "Tezca looks up at him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I said I'd follow them. I didn't say they'd all be good.",
+     "text": "I said I'd follow them. I never said they'd all be good.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He nods at the fires. By the nearest one, a very small armadillo is asleep on an old fox's lap. Noct is playing something, low and slow.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That one was good.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram is sitting apart from everybody, on a rock, with Durgan's empty scabbard across his knees.",
      "choices": []
     },
     {
@@ -41575,7 +41697,7 @@
      "speaker": "tezca_prince",
      "text": "Bram... I'm sorry about Durgan.",
      "choices": [],
-     "emotion": "grieving"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -41584,7 +41706,7 @@
      "choices": [],
      "emotion": "grieving",
      "enter": "fade",
-     "at": "center"
+     "at": "centerleft"
     },
     {
      "kind": "Choice",
@@ -41593,11 +41715,11 @@
      "choices": [
       {
        "text": "We go home. Now.",
-       "reply": "We go home. Tonight. We get there before he does."
+       "reply": "Tonight. We have to warn my father."
       },
       {
-       "text": "Rest an hour first.",
-       "reply": "An hour. Then we run, and we get there before he does."
+       "text": "Rest for an hour.",
+       "reply": "One hour. Then we run."
       }
      ]
     }
