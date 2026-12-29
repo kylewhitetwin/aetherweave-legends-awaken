@@ -41319,7 +41319,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Mateo.",
+     "text": "So this is him, close up. Lord Aldent, of the Sable Crown. He sold steel to one city after another, so that they'd fight each other. He took Neli from her home. He put chains on heroes, and he wants to put them on everybody else. For that he needs the whole Sunstone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He needs all eight shards. He has one. Tezca has two in his bag. The other five are at home, in Tonatitlan.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes off his gloves, one finger at a time, and gives them to Neli to hold. He draws a broad steel sword. He looks at the crew politely, one after another, like a man choosing from a tray. He stops at the tiger who used to stand behind his chair.",
      "choices": []
     },
     {
@@ -41343,24 +41355,50 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent says something long and low in his own tongue. Neli doesn't translate it. She doesn't need to.",
+     "text": "Aldent says something, long and low, in his own tongue. Neli doesn't translate it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What did he say?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He says that I was the best thing he ever owned.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo draws his sword. His hands are quite steady.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "I know. Traitor. Debt. Paid.",
+     "text": "You gave me my life once, Lord. I have paid you back for it, cut by cut. There is nothing left to pay.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a moment the bull looks almost sad. Then it's gone, and he lifts his sword.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Everyone! Now!",
+     "text": "We're not here to be bought, or owned, or counted. Everyone! Now!",
      "choices": [],
-     "emotion": "yelling",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "yelling"
     },
     {
      "kind": "Choice",
@@ -41369,11 +41407,11 @@
      "choices": [
       {
        "text": "Together!",
-       "reply": "All of us together. He's only one bull!"
+       "reply": "All of us! He's only one bull!"
       },
       {
        "text": "Guard the Weaver!",
-       "reply": "Tlachi, Mateo, keep him off the Weaver!"
+       "reply": "Tlachi! Mateo! Don't let him near the Weaver!"
       }
      ]
     }
