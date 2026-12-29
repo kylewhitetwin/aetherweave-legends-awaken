@@ -41484,7 +41484,99 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He hangs the satchel on his belt. Then he turns to the Weaver, and says something very softly. Neli waits before she translates it.",
+     "text": "Aldent hangs the satchel on his belt. Then he looks round the ring for somebody. His boots have nails in them. Click. Click. Click. He stops in front of Mateo.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Two soldiers push the tiger down on to his knees. His sword is lying on the stones, and his hand is still on it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent puts one finger under Mateo's chin, and lifts it, until they're looking at each other. He straightens Mateo's collar. He's done it a hundred times before. He talks to him in their own tongue, and his voice is low, and nearly kind.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What's he saying? Neli! What's he saying to him?",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...He says that he took in a starving boy, and raised him. He says that he taught him to read, and to bow, and to hold a sword. He's asking if that was nothing.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo answers him with one word.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent slaps him across the face with his bare hand. The sound of it goes right across the summit.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody moves. For the first time since they met him, Mateo looks young.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He says that Mateo told him there was nothing left to pay. He says that there's one thing left.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent puts his boot on Mateo's sword hand. He doesn't stamp. He just leans, slowly, until something breaks.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo doesn't make a sound. He doesn't look away from him, either.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "STOP! Stop it! Please!",
+     "choices": [],
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He says... there. He says that now they're even.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Her voice shakes on the last word. Aldent wipes the bottom of his boot on the stones.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then he turns to the Weaver, and says something very softly. Neli waits before she translates it.",
      "choices": []
     },
     {
@@ -41528,6 +41620,12 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Aldent puts out a hand for his gloves, and walks away down the stair. The spears move apart.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn bends down, and picks up Mateo's sword. He doesn't say anything. He's going to carry it all the way home.",
      "choices": []
     },
     {
@@ -41609,17 +41707,66 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He doesn't ask. He sits down by Tlachi, and starts to bandage his arm.",
+     "text": "He doesn't ask. He sits down in front of Mateo, takes his hand, and starts to tie it to a splint.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "You won't hold a sword with that. Not for a long time.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I have another hand.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What was it? The word you said to him?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo looks at the bandage on his hand for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "\"Thank you.\"",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...What?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He asked me if it was nothing. It was not nothing. That is why it took me so long.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "Itzel told me to leave them with her. I had such a good reason.",
      "choices": [],
-     "emotion": "grieving",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "grieving"
     },
     {
      "kind": "Say",
@@ -41628,15 +41775,13 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "He would have come for them anyway. Wherever they were.",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerright"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -41706,7 +41851,7 @@
      "choices": [],
      "emotion": "grieving",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
     },
     {
      "kind": "Choice",
