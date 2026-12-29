@@ -18356,7 +18356,7 @@
       },
       {
        "text": "What is the Sunstone?",
-       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for fifty years.",
+       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for longer than anyone can remember.",
        "jump": "ask"
       },
       {
@@ -18500,7 +18500,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You woke what no one has woken in fifty years. Your father has forgiven you. The sun may take longer.",
+     "text": "You woke what no one has woken since before this city had a name. Your father has forgiven you. The sun may take longer.",
      "choices": [],
      "name": "Itzel",
      "emotion": "angry"
@@ -29728,6 +29728,14 @@
      "at": "centerright"
     },
     {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Mine. The night the ships came, I asked the stone for somebody to guard my harbour. It sent me a boy. The boar's hound caught hold of his chain before I'd even learned his name. So I hid the stone, where nobody could ask it for another.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "sad"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Footsteps in the corridor. Not steel boots this time. Lighter ones, tapping on the stone. Unhurried.",
@@ -29852,7 +29860,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca isn't laughing. A chain of light runs from the lion's chest to a scarred war-hound in steel, who holds a glowing stone in his fist.",
+     "text": "Tezca isn't laughing. A chain of light runs from the lion's chest to a scarred war-hound in steel, who has the other end of it wrapped round his fist.",
      "choices": []
     },
     {
@@ -30168,7 +30176,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He stops. The first light is coming, and the water is rising fast. On the black rocks above them stands the lion in the blue coat, dripping, sword drawn. Behind him is the war-hound, with the other stone in his fist.",
+     "text": "He stops. The first light is coming, and the water is rising fast. On the black rocks above them stands the lion in the blue coat, dripping, sword drawn. Behind him is the war-hound, with the chain in his fist.",
      "choices": []
     },
     {
@@ -30210,7 +30218,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "It's not him. It's the stone in the hound's fist. If we can get it away from him...",
+     "text": "It's not him. It's the chain. And that's the stone that called him, Pizo. If we can get the two of them together...",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -30231,7 +30239,7 @@
      "text": "",
      "choices": [
       {
-       "text": "Kanek, get that stone!",
+       "text": "Kanek, get that chain!",
        "reply": "Already on it."
       },
       {
@@ -30252,19 +30260,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the spray, Kanek's paw moves once. The stone isn't in the war-hound's fist any more. It's in the air, and then it's in the Weaver's hands, with a thread of light running from it to the lion. The Weaver presses the stone to the thread, and it breaks with a sound like a small copper bell.",
+     "text": "In the spray, Kanek's paw moves once. The chain isn't in the war-hound's fist any more. Pizo throws the wet stone to the Weaver, who presses it against the thread of light. It breaks with a sound like a small copper bell.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The war-hound roars, slams into the Weaver, snatches the stone back, and dives off the rocks. One of Durgan's boats drags him in.",
+     "text": "The war-hound looks at his empty fist. Then he looks at Xico, and dives off the rocks. One of Durgan's boats drags him in.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "He's got it back!",
+     "text": "He's getting away!",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
@@ -47327,7 +47335,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "For fifty years the Sunstone slept. For fifty years, no ships. The year it woke, the ships came. I only tell you what the stars tell me.",
+     "text": "As long as the Sunstone slept, no ships came. The year it woke, they did. I only tell you what the stars tell me.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious",
@@ -49064,6 +49072,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Somewhere in the middle of them all, a black hare is playing something made of bone, so softly that nobody wakes. For once, he's playing for the living.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Balam sits on the top step with his jade sword across his knees. Tezca sits down beside him.",
      "choices": []
     },
@@ -49511,7 +49525,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "With no shard left in anybody's hand, the chains of light snap, all over the city. On the north causeway, a grey wolf warrior lifts his head, and his eyes are his own.",
+     "text": "With every shard back in the Sunstone, the chains of light snap, all over the city. On the north causeway, a grey wolf warrior lifts his head, and his eyes are his own.",
      "choices": []
     },
     {
@@ -50221,7 +50235,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The Sunstone slept for fifty years. You woke it. You carried the stones out to him, and he took them. Your father died at the stone you woke.",
+     "text": "The Sunstone slept for longer than this city has stood. You woke it. You carried the stones out to him, and he took them. Your father died at the stone you woke.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious"
