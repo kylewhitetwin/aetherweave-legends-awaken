@@ -344,7 +344,7 @@ namespace Aetherweave
         static void Ware(Transform row, Sprite icon, int stars, string have, string name, string price, bool can, BtnStyle style, System.Action buy)
         {
             var b = UI.Button(row, null, buy, style);
-            UI.Size(b, 0, 150, 1);
+            UI.Size(b, -1, 150);
             bool forge = style == BtnStyle.Forge;
             var ink = forge ? UI.DarkText : UI.Ink;
             if (icon != null)
