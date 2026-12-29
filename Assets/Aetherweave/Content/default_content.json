@@ -41974,19 +41974,49 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "So this is him, close up. Lord Aldent, of the Sable Crown. He sold steel to one city after another, so that they'd fight each other. He took Neli from her home. He put chains on heroes, and he wants to put them on everybody else. For that he needs the whole Sunstone.",
+     "text": "Lord Aldent turns round at last. He looks at them politely, one after another, like a man choosing from a tray.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "So that's him.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lord Aldent. He sells steel to our cities, so that we'll fight each other. He puts chains on heroes. With the whole Sunstone, he could put them on everybody.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He needs all eight shards. He's got one.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Five are at home. And the other two are in that bag. Stay behind me, young lord.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He needs all eight shards. He has one. Tezca has two in his bag. The other five are at home, in Tonatitlan.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He takes off his gloves, one finger at a time, and gives them to Neli to hold. He draws a broad steel sword. He looks at the crew politely, one after another, like a man choosing from a tray. He stops at the tiger who used to stand behind his chair.",
+     "text": "Aldent takes off his gloves, one finger at a time, and gives them to Neli to hold. He draws a broad steel sword. Then he stops, at the tiger who used to stand behind his chair.",
      "choices": []
     },
     {
@@ -41996,7 +42026,7 @@
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
-     "at": "left"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -42005,7 +42035,7 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "right"
+     "at": "left"
     },
     {
      "kind": "Narrate",
@@ -42018,9 +42048,7 @@
      "speaker": "tezca_prince",
      "text": "What did he say?",
      "choices": [],
-     "emotion": "confused",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "confused"
     },
     {
      "kind": "Say",
