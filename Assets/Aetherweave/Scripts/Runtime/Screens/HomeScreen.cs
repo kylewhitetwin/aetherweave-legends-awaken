@@ -283,7 +283,8 @@ namespace Aetherweave
             var area = UI.Node("Companion", root);
             // everything left of the banner card (620 wide + margins), clear of the icon column on the left
             area.anchorMin = new Vector2(0, 0); area.anchorMax = new Vector2(1, 1);
-            area.offsetMin = new Vector2(HomeBanner.HasArt ? 30 : 150, 0);   // the icon column on the left is only there without the banner art area.offsetMax = new Vector2(-690, 0);
+            area.offsetMin = new Vector2(HomeBanner.HasArt ? 30 : 150, 0);   // the icon column on the left is only there without the banner art
+            area.offsetMax = new Vector2(-690, 0);
 
             var glow = UI.Image(area, ElementInfo.Color(c.element) * new Color(1, 1, 1, 0.45f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(900, 900));
