@@ -1,0 +1,1 @@
+cd /home/claude/repo; R=$(git ls-remote origin main | cut -f1); git merge-base --is-ancestor $R HEAD && git push origin HEAD:refs/heads/main HEAD:refs/heads/ui-phone 2>&1 | tail -2 || echo "REMOTE MOVED $R"
