@@ -49096,25 +49096,87 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "When I was your age, my father brought me up here to see the Sunstone. Asleep, covered in dust. He said, a chief keeps it sleeping. That's all. Keeps it sleeping.",
+     "text": "You asked me once why we never wake it. I said nobody ever told me. That wasn't true.",
      "choices": [],
      "name": "Huemac",
      "enter": "fade",
-     "at": "left"
+     "at": "left",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I was only little. I woke up in the night, and my father wasn't in his bed. So I followed him up here, and hid behind a pillar.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He woke the Sunstone. I'd never seen anything so beautiful. Then somebody stepped out of the light.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops. It's a while before he goes on.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It was very quick. Then he saw me. He could have hurt me. He put down his sword, and the light took him back.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "In the morning the priests found my father. No blade. Nobody there. They said the Sunstone had taken his life, and they took hammers to it. And I let them.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "And I woke it.",
+     "text": "You never told them?",
      "choices": [],
-     "emotion": "grieving",
+     "emotion": "sad",
      "enter": "fade",
      "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You woke it to find a friend. Not to start a war. Those aren't the same thing, whatever anyone tells you.",
+     "text": "I've never told anybody.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And then I woke it.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I saw the light from my window. I ran all the way up here. I thought I was going to be too late again.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "But you woke it to find a friend. Not to start a war. Those aren't the same thing, whatever anyone tells you.",
      "choices": [],
      "name": "Huemac",
      "emotion": "serious"
