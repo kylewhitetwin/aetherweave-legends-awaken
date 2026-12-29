@@ -149,7 +149,7 @@ namespace Aetherweave
                 return;
             }
             eng = new BattleEngine(stageData, team, Game.DB.battle, Real ? System.Environment.TickCount : 7, Real ? outcome.Formation : Game.Formation);
-            if (Real) { outcome.eng = eng; outcome.root = root; eng.heroesHold = outcome.StoryOpeningBattle; if (outcome.NeedsCoach) StartLesson(false); }   // Tezca's lesson in the first fight
+            if (Real) { outcome.eng = eng; outcome.root = root; outcome.clearStage = ClearForResults; eng.heroesHold = outcome.StoryOpeningBattle; if (outcome.NeedsCoach) StartLesson(false); }   // Tezca's lesson in the first fight
             else if (practice) { eng.heroesHold = true; StartLesson(false); }
             eng.NextWave();   // the first wave's enemies
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
@@ -762,6 +762,21 @@ namespace Aetherweave
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
             loop = GameRoot.I.StartCoroutine(Fight());
+        }
+
+        /// <summary>The results screen draws the team itself: the fighters, their effects and the battle's buttons go, the camera
+        /// eases to its resting view, and the place stays behind it (Kyle, 29 Dec).</summary>
+        bool ClearForResults()
+        {
+            if (world == null || stage == null) return false;
+            if (hud != null) { hud.Clear(); hud = null; }
+            if (fx != null) { fx.Clear(); fx = null; }
+            foreach (var f in figs) Drop(f);
+            figs.Clear();
+            foreach (Transform c in root) c.gameObject.SetActive(false);
+            dimTo = 0f; dimFocus = null; bannerText = null;
+            if (scam != null) scam.Release(0f);
+            return true;
         }
 
         /// <summary>Waits this many seconds of battle time (speed and hit-stop applied).</summary>

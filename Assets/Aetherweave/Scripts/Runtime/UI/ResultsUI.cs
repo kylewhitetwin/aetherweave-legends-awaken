@@ -10,13 +10,14 @@ namespace Aetherweave
     /// plaque, each hero's EXP in their painted frame, the rewards in gold rings, a few notes, and three buttons
     /// (the last is the red main action). Used by campaign, event, tower, trial and dungeon results.
     /// </summary>
-    public static class ResultsUI
+    public static partial class ResultsUI
     {
         public class Hero
         {
             public CharacterData c; public int costume, level;
             public float fill = -1f;   // EXP toward the next level; below 0 hides the bar (guests)
             public bool max, levelUp, bondUp;
+            public string pose;        // how he looks after a loss (a chibi pose), or null
             public bool loan;          // lent for the fight (level is the level he fought at)
         }
 
@@ -45,8 +46,9 @@ namespace Aetherweave
         }
 
         public static RectTransform Show(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
-            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1, string[] starLabels = null, string stageTag = null, bool[] lit = null)
+            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1, string[] starLabels = null, string stageTag = null, bool[] lit = null, Fight fight = null)
         {
+            if (fight != null && party != null && party.Count > 0) return Staged(parent, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag, lit, fight);
             var screen = UI.Node("Results", parent);
             UI.Fill(screen);
             screen.SetAsLastSibling();
@@ -356,7 +358,7 @@ namespace Aetherweave
 
         /// <summary>The drop bar under a tapped reward: its name and what it's for. Nothing in it can be pressed; a tap anywhere
         /// outside it puts it away.</summary>
-        static void ShowInfo(RectTransform layer, RectTransform cell, Reward r, float top)
+        static void ShowInfo(RectTransform layer, RectTransform cell, Reward r, float top, bool above = false)
         {
             string title, text = Info(r, out title);
             if (text == null || layer == null || cell == null) return;
@@ -374,10 +376,11 @@ namespace Aetherweave
             UI.Place(outside.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(DesignW * 3f, DesignH * 3f));
             var bar = UI.Node("Bar", root);
             UI.Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(bx, top + 4f), new Vector2(W, H + 16f));
+            if (above) UI.Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(bx, top), new Vector2(W, H + 16f));   // the rings sit low on the screen
             var tip = UI.Image(bar, UI.Gold, UI.Diamond, "Pointer"); tip.raycastTarget = false;
-            UI.Place(tip.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(Mathf.Clamp(x - bx, -W * 0.5f + 40f, W * 0.5f - 40f), -16f), new Vector2(34, 34));
+            UI.Place(tip.rectTransform, new Vector2(0.5f, above ? 0 : 1), new Vector2(0.5f, 0.5f), new Vector2(Mathf.Clamp(x - bx, -W * 0.5f + 40f, W * 0.5f - 40f), above ? 16f : -16f), new Vector2(34, 34));
             var box = UI.Image(bar, new Color(0.07f, 0.058f, 0.049f, 0.99f), UI.RoundedSmall, "Box");
-            UI.Fill(box.rectTransform, 0, 16, 0, 0);
+            UI.Fill(box.rectTransform, 0, above ? 0 : 16, 0, above ? 16 : 0);
             box.raycastTarget = true;   // a tap on the bar itself does nothing
             UI.Trim(box, UI.Gold, true);
             var tt = UI.Text(box.transform, title, 32, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);

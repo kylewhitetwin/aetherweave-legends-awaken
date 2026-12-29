@@ -21,6 +21,8 @@ namespace Aetherweave
         readonly BannerData trial;
         public BattleEngine eng;
         public RectTransform root;   // where the results screen goes
+        /// <summary>Puts the fighters and the battle's buttons away, leaving the place itself behind the results (the battle screen sets it).</summary>
+        public System.Func<bool> clearStage;
         BattleConfig Cfg { get { return Game.DB.battle; } }
 
         public BattleOutcome(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; trial = r.trial; }
@@ -160,7 +162,7 @@ namespace Aetherweave
                 else if (idx >= 0 && idx + 1 < Game.DB.stages.Count && Game.DB.stages[idx + 1] != null && Game.DB.stages[idx + 1].InCampaign)
                 {
                     var next = Game.DB.stages[idx + 1];
-                    nextBtn = new ResultsUI.Btn("Next", () =>
+                    nextBtn = new ResultsUI.Btn("Next stage", () =>
                     {
                         if (StageRules.Required(next) != null) CampaignScreen.ShowCard(next);   // the story picks a fighter there: say so before the fight
                         else CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id));
@@ -170,12 +172,12 @@ namespace Aetherweave
                 if (quiet)
                 {
                     // the muted page, without the fighter's card or "First clear!"
-                    ShowResults(false, stage.id + "  ·  " + stage.displayName, null, rewards, notes,
-                        new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, "The story goes on");
+                    ResultsUI.Show(root, false, "The story goes on", stage.id + "  ·  " + stage.displayName, null, rewards, notes,
+                        new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Again", Retry), nextBtn);
                     yield break;
                 }
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
-                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, -1, null, first ? "First clear!" : null);
+                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Again", Retry), nextBtn, null, -1, null, first ? "First clear!" : null);
             }
             else
             {
@@ -185,7 +187,7 @@ namespace Aetherweave
                     : new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
                 ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
                     new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
-                    new ResultsUI.Btn("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
+                    new ResultsUI.Btn("Try again", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
             }
         }
 
@@ -264,8 +266,10 @@ namespace Aetherweave
             if (gems > 0) { rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems")); notes.Add("<color=#ffc54a>First trial win!</color>"); }
             else if (won) notes.Add("The first-win gems for this trial were already claimed.");
             else notes.Add("Trials give no other rewards and cost nothing, so try again any time.");
-            ShowResults(won, trial.name, Party(null, null), rewards, notes,
-                default(ResultsUI.Btn), new ResultsUI.Btn("Try again", Retry), new ResultsUI.Btn("Summon", Leave), won ? "Trial won" : "Trial over");
+            if (won) ShowResults(true, trial.name, Party(null, null), rewards, notes,
+                default(ResultsUI.Btn), new ResultsUI.Btn("Again", Retry), new ResultsUI.Btn("Summon", Leave), "Trial won");
+            else ShowResults(false, trial.name, Party(null, null), rewards, notes,
+                new ResultsUI.Btn("Summon", Leave), default(ResultsUI.Btn), new ResultsUI.Btn("Try again", Retry), "Defeat");
         }
 
         void EndTower()
@@ -301,14 +305,14 @@ namespace Aetherweave
             bool goOn = won ? DungeonSys.Win(eng.heroes) : false;
             if (!won) DungeonSys.Lose(eng.heroes);
             if (goOn) { DungeonScreen.ShowBlessings(true); return; }
-            DungeonScreen.ShowResult();
+            DungeonScreen.ShowResult(Party(null, null), FightInfo(DungeonSys.State.cleared > 0));
         }
 
         void TowerDefeat()
         {
             var notes = new List<string> { "Later floors expect well-trained heroes: high levels, ascension, weapons, relics and levelled moves (Hero > Skills)." };
             ShowResults(false, tower.displayName + "  ·  Floor " + (floor + 1), Party(null, null), null, notes,
-                new ResultsUI.Btn("Tower", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)), new ResultsUI.Btn("Retry", Retry));
+                new ResultsUI.Btn("Tower", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)), new ResultsUI.Btn("Try again", Retry));
         }
 
         void EventDefeat()
@@ -318,7 +322,7 @@ namespace Aetherweave
                 : "Train your heroes or change your team, then try again." };
             ShowResults(false, StageLabel, Party(null, null), null, notes,
                 new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
-                new ResultsUI.Btn("Retry  (" + EventSys.Cost(mission) + ")", Retry));
+                new ResultsUI.Btn("Try again  (" + EventSys.Cost(mission) + " stamina)", Retry));
         }
 
             // ---------- results (shared layout in ResultsUI) ----------
@@ -331,17 +335,18 @@ namespace Aetherweave
             {
                 if (hu == null || hu.hero == null) continue;
                 var h = Game.Owned(hu.hero.id);
+                string pose = hu.dead ? (list.Count % 2 == 0 ? "hurt" : "downed") : hu.HpRatio < 0.5f ? "hurt" : "guard";   // after a loss
                 if (h == null)
                 {
                     // lent, and not owned: shown at his battle level, without an EXP bar
-                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = hu.level, fill = -1f, loan = true });
+                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = hu.level, fill = -1f, loan = true, pose = pose });
                     continue;
                 }
                 // a loan standing in for your own copy: the level is the loan's, the bar your copy's (who earned the EXP)
                 bool cap = h.level >= Game.LevelCap;
                 list.Add(new ResultsUI.Hero
                 {
-                    c = hu.hero, costume = h.costume, level = hu.loan ? hu.level : h.level, max = cap && !hu.loan, loan = hu.loan,
+                    c = hu.hero, costume = h.costume, level = hu.loan ? hu.level : h.level, max = cap && !hu.loan, loan = hu.loan, pose = pose,
                     fill = cap ? 1f : h.xp / (float)Mathf.Max(1, cfg.XpNeed(h.level)),
                     levelUp = levelled != null && levelled.Contains(hu.hero.ShortName),
                     bondUp = bonds != null && bonds.Contains(hu.hero.ShortName)
@@ -353,7 +358,81 @@ namespace Aetherweave
         void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
             ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null, bool[] lit = null)
         {
-            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag, lit);
+            var fight = FightInfo(won);
+            // the Change team card does what the Team button would
+            if (!won && middle.label == "Team" && fight.tips.Exists(t => t.action == "Change team")) middle = default(ResultsUI.Btn);
+            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag, lit, fight);
+        }
+
+        /// <summary>What the results show about the fight: the best hero of a boss or trial, or what would help after a loss.</summary>
+        public ResultsUI.Fight FightInfo(bool won)
+        {
+            var f = new ResultsUI.Fight { clearStage = clearStage, place = stage != null ? stage.background : null };
+            if (eng == null) return f;
+            if (won)
+            {
+                f.big = IsTrial || (stage != null && (stage.isBoss || stage.HasBoss)) || (IsEvent && mission.kind == EventMissionKind.Trial);
+                BattleUnit best = null;
+                foreach (var h in eng.heroes) if (h != null && h.hero != null && (best == null || h.damageDealt + h.helped > best.damageDealt + best.helped)) best = h;
+                if (best != null) { f.best = best.hero; f.bestCostume = best.costume; f.line = WinLines.For(best.hero); }
+                return f;
+            }
+            if (eng.WaveCount > 1) f.reached = "you reached wave " + Mathf.Clamp(eng.wave + 1, 1, eng.WaveCount) + " of " + eng.WaveCount;
+            Tips(f.tips);
+            return f;
+        }
+
+        static Element Counter(Element foe)
+        {
+            foreach (Element e in System.Enum.GetValues(typeof(Element))) if (ElementInfo.Beats(e, foe)) return e;
+            return foe;
+        }
+
+        /// <summary>Up to three things that would help most, read from the fight that was just lost (Kyle, 29 Dec).</summary>
+        void Tips(List<ResultsUI.Tip> tips)
+        {
+            var solo = stage != null && !IsTrial && !IsTower && !IsDungeon ? StageRules.SoloHero(stage) : null;
+            bool own = !IsTrial && !IsDungeon && solo == null;   // a team the player can change before trying again
+            // the enemies' most common element, against what the team brought
+            if (own && stage != null && !(IsTower && tower.rule == TowerRule.SingleElement))
+            {
+                var count = new Dictionary<Element, int>(); int all = 0;
+                for (int w = 0; w < stage.waves.Count; w++) if (stage.waves[w] != null) foreach (var e in stage.waves[w].enemies) if (e != null) { int n; count.TryGetValue(e.element, out n); count[e.element] = n + 1; all++; }
+                Element top = Element.Ember; int most = 0;
+                foreach (var kv in count) if (kv.Value > most) { top = kv.Key; most = kv.Value; }
+                var beat = Counter(top);
+                int have = eng.heroes.FindAll(h => h != null && h.element == beat).Count;
+                bool more = Game.Save.heroes.Exists(h => { var c = Game.DB.Character(h.id); return c != null && c.element == beat && !Game.Save.team.Contains(h.id); });
+                if (most * 2 >= all && have < 2 && more)
+                    tips.Add(new ResultsUI.Tip { element = beat, title = "Bring " + ElementInfo.Name(beat) + " heroes", text = (most == all ? "Every enemy is " : most + " of the " + all + " enemies are ") + ElementInfo.Name(top) + ".", action = "Change team", onClick = () => GameRoot.I.Navigate(ScreenId.Team) });
+            }
+            var mine = new List<HeroSave>();
+            foreach (var h in eng.heroes) if (h != null && h.hero != null && !h.loan) { var o = Game.Owned(h.hero.id); if (o != null) mine.Add(o); }
+            if (mine.Count > 0)
+            {
+                int bare = Unlocks.Has(Feature.Weapons) ? mine.FindAll(h => string.IsNullOrEmpty(h.weapon)).Count : 0;
+                if (bare > 0) tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("shop_armory"), title = "Give them weapons", text = mine.Count == 1 ? "He fought without one." : bare == 1 ? "One hero fought without one." : bare + " heroes fought without one.", action = "Armory", onClick = () => GameRoot.I.Navigate(ScreenId.Armory) });
+                HeroSave low = mine[0]; float sum = 0;
+                foreach (var h in mine) { sum += h.level; if (h.level < low.level) low = h; }
+                int behind = stage != null ? Mathf.RoundToInt(stage.level - sum / mine.Count) : 0;
+                var lowest = Game.DB.Character(low.id);
+                if (behind >= 1 && low.level < Game.LevelCap && lowest != null && Unlocks.Has(Feature.LevelUp))
+                    tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("heroes"), title = mine.Count == 1 ? "Raise his level" : "Raise your levels", text = (mine.Count == 1 ? "He is " : "Your team is ") + (behind == 1 ? "a level" : behind + " levels") + " under theirs.", action = "Train " + lowest.ShortName, onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, lowest) });
+                if (tips.Count < 3 && Unlocks.Has(Feature.Ascend))
+                    foreach (var h in mine)
+                    {
+                        var c = Game.DB.Character(h.id); int cost; string why;
+                        if (c == null || !Ascension.CanAscend(c, out cost, out why)) continue;
+                        tips.Add(new ResultsUI.Tip { icon = Game.DB.MenuIcon("shop_totems"), title = c.ShortName + " can ascend", text = "You already have the Totems for it.", action = "See " + c.ShortName, onClick = () => GameRoot.I.Navigate(ScreenId.HeroDetail, c) });
+                        break;
+                    }
+                if (own && tips.Count < 3 && !eng.heroes.Exists(h => h != null && h.cls == Role.Healer) && Game.Save.heroes.Exists(h => { var c = Game.DB.Character(h.id); return c != null && c.Class == Role.Healer; }))
+                    tips.Add(new ResultsUI.Tip { icon = UI.HeartFilled, title = "Bring a healer", text = "Nobody on the team could heal.", action = tips.Exists(t => t.action == "Change team") ? null : "Change team", onClick = () => GameRoot.I.Navigate(ScreenId.Team) });
+            }
+            // advice for the next try, when the team itself can't be changed or needs nothing
+            if (tips.Count < 2) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/stat_def"), title = "Guard before a big hit", text = "A guarding hero takes much less damage until his next turn." });
+            if (tips.Count < 2) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/sun_medallion"), title = "Save an Ultimate", text = "Keep one ready for the last wave, where the strongest enemies stand." });
+            if (tips.Count > 3) tips.RemoveRange(3, tips.Count - 3);
         }
     }
 }

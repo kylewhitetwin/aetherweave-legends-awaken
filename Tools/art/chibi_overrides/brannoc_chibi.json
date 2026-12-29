@@ -1,11 +1,66 @@
 {
- "idle": {"neck": [540, 540]},
- "windup": {"neck": [427, 555]},
- "strike": {"neck": [455, 611]},
- "hurt": {"neck": [412, 555]},
- "skill": {"neck": [455, 555]},
- "ultimate": {"neck": [512, 370]},
- "victory": {"neck": [483, 341]},
- "guard": {"neck": [469, 583]},
- "entrance": {"neck": [555, 512]}
+ "idle": {
+  "neck": [
+   540,
+   540
+  ]
+ },
+ "windup": {
+  "neck": [
+   427,
+   555
+  ]
+ },
+ "strike": {
+  "neck": [
+   455,
+   611
+  ]
+ },
+ "hurt": {
+  "neck": [
+   412,
+   555
+  ]
+ },
+ "skill": {
+  "neck": [
+   455,
+   555
+  ]
+ },
+ "ultimate": {
+  "neck": [
+   512,
+   370
+  ]
+ },
+ "victory": {
+  "neck": [
+   483,
+   341
+  ]
+ },
+ "guard": {
+  "neck": [
+   469,
+   583
+  ]
+ },
+ "entrance": {
+  "neck": [
+   555,
+   512
+  ]
+ },
+ "farm_dig": {
+  "gaps": [
+   [
+    595,
+    736,
+    24,
+    25
+   ]
+  ]
+ }
 }

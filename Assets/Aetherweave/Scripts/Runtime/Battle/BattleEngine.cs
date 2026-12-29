@@ -98,6 +98,8 @@ namespace Aetherweave
         public bool Slowed { get { foreach (var b in buffs) if (b.stat == StatKind.SPD && b.value < 0) return true; return false; } }
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
+        /// <summary>Health and shields he gave his allies (with damageDealt: who was the best of the fight).</summary>
+        public float helped;
 
         public float HpRatio { get { return maxHp > 0 ? hp / maxHp : 0; } }
 
@@ -348,6 +350,7 @@ namespace Aetherweave
                 if (over < n)   // not already at full HP
                 {
                     u.hp = Mathf.Min(u.maxHp, u.hp + n);
+                    if (r.source != null) r.source.helped += n - Mathf.Max(0f, over);
                     ev.Add(new BattleEvent { type = BattleEventType.Heal, source = r.source, target = u, amount = Mathf.RoundToInt(n - Mathf.Max(0f, over)), effect = r.effect, element = r.source != null ? r.source.element : u.element });
                 }
                 if (cfg.regrowOverheal && over > 0)
@@ -1586,6 +1589,7 @@ namespace Aetherweave
             if (n <= 0) return;
             float over = t.hp + n - t.maxHp;
             t.hp = Mathf.Min(t.maxHp, t.hp + n);
+            if (src != null) src.helped += n - Mathf.Max(0f, over);
             bool healer = src != null && src.isHero && src.cls == Role.Healer && t.isHero;
             if (healer) t.buffs.RemoveAll(b => b.value < 0); // healers cleanse
             ev.Add(new BattleEvent { type = BattleEventType.Heal, source = src, target = t, amount = n, effect = fx, element = src.element });
@@ -1603,6 +1607,7 @@ namespace Aetherweave
             int n = Mathf.RoundToInt(amount * (t.isHero ? cfg.heroShields : cfg.enemyShields));
             if (cfg.shieldCap > 0) n = Mathf.Max(0, Mathf.Min(n, Mathf.RoundToInt(t.maxHp * cfg.shieldCap - t.shield)));
             t.shield += n;
+            if (src != null) src.helped += n;
             ev.Add(new BattleEvent { type = BattleEventType.Shield, source = src, target = t, amount = n, effect = fx, element = src.element });
         }
 

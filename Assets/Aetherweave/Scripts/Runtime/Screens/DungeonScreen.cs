@@ -209,7 +209,7 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Catch a breath", () => GameRoot.I.Navigate(ScreenId.Dungeon), BtnStyle.Dark), 260, 68);
         }
 
-        public static void ShowResult()
+        public static void ShowResult(List<ResultsUI.Hero> party = null, ResultsUI.Fight fight = null)
         {
             var st = DungeonSys.State;
             var d = DungeonSys.Dungeon;
@@ -225,11 +225,17 @@ namespace Aetherweave
             }
             else notes.Add("No relic today. Clear at least one floor to earn one.");
             notes.Add("A new descent opens at midnight.");
+            if (fight != null && st.cleared == 0)
+            {
+                // the day's news goes first among the cards of a loss
+                if (fight.tips.Count > 2) fight.tips.RemoveRange(2, fight.tips.Count - 2);
+                fight.tips.Insert(0, new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/sym_lock"), title = "No relic today", text = "Clear at least one floor to earn one. A new descent opens at midnight." });
+            }
             var parent = GameRoot.I.Current != null ? GameRoot.I.Current.root : null;
             if (parent == null) { GameRoot.I.Navigate(ScreenId.Dungeon); return; }
             ResultsUI.Show(parent, conquered || st.cleared > 0, conquered ? "Conquered" : "Descent ends",
-                d.displayName + "  ·  " + st.cleared + " / " + d.floors.Count + " floors cleared", null, rewards, notes,
-                default(ResultsUI.Btn), default(ResultsUI.Btn), new ResultsUI.Btn("Continue", () => GameRoot.I.Navigate(ScreenId.Dungeon)));
+                d.displayName + "  ·  " + st.cleared + " / " + d.floors.Count + " floors cleared", party, rewards, notes,
+                default(ResultsUI.Btn), default(ResultsUI.Btn), new ResultsUI.Btn("Continue", () => GameRoot.I.Navigate(ScreenId.Dungeon)), -1, null, null, null, fight);
         }
     }
 }
