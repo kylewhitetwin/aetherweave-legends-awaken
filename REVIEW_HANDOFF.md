@@ -85,7 +85,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
   - Kanek's tally book is his own private marks.
   - Kusi reads knot cords, not glyphs.
   - No quills or ledgers (a letter is fine since v173); use spoken word carried by Mapach, painted glyph books for scribes, or bark paper for painting.
-- Balam is the "Great Chief". The word "lodge" is never used in-world. Only Bartholomew and Lucien say "knight".
+- Huemac is the "Great Chief". The word "lodge" is never used in-world. Only Bartholomew and Lucien say "knight".
 - **Old lore is gone** (the campaign was rewritten 25 Dec): no bound heroes freed as bosses, no Moth Weaver, no stolen threads, no "the Sunwheel pulled me through" for heroes. Summoned-only heroes need a real origin.
 - Every hero's lodge scenes open once he's in Tonatitlan in the campaign. The room and final scene come after the events they mention.
 - Final scenes branch only where the scene before has a choice.
