@@ -37,7 +37,7 @@ namespace Aetherweave
             var k = page.gameObject.AddComponent<KitchenRoom>();
             k.frame = ResultsUI.Frame(page, "Kitchen"); k.stores = stores;
             open = k;
-            if (Farm.Dish(dish) == null) { dish = Farm.Dishes[0].id; foreach (var d in Farm.Dishes) if (Farm.CanCook(d) > 0) dish = d.id; }   // the best he can make now
+            if (Farm.Dish(dish) == null) { dish = Farm.Dishes[0].id; int top = -1; foreach (var d in Farm.Dishes) if (Farm.CanCook(d) > 0 && d.exp > top) { top = d.exp; dish = d.id; } }   // the best he can make now
             k.Draw();
         }
 
