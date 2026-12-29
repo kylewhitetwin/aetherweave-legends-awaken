@@ -1,6 +1,6 @@
 import json,re,os,sys
 os.chdir('/home/claude/repo')
-C='Assets/Aetherweave/Content/default_content.json'; CG='Assets/Aetherweave/Scripts/Editor/Setup/ContentGenerator.cs'
+C=CONTENT_='Assets/Aetherweave/Content/default_content.json'; CG='Assets/Aetherweave/Scripts/Editor/Setup/ContentGenerator.cs'
 raw=open(C,encoding='utf-8').read(); d=json.loads(raw)
 def sub(s,a,b,n=1): assert s.count(a)==n,(a[:90],s.count(a)); return s.replace(a,b)
 def edit(f,fn):
@@ -70,6 +70,7 @@ def save(ver,why,player,hand,ids):
             x=SC.get(ST[s].get(e) or '')
             if x:
                 for l in x['lines']: assert not l.get('emotion') or l['emotion'].capitalize() in emo,l
+    assert C==CONTENT_, 'C was overwritten'
     open(C,'w',encoding='utf-8',newline='').write(json.dumps(d,ensure_ascii=False,indent=1)+('\n' if raw.endswith('\n') else ''))
     for s in ids:
         f='Tools/story/campaign_ch%s.py'%s.split('-')[0]

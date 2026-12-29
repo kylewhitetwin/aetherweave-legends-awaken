@@ -5916,12 +5916,12 @@
   },
   {
    "id": "10-4",
-   "name": "The Race Begins",
+   "name": "The Race East",
    "chapter": 9,
    "level": 43,
    "boss": false,
    "intro": "stage_10-4",
-   "outro": "",
+   "outro": "stage_10-4_after",
    "place": "road",
    "power": 0.45,
    "attack": 0.986,
@@ -5956,7 +5956,13 @@
    "outro": "",
    "power": 1.0,
    "place": "",
-   "waves": []
+   "waves": [],
+   "joins": [
+    "noct"
+   ],
+   "joinLines": [
+    "The living are a harder audience. I'll need the practice."
+   ]
   },
   {
    "id": "10-6",
@@ -39339,27 +39345,27 @@
    "owner": "",
    "episode": -1,
    "title": "Kanek's Confession",
-   "background": "steps",
+   "background": "mazatl_garden_night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, at the foot of the palace steps, on the evening they came home. Kanek turns his tally book over in his hands, and doesn't open it.",
+     "text": "The hour before dawn. The Weaver wakes Tezca. They step over the others, and go down to the gate between the marigolds.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Little prince. I need to tell you something, and I need to tell it before I lose my nerve. Again.",
+     "text": "I was going to go away again. I've done that three times tonight.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "sad",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Again?",
+     "text": "What's wrong?",
      "choices": [],
      "emotion": "confused",
      "enter": "fade",
@@ -39368,27 +39374,40 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I've lost it every night since Chalchapan.",
+     "text": "You owe me a favour, little prince. I'm using it now.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "serious"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He holds up the tally book.",
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Now? What is it? A boat?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Before I ever met you, a grey mockingbird came to my boat with a sack of cacao beans and gold dust. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself.",
+     "text": "I'm using my favour. Hear me to the end.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence on the steps.",
+     "text": "Kanek has never wasted anything in his life. Tezca sits down on the garden wall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Before I ever met you, a grey mockingbird came to my boat, with a sack of cacao beans and gold dust. She bought my charts. Every reef, every channel, every safe harbour, from the islands to the coast below Ehecatepec. The best charts there are. I drew them myself.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. Behind Tezca, Tlachi has sat up on his mat. He's been a guard for too long to sleep through a voice at a gate.",
      "choices": []
     },
     {
@@ -39403,58 +39422,151 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "That's how. I stopped marking this the day I met you. I couldn't put you in it.",
+     "text": "That's how. Without them, ships that size break their backs on the first reef. I sold him the whole coast, for one sack.",
      "choices": [],
-     "emotion": "teary"
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Why tell us now?",
+     "text": "Did you know what they were?",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Because tonight, in the harbour, a fisherman told me the white sails have been off that coast for a moon. And I drew them the way.",
+     "text": "I knew that they paid too much. I know what that means. I've always known. I just didn't ask.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Running feet. A small grey mouse takes the palace steps three at a time and nearly falls up the last one.",
+     "text": "Tezca is thinking about a little wooden boat, bumping against a black post.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why are you telling me now?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I write everything down. Every debt. The day I met you, I stopped, because I couldn't put you in the book.",
+     "choices": [],
+     "emotion": "teary"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He has to stop for a moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "And because tonight, in the harbour, a fisherman told me where the white sails are now. They're lying off Ehecatepec. I drew them the way there.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Is that the end?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "That's the end.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kanek waits. He's bargained with everybody on the coast, and he has no idea what this is going to cost.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm so angry with you.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Yes.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Don't go anywhere.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "...What?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm angry. I'm not finished with you. Those are different things. Don't go anywhere.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Running feet, in the lane. A small grey mouse comes round the corner so fast that he hits the gate.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "Prince Tezca! The Great Chief! Ehecatepec! Ehecatepec has opened its gates to the lord of the ships!",
+     "text": "Prince Tezca! The Great Chief wants you! Ehecatepec has opened its gates! To the lord of the ships!",
      "choices": [],
      "emotion": "surprised",
      "enter": "fade",
      "at": "centerright"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them in the garden, Mateo shuts his eyes.",
+     "choices": []
+    },
+    {
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "council",
+     "bg": "council_eve",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
+     "text": "The council chamber, by torchlight. Ehecatepec is three days' walk to the east, on the far side of the two snow mountains. It's the holy city of the wind, built round the greatest pyramid anybody has ever made.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "The priests welcomed him as a guest. A feast in the great plaza. That was four days ago. A trader who got out over the wall told the runners. Nobody else has come out since.",
+     "text": "The priests let him in as a guest! With a feast, in the great plaza! That was four days ago. One trader got out over the wall. Nobody has come out since.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -39470,59 +39582,179 @@
     },
     {
      "kind": "Say",
-     "speaker": "kael",
-     "text": "Durgan will be at his side.",
+     "speaker": "tezca_prince",
+     "text": "He told me. In the tent. \"I have priests to visit in the north.\" He told me, and I didn't know what it meant.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "sad",
      "enter": "fade",
      "at": "centerleft"
     },
     {
      "kind": "Say",
-     "speaker": "bram",
-     "text": "Then I'm going.",
+     "speaker": "",
+     "text": "Why priests? They have no army. They have no gold. They have a temple full of wind.",
      "choices": [],
-     "emotion": "determined",
+     "name": "Itzel",
      "enter": "fade",
      "at": "centerright"
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "You're all going. Tonight.",
+     "speaker": "kael",
+     "text": "He doesn't visit people. He visits stones.",
      "choices": [],
-     "name": "Balam",
-     "emotion": "serious"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Itzel looks at the satchel at Tezca's hip, where the two new shards glow through the cloth.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Those stones belong on the cushion with the others, prince.",
-     "choices": [],
-     "name": "Itzel",
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca is counting on his fingers.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "There's no time to set them. I'll bring them back.",
+     "text": "Ek'chan. Chalchapan. The mountains. The river. Everywhere he's gone, there was a shard. And there's one that we've never found.",
      "choices": [],
-     "emotion": "determined",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...The wind priests let nobody up to their temple. Nobody. I asked them why once. They said that the wind doesn't like visitors.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What would you hide, if you never let anybody look?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody answers. Nobody knows. But they've all had the same thought.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Who will be with him, if you're right?",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Durgan. The boar. He is always at my lord's side.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then you'll take Bram. He's the only man I know who was hit by that boar, and asked him to do it again. Somebody wake him. Stand well back.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at Kusi.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You've only just arrived, runner. This isn't your road.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I carried his letters, Great Chief. A whole moon, up and down the mountain. I didn't know. By the time I got to the bridge, there were nine thousand people standing on it.",
+     "choices": [],
+     "emotion": "sad",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at Kanek, who has not moved from his pillar.",
+     "text": "For once, he isn't smiling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "I'd like to get somewhere before he does. Just one time. And I'm the fastest you've got.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Then run in front.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "If we leave now, we might not be too late.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at his son for a long time. One day. He'd given him one day.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Go. All of you.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Itzel holds out her hands for the satchel. The two new shards are glowing through the cloth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Leave those with me, prince.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Somebody's been counting our guards, Itzel. I don't want all seven in one room. Two of them stay with me.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's a good reason. That's the worst thing about it, later.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam turns to Kanek, who has come in last, and is standing by a pillar with his ears down.",
      "choices": []
     },
     {
@@ -39530,7 +39762,8 @@
      "speaker": "",
      "text": "And this one?",
      "choices": [],
-     "name": "Balam"
+     "name": "Balam",
+     "emotion": "serious"
     },
     {
      "kind": "Choice",
@@ -39539,18 +39772,18 @@
      "choices": [
       {
        "text": "He told us the truth.",
-       "reply": "He didn't have to tell us, Father. He did."
+       "reply": "He told me the truth, Father. Nobody made him."
       },
       {
        "text": "Keep him here.",
-       "reply": "Keep him here, Father. We'll decide when I'm back."
+       "reply": "Keep him here, Father. I'm not finished being angry with him."
       }
      ]
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "He stays in the palace, under guard, until you come home. Then we'll talk about charts.",
+     "text": "He stays in the palace, under guard. When you come home, we'll talk about charts.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -39558,11 +39791,25 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "...Fair. More than fair.",
+     "text": "...That's fair. That's more than fair.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the top of the steps, Balam takes his son by the shoulder.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're always late. Be late again, if you have to. But come home.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
     }
    ]
   },
@@ -39570,13 +39817,160 @@
    "id": "stage_10-4",
    "owner": "",
    "episode": -1,
-   "title": "The Race Begins",
+   "title": "The Race East",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Out over the causeway at midnight, at a run. Beasts on the shore road, driven out of the hills by the marching of something big.",
+     "text": "They run. The long causeway goes east across the lake, and behind them the city is still asleep. It's three days to Ehecatepec, or two and a half if nobody sits down. Kusi sets the pace.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "The runner said \"boar\". I had one boot on before he'd finished.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Don't look at how far it is! Look at the next stone!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Which one?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "That one!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I hate that one.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the shore road, Reyn throws up one paw. There are eyes in the dark, a lot of them, coming fast. Wolves, and boars, and things from the high woods that never come down to the lake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "They're not hunting. They're running away.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "From what?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "From where we're going.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-4_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Pass",
+   "background": "high_road",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The third morning. The pass between the two snow mountains. The air is so cold and so thin that it hurts to breathe it. Bram stopped complaining yesterday. That's how tired they are.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Isn't it LOVELY? Proper air!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody else is able to answer him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then they come over the top. Below them is a wide green plain, and in the middle of it there's a mountain with corners. It takes Tezca a moment to understand that somebody built it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...It's bigger than ours.",
+     "choices": [],
+     "emotion": "awe",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Beside it, a thin line of smoke is going up from the city.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Cooking fires?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo looks at it for a long time. He was a soldier for many years, and he knows what a city's breakfast looks like.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "No.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "After that, Kusi doesn't need to set the pace.",
      "choices": []
     }
    ]
@@ -39591,13 +39985,75 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Ehecatepec. The gates stand open. No guards, no traders, no music. The streets toward the great plaza are empty, and the closer they come, the quieter the crew goes.",
+     "text": "Evening. The gates of Ehecatepec are standing open, and nobody is guarding them.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The great plaza is empty too, except for what was left behind: flower garlands trodden into the stones, sandals, an overturned drum, a feast table on its side. Over everything, the pyramid, and on its summit a thin thread of smoke.",
+     "text": "It's the city of the wind. Every house has a little clay whistle on its roof, so that the wind can sing when it goes by. They're all still singing. It's the only sound there is.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In every doorway, the curtain is tied back. There's supper on the mats, days old. In one house, there's a board game on the floor, with the beans still on it. Somebody was winning. In another, there's a ball of maize dough with one small handprint in it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Hello?",
+     "choices": [],
+     "emotion": "frightened",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It comes back to him off the walls. Four days ago, he was saying hello to a whole market.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn has crouched down in the middle of the street. He runs one finger along the stones, and looks at it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "This has been swept. Today.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Who'd sweep an empty city?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn doesn't know. But he stops putting his feet down so hard.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The closer they come to the great plaza, the quieter it gets. Even the whistles stop. Then the street ends.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Flower garlands, trodden into the stones. An overturned drum. A long feast table, on its side, and a whole roast turkey that nobody ever cut. There's still copal burning in one bowl, sweet and thin. And sandals. There are hundreds and hundreds of sandals, in every size.",
      "choices": []
     },
     {
@@ -39607,12 +40063,12 @@
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
-     "at": "left"
+     "at": "centerright"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody answers him. Kusi sits down on the steps of the plaza very suddenly, as if his legs have stopped.",
+     "text": "Nobody answers him. Kusi sits down on the steps, very suddenly, as if his legs had stopped.",
      "choices": []
     },
     {
@@ -39620,22 +40076,40 @@
      "speaker": "kael",
      "text": "I have seen this before. Across the sea. A city that opened its gates.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "sad",
      "enter": "fade",
-     "at": "right"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "And?",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "And then this.",
+     "text": "And then this. I was standing guard outside. I heard the music stop. I didn't go in to look.",
+     "choices": [],
+     "emotion": "grieving"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca has picked up a sandal. It's very small. He looks round for the other one. He goes on looking for quite a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There has to be another one.",
      "choices": [],
      "emotion": "grieving"
     },
@@ -39646,7 +40120,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Tochin, its strap snapped.",
+     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks something up from the stones: a scabbard, long enough for a sword that's taller than Tochin. The strap has snapped.",
      "choices": []
     },
     {
@@ -39656,19 +40130,167 @@
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
-     "at": "centerright"
+     "at": "left"
     },
     {
      "kind": "Picture"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then they hear it. It's very low, and it's coming from the far side of the plaza. It isn't a drum, and it isn't a flute. None of them has ever heard anything like it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A black hare in torn black and red is sitting on the temple steps, playing on something made of bone. One of his long ears is turned toward them. The other one is turned toward the plaza, as if somebody there were still talking. In front of him, the sandals have been put in rows. They're in pairs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "You'll be looking for this.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He's holding out one very small sandal.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca walks over, and puts the other one down next to it. He does it very carefully.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Thank you. Noct. I play for the dead. They were here first, so if you don't mind, I'll finish.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He finishes. Nobody moves until he does.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Did you see what happened?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "No. I come after. I always come after. I was up in the hills, and I heard a whole city go quiet at once. People think that quiet is nothing. It isn't.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I don't know their names. So I'm giving them a note each. I've been here for days. I'm about halfway.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "What are you playing them?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "That one was a baker. I think. He had flour in the straps. So it's a warm one. It goes up at the end.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plays three notes. Somehow, it does sound like bread.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "This one danced. Look at the heels.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram doesn't say anything. He sits down on the step beside him.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Movement. The storehouses, east side. Someone's hiding.",
+     "text": "Is anybody left alive?",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Listen.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He lays his hand flat on the strings. They listen. There's the wind. There's a loose curtain. And then, a long way off to the east, there's one tiny cough, with a hand over it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "The storehouses. They're trying very hard not to be heard. I didn't go in. I'm told that I don't have a comforting face.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "Come and play for the living.",
+       "reply": "...They're a much harder audience."
+      },
+      {
+       "text": "You can finish it after.",
+       "reply": "After. Yes. There's usually an after. That's when I'm busy."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He gets up, and looks back at the rows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Excuse me. I won't be long.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He isn't talking to the crew.",
+     "choices": []
     }
    ]
   },
