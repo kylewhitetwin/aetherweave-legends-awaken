@@ -6,7 +6,7 @@ For the next chat. Read this first, then the top of `HANDOFF.md`. Kyle is on his
 You are Kyle's game tester and developer for **Sunweaver: Threads of Dawn**. Finish the story continuity and pacing pass: **Chapter IX (from 9-4), then X, then XI**. Then **tell Kyle that Act 1 is finished**, and write a handoff for **battle balancing**, which gets its own chat.
 
 ## Where it stands
-- Content **v335**. Chapters I to X are done, reread line by line, and on Kyle's PC. All tests pass. `CampaignVersion` 13; the next cut (Chapter XI) uses 14.
+- Content **v347**. Chapters I to X are done, reread line by line, and on Kyle's PC. All tests pass. `CampaignVersion` 13; the next cut (Chapter XI) uses 14.
 - **Kyle said "don't move on to chapter 11" (28 Dec, evening). Chapter XI is NOT started. Wait for his word.**
 - Not seen in Unity by Kyle yet: he runs **Aetherweave > Setup > Apply Content Update**.
 - Muse: Chapter IX and X pictures are in. One fix is waiting: the small lantern on the left wall of `bg_wind_plaza`.
@@ -21,6 +21,8 @@ You are Kyle's game tester and developer for **Sunweaver: Threads of Dawn**. Fin
 - Show scene text with SendUserMessage, then one card with ready options, recommended first. **One mission at a time (Kyle, 28 Dec).** Say what a new player needs to know, and check `Tools/story/repeats.py`. **He approves every new line and every big change first.**
 - "Needs more" or "I want to change something" with no detail: ask what, with a multi-select card.
 - If he does not answer something, use the recommended option and tell him.
+- **Narration (Kyle, 28 Dec):** the characters talk through the action; the narrator keeps the moments when nobody can speak. Aim for about 40% (`Tools/story/talk.py 9 10`). Done: 9-2, 9-3, 9-7, 9-8, 10-2, 10-4, 10-5, 10-7 to 10-11. Still about 60%: 9-1, 9-5, 9-9, 9-10, 10-12, 10-13. A hero who is new to somebody can ask, so the others explain.
+- **Plain sentences**, no clever comparisons where a plain line will do. Watch for "he looks at", "nobody says" and "it goes quiet".
 - In every scene: where they are, where they are going, and why. Clear, interesting, no filler. He likes long scenes and kept Chapter VIII's long ones.
 - Check each mission's background. Use one the game has and tell him, or a stand-in, and put it on Muse's list. **Art always wins over words** (Aurelian: gold crown, green eyes. Aldent: black and red, gold-tipped horns).
 - Heroes join as level 1 rewards with a line of their own and a wall print.
