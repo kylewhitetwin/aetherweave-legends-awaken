@@ -39,7 +39,7 @@ namespace Aetherweave
                 var bub = UI.Image(f, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble"); bub.raycastTarget = false; ResultsUI.At(bub.rectTransform, 50, 56, 610, 184);
                 UI.BubblePaper(bub, 184); UI.Trim(bub, UI.Sandstone, true);
                 ResultsUI.Line(bub.transform, c.ShortName, 27, new Color32(138, 74, 26, 255), 30, 16, 540, 34, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
-                ResultsUI.Line(bub.transform, Game.DB.Greeting(c, System.DateTime.Now.Hour), 31, new Color32(42, 26, 16, 255), 30, 52, 552, 116, false, TextAnchor.UpperLeft, 0).fontStyle = FontStyle.Italic;
+                ResultsUI.Line(bub.transform, Birthdays.Greeting(c), 31, new Color32(42, 26, 16, 255), 30, 52, 552, 116, false, TextAnchor.UpperLeft, 0).fontStyle = FontStyle.Italic;
             }
             var pan = UI.Image(f, new Color(0.098f, 0.078f, 0.066f, 0.97f), UI.Rounded, "Panel"); ResultsUI.At(pan.rectTransform, 700, 50, 1180, 980);
             UI.Trim(pan, Color.white);

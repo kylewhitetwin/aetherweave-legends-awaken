@@ -103,6 +103,20 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var solo=new SaveData(); var one=new List<CharacterData>{extra}; bool alone=Greeter.Draw(solo,one,gr)==extra&&Greeter.Draw(solo,one,gr)==extra;
   Check(once&&row&&next&&rest==7&&!left.Contains(extra.id)&&alone,"daily greeter: a full round before a repeat, never twice running, a new hero next ("+once+row+next+rest+alone+")");
   int homes=0; string miss=""; foreach(var cc in db.characters) if(cc!=null){ if(HearthPlaces.Get(HearthPlaces.HomeOf(cc.id))!=null) homes++; else miss+=cc.id+" "; } Check(miss=="","every hero has a place for his room ("+homes+") "+miss); }
+{ // birthday letters (29 Dec): one of each from every hero, on the right day, once a year
+  string none="", off=""; string[] mon={"January","February","March","April","May","June","July","August","September","October","November","December"};
+  foreach(var cc in db.characters) if(cc!=null&&cc.FormGroup==cc.id&&!cc.unreleased){ var o=BirthdayLetters.Get(cc.id); if(o==null){ none+=cc.id+" "; continue; }
+    if(string.IsNullOrEmpty(o.yours)||string.IsNullOrEmpty(o.yoursSay)||string.IsNullOrEmpty(o.his)||string.IsNullOrEmpty(o.hisSay)) none+=cc.id+"! ";
+    var pr=HeroProfiles.Get(cc.id); var mm=pr==null?null:System.Text.RegularExpressions.Regex.Match(pr.birthday??"",@"(\d+) ("+string.Join("|",mon)+")"); if(mm!=null&&mm.Success&&!(o.month==System.Array.IndexOf(mon,mm.Groups[2].Value)+1&&o.day==int.Parse(mm.Groups[1].Value))) off+=cc.id+" "; }
+  Check(none==""&&off=="","birthday letters: every hero has his, on the day his profile says ("+BirthdayLetters.All.Count+") "+none+off);
+  var SB=Game.Save; var om=SB.mail; var od=SB.mailDelivered; string ob=SB.birthday, ol=SB.lastBirthday; var trio=new List<CharacterData>{db.Character("tezca"),db.Character("kemmet"),db.Character("toma")};
+  System.Func<string,int> on=d=>Birthdays.Deliver(SB,trio,System.DateTime.Parse(d)); System.Action wipe=()=>{ SB.mail=new List<MailSave>(); SB.mailDelivered=new List<string>(); SB.lastBirthday=""; SB.birthday=""; };
+  wipe(); bool his=on("2027-05-31")==0&&on("2027-06-01")==1&&on("2027-06-02")==0&&SB.mail[0].hero=="tezca"&&SB.mail[0].rewards.Count==2&&on("2028-06-08")==1&&on("2029-06-09")==0;
+  wipe(); bool wrap=on("2028-01-04")==1&&SB.mail[0].hero=="kemmet"&&on("2028-01-05")==0&&on("2028-12-31")==1; bool moon=on("2028-10-02")==0&&on("2028-10-03")==1;
+  wipe(); SB.birthday="02-29"; bool mine=on("2027-02-27")==0&&on("2027-02-28")==1&&on("2027-03-01")==0&&SB.mail[0].letters.Count==3&&on("2028-02-28")==0&&on("2028-02-29")==1;
+  SB.birthday="07-20"; bool twice=on("2028-07-20")==0&&on("2029-07-25")==1; SB.birthday=""; bool unset=on("2030-07-20")==0;
+  Check(his&&wrap&&moon&&mine&&twice&&unset,"birthday letters: due on the day, a little late still counts, once a year even if the date is changed ("+his+wrap+moon+mine+twice+unset+")");
+  SB.mail=om; SB.mailDelivered=od; SB.birthday=ob; SB.lastBirthday=ol; }
 { // test mode's signature weapons: lent at full rank, and everyone's own put back (29 Dec)
   bool tm=TestMode.On, mw=TestMode.MaxWeapons; TestMode.Set(false); TestMode.MaxWeapons=false; var SV=Game.Save; bool mine=SV.heroes.Count==0; if(mine) SV.heroes.Add(new HeroSave{id="tezca"}); var a0=SV.heroes[0]; string w0=a0.weapon; int n0=SV.weapons.Count;
   WeaponData own=null; foreach(var w in db.weapons) if(!w.IsSignature&&w.CanEquip(db.Character(a0.id))) { own=w; break; } var real=new WeaponItem{uid="wTest1",id=own.id,asc=2}; SV.weapons.Add(real); a0.weapon="wTest1";

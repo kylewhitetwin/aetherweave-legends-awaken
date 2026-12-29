@@ -170,7 +170,8 @@ namespace Aetherweave
         /// <summary>Bond points a gift gives: a Honey Treat or the gold gift. Every hero takes them the same.</summary>
         public static int GiftBond(string heroId, bool treat)
         {
-            return treat ? Cfg.treatBond : Game.DB.giftBond;   // not a treat: the gold gift
+            int times = !string.IsNullOrEmpty(heroId) && Birthdays.IsHis(Game.Card(heroId), Game.Clock) ? Birthdays.GiftBondTimes : 1;   // twice on his birthday (Kyle, 29 Dec)
+            return times * (treat ? Cfg.treatBond : Game.DB.giftBond);   // not a treat: the gold gift
         }
 
         /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>

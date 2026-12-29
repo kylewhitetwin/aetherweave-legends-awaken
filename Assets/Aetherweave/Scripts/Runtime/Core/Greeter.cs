@@ -17,6 +17,19 @@ namespace Aetherweave
             var s = Game.Save;
             if (s.greetDate == Game.Today) foreach (var c in Game.OwnedCharacters()) if (c.FormGroup == s.greeter) return c;
             s.greetDate = Game.Today;
+            // on a hero's birthday it's him (Kyle, 29 Dec); it counts as his turn
+            var born = Birthdays.Today(Game.OwnedCharacters(), Game.Clock);
+            if (born.Count > 0)
+            {
+                var b = born[Game.Clock.Year % born.Count];
+                if (s.greeted == null) s.greeted = new List<string>();
+                if (s.greetKnown == null) s.greetKnown = new List<string>();
+                s.greeter = b.FormGroup;
+                if (!s.greeted.Contains(b.FormGroup)) s.greeted.Add(b.FormGroup);
+                if (s.greetKnown.Count > 0 && !s.greetKnown.Contains(b.FormGroup)) s.greetKnown.Add(b.FormGroup);
+                Game.Commit();
+                return b;
+            }
             return Next();
         }
 

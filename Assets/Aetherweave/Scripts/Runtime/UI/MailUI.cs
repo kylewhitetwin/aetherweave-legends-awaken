@@ -17,6 +17,7 @@ namespace Aetherweave
 
         RectTransform frame;
         MailSave cur;
+        int leaf;   // which letter of a birthday bundle is open
         string says;
         int sayAt;
         float listAt = 1f;
@@ -90,8 +91,9 @@ namespace Aetherweave
             var back = UI.Button(frame, "‹ Back", Close, BtnStyle.Dark, 34); At((RectTransform)back.transform, 30, 24, 230, 110);
             ResultsUI.Line(frame, "Mail", 60, UI.Gold, 292, 38, 400, 80, true, TextAnchor.MiddleLeft, 3).fontStyle = FontStyle.Bold;
             DrawList();
+            writer = Writer();
             if (cur != null) DrawLetter();
-            DrawMapach();
+            if (writer != null) DrawWriter(); else DrawMapach();
         }
 
         void DrawList()
@@ -136,7 +138,7 @@ namespace Aetherweave
             }
             var s = Sheet(cell, tied ? "paper_folded" : "paper_small", left, 0, 532, 166);
             if (!on && !gift && x.read) s.color = new Color(0.74f, 0.71f, 0.68f, 1f);
-            UI.Click(s, () => { if (cur == x) return; cur = x; says = null; Read(); Draw(); });
+            UI.Click(s, () => { if (cur == x) return; cur = x; leaf = 0; says = null; Read(); Draw(); });
             Pic(s.transform, Art("glyph_" + MailSys.GlyphOf(x)), 20, 24, 112, 112);
             var t = ResultsUI.Line(s.transform, x.title, 29, Ink, 146, 20, 366, 44, false, TextAnchor.MiddleLeft, 0); t.fontStyle = FontStyle.Bold;
             ResultsUI.Line(s.transform, x.from, 27, Clay, 146, 64, 250, 38, false, TextAnchor.MiddleLeft, 0);
@@ -145,12 +147,61 @@ namespace Aetherweave
             if (gift || !x.read) Pic(s.transform, UI.Circle, 494, 10, 28, 28).color = new Color32(200, 34, 28, 255);
         }
 
+        CharacterData writer;
+        bool Bundle { get { return cur != null && cur.letters != null && cur.letters.Count > 0; } }
+
+        /// <summary>The hero who stands beside a birthday letter; null for ordinary mail, which Mapach hands over.</summary>
+        CharacterData Writer()
+        {
+            if (cur == null) return null;
+            string card = cur.hero;
+            if (Bundle) { leaf = Mathf.Clamp(leaf, 0, cur.letters.Count - 1); card = cur.letters[leaf]; }
+            return BirthdayLetters.Get(card) == null ? null : Birthdays.Hero(card);
+        }
+
+        void DrawWriter()
+        {
+            var h = Game.Owned(writer.id); int costume = h != null ? h.costume : 0;
+            var portrait = writer.GetPortrait(costume); var tint = writer.GetTint(costume);
+            Sprite art = null;
+            if (portrait != null)
+            {
+                if (costume == 0) { art = Resources.Load<Sprite>("Reactions/" + portrait.name + "_pleased"); if (art == null) art = Resources.Load<Sprite>("Reactions/" + writer.id + "_pleased"); }
+                if (art == null) art = Resources.Load<Sprite>("HomeCutouts/" + portrait.name);
+            }
+            RawImage body = art != null ? HomeScreen.CutoutArt(frame, art, tint) : portrait != null ? UI.FadedArt(frame, portrait, tint) : null;
+            var o = BirthdayLetters.Get(writer.FormGroup);
+            Bubble(writer.ShortName, Bundle ? o.yoursSay : o.hisSay);
+            if (body != null)
+            {
+                At(body.rectTransform, 1376, 486, 594, 594);
+                body.raycastTarget = true;
+                var hop = body.gameObject.AddComponent<HappyHop>();
+                UI.Click(body, () => { AudioManager.I.Sfx("heart"); hop.Hop(20f); }, false);
+            }
+            if (!Bundle || cur.letters.Count < 2) return;
+            // through the bundle, one letter at a time, round and round
+            int n = cur.letters.Count;
+            var prev = UI.Button(frame, "‹", () => { leaf = (leaf + n - 1) % n; Draw(); }, BtnStyle.Dark, 44); At((RectTransform)prev.transform, 1452, 386, 130, 108);
+            var next = UI.Button(frame, "›", () => { leaf = (leaf + 1) % n; Draw(); }, BtnStyle.Gold, 44); At((RectTransform)next.transform, 1762, 386, 130, 108);
+            ResultsUI.Line(frame, (leaf + 1) + " of " + n, 36, UI.GoldBright, 1584, 386, 176, 108, false, TextAnchor.MiddleCenter, 3).fontStyle = FontStyle.Bold;
+        }
+
+        Text Bubble(string who, string line)
+        {
+            var bub = UI.Image(frame, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble"); At(bub.rectTransform, 1452, 160, 440, 210);
+            UI.BubblePaper(bub, 210); UI.Trim(bub, UI.Sandstone, true);
+            ResultsUI.Line(bub.transform, who, 27, new Color32(138, 74, 26, 255), 28, 16, 380, 34, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
+            var t = ResultsUI.Line(bub.transform, line, 31, Ink, 28, 54, 386, 138, false, TextAnchor.UpperLeft, 0); t.fontStyle = FontStyle.Italic;
+            return t;
+        }
+
         void DrawLetter()
         {
             const float X = 622, Y = 34, W = 800, H = 1024;
             var s = Sheet(frame, "paper_large", X, Y, W, H); s.raycastTarget = true;
             var p = s.transform;
-            Pic(p, Art("glyph_" + MailSys.GlyphOf(cur)), W * 0.5f - 92, 36, 184, 184);
+            Pic(p, Art("glyph_" + (Bundle && writer != null ? Birthdays.Sign(writer) : MailSys.GlyphOf(cur))), W * 0.5f - 92, 36, 184, 184);
             ResultsUI.Line(p, cur.title, 42, Paint, 60, 232, W - 120, 58, true, TextAnchor.MiddleCenter, 0).fontStyle = FontStyle.Bold;
 
             // the words: one block for each paragraph; the last line is the name, a little larger
@@ -158,7 +209,7 @@ namespace Aetherweave
             var holder = UI.Node("Words", p); At(holder, 66, 302, W - 132, gifts ? 440 : 580);
             var words = UI.Scroll(holder, 14, 4);
             var paras = new List<string>();
-            foreach (var line in (cur.body ?? "").Split('\n')) if (line.Trim() != "") paras.Add(line.Trim());
+            foreach (var line in (Bundle && writer != null ? Birthdays.YoursBody(writer) : cur.body ?? "").Split('\n')) if (line.Trim() != "") paras.Add(line.Trim());
             for (int i = 0; i < paras.Count; i++)
             {
                 bool name = i > 0 && i == paras.Count - 1 && paras[i].Length < 40;
@@ -215,11 +266,8 @@ namespace Aetherweave
                 body = HomeScreen.CutoutArt(frame, art, Color.white);
                 At(body.rectTransform, own ? 1368 : 1340, own ? 476 : 420, own ? 604 : 680, own ? 604 : 680);
             }
-            var bub = UI.Image(frame, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble"); At(bub.rectTransform, 1452, 160, 440, 210);
-            UI.BubblePaper(bub, 210); UI.Trim(bub, UI.Sandstone, true);
-            ResultsUI.Line(bub.transform, "Mapach", 27, new Color32(138, 74, 26, 255), 28, 16, 380, 34, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
             string line = says ?? (cur == null ? "Nothing today. I checked the whole bundle." : Lines[sayAt % Lines.Length]);
-            var t = ResultsUI.Line(bub.transform, line, 31, Ink, 28, 54, 386, 138, false, TextAnchor.UpperLeft, 0); t.fontStyle = FontStyle.Italic;
+            var t = Bubble("Mapach", line);
             if (body == null) return;
             body.raycastTarget = true;
             var hop = body.gameObject.AddComponent<HappyHop>();

@@ -22,13 +22,17 @@ namespace Aetherweave
         [TextArea(3, 10)] public string body = "";
         [Tooltip("The sign painted on it: sun, fire, maize, water, road, heart, star or feather. Empty: chosen from the sender and the gift.")] public string glyph = "";
         public List<MailReward> rewards = new List<MailReward>();
+        /// <summary>The hero who stands beside it, and for the birthday bundle whose letters are in it (hero cards, see Birthdays).</summary>
+        [HideInInspector] public string hero = "";
+        [HideInInspector] public List<string> letters = new List<string>();
     }
 
     /// <summary>A mail in the player's mailbox.</summary>
     [Serializable]
     public class MailSave
     {
-        public string id = "", from = "", title = "", body = "", date = "", glyph = "";
+        public string id = "", from = "", title = "", body = "", date = "", glyph = "", hero = "";
+        public List<string> letters = new List<string>();   // a birthday bundle: whose letters are in it
         public List<MailReward> rewards = new List<MailReward>();
         public bool read, claimed;
         public bool HasRewards { get { return rewards != null && rewards.Count > 0; } }
@@ -126,6 +130,7 @@ namespace Aetherweave
             int n = 0;
             foreach (var d in BuiltIn) if (Deliver(d)) n++;
             if (Game.DB != null && Game.DB.mail != null) foreach (var d in Game.DB.mail) if (Deliver(d)) n++;
+            if (Unlocks.Has(Feature.Login) || TestMode.On) n += Birthdays.Deliver();
             if (n > 0) Game.Commit();
             return n;
         }
@@ -152,6 +157,7 @@ namespace Aetherweave
         static MailSave Make(MailDef d)
         {
             var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, glyph = d.glyph, date = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) };
+            m.hero = d.hero ?? ""; if (d.letters != null) m.letters.AddRange(d.letters);
             if (d.rewards != null) foreach (var r in d.rewards) if (r != null && r.amount > 0) m.rewards.Add(new MailReward { kind = r.kind, amount = r.amount });
             return m;
         }

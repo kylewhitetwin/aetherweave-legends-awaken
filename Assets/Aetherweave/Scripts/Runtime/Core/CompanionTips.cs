@@ -57,6 +57,9 @@ namespace Aetherweave
             if (Unlocks.Has(Feature.Interact) && Game.HeartsLeftToday() > 0)
                 add("hearts", "You still have " + Plural(Game.HeartsLeftToday(), "heart") + " to give today. Everyone loves a visit.", () => GameRoot.I.Navigate(ScreenId.Interact));
 
+            if (string.IsNullOrEmpty(S.birthday) && Unlocks.Has(Feature.Login))
+                add("birthday", "When's your birthday, Weaver? Tell us on your Account page. We'd all like to write to you.", () => GameRoot.I.Navigate(ScreenId.Account));
+
             if (Unlocks.Has(Feature.Summon) && S.tickets > 0)
                 add("tickets", "You're holding " + Plural(S.tickets, "Summon Ticket") + ". Who knows who's waiting on the banner?", () => GameRoot.I.Navigate(ScreenId.Summon));
 

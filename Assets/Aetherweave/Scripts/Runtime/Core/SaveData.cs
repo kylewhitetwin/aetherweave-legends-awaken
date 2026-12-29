@@ -215,6 +215,8 @@ namespace Aetherweave
         /// <summary>The daily gift's greeter (Greeter): who it is, the day he was picked, who has had his turn this round, and the
         /// heroes seen so far (a new one is next).</summary>
         public string greeter = "", greetDate = "";
+        /// <summary>The player's last birthday that brought letters (yyyy-MM-dd), so changing the date doesn't bring them twice.</summary>
+        public string lastBirthday = "";
         public List<string> greeted = new List<string>(), greetKnown = new List<string>();
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();

@@ -363,7 +363,7 @@ namespace Aetherweave
         IEnumerator Opening(int id)
         {
             var first = fire[0];
-            yield return Say(id, first, first.ShortName, Game.DB.Greeting(first, DateTime.Now.Hour), spots[0].body);
+            yield return Say(id, first, first.ShortName, Birthdays.Greeting(first), spots[0].body);
             foreach (var s in HearthDay.Banter(fire))
             {
                 var at = standing.Find(x => x.c == s.who);

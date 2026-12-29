@@ -317,7 +317,7 @@ namespace Aetherweave
                 sn.anchoredPosition = new Vector2(side < 0.5f ? -30 : 30, 0); // outside the plate, clear of the buttons
                 sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             }
-            Say(c, db().Greeting(c, DateTime.Now.Hour));
+            Say(c, Birthdays.Greeting(c));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
 

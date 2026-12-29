@@ -110,7 +110,7 @@ namespace Aetherweave
             heartNote.fontStyle = FontStyle.Bold;
 
             BuildPanel(h);
-            Say(Game.DB.Greeting(c, DateTime.Now.Hour));
+            Say(Birthdays.Greeting(c));
             heartNote.text = HeartsLine();
             RefreshHearts();
         }
