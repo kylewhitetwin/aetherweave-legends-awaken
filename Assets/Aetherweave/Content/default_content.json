@@ -5841,7 +5841,7 @@
    "level": 42,
    "boss": false,
    "intro": "stage_9-10",
-   "outro": "",
+   "outro": "stage_9-10_after",
    "place": "sea",
    "power": 0.45,
    "attack": 1.16,
@@ -37632,56 +37632,91 @@
    "owner": "",
    "episode": -1,
    "title": "Ari Comes Upriver",
-   "background": "dawn",
+   "background": "reeds",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Next morning, drums from downriver. Then singing, a lot of it, very loud. Round the bend comes a canoe so big it has its own painted eyes, twenty paddlers driving it, and in the stern, steering and roaring the song louder than all of them put together, a giant otter.",
+     "text": "The next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "ari",
-     "text": "WEAVER! Little prince! There you are!",
+     "speaker": "jasper",
+     "text": "I counted. Forty-one, if Kusi stops to talk to people.",
      "choices": [],
-     "emotion": "happy",
      "enter": "fade",
      "at": "left"
     },
     {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "We haven't got forty.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The canoe slams into the jetty. Ari leaps out and the whole jetty bounces.",
+     "text": "Then, from down the river, there are drums. Then there's singing. There's a lot of it, it's very loud, and some of it is in tune.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "All over the city, people stop what they're doing. They know that voice. Nobody dares to say it out loud.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Round the bend comes a canoe so big that it has its own painted eyes. Twenty paddlers are driving it. In the stern, louder than all of them put together, stands a giant otter.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "ari",
-     "text": "For a whole moon something's been tugging at my ribs. South, south, south, like a fishhook. And I said, Ari, that's the Weaver. They've gone and got lost at the bottom of the world, and they need a captain! So I paddled my little canoe all the way down the coast, and at the river mouth, there was a fire...",
+     "text": "WEAVER! LITTLE PRINCE! THERE YOU ARE!",
      "choices": [],
-     "emotion": "happy"
-    },
-    {
-     "kind": "Say",
-     "speaker": "kusi",
-     "text": "The thread! Master Yupanqui said! The ones the Weaver ties stay tied to...",
-     "choices": [],
-     "emotion": "surprised",
+     "emotion": "Happy",
      "enter": "fade",
-     "at": "right"
-    },
-    {
-     "kind": "Say",
-     "speaker": "ari",
-     "text": "Who are you? I love you already.",
-     "choices": [],
-     "emotion": "happy"
+     "at": "centerleft"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then Ari sees who is standing at the end of the jetty, and stops. His huge voice goes small.",
+     "text": "The canoe hits the jetty. Ari jumps out, the whole jetty bounces, and Tlachi falls in the lake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "A whole moon, something's been tugging at my ribs! South, south, south, like a fishhook! And I said, Ari, that's the Weaver! They've got lost at the bottom of the world, and they need a captain!",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "The thread! Master Yupanqui said! The Weaver's threads don't pull, they...",
+     "choices": [],
+     "emotion": "Surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Who are you? I love you already!",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then he sees who is standing at the end of the jetty. His huge voice goes small.",
      "choices": []
     },
     {
@@ -37689,54 +37724,165 @@
      "speaker": "ari",
      "text": "...Auntie.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "Sad"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Three summers. Three summers, nephew, and not one message.",
+     "text": "Three summers.",
      "choices": [],
      "name": "Queen Jaci",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "ari",
-     "text": "There was a light! And a lake! And a merchant prince, and a race...",
+     "text": "There was a light! And a lake! And a merchant prince, and a race, and...",
      "choices": [],
-     "emotion": "embarrassed"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Queen Jaci drops her spear and hugs him. It takes both her arms and most of his.",
-     "choices": []
+     "emotion": "Embarrassed"
     },
     {
      "kind": "Say",
-     "speaker": "ari",
-     "text": "And look, Auntie! My crew! They were at the river mouth with a fire going, three summers on. I told everyone they'd be fine. Didn't I say?",
+     "speaker": "",
+     "text": "Three summers, and not one word.",
      "choices": [],
-     "emotion": "happy"
+     "name": "Queen Jaci"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "I sang. Every night. I thought that the river might bring it to you.",
+     "choices": [],
+     "emotion": "Sad"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That night, Ari sings his crew's names, all twenty of them, the way he has every night in the north. This time they sing back.",
+     "text": "The Queen looks at the Weaver.",
      "choices": []
     },
     {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It did. It got here two days ago.",
+     "choices": [],
+     "name": "Queen Jaci"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the morning, Ari looks Mateo up and down.",
+     "text": "She drops her spear, and hugs him. It takes both her arms, and most of his.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "ari",
-     "text": "Who's the tiger?",
+     "text": "And look, Auntie! My crew! They were at the river's mouth, with a fire going! I told everybody they'd be fine! Didn't I say?",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He says it very loudly. Behind him, a warrior has jumped straight into the lake with his spear still in his hand, and he's swimming for the second bench.",
      "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "That night there's a fire on every raft. Late, when it's gone quiet, Ari sits down at the end of the jetty with his back to everybody. He starts to sing. It isn't the rowing song.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "One name. Then he stops, the way he always does, and waits for nobody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Here.",
+     "choices": [],
+     "name": "A Voice",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ari doesn't turn round. His shoulders have gone very stiff. He sings the second name.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Here.",
+     "choices": [],
+     "name": "A Voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The third.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Here, you loud idiot.",
+     "choices": [],
+     "name": "A Voice"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He gets as far as the ninth before his voice stops working. So they sing the rest of it for him, all the way to twenty. And then they sing one more.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's his.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "...Here.",
+     "choices": [],
+     "emotion": "Teary",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "reeds",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the morning he's as loud as ever. He looks Mateo up and down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "And who is this?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
     },
     {
      "kind": "Say",
@@ -37744,14 +37890,14 @@
      "text": "Mateo.",
      "choices": [],
      "enter": "fade",
-     "at": "centerright"
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "ari",
      "text": "The mockingbird's sword?",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "Surprised"
     },
     {
      "kind": "Say",
@@ -37774,14 +37920,36 @@
     {
      "kind": "Say",
      "speaker": "ari",
-     "text": "You'll learn! She takes thirty. Pick your... oh, just get in.",
+     "text": "You'll learn! Everybody in! We'll have you home in one moon, if we sing!",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "Happy"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Sail them home, nephew. Then come back and tell me everything. Slowly.",
+     "text": "You've been here for one night.",
+     "choices": [],
+     "name": "Queen Jaci",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "I know, Auntie. But they'd get lost.",
+     "choices": [],
+     "emotion": "Embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She straightens his collar. It doesn't need it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Take them home, then. And after that, come back and tell me everything. Slowly.",
      "choices": [],
      "name": "Queen Jaci"
     },
@@ -37791,12 +37959,12 @@
      "text": "",
      "choices": [
       {
-       "text": "How long to home?",
-       "reply": "Down to the sea, up the coast, up the rivers. A moon, if we sing."
+       "text": "Welcome home, Ari.",
+       "reply": "Home's a big word, little Weaver. I've got two now."
       },
       {
-       "text": "Welcome home, Ari.",
-       "reply": "Home's a big word, Weaver. I've got two now."
+       "text": "Do we have to sing?",
+       "reply": "You? You've got the best voice on the river! I heard all about it!"
       }
      ]
     }
@@ -37807,12 +37975,267 @@
    "owner": "",
    "episode": -1,
    "title": "The Long Sail Home",
-   "background": "sky",
+   "background": "jungle_river",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Mateo learns to row. Badly.",
+     "text": "Down the great river, until the far bank is only a rumour, and the water begins to taste of salt. Then north along the coast, day after day. They have two shards to get home, and Aldent is somewhere ahead of them.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ari's crew sings. Kusi is sick over the side, very politely. Mateo learns to row. Badly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Together, Mateo! TOGETHER!",
+     "choices": [],
+     "emotion": "Yelling",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I am together. They are not.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Twenty paddlers turn round and look at him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something bumps the bottom of the canoe. Then it does it again, harder.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That's not a rock.",
+     "choices": [],
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_9-10_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Second Fire",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Three days from home. A narrow beach, under white cliffs wrapped in jungle. Tezca knows it. They slept here on the way to Ek'chan. Ari and his crew are snoring, all twenty-one of them, in time. That leaves the boys.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "First thing you'll do when we get home. Go. Mine's soup.",
+     "choices": [],
+     "emotion": "Happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Your market! Is it true there are sixty thousand people in it? I'm going to say hello to all of them.",
+     "choices": [],
+     "emotion": "Happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Sleep. With both eyes shut.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi doesn't say anything. He pulls something long out of his pack, and turns it over in his hands. It's a branch, very straight, with the bark rubbed smooth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Is that the stick? From the hill road? You've still got it?",
+     "choices": [],
+     "emotion": "Surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I took it to the well for her. Four times.",
+     "choices": [],
+     "emotion": "Embarrassed",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "And what did you say to her?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...\"Good morning.\"",
+     "choices": [],
+     "emotion": "Embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Everybody groans. Even Reyn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'll come with you. I'll stand behind the well.",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Please don't.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "What about you, Mateo?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mateo has been sitting a little way off, pretending not to listen.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I don't know what people do there. I only know where the guards stand.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything. Then Mapach snorts, and then they're all laughing. Mateo looks surprised. After a moment, he looks pleased.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I'll tell you what happens. They ask you what you like to eat. The first time, I couldn't answer. Nobody had ever asked me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...What did you say?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I said soup.",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fire burns down. Kusi is lying on his back, looking at the stars. He isn't really asking anybody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "What about you, Weaver? When all the shards are in, and it's over? What will you do?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It goes quiet. It isn't Kusi's fault. He was in the tower too, but he isn't the one who's been lying awake.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca is looking hard at the fire.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I will go home.",
+       "reply": "...Yeah. Of course you will. You've got a home."
+      },
+      {
+       "text": "I don't know.",
+       "reply": "Me neither. Can we not know for a bit longer?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says \"the door opens both ways\". They all hear it anyway. Mapach puts another stick on the fire, and it's all right again, or nearly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I want it to stay like this.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Cold? With sand in it?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Yes.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "One by one, they fall asleep. In the end there's only Tezca and the Weaver, and the sea going in and out. Down by the canoe, for the first time, nobody is singing names. Nobody needs to.",
      "choices": []
     }
    ]
@@ -37827,7 +38250,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Mazātl pushes to the front.",
+     "text": "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city runs down to the docks to see what on earth is making that noise. Mazātl pushes to the front.",
      "choices": []
     },
     {
@@ -37835,14 +38258,14 @@
      "speaker": "rowan",
      "text": "Hands. Now.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "Serious",
      "enter": "fade",
      "at": "left"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca holds out his hands. Mazātl counts, out loud.",
+     "text": "Tezca holds them out. Mazātl counts, out loud.",
      "choices": []
     },
     {
@@ -37850,7 +38273,7 @@
      "speaker": "rowan",
      "text": "...Ten. Good. Tlachi?",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "Happy"
     },
     {
      "kind": "Say",
@@ -37863,23 +38286,76 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "I'm counting myself, thank you.",
+     "text": "I'm counting them myself, thank you.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kusi stands on the dock with his mouth open, looking at the temples, the canals, the market, the crowds.",
+     "text": "Beside him is Tochin, with a piece of bark paper and a bit of charcoal. He makes four ticks, pressing very hard. Then he sees Kusi and Mateo, and his ears go up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You're new! Hold still. I have to draw you.",
+     "choices": [],
+     "emotion": "Happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Why?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "So I can check you're home.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It takes him a while. The stripes are difficult. He puts a tick next to the tiger, and shows him. Mateo looks at it for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...Can he keep it?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's his list. He never lets go of it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Good.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi hasn't moved. He's looking at the temples, and the canals, and the crowds.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "It's bigger than the capital in the clouds. Don't tell the king I said so.",
+     "text": "It's bigger than the city in the clouds. Don't tell the king I said so.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "Awe",
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Background",
@@ -37891,43 +38367,72 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council chamber. Tezca holds up the two new shards, and their light moves over the pillars. Itzel reaches for them; Balam lifts a hand.",
+     "text": "The council chamber. Tezca holds up the two new shards, and their light moves over the pillars. With the five on the cushion, that's seven. There's only one left to find.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "At dawn, with the whole council.",
+     "text": "Give them to me, prince. They should be set with the others.",
      "choices": [],
-     "name": "Balam",
+     "name": "Itzel",
      "enter": "fade",
      "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Balam looks at the shards. Then at his son.",
-     "choices": []
-    },
-    {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "Brought him back, Great Chief.",
+     "speaker": "",
+     "text": "In the morning. Let him sit down first.",
      "choices": [],
+     "name": "Balam",
      "enter": "fade",
      "at": "right"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at the shards for a moment. He looks at his son for much longer.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
-     "text": "Two stones. Two kingdoms at peace. ...You're late.",
+     "text": "You're late.",
      "choices": [],
      "name": "Balam"
     },
     {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I got your letter.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then Balam looks past them both, at the tiger standing at the back of the chamber in a dark coat.",
+     "text": "Balam studies the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It was a short one.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I read it a lot of times.",
+     "choices": [],
+     "emotion": "Happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a moment they're only a father and a son. Then Balam looks past him, at the tiger standing by the last pillar.",
      "choices": []
     },
     {
@@ -37935,7 +38440,9 @@
      "speaker": "hector",
      "text": "Great Chief, he...",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "Serious",
+     "enter": "fade",
+     "at": "centerright"
     },
     {
      "kind": "Say",
@@ -37943,12 +38450,12 @@
      "text": "I know who he is.",
      "choices": [],
      "name": "Balam",
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam walks down the chamber until he is face to face with Mateo.",
+     "text": "He walks down the chamber, until he's face to face with Mateo.",
      "choices": []
     },
     {
@@ -37957,7 +38464,7 @@
      "text": "You fought my son. Twice.",
      "choices": [],
      "name": "Balam",
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Say",
@@ -37965,7 +38472,7 @@
      "text": "Lost. Twice.",
      "choices": [],
      "enter": "fade",
-     "at": "centerleft"
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -37979,12 +38486,33 @@
      "speaker": "kael",
      "text": "Yes. That's why I'm here.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long silence. Then Balam turns away.",
+     "text": "It's a long silence.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And your lord. What will he do now?",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He won't come here first. He never breaks down a door if somebody will open it for him.",
+     "choices": [],
+     "emotion": "Serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody in the chamber likes that answer. Balam nods slowly.",
      "choices": []
     },
     {
@@ -38000,7 +38528,7 @@
      "text": "I'm already watching him, Great Chief.",
      "choices": [],
      "enter": "fade",
-     "at": "centerright"
+     "at": "left"
     },
     {
      "kind": "Narrate",
@@ -38018,13 +38546,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Later, on the palace steps, Reyn falls in beside Tezca.",
+     "text": "Evening, on the palace steps. Reyn sits down beside Tezca.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "On the river, you made a call and I didn't like it.",
+     "text": "By that fire, on the river, you made a call and I didn't like it.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -38042,7 +38570,7 @@
      "speaker": "reyn",
      "text": "You were right. I'll follow your calls from now on. Most of them.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "Serious"
     },
     {
      "kind": "Choice",
@@ -38064,12 +38592,12 @@
      "speaker": "reyn",
      "text": "Don't let it go to your head, prince.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "Happy"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the foot of the steps, someone is waiting for them: Kanek, turning his tally book over in his hands. He isn't smiling.",
+     "text": "At the foot of the steps, somebody is waiting for them. It's Kanek, turning his tally book over and over in his hands. For once, he isn't smiling.",
      "choices": []
     }
    ]

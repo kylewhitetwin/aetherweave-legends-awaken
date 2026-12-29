@@ -40,9 +40,9 @@ namespace Aetherweave
             "Causeway Dusk Clear 11-11 11-12",
             "Causeway Night War 11-6",
             // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
-            "Shore Dawn Mist 2-2",
-            "Shore Dawn Clear 3-8 6-8",
-            "Shore Day Clear 6-2 9-2 9-5 9-7 9-8 9-10 11-15",
+            "Shore Dawn Mist 2-2 9-7",
+            "Shore Dawn Clear 3-8 6-8 9-8",
+            "Shore Day Clear 6-2 9-2 9-5 9-10 11-15",
             "Shore Dusk Clear 7-8",
             "Shore Night Clear 6-7 10-2 11-5 11-19",
 
