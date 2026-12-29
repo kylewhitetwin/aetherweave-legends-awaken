@@ -39095,13 +39095,67 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Late afternoon, at the city's ball court. The rules are simple. The ball is solid rubber, and as heavy as a baby. You may only hit it with your hip. High on each wall is a stone ring, just wider than the ball. If you put it through the ring, you win on the spot. Nobody ever does.",
+     "text": "Late afternoon, at the city's ball court.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "What are the rules?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You hit the ball with your hip! ONLY your hip!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It's solid rubber. It weighs as much as a baby.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "See the stone ring, up there? Put it through that, and you win on the spot.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "And how often does that happen?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Never.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Three pairs. Losers cook supper. Tezca, Tlachi, you've drawn the long straw. You wait for the final.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "There are six of them, with the Weaver, so they draw straws for three pairs. Tezca and Tlachi draw the long one, so they'll wait in the final. The losers cook supper. The old tortoise who keeps the court climbs up on the wall to call the points. He's had nobody to shout at since the festival.",
+     "text": "An old tortoise climbs up on the wall.",
      "choices": []
     },
     {
@@ -39111,21 +39165,43 @@
      "choices": [],
      "name": "Court Keeper",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "kael",
      "text": "Mateo.",
-     "choices": [],
-     "enter": "fade",
-     "at": "right"
+     "choices": []
     },
     {
-     "kind": "Narrate",
+     "kind": "Say",
      "speaker": "",
-     "text": "The Weaver turns out to be quite good at it. But whenever somebody falls over, Mazātl stops the game to look at the knee.",
-     "choices": []
+     "text": "AND MATEO! PLAY!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Go for the ball!)",
+       "reply": "OH, WELL HIT, WEAVER! WHERE HAVE YOU BEEN HIDING?"
+      },
+      {
+       "text": "(Pass to Mazātl.)",
+       "reply": "A LOVELY PASS! TO A MAN WHO ISN'T LOOKING!"
+      }
+     ],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Stop! Stop the game! Tochin, show me that knee.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
@@ -39139,82 +39215,153 @@
      "speaker": "rowan",
      "text": "It's still a knee!",
      "choices": [],
-     "emotion": "yelling",
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "POINT TO TOCHIN AND THE STRIPY ONE! THAT'S THE MATCH!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We're in the final! Mateo, we're in the FINAL!",
+     "choices": [],
+     "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "So it's the final. Tezca and Tlachi against Tochin and Mateo. By now, half the market has come to watch. Up on the terrace, somebody is holding an empty basket.",
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Why is everybody here?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Half the market came to watch. Don't look up at the terrace, Tochin.",
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "They play until the sun is on the wall. Tezca falls down, and gets up, and falls down. Tlachi stands in front of the ring like a gate. Six to six. The next point wins.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Why? Who's on the terrace?",
+     "choices": [],
+     "emotion": "confused"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mateo watches the ball come down. He's counted everything. He turns his hip, one cut, perfectly clean. It hits the wall just where he meant it to, and flies back toward the ring.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "It's going to miss, by the width of a hand.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Then Tochin sees who is up on the terrace. He turns round to wave.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The ball hits him squarely on the bottom, goes straight up in the air, and drops through the ring.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody makes a sound.",
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Nobody. Play.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...THROUGH THE RING! FIFTY YEARS, AND NOBODY EVER! AND HE DOES IT WITH HIS BOTTOM!",
+     "text": "THE PRINCE IS DOWN! THE PRINCE IS UP! THE PRINCE IS DOWN AGAIN!",
      "choices": [],
      "name": "Court Keeper"
     },
     {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm FINE!",
+     "choices": [],
+     "emotion": "yelling",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "SIX TO SIX! NEXT POINT WINS!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Tochin. When it comes to me, I will send it off that wall. Stand there. Do not move.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I won't move!",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The whole court goes mad. Mateo picks Tochin up, and puts him on his shoulders. He doesn't seem to have thought about it first.",
+     "text": "Mateo turns his hip. One cut, perfectly clean.",
      "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "OFF THE WALL! IT'S GOING FOR THE RING! IT'S... OH, IT'S GOING TO MISS!",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She's here! She brought the basket! HELLO!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns round to wave. The ball hits him squarely on the bottom, and goes straight up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...",
+     "choices": [],
+     "name": "Court Keeper"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "THROUGH THE RING! FIFTY YEARS, AND NOBODY EVER! AND HE DOES IT WITH HIS BOTTOM!",
+     "choices": [],
+     "name": "Court Keeper"
     },
     {
      "kind": "Say",
      "speaker": "pip",
      "text": "I MEANT TO DO THAT!",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "centerright"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "You did NOT!",
      "choices": [],
-     "emotion": "yelling",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "yelling"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I told you not to move.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Put me down! ...No, don't put me down. I can see everything from up here.",
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Background",
@@ -39224,25 +39371,28 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mazātl lives at the end of a lane by the canal, in a small house full of drying herbs. There isn't room for six people. So they carry all the mats out, and lie down in the garden, between the marigolds.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "There isn't room for six in the house. Bring the mats out. Mind the marigolds.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Tezca and Tlachi have cooked. Everybody has been very kind about it.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Supper's ready!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "It's very... warm. The food. Well done.",
+     "text": "It's very... warm. Well done.",
      "choices": [],
-     "emotion": "embarrassed",
-     "enter": "fade",
-     "at": "left"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -39250,21 +39400,40 @@
      "text": "It's not that it's burned. It's that it's burned AND raw.",
      "choices": [],
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I'm a prince. I've never met an onion before.",
      "choices": [],
-     "emotion": "embarrassed",
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I have eaten worse.",
+     "choices": [],
      "enter": "fade",
-     "at": "centerleft"
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Really?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "No.",
+     "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It gets late. One by one, they stop talking. There are frogs in the canal. Somewhere in the city, a long way off, somebody is singing a child to sleep.",
+     "text": "It gets late. There are frogs in the canal.",
      "choices": []
     },
     {
@@ -39274,15 +39443,18 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody answers straight away. They're all really thinking about it.",
-     "choices": []
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...I think it was, for me.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Yes.",
+     "text": "Me too.",
      "choices": [],
      "emotion": "happy"
     },
@@ -39315,33 +39487,41 @@
      ]
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Mazātl gets up, and walks along the row in the dark, counting under his breath. He does it every night. Usually there are a lot of gaps.",
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "One, two, three, four, five...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You count us every night?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "rowan",
+     "text": "Every night. Usually there are gaps.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
      "text": "...Everybody. That's everybody.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They sleep. For once, nobody dreams about boots.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He stands there a little longer than he needs to. Then he lies down, and pulls the end of Tochin's blanket over himself.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "They sleep. For one whole night, nobody dreams about boots.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Or nearly the whole night. Before dawn, the Weaver wakes up. Somebody is standing at the garden gate. He's been there for some time, watching them sleep. It's Kanek, turning his tally book over and over in his hands. He isn't smiling.",
+     "text": "Before dawn, the Weaver wakes up. Kanek is standing at the garden gate, turning his tally book over and over in his hands. He isn't smiling.",
      "choices": []
     }
    ]
