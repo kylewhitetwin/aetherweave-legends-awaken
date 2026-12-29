@@ -339,10 +339,9 @@ namespace Aetherweave
             bubbleGroup.alpha = 0f; bubbleHideAt = 0f;
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
-            // a plain dark bar with a thin edge (Kyle, 28 Dec: less gold), its buttons a thumb tall
-            var plate = UI.Panel(area, null, false, "Plate");
-            Thin(plate, UI.Sandstone);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(980, PlateH));
+            var plate = UI.Panel(area);
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(960, PlateH));   // with the suns it ends just short of the cards
+            UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
             UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
@@ -365,11 +364,19 @@ namespace Aetherweave
             else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
             int unread = Game.Unread(c);
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 30);
-            UI.Size(st, 226, MinTap);
-            Thin(st, UI.SandstoneDark);
+            UI.Size(st, 222, MinTap);
+            SkinPlateButton(st);
             var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 30);
-            UI.Size(ch, 186, MinTap);
-            Thin(ch, UI.SandstoneDark);
+            UI.Size(ch, 176, MinTap);
+            SkinPlateButton(ch);
+            // sun medallions capping both ends of the nameplate
+            foreach (var side in new[] { 0f, 1f })
+            {
+                var sn = Relic.Sun(plate.transform, 64);
+                sn.anchorMin = sn.anchorMax = new Vector2(side, 0.5f);
+                sn.anchoredPosition = new Vector2(side < 0.5f ? -30 : 30, 0); // outside the plate, clear of the buttons
+                sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
             Say(c, db().Greeting(c, DateTime.Now.Hour));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
@@ -409,7 +416,7 @@ namespace Aetherweave
 
         // ---- the right side of Home (Kyle, 28 Dec): Continue first, a smaller summon card under it, then the four banners.
         // Everything you tap here is at least MinTap tall, about 7 mm on a phone (Tools/sim test: they fit 1080).
-        public const float MinTap = 112f, ColW = 620f, PlayTop = 108f, PlayH = 480f, PlayBtnH = 124f, ColGap = 16f, SummonH = 196f, SummonBtnH = 124f, PlateH = 128f;
+        public const float MinTap = 112f, ColW = 620f, PlayTop = 140f, PlayH = 480f, PlayBtnH = 124f, ColGap = 16f, SummonH = 196f, SummonBtnH = 124f, PlateH = 128f;
         /// <summary>How far down the summon card reaches (the banners hang from there).</summary>
         public const float ColFoot = PlayTop + PlayH + ColGap + SummonH;
 
@@ -425,15 +432,35 @@ namespace Aetherweave
 
         void BuildMenu()
         {
+            // the whole column hangs in one box from the Continue card's top edge, so the sun can roll it all up
+            column = UI.Node("Column", root);
+            UI.Place(column, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -PlayTop), new Vector2(ColW + 80f, ColFoot - PlayTop + 230f));
+            bool waiting = false;
             var low = PlayCard();
             if (Unlocks.Has(Feature.Summon) || TestMode.On) low = SummonCard();
-            if (HomeBanner.HasArt) CardMenu(low);
+            if (HomeBanner.HasArt) waiting = CardMenu(low);
+
+            // the sun on the top edge: rolls the column up into a scroll and down again (owner, 23 Dec; back on 28 Dec)
+            var sun = Relic.Sun(root, SunSize, 6f);
+            sun.anchorMin = sun.anchorMax = new Vector2(1, 1); sun.anchoredPosition = new Vector2(-40f - ColW * 0.5f, -PlayTop);
+            var hit = UI.Image(sun, new Color(0, 0, 0, 0.004f), UI.Circle, "Tap");
+            UI.Fill(hit.rectTransform, -10, -10, -10, -10);
+            hit.raycastTarget = true;   // UI.Image makes images that ignore taps
+            var sb = sun.gameObject.AddComponent<Button>();
+            sb.targetGraphic = hit; sb.transition = Selectable.Transition.None;
+            var dot = Relic.GemDot(sun, HomeDot);
+            var roll = column.gameObject.AddComponent<ColumnRoll>();
+            roll.Setup(root, column, sun, dot, waiting);
+            sb.onClick.AddListener(roll.Toggle);
         }
+        RectTransform column;
+        /// <summary>The sun's size; its tap area reaches 10 past it all round.</summary>
+        public const float SunSize = 92f;
 
         RectTransform ColumnCard(float top, float height, bool carved, string name)
         {
-            var card = UI.Panel(root, null, carved, name);
-            UI.Place(card.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-40, -top), new Vector2(ColW, height));
+            var card = UI.Panel(column, null, carved, name);
+            UI.Place(card.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-40, PlayTop - top), new Vector2(ColW, height));
             if (!carved) Thin(card, UI.Sandstone);
             return card.rectTransform;
         }
@@ -499,8 +526,8 @@ namespace Aetherweave
         }
 
         /// <summary>The home menu as short red banners hanging in a row from the card above (Codex, Mail, Events, Farm), one
-        /// charm each, always down (Kyle, 28 Dec: no knobs to fold them away).</summary>
-        void CardMenu(RectTransform card)
+        /// charm each. True when one of them has something waiting (the sun shows it while they're rolled up).</summary>
+        bool CardMenu(RectTransform card)
         {
             var host = UI.Node("CardBanners", card);
             host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1);
@@ -526,6 +553,7 @@ namespace Aetherweave
             if (farm != null) items.Add(farm.GetComponent<RectTransform>());
 
             host.gameObject.AddComponent<CardBanners>().Setup(root, items);
+            return CodexUI.AnyDot || MailSys.Waiting > 0 || (farm != null && Farm.ReadyCount() > 0);
         }
 
         /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
@@ -700,6 +728,14 @@ namespace Aetherweave
                 if (Game.AddBond(c.id, Game.DB.talkBond)) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond);
                 Game.Commit();
             }
+        }
+
+        /// <summary>The name bar's buttons in Muse's carved plaque (pressed: the darker one), when the art is there.</summary>
+        static void SkinPlateButton(Button b)
+        {
+            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", MinTap, 0.3f)) return;
+            var down = Resources.Load<Sprite>("Rail/nameplate_button_down");
+            if (down != null) { b.transition = Selectable.Transition.SpriteSwap; var ss = b.spriteState; ss.pressedSprite = down; b.spriteState = ss; }
         }
 
         /// <summary>Muse's gold-rimmed hearts on a row of bond hearts (the first filled ones on, the rest off), when the art is there.</summary>
@@ -1145,7 +1181,7 @@ namespace Aetherweave
 
     /// <summary>
     /// Home's menu: short red banners in a row under the card above, one charm each (Muse's cloth, tassels, charms, as
-    /// HomeBanner). Always down (Kyle, 28 Dec: the knobs that rolled them up are gone).
+    /// HomeBanner). They roll up with the whole column (ColumnRoll).
     /// Shrinks to fit when the screen is short.
     /// </summary>
     public class CardBanners : MonoBehaviour
@@ -1265,6 +1301,72 @@ namespace Aetherweave
             float need = fullH + tasH * 71f / 85f + 10f;
             float k = Mathf.Clamp(top / need, 0.55f, 1f);
             foreach (var st in strands) st.swing.localScale = new Vector3(k, k, 1f);
+        }
+    }
+
+    /// <summary>
+    /// The right column rolls up into a scroll under its sun and down again (owner, 23 Dec: "collapse the summon banner by
+    /// tapping the sun on top"; for the new column, 28 Dec). The column is clipped from the bottom, so nothing squashes, and
+    /// Muse's rolled cloth leads the edge and stays as the scroll. Remembers rolled or open; no motion on Battery saver.
+    /// </summary>
+    public class ColumnRoll : MonoBehaviour
+    {
+        const string Key = "aw.home.cardrolled";
+        const float Dur = 0.42f, MinH = 34f;
+        RectTransform column, roll;
+        CanvasGroup group;
+        RectMask2D mask;
+        Image dot;
+        bool rolled, animating, waiting;
+        float fullH, t = Dur;
+
+        public void Setup(RectTransform screen, RectTransform col, RectTransform sun, Image sunDot, bool anyWaiting)
+        {
+            column = col; dot = sunDot; waiting = anyWaiting;
+            fullH = col.sizeDelta.y;
+            group = col.gameObject.AddComponent<CanvasGroup>();
+            mask = col.gameObject.AddComponent<RectMask2D>();
+            var ri = UI.Image(screen, Color.white, Resources.Load<Sprite>("Rail/banner_roll"), "Scroll");
+            ri.raycastTarget = false;
+            roll = ri.rectTransform;
+            UI.Place(roll, new Vector2(1, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(HomeScreen.ColW + 40f, 96f));
+            sun.SetAsLastSibling();   // over the scroll
+            rolled = PlayerPrefs.GetInt(Key, 0) == 1;
+            Apply();
+        }
+
+        public void Toggle()
+        {
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            Haptics.Tick();
+            rolled = !rolled;
+            PlayerPrefs.SetInt(Key, rolled ? 1 : 0);
+            t = Settings.BatterySaver ? Dur : 0f;
+            animating = !Settings.BatterySaver;
+            Apply();
+        }
+
+        void Update()
+        {
+            if (!animating) return;
+            t += Time.unscaledDeltaTime;
+            if (t >= Dur) { t = Dur; animating = false; }
+            Apply();
+        }
+
+        void Apply()
+        {
+            float k = Mathf.Clamp01(t / Dur);
+            k = k * k * (3f - 2f * k);
+            float p = rolled ? k : 1f - k;   // 0 open, 1 rolled up
+            float h = Mathf.Lerp(fullH, MinH, p);
+            column.sizeDelta = new Vector2(column.sizeDelta.x, h);
+            mask.enabled = p > 0.001f;   // off while open: a RectMask2D would clip the swaying banners square
+            group.alpha = p < 0.999f ? 1f : 0f;
+            group.blocksRaycasts = group.interactable = p < 0.001f;
+            roll.gameObject.SetActive(p > 0.001f);
+            roll.anchoredPosition = new Vector2(-40f - HomeScreen.ColW * 0.5f, -HomeScreen.PlayTop - h);
+            if (dot != null) dot.gameObject.SetActive(waiting && rolled);
         }
     }
 }

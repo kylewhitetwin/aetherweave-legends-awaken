@@ -1669,7 +1669,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+GameRoot.GearH+(GameRoot.Tiles+2)*GameRoot.TileGap;
   Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.GearH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" and the gear take "+tall+" of 1080");
   // Home's right column (Kyle, 28 Dec): every button a thumb tall, clear of the currencies, and the hanging banners above the bottom edge
-  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.SummonBtnH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&GameRoot.GearH>=HomeScreen.MinTap&&HomeScreen.PlayTop>=GameRoot.PillClear&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
+  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.SummonBtnH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&GameRoot.GearH>=HomeScreen.MinTap&&HomeScreen.PlayTop-HomeScreen.SunSize*0.5f>=88f&&HomeScreen.SunSize+20f>=HomeScreen.MinTap&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
 }
 { // the cities, the canal gardens, the flooded storerooms; and no fight left without its place (27 Dec)
   Func<string,int,StageChoice> C=(id,ch)=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=ch});
