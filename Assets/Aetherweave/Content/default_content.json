@@ -33164,7 +33164,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He gets up. He's even bigger than he looked. He walks round Tezca, slowly, the way a buyer walks round a horse. His boots have nails in them. Each step clicks.",
+     "text": "He gets up. He's even bigger than he looked. He walks round Tezca, slowly, the way a buyer walks round a bale of cloth. His boots have nails in them. Each step clicks.",
      "choices": []
     },
     {
@@ -33452,7 +33452,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, on the stone road above the camp. There's no moon, and the steps are wet.",
+     "text": "Night, on the stone road above the camp. The moon keeps slipping behind the clouds, and the steps are wet.",
      "choices": []
     },
     {
@@ -33506,7 +33506,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He kneels down by Tlachi, washes the bite with water from his flask, and winds a clean strip of cloth round it, quick and tight.",
+     "text": "He kneels down by Tlachi, washes the bite with water from his gourd, and winds a clean strip of cloth round it, quick and tight.",
      "choices": []
     },
     {
@@ -34385,7 +34385,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They aren't holding him. Reyn's blade is on the far side of the room. Mapach is on the floor, with one arm folded under him. Tezca swings, and the leopard isn't there. He's behind him. One, two, three.",
+     "text": "He should have fallen by now. Anybody would. But the thread won't let him. Every time his knees give way, it pulls him up again, a little faster than before.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn's blade is on the far side of the room. Mapach is on the floor, with one arm folded under him. Tezca swings, and the leopard isn't there. He's behind him. One, two, three.",
      "choices": []
     },
     {
@@ -34694,7 +34700,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "When the Sunstone calls somebody, it ties a thread to their heart. Pull that thread tight, and it's a chain. But the Weaver comes from outside. It can see the threads. It can cut them, and tie them again, gently. That's all a weaver is. Somebody who doesn't pull.",
+     "text": "When the Sunstone calls somebody, it ties a thread to their heart. Pull that thread tight, and it's a chain. But the Weaver comes from outside. They can see the threads. They can cut them, and tie them again, gently. That's all a weaver is. Somebody who doesn't pull.",
      "choices": [],
      "name": "Yupanqui"
     },
@@ -34937,7 +34943,21 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Two of them came over the sea with one of the priests. One stayed in these mountains. The other went down the rivers, east, to the people of the great water.",
+     "text": "Two of them came over the sea with one of the priests.",
+     "choices": [],
+     "name": "Yupanqui"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The painting only showed one.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The painter stayed at home. The one who tied this cord was on the boat. One stayed in these mountains. The other went down the rivers, east, to the people of the great water.",
      "choices": [],
      "name": "Yupanqui"
     },
@@ -35442,7 +35462,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That evening the throne room is full, and nobody is standing in the right place. Bakers are sitting with captains. Rumi is on the steps, not on the seat, with his hands bandaged. So are Wayra's.",
+     "text": "Three days later the throne room is full, and nobody is standing in the right place. Bakers are sitting with captains. Rumi is on the steps, not on the seat, with his hands bandaged. So are Wayra's.",
      "choices": []
     },
     {
@@ -35515,6 +35535,20 @@
      "kind": "Say",
      "speaker": "",
      "text": "If you ever need an army, send a runner. The great road runs both ways.",
+     "choices": [],
+     "name": "Wayra"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And Leoncio?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The hound's in the tower. Tupo's father brings him his dinner. He says he likes to look him in the eye.",
      "choices": [],
      "name": "Wayra"
     },
