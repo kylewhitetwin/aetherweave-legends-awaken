@@ -77,7 +77,7 @@ namespace Aetherweave
                     WeeklyQuestsUI.Body(page, () => Show(Tab.Weekly));
                     break;
                 case Tab.Login:
-                    HomeScreen.LoginBody(page, Game.Save.loginDay, false);
+                    LoginUI.Body(page);
                     break;
                 default:
                     WeaversPathUI.Body(page, () => Show(Tab.Path), false);   // its Claim all sits beside the tabs

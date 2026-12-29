@@ -739,7 +739,7 @@ namespace Aetherweave
         {
             var a = AudioManager.I;
             bool largeBefore = Settings.LargeText;
-            var m = Modal(1500);
+            var m = Modal(1640);
             ModalTitle(m, "Settings");
             // owner, 20 Dec: the panel grew taller than the screen and its buttons went out of reach. Now a fixed close X in
             // the title bar, tabs down the left, and one short page at a time, so the panel always fits.
@@ -748,20 +748,19 @@ namespace Aetherweave
                 CloseModal();
                 if (Settings.LargeText != largeBefore) RefreshScreen();
             };
-            var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 30);
+            var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 36);
             x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(100, 100));
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -24), new Vector2(104, 104));
 
-            const float pageH = 700f;
+            const float pageH = 760f;
             var body = UI.Node("Body", m);
             UI.HLayout(body, 30, 0, TextAnchor.UpperLeft);
             UI.Size(body, -1, pageH);
-            var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 300, pageH);
-            var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
-            // the 3D page: while the 3D lodge is off (Hearth.Lodge3DEnabled) it keeps only the graphics quality the other 3D screens use
-            var names = new List<string> { "Sound", "Display", "Game", Hearth.Lodge3DEnabled ? "3D Lodge" : "3D graphics", "Save data" };
+            var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 330, pageH);
+            var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1200, pageH);
+            // Kyle, 29 Dec: short pages with big text; Testing has its own, with the unfinished features under the test switches
+            var names = new List<string> { "Sound", "Display", "Battle", "Phone", "Save data", "Testing" };
             bool beta = sideMenu != null && sideMenu.gameObject.activeSelf;   // not in a battle: its buttons would leave the fight
-            if (beta) names.Add("Beta");
             var pages = new RectTransform[names.Count];
             var holders = new RectTransform[names.Count];
             for (int i = 0; i < names.Count; i++)
@@ -773,11 +772,10 @@ namespace Aetherweave
 
             // Sound
             var pg = pages[0];
-            SettingsHeader(pg, "Sound");
             ToggleRow(pg, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
             SliderRow(pg, "Music", a.MusicVolume, v => a.MusicVolume = v);
             SliderRow(pg, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
-            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines (a new voice pack is coming; until then dialogue is silent).", a.VoicesEnabled, v =>
+            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines. More are coming.", a.VoicesEnabled, v =>
             {
                 a.VoicesEnabled = v;
                 var who = Account.AvatarHero();
@@ -795,36 +793,43 @@ namespace Aetherweave
 
             // Display
             pg = pages[1];
-            SettingsHeader(pg, "Display");
             if (!Application.isMobilePlatform)
-                ToggleRow(pg, "Mobile layout", "Shows the game on this computer inside a phone-shaped screen, camera hole and all.", Settings.PhoneView, v =>
+                ToggleRow(pg, "Mobile layout", "Shows the game in a phone-shaped screen on this computer.", Settings.PhoneView, v =>
                 {
                     Settings.PhoneView = v;
                     var fit = FindAnyObjectByType<ScreenFit>();
                     if (fit != null) fit.Apply();
                     RefreshScreen();   // the page behind lays itself out for the new width
                 });
-            ToggleRow(pg, "3D story map", "Story opens on the 3D map. Off: the mission list first (lighter on older phones).", Settings.StoryMap, v => Settings.StoryMap = v);
+            ToggleRow(pg, "3D story map", "Off opens the mission list first. Lighter for older phones.", Settings.StoryMap, v => Settings.StoryMap = v);
             ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
-            ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
+            ToggleRow(pg, "Battery saver", "Runs at 30 frames a second, not 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
 
-            // Game: summons, battle, phone and (for now) testing
+            CycleRow(pg, "Graphics quality", Hearth.Lodge3DEnabled ? "Lower it if your phone runs warm or slow."
+                : "Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
+                v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
+            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
+            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Weather effects", "Rain, storms and morning mist on some days. Turn off for a clear sky every day and a smoother phone.", Settings.LodgeWeather, v => Settings.LodgeWeather = v);
+
+            CycleRow(pg, "Summon intros", "Each hero's own film when you summon him.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
+
+            // Battle
             pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            SettingsHeader(pg, "Summons");
-            CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
-            SettingsHeader(pg, "Battle");
-            ToggleRow(pg, "Reduce motion", "Softer battles: no white flashes, faint screen cracks, little shaking, steady camera and no hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
-            ToggleRow(pg, "HD-2D battles", "Heroes leap across a painted stage. Off: the flat 2D battle (lighter on older phones).", Settings.StageBattle, v => Settings.StageBattle = v);
-            ToggleRow(pg, "Chibi battle style", "Heroes fight as animated chibis instead of cards (heroes whose chibi isn't drawn yet keep their card). Off: cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
-            ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
-            SettingsHeader(pg, "Phone");
+            ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            ToggleRow(pg, "Painted stage", "Heroes leap across the battlefield. Off is lighter for older phones.", Settings.StageBattle, v => Settings.StageBattle = v);
+            ToggleRow(pg, "Chibi heroes", "Off shows them as cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
+            ToggleRow(pg, "Reduce motion", "No flashes, shaking or hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
+
+            // Phone
+            pg = pages[3];
             ToggleRow(pg, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
-            // TEST MODE (remove before release)
-            SettingsHeader(pg, "Testing");
-            ToggleRow(pg, "Test mode", "Unlimited gems, cacao beans, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics, Totems and Hearth hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes, ranks and locks back. Removed in the final game.", TestMode.On, v =>
+
+            // Testing (TEST MODE: remove before release)
+            pg = pages[5];
+            ToggleRow(pg, "Test mode", "Unlimited everything, every hero, all unlocked. Off puts your real progress back.", TestMode.On, v =>
             {
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
@@ -837,56 +842,50 @@ namespace Aetherweave
                 var id = CurrentId;   // the hero pages behind show it at once; battles and 3D screens when next opened
                 if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
             };
-            ToggleRow(pg, "Test: max level heroes", "While test mode is on, every hero stands at the top level. Off puts each hero's real level and EXP back.", TestMode.MaxLevels, v => { TestMode.MaxLevels = v; again(); });
-            ToggleRow(pg, "Test: max signature weapons", "While test mode is on, every hero wears his signature weapon at +" + WeaponData.MaxAscension + ". Off puts back what he wore.", TestMode.MaxWeapons, v => { TestMode.MaxWeapons = v; again(); });
-
-            // 3D Lodge
-            pg = pages[3];
-            SettingsHeader(pg, names[3]);
-            CycleRow(pg, "Graphics quality", Hearth.Lodge3DEnabled ? "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow."
-                : "Detail and shadows in the 3D views (the farm, the story map). Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
-                v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
-            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
-            if (Hearth.Lodge3DEnabled) ToggleRow(pg, "Weather effects", "Rain, storms and morning mist on some days. Turn off for a clear sky every day and a smoother phone.", Settings.LodgeWeather, v => Settings.LodgeWeather = v);
+            ToggleRow(pg, "Max level heroes", "Every hero at the top level. Off puts the real ones back.", TestMode.MaxLevels, v => { TestMode.MaxLevels = v; again(); });
+            ToggleRow(pg, "Max signature weapons", "Every hero wears his own at +" + WeaponData.MaxAscension + ". Off puts back what he wore.", TestMode.MaxWeapons, v => { TestMode.MaxWeapons = v; again(); });
 
             // Save data: set apart, a red-trimmed tablet with a warning glyph
             pg = pages[4];
             var save = UI.Panel(pg, new Color(0.13f, 0.06f, 0.05f, 0.96f));
             UI.Trim(save, UI.BannerRed);
             save.raycastTarget = false;
-            var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(22, 22, 12, 18);
+            var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(34, 34, 28, 34);
             var head = UI.Image(save.transform, Color.white, UI.Pill, "Head");
             var hg = head.gameObject.AddComponent<UIGradient>(); hg.top = UI.BannerRed; hg.bottom = UI.BannerRedDeep;
-            UI.Size(head, -1, 52);
-            var ht = UI.Text(head.transform, "Save data", 30, UI.Parchment, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(head, -1, 64);
+            var ht = UI.Text(head.transform, "Keep a copy", 32, UI.Parchment, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Fill(ht.rectTransform, 64, 0, 10, 0);
             Medallion(head.transform, 46).anchoredPosition = new Vector2(30, 0);
-            var irow = UI.Node("Info", save.transform); UI.HLayout(irow, 14, 0, TextAnchor.MiddleLeft); UI.Size(irow, -1, 104);
+            var irow = UI.Node("Info", save.transform); UI.HLayout(irow, 14, 0, TextAnchor.MiddleLeft); UI.Size(irow, -1, 210);
             var warn = UI.Image(irow, UI.BannerRed, UI.Diamond, "Warning"); UI.Size(warn, 44, 44);
             var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
-            var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Size(info, 900, 104);
-            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 100);
-            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 28), 380, 100);
-            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 28), 400, 100);
+            var info = UI.Text(irow, "Your progress is saved on this device only. Removing the game or clearing its data erases it.\n\nMake a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 29, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(info, 990, 210);
+            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 120);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 32), 480, 116);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 32), 520, 116);
 
-            // Beta: the work-in-progress features (moved here from Home, Kyle, 28 Dec)
+            if (beta && TestMode.On)
+            {
+                pg = pages[5];
+                var see = UI.Button(SettingRow(pg, "Daily login", "See the greeting again. It gives nothing."), "Show", () => { close(); LoginUI.Show(Mathf.Max(1, Game.Save.loginDay)); }, BtnStyle.Dark, 32);
+                UI.Place(see.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
+            }
+            // the unfinished features (Beta; moved here from Home, Kyle, 28 Dec)
             if (beta)
             {
                 pg = pages[5];
-                SettingsHeader(pg, "Beta features");
+                // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
+                if (TestMode.On) ToggleRow(pg, "Risky normal fights", "Off: about 99% wins. On: about 90%.", TestMode.Risky, v => TestMode.Risky = v);
+                SettingsHeader(pg, "Not finished yet");
                 foreach (var e in BetaMenu.Entries())
                 {
                     var open = e.open;
-                    var row = UI.Node(e.name, pg);
-                    UI.Size(row, -1, 120);
-                    var et = UI.Text(row, e.name + "\n<size=18><color=#cbb99e>" + e.line + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-                    UI.Fill(et.rectTransform, 0, 0, 230, 0);
-                    var ob = UI.Button(row, "Open", () => { close(); open(); }, BtnStyle.Dark, 30);
-                    UI.Place(ob.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 112));
+                    var row = SettingRow(pg, e.name, e.line);
+                    var ob = UI.Button(row, "Open", () => { close(); open(); }, BtnStyle.Dark, 32);
+                    UI.Place(ob.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
                 }
-                // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
-                if (TestMode.On) ToggleRow(pg, "Risky normal fights", "Off: about 99% wins. On: about 90%.", TestMode.Risky, v => TestMode.Risky = v);
             }
 
             // the tabs: the open one in gold; it opens on Sound every time
@@ -899,7 +898,7 @@ namespace Aetherweave
                 {
                     int k = i;
                     var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
-                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 28), 300, 100);
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 32), 330, 114);
                 }
             };
             show(0);
@@ -930,13 +929,28 @@ namespace Aetherweave
             return d.rectTransform;
         }
 
+        /// <summary>One setting on its own tablet: its name, a short line under it, and room for its control on the right.</summary>
+        static RectTransform SettingRow(Transform parent, string label, string sub)
+        {
+            var row = UI.Image(parent, new Color(0.055f, 0.04f, 0.028f, 0.9f), UI.RoundedSmall, label); row.raycastTarget = false;
+            UI.Size(row, -1, 162);
+            UI.Trim(row, UI.SandstoneDark);
+            bool one = string.IsNullOrEmpty(sub);
+            var t = UI.Text(row.transform, label, 36, UI.Ink, TextAnchor.LowerLeft, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 38, one ? 0 : 20, 290, one ? 0 : 92);
+            if (one) t.alignment = TextAnchor.MiddleLeft;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 36;
+            if (one) return row.rectTransform;
+            var s = UI.Text(row.transform, sub, 28, UI.Parchment, TextAnchor.UpperLeft);
+            UI.Fill(s.rectTransform, 38, 84, 290, 14);
+            s.resizeTextForBestFit = true; s.resizeTextMinSize = 20; s.resizeTextMaxSize = 28; s.verticalOverflow = VerticalWrapMode.Truncate;
+            return row.rectTransform;
+        }
+
         /// <summary>A setting with a few named levels: tapping the button steps to the next one.</summary>
         static void CycleRow(Transform parent, string label, string sub, string[] names, int value, Action<int> set)
         {
-            var row = UI.Node(label, parent);
-            UI.Size(row, -1, 100);
-            var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 230, 0);
+            var row = SettingRow(parent, label, sub);
             int cur = Mathf.Clamp(value, 0, names.Length - 1);
             Button b = null;
             b = UI.Button(row, names[cur], () =>
@@ -945,16 +959,13 @@ namespace Aetherweave
                 set(cur);
                 var lbl = b.GetComponentsInChildren<Text>(true);
                 if (lbl.Length > 0) lbl[0].text = names[cur];
-            }, BtnStyle.Gold, 28);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
+            }, BtnStyle.Gold, 32);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
         }
 
         static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
         {
-            var row = UI.Node(label, parent);
-            UI.Size(row, -1, 100);
-            var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 0, 0, 230, 0);
+            var row = SettingRow(parent, label, sub);
             bool on = value;
             Button b = null;
             RectTransform glyph = null;
@@ -969,8 +980,8 @@ namespace Aetherweave
                 if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
                 if (glyph != null) glyph.gameObject.SetActive(on);
                 if (disc != null) disc.sprite = on ? UI.ToggleOn : UI.ToggleOff;
-            }, on ? BtnStyle.Gold : BtnStyle.Dark, 30);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(204, 92));
+            }, on ? BtnStyle.Gold : BtnStyle.Dark, 34);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
             if (painted)
             {
                 // the painted sun disc: lit gold for On, dark bronze for Off
@@ -1045,13 +1056,15 @@ namespace Aetherweave
 
         public static void SliderRow(RectTransform parent, string label, float value, Action<float> onChange)
         {
-            var row = UI.Node(label, parent);
-            UI.HLayout(row, 20, 0);
-            UI.Size(row, -1, 96);
-            var l = UI.Text(row, label, 28, UI.Ink);
-            UI.Size(l, 200, 56);
+            var tab = UI.Image(parent, new Color(0.055f, 0.04f, 0.028f, 0.9f), UI.RoundedSmall, label); tab.raycastTarget = false;
+            UI.Size(tab, -1, 118);
+            UI.Trim(tab, UI.SandstoneDark);
+            var row = UI.Node("Row", tab.transform); UI.Fill(row, 38, 12, 30, 12);
+            UI.HLayout(row, 24, 0, TextAnchor.MiddleLeft);
+            var l = UI.Text(row, label, 34, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Size(l, 230, 56);
             var holder = UI.Node("Slider", row);
-            UI.Size(holder, 460, 40, 1).minWidth = 280;   // as long as its row allows
+            UI.Size(holder, 460, 40, 1).minWidth = 200;   // as long as its row allows
             // carved groove, gold fill, sun-disc thumb
             var track = UI.Image(holder, UI.Obsidian, UI.Pill, "Track");
             UI.Trim(track, UI.SandstoneDark);

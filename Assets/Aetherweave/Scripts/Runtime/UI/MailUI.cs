@@ -1,50 +1,61 @@
+using Unity.Scripting.LifecycleManagement;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    /// <summary>The mailbox: a list of mails (Home > Mail), and one mail with its rewards and a Claim button.</summary>
-    public static class MailUI
+    /// <summary>
+    /// The mailbox (Kyle, 29 Dec: "have a slab with a glyph on it and the raccoon delivering it"): one page. Every letter is a
+    /// carved stone slab with a glyph; the list is on the left, the open one in the middle, and Mapach, the city's courier, beside it.
+    /// Pictures: Resources/Mail (slab_large, slab_small, glyph_*; mapach_courier when Muse has drawn him, till then his cut-out).
+    /// </summary>
+    public class MailUI : MonoBehaviour
     {
+        [AutoStaticsCleanup] static MailUI open;
+
+        RectTransform frame;
+        MailSave cur;
+        string says;
+        int sayAt;
+        float listAt = 1f;
+        ScrollRect list;
+
+        static readonly Color32 Ink = new Color32(42, 26, 16, 255), Paint = new Color32(122, 42, 20, 255), Clay = new Color32(107, 67, 32, 255);
+
+        static readonly string[] Lines =
+        {
+            "Heaviest letter in the city. I didn't read it. ...Much.",
+            "Stone doesn't tear. Stone doesn't fold. Stone doesn't fit through windows.",
+            "Tavi gets the roads. I get the rocks.",
+            "I only checked that it was the right one. Twice.",
+        };
+
+        static Sprite Art(string name) { return Resources.Load<Sprite>("Mail/" + name); }
+
         public static void Show()
         {
             MailSys.DeliverPending();
-            var m = GameRoot.I.Modal(1500);
-            GameRoot.ModalTitle(m, "Mail");
+            if (open != null) { open.Draw(); return; }
+            var m = GameRoot.I.Modal(900);
+            var page = (RectTransform)m.parent;
+            m.gameObject.SetActive(false);   // a page of its own in place of the window's tablet
+            CoverScreen.On(UI.Image(page, new Color(0.09f, 0.065f, 0.05f, 1f), UI.White, "Back")).raycastTarget = true;
+            ResultsUI.Painting(page, "bg_courtyard", new Color(0.62f, 0.6f, 0.58f, 1f));
+            var k = page.gameObject.AddComponent<MailUI>();
+            k.frame = ResultsUI.Frame(page, "Mail");
+            open = k;
             var all = MailSys.All;
-            if (all.Count == 0)
-            {
-                GameRoot.ModalText(m, "No mail right now. Gifts and news from the guild arrive here.", 24, UI.Mute);
-            }
-            else
-            {
-                var holder = UI.Node("List", m);
-                UI.Size(holder, -1, Mathf.Min(690, all.Count * 128 + 12));
-                var content = UI.Scroll(holder, 10, 6);
-                foreach (var mail in all) Row(content, mail);
-            }
-            bool anyRewards = false;
-            foreach (var x in all) if (x.HasRewards && !x.claimed) anyRewards = true;
-            var row = GameRoot.ButtonRow(m);
-            var claimAll = UI.Button(row, "Claim all", () =>
-            {
-                var lines = MailSys.ClaimAll();
-                Claimed(lines);
-                GameRoot.I.CloseModal();
-                Show();
-            }, BtnStyle.Gold, 26);
-            UI.Size(claimAll, 240, 64);
-            claimAll.interactable = anyRewards;
-            UI.Size(UI.Button(row, "Delete read", () =>
-            {
-                int n = MailSys.DeleteRead();
-                GameRoot.I.CloseModal();
-                if (n > 0) GameRoot.I.Toast(n + " mail" + (n > 1 ? "s" : "") + " deleted");
-                Show();
-            }, BtnStyle.Dark, 26), 240, 64);
-            UI.Size(UI.Button(row, "Close", Close, BtnStyle.Dark, 26), 200, 64);
+            foreach (var x in all) if (k.cur == null && (!x.read || x.HasRewards && !x.claimed)) k.cur = x;   // the first one waiting
+            if (k.cur == null && all.Count > 0) k.cur = all[0];
+            k.Read();
+            k.Draw();
         }
+
+        void OnDestroy() { if (open == this) open = null; }
+
+        void Read() { if (cur != null && !cur.read) { cur.read = true; Game.Commit(); } }
 
         static void Close()
         {
@@ -52,97 +63,167 @@ namespace Aetherweave
             if (GameRoot.I.CurrentId == ScreenId.Home) GameRoot.I.RefreshScreen(); // updates the Mail dot
         }
 
-        static void Row(Transform parent, MailSave mail)
+        static void At(RectTransform rt, float x, float y, float w, float h) { ResultsUI.At(rt, x, y, w, h); }
+
+        static Image Pic(Transform p, Sprite s, float x, float y, float w, float h, bool keep = true)
         {
-            bool waiting = mail.HasRewards && !mail.claimed;
-            var b = UI.Button(parent, null, () => { GameRoot.I.CloseModal(); Open(mail); }, BtnStyle.Dark);
-            UI.Size(b, -1, 118);
-            if (!mail.read || waiting)
-            {
-                var dot = UI.Image(b.transform, UI.Red, UI.Circle, "New");
-                UI.Place(dot.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26, 0), new Vector2(18, 18));
-                UI.Badge(dot, false);
-            }
-            float left = 50;
-            if (UI.MailSeal != null)
-            {
-                // the red rosette with a gold sun at the start of each letter
-                var seal = UI.Image(b.transform, mail.read && !waiting ? new Color(0.75f, 0.7f, 0.66f, 1f) : Color.white, UI.MailSeal, "Seal"); seal.preserveAspect = true;
-                UI.Place(seal.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(44, 0), new Vector2(76, 76));
-                left = 130;
-            }
-            var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=24><color=#cbb99e>From " + mail.from + "  ·  " + mail.date + "</color></size>", 31, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, left, 6, 380, 6);
-            string right;
-            if (!mail.HasRewards) right = "<color=#cbb99e>Message</color>";
-            else if (mail.claimed) right = "<color=#35c48d>Claimed</color>";
-            else
-            {
-                var parts = new List<string>();
-                foreach (var r in mail.rewards) parts.Add(MailSys.RewardText(r));
-                right = "<color=#e3b341>" + string.Join("\n", parts.ToArray()) + "</color>";
-            }
-            var rt = UI.Text(b.transform, right, 25, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(rt.rectTransform, 0, 6, 24, 6);
-            UI.Place(rt.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 0), new Vector2(350, 108));
+            var i = UI.Image(p, s != null ? Color.white : Color.clear, s, "Pic"); i.type = Image.Type.Simple; i.preserveAspect = keep; i.raycastTarget = false;
+            At(i.rectTransform, x, y, w, h);
+            return i;
         }
 
-        public static void Open(MailSave mail)
+        static Image Slab(Transform p, string name, float x, float y, float w, float h)
         {
-            if (!mail.read) { mail.read = true; Game.Commit(); }
-            var m = GameRoot.I.Modal(1300);
-            GameRoot.ModalTitle(m, mail.title);
-            GameRoot.ModalText(m, "From " + mail.from + "  ·  " + mail.date, 22, UI.Mute);
-            // a long letter scrolls at full size, so its buttons stay on the screen (Kyle, 27 Dec)
-            Transform page = m;
-            int tall = 0;
-            foreach (var para in (mail.body ?? "").Split('\n')) tall += 1 + para.Length / 88;
-            if (tall > 13)
+            var s = Art(name);
+            var i = UI.Image(p, s != null ? Color.white : UI.Parchment, s != null ? s : UI.ParchmentTablet, "Slab"); if (s != null) i.type = Image.Type.Simple;
+            At(i.rectTransform, x, y, w, h);
+            UI.Shadow(i, 9);
+            return i;
+        }
+
+        void Draw()
+        {
+            if (list != null) listAt = list.verticalNormalizedPosition;
+            UI.Clear(frame);
+            var shade = UI.Image(frame, Color.white, UI.White, "Shade"); shade.raycastTarget = false; At(shade.rectTransform, -400, -200, 2720, 380);
+            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.04f, 0.03f, 0.02f, 0.95f); g.bottom = new Color(0.04f, 0.03f, 0.02f, 0f);
+            var back = UI.Button(frame, "‹ Back", Close, BtnStyle.Dark, 34); At((RectTransform)back.transform, 30, 24, 230, 110);
+            ResultsUI.Line(frame, "Mail", 60, UI.Gold, 292, 38, 400, 80, true, TextAnchor.MiddleLeft, 3).fontStyle = FontStyle.Bold;
+            DrawList();
+            if (cur != null) DrawLetter();
+            DrawMapach();
+        }
+
+        void DrawList()
+        {
+            var all = MailSys.All;
+            var holder = UI.Node("List", frame); At(holder, 20, 156, 582, 758);
+            var content = UI.Scroll(holder, 16, 0);
+            content.GetComponent<VerticalLayoutGroup>().padding = new RectOffset(0, 0, 14, 14);
+            list = holder.GetComponentInChildren<ScrollRect>();
+            foreach (var x in all) Row(content, x);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            list.verticalNormalizedPosition = listAt;
+
+            bool gifts = false, old = false;
+            foreach (var x in all) { if (x.HasRewards && !x.claimed) gifts = true; else if (x.read) old = true; }
+            var claim = UI.Button(frame, "Claim all", () =>
             {
-                var holder = UI.Node("Letter", m); UI.Size(holder, -1, mail.HasRewards ? 440 : 600);
-                var scroll = UI.Scroll(holder, 0, 4); UI.AddScrollBar(scroll);
-                page = scroll;
+                Claimed(MailSys.ClaimAll());
+                says = "All of it? My back says thank you.";
+                Draw();
+            }, BtnStyle.Gold, 34);
+            At((RectTransform)claim.transform, 34, 932, 306, 116); claim.interactable = gifts;
+            var clear = UI.Button(frame, "Clear read", () =>
+            {
+                int n = MailSys.DeleteRead();
+                if (n > 0) GameRoot.I.Toast(n + " letter" + (n > 1 ? "s" : "") + " cleared");
+                if (!MailSys.All.Contains(cur)) { cur = MailSys.All.Count > 0 ? MailSys.All[0] : null; Read(); }
+                says = null; listAt = 1f;
+                Draw();
+            }, BtnStyle.Dark, 30);
+            At((RectTransform)clear.transform, 356, 932, 236, 116); clear.interactable = old;
+        }
+
+        void Row(Transform parent, MailSave x)
+        {
+            bool on = x == cur, gift = x.HasRewards && !x.claimed;
+            var cell = UI.Node("Letter", parent); UI.Size(cell, -1, 172);
+            float left = on ? 34 : 12;
+            if (on)
+            {
+                var glow = UI.Image(cell, new Color(1f, 0.84f, 0.42f, 0.55f), UI.Soft, "Glow"); glow.raycastTarget = false; At(glow.rectTransform, left - 34, -26, 596, 230);
             }
-            var body = UI.Text(page, mail.body, 28, UI.Ink, TextAnchor.UpperLeft);
-            body.lineSpacing = 1.1f;
-            if (mail.HasRewards)
+            var s = Slab(cell, "slab_small", left, 0, 532, 164);
+            if (!on && !gift && x.read) s.color = new Color(0.68f, 0.66f, 0.64f, 1f);
+            UI.Click(s, () => { if (cur == x) return; cur = x; says = null; Read(); Draw(); });
+            Pic(s.transform, Art("glyph_" + MailSys.GlyphOf(x)), 20, 24, 112, 112);
+            var t = ResultsUI.Line(s.transform, x.title, 29, Ink, 146, 20, 366, 44, false, TextAnchor.MiddleLeft, 0); t.fontStyle = FontStyle.Bold;
+            ResultsUI.Line(s.transform, x.from, 27, Clay, 146, 64, 250, 38, false, TextAnchor.MiddleLeft, 0);
+            if (x.HasRewards && x.claimed) ResultsUI.Line(s.transform, "Claimed", 26, new Color32(28, 106, 76, 255), 146, 102, 250, 38, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
+            if (gift) Pic(s.transform, AccountScreen.IconFor(x.rewards[0].kind), 424, 70, 76, 76);
+            if (gift || !x.read) Pic(s.transform, UI.Circle, 494, 10, 28, 28).color = new Color32(200, 34, 28, 255);
+        }
+
+        void DrawLetter()
+        {
+            const float X = 622, Y = 60, W = 800, H = 988;
+            var s = Slab(frame, "slab_large", X, Y, W, H); s.raycastTarget = true;
+            var p = s.transform;
+            Pic(p, Art("glyph_" + MailSys.GlyphOf(cur)), W * 0.5f - 105, 26, 210, 210);
+            ResultsUI.Line(p, cur.title, 42, Paint, 60, 242, W - 120, 58, true, TextAnchor.MiddleCenter, 0).fontStyle = FontStyle.Bold;
+
+            // the words: one block for each paragraph; the last line is the name, a little larger
+            bool gifts = cur.HasRewards;
+            var holder = UI.Node("Words", p); At(holder, 58, 314, W - 116, gifts ? 480 : 620);
+            var words = UI.Scroll(holder, 14, 4);
+            var paras = new List<string>();
+            foreach (var line in (cur.body ?? "").Split('\n')) if (line.Trim() != "") paras.Add(line.Trim());
+            for (int i = 0; i < paras.Count; i++)
             {
-                var head = UI.Text(m, mail.claimed ? "Attached (claimed)" : "Attached", 26, mail.claimed ? UI.Green : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Size(head, -1, 40);
-                var rr = UI.Node("Rewards", m);
-                UI.HLayout(rr, 14, 0, TextAnchor.MiddleLeft);
-                UI.Size(rr, -1, 120);
-                foreach (var r in mail.rewards) RewardChip(rr, r, mail.claimed);
+                bool name = i > 0 && i == paras.Count - 1 && paras[i].Length < 40;
+                var t = UI.Text(words, paras[i], name ? 36 : 31, name ? Paint : Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+                t.lineSpacing = 1.08f; t.raycastTarget = false;
             }
-            var row = GameRoot.ButtonRow(m);
-            if (mail.HasRewards && !mail.claimed)
+            LayoutRebuilder.ForceRebuildLayoutImmediate(words);
+            if (words.rect.height > holder.rect.height + 2f) UI.AddScrollBar(words);
+            if (!gifts) return;
+
+            int n = Mathf.Min(3, cur.rewards.Count);
+            float w = (n == 1 ? 330f : 372f), cw = (w - (n - 1) * 8f) / n;
+            for (int i = 0; i < n; i++)
             {
-                UI.Size(UI.Button(row, "Claim", () =>
+                var r = cur.rewards[i];
+                var box = UI.Image(p, new Color(0.23f, 0.14f, 0.07f, 0.92f), UI.RoundedSmall, "Gift"); At(box.rectTransform, 44 + i * (cw + 8), 822, cw, 128);
+                UI.Trim(box, UI.GoldDeep);
+                var icon = Pic(box.transform, AccountScreen.IconFor(r.kind), n == 1 ? 16 : cw * 0.5f - 38, n == 1 ? 14 : 8, n == 1 ? 100 : 76, n == 1 ? 100 : 76);
+                if (cur.claimed) icon.color = new Color(1f, 1f, 1f, 0.45f);
+                string many = "×" + r.amount.ToString("N0");
+                if (n == 1)
                 {
-                    var lines = MailSys.Claim(mail);
-                    Claimed(lines);
-                    GameRoot.I.CloseModal();
-                    Open(mail);
-                }, BtnStyle.Gold, 28), 240, 64);
+                    ResultsUI.Line(box.transform, many, 42, UI.GoldBright, 128, 16, cw - 142, 54, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+                    ResultsUI.Line(box.transform, Many(r), 26, UI.Parchment, 128, 70, cw - 142, 40, false, TextAnchor.MiddleLeft);
+                }
+                else ResultsUI.Line(box.transform, many, 30, UI.GoldBright, 6, 82, cw - 12, 38, false).fontStyle = FontStyle.Bold;
+                UI.Click(box, () => ItemInfo.Show(r.kind));
             }
-            UI.Size(UI.Button(row, "All mail", () => { GameRoot.I.CloseModal(); Show(); }, BtnStyle.Dark, 26), 220, 64);
-            UI.Size(UI.Button(row, "Close", Close, BtnStyle.Dark, 26), 200, 64);
+            float bx = 44 + w + 18;
+            var b = UI.Button(p, cur.claimed ? "Claimed" : "Claim", () =>
+            {
+                Claimed(MailSys.Claim(cur));
+                says = "Signed for. My back says thank you.";
+                Draw();
+            }, cur.claimed ? BtnStyle.Dark : BtnStyle.Gold, 44);
+            At((RectTransform)b.transform, bx, 822, W - 44 - bx, 128); b.interactable = !cur.claimed;
         }
 
-        static void RewardChip(Transform parent, MailReward r, bool claimed)
+        static string Many(MailReward r)
         {
-            var p = UI.Panel(parent, new Color32(33, 27, 23, 240));
-            UI.Size(p, 300, 110);
-            var icon = AccountScreen.IconFor(r.kind);
-            if (icon != null)
+            string n = ItemInfo.Name(r.kind);
+            bool one = r.amount == 1 || n.EndsWith("s") || r.kind == ShopItemKind.XpTonic || r.kind == ShopItemKind.Moonglint;
+            return one ? n : n.EndsWith("x") ? n + "es" : n + "s";
+        }
+
+        void DrawMapach()
+        {
+            var art = Art("mapach_courier");
+            bool own = art != null;
+            if (!own) art = Resources.Load<Sprite>("HomeCutouts/jasper");
+            RawImage body = null;
+            if (art != null)
             {
-                var ic = UI.Image(p.transform, claimed ? new Color(1, 1, 1, 0.45f) : Color.white, icon, "Icon");
-                ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(86, 86));
+                body = HomeScreen.CutoutArt(frame, art, Color.white);
+                At(body.rectTransform, own ? 1290 : 1370, own ? 330 : 400, own ? 750 : 700, own ? 750 : 700);
             }
-            var t = UI.Text(p.transform, MailSys.RewardText(r), 24, claimed ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, icon != null ? 104 : 16, 6, 10, 6);
-            UI.Hold(p, () => ItemInfo.Show(r.kind));
+            var bub = UI.Image(frame, new Color32(255, 248, 234, 250), UI.ParchmentTablet, "Bubble"); At(bub.rectTransform, 1452, 160, 440, 210);
+            UI.BubblePaper(bub, 210); UI.Trim(bub, UI.Sandstone, true);
+            ResultsUI.Line(bub.transform, "Mapach", 27, new Color32(138, 74, 26, 255), 28, 16, 380, 34, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
+            string line = says ?? (cur == null ? "Nothing today. I checked every pocket." : Lines[sayAt % Lines.Length]);
+            var t = ResultsUI.Line(bub.transform, line, 31, Ink, 28, 54, 386, 138, false, TextAnchor.UpperLeft, 0); t.fontStyle = FontStyle.Italic;
+            if (body == null) return;
+            body.raycastTarget = true;
+            var hop = body.gameObject.AddComponent<HappyHop>();
+            UI.Click(body, () => { if (cur != null) { says = null; sayAt++; t.text = Lines[sayAt % Lines.Length]; } hop.Hop(20f); }, false);
         }
 
         static void Claimed(List<string> lines)

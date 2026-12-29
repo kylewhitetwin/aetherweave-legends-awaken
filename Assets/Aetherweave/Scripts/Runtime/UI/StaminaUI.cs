@@ -18,60 +18,67 @@ namespace Aetherweave
         public BannerData trial;
     }
 
-    /// <summary>Stamina refills: a dropdown under the stamina counter in the top bar, or a window when a mission needs more.</summary>
+    /// <summary>The stamina window (Kyle, 29 Dec, from the picture he approved): the bar, and two cards, a drink or a refill for gems.
+    /// It opens from the counter in the top bar, the account page, and a mission that needs more.</summary>
     public static class StaminaUI
     {
-        /// <summary>The dropdown that opens when you tap the stamina counter.</summary>
-        public static void ShowDropdown(RectTransform anchor)
-        {
-            var db = Game.DB;
-            var p = GameRoot.I.Dropdown(anchor, 620);
-            var head = UI.Text(p, "Stamina  <b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(head, -1, 44);
-            Widgets.Bar(p, Account.MaxStamina > 0 ? Mathf.Clamp01(Account.Stamina / (float)Account.MaxStamina) : 0f, UI.Green, 12);
-            var next = UI.Text(p, Account.NextText + "  ·  one every " + db.staminaRegenMinutes.ToString("0.#") + " min. Event missions cost stamina; campaign story missions are free.", 20, UI.Mute);
-            UI.Size(next, -1, 56);
-            var drink = UI.Button(p, "Use Stamina Drink  +" + (db.shop != null ? db.shop.staminaDrink : 60) + "   (" + Game.Save.staminaDrinks + " owned)", () =>
-            {
-                if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina restored"); }
-            }, BtnStyle.Dark, 22);
-            UI.Size(drink, -1, 64);
-            drink.interactable = Game.Save.staminaDrinks > 0;
-            var gems = UI.Button(p, "Full refill · " + db.staminaRefillGems + " gems   (" + Account.RefillsLeft + " left today)", () =>
-            {
-                if (Account.RefillWithGems()) { AudioManager.I.Sfx("coin"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina refilled"); }
-                else GameRoot.I.Toast("Not enough gems, or no refills left today");
-            }, BtnStyle.Gold, 22);
-            UI.Size(gems, -1, 64);
-            gems.interactable = Account.RefillsLeft > 0 && Game.Save.gems >= db.staminaRefillGems;
-            var shop = UI.Button(p, "Buy drinks in the Shop", () => { GameRoot.I.CloseModal(); ShopScreen.StartSection = ShopSection.Supplies; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Ghost, 20);
-            UI.Size(shop, -1, 54);
-        }
-
         public static void ShowRefill(string reason = null)
         {
             var db = Game.DB;
-            var m = GameRoot.I.Modal(820);
+            var m = GameRoot.I.Modal(1260);
             GameRoot.ModalTitle(m, "Stamina");
-            if (!string.IsNullOrEmpty(reason)) GameRoot.ModalText(m, "<color=#ff9a8a>" + reason + "</color>", 26);
-            GameRoot.ModalText(m, "<b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>   ·   " + Account.NextText, 30);
-            GameRoot.ModalText(m, "Event missions cost stamina; campaign story missions are free. One stamina returns every " + db.staminaRegenMinutes.ToString("0.#") + " minutes, and each account level-up fills a whole bar.", 22, UI.Mute);
-            var drink = UI.Button(m, "Use Stamina Drink  +" + (db.shop != null ? db.shop.staminaDrink : 60) + "   (" + Game.Save.staminaDrinks + " owned)", () =>
-            {
-                if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina restored"); }
-            }, BtnStyle.Dark, 24);
-            UI.Size(drink, -1, 66);
-            drink.interactable = Game.Save.staminaDrinks > 0;
-            var gems = UI.Button(m, "Full refill for " + db.staminaRefillGems + " gems   (" + Account.RefillsLeft + " left today)", () =>
-            {
-                if (Account.RefillWithGems()) { AudioManager.I.Sfx("coin"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina refilled"); }
-                else GameRoot.I.Toast("Not enough gems, or no refills left today");
-            }, BtnStyle.Gold, 24);
-            UI.Size(gems, -1, 66);
-            gems.interactable = Account.RefillsLeft > 0 && Game.Save.gems >= db.staminaRefillGems;
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Shop", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark), 200, 60);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+            var x = UI.Button(m, "X", GameRoot.I.CloseModal, BtnStyle.Dark, 36);
+            x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -24), new Vector2(104, 104));
+            var p = UI.Node("Body", m); UI.Size(p, 1180, 700);
+
+            var leaf = UI.Image(p, Color.white, UI.StaminaIcon != null ? UI.StaminaIcon : UI.Diamond, "Leaf"); leaf.preserveAspect = true; leaf.raycastTarget = false; ResultsUI.At(leaf.rectTransform, 10, 16, 126, 126);
+            int have = Account.Stamina, max = Account.MaxStamina, full = Account.SecondsToFull;
+            ResultsUI.Line(p, have + " / " + max, 56, UI.Ink, 160, 8, 500, 74, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(p, full <= 0 ? "Full" : "Full in " + (full >= 3600 ? full / 3600 + " h " : "") + Mathf.Max(1, full / 60 % 60) + " m", 30, UI.Parchment, 660, 26, 510, 44, false, TextAnchor.MiddleRight);
+            var bar = UI.Node("Bar", p); ResultsUI.At(bar, 160, 90, 1010, 36);
+            UI.Fill((RectTransform)Widgets.Bar(bar, max > 0 ? Mathf.Clamp01(have / (float)max) : 0f, UI.JadeBright, 36).transform.parent);
+            bool needs = !string.IsNullOrEmpty(reason);
+            ResultsUI.Line(p, needs ? reason : "Story missions are free. One point comes back every " + db.staminaRegenMinutes.ToString("0.#") + " minutes.", needs ? 31 : 28, needs ? (Color)new Color32(255, 154, 138, 255) : UI.Parchment, 10, 152, 1160, 48, false);
+
+            int drinks = Game.Save.staminaDrinks, today = Farm.StaminaItemsLeft();
+            Card(p, 0, AccountScreen.IconFor(ShopItemKind.StaminaDrink), "Stamina Drink", "+" + (db.shop != null ? db.shop.staminaDrink : 60),
+                drinks > 0 ? "You have " + drinks + (today <= 0 ? ". No more today" : "") : "You have none",
+                drinks > 0 ? "Drink one" : "Get some", null, drinks <= 0 || today > 0, drinks > 0, () =>
+                {
+                    if (drinks <= 0) { GameRoot.I.CloseModal(); ShopScreen.StartSection = ShopSection.Supplies; GameRoot.I.Navigate(ScreenId.Shop); return; }
+                    if (Account.UseDrink()) Done("buff", "Stamina restored"); else GameRoot.I.Toast("No more stamina drinks today");
+                });
+            int left = Account.RefillsLeft; bool rich = Game.Save.gems >= db.staminaRefillGems;
+            Card(p, 598, UI.GemIcon != null ? UI.GemIcon : AccountScreen.IconFor(ShopItemKind.Gems), "Full refill", "+" + max,
+                left <= 0 ? "None left today" : !rich ? "Not enough gems" : left + " left today", db.staminaRefillGems.ToString("N0"), UI.GemIcon, left > 0 && rich, true, () =>
+                {
+                    if (Account.RefillWithGems()) Done("coin", "Stamina refilled"); else GameRoot.I.Toast("Not enough gems, or no refills left today");
+                });
+        }
+
+        static void Done(string sound, string text)
+        {
+            AudioManager.I.Sfx(sound); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast(text);
+        }
+
+        static void Card(Transform p, float x, Sprite pic, string name, string gives, string note, string label, Sprite coin, bool can, bool gold, Action go)
+        {
+            const float w = 582, h = 474;
+            var c = UI.Image(p, new Color(0.075f, 0.055f, 0.04f, 0.97f), UI.RoundedSmall, "Card"); c.raycastTarget = false; ResultsUI.At(c.rectTransform, x, 218, w, h);
+            UI.Trim(c, UI.SandstoneDark);
+            var rim = UI.Image(c.transform, UI.GoldDeep, UI.Circle, "Rim"); rim.raycastTarget = false; ResultsUI.At(rim.rectTransform, 36, 44, 220, 220);
+            var disc = UI.Image(c.transform, new Color32(36, 24, 13, 255), UI.Circle, "Disc"); disc.raycastTarget = false; ResultsUI.At(disc.rectTransform, 41, 49, 210, 210);
+            var ic = UI.Image(c.transform, Color.white, pic != null ? pic : UI.Diamond, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false; ResultsUI.At(ic.rectTransform, 68, 76, 156, 156);
+            ResultsUI.Line(c.transform, name, 34, UI.Ink, 282, 56, w - 304, 48, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(c.transform, gives, 58, UI.JadeBright, 282, 108, w - 304, 74, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            ResultsUI.Line(c.transform, note, 28, UI.Parchment, 282, 190, w - 304, 44, false, TextAnchor.MiddleLeft);
+            var b = UI.Button(c.transform, label, go, gold ? BtnStyle.Gold : BtnStyle.Dark, 40); ResultsUI.At((RectTransform)b.transform, 36, 312, w - 72, 126);
+            b.interactable = can;
+            if (coin == null) return;
+            var ci = UI.Image(b.transform, Color.white, coin, "Coin"); ci.preserveAspect = true; ci.raycastTarget = false;
+            UI.Place(ci.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-46, 0), new Vector2(66, 66));
+            var t = b.GetComponentInChildren<Text>(true); if (t != null) UI.Fill(t.rectTransform, 70, 2, 10, 2);
         }
     }
 

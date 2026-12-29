@@ -20,6 +20,7 @@ namespace Aetherweave
         public string from = "Aetherweave";
         public string title = "";
         [TextArea(3, 10)] public string body = "";
+        [Tooltip("The sign carved on its slab: sun, fire, maize, water, road, heart, star or feather. Empty: chosen from the sender and the gift.")] public string glyph = "";
         public List<MailReward> rewards = new List<MailReward>();
     }
 
@@ -27,7 +28,7 @@ namespace Aetherweave
     [Serializable]
     public class MailSave
     {
-        public string id = "", from = "", title = "", body = "", date = "";
+        public string id = "", from = "", title = "", body = "", date = "", glyph = "";
         public List<MailReward> rewards = new List<MailReward>();
         public bool read, claimed;
         public bool HasRewards { get { return rewards != null && rewards.Count > 0; } }
@@ -68,6 +69,27 @@ namespace Aetherweave
             body = "Weaver,\n\nThe tale has been retold from the very start, and it's bigger now: more cities, more roads, more friends to meet. Your heroes, weapons and treasures are all still here.\n\nThank you for walking it with me. Here's something for the road.\n\nTezca",
             rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1500 }, new MailReward { kind = ShopItemKind.SummonTicket, amount = 5 } },
         };
+
+        /// <summary>The sign on a letter's slab: its own, else by who wrote it, else by what comes with it.</summary>
+        public static string GlyphOf(MailSave m)
+        {
+            if (m == null) return "sun";
+            if (!string.IsNullOrEmpty(m.glyph)) return m.glyph;
+            if (m.id == CampaignRestart.id) return "road";
+            if (m.from == "Garrick") return "fire";
+            if (m.from == "Tezca") return "sun";
+            if (!m.HasRewards) return "road";
+            switch (m.rewards[0].kind)
+            {
+                case ShopItemKind.Gems: return "star";
+                case ShopItemKind.FangCrystal: return "fire";
+                case ShopItemKind.FarmSeeds: case ShopItemKind.RareSeeds: case ShopItemKind.Gold: case ShopItemKind.XpTonic: return "maize";
+                case ShopItemKind.StaminaDrink: return "water";
+                case ShopItemKind.BondTreat: return "heart";
+                case ShopItemKind.SummonTicket: case ShopItemKind.EventCurrency: return "feather";
+            }
+            return "sun";
+        }
 
         /// <summary>Delivers a mail unless its id has arrived before.</summary>
         public static bool DeliverOnce(MailDef d) { return Deliver(d); }
@@ -129,7 +151,7 @@ namespace Aetherweave
 
         static MailSave Make(MailDef d)
         {
-            var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, date = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) };
+            var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, glyph = d.glyph, date = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) };
             if (d.rewards != null) foreach (var r in d.rewards) if (r != null && r.amount > 0) m.rewards.Add(new MailReward { kind = r.kind, amount = r.amount });
             return m;
         }

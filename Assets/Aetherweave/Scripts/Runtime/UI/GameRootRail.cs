@@ -198,7 +198,7 @@ namespace Aetherweave
             staminaText = Segment(strip.transform, UI.StaminaIcon, UI.JadeBright, out stSeg);
             var stBtn = stSeg.gameObject.AddComponent<Button>();
             stBtn.transition = Selectable.Transition.None;
-            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
+            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowRefill(); });
             LongPress.Add(stSeg, () => ItemInfo.ShowCurrency("Stamina", UI.StaminaIcon, Account.Stamina + " / " + Account.MaxStamina));
             staminaText.verticalOverflow = VerticalWrapMode.Overflow;
             staminaText.lineSpacing = 0.8f;

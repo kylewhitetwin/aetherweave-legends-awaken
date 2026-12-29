@@ -43,7 +43,7 @@ namespace Aetherweave
             bool recap = CompanionTips.RecapDue() && (TutorialCoach.I == null || !TutorialCoach.I.Pending());
             CompanionTips.MarkSeen();
             if (recap) ShowRecap(day);
-            else if (day > 0) ShowLogin(day, true);
+            else if (day > 0) LoginUI.Show(day);
         }
 
         public static Sprite HomeBackground()
@@ -213,66 +213,6 @@ namespace Aetherweave
             return k.Length > 0 ? char.ToUpper(k[0]) + k.Substring(1) : k;
         }
 
-        /// <summary>The 7-day login calendar. Each day gives Fang Crystals for the Fangforge weapon banner.</summary>
-        public static void ShowLogin(int day, bool fresh)
-        {
-            var db = Game.DB;
-            var m = GameRoot.I.Modal(1500);
-            var t = GameRoot.ModalTitle(m, fresh ? "Daily login · Day " + day : "Login calendar");
-            LoginBody(m, day, fresh);
-            var br = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 62);
-            if (fresh) AudioManager.I.Sfx("coin");
-        }
-
-        /// <summary>The login calendar's days and counts, into any window (its own, or the Codex's Login tab).</summary>
-        public static void LoginBody(RectTransform m, int day, bool fresh)
-        {
-            var db = Game.DB;
-            GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory: " + db.dailyGems + " Aether Gems (your daily supply) and Fang Crystals for the Fangforge weapon banner." : "Log in each day for " + db.dailyGems + " Aether Gems and Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
-            var row = UI.Node("Days", m); UI.Size(row, -1, 290);
-            UI.HLayout(row, 12);
-            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
-            for (int i = 1; i <= 7; i++)
-            {
-                bool claimed = i <= day && Game.Save.loginDate == Game.Today || i < day;
-                bool today = i == day && Game.Save.loginDate == Game.Today;
-                var card = UI.Image(row, today ? new Color32(70, 46, 20, 255) : new Color32(39, 32, 27, 255), UI.Rounded, "Day" + i);
-                UI.Size(card, 180, 280);
-                UI.Outline(card, today ? UI.Gold : i == 7 ? UI.RarityColor(5) : UI.Line, today ? 4 : 2);
-                var dt = UI.Text(card.transform, "Day " + i, 28, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
-                UI.Fill(dt.rectTransform, 4, 14, 4, 220);
-                // the day's two rewards side by side: gems and Fang Crystals
-                int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
-                int g = db.dailyGems + (i == 7 ? db.loginDay7Gems : 0);
-                var gemSprite = UI.GemIcon != null ? UI.GemIcon : AccountScreen.IconFor(ShopItemKind.Gems);
-                var gi = UI.Image(card.transform, gemSprite != null ? Color.white : (Color)new Color32(122, 216, 255, 255), gemSprite != null ? gemSprite : UI.Diamond, "Gems"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-42, 10), new Vector2(76, 76));
-                var fi = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Fangs"); fi.preserveAspect = true;
-                UI.Place(fi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(42, 10), new Vector2(76, 76));
-                var gt = UI.Text(card.transform, g.ToString("N0"), 26, new Color32(160, 228, 255, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(gt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-42, 52), new Vector2(88, 38));
-                var ft = UI.Text(card.transform, "×" + f, 28, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(ft.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(42, 52), new Vector2(88, 38));
-                if (claimed)
-                {
-                    var ck = UI.Image(card.transform, new Color(0, 0, 0, 0.55f), UI.Rounded, "Claimed");
-                    UI.Fill(ck.rectTransform);
-                    if (UI.CtlCheck != null)
-                    {
-                        var ci = UI.Image(ck.transform, Color.white, UI.CtlCheck, "Check"); ci.preserveAspect = true;
-                        UI.Place(ci.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(80, 80));
-                    }
-                    else
-                    {
-                        var ct = UI.Text(ck.transform, "✓", 70, UI.Green, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                        UI.Fill(ct.rectTransform);
-                    }
-                }
-            }
-            GameRoot.ModalText(m, "Aether Gems: <b>" + Game.Save.gems.ToString("N0") + "</b>     Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);
-        }
-
         void BuildCompanion()
         {
             reaction = null;   // a companion without a face must not keep the last one's
@@ -409,7 +349,7 @@ namespace Aetherweave
                 GameRoot.ModalText(m, "<b>Waiting for you</b>\n" + string.Join("\n", lines.ToArray()), 23, UI.Mute);
             }
             var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Continue", () => { GameRoot.I.CloseModal(); if (loginDay > 0) ShowLogin(loginDay, true); }, BtnStyle.Gold), 240, 64);
+            UI.Size(UI.Button(row, "Continue", () => { GameRoot.I.CloseModal(); if (loginDay > 0) LoginUI.Show(loginDay); }, BtnStyle.Gold), 240, 64);
         }
 
         static GameDatabase db() { return Game.DB; }
