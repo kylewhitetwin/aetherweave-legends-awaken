@@ -40,7 +40,7 @@ namespace Aetherweave
             int cleared = TowerSys.Cleared(t);
             var sub = UI.Text(root, t.subtitle + "   ·   <b>" + cleared + " / " + t.floors.Count + "</b> floors cleared   ·   No stamina needed", 24, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
             UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(276, -90), new Vector2(1300, 34));
-            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 28);
+            var back = UI.Button(root, "‹ Towers", EventsScreen.OpenTowers, BtnStyle.Dark, 28);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -20), new Vector2(210, 100));   // top left (27 Dec): the currencies cover the right corner
 
             BuildColumn(cleared);
@@ -67,17 +67,17 @@ namespace Aetherweave
                 if (i == sel) UI.Outline(plate, t.accent, 3);
                 else if (boss) UI.Outline(plate, new Color32(232, 84, 64, 200), 2);
                 var num = UI.Text(plate.transform, (i + 1).ToString(), boss ? 38 : 32, open ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(70, 60));
+                UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(70, 60));
                 string label = "Floor " + (i + 1) + (boss ? "  ·  <color=#ff8a7a>Boss</color>" : "");
-                var nm = UI.Text(plate.transform, label + "\n<size=17><color=#cbb99e>" + (f.stage != null ? "Enemy level " + f.stage.level : "") + "</color></size>", 22, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-                UI.Fill(nm.rectTransform, 84, 4, 150, 4);
+                var nm = UI.Text(plate.transform, label + "\n<size=20><color=#cbb99e>" + (f.stage != null ? "Enemy level " + f.stage.level : "") + "</color></size>", 25, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                UI.Fill(nm.rectTransform, 102, 6, 170, 6);
                 if (t.rule == TowerRule.SingleElement)
                 {
                     var ei = UI.ElementIcon(plate.transform, f.requiredElement, 40);
-                    UI.Place(ei.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-96, 0), new Vector2(40, 40));
+                    UI.Place(ei.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-124, 0), new Vector2(42, 42));
                 }
-                var st = UI.Text(plate.transform, done ? "Cleared" : open ? "Next" : "Locked", 19, done ? UI.Green : open ? UI.Gold : UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Bold);
-                UI.Fill(st.rectTransform, 0, 0, 14, 0);
+                var st = UI.Text(plate.transform, done ? "Cleared" : open ? "Next" : "Locked", 23, done ? UI.Green : open ? UI.Gold : UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Bold);
+                UI.Fill(st.rectTransform, 0, 0, 30, 0);
                 UI.Click(plate, () => { Selected = idx; Rebuild(); });
             }
             // start scrolled to the selected floor (floor 1 is at the bottom)

@@ -456,8 +456,8 @@ namespace Aetherweave
             right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30 - GameRoot.PillClear);   // clear of the currency pill
             UI.VLayout(right, 14);
             if (list.Count == 0)
-                EmptyPanel(right, Game.DB.MenuIcon("shop_armory"), "No relics yet", "Relics give a hero extra strengths. The Depths, the daily dungeon in Events, gives one a day.", "Open Events",
-                    () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Gold);
+                EmptyPanel(right, Game.DB.MenuIcon("shop_armory"), "No relics yet", "Relics give a hero extra strengths. The Depths, the daily dungeon in Events under Towers, gives one a day.", "Open Towers",
+                    EventsScreen.OpenTowers, BtnStyle.Gold);
             else RelicDetail(right, cfg);
             BuildEmbers(right, s, cfg);
         }

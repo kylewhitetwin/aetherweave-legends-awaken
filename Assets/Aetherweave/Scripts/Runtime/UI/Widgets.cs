@@ -543,8 +543,12 @@ namespace Aetherweave
                 plate.rectTransform.offsetMin = new Vector2(3, 3); plate.rectTransform.offsetMax = new Vector2(-3, plateH);
                 if (!ok)
                 {
-                    var x = UI.Image(fr.transform, new Color(0.6f, 0.05f, 0.1f, 0.55f), UI.White, "Bad");
-                    UI.Fill(x.rectTransform, 3, 3, 3, 3);
+                    // Kyle, 29 Dec: his face stays clear; he's dimmed, with a red strip over his name
+                    var off = UI.Image(fr.transform, new Color(0.03f, 0.02f, 0.02f, 0.5f), UI.White, "Off"); off.raycastTarget = false;
+                    UI.Fill(off.rectTransform, 3, 3, 3, plateH);
+                    var x = UI.Image(fr.transform, new Color32(178, 38, 44, 255), UI.White, "Bad"); x.raycastTarget = false;
+                    x.rectTransform.anchorMin = Vector2.zero; x.rectTransform.anchorMax = new Vector2(1, 0); x.rectTransform.pivot = new Vector2(0.5f, 0);
+                    x.rectTransform.offsetMin = new Vector2(3, plateH); x.rectTransform.offsetMax = new Vector2(-3, plateH + 30f);
                     var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(xt.rectTransform);
                 }

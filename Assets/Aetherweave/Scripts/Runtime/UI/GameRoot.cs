@@ -1101,9 +1101,9 @@ namespace Aetherweave
                 case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; var sc = current as ScalesScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : sc != null ? sc.Event : null); return true; }
-                case ScreenId.Event:
+                case ScreenId.Event: EventsScreen.OpenEvents(); return true;
                 case ScreenId.Tower:
-                case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
+                case ScreenId.Dungeon: EventsScreen.OpenTowers(); return true;
                 case ScreenId.CampaignMap3D: CampaignMapScreen.Leave(); return true;
                 case ScreenId.Tactics: TacticsScreen.Leave(); return true;
                 case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
