@@ -69,8 +69,8 @@ namespace Aetherweave
     {
         // ---------- the painted lake ----------
 
-        const float BackZ = 9f, WaterY = -0.12f, Shore = 0.62f;   // how far down the painting its near water starts
-        const float BackW = 30f, BackH = BackW * 9f / 16f;
+        const float BackZ = 10.2f, WaterY = -0.12f, Shore = 0.62f;   // how far down the painting its near water starts
+        const float BackW = 33f, BackH = BackW * 9f / 16f;
         static float BackTop { get { return WaterY + Shore * BackH; } }
         Mesh mirror; Vector3[] mirV; Vector2[] mirUv; Color[] mirC; readonly List<Vector3> mirVl = new List<Vector3>(); readonly List<Vector2> mirUvl = new List<Vector2>(); readonly List<Color> mirCl = new List<Color>();
         const int MirX = 24, MirZ = 52;
@@ -106,7 +106,7 @@ namespace Aetherweave
                 for (int x = 0; x <= MirX; x++)
                 {
                     float dz = z / (float)MirZ;
-                    mirV[z * (MirX + 1) + x] = new Vector3((x / (float)MirX - 0.5f) * 56f, WaterY + 0.012f, BackZ - dz * dz * 17f - 0.02f);   // finer near the shore
+                    mirV[z * (MirX + 1) + x] = new Vector3((x / (float)MirX - 0.5f) * 56f, WaterY + 0.012f, BackZ - dz * dz * 18.5f - 0.02f);   // finer near the shore
                     if (x == MirX || z == MirZ) continue;
                     int a = z * (MirX + 1) + x, b = a + MirX + 1;
                     tris.Add(a); tris.Add(a + 1); tris.Add(b); tris.Add(a + 1); tris.Add(b + 1); tris.Add(b);
@@ -197,15 +197,16 @@ namespace Aetherweave
         // ---------- pine torches ----------
 
         /// <summary>Bundles of burning pitch pine (ocote) on posts in the canal: the light Tenochtitlan really used.</summary>
+        const float TorchZ = 8.5f;
         void Torches(Transform root)
         {
             foreach (float x in new[] { -1.5f, 1.5f })
             {
-                var at = new Vector3(x * SpanX, 0f, 6.9f);
+                var at = new Vector3(x * SpanX, 0f, TorchZ);
                 Piece("TorchPost", Meshes.Cylinder(0.075f, 1.9f, 8, 1f), mWood, root, at + new Vector3(0f, -0.6f, 0f));
                 Piece("Bowl", Meshes.Frustum(0.3f, 0.5f, 0.24f, 1f), mStone, root, at + new Vector3(0f, 1.28f, 0f));
             }
-            shrineFire = new Vector3(-1.5f * SpanX, 1.6f, 6.9f);
+            shrineFire = new Vector3(-1.5f * SpanX, 1.6f, TorchZ);
         }
         Vector3 shrineFire;
 
@@ -278,7 +279,7 @@ namespace Aetherweave
         }
 
         // where he can stand: along the front of the soil and up the path between the rows
-        static readonly Vector3[] Walks = { new Vector3(-0.8f, 0f, -1.12f), new Vector3(0f, 0f, -1.1f), new Vector3(0.8f, 0f, -1.12f), new Vector3(0f, 0f, -0.2f), new Vector3(0f, 0f, 0.65f) };
+        static readonly Vector3[] Walks = { new Vector3(-0.8f, 0f, -1.12f), new Vector3(0f, 0f, -1.1f), new Vector3(0.8f, 0f, -1.12f), new Vector3(0f, 0f, -0.45f), new Vector3(0f, 0f, 0.1f) };
         const float SoilY = 0.245f;
 
         Walker MakeWalker(Transform parent, CharacterData c, int wear, float seed)

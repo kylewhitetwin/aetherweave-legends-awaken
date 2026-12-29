@@ -225,8 +225,8 @@ namespace Aetherweave
         {
             // reeds along the front canal and round the homestead and shrine
             var reed = PlantMat(FarmArt.ReedCard());
-            var reedAt = new[] { new Vector3(-9.1f, -0.12f, -1.2f), new Vector3(9.1f, -0.12f, -1.0f), new Vector3(-9.6f, -0.12f, 8.2f), new Vector3(9.8f, -0.12f, 8.1f),
-                                 new Vector3(-12.4f, -0.12f, 8.4f), new Vector3(12.8f, -0.12f, 8.3f), new Vector3(-10.3f, -0.12f, 8.0f), new Vector3(10.6f, -0.12f, 7.9f) };
+            var reedAt = new[] { new Vector3(-9.1f, -0.12f, -1.2f), new Vector3(9.1f, -0.12f, -1.0f), new Vector3(-9.6f, -0.12f, 9.4f), new Vector3(9.8f, -0.12f, 9.3f),
+                                 new Vector3(-12.4f, -0.12f, 9.6f), new Vector3(12.8f, -0.12f, 9.5f), new Vector3(-10.3f, -0.12f, 9.2f), new Vector3(10.6f, -0.12f, 9.1f) };
             for (int k = 0; k < reedAt.Length; k++) Card(root, reed, 1.0f, 1.3f, reedAt[k]).localScale = new Vector3(k % 2 == 0 ? 1f : -1f, 1f, 1f);
             // lily pads in the canals between the plots
             var lily = RenderKit.Unlit(FarmArt.Lily(), shade, 2504);
@@ -262,7 +262,7 @@ namespace Aetherweave
             float h = FarmArt.CardHeight(c.id) * new[] { 0.6f, 0.72f, 0.85f, 0.9f, 0.95f }[Mathf.Clamp(v.stage, 0, 4)];
             var rng = new System.Random(v.i * 31 + v.stage);
             // two double rows with the tender's path between them, thick as a real field (Kyle, 29 Dec: they looked thin)
-            var across = quality == 0 ? new[] { -0.78f, 0.78f } : new[] { -1.0f, -0.55f, 0.55f, 1.0f };
+            var across = quality == 0 ? new[] { -0.85f, 0.85f } : new[] { -1.06f, -0.7f, 0.7f, 1.06f };
             int deep = quality == 0 ? 4 : 5;
             for (int r = 0; r < deep; r++)
                 for (int k = 0; k < across.Length; k++)

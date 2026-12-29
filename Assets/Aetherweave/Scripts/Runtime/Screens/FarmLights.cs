@@ -50,7 +50,7 @@ namespace Aetherweave
             if (dark)
             {
                 // the other torch, and gourd bowls with a pitch-pine flame set floating in the canals
-                AddLamp(root, new Vector3(1.5f * SpanX, 1.72f, 6.9f), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
+                AddLamp(root, new Vector3(1.5f * SpanX, 1.72f, TorchZ), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
                 var spots = new List<Vector3> {
                     new Vector3(-1.5f * SpanX, 0.02f, RowZ * 0.5f), new Vector3(0.5f * SpanX, 0.02f, RowZ * 0.5f),
                     new Vector3(-0.5f * SpanX, 0.02f, RowZ * 0.5f + 0.2f), new Vector3(1.5f * SpanX, 0.02f, RowZ * 0.5f - 0.2f),

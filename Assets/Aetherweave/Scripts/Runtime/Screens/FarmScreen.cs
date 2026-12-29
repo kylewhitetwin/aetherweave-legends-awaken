@@ -48,7 +48,7 @@ namespace Aetherweave
         Button harvestBtn;
         float refresh;
 
-        const float SpanX = 3.3f, RowZ = 4.4f;
+        const float SpanX = 3.3f, RowZ = 5.8f;   // the back row stands clear of the front crops and heroes (Kyle, 29 Dec)
 
         public static Vector3 PlotPos(int i)
         {
@@ -380,6 +380,12 @@ namespace Aetherweave
                 v.tap.pivot = new Vector2(0.5f, 0.5f);
                 v.tap.sizeDelta = new Vector2(Mathf.Max(120f, w), Mathf.Max(110f, h));
                 v.tap.anchoredPosition = new Vector2((mid.x - left) / scale, ((lo.y + hi.y) * 0.5f - bottom) / scale);
+                // the plaque never covers a hero or a crop: on the grass of a plot that isn't yours yet, on the front edge of the
+                // front row, and over the crops of the back row, where only the lake is behind it
+                bool back = c.z > 1f;
+                var at = cam.WorldToScreenPoint(!Farm.Unlocked(i) ? c + new Vector3(0f, 0.24f, 0f) : back ? c + new Vector3(0f, 1.55f, 1.2f) : c + new Vector3(0f, 0.05f, -1.65f));
+                float foot = v.tap.anchoredPosition.y - v.tap.sizeDelta.y * 0.5f;
+                v.tag.rectTransform.anchoredPosition = new Vector2((at.x - mid.x) / scale, (at.y - bottom) / scale - foot + (Farm.Unlocked(i) && back ? 38f : 0f));
             }
         }
 
@@ -401,7 +407,7 @@ namespace Aetherweave
                 var p = Farm.Plot(i);
                 var c = Farm.Crop(p.crop);
                 bool open = Farm.Unlocked(i), done = c != null && Farm.Ready(i);
-                v.label.text = !open ? (i == Farm.LindenPlot ? "Mazātl's bed" : (i == Farm.SunPlot ? "Sun Plot " : "Level ") + LevelFor(i)) : c == null ? "Empty" : done ? "Ready" : Short(Farm.Left(i));
+                v.label.text = !open ? (i == Farm.LindenPlot ? "Mazātl's bed" : (i == Farm.SunPlot ? "Sun Plot, level " : "Level ") + LevelFor(i)) : c == null ? "Empty" : done ? "Ready" : Short(Farm.Left(i));
                 v.label.color = !open ? UI.Mute : done ? UI.DarkText : UI.Ink;
                 v.tag.color = done ? (Color)UI.GoldBright : new Color(0.08f, 0.055f, 0.04f, 0.94f);
                 UI.Trim(v.tag, done ? Color.white : UI.SandstoneDark);
