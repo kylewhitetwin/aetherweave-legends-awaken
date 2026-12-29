@@ -5994,6 +5994,12 @@
     "bram",
     "kael",
     "hector"
+   ],
+   "joins": [
+    "hildergrant"
+   ],
+   "joinLines": [
+    "I bet on winners. You aren't winning. I'm betting on you anyway."
    ]
   },
   {
@@ -6003,7 +6009,7 @@
    "level": 45,
    "boss": false,
    "intro": "stage_10-7",
-   "outro": "",
+   "outro": "stage_10-7_after",
    "place": "",
    "power": 0.28,
    "attack": 0.586,
@@ -6036,7 +6042,7 @@
    "level": 45,
    "boss": false,
    "intro": "stage_10-8",
-   "outro": "",
+   "outro": "stage_10-8_after",
    "place": "",
    "power": 0.36,
    "attack": 0.737,
@@ -40299,12 +40305,18 @@
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
-   "background": "night",
+   "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In a storehouse behind the temple courts, among the sacks of maize, a few dozen people sit in the dark: temple servants, market sellers, children. An old grey fox with a broom across her knees gets up to face the crew.",
+     "text": "Night. Behind the temple there's a row of storehouses. Noct stops at the third one, and points at it with one ear.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Inside, it smells of maize and too many people. There are a few dozen of them, sitting in the dark among the sacks: temple servants, market sellers, children. An old grey fox stands up in front of them, holding a broom like a spear.",
      "choices": []
     },
     {
@@ -40319,11 +40331,17 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "We're not his. I'm Tezca, of Tonatitlan. What happened here?",
+     "text": "We're not his. I'm Tezca, from Tonatitlan. We came to help.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She lowers the broom.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -40335,20 +40353,77 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She sits back down. Her paws don't stop moving on the broom.",
+     "text": "He hasn't got an answer to that.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "You swept the street.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I've swept that street every morning for forty years. I go out before it's light. I didn't know what else to do.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A very small armadillo with a cough is looking up at Noct.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The high priests opened the gates to him. A great bull from over the sea, who bowed to them and called them fathers. They gave him a feast in the great plaza. He asked for the sun's stone from the temple, as the price of peace. They thought a stone was a small price. They gave it to him.",
+     "text": "Are you Death?",
      "choices": [],
-     "name": "Coyolli"
+     "name": "Small Child",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "No. I only do the music.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The child thinks about this, and moves over so that he can sit down. He plays so softly that you have to lean in to hear it. After a while, the coughing stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What happened here?",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Then his grey bird, the one who speaks for him, said she had heard whispers. An ambush, she said. Our warriors waiting to fall on his men at the feast. She was shaking when she said it. I don't know if it was true. I don't think she knew either.",
+     "text": "The priests opened the gates. He came on foot, a great bull from over the sea. He bowed to them, and he called them fathers. And he asked for the stone in the temple. We never knew that there was a stone. He knew.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "So they'd guessed right. Nobody is pleased about it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They said, what's one stone, for peace? So they gave it to him. And a feast. Then his grey bird, the one who speaks for him, said that she'd heard whispers. An ambush. She was shaking when she said it. I don't know if it was true. I don't think she knew.",
      "choices": [],
      "name": "Coyolli"
     },
@@ -40364,7 +40439,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The bull called for his soldiers. And his great boar, the one who ate at our table and laughed with the children, threw his great sword down on the stones and said no. \"They fed us,\" he said. I heard him. Everyone heard him.",
+     "text": "He called for his soldiers. And his boar, the big one, who'd been carrying the children round on his shoulders all night, threw his sword down on the stones. And he said no. \"They fed us,\" he said. Everybody heard him.",
      "choices": [],
      "name": "Coyolli"
     },
@@ -40377,9 +40452,15 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "So the bull held up our stone, and a light went out of it and into the boar's chest, and his eyes went empty. And the boar picked his sword up again. After that, the plaza was screaming. After that, the priests were gone.",
+     "text": "The bull wasn't even angry. He held up our stone. A light went out of it, into the boar's chest, and his eyes went empty. And he picked up his sword again.",
      "choices": [],
      "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She looks at her broom. She doesn't tell them the rest.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -40393,44 +40474,93 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "On top of the pyramid. With the bull. He hasn't moved since.",
+     "text": "On top of the pyramid, with the bull. All these days. He doesn't eat. He doesn't sit down.",
      "choices": [],
      "name": "Coyolli"
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "He's waiting.",
-     "choices": []
+     "text": "They're waiting.",
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "For what?",
+     "text": "What for?",
      "choices": [],
      "emotion": "confused"
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "For you. For what you carry.",
+     "text": "For you. For what you carry. One trader got out over the wall, and ran to tell you. Nobody gets over a wall that my lord is watching.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Iron boots in the courtyard outside. Soldiers searching the storehouses, one door at a time.",
+     "text": "Tezca's hand goes to the satchel. It's very quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then something scratches at the door-mat. It lifts a crack, and a fox slides in sideways. He has no coin, no cloak, and only one boot.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "hector",
-     "text": "They're coming for these people.",
+     "speaker": "hildergrant",
+     "text": "Little shield-bearer! Oh, thank goodness. I mean... what a surprise.",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "happy",
      "enter": "fade",
      "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Hildergrant?!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He's with us. He's been keeping them busy.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Cards. With the soldiers, down by the gate. Every night. As long as I'm losing, nobody gets up from the game. And as long as nobody gets up, nobody looks in the storehouses.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks down at his foot.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I've lost my coin, my cart, my cloak, and a boot. It's MUCH harder than winning. ...And I've just run out of things to lose. So they're coming to look.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Iron boots, in the courtyard.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -40439,11 +40569,11 @@
      "choices": [
       {
        "text": "Hold the doorway!",
-       "reply": "Nobody gets through this doorway!"
+       "reply": "Nobody gets through it!"
       },
       {
-       "text": "Kusi, stay with them.",
-       "reply": "Kusi, stay with them. The rest of us, outside!"
+       "text": "Don't let the children hear.",
+       "reply": "Noct, keep playing. Whatever happens."
       }
      ]
     }
@@ -40454,12 +40584,165 @@
    "owner": "",
    "episode": -1,
    "title": "The Survivors",
-   "background": "night",
+   "background": "temple_court",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the courtyard is clear. Kusi is already among the survivors with his cord, tying, talking, never stopping. For once nobody minds.",
+     "text": "The courtyard is quiet. Inside, Noct is still playing. The children have slept through all of it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hildergrant has picked up a sword from the stones. There's a small mark near the handle. He turns it to the torchlight, and he goes on looking at it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "What is it?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "It's mine. That's my mark. I sold him forty of these in the spring. He paid in advance. I thought, what a lovely customer.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody says anything.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "\"I sell to anyone who pays.\" I say it so well. It always gets a laugh.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Through the doorway he can see Coyolli. She's begun to sweep the storehouse floor.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I'd like to buy them back. All forty. I don't suppose anybody can tell me what they cost.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi bends down, and pulls something out of a soldier's pack. It's a very good boot. He holds it out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You lost on purpose, every night. Put this on. We're not finished.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "depths",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They sit down in a ring on the storehouse floor. There are forty-three people in here, and one gate.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "It's a trap. We take these people, and we run.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He will see you. From up there, he sees every road.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Then he has to be looking at something else.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes the satchel off his shoulder, and puts it on again, on the outside of his cloak, where anybody could see it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He's waiting for me. So I'll go up. The front way, slowly, with torches. And while he's looking at me, he isn't looking at you.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "At US, young lord. I'm coming.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I was going anyway.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi has already taken the long cord off his belt. He's tying a knot in it for every person in the room.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "One knot each. Hold on to it, and don't let go. We're going to get there before he does.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He puts the small armadillo on his back. In the doorway, the old fox stops in front of Bram.",
      "choices": []
     },
     {
@@ -40469,16 +40752,14 @@
      "choices": [],
      "name": "Coyolli",
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "bram",
      "text": "I will.",
      "choices": [],
-     "emotion": "determined",
-     "enter": "fade",
-     "at": "right"
+     "emotion": "determined"
     }
    ]
   },
@@ -40492,8 +40773,103 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Back across the great plaza, past the overturned tables. Aldent's soldiers hold it now, and they don't expect anyone to come back.",
+     "text": "Just before dawn. They walk across the great plaza with torches in their hands, as slowly as they can bear to. Somewhere behind them, forty-three people are holding on to a cord.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They step between the rows of sandals. Nobody has to be told.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the far side, Aldent's soldiers are drawn up in front of the pyramid. One of them walks forward to meet the prince. He comes straight across the rows. A pair of small sandals goes skidding over the stones.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Noct stops playing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "Pick those up.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The soldier laughs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I'm not going to ask twice. I have such a lot to do.",
+     "choices": [],
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-7_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Great Plaza",
+   "background": "market_eve",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Noct walks back across the plaza until he finds them. He puts them where they were, side by side. Tezca gets down on his knees, and straightens the ones next to them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How many have you still got to do?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "That depends on you, I think. I'd like it to stop at these.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Above them, the pyramid goes up and up into the dark. Right at the top, there's one light.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He's seen us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Good.",
+     "choices": [],
+     "emotion": "determined"
     }
    ]
   },
@@ -40507,8 +40883,136 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The long stair, hundreds of steps straight up the side of a mountain made by hands. Soldiers above, the wind getting stronger, and at the top, the temple of the wind, and smoke.",
+     "text": "There are two hundred and sixty steps, one for every day of the priests' sacred year. Painted serpents with feathers watch from both sides. The wind gets stronger with every terrace, until the torches go out.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "War-hounds are chained to the first step, like guard dogs at a door. Above them there are soldiers. But not very many.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He's got four hundred men in this city. I count twenty.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I know this game. That's what it looks like when somebody wants you to win the first hand.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we win it slowly.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-8_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Pyramid Stair",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Two hundred steps up, Tlachi stops, and turns round, and grabs Tezca's arm.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sun is coming up. Far below, on the white road to the west, there's a line of tiny figures. They're all holding on to something. In front goes a tall one, with a small one on his back.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They watch until the line goes in under the trees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...He got there before him.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That's it, then. It worked. We can go down.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's true. They could. Nobody moves.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram is looking at the top of the stair.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "You lot go. I mean it. He said no, and there was nobody standing next to him.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks at the crocodile. He looks at the light up there. Then he starts to climb again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There will be this time.",
+     "choices": [],
+     "emotion": "determined",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "We're with you, Bram.",
+       "reply": "...Don't make me cry on a staircase."
+      },
+      {
+       "text": "One more staircase, Bram.",
+       "reply": "I hate that one, too."
+      }
+     ]
     }
    ]
   },

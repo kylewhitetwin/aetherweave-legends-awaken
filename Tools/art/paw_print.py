@@ -106,6 +106,11 @@ def noct(c):   # a hare's paw: long and narrow, four slim toes close together, f
     for x, y, a, l in ((218, 300, -22, 78), (242, 284, -7, 104), (270, 284, 7, 104), (294, 300, 22, 78)): finger(c, x, y, a, l, 17, 15, 30)
 
 
+def hildergrant(c):   # a fox's paw: neat and narrow, a small three-cornered pad, four toes, short claws
+    c.move_to(256, 300); c.curve_to(306, 306, 330, 356, 326, 388); c.curve_to(316, 408, 282, 398, 256, 398); c.curve_to(230, 398, 196, 408, 186, 388); c.curve_to(182, 356, 206, 306, 256, 300); c.fill()
+    for x, y, a in ((166, 282, -20), (222, 216, -6), (290, 216, 6), (346, 282, 20)): finger(c, x, y + 26, a, 34, 26, 22, 30)
+
+
 def elden(c):   # an owl's foot: three long toes spread forward, one short toe back, hooked talons
     blob(c, 256, 300, 50, 46)
     for x, y, a, l in ((224, 278, -44, 124), (256, 262, 0, 142), (288, 278, 44, 124), (256, 336, 180, 74)): finger(c, x, y, a, l, 27, 21, 58)
