@@ -350,7 +350,7 @@ namespace Aetherweave
                 {
                     // the crop is ready: he stands at the front and cheers, with a breath between
                     float s = t * 3.4f + w.seed; bool up = Mathf.Repeat(t + w.seed, 5f) < 3f;
-                    Pose(w, up ? "farm_cheer" : "idle", up ? "victory" : "idle", "idle");
+                    if (up) Pose(w, "farm_carry", "victory", "idle"); else Pose(w, "farm_dig", "idle");   // with his farm pictures he shows off the basket
                     hop = up ? Mathf.Abs(Mathf.Sin(s)) * 0.1f : 0f;
                 }
                 else if ((w.goal - w.at).sqrMagnitude > 0.0004f)
@@ -373,7 +373,7 @@ namespace Aetherweave
                         Pose(w, "farm_dig", "idle");
                         squash = k * 0.07f; lean = -k * 6f * w.turn;
                     }
-                    else { Pose(w, "idle"); squash = Mathf.Sin(t * 2f + w.seed) * 0.012f; }
+                    else { Pose(w, "farm_dig", "idle"); squash = Mathf.Sin(t * 2f + w.seed) * 0.012f; }
                 }
                 else
                 {

@@ -40,6 +40,7 @@ namespace Aetherweave
             public float seed;
             public Text label;
             public Image tag, icon, bar;
+            public CanvasGroup sign; public float signLeft;   // a plot that isn't yours yet says what it needs when tapped, then fades (Kyle, 29 Dec)
             public RectTransform tap;
             public readonly List<Transform> cards = new List<Transform>();
         }
@@ -137,6 +138,7 @@ namespace Aetherweave
             UpdateCamera(t, Time.deltaTime);
             UpdateWalkers(t, Time.deltaTime);
             UpdateVisit(t, Time.deltaTime);
+            UpdateSigns(Time.deltaTime);
             UpdateLife(t, Time.deltaTime);
             UpdateLights(t, Time.deltaTime);
             UpdateWater(Time.deltaTime);
@@ -165,9 +167,10 @@ namespace Aetherweave
                 var v = views[i];
                 var tap = UI.Image(over, new Color(1, 1, 1, 0.001f), null, "Tap" + i);
                 tap.raycastTarget = true;
-                UI.Click(tap, () => { if (Farm.Unlocked(idx)) Look(idx); else GameRoot.I.Toast(Farm.UnlockText(idx)); });
+                UI.Click(tap, () => { if (Farm.Unlocked(idx)) { Look(idx); return; } ShowSign(idx); });
                 v.tap = tap.rectTransform;
                 v.tag = UI.Image(tap.transform, new Color(0.08f, 0.055f, 0.04f, 0.94f), UI.RoundedSmall, "Plaque"); v.tag.raycastTarget = false;
+                v.sign = v.tag.gameObject.AddComponent<CanvasGroup>(); v.sign.blocksRaycasts = false;
                 UI.Place(v.tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(404, 128));
                 v.tag.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);   // its carving stays slim
                 UI.Trim(v.tag, UI.SandstoneDark);
@@ -225,6 +228,24 @@ namespace Aetherweave
             if (focus >= 0) BuildNear(focus);
             nearDone = focus >= 0 && Farm.Ready(focus);
             RefreshHud();
+        }
+
+        void ShowSign(int i)
+        {
+            foreach (var o in views) if (o != null) o.signLeft = Mathf.Min(o.signLeft, 0.35f);   // one at a time
+            views[i].signLeft = 2.6f;
+            AudioManager.I.Sfx("click");
+            RefreshHud();
+        }
+
+        void UpdateSigns(float dt)
+        {
+            foreach (var v in views)
+            {
+                if (v == null || v.sign == null || v.signLeft <= 0f) continue;
+                v.signLeft -= dt;
+                if (!Farm.Unlocked(v.i)) v.sign.alpha = Mathf.Clamp01(v.signLeft / 0.7f);
+            }
         }
 
         /// <summary>The next plot that is yours, to the left or right as they stand on the water.</summary>
@@ -407,7 +428,9 @@ namespace Aetherweave
                 var p = Farm.Plot(i);
                 var c = Farm.Crop(p.crop);
                 bool open = Farm.Unlocked(i), done = c != null && Farm.Ready(i);
-                v.label.text = !open ? (i == Farm.LindenPlot ? "Mazātl's bed" : (i == Farm.SunPlot ? "Sun Plot, level " : "Level ") + LevelFor(i)) : c == null ? "Empty" : done ? "Ready" : Short(Farm.Left(i));
+                if (!open) v.sign.alpha = v.signLeft > 0f ? Mathf.Clamp01(v.signLeft / 0.7f) : 0f; else v.sign.alpha = 1f;
+                v.tag.rectTransform.sizeDelta = new Vector2(open ? 404f : 600f, 128f);
+                v.label.text = !open ? (i == Farm.LindenPlot ? "Mazātl's bed: bond 5" : (i == Farm.SunPlot ? "Sun Plot: level " : "Opens at level ") + LevelFor(i)) : c == null ? "Empty" : done ? "Ready" : Short(Farm.Left(i));
                 v.label.color = !open ? UI.Mute : done ? UI.DarkText : UI.Ink;
                 v.tag.color = done ? (Color)UI.GoldBright : new Color(0.08f, 0.055f, 0.04f, 0.94f);
                 UI.Trim(v.tag, done ? Color.white : UI.SandstoneDark);
