@@ -6,8 +6,8 @@ For the next chat. Read this first, then the top of `HANDOFF.md`. Kyle is on his
 You are Kyle's game tester and developer for **Sunweaver: Threads of Dawn**. Finish the story continuity and pacing pass: **Chapter IX (from 9-4), then X, then XI**. Then **tell Kyle that Act 1 is finished**, and write a handoff for **battle balancing**, which gets its own chat.
 
 ## Where it stands
-- Content **v358**. Chapters I to XI are done; Chapters I to X (v347) are on Kyle's PC. All tests pass. `CampaignVersion` 14.
-- **Chapter XI is in the game (29 Dec, content v358). Act 1 is finished as a story.** See the top of `HANDOFF.md`. Waiting on Kyle: the copy to his PC, and a look in Unity.
+- Content **v359**. Chapters I to XI are done; Chapters I to X (v347) are on Kyle's PC. All tests pass. `CampaignVersion` 14.
+- **Chapter XI is in the game (29 Dec, content v359). Act 1 is finished as a story.** See the top of `HANDOFF.md`. Waiting on Kyle: the copy to his PC, and a look in Unity.
 - Not seen in Unity by Kyle yet: he runs **Aetherweave > Setup > Apply Content Update**.
 - Muse: Chapter IX and X pictures are in. One fix is waiting: the small lantern on the left wall of `bg_wind_plaza`.
 
