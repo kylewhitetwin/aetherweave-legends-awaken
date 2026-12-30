@@ -54891,7 +54891,7 @@
     {
      "level": 64,
      "power": 0.71,
-     "attack": 1.906,
+     "attack": 2.029,
      "waves": [
       {
        "enemies": [
@@ -54936,8 +54936,8 @@
     },
     {
      "level": 68,
-     "power": 0.47,
-     "attack": 2.506,
+     "power": 0.5,
+     "attack": 2.496,
      "waves": [
       {
        "enemies": [
@@ -54983,7 +54983,7 @@
     {
      "level": 73,
      "power": 0.71,
-     "attack": 2.282,
+     "attack": 2.576,
      "waves": [
       {
        "enemies": [
@@ -55028,8 +55028,8 @@
     },
     {
      "level": 78,
-     "power": 1.19,
-     "attack": 1.63,
+     "power": 1.32,
+     "attack": 1.891,
      "waves": [
       {
        "enemies": [
@@ -55086,8 +55086,8 @@
     },
     {
      "level": 82,
-     "power": 0.59,
-     "attack": 2.487,
+     "power": 0.66,
+     "attack": 3.047,
      "waves": [
       {
        "enemies": [
@@ -55132,8 +55132,8 @@
     },
     {
      "level": 86,
-     "power": 0.75,
-     "attack": 3.282,
+     "power": 0.8,
+     "attack": 3.577,
      "waves": [
       {
        "enemies": [
@@ -55178,8 +55178,8 @@
     },
     {
      "level": 91,
-     "power": 0.7,
-     "attack": 2.93,
+     "power": 0.77,
+     "attack": 3.334,
      "waves": [
       {
        "enemies": [
@@ -55224,8 +55224,8 @@
     },
     {
      "level": 96,
-     "power": 0.9,
-     "attack": 3.012,
+     "power": 1.02,
+     "attack": 4.366,
      "waves": [
       {
        "enemies": [
@@ -55270,8 +55270,8 @@
     },
     {
      "level": 100,
-     "power": 1.5,
-     "attack": 1.756,
+     "power": 1.75,
+     "attack": 2.102,
      "waves": [
       {
        "enemies": [
@@ -55964,8 +55964,8 @@
     },
     {
      "level": 64,
-     "power": 0.72,
-     "attack": 3.838,
+     "power": 0.76,
+     "attack": 3.676,
      "waves": [
       {
        "enemies": [
@@ -56004,7 +56004,7 @@
     {
      "level": 68,
      "power": 0.76,
-     "attack": 2.203,
+     "attack": 2.309,
      "waves": [
       {
        "enemies": [
@@ -56042,8 +56042,8 @@
     },
     {
      "level": 73,
-     "power": 0.67,
-     "attack": 5.35,
+     "power": 0.71,
+     "attack": 6.063,
      "waves": [
       {
        "enemies": [
@@ -56080,8 +56080,8 @@
     },
     {
      "level": 78,
-     "power": 1.71,
-     "attack": 2.194,
+     "power": 1.99,
+     "attack": 2.42,
      "waves": [
       {
        "enemies": [
@@ -56135,8 +56135,8 @@
     },
     {
      "level": 82,
-     "power": 0.7,
-     "attack": 4.612,
+     "power": 0.76,
+     "attack": 5.629,
      "waves": [
       {
        "enemies": [
@@ -56171,8 +56171,8 @@
     },
     {
      "level": 86,
-     "power": 1.17,
-     "attack": 4.648,
+     "power": 1.22,
+     "attack": 4.967,
      "waves": [
       {
        "enemies": [
@@ -56207,8 +56207,8 @@
     },
     {
      "level": 91,
-     "power": 1.1,
-     "attack": 5.247,
+     "power": 1.21,
+     "attack": 5.9,
      "waves": [
       {
        "enemies": [
@@ -56244,8 +56244,8 @@
     },
     {
      "level": 96,
-     "power": 0.84,
-     "attack": 4.069,
+     "power": 1.01,
+     "attack": 4.594,
      "waves": [
       {
        "enemies": [
@@ -56283,8 +56283,8 @@
     },
     {
      "level": 100,
-     "power": 2.27,
-     "attack": 2.731,
+     "power": 2.89,
+     "attack": 3.605,
      "waves": [
       {
        "enemies": [
