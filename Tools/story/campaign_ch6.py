@@ -43,7 +43,7 @@ def card(name, bg, text):
 stage("6-1", "The Steel Trail", 41, 1.0, [], "home",
       ("The Steel Trail", "council", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Morning, the council chamber. Three shards hum on Itzel's cushion. Xico has drawn a harbour on the floor in red paint: a chain across its mouth, and a boar on the palace steps.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "", "text": "Chalchapan. Three days south, on the coast. It has sent us salt, fish and shell since my grandfather's day.", "choices": [], "name": "Huemac", "emotion": "serious", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "Chalchapan. Three days east, on the coast. It has sent us salt, fish and shell since my grandfather's day.", "choices": [], "name": "Huemac", "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "And now its harbour brings steel to our enemies. Send soldiers.", "choices": [], "name": "Yaotl", "emotion": "angry", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Send me first. If soldiers go in, the people in the middle get hurt.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "", "text": "There is something else. Old Lord Atlaco keeps a piece of the Sunstone. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.", "choices": [], "name": "Itzel", "enter": "fade", "at": "centerright"}),
