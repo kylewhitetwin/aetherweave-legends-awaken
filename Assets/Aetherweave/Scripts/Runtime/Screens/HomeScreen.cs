@@ -534,7 +534,7 @@ namespace Aetherweave
             }
             else descent = false;
 
-            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");   // a drawn book, until Muse paints one
+            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");
             var cx = RoundIcon(host, "codex", "Codex", CodexUI.Show, codexIcon);
