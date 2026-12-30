@@ -287,23 +287,12 @@ namespace Aetherweave
             if (!UI.SkinBar(plate, "namebar", PlateH)) UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
             UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter).padding = new RectOffset(100, 92, 8, 8);   // between the carved ends
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
-            var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 34, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Size(nm, 260, 50).minWidth = 200;
-            int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
-            if (hcap > 5)
-            {
-                // owner, 23 Dec: ten hearts stacked as two rows of five
-                int bond = Mathf.Min(h.bond, hcap);
-                var two = UI.Node("Hearts2", plate.transform);
-                var vl = UI.VLayout(two, 3, 0, TextAnchor.MiddleCenter);
-                // the rows take their sizes from their LayoutElements (UI.Hearts sets them); without control they stay 0 x 0
-                vl.childControlWidth = vl.childControlHeight = true; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
-                SkinHearts(UI.Hearts(two, Mathf.Min(bond, 5), 5, 22), Mathf.Min(bond, 5));
-                SkinHearts(UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22), Mathf.Max(0, bond - 5));
-                UI.Size(two, 5 * 25, 22 * 2 + 3);
-            }
-            else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
+            // no hearts here (Kyle, 29 Dec): his bond is in the list a tap on his name opens, and on his Bonds tab. The bar is as long as his name needs
+            float nameW = Mathf.Clamp(Mathf.Round(nm.preferredWidth) + 6f, 170f, 400f);
+            UI.Size(nm, nameW, 50);
+            plate.rectTransform.sizeDelta = new Vector2(100f + nameW + 16f + 20f + 16f + 182f + 92f, PlateH);
             int unread = Game.Unread(c);
             var divide = Resources.Load<Sprite>("Rail/currency_divider");
             if (divide != null) { var dv = UI.Image(plate.transform, Color.white, divide, "Divider"); dv.preserveAspect = true; UI.Size(dv, 20, 78); }
@@ -315,7 +304,7 @@ namespace Aetherweave
             st.GetComponent<Image>().color = new Color(0, 0, 0, 0.004f);
             var sText = st.GetComponentInChildren<Text>(true);
             if (sText != null) { sText.color = UI.GoldLight; UI.Fill(sText.rectTransform); sText.resizeTextForBestFit = true; sText.resizeTextMinSize = 20; sText.resizeTextMaxSize = sText.fontSize; }
-            // Kyle, 29 Dec: no Change button; a tap on his name (or his hearts) opens the list of heroes who can stand here
+            // Kyle, 29 Dec: no Change button; a tap on his name opens the list of heroes who can stand here
             var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
             pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.Fill(pick.rectTransform, 0, 0, 182 + 94 + 24, 0);   // all of the bar but Stories
@@ -628,9 +617,7 @@ namespace Aetherweave
                     nt.rectTransform.anchorMin = new Vector2(0.05f, 0.44f); nt.rectTransform.anchorMax = new Vector2(0.95f, 0.98f);
                     nt.rectTransform.offsetMin = nt.rectTransform.offsetMax = Vector2.zero; nt.raycastTarget = false;
                     nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 18; nt.resizeTextMaxSize = 30; nt.verticalOverflow = VerticalWrapMode.Truncate;
-                    var bt = UI.Text(plate.transform, "Bond " + (h != null ? h.bond : 0), 24, new Color32(255, 150, 180, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    bt.rectTransform.anchorMin = new Vector2(0.05f, 0.06f); bt.rectTransform.anchorMax = new Vector2(0.95f, 0.46f);
-                    bt.rectTransform.offsetMin = bt.rectTransform.offsetMax = Vector2.zero; bt.raycastTarget = false;
+                    BondMark(plate.transform, c, h != null ? h.bond : 0);
                     if (c == current)
                     {
                         var tag = UI.Image(cardRt, UI.Gold, UI.Pill, "Current");
@@ -739,17 +726,27 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>Muse's gold-rimmed hearts on a row of bond hearts (the first filled ones on, the rest off), when the art is there.</summary>
-        static void SkinHearts(RectTransform row, int filled)
+        /// <summary>A hero's bond under his name (Kyle, 29 Dec): an empty heart at 0, a red one and the number, and at the highest he can
+        /// ever reach (10; 5 for a child) one big gold heart alone, with a slow glow. Act 1's ceiling of 5 isn't that.</summary>
+        static void BondMark(Transform plate, CharacterData c, int bond)
         {
-            var on = Resources.Load<Sprite>("Rail/heart_on"); var off = Resources.Load<Sprite>("Rail/heart_off");
-            if (on == null || off == null || row == null) return;
-            int i = 0;
-            foreach (Transform ch in row)
+            bool full = bond >= (c.child ? 5 : Game.MaxBond);
+            float size = full ? 56f : 38f, drop = full ? -11f : 0f;   // the gold one hangs over the plate's foot like a medal, clear of his name
+            var spot = new Vector2(0.5f, 0.27f);
+            if (full && !Settings.ReduceMotion)
             {
-                var img = ch.GetComponent<Image>(); if (img == null) continue;
-                img.sprite = i < filled ? on : off; img.color = Color.white; img.preserveAspect = true; i++;
+                var glow = UI.Image(plate, new Color(1f, 0.8f, 0.35f, 0.5f), UI.Soft, "Glow"); glow.raycastTarget = false;
+                UI.Place(glow.rectTransform, spot, new Vector2(0.5f, 0.5f), new Vector2(0, drop), new Vector2(130, 84));
+                glow.gameObject.AddComponent<RelicPulse>().period = 3.2f;
             }
+            var art = Resources.Load<Sprite>(full ? "Rail/heart_gold" : bond > 0 ? "Rail/heart_on" : "Rail/heart_off");
+            var heart = art != null ? UI.Image(plate, Color.white, art, "Bond") : UI.HeartImage(plate, bond > 0);
+            heart.raycastTarget = false; heart.preserveAspect = true;
+            UI.Place(heart.rectTransform, spot, new Vector2(0.5f, 0.5f), new Vector2(full || bond <= 0 ? 0f : -18f, drop), new Vector2(size, size));
+            if (full || bond <= 0) return;
+            var t = UI.Text(plate, bond.ToString(), 30, new Color32(255, 170, 192, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            t.raycastTarget = false; t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UI.Place(t.rectTransform, spot, new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(40, 40));
         }
 
         /// <summary>A cut-out sprite as a RawImage (the companion field's type), its own part of the texture.</summary>
