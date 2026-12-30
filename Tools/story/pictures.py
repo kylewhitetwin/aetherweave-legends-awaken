@@ -1,4 +1,4 @@
-"""Places the 21 story pictures in the campaign's scenes as Picture lines (label = file name; empty = put away).
+"""Places the 27 story pictures in the campaign's scenes as Picture lines (label = file name; empty = put away).
 Safe to run again, and to run after a campaign_ch*.py script has rebuilt its chapter: old Picture lines are removed first.
 Each entry: scene, picture, the line it comes up before, the last line it stays for (None: to the end of the scene).
 Usage: python3 Tools/story/pictures.py [--check]"""
@@ -6,13 +6,19 @@ import json, os, sys
 CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets/Aetherweave/Content/default_content.json")
 PLACES = [
  ("tut_prologue", "cg_01_first_sight", "You lie at the foot of a great round stone", "You're not what I asked for."),
+ ("tut_prologue", "cg_27_mural_weaver", "A great ring of light.", "And I just pulled one out of it."),
  ("stage_1-1_out", "cg_02_father_kneels", "I'm sorry. I'm so sorry.", "We will make this right, together."),
  ("stage_2-8", "cg_09_yaretzi", "An old tamandua sits on the step", "His son. Not his warriors."),
  ("stage_3-6_after", "cg_03_white_plume", "Light rises round the warrior", "Where did he go?!"),
  ("stage_4-5", "cg_10_tochin_waves", "Tochin sits up, half asleep", "The shadow freezes."),
  ("stage_4-11", "cg_11_floor_bursts", "The floor bursts.", "Sorry! Wrong room!"),
  ("stage_5-9", "cg_12_star_calendar", "Chained to the calendar is", "You asked for us."),
+ ("stage_5-8_after", "cg_29_mural_two_kings", "He wets his brush and wipes", "Look at their hands."),
  ("stage_6-9", "cg_13_drum_tower", "He climbs. At the top", "For a heartbeat, nothing."),
+ ("stage_7-5", "cg_22_mural_builders", "The first wall: people in jaguar helmets", "They built it."),
+ ("stage_7-5", "cg_23_mural_helpers", "The next wall: the Sunstone's heroes", "It was meant to help."),
+ ("stage_7-5", "cg_24_mural_chains", "The next: more heroes.", "And then it wasn't."),
+ ("stage_7-5", "cg_25_mural_breaking", "The next: cities burning", "Eight. Itzel said eight."),
  ("stage_7-5", "cg_14_last_mural", "The last wall: one priest, alone", "The last wall: one priest, alone"),
  ("stage_7-10", "cg_04_blanket", "At dawn, Tezca looks out.", None),
  ("stage_8-10_after", "cg_15_great_bridge", "Six people walk out onto the bridge", "I'm in your way. Both of you."),

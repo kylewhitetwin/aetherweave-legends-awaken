@@ -16840,6 +16840,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_27_mural_weaver"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "A great ring of light. A small figure stepping out of it. Behind the figure, a line of warriors in strange armour, from strange lands.",
@@ -16858,6 +16862,9 @@
      "text": "And I just pulled one out of it.",
      "choices": [],
      "emotion": "embarrassed"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -27980,6 +27987,10 @@
      "emotion": "surprised"
     },
     {
+     "kind": "Picture",
+     "label": "cg_29_mural_two_kings"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He wets his brush and wipes, gently, like washing a face. Colours come up out of the white: two kings, a jaguar and a macaw, holding one glowing stone between them.",
@@ -27998,6 +28009,9 @@
      "text": "Look at their hands. Nobody's taking. Nobody's paying. They're friends.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Narrate",
@@ -31544,6 +31558,10 @@
      "choices": []
     },
     {
+     "kind": "Picture",
+     "label": "cg_22_mural_builders"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The first wall: people in jaguar helmets, building a great round stone, carved with rings. Figures step out of it, made of light.",
@@ -31559,6 +31577,13 @@
      "at": "left"
     },
     {
+     "kind": "Picture"
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_23_mural_helpers"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The next wall: the Sunstone's heroes raise cities, drive back monsters, and stand between the people and the storm.",
@@ -31571,6 +31596,13 @@
      "choices": [],
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Picture"
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_24_mural_chains"
     },
     {
      "kind": "Narrate",
@@ -31588,6 +31620,13 @@
      "at": "centerleft"
     },
     {
+     "kind": "Picture"
+    },
+    {
+     "kind": "Picture",
+     "label": "cg_25_mural_breaking"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The next: cities burning, hero against hero, and the Sunstone glowing red. A handful of priests in jaguar helmets smash it with stone hammers. Eight pieces fly from it. One stays here, in the chest of a stone guardian. One goes south across the sea, to mountains that touch the clouds.",
@@ -31601,6 +31640,9 @@
      "emotion": "surprised",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Picture",
