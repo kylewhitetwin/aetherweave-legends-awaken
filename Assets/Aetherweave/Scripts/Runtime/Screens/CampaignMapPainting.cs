@@ -140,7 +140,7 @@ namespace Aetherweave
 
         static List<Stamp> Trail(bool near)
         {
-            if (trailNear == null || trailFar == null || trailMask != OpenMask()) { trailNear = BuildTrail(0.44f); trailFar = BuildTrail(1f); trailMask = OpenMask(); }
+            if (trailNear == null || trailFar == null || trailMask != PaintKey()) { trailNear = BuildTrail(0.44f); trailFar = BuildTrail(1f); trailMask = PaintKey(); }
             return near ? trailNear : trailFar;
         }
 
@@ -176,6 +176,7 @@ namespace Aetherweave
         static List<Stamp> BuildTrail(float size)
         {
             var o = new List<Stamp>();
+            if (actShown != 0) return o;   // Act II begins with a clean map
             int story = StoryAt();
             // Aldent first, so Tezca's own steps lie on top
             var way = new List<Vector2>();

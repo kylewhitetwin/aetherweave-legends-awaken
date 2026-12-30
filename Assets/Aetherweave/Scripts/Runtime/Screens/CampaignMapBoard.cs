@@ -127,6 +127,7 @@ namespace Aetherweave
         {
             labelLayer = UI.Fill(UI.Node("HexLabels", root));
             labelLayer.SetAsFirstSibling();   // under the buttons
+            if (actShown != 0) { BuildComingCard(); return; }   // Act II has no missions yet
             var stone = RenderKit.Lit(null, new Color32(190, 180, 160, 255), 0.3f);   // pale carved limestone (the wall texture read orange)
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);

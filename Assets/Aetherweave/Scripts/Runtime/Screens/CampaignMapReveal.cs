@@ -25,7 +25,7 @@ namespace Aetherweave
         /// <summary>Opening the map from anywhere but a battle: straight to the city's own map when the next stage is in one.</summary>
         public static void Arrive()
         {
-            openNextOnArrival = false;
+            openNextOnArrival = false; actShown = 0;
             int i = CampaignScreen.NextIndex();
             if (previewAll || i < 0) return;
             city = CityOf(Game.DB.stages[i]); cityWalkInPending = false;
@@ -150,7 +150,7 @@ namespace Aetherweave
             PlayerPrefs.Save();
             // this is now the map for the run (no mipmaps, which is fine at this size)
             if (parchTex != null && parchTex != revealTex) Object.Destroy(parchTex);
-            parchTex = revealTex; parchQuality = quality; parchMask = OpenMask();
+            parchTex = revealTex; parchQuality = quality; parchMask = PaintKey();
             afterPx = null; livePx = null; buckets = null;
             RefreshTileTextures();   // every tile wears the new overview until its sharp painting is redone
         }

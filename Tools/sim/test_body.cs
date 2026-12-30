@@ -244,6 +244,11 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 { bool mapWas=Settings.StoryMap, listWas=CampaignScreen.FromList; Settings.StoryMap=true; CampaignScreen.FromList=false;
   { // the Story map beside the side menu (Kyle, 28 Dec): the whole paper lies between the buttons on 16:9 and on a long phone
     bool fit=true; foreach(float w in new[]{1920f,2400f}) { var win=new Vector4(180f/w*2f-1f,200f/1080f*2f-1f,(w-10f)/w*2f-1f,(1080f-118f)/1080f*2f-1f); var f=CampaignMapScreen.FitCamera(win,42f,w/1080f); if(f.z<12f||f.z>20f) fit=false; }
+    { var ms=new List<StageData>(); foreach(var q in "trial:-1: 1-1:0: 1-2:0: 1-3:0: 2-1:1:home 2-2:1:road 2-3:1: 3-1:2: 3-2:2:home 3-3:2:home 4-1:3:road 4-2:3:".Split(' ')){ var qq=q.Split(':'); ms.Add(new StageData{id=qq[0],chapter=int.Parse(qq[1]),place=qq[2]}); }
+      System.Func<int,int,bool,string> walk=(from,dir,inCity)=>{ string o=""; int n=0; for(int at=from;at>=0&&n++<50;at=CampaignMapScreen.StepStage(ms,at,dir,inCity)) o+=ms[at].id+" "; return o.Trim(); };
+      Check(walk(1,1,false)=="1-1 2-2 2-3 3-1 3-2 4-1 4-2","the map's arrow on: mission by mission, the capital once a visit: "+walk(1,1,false));
+      Check(walk(11,-1,false)=="4-2 4-1 3-2 3-1 2-3 2-2 1-1","the map's arrow back: "+walk(11,-1,false));
+      Check(walk(1,1,true)=="1-1 1-2 1-3 2-1 3-2 3-3" && walk(9,-1,true)=="3-3 3-2 2-1 1-3 1-2 1-1","in the city the arrows go through its own missions"); }
     { string tf=CampaignMapScreen.TrailFaults(); Check(tf=="","the story trail: roads on land, Aldent's ships at sea "+tf); }
     Check(fit,"the Story map's camera finds room for the whole map beside the menu"); Check(GameRoot.NavGroup(ScreenId.CampaignMap3D)==ScreenId.Campaign,"the map lights Story in the side menu"); }
   Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");

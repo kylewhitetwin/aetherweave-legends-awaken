@@ -440,7 +440,7 @@ namespace Aetherweave
         {
             badgeLayer = UI.Fill(UI.Node("ChapterBadges", root));
             badgeLayer.SetSiblingIndex(labelLayer != null ? labelLayer.GetSiblingIndex() + 1 : 0);
-            for (int c = 0; c < RegionAt.Length && city == null; c++)   // no chapter badges on a city's map
+            for (int c = 0; c < RegionAt.Length && city == null && actShown == 0; c++)   // no chapter badges on a city's map
             {
                 if (!chapterOpen[c] || (c == 0 && chapterOpen[10])) continue;   // the siege's seal stands for the capital
                 int ch = c;
@@ -533,6 +533,7 @@ namespace Aetherweave
                 AudioManager.I.Sfx("choice");
             }, BtnStyle.Dark, 24);
             UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(250, 100));
+            if (city != null && cityChapters.Count > 1) UI.Place(backToTezca.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(1052, 24), new Vector2(206, 100));   // the card and its arrows hold the corner there
             backToTezca.gameObject.SetActive(false);
         }
 

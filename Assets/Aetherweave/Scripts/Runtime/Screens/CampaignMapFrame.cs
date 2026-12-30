@@ -108,6 +108,7 @@ namespace Aetherweave
         /// <summary>"Chapter I · 1 of 11 cleared", for the chapter the next stage is in.</summary>
         static string ProgressLine()
         {
+            if (actShown != 0) return "Act II";
             int i = CampaignScreen.NextIndex();
             if (i < 0) return "Every open stage is cleared";
             int ch = Game.DB.stages[i].chapter, of = 0, done = 0;
@@ -121,14 +122,14 @@ namespace Aetherweave
 
         void BuildNextCard()
         {
-            var s = nextStage >= 0 ? Game.DB.stages[nextStage] : null;
+            var s = cardStage >= 0 && cardStage < Game.DB.stages.Count ? Game.DB.stages[cardStage] : null;
             var card = UI.Panel(root); card.raycastTarget = true;
             nextCard = card.rectTransform;
             UI.Place(nextCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(760, 180));
             nextBtn = UI.Button(nextCard, "Play", OpenNext, BtnStyle.Gold, 42);
             UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-28, 0), new Vector2(230, 128));
             if (s == null) { nextCard.gameObject.SetActive(false); return; }
-            var n = UI.Text(nextCard, "Next · " + s.id, 27, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var n = UI.Text(nextCard, (cardStage == nextStage ? "Next · " : Game.Save.cleared.Contains(s.id) ? "Cleared · " : "Mission ") + s.id, 27, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Place(n.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(38, -24), new Vector2(440, 36));
             var nm = UI.Text(nextCard, s.displayName, 34, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(38, -60), new Vector2(446, 50));
@@ -139,7 +140,7 @@ namespace Aetherweave
             var st = UI.Text(nextCard, sub, 25, UI.Mute, TextAnchor.MiddleLeft);
             UI.Place(st.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(38, -114), new Vector2(446, 40));
             st.resizeTextForBestFit = true; st.resizeTextMinSize = 17; st.resizeTextMaxSize = st.fontSize; st.verticalOverflow = VerticalWrapMode.Truncate;
-            TutorialCoach.Mark("stage_" + s.id, nextBtn);   // the tutorial points here for 1-1
+            if (cardStage == nextStage) TutorialCoach.Mark("stage_" + s.id, nextBtn);   // the tutorial points here for 1-1
             nextCard.gameObject.SetActive(false);
         }
 
@@ -154,7 +155,7 @@ namespace Aetherweave
                 GameRoot.ModalTitle(m, "Test the map");
                 Action<string, Action> add = (label, go) => UI.Size(UI.Button(m, label, () => { GameRoot.I.CloseModal(); go(); }, BtnStyle.Dark, 28), 640, 100);
                 add("Unroll again", UnrollAgain);
-                if (city == null)
+                if (city == null && actShown == 0)
                 {
                     add("Ink in the newest chapter", InkAgain);
                     add("Travel the next leg", TestJourney);

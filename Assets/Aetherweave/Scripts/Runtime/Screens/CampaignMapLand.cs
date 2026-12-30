@@ -132,7 +132,7 @@ namespace Aetherweave
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)
                 if (st[i] != null && st[i].InCampaign && Game.IsStageOpen(i)) chapterOpen[ChapterRegion(st[i].chapter)] = true;
-            if (previewAll) for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = true;   // Test Mode preview: the whole map
+            if (previewAll || actShown != 0) for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = true;   // Test Mode preview: the whole map
         }
 
         // ---------------------------------------------------------------------
@@ -234,7 +234,7 @@ namespace Aetherweave
             var cloud = RenderKit.Lit(null, new Color32(244, 240, 232, 255), 0.1f);
             var ash = RenderKit.Lit(null, new Color32(60, 50, 44, 255), 0.2f);
 
-            for (int c = 0; c < RegionAt.Length; c++)
+            for (int c = 0; c < RegionAt.Length && actShown == 0; c++)
             {
                 if (!chapterOpen[c]) continue;
                 var g = new GameObject("Chapter" + (c + 1)).transform;

@@ -154,7 +154,7 @@ namespace Aetherweave
 
         static Texture2D ParchmentTexture(int quality)
         {
-            if (parchTex != null && parchQuality == quality && parchMask == OpenMask()) return parchTex;   // again only when the quality or the reached chapters change
+            if (parchTex != null && parchQuality == quality && parchMask == PaintKey()) return parchTex;   // again only when the quality or the reached chapters change
             int W, H;
             var px = PaintParchment(quality, out W, out H);
             if (parchTex != null) Object.Destroy(parchTex);
@@ -163,7 +163,7 @@ namespace Aetherweave
             parchTex.Apply(true, true);   // mipmaps, then let the CPU copy go
             parchTex.wrapMode = TextureWrapMode.Clamp;
             parchTex.anisoLevel = quality >= 1 ? 4 : 1;
-            parchQuality = quality; parchMask = OpenMask();
+            parchQuality = quality; parchMask = PaintKey();
             return parchTex;
         }
 
