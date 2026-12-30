@@ -14,7 +14,7 @@ for i in range(len(K)):
         q=math.dist(SP.ST[K[i]],SP.ST[K[j]])
         if q<1.15:print('CLOSE',K[i],K[j],round(q,2))
     for n,c in t3.PL.items():
-        q=math.dist(SP.ST[K[i]],c);R=dict(I=3.2,II=1.0,III=1.45,IV=1.6,V=1.75,VI=1.55,VII=1.9,VIII=1.65,IX=1.5,X=1.75)[n]
+        q=math.dist(SP.ST[K[i]],c);R=dict(I=3.2,II=1.0,III=1.45,IV=1.6,V=1.75,VI=1.55,VII=1.9,VIII=1.3,IX=1.5,X=1.75)[n]
         if q<R+.3:print('IN PLACE',K[i],n,round(q,2),R)
 for n,c in t3.PL.items():d.text((X(c[0]),Y(c[1])),n,font=F(40),fill=(255,240,200),stroke_width=4,stroke_fill=(40,20,10),anchor='mm')
 for n,c in {**SP.FINDS,**SP.SPOTS}.items():a,b=X(c[0]),Y(c[1]);d.polygon([(a,b-16),(a+16,b),(a,b+16),(a-16,b)],fill=(60,190,170),outline=(255,255,255));d.text((a,b+24),n,font=F(13),fill='white',stroke_width=2,stroke_fill=(20,20,20),anchor='mm')

@@ -185,7 +185,7 @@ V=w.VIEW
 from bpy_extras.object_utils import world_to_camera_view as wc
 def film(name,p,i,n,**k):
     yaw,pit,d,(x,y),sw,mv=p;q=i/(n-1)-.5;shot(name,yaw+q*sw,pit-q*1.5,d*(1-q*.03),(x+q*mv,y),**k)
-P={'whole':[(0,53,14.9,(-.75,-.75),5,.4)],**{'c%d'%k:[(0,50,11.6,(0,-.35),6,.4)] for k in range(2,11)}}[V]
+P={'whole':[(0,53,14.9,(-.75,-.75),5,.4)],**{'c%d'%k:[(0,50,11.6,(0,-.35),6,.4)] for k in range(1,13)}}[V]
 if __name__=='__main__':
     m=sys.argv[1]
     for j,p in enumerate(P):
