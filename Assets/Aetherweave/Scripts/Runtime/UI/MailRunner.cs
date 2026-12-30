@@ -65,7 +65,7 @@ namespace Aetherweave
                 if (stage.rect.width < 10f || beside == null) return;
                 sized = true;
                 var c = new Vector3[4]; beside.GetWorldCorners(c);
-                stop = stage.InverseTransformPoint(c[0]).x - stage.rect.xMin - Size * 0.36f;   // just left of the banners
+                stop = stage.InverseTransformPoint(c[0]).x - stage.rect.xMin - Size * 0.2f;   // just left of the banners
                 if (there) { ranFor = letter; x = stop; }
             }
             float up = 0f, tilt = 0f;
