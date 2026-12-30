@@ -26,26 +26,32 @@ namespace Aetherweave
             {
                 if (worldHeights == null) worldHeights = HeightPicture();
                 var s = new Sheets();
-                int few = quality >= 2 ? 1 : quality == 1 ? 2 : 3;   // every sheet, every second, every third
-                // the Olmec ruins
-                var mist = new Color(0.735f, 0.775f, 0.745f); var hs = new[] { 0.16f, 0.30f, 0.46f, 0.66f, 0.95f }; var ds = new[] { 0.62f, 0.58f, 0.46f, 0.34f, 0.20f };
-                for (int i = 0; i < 5; i += few)
-                    Sheet(s, new Rect(4.8f, -2.6f, 10.4f, 9.2f), hs[i], (x, z) => Soft01((4.3f - new Vector2((x - 9.9f) / 1.12f, z - 2f).magnitude) / 2.5f) * Soft01((x - 6.4f) / 1.3f), mist * (0.93f + 0.02f * i), ds[i] * (few > 1 ? 1.25f : 1f),
-                          new Vector4(0.10f + 0.03f * i, i % 2 == 0 ? 0.035f : -0.035f, 1f, 0.17f), new Vector4(0.34f, 0.70f, 0.3f, i * 9f));
+                // how many sheets each place gets: two thick ones on a weak phone, up to five fine ones on a strong one
+                int n = quality >= 2 ? 5 : quality == 1 ? 3 : 2; float more = quality >= 2 ? 1f : quality == 1 ? 1.35f : 1.7f;
+                // the Olmec ruins: the swamp lies at about 0.2, the heads reach 1.1
+                var mist = new Color(0.735f, 0.775f, 0.745f);
+                for (int i = 0; i < n; i++)
+                {
+                    float q = n == 1 ? 0f : i / (n - 1f), y = Mathf.Lerp(0.30f, quality == 0 ? 0.62f : 0.95f, q);
+                    Sheet(s, new Rect(4.8f, -2.6f, 10.4f, 9.2f), y, (x, z) => Soft01((4.4f - new Vector2((x - 9.9f) / 1.12f, z - 2f).magnitude) / 2.4f) * Soft01((x - 6.4f) / 1.3f), mist * (0.93f + 0.08f * q), Mathf.Lerp(0.66f, 0.30f, q) * more,
+                          new Vector4(0.10f + 0.10f * q, i % 2 == 0 ? 0.035f : -0.035f, 1f, 0.17f), new Vector4(0.26f, 0.62f, 0.14f, i * 9f));
+                }
                 // Intipacha: clouds low in the gorges, and a bank round the peaks
-                hs = new[] { 0.18f, 0.34f, 0.50f, 0.66f }; ds = new[] { 0.62f, 0.55f, 0.45f, 0.30f }; var cloud = new Color(0.93f, 0.945f, 0.975f);
-                for (int i = 0; i < 4; i += few)
-                    Sheet(s, new Rect(9f, -17.4f, 10f, 11.6f), hs[i], (x, z) => Soft01((1f - new Vector2((x - 14.2f) / 4.6f, (z + 11.6f) / 5.4f).magnitude) / 0.25f) * (1f - 0.8f * Mathf.Exp(-((x - 13.1f) * (x - 13.1f) + (z + 10.7f) * (z + 10.7f)) / 2f)), cloud, ds[i] * (few > 1 ? 1.2f : 1f),
-                          new Vector4(0.13f + 0.03f * i, 0.05f, 1f, 0.17f), new Vector4(0.34f, 0.70f, 0.2f, i * 7f));
-                hs = new[] { 1.75f, 2.05f, 2.35f }; ds = new[] { 0.42f, 0.52f, 0.36f };
-                for (int i = 0; i < 3; i += few)
-                    Sheet(s, new Rect(6.4f, -19f, 7.6f, 12.4f), hs[i], (x, z) => Mathf.Max(Soft01((2.9f - new Vector2((x - 10.4f) / 1.3f, (z + 9.8f) / 1.3f).magnitude) / 2f), Soft01((2.6f - new Vector2((x - 10.2f) / 1.2f, (z + 15.6f) / 1.2f).magnitude) / 2f)), Color.white, ds[i],
-                          new Vector4(0.17f + 0.03f * i, 0.03f, 1f, 0.13f), new Vector4(0.44f, 0.74f, 0.5f, 20f + i * 5f));
+                var cloud = new Color(0.93f, 0.945f, 0.975f); int g = Mathf.Min(n, 4);
+                for (int i = 0; i < g; i++)
+                {
+                    float q = i / (g - 1f);
+                    Sheet(s, new Rect(9f, -17.4f, 10f, 11.6f), Mathf.Lerp(0.26f, 0.70f, q), (x, z) => Soft01((1f - new Vector2((x - 14.2f) / 4.6f, (z + 11.6f) / 5.4f).magnitude) / 0.25f) * (1f - 0.8f * Mathf.Exp(-((x - 13.1f) * (x - 13.1f) + (z + 10.7f) * (z + 10.7f)) / 2f)), cloud, Mathf.Lerp(0.70f, 0.46f, q) * Mathf.Min(more, 1.35f),
+                          new Vector4(0.13f + 0.09f * q, 0.05f, 1f, 0.17f), new Vector4(0.24f, 0.60f, 0.12f, i * 7f));
+                }
+                int w = quality == 0 ? 1 : quality == 1 ? 2 : 3;
+                for (int i = 0; i < w; i++)
+                    Sheet(s, new Rect(6.4f, -19f, 7.6f, 12.4f), w == 1 ? 2f : 1.75f + 0.3f * i, (x, z) => Mathf.Max(Soft01((2.9f - new Vector2((x - 10.4f) / 1.3f, (z + 9.8f) / 1.3f).magnitude) / 2f), Soft01((2.6f - new Vector2((x - 10.2f) / 1.2f, (z + 15.6f) / 1.2f).magnitude) / 2f)), Color.white, w == 1 ? 0.75f : 0.55f,
+                          new Vector4(0.17f + 0.03f * i, 0.03f, 1f, 0.13f), new Vector4(0.40f, 0.70f, 0.3f, 20f + i * 5f));
                 // the red desert: long streaks of dust
-                hs = new[] { 0.24f, 0.42f, 0.66f }; ds = new[] { 0.40f, 0.34f, 0.24f };
-                for (int i = 0; i < 3; i += few)
-                    Sheet(s, new Rect(-10f, -3.6f, 17.6f, 9f), hs[i], (x, z) => Soft01((7f - new Vector2((x + 1.2f) / 1.15f, (z - 0.9f) / 0.62f).magnitude) / 2.4f), new Color(0.97f, 0.80f, 0.62f), ds[i],
-                          new Vector4(0.62f + 0.2f * i, 0.02f, 0.42f, 0.16f), new Vector4(0.47f, 0.80f, 0.3f, i * 6f));
+                for (int i = 0; i < w; i++)
+                    Sheet(s, new Rect(-10f, -3.6f, 17.6f, 9f), 0.40f + 0.22f * i, (x, z) => Soft01((7f - new Vector2((x + 1.2f) / 1.15f, (z - 0.9f) / 0.62f).magnitude) / 2.4f), new Color(0.98f, 0.84f, 0.68f), w == 1 ? 0.6f : 0.5f - 0.08f * i,
+                          new Vector4(0.62f + 0.2f * i, 0.02f, 0.42f, 0.16f), new Vector4(0.44f, 0.76f, 0.2f, i * 6f));
                 var m = new Mesh { name = "Mist" };
                 m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
                 m.SetVertices(s.v); m.SetColors(s.c); m.SetUVs(0, s.wind); m.SetUVs(1, s.kind); m.SetTriangles(s.t, 0); m.RecalculateBounds();
@@ -62,9 +68,9 @@ namespace Aetherweave
             for (int i = 0; i < 2; i++)
             {
                 Glow(k, fires[i], 0.85f, new Color(0.55f, 0.20f, 0.03f, 0f), 9.1f, i * 2f); Glow(k, fires[i], 0.32f, new Color(0.75f, 0.32f, 0.05f, 0f), 14.7f, i);
-                for (int j = 0; j < 9; j++) Rising(k, fires[i] + new Vector3(R(-0.16f, 0.16f), -0.05f, R(-0.12f, 0.12f)), R(0.07f, 0.10f), new Color(1f, 0.46f, 0.08f, 0.25f), R(1.2f, 2.2f), R(0f, 1f), 0.36f, new Vector4(0.02f, 0f, 0.02f, -0.6f));
-                for (int j = 0; j < 16; j++) Rising(k, fires[i] + new Vector3(R(-0.2f, 0.2f), 0f, R(-0.2f, 0.2f)), R(0.014f, 0.024f), new Color(1f, 0.55f, 0.15f, 0f), R(0.18f, 0.38f), R(0f, 1f), R(1.2f, 2f), new Vector4(0.35f, 0.05f, 0.12f, 0f));
-                for (int j = 0; j < 9; j++) Rising(k, fires[i] + new Vector3(0f, 0.1f, 0f), 0.17f, new Color(0.10f, 0.09f, 0.095f, 0.62f), 0.16f, j / 9f, 2.3f, new Vector4(1.0f, 0.25f, 0.05f, 2.4f));
+                for (int j = 0; j < 9; j++) Rising(k, fires[i] + new Vector3(R(-0.16f, 0.16f), -0.05f, R(-0.12f, 0.12f)), R(0.12f, 0.17f), new Color(1f, 0.46f, 0.08f, 0.3f), R(1.2f, 2.2f), R(0f, 1f), 0.36f, new Vector4(0.02f, 0f, 0.02f, -0.6f));
+                for (int j = 0; j < 16; j++) Rising(k, fires[i] + new Vector3(R(-0.2f, 0.2f), 0f, R(-0.2f, 0.2f)), R(0.03f, 0.045f), new Color(1f, 0.55f, 0.15f, 0f), R(0.18f, 0.38f), R(0f, 1f), R(1.2f, 2f), new Vector4(0.35f, 0.05f, 0.12f, 0f));
+                for (int j = 0; j < 12; j++) Rising(k, fires[i] + new Vector3(0f, 0.1f, 0f), 0.24f, new Color(0.13f, 0.12f, 0.125f, 0.85f), 0.13f, j / 12f, 2.4f, new Vector4(0.9f, 0.3f, 0.05f, 2.0f));
             }
             // the volcano
             var top = VolcanoTop;
@@ -181,12 +187,12 @@ namespace Aetherweave
             if (story < 10) return;
             // Chapter XI: his boats on the lake, his camps all round it
             for (int i = 0; i < 5; i++) { float a = 0.5f + i * 1.25f; AddFoe(Prop(0, "AldentShip"), WorldAt(LakeAt.x, LakeAt.y) + new Vector3(Mathf.Cos(a) * 2.35f, 0f, Mathf.Sin(a) * 2.35f), 0.5f, 150f + i * 72f, 2.4f); }
-            for (int i = 0; i < 14; i++)
+            for (int i = 0; i < 10; i++)
             {
-                float a = i * Mathf.PI * 2f / 14f, u = LakeAt.x + Mathf.Cos(a) * 4.6f / 64f, v = LakeAt.y + Mathf.Sin(a) * 4.6f / 40f, h = Raw3D(u, v);
+                float a = i * Mathf.PI * 2f / 10f + 0.2f, u = LakeAt.x + Mathf.Cos(a) * 4.6f / 64f, v = LakeAt.y + Mathf.Sin(a) * 4.6f / 40f, h = Raw3D(u, v);
                 if (h < 0.03f || h > 0.6f) continue;
                 bool near = false; foreach (var q in landData.stone.Values) near |= (new Vector2(q.x, q.y) - new Vector2((u - 0.5f) * 64f, (v - 0.5f) * 40f)).magnitude < 1.1f;
-                if (!near) AddFoe(Prop(1, "Camp"), MapPoint(u, v), 1f, 0f, 0f);
+                if (!near) AddFoe(Prop(1, "Camp"), MapPoint(u, v), 0.75f, 0f, 0f);
             }
         }
 

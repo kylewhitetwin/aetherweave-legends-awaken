@@ -444,7 +444,7 @@ def grow():
         elif b=='pine':pine() if z<.88 else c.tree(0,0,2.4)
         elif b in('jungle','rain','lime') and R.random()<.07:   # a tree in blossom
             c.tree(0,0,2.8);m,k0=R.choice([('red',(1.3,1,1)),('aw_gold',(1.4,1.2,.8)),('banner',(1.4,1.1,1.6))])
-            for e in range(9):q0=e*.7;c.blob(math.cos(q0)*2.1,math.sin(q0)*2.1,3.4+R.uniform(-.5,1.2),.75,m,k0)
+            for e in range(9):q0=e*2.4;u0=(R.uniform(-.5,1.2)+.5)/1.7;rr=2.25*math.sqrt((e+.6)/9.6);c.blob(math.cos(q0)*rr,math.sin(q0)*rr,2.9+math.sqrt(max(0,1-(rr/2.5)**2))*2.1+.2*u0,.62,m,k0)   # flowers all over the crown, not a ring round it
         elif b=='rain':big(R.uniform(2.6,3.6)) if z<.60 else c.palm(0,0,7) if z<.76 else c.tree(0,0,2.6)
         elif b=='jungle':c.tree(0,0,R.uniform(2.4,3)) if z<.6 else c.palm(0,0,6.5) if z<.78 else big(2.8)
         elif b=='desert':cactus() if z<.55 else c.maguey(0,0,2) if z<.85 else c.blob(0,0,.5,1.1,'terra',(1,.85,.75))

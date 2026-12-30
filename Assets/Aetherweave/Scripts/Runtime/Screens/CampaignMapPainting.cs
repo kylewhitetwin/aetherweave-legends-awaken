@@ -331,7 +331,7 @@ namespace Aetherweave
         /// <summary>From far off the ships and camps stand bigger, so they still read with the whole world in view.</summary>
         void SizeFoes()
         {
-            float k = Mathf.Lerp(2.1f, 1f, Mathf.InverseLerp(0.25f, 0.95f, viewS));
+            float k = Mathf.Lerp(world3D ? 1.6f : 2.1f, 1f, Mathf.InverseLerp(0.25f, 0.95f, viewS));
             foreach (var f in foes) f.f.baseScale = f.scale * k;
             foreach (var l in landmarks) l.baseScale = Vector3.one * Mathf.Lerp(1.7f, 1f, Mathf.InverseLerp(0.25f, 0.95f, viewS));
         }

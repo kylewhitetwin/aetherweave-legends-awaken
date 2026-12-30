@@ -449,13 +449,14 @@ namespace Aetherweave
                 bool here = c == StoryAt();
                 var rim = UI.Image(badgeLayer, new Color32(44, 24, 14, 255), UI.Circle, "Seal" + Roman[c]);
                 var rt = rim.rectTransform;
-                rt.sizeDelta = new Vector2(100f, 100f);
+                rt.sizeDelta = Vector2.one * (world3D ? 72f : 100f);   // smaller over the 3D world, so its cities stay in sight
                 var face = UI.Image(rim.transform, here ? new Color32(30, 140, 112, 255) : new Color32(226, 176, 78, 255), UI.Circle, "Face");
                 face.raycastTarget = false; UI.Fill(face.rectTransform, 7f, 7f, 7f, 7f);
-                var num = UI.Text(rim.transform, Roman[c], 38, here ? new Color32(255, 248, 226, 255) : new Color32(58, 32, 16, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                var num = UI.Text(rim.transform, Roman[c], world3D ? 28 : 38, here ? new Color32(255, 248, 226, 255) : new Color32(58, 32, 16, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 num.raycastTarget = false; UI.Fill(num.rectTransform);
                 var b = rim.gameObject.AddComponent<UnityEngine.UI.Button>();
-                rim.raycastTarget = true; b.targetGraphic = rim;
+                rim.raycastTarget = true; if (world3D) rim.raycastPadding = new Vector4(-14f, -14f, -14f, -14f);   // still a full finger wide
+                b.targetGraphic = rim;
                 b.onClick.AddListener(() =>
                 {
                     var w = WorldAt(RegionAt[ch].x, RegionAt[ch].y);
@@ -464,7 +465,7 @@ namespace Aetherweave
                     string name = Game.DB.ChapterName(ch);
                     GameRoot.I.Toast(string.IsNullOrEmpty(name) ? "Chapter " + Roman[ch] : name);
                 });
-                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + (world3D ? new Vector3(0f, 0.3f, -2.7f) : Vector3.up * 0.4f), rt = rt, cg = rim.gameObject.AddComponent<CanvasGroup>() });
+                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + (world3D ? new Vector3(0f, 0.3f, -3.9f) : Vector3.up * 0.4f), rt = rt, cg = rim.gameObject.AddComponent<CanvasGroup>() });
             }
             nextArrow = UI.Text(root, "➤", 46, new Color32(120, 236, 190, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold).rectTransform;
             nextArrow.anchorMin = nextArrow.anchorMax = new Vector2(0.5f, 0.5f);
