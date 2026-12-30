@@ -308,13 +308,13 @@ namespace Aetherweave
             var ic = UI.Image(b.transform, Color.white, icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             if (icon == null) ic.color = Color.clear;
-            float isz = phone ? 66 : 32;
-            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -8 : -4), new Vector2(isz, isz));
+            float isz = phone ? 64 : 32;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -6 : -4), new Vector2(isz, isz));
             if (t == null) return;
             t.alignment = TextAnchor.MiddleCenter;
             var rt = t.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 0);
-            rt.offsetMin = new Vector2(4, phone ? 6 : 3); rt.offsetMax = new Vector2(-4, (phone ? 6 : 3) + (phone ? 38 : 26));
+            rt.offsetMin = new Vector2(4, phone ? 13 : 3); rt.offsetMax = new Vector2(-4, (phone ? 13 : 3) + (phone ? 38 : 26));   // clear of the picked frame's foot (Kyle, 29 Dec)
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;

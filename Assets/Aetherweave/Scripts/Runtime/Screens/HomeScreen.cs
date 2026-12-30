@@ -25,6 +25,7 @@ namespace Aetherweave
         CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
         Text tipGo;
+        const string NameTipKey = "aw.home.nametip";
         RectTransform mailBeside;   // the banners Mapach stops beside when he brings a letter
 
         public override void Build()
@@ -282,10 +283,9 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(784, PlateH));   // with the suns it ends just short of the cards
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(728, PlateH));
             UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
             UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter);
-            var ei = UI.ElementIcon(plate.transform, c.element, 40);
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
             var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -312,15 +312,7 @@ namespace Aetherweave
             var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
             pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.Fill(pick.rectTransform, 0, 0, 222 + 30, 0);   // all of the bar but Stories
-            UI.Click(pick, PickCompanion);
-            // sun medallions capping both ends of the nameplate
-            foreach (var side in new[] { 0f, 1f })
-            {
-                var sn = Relic.Sun(plate.transform, 64);
-                sn.anchorMin = sn.anchorMax = new Vector2(side, 0.5f);
-                sn.anchoredPosition = new Vector2(side < 0.5f ? -30 : 30, 0); // outside the plate, clear of the buttons
-                sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            }
+            UI.Click(pick, () => { PlayerPrefs.SetInt(NameTipKey, 1); PickCompanion(); });
             Say(c, Birthdays.Greeting(c));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
@@ -329,6 +321,15 @@ namespace Aetherweave
         bool ShowTip()
         {
             var c = Game.Companion();
+            // once, the first time at Home after the tutorial: nothing on the bar shows that it can be tapped (Kyle, 29 Dec)
+            if (c != null && !Tutorial.Active && PlayerPrefs.GetInt(NameTipKey, 0) == 0 && Game.OwnedCharacters().Count > 1)
+            {
+                PlayerPrefs.SetInt(NameTipKey, 1);
+                tip = new CompanionTips.Tip { key = "name", text = "Want someone else here? Tap my name.", go = PickCompanion };
+                AudioManager.I.Sfx("tip");
+                Say(c, tip.text);
+                return true;
+            }
             var all = CompanionTips.All();
             if (c == null || all.Count == 0) return false;
             tip = all[tipIndex % all.Count];
