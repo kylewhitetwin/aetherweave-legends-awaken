@@ -53,6 +53,10 @@ def bumpy(m,scale,st,dist):
     t=m.node_tree;g=t.nodes.new('ShaderNodeTexNoise');g.inputs['Scale'].default_value=scale;g.inputs['Detail'].default_value=4;p=t.nodes.new('ShaderNodeBump');p.inputs['Strength'].default_value=st;p.inputs['Distance'].default_value=dist;u=t.nodes.new('ShaderNodeTexCoord');L=t.links.new;L(u.outputs['Object'],g.inputs['Vector']);L(g.outputs[0],p.inputs['Height']);L(p.outputs[0],t.nodes['Principled BSDF'].inputs['Normal']);return m
 sheet('land',.012+h*w.ZB*w.S,C,bumpy(mat('land',vc=True,rough=.95),9 if w.WHOLE else 5,.35,.02),h>-.12)
 W_=t3.water(w.WXs,w.WYs,T);sheet('sea',np.full_like(h,.012),W_,bumpy(mat('sea',vc=True,rough=.16,spec=.5),7 if w.WHOLE else 3.2,.22,.03),(h<.03))
+for V_,F_,zz,yy in w.SMOOTH:   # the carved heads, darker in the hollows, a little moss below
+    cc=[]
+    for z_,y_ in zip(zz,yy):q=min(1,max(0,z_/4.5));cc.append((.13+.10*q-.05*max(0,.22-q),.16+.10*q,.18+.10*q-.10*max(0,.25-q),1))
+    obj('head',V_,F_,bumpy(mat('head',vc=True,rough=.9),14,.5,.02),None,True,{'c':cc})
 LK=False;VO=w.seen(*w.VOL,2.4)
 import os
 if LK:
@@ -181,16 +185,31 @@ V=w.VIEW
 from bpy_extras.object_utils import world_to_camera_view as wc
 def film(name,p,i,n,**k):
     yaw,pit,d,(x,y),sw,mv=p;q=i/(n-1)-.5;shot(name,yaw+q*sw,pit-q*1.5,d*(1-q*.03),(x+q*mv,y),**k)
-P={'whole':[(0,53,14.9,(-.75,-.75),5,.4),(-5,44,7.6,(-3.4,1.0),7,.6),(6,44,7.8,(3.7,-1.2),7,.6)],'middle':[(-2,41,6.2,(-.3,.5),8,.4)],'north':[(-6,41,5.4,(-5.0,1.4),9,.4),(5,41,5.4,(4.4,1.3),9,.4)],'south':[(-6,38,5.6,(-2.6,-.1),9,.4),(5,41,5.2,(3.0,-1.1),9,.4)],'east':[(4,41,5.4,(.8,.5),9,.4)],'coast':[(-3,41,6.0,(-1.6,-.2),9,.5),(4,41,5.2,(3.2,-.1),9,.4)],'west':[(-5,41,6.2,(-1.2,-.9),9,.4)]}[V]
+P={'whole':[(0,53,14.9,(-.75,-.75),5,.4)],**{'c%d'%k:[(0,50,11.6,(0,-.35),6,.4)] for k in range(2,11)}}[V]
 if __name__=='__main__':
     m=sys.argv[1]
     for j,p in enumerate(P):
-        if m=='pics':film('/tmp/wm/m_%s%d.png'%(V,j),p,4,9,spp=44 if j==0 else 28)
-        elif m=='quick':film('/tmp/wm/m_%s%d.png'%(V,j),p,4,9,W=1024,H=576,spp=8)
+        if m=='pics':film('/tmp/wm/k_%s%d.png'%(V,j),p,4,9,spp=48 if V=='whole' else 26)
+        elif m=='quick':film('/tmp/wm/k_%s%d.png'%(V,j),p,4,9,W=1024,H=576,spp=8)
         else:
-            for i in range(8):film('/tmp/wm/h/%s%d_%d.png'%(V,j,i),p,i,8,W=1024,H=576,spp=9)
+            for i in range(8):film('/tmp/wm/j/%s%d_%d.png'%(V,j,i),p,i,8,W=1024,H=576,spp=9)
+        if V!='whole' and m!='film':
+            import json;bpy.context.view_layer.update();o={}
+            for x,y,nx_,k_ in w.STONES:
+                a,b=w.paper(x,y);q=wc(sc,co,Vector((a,b,.05+w.hgt(x,y)*w.S)));o[k_]=(q.x,1-q.y)
+            for k_,(x,y) in w.SP.SPOTS.items():
+                if w.inside(x,y)>.2:a,b=w.paper(x,y);q=wc(sc,co,Vector((a,b,.05+w.hgt(x,y)*w.S)));o['*'+k_]=(q.x,1-q.y)
+            json.dump(o,open('/tmp/wm/lab_%s.json'%V,'w'))
+            # can every stone be seen? a ray from each back to the camera
+            dg=bpy.context.evaluated_depsgraph_get();hid=[]
+            for x,y,nx_,k_ in w.STONES:
+                a,b=w.paper(x,y);z=.05+w.hgt(x,y)*w.S+.12*w.S;ok=0
+                for u,v in((0,0),(.12,0),(-.12,0),(0,.1),(0,-.1)):
+                    p0=Vector((a+u*w.S,b+v*w.S,z));d_=(co.location-p0).normalized();h_=sc.ray_cast(dg,p0+d_*.05*w.S,d_);ok+=not h_[0]
+                if ok<4:hid.append((k_,ok))
+            print('HIDDEN',V,hid)
         if V=='whole' and j==0 and m!='film':
             import json;bpy.context.view_layer.update();o={}
             for nm,(x,y) in dict(w.P3).items():
                 a,b=w.paper(x,y);k=wc(sc,co,Vector((a,b,.1)));o[nm]=(k.x,1-k.y)
-            json.dump(o,open('/tmp/wm/badges3.json','w'))
+            json.dump(o,open('/tmp/wm/badges4.json','w'))

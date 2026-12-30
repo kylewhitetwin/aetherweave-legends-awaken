@@ -4,8 +4,9 @@ from mathutils import Vector,Euler,noise
 from PIL import Image,ImageDraw,ImageFilter
 R=random.Random(5);city.R=random.Random(9);A='/home/claude/aetherweave-legends-awaken/Assets/Aetherweave/Resources/MapArt/'
 import os
+import terra as t3,spots as SP
 VIEW=os.environ.get('VIEW','whole')   # which part of the world lies on the paper
-C,S={'whole':((0,0),.2328),'middle':((-12.2,4.6),.58),'north':((-1.6,10.6),.60),'south':((18.4,-10.8),.60),'east':((20.6,8.2),.60),'coast':((3.6,2.6),.58),'west':((-20.5,2.0),.56)}[VIEW];HX,HZ=7.45,4.45;WHOLE=VIEW=='whole'
+C,S={'whole':((0,0),.2328),**{'c%d'%k:(v,.80) for k,v in __import__('spots').CH.items()}}[VIEW];HX,HZ=7.45,4.45;WHOLE=VIEW=='whole'
 BIG=2.0 if WHOLE else 1.0;TB=1.65 if WHOLE else 1.0
 IM=Image.open(A+'world_painting.bytes').convert('RGB');PX=np.asarray(IM.filter(ImageFilter.GaussianBlur(5)),float);PW,PH=IM.size
 def pix(x,y):return PX[min(PH-1,max(0,int((.5-y/40)*PH))),min(PW-1,max(0,int((x/64+.5)*PW)))]
@@ -13,22 +14,23 @@ def paper(x,y):return (x-C[0])*S,(y-C[1])*S
 def inside(x,y,m=.12):
     a,b=paper(x,y);return min(HX-abs(a),HZ-abs(b))-m
 PLACES=[]
-LAKE=(-12.2,5.0);VOL=(-19.4,7.4)
+LAKE=t3.LAKE;VOL=t3.VOL
 def land(x,y):p=pix(x,y);return p[2]<p[0]*.95+8 or p[1]>p[2]*1.08
-import terra as t3
-PR=dict(II=.95,III=1.45,IV=1.6,V=1.75,VII=1.7,VIII=1.35,IX=1.5,X=1.65)
+PR=dict(II=1.3,III=1.45,IV=1.6,V=1.75,VII=1.85,VIII=1.35,IX=1.5,X=1.85)
 FL=[(t3.PL[k],PR[k]*BIG*(.88 if WHOLE else 1)) for k in PR];ZB=1.35 if WHOLE else 1.0
 NX,NY=(1000,600) if os.environ.get('FINE') else (640,384)
 gx_,gy_=np.meshgrid(np.linspace(-HX,HX,NX),np.linspace(-HZ,HZ,NY));WXs,WYs=gx_/S+C[0],gy_/S+C[1]
 T=t3.build(WXs,WYs,BIG,FL)
+_e=np.minimum(HX-np.abs(gx_),HZ-np.abs(gy_));_k=t3.ss(_e/.55);T['h']=np.where(T['h']>.05,.05+(T['h']-.05)*(.12+.88*_k),T['h'])   # low at the paper's edge, like the city
 def cell(x,y):a,b=paper(x,y);return min(NY-1,max(0,int(round((b/HZ+1)/2*(NY-1))))),min(NX-1,max(0,int(round((a/HX+1)/2*(NX-1)))))
 def raw(x,y):return float(T['h'][cell(x,y)])
 def hgt(x,y):return max(0,raw(x,y))*ZB
 def biome(x,y):j,i=cell(x,y);return t3.BN[int(T['W'][:,j,i].argmax())]
 # --- city.py's pieces, placed small on the paper
-_add=city.add;XF=[0,0,0,1,0];BG=[1]
+PITCH=[0];_add=city.add;XF=[0,0,0,1,0];BG=[1]
 def add(mat,vs,fs,*a,**k):
     _add(mat,vs,fs,*a,**k);V=city.M[mat][0];n=len(vs);ox,oy,oz,s,t=XF;c,q=math.cos(t),math.sin(t)
+    if PITCH[0]:g,k_=math.cos(PITCH[0]),math.sin(PITCH[0]);V[-n:]=[(x,y*g+z*k_,z*g-y*k_) for x,y,z in V[-n:]]
     V[-n:]=[(ox+s*(x*c-y*q),oy+s*(x*q+y*c),oz+s*z) for x,y,z in V[-n:]]
 city.add=add
 def at(x,y,s,turn=0,lift=0):a,b=paper(x,y);XF[:]=[a,b,hgt(x,y)*S+lift*S,s*S*BG[0],turn]
@@ -124,17 +126,35 @@ def chalchapan(x,y):
     for p,q in zip(P,P[1:]):
         for i in range(5):t=(i+.5)/5;c.box(p[0]+(q[0]-p[0])*t-1,p[1]+(q[1]-p[1])*t-1.5,p[0]+(q[0]-p[0])*t+.9,p[1]+(q[1]-p[1])*t+1.5,4,4.5,'wood',(1.6,1.3,1))
     c.canoe(-6,-22,.4);c.canoe(24,-12,1.2);ring(b,s,20,33,3.4,5,lambda a:-2.2<a-6.283*(a>3.6)<-.9,.5)
+HEAD=None
+def carve():
+    """A jaguar's head in stone: rounded lumps melted together, then the features cut on."""
+    global HEAD
+    import bpy
+    for o in list(bpy.data.objects):o.select_set(False)
+    E=[(0,.5,2.5,3.0,2.7,2.5),(0,-.9,3.5,2.3,1.5,1.0),(0,-2.0,2.35,1.55,1.5,1.0),(0,-2.9,2.75,.75,.6,.55),(-.75,-2.7,2.0,.85,.85,.7),(.75,-2.7,2.0,.85,.85,.7),(0,-1.7,.75,1.25,1.5,.6),(-1.9,-.9,2.2,1.1,1.2,1.2),(1.9,-.9,2.2,1.1,1.2,1.2),(-2.1,.9,4.55,.95,.6,.95),(2.1,.9,4.55,.95,.6,.95),(-1.05,-1.75,4.0,.95,.55,.42),(1.05,-1.75,4.0,.95,.55,.42),(0,.4,.6,3.2,2.9,1.0)]
+    obs=[]
+    for x,y,z,a,b,c in E:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=14,location=(x,y,z));o=bpy.context.object;o.scale=(a,b,c);bpy.ops.object.transform_apply(scale=True,location=True,rotation=False);obs.append(o)
+    for o in obs:o.select_set(True)
+    bpy.context.view_layer.objects.active=obs[0];bpy.ops.object.join();o=bpy.context.object;m=o.modifiers.new('r','REMESH');m.mode='VOXEL';m.voxel_size=.17;q=o.modifiers.new('s','SMOOTH');q.iterations=7;q.factor=.6
+    me=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh();HEAD=([tuple(v.co) for v in me.vertices],[tuple(p.vertices) for p in me.polygons]);bpy.data.objects.remove(o)
+SMOOTH=[]   # heads: drawn smooth by the scene
 def olmec(x,y):
-    s=.064*BIG;c=city;at(x,y,s);isle(27,'leaf',(1.15,1.05,.8),h=.8,wob=.1);b=list(XF);G=(.36,.42,.47);D2=(.19,.23,.27)
-    for q,w,t,k in((-14,-4,.12,1.0),(0,3,0,1.1),(14,-2,-.12,1.0)):
-        XF[:]=[b[0]+q*s*S,b[1]+w*s*S,b[2],s*2.05*k*S,t];m='white'
-        c.ell(0,.6,2.6,3.3,2.8,2.9,m,G);c.ell(0,-1.9,2.7,1.8,1.6,1.05,m,G);c.ell(0,-1.7,.65,1.5,1.6,.6,m,G);c.box(-1.1,-3.1,1.1,-.6,1.1,1.75,'dark')
+    if HEAD is None:carve()
+    s=.060*BIG;c=city;at(x,y,s);isle(28,'leaf',(1.0,1.0,.75),h=.8,wob=.1);b=list(XF);D2=(.12,.14,.16)
+    for q,w,t,k in((-15,-3,.16,1.0),(0,4,0,1.16),(15,-3,-.16,1.0)):
+        XF[:]=[b[0]+q*s*S,b[1]+w*s*S,b[2],s*2.35*k*S,t];ox,oy,oz,z,a=XF;co_,si=math.cos(a),math.sin(a);g_,k0=math.cos(.42),math.sin(.42);V=[(ox+z*(p*co_-u*si),oy+z*(p*si+u*co_),oz+z*v) for p,u,v in((p,u*g_+v*k0,v*g_-u*k0) for p,u,v in HEAD[0])];PITCH[0]=.42;SMOOTH.append((V,HEAD[1],[v for _,_,v in HEAD[0]],[u for _,u,_ in HEAD[0]]))
+        c.box(-.95,-3.15,.95,-1.6,1.18,1.62,'dark');c.box(-.7,-3.05,.7,-1.6,1.12,1.3,'red',(1,.8,.8))
         for sg in(-1,1):
-            c.ell(sg*2.35,1.2,4.9,.85,.55,.85,m,G);c.ell(sg*2.3,.75,4.9,.42,.3,.45,m,D2);c.ell(sg*1.25,-1.5,3.75,.62,.4,.34,m,D2);c.ell(sg*1.25,-1.35,4.2,.85,.5,.26,m,G);c.box(sg*.85-.2,-3.4,sg*.85+.2,-2.95,.95,2.0,m,(1,1,.95))
-            for a,e,f,r in((2.75,-.6,3.1,.42),(3.05,.5,2.4,.45),(2.5,.2,4.05,.4),(1.35,-.2,5.1,.4),(.5,.5,5.4,.36)):c.ell(sg*a*.90,e,f*.94,r*.85,r*.8,r*.5,m,D2)
-        c.ell(0,-3.45,3.05,.6,.35,.36,m,D2);c.blob(R.uniform(-1.5,1.5),1.6,5.1,.9,'leaf');c.blob(2.4,2,3.8,.8,'leaf')
-    for i in range(16):XF[:]=b;c.blob(R.uniform(-23,23),R.uniform(-20,-12),1,R.uniform(.8,1.8),'leaf',(1.2,1.2,.8))
-    ring(b,s,18,27,3,4.4,lambda a:-2.6<a-6.283*(a>3.6)<-.5)
+            c.ell(sg*1.08,-2.02,3.42,.5,.3,.25,'aw_teal',(1.1,1.5,1.3));c.ell(sg*1.08,-2.24,3.42,.13,.12,.22,'dark',(.4,.4,.4));c.ell(sg*2.1,.52,4.6,.5,.25,.52,'white',D2);c.ell(sg*.28,-3.42,2.72,.15,.12,.12,'white',D2)
+            c.cyl(sg*.68,-3.2,1.62,.95,.17,.03,'white',6,(1,.98,.92),cap=False);c.cyl(sg*.62,-3.05,1.15,1.6,.13,.03,'white',6,(1,.98,.92),cap=False)
+            for a_,e,f in((1.0,-.9,4.62),(1.75,.1,4.75),(.6,.5,5.06),(2.75,-.35,3.1),(2.95,.8,2.5),(2.5,-1.4,2.5)):
+                n=Vector((a_,e*.8,f-2.5)).normalized();u=n.cross(Vector((0,0,1))).normalized();v=n.cross(u)
+                for k_ in range(4):p=Vector((sg*a_,e,f));g=.30;w_=Vector((sg*u.x,u.y,u.z))*math.cos(k_*1.57)*g+Vector((sg*v.x,v.y,v.z))*math.sin(k_*1.57)*g;c.ell(*(p+w_),.13,.13,.13,'white',D2)
+        PITCH[0]=0;c.blob(-1.6,3.2,3.4,.7,'leaf');c.blob(1.6,3.6,2.9,.8,'leaf',(1.2,1.2,.8))
+        for i in range(5):c.blob(R.uniform(-3,3),R.uniform(-3.4,-2.6),.2,R.uniform(.25,.5),'leaf',(1.2,1.2,.8))
+    ring(b,s,16,27,3,4.4,lambda a:-2.7<a-6.283*(a>3.6)<-.4)
 def ekchan(x,y):
     s=.038*BIG;c=city;at(x,y,s);isle(36,'roof',(1.12,1.05,.88),h=1,wob=.08);b=list(XF)
     XF[0]-=10*s*S;XF[1]+=4*s*S;z=pyramid([18,14.8,11.6,8.4],4.4,'white',(1,.95,.85),1,'white',(1.05,1.02,.95),3.8,'plaster')
@@ -190,11 +210,28 @@ def tlaxcatlan(x,y):
     for i in range(22):
         a=i*2*math.pi/22+.1;XF[:]=[b[0]+math.cos(a)*45*s*S,b[1]+math.sin(a)*44*s*S,b[2]-5*s*S,s*S,0];c.tree(0,0,R.uniform(4,6))
 def village(x,y):
-    s=.046*BIG;c=city;at(x,y,s);isle(20,'dark',(1.5,1.2,1),h=.5,wob=.12);b=list(XF)
-    for q,w,t,k in((-9,5,.3,1),(5,8,-.25,1.35),(-6,-7,.15,1),(10,-4,-.3,.95)):
-        XF[:]=[b[0]+q*s*S,b[1]+w*s*S,b[2],s*k*S,t];c.fr(-4,-2.6,4,2.6,0,3,.1,'wood',(.7,.55,.5));c.add('thatch',[(-5,-3.8,2.7),(5,-3.8,2.7),(5,3.8,2.7),(-5,3.8,2.7),(-3.6,0,6.6),(3.6,0,6.6)],[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)],(.42,.30,.24));c.door(0,-2.55,1.6,2.2)
+    s=.040*BIG;c=city;at(x,y,s);isle(25,'roof',(1.0,.80,.52),h=1.5,n=40,wob=.05);b=list(XF);b[2]+=1.2*s*S
+    for q,w,rr in((-9,5,7.5),(7,-8,7)):
+        XF[:]=[b[0]+q*s*S,b[1]+w*s*S,b[2]+.3*s*S,s*S,.3];isle(rr,'dark',(1.6,1.3,1.1),h=.15,n=30,wob=.12)
+    H=[(5,9,-.25,1.35,1),(-17,-4,.5,.9,1),(17,3,-.6,.95,1),(-5,-13,.15,1,1),(-8,17,.2,.85,1),(17,13,-.9,.8,1),(-9,5,.3,1.05,0),(7,-8,-.3,1,0)]
+    for q,w,t,k,ok in H:
+        XF[:]=[b[0]+q*s*S,b[1]+w*s*S,b[2]+.3*s*S,s*k*S,t]
+        if ok:
+            c.fr(-4,-2.6,4,2.6,0,3.2,.1,'plaster',(1,.9,.75));c.door(0,-2.55,1.6,2.2)
+            c.add('thatch',[(-5,-3.8,2.8),(5,-3.8,2.8),(5,3.8,2.8),(-5,3.8,2.8),(-3,0,7.4),(3,0,7.4)],[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)],(1.15,1.0,.78))
+        else:   # only blackened posts and a fallen roof
+            c.fr(-4,-2.6,4,2.6,0,1.5,.1,'dark',(1.5,1.2,1.1))
+            for a_ in(-3.8,-1.3,1.3,3.8):
+                for e in(-2.5,2.5):c.cyl(a_,e,0,R.uniform(2.6,4.8),.3,.22,'dark',5,(1.2,1,1))
+            c.add('dark',[(-4,-2.4,1.2),(1.5,-2.4,1.6),(1.5,2.4,3.4),(-4,2.4,2.6)],[(0,1,2,3)],(1.9,1.4,1.1))
+            for e in range(5):c.blob(R.uniform(-3,3),R.uniform(-3,2),1.6,R.uniform(.4,.7),'aw_gold',(2.6,1.0,.3))
+            for e in range(7):c.blob(e*.5,e*.55,5+e*2.1,.9+e*.33,'stone',(.42-.0*e,.39,.40),.9)
     XF[:]=b
-    for i in range(14):c.blob(R.uniform(-13,13),R.uniform(-13,13),.4,R.uniform(.5,1),'aw_gold' if i%4==0 else 'dark',(2.4,.9,.3) if i%4==0 else (1.2,1,1))
+    for i in range(22):   # a broken ring of stakes
+        a_=i*2*math.pi/22+.1
+        if i in(4,5,10,11,16,17):continue
+        c.cyl(math.cos(a_)*23.5,math.sin(a_)*23.5,0,R.uniform(2.4,3.6),.55,.3,'wood',5)
+    c.pot(1,0,.3,1);c.pot(3,-1.5,.3,.8);c.pot(-15,8,.3,1);c.cyl(0,1.8,.3,.7,1.4,1.3,'stone',8)
 def ehecatepec(x,y):
     s=.043*BIG;c=city;at(x,y,s);isle(36,'roof',(1.0,.98,.6),h=1,wob=.09);z=1;G=(1.0,.98,.90);n=6;H=4.6
     for i in range(n):
@@ -252,19 +289,54 @@ P3=t3.PL
 def tents(x,y):
     BG[0]=1
     camp(x,y)
+def deck(r=5.2):
+    c=city;c.cyl(0,0,-1,.7,r,r,'wood',10,(1.5,1.25,1))
+    for i in range(6):q=i*1.047;c.cyl(math.cos(q)*r*.85,math.sin(q)*r*.85,-3,1.7,.45,.4,'wood',5)
 def path3():
     c=city;FS=1.9 if WHOLE else 1
     for p in t3.SEA:
-        for x,y in spline(p,.8 if WHOLE else .45):
-            if inside(x,y)<0 or raw(x,y)>-.02:continue
-            a,b=paper(x,y);XF[:]=[a,b,.012,.1*S*FS,0];c.cyl(0,0,0,.4,1.0,.9,'aw_gold',8,(1.5,1.25,.8))
+        for x,y in spline(p,.8 if WHOLE else .38):
+            if inside(x,y)<0 or raw(x,y)>-.02 or any(math.dist((x,y),v)<.45 for v in SP.ST.values()):continue
+            a,b=paper(x,y);XF[:]=[a,b,.012,.075*S*FS,0];c.cyl(0,0,0,.4,1.0,.9,'aw_gold',8,(1.5,1.25,.8))
+    for p in t3.ROAD:   # a bridge wherever a road meets the water
+        q=[(float(x),float(y)) for x,y in t3.spl(p,False,40)];run=[]
+        for x,y in q+[(None,None)]:
+            wet=x is not None and inside(x,y)>.02 and raw(x,y)<.02 and math.dist((x,y),LAKE)>3.3
+            if wet:run.append((x,y));continue
+            if len(run)>1:
+                (x0,y0),(x1,y1)=run[0],run[-1];l=math.dist(run[0],run[-1])
+                if .15<l<2.4:a,b=paper((x0+x1)/2,(y0+y1)/2);k=.1*S*(1.6 if WHOLE else 1);XF[:]=[a,b,.02,k,math.atan2(y1-y0,x1-x0)];h=l/2/.1/(1.6 if WHOLE else 1)+1;c.bridge(-h,-1.9,h,1.9,True)
+            run=[]
     if WHOLE:return
-    for pi,p in enumerate(t3.ROAD):
-        q=spline(p,1.35)
-        for i,(x,y) in enumerate(q[:-1] if len(q)>2 else q):
-            if inside(x,y)>.1:STONES.append((x,y,pi==0 and i==0))
-    for x,y,nxt in STONES:
-        a,b=paper(x,y);XF[:]=[a,b,max(0,hgt(x,y))*S,.1*S,.52];c.cyl(0,0,-1,.9,3.3,3.1,'darkstone',6,(.5,.45,.45));c.cyl(0,0,.9,1.15,3.0,2.9,'roof',6,(1.25,.95,.35));c.cyl(0,0,1.15,1.35,2.3,2.25,'teal' if nxt else 'dark',6,(1.3,1.6,1.4) if nxt else (1.1,1.1,1.2))
+    for k,(x,y) in SP.ST.items():
+        if inside(x,y)<.12:continue
+        STONES.append((x,y,k=='2-2',k));a,b=paper(x,y);nxt=k=='2-2'
+        z=max(.05 if k in SP.DECK+SP.ISLET else 0,hgt(x,y)*S);XF[:]=[a,b,z,.066*S,.52]
+        if k in SP.DECK:deck()
+        elif k in SP.ISLET:c.cyl(0,0,-1.5,.5,6.5,5.4,'roof',12,(1.1,1.02,.8));c.cyl(0,0,.5,.8,4.6,4.2,'leaf',12,(1.2,1.2,.7));c.palm(4,2,8)
+        if k in SP.DECK+SP.ISLET:XF[2]+=.7*XF[3]
+        c.cyl(0,0,-1,.9,3.3,3.1,'darkstone',6,(.5,.45,.45));c.cyl(0,0,.9,1.15,3.0,2.9,'roof',6,(1.25,.95,.35));c.cyl(0,0,1.15,1.35,2.3,2.25,'teal' if nxt else 'dark',6,(1.3,1.6,1.4) if nxt else (1.1,1.1,1.2))
+    for n,(x,y) in SP.FINDS.items():
+        if inside(x,y)<.12:continue
+        at(x,y,.055);
+        if n=='chest':c.box(-2.6,-1.7,2.6,1.7,0,2.4,'thatch',(1,.85,.6));c.box(-2.8,-1.9,2.8,1.9,2.4,3.1,'wood',(1.4,1.1,.8));c.box(-.5,-2.1,.5,-1.6,1.6,2.9,'aw_gold',(1.5,1.3,.8))
+        elif n=='bowl':c.cyl(0,0,0,1,2.6,2.4,'stone',9);c.cyl(0,0,1,2.4,1.2,2.2,'terra',10);c.cyl(0,0,2.1,2.2,2,2,'wood',10)
+        elif n=='cache':c.canoe(0,0,.5,4);c.pot(2.6,-1.6,0,.8,False)
+        else:c.fr(-1.5,-.8,1.5,.8,0,4.6,.25,'stone');c.band(-1.45,-.78,1.45,.78,2.6,3.8,'fretc');c.blob(1.8,.4,.4,.7)
+    for n,(x,y) in SP.SPOTS.items():
+        if inside(x,y)<.2:continue
+        at(x,y,.055);c.cyl(0,0,-1,.8,8.4,8,'stone',16)
+        if n=='Starlit Ascent':c.star_tower(0,0)
+        elif n=='Prism Spire':
+            for q,w,h,rr in((0,0,19,2.6),(-2.6,.8,11,1.6),(2.4,1.2,13,1.7),(.6,-2.6,8,1.4)):c.cyl(q,w,.8,h*.72,rr,rr*.85,'aw_teal' if rr<1.7 else 'teal',6,(1.5,1.7,1.9));c.cyl(q,w,h*.72,h,rr*.85,.05,'white',6,(.75,1.15,1.3),cap=False)
+        elif n=='Serpent Roots':
+            c.ell(0,3,2,6,5,5,'leaf',(1,1,.7));c.ell(0,-.6,3.4,3.6,3,3.2,'stone',(.8,.95,.75));c.cyl(0,-3.3,.8,3.6,1.9,1.5,'dark',12)
+            for sg in(-1,1):c.ell(sg*1.7,-2.6,5.2,.7,.5,.6,'aw_gold',(1.6,1.4,.7));c.cyl(sg*1.1,-3.9,3.6,1.9,.3,.05,'white',6,cap=False)
+        else:
+            c.box(-7,-5,7,5,.8,1,'plaster',(1,.93,.8))
+            for q in((-7,-5,-6,5),(6,-5,7,5),(-6,4,6,5)):c.box(*q,1,3.6,'stone');c.box(q[0]-.1,q[1]-.1,q[2]+.1,q[3]+.1,3.0,3.4,'red')
+            for sg in(-1,1):c.banner(sg*6.4,-5,.8,8,2,4)
+            c.person(-2,-1);c.person(2,1)
 STONES=[]
 def cactus():
     c=city;g=(.75,1.05,.7);c.cyl(0,0,0,5,.6,.5,'leaf',7,g);c.blob(0,0,5,.55,'leaf',g)
@@ -279,8 +351,15 @@ def whale(x,y,t):
     c.add('white',[(-6,0,.3),(-9.5,0,2.6),(-11.5,-3,4.2),(-10.4,0,3.3),(-11.5,3,4.2)],[(0,1,2),(1,3,2),(0,1,4),(1,3,4)],G)
     for i in range(7):q=i*.9;c.blob(5+math.cos(q)*.25*i*.5,math.sin(q)*.25*i*.5,2.4+i*.65,.28+.09*i,'white',(1.2,1.25,1.3))
     for i in range(10):q=i*.628;c.ell(math.cos(q)*7.6,math.sin(q)*3.3,.35,1.1,.5,.12,'white',(1.3,1.35,1.4))
-KEEP=[(P3[k],PR.get(k,1.6)*BIG*(.98 if WHOLE else 1.06)) for k in P3]+[(VOL,2.2*(1.2 if WHOLE else 1)),(t3.VOL2,1.7)]
-CAMPS=[(-6.0,4.6),(-15.6,9.8),(-8.2,-.6),(-17.4,3.6),(4.0,4.9)] if not WHOLE else [(-6.2,5.0),(-15.2,10.6),(-6.6,-.9),(4.4,5.0)]
+KEEP=[(P3[k],((2.6 if WHOLE else 1.75) if k=='II' else PR.get(k,1.6)*BIG*(.98 if WHOLE else 1.10))) for k in P3]+[(q,.75*(1.5 if WHOLE else 1)) for q in list(SP.SPOTS.values())]+[(q,.45) for q in SP.FINDS.values()]+[(t3.LAG,.95)]+[(VOL,2.2*(1.2 if WHOLE else 1)),(t3.VOL2,1.7)]
+CAMPS=[(-5.6,2.5),(-15.4,9.6),(-10.6,-1.0),(-18.6,-2.6),(3.8,1.6),(-8.8,8.9)] if not WHOLE else [(-5.6,2.6),(-15.2,10.6),(-10.4,-.8),(4.6,1.9)]
+L_='leaf';H_='thatch';TP=dict(gold=[(H_,(1.25,.80,.22)),(H_,(1.05,.55,.18)),(H_,(1.0,.92,.30))],farm=[(L_,(1.9,1.35,.6)),(L_,(1.2,1.1,.6))],green=[(L_,(2.3,1.45,.6)),(L_,(1.3,1.2,.6)),(L_,(1.7,1.3,.5))],pine=[(L_,(.45,.62,.95)),(L_,(.6,.72,.8)),(L_,(.35,.55,.8))],jungle=[(L_,(.95,1.1,.55)),(L_,(1.8,1.35,.5)),(L_,(.6,.85,.6))],swamp=[(L_,(1.5,.95,.9)),(L_,(2.0,1.05,.8)),(L_,(1.0,.8,.8))],lime=[(L_,(2.6,1.55,.7)),(L_,(1.5,1.3,.6)),(L_,(3.0,1.5,.8))],rain=[(L_,(.45,.75,.95)),(L_,(.9,1.15,.6)),(L_,(.4,.65,.7)),(L_,(1.3,1.35,.6))],andes=[(L_,(.9,.75,.8)),(L_,(1.6,1.0,.8))],isle=[(L_,(1.6,1.35,.5)),(L_,(1.0,1.15,.6))],desert=[(L_,(1.2,1.0,1.1))])
+_ba=city.add
+TINT=[None]
+def tinted(mat,vs,fs,col=(1,1,1),*a,**k):
+    if TINT[0] and mat=='leaf':mat=TINT[0][0];col=tuple(q*w for q,w in zip(col,TINT[0][1]))
+    _ba(mat,vs,fs,col,*a,**k)
+city.add=tinted
 def grow():
     c=city;P={};n={};pw=(.42 if not WHOLE else .62);x0,x1=C[0]-HX/S,C[0]+HX/S;y0,y1=C[1]-HZ/S,C[1]+HZ/S
     G=dict(gold=(.10,.9),farm=(.02,1),green=(.22,.75),pine=(1,.44),jungle=(1,.47),desert=(.13,.8),swamp=(.5,.6),lime=(.62,.52),rain=(1,.50),andes=(.45,.6),isle=(.9,.5))
@@ -297,9 +376,10 @@ def grow():
         elif R.random()>p:continue
         if T['mesa'][j,k_]>.12 and T['mesa'][j,k_]<1.2 or T['rod'][j,k_]<pw:continue
         d*=TB;q=(int(x//1),int(y//1))
-        if any(math.dist((x,y),a)<r for a,r in KEEP) or any(math.dist((x,y),a)<.85*(1.4 if WHOLE else 1) for a in CAMPS) or any(math.dist((x,y),(a,e))<.62 for a,e,_ in STONES):continue
+        if any(math.dist((x,y),a)<r for a,r in KEEP) or any(math.dist((x,y),a)<.85*(1.4 if WHOLE else 1) for a in CAMPS) or any(math.dist((x,y),(a,e))<.62 for a,e,*_ in STONES):continue
+        if t3.smp(t3.VIS,[x],[y])[0]<(.50 if not WHOLE else .3):continue
         if any(math.dist((x,y),a)<d for i in(-1,0,1) for e in(-1,0,1) for a in P.get((q[0]+i,q[1]+e),())):continue
-        P.setdefault(q,[]).append((x,y));n[b]=n.get(b,0)+1;at(x,y,.1*TB*R.uniform(.85,1.2),0,-.02);z=R.random()
+        P.setdefault(q,[]).append((x,y));n[b]=n.get(b,0)+1;TINT[0]=R.choice(TP[b]);at(x,y,.1*TB*R.uniform(.85,1.2),0,-.02);z=R.random()
         def pine(k=(.62,.85,.72)):
             for m in range(3):c.cone(0,0,.8+m*1.7,2.2-m*.6,2.7,'leaf',7,k,.05)
         if beach:c.palm(0,0,R.uniform(5,7.5))
@@ -307,7 +387,7 @@ def grow():
         elif b in('jungle','rain','lime') and R.random()<.07:   # a tree in blossom
             c.tree(0,0,2.8);m,k0=R.choice([('red',(1.3,1,1)),('aw_gold',(1.4,1.2,.8)),('banner',(1.4,1.1,1.6))])
             for e in range(9):q0=e*.7;c.blob(math.cos(q0)*2.1,math.sin(q0)*2.1,3.4+R.uniform(-.5,1.2),.75,m,k0)
-        elif b=='rain':big(R.uniform(2.6,3.6)) if z<.62 else c.palm(0,0,7) if z<.76 else c.tree(0,0,2.6)
+        elif b=='rain':big(R.uniform(2.6,3.6)) if z<.60 else c.palm(0,0,7) if z<.76 else c.tree(0,0,2.6)
         elif b=='jungle':c.tree(0,0,R.uniform(2.4,3)) if z<.6 else c.palm(0,0,6.5) if z<.78 else big(2.8)
         elif b=='desert':cactus() if z<.55 else c.maguey(0,0,2) if z<.85 else c.blob(0,0,.5,1.1,'terra',(1,.85,.75))
         elif b=='swamp':(c.willow(0,0,2.4) if z<.6 else c.tree(0,0,2.2))
@@ -315,7 +395,7 @@ def grow():
         elif b=='gold':c.tree(0,0,2.5) if z<.6 else c.maguey(0,0,2)
         elif b=='lime':c.tree(0,0,2.4) if z<.7 else c.palm(0,0,6.5)
         else:c.tree(0,0,2.5) if z<.96 or b=='isle' and z<.5 else c.palm(0,0,6.5)
-    print('grown',n)
+    TINT[0]=None;print('grown',n)
     m=0   # maize on the fields, reeds by the lakes and pools
     for i in range(int((3 if WHOLE else 16)*(x1-x0)*(y1-y0))):
         x,y=R.uniform(x0,x1),R.uniform(y0,y1)
@@ -337,7 +417,7 @@ for q in CAMPS:camp(*q)
 BG[0]=1;e=1.38 if WHOLE else 1
 if seen(*LAKE,1.6):
     for x,y,t in((-1.75,1.75,.9),(1.75,1.7,2.3),(-1.75,-1.75,-.75),(1.7,-1.8,3.8)):ship(LAKE[0]+x*1.12*e,LAKE[1]+y*1.12*e,t,.026 if WHOLE else .034)
-for x,y,t in((-9,-6.4,2.7),(-5.2,-8.0,2.9),(13.6,11.6,-.3),(15.2,9.6,-.6),(19.2,1.2,-1.9),(-29.4,-10,.4),(3,-6.4,.2),(26.4,1.8,2.4),(-27.6,18.4,.1)):
+for x,y,t in((-9,-6.4,2.7),(-5.2,-8.0,2.9),(15.0,15.2,-.3),(14.8,7.4,-.9),(18.6,.6,-1.9),(-29.4,-10,.4),(3,-6.4,.2),(26.4,1.8,2.4),(28.6,17.0,.1)):
     if raw(x,y)<-.1:ship(x,y,t,.046)
-for x,y,t in((-16.5,-11.6,.4),(-7.4,-17.4,2.6),(1.6,-17,.3),(30,16.4,2.8),(12.0,17.6,.2)):whale(x,y,t)
+for x,y,t in((-16.5,-11.6,.4),(-7.4,-17.4,2.6),(1.6,-17,.3),(30,16.4,2.8),(14.6,18.0,.2)):whale(x,y,t)
 grow()
