@@ -31646,7 +31646,7 @@
     },
     {
      "kind": "Picture",
-     "label": "cg_14_last_mural"
+     "label": "cg_26_mural_heart_north"
     },
     {
      "kind": "Narrate",
@@ -31655,14 +31655,14 @@
      "choices": []
     },
     {
-     "kind": "Picture"
-    },
-    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "That sword. It looks like my father's. It's jade. It's the same green, like deep water.",
      "choices": [],
      "emotion": "awe"
+    },
+    {
+     "kind": "Picture"
     },
     {
      "kind": "Say",

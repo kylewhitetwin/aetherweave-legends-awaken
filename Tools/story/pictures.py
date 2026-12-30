@@ -19,7 +19,7 @@ PLACES = [
  ("stage_7-5", "cg_23_mural_helpers", "The next wall: the Sunstone's heroes", "It was meant to help."),
  ("stage_7-5", "cg_24_mural_chains", "The next: more heroes.", "And then it wasn't."),
  ("stage_7-5", "cg_25_mural_breaking", "The next: cities burning", "Eight. Itzel said eight."),
- ("stage_7-5", "cg_14_last_mural", "The last wall: one priest, alone", "The last wall: one priest, alone"),
+ ("stage_7-5", "cg_26_mural_heart_north", "The last wall: one priest, alone", "That sword. It looks like my father's."),
  ("stage_7-10", "cg_04_blanket", "At dawn, Tezca looks out.", None),
  ("stage_8-10_after", "cg_15_great_bridge", "Six people walk out onto the bridge", "I'm in your way. Both of you."),
  ("stage_9-8_after", "cg_16_lagoon_shard", "Queen Jaci sets down her spear", "For longer than anyone remembers"),
