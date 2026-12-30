@@ -283,13 +283,13 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(728, PlateH));
-            UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
-            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter);
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(770, PlateH));
+            if (!UI.SkinBar(plate, "namebar", PlateH)) UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
+            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter).padding = new RectOffset(80, 74, 8, 8);   // between the carved ends
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
             var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Size(nm, 270, 50).minWidth = 200;
+            UI.Size(nm, 260, 50).minWidth = 200;
             int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
             if (hcap > 5)
             {
@@ -305,13 +305,20 @@ namespace Aetherweave
             }
             else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
             int unread = Game.Unread(c);
+            var divide = Resources.Load<Sprite>("Rail/currency_divider");
+            if (divide != null) { var dv = UI.Image(plate.transform, Color.white, divide, "Divider"); dv.preserveAspect = true; UI.Size(dv, 20, 78); }
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 30);
-            UI.Size(st, 222, MinTap);
-            SkinPlateButton(st);
+            UI.Size(st, 172, MinTap);
+            // a part of the bar behind a carved divider, not a frame inside the frame (Kyle, 29 Dec)
+            var sg = st.GetComponent<UIGradient>(); if (sg != null) UnityEngine.Object.DestroyImmediate(sg);
+            var sTrim = st.transform.Find(UI.TrimName); if (sTrim != null) sTrim.gameObject.SetActive(false);
+            st.GetComponent<Image>().color = new Color(0, 0, 0, 0.004f);
+            var sText = st.GetComponentInChildren<Text>(true);
+            if (sText != null) { sText.color = UI.GoldLight; UI.Fill(sText.rectTransform); sText.resizeTextForBestFit = true; sText.resizeTextMinSize = 20; sText.resizeTextMaxSize = sText.fontSize; }
             // Kyle, 29 Dec: no Change button; a tap on his name (or his hearts) opens the list of heroes who can stand here
             var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
             pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Fill(pick.rectTransform, 0, 0, 222 + 30, 0);   // all of the bar but Stories
+            UI.Fill(pick.rectTransform, 0, 0, 172 + 74 + 24, 0);   // all of the bar but Stories
             UI.Click(pick, () => { PlayerPrefs.SetInt(NameTipKey, 1); PickCompanion(); });
             Say(c, Birthdays.Greeting(c));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
@@ -720,14 +727,6 @@ namespace Aetherweave
                 if (Game.AddBond(c.id, Game.DB.talkBond)) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond);
                 Game.Commit();
             }
-        }
-
-        /// <summary>The name bar's buttons in Muse's carved plaque (pressed: the darker one), when the art is there.</summary>
-        static void SkinPlateButton(Button b)
-        {
-            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", MinTap, 0.3f)) return;
-            var down = Resources.Load<Sprite>("Rail/nameplate_button_down");
-            if (down != null) { b.transition = Selectable.Transition.SpriteSwap; var ss = b.spriteState; ss.pressedSprite = down; b.spriteState = ss; }
         }
 
         /// <summary>Muse's gold-rimmed hearts on a row of bond hearts (the first filled ones on, the rest off), when the art is there.</summary>
