@@ -19,6 +19,7 @@ namespace Aetherweave
         bool paintedTitle;
         TitleIntro intro;
         CanvasGroup tabletGroup;
+        TitleGate gate;
         bool IntroPlaying { get { return intro != null && !intro.Done; } }
 
         public override void Build()
@@ -45,9 +46,10 @@ namespace Aetherweave
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var g = shade.gameObject.AddComponent<UIGradient>();
-            // the painted title keeps its sky bright; only the foot darkens a little for "Tap to begin"
-            g.top = new Color(0.09f, 0.07f, 0.06f, painted != null ? 0f : 0.2f); g.bottom = new Color(0.09f, 0.07f, 0.06f, painted != null ? 0.55f : 0.88f);
+            // the painted title shows at its full brightness (Kyle, 29 Dec: the button outshone it); its bar carries its own dark
+            g.top = new Color(0.09f, 0.07f, 0.06f, 0.2f); g.bottom = new Color(0.09f, 0.07f, 0.06f, 0.88f);
 
+            shade.gameObject.SetActive(painted == null);
             // red woven temple banners hanging at both edges (not over the painted title)
             if (painted == null)
             {
@@ -99,15 +101,19 @@ namespace Aetherweave
                 UI.Place(s.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(1200, 80));
             }
 
-            // "Tap to begin" on an obsidian tablet, crowned by a small sun
-            var tablet = Relic.Tablet(root, new Vector2(560, 110));
-            tabletGroup = tablet.gameObject.AddComponent<CanvasGroup>();   // hidden while the opening plays
-            UI.Place(tablet.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, paintedTitle ? 150 : 200), new Vector2(560, 110));   // lower under the painted title, clear of its subtitle
-            var crown = Relic.Sun(tablet.transform, 64, 10f);
-            crown.anchorMin = crown.anchorMax = new Vector2(0.5f, 1f); crown.anchoredPosition = new Vector2(0, 6);
-            prompt = UI.Text(tablet.transform, UI.ByDevice("Tap to begin", "Click to begin"), 46, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Shadow(prompt, 3);
-            UI.Fill(prompt.rectTransform, 10, 8, 10, 4);
+            // "Tap to begin": Muse's carved bar, which slides open and splits on the tap (TitleGate); the obsidian tablet stands in without her picture
+            gate = TitleGate.Build(root, UI.ByDevice("Tap to begin", "Click to begin"), paintedTitle ? 150 : 200);
+            if (gate == null)
+            {
+                var tablet = Relic.Tablet(root, new Vector2(560, 110));
+                tabletGroup = tablet.gameObject.AddComponent<CanvasGroup>();   // hidden while the opening plays
+                UI.Place(tablet.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, paintedTitle ? 150 : 200), new Vector2(560, 110));   // lower under the painted title, clear of its subtitle
+                var crown = Relic.Sun(tablet.transform, 64, 10f);
+                crown.anchorMin = crown.anchorMax = new Vector2(0.5f, 1f); crown.anchoredPosition = new Vector2(0, 6);
+                prompt = UI.Text(tablet.transform, UI.ByDevice("Tap to begin", "Click to begin"), 46, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Shadow(prompt, 3);
+                UI.Fill(prompt.rectTransform, 10, 8, 10, 4);
+            }
             // player ID and version on a small stepped plaque
             string infoText = "Player " + Game.Save.playerName + "  ·  ID " + Account.PlayerId + "  ·  v" + Application.version;
             var plaque = Relic.Tablet(root, new Vector2(Mathf.Max(360, infoText.Length * 11 + 60), 46), true);
@@ -123,9 +129,10 @@ namespace Aetherweave
         void Begin()
         {
             if (IntroPlaying) { intro.Skip(); return; }   // the first tap finishes the opening
-            if (leaving >= 0) return;
+            if (leaving >= 0) { if (gate != null) gate.Leave(); return; }   // a second tap goes straight in
             leaving = Time.unscaledTime;
             AudioManager.I.Sfx("reveal5");
+            if (gate != null) gate.Leave();
         }
 
         public override void OnKey(KeyCode k) { if (k == KeyCode.Return || k == KeyCode.Space) Begin(); }
@@ -140,6 +147,7 @@ namespace Aetherweave
             art.localScale = Vector3.one * (paintedTitle ? 1.02f + Mathf.Sin(t * 0.15f) * 0.01f : 1.06f + Mathf.Sin(t * 0.15f) * 0.03f);
             float shown = intro == null ? 1f : intro.Finish;
             if (tabletGroup != null) tabletGroup.alpha = shown;
+            if (gate != null && shown > 0.4f && introK > 0.3f) gate.Show();
             if (prompt != null) prompt.color = new Color(UI.Parchment.r, UI.Parchment.g, UI.Parchment.b, introK * shown * (0.55f + 0.45f * Mathf.Abs(Mathf.Sin(t * 1.8f))));
             for (int i = 0; i < motes.Count; i++)
             {
@@ -151,9 +159,10 @@ namespace Aetherweave
             }
             if (leaving >= 0)
             {
-                float k = Mathf.Clamp01((t - leaving) / 0.45f);
+                float k = Mathf.Clamp01((t - leaving) / (gate != null ? 0.9f : 0.45f));
                 logo.localScale = Vector3.one * (1f + k * 0.25f);
                 if (paintedTitle) art.localScale = Vector3.one * (1.02f + k * 0.08f);   // the art carries the logo: it swells as you go in
+                if (gate != null) return;   // the gate fades the title and opens Home
                 var cg = root.GetComponent<CanvasGroup>();
                 if (cg == null) cg = root.gameObject.AddComponent<CanvasGroup>();
                 cg.alpha = 1 - k;
