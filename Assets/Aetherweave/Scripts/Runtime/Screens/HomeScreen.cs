@@ -511,7 +511,7 @@ namespace Aetherweave
         }
 
         /// <summary>The home menu as short red banners hanging in a row from the card above (Mail, Towers, Codex), one
-        /// charm each, rolled up and down together by the sun on the card's edge. waiting: one of them has something new.</summary>
+        /// charm each, rolled up and down with the column by the sun on top. waiting: one of them has something new.</summary>
         CardBanners CardMenu(RectTransform card, out bool waiting)
         {
             var host = UI.Node("CardBanners", card);
@@ -542,11 +542,8 @@ namespace Aetherweave
             items.Add(cx.GetComponent<RectTransform>());
 
             waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || descent;
-            var knob = UI.Button(host, null, null, BtnStyle.Dark);
-            var dot = Relic.GemDot(knob.transform, HomeDot);
             var bn = host.gameObject.AddComponent<CardBanners>();
-            bn.Setup(root, items, knob.GetComponent<RectTransform>(), dot, waiting);
-            knob.onClick.AddListener(bn.Toggle);
+            bn.Setup(root, items);
             return bn;
         }
 
@@ -1175,12 +1172,11 @@ namespace Aetherweave
 
     /// <summary>
     /// Option B's menu (owner, 23 Dec): short red banners in a row under the card above, one charm each, rolled up into
-    /// little rolls under its edge and unrolled together by the sun knob on the edge. The same pieces as HomeBanner
-    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short. Remembers open or closed.
+    /// little rolls under its edge and unrolled again with the whole column by the sun on top. The same pieces as HomeBanner
+    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short.
     /// </summary>
     public class CardBanners : MonoBehaviour
     {
-        const string Key = "aw.home.cardbanners";
         const float Dur = 0.4f, Stagger = 0.05f;
 
         class Strand
@@ -1205,13 +1201,12 @@ namespace Aetherweave
 
         readonly List<Strand> strands = new List<Strand>();
         RectTransform screen;
-        Image arrowDot;
-        bool open, anyDot, animating, fitted;
+        bool open, animating, fitted;
         float t = 9f, w, fullH, tasH, swayT = 99f;
 
-        public void Setup(RectTransform screenRoot, List<RectTransform> items, RectTransform knob, Image dot, bool dotInside)
+        public void Setup(RectTransform screenRoot, List<RectTransform> items)
         {
-            screen = screenRoot; arrowDot = dot; anyDot = dotInside;
+            screen = screenRoot;
             bool phone = UI.Phone;
             var host = (RectTransform)transform;
             float cardW = host.sizeDelta.x;
@@ -1257,8 +1252,6 @@ namespace Aetherweave
                 b.anchoredPosition = new Vector2(0, -topPad);
                 b.localScale = Vector3.one;
                 HomeBanner.Charm(b, charm, labelH);
-                // left of the middle the waiting dot sits on the charm's left shoulder: on the right one the knob covered Mail's (Kyle, 27 Dec)
-                if (x < 0f) foreach (Transform ch in b) if (ch.name == "GemDot") { var dr = (RectTransform)ch; dr.anchoredPosition = new Vector2(-dr.anchoredPosition.x, dr.anchoredPosition.y); }
                 st.item = b;
                 st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
                 st.seed = i * 1.9f + UnityEngine.Random.value * 0.6f;   // each banner on its own timing
@@ -1279,45 +1272,20 @@ namespace Aetherweave
                 strands.Add(st);
             }
 
-            // the knob over the middle of the card's edge
-            float ks = phone ? 84f : 56f;
-            knob.SetAsLastSibling();
-            knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
-            knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);
-            var ki = knob.GetComponent<Image>();
-            if (ki != null) { ki.color = new Color(0, 0, 0, 0.004f); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }   // only the sun shows (owner: no yellow square)
-            var ktr = knob.Find(UI.TrimName); if (ktr != null) ktr.gameObject.SetActive(false);
-            var sun = Relic.Sun(knob, ks + 14f, 0f);
-            sun.SetAsFirstSibling();
-            sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.5f); sun.anchoredPosition = Vector2.zero;
-            var tap = knob.Find("TouchPad") as RectTransform;
-            if (tap != null) UI.Fill(tap, -14, -14, -14, -14);   // a thumb's size round the sun
-            if (arrowDot != null) { var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da; }
-
-            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            open = true;   // rolled up only with the whole column (ColumnRoll); the sun of their own is gone (Kyle, 29 Dec)
             t = 9f;
             Apply();
         }
 
-        public void Toggle()
-        {
-            if (AudioManager.I != null) AudioManager.I.Sfx("click");
-            Haptics.Tick();
-            Set(!open, true);
-        }
-
-        /// <summary>Whether the player left the banners down (what the card restores when it unrolls).</summary>
-        public bool WantOpen { get { return PlayerPrefs.GetInt(Key, 1) == 1; } }
         public bool IsOpen { get { return open; } }
         /// <summary>The time a full roll takes, every strand included.</summary>
         public float RollTime { get { return Dur + Stagger * strands.Count; } }
 
-        /// <summary>Rolls the banners up or down; remember = false when the card's crown does it (the player's choice stays).</summary>
-        public void Set(bool down, bool remember)
+        /// <summary>Rolls the banners up or down.</summary>
+        public void Set(bool down)
         {
             if (down == open) return;
             open = down;
-            if (remember) PlayerPrefs.SetInt(Key, open ? 1 : 0);
             t = Settings.BatterySaver ? 9f : 0f;
             animating = true;
             swayT = 99f;
@@ -1395,7 +1363,6 @@ namespace Aetherweave
                 bool shown = p > 0.75f;
                 st.group.blocksRaycasts = st.group.interactable = shown;
             }
-            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
         }
     }
 
@@ -1527,7 +1494,7 @@ namespace Aetherweave
         /// <summary>How far down the column shows, at time at of rolling up.</summary>
         public static float Height(float at, float foot, float storyFoot)
         {
-            float top = foot + SunRoom;   // the banners' little rolls and their sun still hang under the edge at the start
+            float top = foot + SunRoom;   // the banners' little rolls still hang under the edge at the start
             if (foot > storyFoot + 1f)
             {
                 if (at < EventsT) return Mathf.Lerp(top, storyFoot, Ease(at / EventsT));
@@ -1566,11 +1533,11 @@ namespace Aetherweave
             if (Settings.BatterySaver)
             {
                 t = rolled ? total : 0f;
-                if (banners != null) { if (rolled) banners.SnapUp(); else if (banners.WantOpen) banners.Set(true, false); }
+                if (banners != null) { if (rolled) banners.SnapUp(); else banners.Set(true); }
                 Apply();
                 return;
             }
-            if (rolled && banners != null && banners.IsOpen) { banners.Set(false, false); wait = banners.RollTime * 0.85f; }
+            if (rolled && banners != null && banners.IsOpen) { banners.Set(false); wait = banners.RollTime * 0.85f; }
             animating = true;
             Apply();
         }
@@ -1584,7 +1551,7 @@ namespace Aetherweave
             if (t <= 0f || t >= total)
             {
                 animating = false;
-                if (!rolled && banners != null && banners.WantOpen) banners.Set(true, false);
+                if (!rolled && banners != null) banners.Set(true);
             }
             Apply();
         }
