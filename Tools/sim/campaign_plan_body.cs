@@ -1,4 +1,4 @@
-// Two campaign tunings for Kyle to choose from (30 Dec 2026): PLAN=A or B finds every fight (Chapters III to XI) HP and ATK; PLAN=0 measures today. Run it with Tools/sim/campaign_plan.sh.
+// Two campaign tunings for Kyle to choose from (30 Dec 2026): PLAN=A, B or C (his pick: easy mobs, bosses that test strength) finds every fight (Chapters III to XI) HP and ATK; PLAN=0 measures today. Run it with Tools/sim/campaign_plan.sh.
 { var C2=System.Globalization.CultureInfo.InvariantCulture; string plan=Environment.GetEnvironmentVariable("PLAN")??"0";
  var LV=new Dictionary<string,int>{{"1-2",2},{"1-4",3},{"1-5",3},{"1-6",4},{"1-7",4},{"1-8",4},{"1-9",5},{"1-10",5},{"2-2",5},{"2-3",6},{"2-4",6},{"2-5",7},{"2-6",7},{"2-7",8},{"2-10",8}};
  var EARLY=new[]{new[]{"tezca_prince","pip","rowan","hector","reyn"},new[]{"tezca_prince","rowan","hector","reyn","cuica"},new[]{"tezca_prince","pip","renzo","hector","bram"},new[]{"tezca_prince","pip","rowan","hector","bram"}};
@@ -9,10 +9,10 @@
   bool solo=SOLO.ContainsKey(id), boss=st.isBoss||HasBoss(st), early=ch<3; var p=early?new float[]{0,0,0,0,1}:PATH[ch-1]; int L=early?LV[id]:Math.Min(cfg.maxLevel,st.level+1);
   var tl=new List<string[]>(); if(solo) tl.Add(new[]{SOLO[id]}); else foreach(var q in early?EARLY:new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]}) tl.Add(With(id,q)); var T=tl.ToArray(); int R=solo?150:30;
   float p0=st.enemyPower,a0=st.enemyAttack; float x=(ch-3)/8f; float ph=p0,pa=a0;
-  if(plan!="0"&&!early){ float gu,gw; if(plan=="A"){ gu=boss?1.5f:1.1f; gw=boss?75:88; } else { gu=boss?1.4f+0.6f*x:1.0f+0.35f*x; gw=boss?95-17*x:99-7*x; }
-   if(solo){ gu=plan=="A"?1.5f:1.8f; gw=plan=="A"?92:80; }
-   var pf=plan=="A"&&!solo?new float[]{0f,p[1],0,p[3],p[4]}:p; for(int it=0;it<9;it++){ st.enemyPower=ph; float lo=a0*0.3f,hi=a0*6f; for(int b=0;b<9;b++){ float mm=Mathf.Sqrt(lo*hi); st.enemyAttack=mm; if(M(st,T,L,pf,solo?100:20)[0]>=gw) lo=mm; else hi=mm; } pa=lo; st.enemyAttack=pa; var q=M(st,T,L,p,solo?100:24); if(Math.Abs(q[1]-gu)<0.04f) break; ph*=Mathf.Clamp(Mathf.Pow(gu/Mathf.Max(0.1f,q[1]),1.2f),0.5f,1.7f); }
-   ph=(float)Math.Round(ph,ph<0.2f?3:2); pa=(float)Math.Round(pa,3); }
+  if(plan!="0"&&!early){ float gu,gw; if(plan=="A"){ gu=boss?1.5f:1.1f; gw=boss?75:88; } else if(plan=="C"){ gu=boss?1.5f+0.4f*x:1.1f; gw=boss?92-12*x:95; } else { gu=boss?1.4f+0.6f*x:1.0f+0.35f*x; gw=boss?95-17*x:99-7*x; }
+   if(solo){ gu=plan=="A"?1.5f:plan=="C"?1.6f:1.8f; gw=plan=="A"?92:plan=="C"?85:80; }
+   var pf=(plan=="A"||plan=="C"&&!boss)&&!solo?new float[]{0f,p[1],0,p[3],p[4]}:p; var bare=new float[]{0f,p[1],0,p[3],p[4]}; float bestOff=1e9f,bh=p0,ba=a0; for(int it=0;it<12;it++){ st.enemyPower=ph; float lo=a0*0.3f,hi=a0*(solo?60f:6f); for(int b=0;b<(solo?12:9);b++){ float mm=Mathf.Sqrt(lo*hi); st.enemyAttack=mm; if(M(st,T,L,pf,solo?100:20)[0]>=gw&&(plan!="C"||!boss||solo||M(st,T,L,bare,20)[0]>=40)) lo=mm; else hi=mm; } pa=lo; st.enemyAttack=pa; var q=M(st,T,L,p,solo?100:24); float off=Math.Abs(q[1]-gu)+(solo?Math.Abs(q[0]-gw)*0.05f:0); if(off<bestOff){ bestOff=off; bh=ph; ba=pa; } if(off<(solo?0.2f:0.04f)) break; ph*=Mathf.Clamp(Mathf.Pow(gu/Mathf.Max(0.1f,q[1]),1.2f),0.5f,1.7f); }
+   ph=bh; pa=ba; ph=(float)Math.Round(ph,ph<0.2f?3:2); pa=(float)Math.Round(pa,3); }
   st.enemyPower=ph; st.enemyAttack=pa; var line="W\t"+id+"\t"+(solo?"duel":boss?"boss":"normal")+"\t"+ch+"\t"+ph.ToString(C2)+"\t"+pa.ToString(C2)+"\t"+S(M(st,T,L,p,solo?200:60));
   if(!early&&!solo){ // two levels behind with an unraised weapon and no duplicates; the same everyday team well raised; five 5-stars, unraised, own weapons
    line+="\t"+S(M(st,T,L,new[]{0f,p[1],0,p[3],p[4]},24)); line+="\t"+S(M(st,T,L+4,new[]{0f,p[1],0,p[3],p[4]},24)); line+="\t"+S(M(st,T,L,new[]{0.7f,2,6,p[3],p[4]},24)); line+="\t"+S(M(st,new[]{With(id,TEAMS[5])},L,new[]{0f,1,0,p[3],p[4]},60)); }
