@@ -6885,8 +6885,8 @@
    "chapter": -1,
    "level": 28,
    "boss": false,
-   "power": 0.18,
-   "attack": 0.17,
+   "power": 0.22,
+   "attack": 0.208,
    "waves": [
     {
      "enemies": [
@@ -52742,8 +52742,8 @@
      "kind": "Battle",
      "desc": "The braziers are out and the garlands are bare. Small things with teeth have moved in.",
      "level": 5,
-     "power": 1.74,
-     "attack": 1.227,
+     "power": 1.53,
+     "attack": 2.785,
      "waves": [
       {
        "enemies": [
@@ -52773,8 +52773,8 @@
      "kind": "Battle",
      "desc": "Something in a painted mask is licking the honey pots. Don't let it run.",
      "level": 6,
-     "power": 1.96,
-     "attack": 1.627,
+     "power": 1.35,
+     "attack": 3.12,
      "waves": [
       {
        "enemies": [
@@ -52803,8 +52803,8 @@
      "kind": "Battle",
      "desc": "The turkeys want their feathers back. They are being very loud about it.",
      "level": 7,
-     "power": 1.74,
-     "attack": 1.342,
+     "power": 1.22,
+     "attack": 2.516,
      "waves": [
       {
        "enemies": [
@@ -52834,8 +52834,8 @@
      "kind": "Battle",
      "desc": "Two of them, over the rooftops, with the council's hats.",
      "level": 8,
-     "power": 1.59,
-     "attack": 1.156,
+     "power": 1.2,
+     "attack": 2.037,
      "waves": [
       {
        "enemies": [
@@ -52875,8 +52875,8 @@
      "kind": "Battle",
      "desc": "The trail runs over the water, and the water has company. Be quick.",
      "level": 10,
-     "power": 1.0,
-     "attack": 0.968,
+     "power": 0.72,
+     "attack": 1.929,
      "waves": [
       {
        "enemies": [
@@ -52906,8 +52906,8 @@
      "kind": "Battle",
      "desc": "Feathers on every branch. Go quietly, and go with few.",
      "level": 11,
-     "power": 1.43,
-     "attack": 1.027,
+     "power": 1.01,
+     "attack": 1.749,
      "waves": [
       {
        "enemies": [
@@ -52937,8 +52937,8 @@
      "kind": "Battle",
      "desc": "So many masks. Catch all you can before they scatter.",
      "level": 12,
-     "power": 1.16,
-     "attack": 1.191,
+     "power": 0.92,
+     "attack": 2.029,
      "waves": [
       {
        "enemies": [
@@ -52969,8 +52969,8 @@
      "kind": "Battle",
      "desc": "He wears every hat in the city, and he won't get up. His feathers soften your hits: knock them off.",
      "level": 14,
-     "power": 1.06,
-     "attack": 1.174,
+     "power": 0.46,
+     "attack": 1.791,
      "waves": [
       {
        "enemies": [
@@ -53010,8 +53010,8 @@
      "kind": "Battle",
      "desc": "He has eaten the honey stall. The garden plots are next, and other mouths had the same idea.",
      "level": 15,
-     "power": 0.92,
-     "attack": 0.997,
+     "power": 0.7,
+     "attack": 2.318,
      "waves": [
       {
        "enemies": [
@@ -53042,8 +53042,8 @@
      "kind": "Battle",
      "desc": "The storm has come down to the lake, and the lake is coming up to meet it.",
      "level": 17,
-     "power": 1.14,
-     "attack": 0.885,
+     "power": 0.83,
+     "attack": 1.729,
      "waves": [
       {
        "enemies": [
@@ -53073,8 +53073,8 @@
      "kind": "Battle",
      "desc": "Wet steps, loose stones, and the whole sky leaning on your back.",
      "level": 18,
-     "power": 0.84,
-     "attack": 0.834,
+     "power": 0.53,
+     "attack": 2.264,
      "waves": [
       {
        "enemies": [
@@ -53104,8 +53104,8 @@
      "kind": "Battle",
      "desc": "She isn't here to fight. She doesn't know that you aren't, either. Hold on until she can see him.",
      "level": 20,
-     "power": 0.78,
-     "attack": 0.752,
+     "power": 0.41,
+     "attack": 1.502,
      "waves": [
       {
        "enemies": [
@@ -53136,8 +53136,8 @@
      "kind": "Trial",
      "desc": "The Plume King would like his hats back. He has brought everybody.",
      "level": 25,
-     "power": 0.84,
-     "attack": 1.149,
+     "power": 0.97,
+     "attack": 1.624,
      "waves": [
       {
        "enemies": [
@@ -53169,8 +53169,8 @@
      "kind": "Trial",
      "desc": "Ehe came back to visit. He is bigger now, and he still thinks it's funny when you fall over.",
      "level": 35,
-     "power": 0.79,
-     "attack": 0.606,
+     "power": 1.42,
+     "attack": 1.405,
      "waves": [
       {
        "enemies": [
@@ -53201,8 +53201,8 @@
      "kind": "Trial",
      "desc": "The Plumed Storm asks the Dawn Herald to dance. This time she isn't holding back.",
      "level": 45,
-     "power": 0.72,
-     "attack": 0.618,
+     "power": 1.47,
+     "attack": 1.729,
      "waves": [
       {
        "enemies": [
@@ -53416,8 +53416,8 @@
      "kind": "Battle",
      "desc": "Nobody in the market minds about anything, so nobody is minding the stalls. Something else is.",
      "level": 10,
-     "power": 1.38,
-     "attack": 1.191,
+     "power": 1.05,
+     "attack": 1.967,
      "waves": [
       {
        "enemies": [
@@ -53447,8 +53447,8 @@
      "kind": "Battle",
      "desc": "Small gold feet, running up the plaster. Whatever they steal, you can take back.",
      "level": 11,
-     "power": 1.64,
-     "attack": 1.264,
+     "power": 1.06,
+     "attack": 2.678,
      "waves": [
       {
        "enemies": [
@@ -53477,8 +53477,8 @@
      "kind": "Battle",
      "desc": "A whole street is shouting, and none of it is kind. Settle this quickly.",
      "level": 13,
-     "power": 1.35,
-     "attack": 1.074,
+     "power": 0.95,
+     "attack": 2.118,
      "waves": [
       {
        "enemies": [
@@ -53508,8 +53508,8 @@
      "kind": "Battle",
      "desc": "The tracks all end in the same place. One beetle is easy to hit. A thousand need something bigger.",
      "level": 14,
-     "power": 1.24,
-     "attack": 1.191,
+     "power": 0.83,
+     "attack": 2.401,
      "waves": [
       {
        "enemies": [
@@ -53548,8 +53548,8 @@
      "kind": "Battle",
      "desc": "It makes no sound at all. The things swimming in it do.",
      "level": 16,
-     "power": 1.0,
-     "attack": 1.156,
+     "power": 0.73,
+     "attack": 1.729,
      "waves": [
       {
        "enemies": [
@@ -53579,8 +53579,8 @@
      "kind": "Battle",
      "desc": "Somebody planted every one of these. The scarabs are marching straight through them.",
      "level": 17,
-     "power": 1.37,
-     "attack": 0.885,
+     "power": 0.92,
+     "attack": 1.649,
      "waves": [
       {
        "enemies": [
@@ -53610,8 +53610,8 @@
      "kind": "Battle",
      "desc": "The Obsidian Owl keeps the high pass. Its wind takes your shields. Wait until it lands.",
      "level": 18,
-     "power": 1.11,
-     "attack": 0.709,
+     "power": 0.5,
+     "attack": 1.649,
      "waves": [
       {
        "enemies": [
@@ -53641,8 +53641,8 @@
      "kind": "Battle",
      "desc": "Hundreds of hearts are talking in here, and somebody is still bringing more.",
      "level": 20,
-     "power": 0.83,
-     "attack": 0.899,
+     "power": 0.52,
+     "attack": 1.637,
      "waves": [
       {
        "enemies": [
@@ -53683,8 +53683,8 @@
      "kind": "Battle",
      "desc": "The Hall's puppy hasn't been walked since Kemmet left. Hurt it, and it gives back whoever it swallowed.",
      "level": 21,
-     "power": 1.0,
-     "attack": 0.758,
+     "power": 0.44,
+     "attack": 1.599,
      "waves": [
       {
        "enemies": [
@@ -53714,8 +53714,8 @@
      "kind": "Battle",
      "desc": "They're running with her. Follow the voice.",
      "level": 23,
-     "power": 0.95,
-     "attack": 1.058,
+     "power": 0.58,
+     "attack": 2.127,
      "waves": [
       {
        "enemies": [
@@ -53746,8 +53746,8 @@
      "kind": "Battle",
      "desc": "Forty-two judges used to sit along here. Now it's only you, and a great many legs.",
      "level": 24,
-     "power": 0.81,
-     "attack": 0.872,
+     "power": 0.51,
+     "attack": 1.998,
      "waves": [
       {
        "enemies": [
@@ -53777,8 +53777,8 @@
      "kind": "Battle",
      "desc": "He is stronger for every heart he holds. Beat the scarabs that carry them, and he's only frightened.",
      "level": 26,
-     "power": 0.76,
-     "attack": 0.573,
+     "power": 0.32,
+     "attack": 1.279,
      "waves": [
       {
        "enemies": [
@@ -53813,8 +53813,8 @@
      "kind": "Trial",
      "desc": "The Owl has told a friend about you.",
      "level": 32,
-     "power": 0.7,
-     "attack": 0.931,
+     "power": 0.76,
+     "attack": 1.702,
      "waves": [
       {
        "enemies": [
@@ -53844,8 +53844,8 @@
      "kind": "Trial",
      "desc": "It followed you to the river. It has brought your sandal, and it would like the other one.",
      "level": 40,
-     "power": 0.79,
-     "attack": 0.619,
+     "power": 1.32,
+     "attack": 1.784,
      "waves": [
       {
        "enemies": [
@@ -53876,8 +53876,8 @@
      "kind": "Trial",
      "desc": "Kemmet remembers how strong the fear was. He would like to face it from the front, this time.",
      "level": 48,
-     "power": 0.7,
-     "attack": 0.528,
+     "power": 1.26,
+     "attack": 1.649,
      "waves": [
       {
        "enemies": [
@@ -54187,8 +54187,8 @@
    "floors": [
     {
      "level": 6,
-     "power": 2.63,
-     "attack": 2.006,
+     "power": 1.71,
+     "attack": 2.953,
      "waves": [
       {
        "enemies": [
@@ -54220,8 +54220,8 @@
     },
     {
      "level": 10,
-     "power": 2.75,
-     "attack": 2.309,
+     "power": 1.79,
+     "attack": 3.676,
      "waves": [
       {
        "enemies": [
@@ -54253,8 +54253,8 @@
     },
     {
      "level": 13,
-     "power": 2.42,
-     "attack": 2.069,
+     "power": 1.64,
+     "attack": 3.494,
      "waves": [
       {
        "enemies": [
@@ -54286,8 +54286,8 @@
     },
     {
      "level": 17,
-     "power": 1.34,
-     "attack": 1.914,
+     "power": 0.76,
+     "attack": 4.54,
      "waves": [
       {
        "enemies": [
@@ -54320,8 +54320,8 @@
     },
     {
      "level": 20,
-     "power": 1.46,
-     "attack": 0.803,
+     "power": 2.12,
+     "attack": 1.024,
      "waves": [
       {
        "enemies": [
@@ -54366,8 +54366,8 @@
     },
     {
      "level": 24,
-     "power": 1.29,
-     "attack": 2.069,
+     "power": 1.53,
+     "attack": 2.908,
      "waves": [
       {
        "enemies": [
@@ -54410,8 +54410,8 @@
     },
     {
      "level": 28,
-     "power": 0.88,
-     "attack": 1.599,
+     "power": 0.94,
+     "attack": 2.818,
      "waves": [
       {
        "enemies": [
@@ -54454,8 +54454,8 @@
     },
     {
      "level": 31,
-     "power": 1.0,
-     "attack": 1.77,
+     "power": 1.1,
+     "attack": 3.691,
      "waves": [
       {
        "enemies": [
@@ -54498,8 +54498,8 @@
     },
     {
      "level": 35,
-     "power": 0.71,
-     "attack": 1.169,
+     "power": 0.93,
+     "attack": 2.264,
      "waves": [
       {
        "enemies": [
@@ -54544,8 +54544,8 @@
     },
     {
      "level": 38,
-     "power": 0.82,
-     "attack": 0.737,
+     "power": 1.71,
+     "attack": 1.12,
      "waves": [
       {
        "enemies": [
@@ -54602,8 +54602,8 @@
     },
     {
      "level": 42,
-     "power": 0.57,
-     "attack": 1.116,
+     "power": 0.82,
+     "attack": 2.211,
      "waves": [
       {
        "enemies": [
@@ -54648,8 +54648,8 @@
     },
     {
      "level": 46,
-     "power": 0.52,
-     "attack": 1.367,
+     "power": 0.61,
+     "attack": 2.908,
      "waves": [
       {
        "enemies": [
@@ -54694,8 +54694,8 @@
     },
     {
      "level": 49,
-     "power": 0.4,
-     "attack": 1.315,
+     "power": 0.48,
+     "attack": 2.71,
      "waves": [
       {
        "enemies": [
@@ -54740,8 +54740,8 @@
     },
     {
      "level": 53,
-     "power": 0.53,
-     "attack": 1.264,
+     "power": 0.59,
+     "attack": 2.576,
      "waves": [
       {
        "enemies": [
@@ -54786,8 +54786,8 @@
     },
     {
      "level": 56,
-     "power": 0.68,
-     "attack": 0.715,
+     "power": 1.52,
+     "attack": 1.23,
      "waves": [
       {
        "enemies": [
@@ -54844,8 +54844,8 @@
     },
     {
      "level": 60,
-     "power": 0.48,
-     "attack": 0.962,
+     "power": 0.67,
+     "attack": 2.309,
      "waves": [
       {
        "enemies": [
@@ -54890,8 +54890,8 @@
     },
     {
      "level": 64,
-     "power": 0.48,
-     "attack": 0.842,
+     "power": 0.71,
+     "attack": 1.906,
      "waves": [
       {
        "enemies": [
@@ -54936,8 +54936,8 @@
     },
     {
      "level": 68,
-     "power": 0.32,
-     "attack": 1.04,
+     "power": 0.47,
+     "attack": 2.506,
      "waves": [
       {
        "enemies": [
@@ -54982,8 +54982,8 @@
     },
     {
      "level": 73,
-     "power": 0.44,
-     "attack": 0.903,
+     "power": 0.71,
+     "attack": 2.282,
      "waves": [
       {
        "enemies": [
@@ -55028,8 +55028,8 @@
     },
     {
      "level": 78,
-     "power": 0.44,
-     "attack": 0.709,
+     "power": 1.19,
+     "attack": 1.63,
      "waves": [
       {
        "enemies": [
@@ -55086,8 +55086,8 @@
     },
     {
      "level": 82,
-     "power": 0.39,
-     "attack": 0.992,
+     "power": 0.59,
+     "attack": 2.487,
      "waves": [
       {
        "enemies": [
@@ -55132,8 +55132,8 @@
     },
     {
      "level": 86,
-     "power": 0.44,
-     "attack": 1.048,
+     "power": 0.75,
+     "attack": 3.282,
      "waves": [
       {
        "enemies": [
@@ -55178,8 +55178,8 @@
     },
     {
      "level": 91,
-     "power": 0.48,
-     "attack": 0.869,
+     "power": 0.7,
+     "attack": 2.93,
      "waves": [
       {
        "enemies": [
@@ -55224,8 +55224,8 @@
     },
     {
      "level": 96,
-     "power": 0.52,
-     "attack": 0.939,
+     "power": 0.9,
+     "attack": 3.012,
      "waves": [
       {
        "enemies": [
@@ -55270,8 +55270,8 @@
     },
     {
      "level": 100,
-     "power": 0.5,
-     "attack": 0.635,
+     "power": 1.5,
+     "attack": 1.756,
      "waves": [
       {
        "enemies": [
@@ -55346,7 +55346,7 @@
     {
      "level": 10,
      "power": 2.38,
-     "attack": 3.132,
+     "attack": 4.182,
      "waves": [
       {
        "enemies": [
@@ -55375,8 +55375,8 @@
     },
     {
      "level": 13,
-     "power": 2.59,
-     "attack": 4.248,
+     "power": 1.94,
+     "attack": 6.98,
      "waves": [
       {
        "enemies": [
@@ -55405,8 +55405,8 @@
     },
     {
      "level": 17,
-     "power": 2.51,
-     "attack": 2.658,
+     "power": 1.86,
+     "attack": 3.898,
      "waves": [
       {
        "enemies": [
@@ -55435,8 +55435,8 @@
     },
     {
      "level": 20,
-     "power": 2.63,
-     "attack": 3.156,
+     "power": 1.31,
+     "attack": 7.489,
      "waves": [
       {
        "enemies": [
@@ -55466,8 +55466,8 @@
     },
     {
      "level": 23,
-     "power": 1.51,
-     "attack": 1.305,
+     "power": 2.29,
+     "attack": 1.702,
      "waves": [
       {
        "enemies": [
@@ -55509,8 +55509,8 @@
     },
     {
      "level": 27,
-     "power": 1.0,
-     "attack": 3.181,
+     "power": 1.19,
+     "attack": 4.852,
      "waves": [
       {
        "enemies": [
@@ -55546,8 +55546,8 @@
     },
     {
      "level": 30,
-     "power": 1.0,
-     "attack": 2.327,
+     "power": 1.22,
+     "attack": 4.232,
      "waves": [
       {
        "enemies": [
@@ -55583,8 +55583,8 @@
     },
     {
      "level": 33,
-     "power": 1.09,
-     "attack": 2.22,
+     "power": 1.31,
+     "attack": 4.74,
      "waves": [
       {
        "enemies": [
@@ -55620,8 +55620,8 @@
     },
     {
      "level": 37,
-     "power": 0.69,
-     "attack": 1.357,
+     "power": 0.91,
+     "attack": 2.616,
      "waves": [
       {
        "enemies": [
@@ -55659,8 +55659,8 @@
     },
     {
      "level": 40,
-     "power": 0.55,
-     "attack": 1.99,
+     "power": 2.09,
+     "attack": 2.143,
      "waves": [
       {
        "enemies": [
@@ -55714,8 +55714,8 @@
     },
     {
      "level": 43,
-     "power": 1.0,
-     "attack": 1.49,
+     "power": 1.55,
+     "attack": 2.93,
      "waves": [
       {
        "enemies": [
@@ -55753,8 +55753,8 @@
     },
     {
      "level": 47,
-     "power": 0.49,
-     "attack": 2.327,
+     "power": 0.65,
+     "attack": 5.392,
      "waves": [
       {
        "enemies": [
@@ -55792,8 +55792,8 @@
     },
     {
      "level": 50,
-     "power": 0.64,
-     "attack": 1.899,
+     "power": 0.7,
+     "attack": 4.182,
      "waves": [
       {
        "enemies": [
@@ -55831,8 +55831,8 @@
     },
     {
      "level": 53,
-     "power": 0.36,
-     "attack": 2.169,
+     "power": 0.74,
+     "attack": 3.535,
      "waves": [
       {
        "enemies": [
@@ -55870,8 +55870,8 @@
     },
     {
      "level": 57,
-     "power": 0.61,
-     "attack": 1.0,
+     "power": 1.38,
+     "attack": 1.826,
      "waves": [
       {
        "enemies": [
@@ -55925,8 +55925,8 @@
     },
     {
      "level": 60,
-     "power": 0.46,
-     "attack": 1.142,
+     "power": 0.64,
+     "attack": 2.807,
      "waves": [
       {
        "enemies": [
@@ -55964,8 +55964,8 @@
     },
     {
      "level": 64,
-     "power": 0.71,
-     "attack": 1.197,
+     "power": 0.72,
+     "attack": 3.838,
      "waves": [
       {
        "enemies": [
@@ -56003,8 +56003,8 @@
     },
     {
      "level": 68,
-     "power": 0.27,
-     "attack": 1.16,
+     "power": 0.76,
+     "attack": 2.203,
      "waves": [
       {
        "enemies": [
@@ -56042,8 +56042,8 @@
     },
     {
      "level": 73,
-     "power": 0.42,
-     "attack": 2.006,
+     "power": 0.67,
+     "attack": 5.35,
      "waves": [
       {
        "enemies": [
@@ -56080,8 +56080,8 @@
     },
     {
      "level": 78,
-     "power": 0.58,
-     "attack": 1.04,
+     "power": 1.71,
+     "attack": 2.194,
      "waves": [
       {
        "enemies": [
@@ -56136,7 +56136,7 @@
     {
      "level": 82,
      "power": 0.7,
-     "attack": 1.502,
+     "attack": 4.612,
      "waves": [
       {
        "enemies": [
@@ -56171,8 +56171,8 @@
     },
     {
      "level": 86,
-     "power": 0.36,
-     "attack": 2.42,
+     "power": 1.17,
+     "attack": 4.648,
      "waves": [
       {
        "enemies": [
@@ -56207,8 +56207,8 @@
     },
     {
      "level": 91,
-     "power": 0.61,
-     "attack": 1.742,
+     "power": 1.1,
+     "attack": 5.247,
      "waves": [
       {
        "enemies": [
@@ -56244,8 +56244,8 @@
     },
     {
      "level": 96,
-     "power": 0.44,
-     "attack": 1.16,
+     "power": 0.84,
+     "attack": 4.069,
      "waves": [
       {
        "enemies": [
@@ -56283,8 +56283,8 @@
     },
     {
      "level": 100,
-     "power": 0.7,
-     "attack": 1.169,
+     "power": 2.27,
+     "attack": 2.731,
      "waves": [
       {
        "enemies": [
@@ -57754,8 +57754,8 @@
   "floors": [
    {
     "level": 12,
-    "power": 1.41,
-    "attack": 1.444,
+    "power": 0.84,
+    "attack": 2.127,
     "tierMin": 1,
     "tierMax": 3,
     "waves": 2,
@@ -57763,8 +57763,8 @@
    },
    {
     "level": 22,
-    "power": 1.2,
-    "attack": 1.411,
+    "power": 0.8,
+    "attack": 1.99,
     "tierMin": 1,
     "tierMax": 4,
     "waves": 2,
@@ -57772,8 +57772,8 @@
    },
    {
     "level": 31,
-    "power": 1.08,
-    "attack": 1.073,
+    "power": 0.71,
+    "attack": 1.411,
     "tierMin": 2,
     "tierMax": 5,
     "waves": 2,
@@ -57781,8 +57781,8 @@
    },
    {
     "level": 41,
-    "power": 0.76,
-    "attack": 0.835,
+    "power": 0.43,
+    "attack": 1.456,
     "tierMin": 3,
     "tierMax": 5,
     "waves": 2,
@@ -57790,8 +57790,8 @@
    },
    {
     "level": 50,
-    "power": 1.0,
-    "attack": 0.81,
+    "power": 1.66,
+    "attack": 1.069,
     "tierMin": 3,
     "tierMax": 6,
     "waves": 2,
@@ -57800,8 +57800,8 @@
    },
    {
     "level": 60,
-    "power": 0.63,
-    "attack": 0.703,
+    "power": 0.44,
+    "attack": 1.467,
     "tierMin": 4,
     "tierMax": 7,
     "waves": 2,
@@ -57809,8 +57809,8 @@
    },
    {
     "level": 70,
-    "power": 0.46,
-    "attack": 1.024,
+    "power": 0.57,
+    "attack": 1.715,
     "tierMin": 5,
     "tierMax": 7,
     "waves": 3,
@@ -57818,8 +57818,8 @@
    },
    {
     "level": 80,
-    "power": 0.32,
-    "attack": 0.72,
+    "power": 0.43,
+    "attack": 1.467,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
@@ -57827,8 +57827,8 @@
    },
    {
     "level": 90,
-    "power": 0.4,
-    "attack": 0.616,
+    "power": 0.94,
+    "attack": 1.107,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -57837,8 +57837,8 @@
    },
    {
     "level": 100,
-    "power": 0.34,
-    "attack": 0.507,
+    "power": 0.94,
+    "attack": 1.264,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,
