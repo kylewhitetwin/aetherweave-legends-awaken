@@ -97,6 +97,8 @@ namespace Aetherweave
             var head = UI.Node("Title", root);
             head.anchorMin = new Vector2(0, 1); head.anchorMax = new Vector2(1, 1); head.pivot = new Vector2(0.5f, 1);
             head.offsetMin = new Vector2(left, -110); head.offsetMax = new Vector2(-pill - 628f, -10);
+            var plate = UI.Image(head, new Color(0.07f, 0.045f, 0.03f, 0.84f), UI.Pill, "TitlePlate");   // the council table's patterns lie behind it
+            plate.raycastTarget = false; UI.Fill(plate.rectTransform, 6, 0, 6, 0);
             var t = UI.Text(head, city != null ? city.name : "World map", 38, UI.Gold, TextAnchor.LowerCenter, true, FontStyle.Bold);
             t.rectTransform.anchorMin = new Vector2(0, 0.42f); t.rectTransform.anchorMax = Vector2.one; t.rectTransform.offsetMin = t.rectTransform.offsetMax = Vector2.zero;
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 38; t.verticalOverflow = VerticalWrapMode.Truncate; UI.Shadow(t, 2);

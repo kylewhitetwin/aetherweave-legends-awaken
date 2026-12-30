@@ -68,6 +68,7 @@ namespace Aetherweave
         {
             DestroyTiles();
             DestroyCity();
+            FreeTable();
             DestroyTravel();
             foes.Clear(); FreePainting();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light

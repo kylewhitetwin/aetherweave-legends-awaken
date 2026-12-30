@@ -505,12 +505,23 @@ namespace Aetherweave
         // the room: the table, candles and props
         // ---------------------------------------------------------------------
 
-        class Candle { public Transform flame, glow; public Light light; public float seed, baseI; }
+        class Candle { public Transform flame, glow; public Light light; public float seed, baseI; public bool bowl; }
         readonly List<Candle> candles = new List<Candle>();
         Light key;
 
+        void BuildKeyLight(Transform t)
+        {
+            // a dim key light from above the far side: soft shadows under the roll, the props and (later) the token
+            var kg = new GameObject("Key"); kg.transform.SetParent(t, false);
+            key = kg.AddComponent<Light>(); key.type = LightType.Directional;
+            key.color = new Color32(255, 222, 184, 255); key.intensity = 0.95f;
+            kg.transform.rotation = Quaternion.Euler(58f, -28f, 0f);
+            RenderKit.SunShadows(key, quality, Settings.BatterySaver, 0.75f);
+        }
+
         void BuildRoom()
         {
+            if (BuildTable()) return;   // the council table (CampaignMapTable); the old candle-lit one stands in without its files
             var t = world.transform;
             // the table: a broad slab of dark planks with a thick rim
             var planks = Tex("wood_planks");
@@ -524,12 +535,7 @@ namespace Aetherweave
                 var rim = Piece("TableRim", Meshes.Box(r.z, 0.75f, r.w, 2f), rimMat, t);
                 rim.transform.position = new Vector3(r.x, -0.6f, r.y);
             }
-            // a dim key light from above the far side: soft shadows under the roll, the props and (later) the token
-            var kg = new GameObject("Key"); kg.transform.SetParent(t, false);
-            key = kg.AddComponent<Light>(); key.type = LightType.Directional;
-            key.color = new Color32(255, 222, 184, 255); key.intensity = 0.95f;
-            kg.transform.rotation = Quaternion.Euler(58f, -28f, 0f);
-            RenderKit.SunShadows(key, quality, Settings.BatterySaver, 0.75f);
+            BuildKeyLight(t);
 
             // candles at the four corners, beyond the parchment
             var wax = RenderKit.Lit(null, new Color32(236, 222, 196, 255), 0.35f);
@@ -609,7 +615,8 @@ namespace Aetherweave
                 if (c.flame != null)
                 {
                     var to = cam.transform.position - c.flame.position; to.y = 0f;
-                    if (to.sqrMagnitude > 0.001f) c.flame.rotation = Quaternion.LookRotation(-to.normalized);
+                    if (c.bowl) c.flame.rotation = cam.transform.rotation;   // a wide fire, seen well from above
+                    else if (to.sqrMagnitude > 0.001f) c.flame.rotation = Quaternion.LookRotation(-to.normalized);
                     c.flame.localScale = new Vector3(0.9f + n2 * 0.2f, 0.85f + n * 0.35f, 1f);
                 }
                 if (c.glow != null) c.glow.rotation = cam.transform.rotation;
