@@ -52760,7 +52760,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 30,
+     "currency": 40,
      "bg": "festival",
      "intro": "",
      "goal": "element:ember",
@@ -52790,7 +52790,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 30,
+     "currency": 40,
      "bg": "festival",
      "intro": "",
      "goal": "catch:1",
@@ -52821,7 +52821,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 35,
+     "currency": 45,
      "bg": "night",
      "intro": "",
      "goal": "skills:3",
@@ -52852,7 +52852,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 35,
+     "currency": 45,
      "bg": "night",
      "intro": "",
      "goal": "catch:2",
@@ -52893,7 +52893,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 40,
+     "currency": 50,
      "bg": "night",
      "intro": "",
      "goal": "rounds:7",
@@ -52924,7 +52924,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 40,
+     "currency": 50,
      "bg": "night",
      "intro": "",
      "goal": "heroes:4",
@@ -52956,7 +52956,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 45,
+     "currency": 55,
      "bg": "night",
      "intro": "",
      "goal": "catch:3",
@@ -52987,7 +52987,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 45,
+     "currency": 55,
      "bg": "night",
      "intro": "",
      "goal": "without:Healer",
@@ -53028,7 +53028,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 50,
+     "currency": 60,
      "bg": "dawn",
      "intro": "",
      "goal": "elements:3",
@@ -53060,7 +53060,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 50,
+     "currency": 60,
      "bg": "dusk",
      "intro": "",
      "goal": "ults:2",
@@ -53091,7 +53091,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 55,
+     "currency": 65,
      "bg": "steps",
      "intro": "",
      "goal": "health:50",
@@ -53122,7 +53122,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 55,
+     "currency": 65,
      "bg": "steps",
      "intro": "ev_dawn_story3",
      "goal": "hero:tezca",
@@ -53155,7 +53155,7 @@
       }
      ],
      "stamina": 20,
-     "currency": 100,
+     "currency": 90,
      "bg": "night",
      "intro": "",
      "goal": "catch:all",
@@ -53187,7 +53187,7 @@
       }
      ],
      "stamina": 25,
-     "currency": 120,
+     "currency": 115,
      "bg": "sky",
      "intro": "",
      "goal": "without:Tank",
@@ -53219,7 +53219,7 @@
       }
      ],
      "stamina": 30,
-     "currency": 150,
+     "currency": 135,
      "bg": "dawn",
      "intro": "",
      "goal": "rounds:14",
@@ -53434,7 +53434,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 30,
+     "currency": 40,
      "bg": "night",
      "intro": "",
      "goal": "element:solar",
@@ -53464,7 +53464,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 30,
+     "currency": 40,
      "bg": "night",
      "intro": "",
      "goal": "free:1",
@@ -53495,7 +53495,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 35,
+     "currency": 45,
      "bg": "night",
      "intro": "",
      "goal": "rounds:6",
@@ -53525,7 +53525,7 @@
       }
      ],
      "stamina": 10,
-     "currency": 35,
+     "currency": 45,
      "bg": "night",
      "intro": "",
      "goal": "skills:4",
@@ -53566,7 +53566,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 40,
+     "currency": 50,
      "bg": "depths",
      "intro": "",
      "goal": "elements:3",
@@ -53597,7 +53597,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 40,
+     "currency": 50,
      "bg": "depths",
      "intro": "",
      "goal": "free:2",
@@ -53628,7 +53628,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 45,
+     "currency": 55,
      "bg": "depths",
      "intro": "",
      "goal": "without:DPS",
@@ -53660,7 +53660,7 @@
       }
      ],
      "stamina": 12,
-     "currency": 45,
+     "currency": 55,
      "bg": "void",
      "intro": "",
      "goal": "free:3",
@@ -53701,7 +53701,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 50,
+     "currency": 60,
      "bg": "void",
      "intro": "",
      "goal": "heroes:4",
@@ -53732,7 +53732,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 50,
+     "currency": 60,
      "bg": "void",
      "intro": "",
      "goal": "ults:2",
@@ -53764,7 +53764,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 55,
+     "currency": 65,
      "bg": "void",
      "intro": "",
      "goal": "health:50",
@@ -53796,7 +53796,7 @@
       }
      ],
      "stamina": 15,
-     "currency": 55,
+     "currency": 65,
      "bg": "void",
      "intro": "ev_weigh_5",
      "goal": "hero:kesh",
@@ -53830,7 +53830,7 @@
       }
      ],
      "stamina": 20,
-     "currency": 100,
+     "currency": 90,
      "bg": "depths",
      "intro": "",
      "goal": "rounds:14",
@@ -53862,7 +53862,7 @@
       }
      ],
      "stamina": 25,
-     "currency": 120,
+     "currency": 115,
      "bg": "depths",
      "intro": "",
      "goal": "without:Healer",
@@ -53895,7 +53895,7 @@
       }
      ],
      "stamina": 30,
-     "currency": 150,
+     "currency": 135,
      "bg": "void",
      "intro": "",
      "goal": "hero:kemmet",
