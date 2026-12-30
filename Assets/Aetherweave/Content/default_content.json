@@ -17662,7 +17662,7 @@
     {
      "kind": "Say",
      "speaker": "tavi",
-     "text": "The Starlit Ascent! Each floor's harder than the last, and every fifth floor pays well. I'm racing you. Find it under Events.",
+     "text": "The Starlit Ascent! Each floor's harder than the last, and every fifth floor pays well. I'm racing you. Find it under Towers.",
      "choices": []
     }
    ]
@@ -17737,7 +17737,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "The Serpent Roots are under Events. Go as far as you dare.",
+     "text": "The Serpent Roots are under Towers. Go as far as you dare.",
      "choices": []
     }
    ]

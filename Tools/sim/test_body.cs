@@ -194,7 +194,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && Unlocks.Has(Feature.Login),"a save that had opened summoning at 1-2 keeps it");
   Game.Save.keptUnlocks.Clear(); Game.Save.unlockSeen.Clear(); Game.Save.cleared.Add("1-3");
   Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-3 opens Summon, Build Team and the beginner banner");
-  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Farm,null)==Feature.Farm && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
   foreach(var sid in new[]{"1-5","1-7"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
   { bool f3=Unlocks.Has(Feature.Farm); Game.Save.cleared.Add("1-4"); Game.Save.cleared.Add("1-5"); bool f5=Unlocks.Has(Feature.Farm), a5=Unlocks.Has(Feature.Ascend); Game.Save.unlockSeen.Add("Ascend"); After.Invoke(null,null); bool kept=Unlocks.Has(Feature.Ascend); Game.Save.keptUnlocks.Remove("Ascend"); Game.Save.cleared.Add("1-7"); bool a7=Unlocks.Has(Feature.Ascend);
     Check(!f3&&f5&&!a5&&kept&&a7,"the farm opens at 1-5 and Ascension at 1-7; a save that had already met Ascension keeps it");
@@ -1760,10 +1760,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(meet==0&&worst<1f&&small>=520f,"Hearth: "+trios+" trios stand clear of each other, the smallest at "+small.ToString("0")+(meet>0?"; "+meet+" meet, by up to "+worst.ToString("0"):""));
 }
 { // the side menu (27 Dec: the only menu): every tile a thumb's size, and all of them on a 1080 screen
-  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+GameRoot.GearH+(GameRoot.Tiles+2)*GameRoot.TileGap;
-  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.GearH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" and the gear take "+tall+" of 1080");
+  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+(GameRoot.Tiles+1)*GameRoot.TileGap;
+  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" take "+tall+" of 1080");
   // Home's right column (Kyle, 28 Dec): every button a thumb tall, clear of the currencies, and the hanging banners above the bottom edge
-  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.EventH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&GameRoot.GearH>=HomeScreen.MinTap&&HomeScreen.PlayTop-HomeScreen.SunSize*0.5f>=88f&&HomeScreen.SunSize+20f>=HomeScreen.MinTap&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
+  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.EventH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&HomeScreen.PlayTop-HomeScreen.SunSize*0.5f>=88f&&HomeScreen.SunSize+20f>=HomeScreen.MinTap&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
   // the events box goes round either way, and the column rolls up past the events, then the story, never backwards
   bool round=EventReel.Wrap(-1,3)==2&&EventReel.Wrap(3,3)==0&&Mathf.Abs(EventReel.Offset(0,2.9f,3)-0.1f)<0.001f&&Mathf.Abs(EventReel.Offset(2,0.1f,3)+1.1f)<0.001f&&Mathf.Abs(EventReel.Offset(1,-0.2f,2)+0.8f)<0.001f&&EventReel.Offset(0,5f,1)==0f;
   bool down=true; foreach(var ft in new[]{692f,480f}){ float was=9999f; for(float at=0f;at<=0.9f;at+=0.01f){ float hh=ColumnRoll.Height(at,ft,480f); if(hh>was+0.001f) down=false; was=hh; } if(Mathf.Abs(was-34f)>0.01f) down=false; }

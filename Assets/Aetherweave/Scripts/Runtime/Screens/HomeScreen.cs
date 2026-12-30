@@ -282,7 +282,7 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(960, PlateH));   // with the suns it ends just short of the cards
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(784, PlateH));   // with the suns it ends just short of the cards
             UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
             UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
@@ -308,9 +308,11 @@ namespace Aetherweave
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 30);
             UI.Size(st, 222, MinTap);
             SkinPlateButton(st);
-            var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 30);
-            UI.Size(ch, 176, MinTap);
-            SkinPlateButton(ch);
+            // Kyle, 29 Dec: no Change button; a tap on his name (or his hearts) opens the list of heroes who can stand here
+            var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
+            pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Fill(pick.rectTransform, 0, 0, 222 + 30, 0);   // all of the bar but Stories
+            UI.Click(pick, PickCompanion);
             // sun medallions capping both ends of the nameplate
             foreach (var side in new[] { 0f, 1f })
             {
@@ -508,7 +510,7 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
-        /// <summary>The home menu as short red banners hanging in a row from the card above (Codex, Mail, Events, Farm), one
+        /// <summary>The home menu as short red banners hanging in a row from the card above (Mail, Towers, Codex), one
         /// charm each, rolled up and down together by the sun on the card's edge. waiting: one of them has something new.</summary>
         CardBanners CardMenu(RectTransform card, out bool waiting)
         {
@@ -517,6 +519,21 @@ namespace Aetherweave
             host.anchoredPosition = new Vector2(0, 2); host.sizeDelta = new Vector2(card.sizeDelta.x, 10);
             var items = new List<RectTransform>();
 
+            // Kyle, 29 Dec: Mail first, beside Mapach when he brings a letter; the towers in place of Events (the card above lists
+            // those); the Codex, opened every day, at the thumb's corner. The farm is on the side menu, Settings behind the portrait
+            var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
+            if (MailSys.Waiting > 0) Relic.GemDot(mail.transform, HomeDot);
+            items.Add(mail.GetComponent<RectTransform>());
+
+            bool descent = Unlocks.Has(Feature.Depths) && DungeonSys.CanStart;   // today's run in the Serpent Roots is waiting
+            if (Unlocks.Has(Feature.Towers))
+            {
+                var tw = RoundIcon(host, "towers", "Towers", EventsScreen.OpenTowers, Resources.Load<Sprite>("Rail/icon_towers"));
+                if (descent) Relic.GemDot(tw.transform, HomeDot);
+                items.Add(tw.GetComponent<RectTransform>());
+            }
+            else descent = false;
+
             var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");   // a drawn book, until Muse paints one
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");
@@ -524,18 +541,7 @@ namespace Aetherweave
             if (CodexUI.AnyDot) Relic.GemDot(cx.transform, HomeDot);
             items.Add(cx.GetComponent<RectTransform>());
 
-            var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
-            if (MailSys.Waiting > 0) Relic.GemDot(mail.transform, HomeDot);
-            items.Add(mail.GetComponent<RectTransform>());
-
-            var ev = RoundIcon(host, "nav_events", "Events", () => GameRoot.I.Navigate(ScreenId.Events));
-            Unlocks.Badge(ev, Feature.Events, 30);
-            items.Add(ev.GetComponent<RectTransform>());
-
-            var farm = FarmIcon(host);
-            if (farm != null) items.Add(farm.GetComponent<RectTransform>());
-
-            waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || (farm != null && Farm.ReadyCount() > 0);
+            waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || descent;
             var knob = UI.Button(host, null, null, BtnStyle.Dark);
             var dot = Relic.GemDot(knob.transform, HomeDot);
             var bn = host.gameObject.AddComponent<CardBanners>();
@@ -1211,7 +1217,7 @@ namespace Aetherweave
             float cardW = host.sizeDelta.x;
             int n = Mathf.Max(1, items.Count);
             float pitch = (cardW - 40f) / n;
-            w = Mathf.Min(phone ? 140f : 120f, pitch - 8f);
+            w = Mathf.Min(phone ? 170f : 140f, pitch - 8f);
             float charm = Mathf.Min(phone ? 104f : 74f, w - 34f), labelH = phone ? 38f : 22f, topPad = phone ? 18f : 14f;
             fullH = topPad + charm + labelH + 10f;
             var tasArt = Art("banner_tassels");

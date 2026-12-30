@@ -26,7 +26,7 @@ namespace Aetherweave
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
-                var b = UI.Button(tabsCol, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                var b = UI.Button(tabsCol, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); if (k == 3) GameRoot.I.ShowSettings(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);   // Settings opens its window at once (Kyle, 29 Dec: it left the side menu)
                 UI.Size(b, -1, 100);
             }
             var area = UI.Node("Content", root);

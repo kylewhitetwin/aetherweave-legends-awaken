@@ -52,7 +52,7 @@ namespace Aetherweave
         Text gemsText, goldText;
         RectTransform testBadge;   // TEST MODE (remove before release)
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
-        Image heroesDot, interactDot, avatar;   // Daily Missions' red dot is on the home screen's Missions button
+        Image heroesDot, farmDot, avatar;   // Daily Missions' red dot is on the home screen's Missions button
         Text staminaText, playerText;
         float staminaTick;
 
@@ -360,7 +360,6 @@ namespace Aetherweave
                     while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
                     shared = Mathf.Min(shared, bt.fontSize);
                 }
-            if (gearText != null) { gearText.fontSize = shared; while (gearText.fontSize > 12 && gearText.preferredWidth > w + 14f) gearText.fontSize--; }
             navFitted = navButtons.Count > 0;
         }
 
@@ -392,6 +391,7 @@ namespace Aetherweave
             if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
             if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Events);
             if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
+            if (navButtons.TryGetValue(ScreenId.Farm, out nb)) Unlocks.Badge(nb, Feature.Farm);
             if (navButtons.TryGetValue(ScreenId.Armory, out nb)) Unlocks.Badge(nb, Feature.Weapons);
             var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)
@@ -408,7 +408,7 @@ namespace Aetherweave
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
-            if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
+            if (farmDot != null) farmDot.gameObject.SetActive(Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0);
         }
 
         // ---------- navigation ----------
@@ -734,7 +734,7 @@ namespace Aetherweave
 
         public void ShowSoundSettings() { ShowSettings(); }
 
-        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear at the foot of the side menu.</summary>
+        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the account page (tap the portrait), on its Settings tab.</summary>
         public void ShowSettings()
         {
             var a = AudioManager.I;

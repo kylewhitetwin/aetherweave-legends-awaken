@@ -6,7 +6,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// Mapach brings the mail (Kyle, 29 Dec): when an unread letter waits, he runs in along the foot of the Home screen with the
-    /// bundle on his back and stops beside the Codex and Mail banners, hopping now and then with a letter held up. A tap on him
+    /// bundle on his back and stops beside the Mail banner, hopping now and then with a letter held up. A tap on him
     /// opens the mail. He runs once for each new letter; until it is read he stands there whenever you are Home.
     /// </summary>
     public class MailRunner : MonoBehaviour
