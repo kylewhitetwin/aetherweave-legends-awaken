@@ -103,6 +103,16 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var solo=new SaveData(); var one=new List<CharacterData>{extra}; bool alone=Greeter.Draw(solo,one,gr)==extra&&Greeter.Draw(solo,one,gr)==extra;
   Check(once&&row&&next&&rest==7&&!left.Contains(extra.id)&&alone,"daily greeter: a full round before a repeat, never twice running, a new hero next ("+once+row+next+rest+alone+")");
   int homes=0; string miss=""; foreach(var cc in db.characters) if(cc!=null){ if(HearthPlaces.Get(HearthPlaces.HomeOf(cc.id))!=null) homes++; else miss+=cc.id+" "; } Check(miss=="","every hero has a place for his room ("+homes+") "+miss); }
+{ // the capital's map (29 Dec): Tezca keeps to the streets, bridges and causeways between any two missions
+  var sp=new List<KeyValuePair<string,Vector2>>(CampaignMapScreen.CitySpots()); int trips=0; string lost="",through="",close="",wetStone="";
+  foreach(var mA in sp){ if(CampaignMapScreen.CityShut(mA.Value)&&mA.Key!="11-29") foreach(var cn in new[]{-61f,61f}) if(System.Math.Abs(mA.Value.x-cn)<3.2f&&mA.Value.y>-140&&mA.Value.y<148) wetStone+=mA.Key+" ";
+   foreach(var mB in sp){ if(mA.Key==mB.Key) continue; trips++;
+    if(mA.Key.Split('-')[0]==mB.Key.Split('-')[0]&&(mA.Value-mB.Value).magnitude<6.2f) close+=mA.Key+"/"+mB.Key+" ";
+    var wy=CampaignMapScreen.CityRoute(mA.Value,mB.Value); if(wy==null||wy.Count==0){ lost+=mA.Key+">"+mB.Key+" "; continue; }
+    int hit=0; foreach(var lg in wy) for(int pi=1;pi<lg.pts.Count;pi++){ float len=(lg.pts[pi]-lg.pts[pi-1]).magnitude; for(float d=0;d<len;d+=1f){ var q=Vector2.Lerp(lg.pts[pi-1],lg.pts[pi],d/len); if((q-mA.Value).magnitude>16f&&(q-mB.Value).magnitude>16f&&CampaignMapScreen.CityShut(q)) hit++; } }
+    if(hit>1) through+=mA.Key+">"+mB.Key+" "; } }
+  Check(lost==""&&through==""&&wetStone=="","the capital's streets: "+trips+" trips between missions, none through a building, a wall or a canal "+lost+through+wetStone);
+  Check(close=="","the capital's missions: no two of one chapter on top of each other "+close); }
 { // birthday letters (29 Dec): one of each from every hero, on the right day, once a year
   string none="", off=""; string[] mon={"January","February","March","April","May","June","July","August","September","October","November","December"};
   foreach(var cc in db.characters) if(cc!=null&&cc.FormGroup==cc.id&&!cc.unreleased){ var o=BirthdayLetters.Get(cc.id); if(o==null){ none+=cc.id+" "; continue; }

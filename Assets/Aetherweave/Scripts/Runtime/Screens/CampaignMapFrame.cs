@@ -168,7 +168,7 @@ namespace Aetherweave
                 }
                 UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
             }, BtnStyle.Dark, 26);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(170, 100));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), city != null ? new Vector2(-24, 134) : new Vector2(-24, 24), new Vector2(170, city != null ? 64 : 100));
         }
 
         void UnrollAgain()

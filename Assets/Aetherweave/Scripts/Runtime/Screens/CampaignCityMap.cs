@@ -72,9 +72,9 @@ namespace Aetherweave
             { "3-11", new Vector2(-14f, 74f) },      // the envoy named before the council
             { "3-12", new Vector2(138f, 4f) },       // setting out again from the East Gate
             { "4-15", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
-            { "5-1",  new Vector2(-60f, 84f) },      // Elden's desk in the palace archive
+            { "5-1",  new Vector2(-53f, 82f) },      // Elden's desk in the palace archive
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing
-            { "5-11", new Vector2(-64f, 100f) },     // Chapter V's homecoming: the archive, then the council
+            { "5-11", new Vector2(-53f, 98f) },     // Chapter V's homecoming: the archive, then the council
             { "6-1",  new Vector2(-46f, 66f) },      // the council sends the envoy to Chalchapan
             { "7-9", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
             { "7-10", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
@@ -83,20 +83,20 @@ namespace Aetherweave
             { "10-1", new Vector2(-20f, -40f) },     // One Day: the steam bath and the market
             { "10-2", new Vector2(39f, -82f) },      // the great ball court, then Mazātl's garden
             { "10-3", new Vector2(-14f, 66f) },      // Kanek's confession, then the council
-            { "11-1", new Vector2(4f, 64f) }, // home over the south causeway; Huemac forgives Tezca on the palace steps
+            { "11-1", new Vector2(2f, 42f) }, // home over the south causeway; Huemac forgives Tezca on the palace steps
             { "11-2", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour; then Kanek's cell
             { "11-3", new Vector2(172f, 12f) }, // the timber yard on the east shore
             { "11-4", new Vector2(120f, 22f) }, // the eastern wall: Aldent's answer
             { "11-5", new Vector2(30f, 140f) }, // Tochin and Huemac on the north wall
             { "11-6", new Vector2(-20f, 150f) }, // Bartholomew at the last cut of the north causeway
-            { "11-7", new Vector2(60f, 92f) }, // night on the walls
+            { "11-7", new Vector2(52f, 92f) }, // night on the walls
             { "11-8", new Vector2(-150f, -4f) }, // Tezca can't sleep, on the west wall
             { "11-9", new Vector2(-172f, -22f) }, // Vesper among the torches
             { "11-10", new Vector2(-8f, 82f) }, // the split, on the palace stairs
             { "11-11", new Vector2(182f, -80f) }, // war canoes on the lake
             { "11-12", new Vector2(160f, -112f) }, // Aurelian on the shallows
-            { "11-13", new Vector2(30f, -175f) }, // Bram's line on the south causeway
-            { "11-14", new Vector2(42f, -160f) }, // Caelum on the south causeway
+            { "11-13", new Vector2(0f, -178f) }, // Bram's line on the south causeway
+            { "11-14", new Vector2(0f, -161f) }, // Caelum on the south causeway
             { "11-15", new Vector2(26f, 2f) }, // the basin in the great plaza
             { "11-16", new Vector2(-252f, 40f) }, // the aqueduct on the western hill
             { "11-17", new Vector2(-60f, -20f) }, // thirst: the cisterns, the west gate, the temple plaza
@@ -348,10 +348,7 @@ namespace Aetherweave
         // Tezca walking in from the road out, and back out to it
         // =====================================================================
 
-        class CityWalk { public Vector3 from, to; public float t, dur; public bool started; public Action done; }
-        CityWalk cityWalk;
-
-        static float WalkTime(Vector3 a, Vector3 b) { return Mathf.Clamp((b - a).magnitude / 6f, 0.6f, 2.6f); }
+        // (the way there, and the walk itself, are in CampaignCityStreets)
 
         /// <summary>After the board is built: just come in from the world map, he starts on the road out and walks in.</summary>
         void StartCityWalkIn()
@@ -361,7 +358,7 @@ namespace Aetherweave
             var h = HexFor(tokenAt);
             if (h == null) return;
             var from = cityGateAt + Vector3.up * 0.14f;
-            cityWalk = new CityWalk { from = from, to = h.top + Vector3.up * 0.14f, dur = WalkTime(from, h.top), done = () => Landing(h) };
+            cityWalk = WalkTo(from, h.top); cityWalk.to = h;
             token.localPosition = from;
         }
 
@@ -375,16 +372,7 @@ namespace Aetherweave
         void AfterCityBoard(float dt)
         {
             if (cityGateMat != null) RenderKit.Emit(cityGateMat, cityDone ? new Color(0.1f, 0.5f, 0.35f) * (0.6f + 0.6f * Mathf.Sin(Time.unscaledTime * 2.4f)) : Color.black);
-            if (cityWalk == null || !cityWalk.started || token == null) return;
-            var w = cityWalk;
-            w.t += dt / w.dur;
-            float k = Mathf.Clamp01(w.t);
-            float far = (w.to - w.from).magnitude;
-            token.localPosition = Vector3.Lerp(w.from, w.to, Mathf.SmoothStep(0f, 1f, k)) + Vector3.up * Mathf.Abs(Mathf.Sin(k * far * 2.6f)) * 0.06f;
-            var dir = w.to - w.from; dir.y = 0f;
-            if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 10f);
-            FollowToken(dt);
-            if (k >= 1f) { cityWalk = null; if (w.done != null) w.done(); }
+            if (leaveCityNow) { leaveCityNow = false; LeaveCity(true); }
         }
 
         /// <summary>A tap on the road out (its gate or plaque): Tezca walks there and the world map opens.</summary>
@@ -394,8 +382,7 @@ namespace Aetherweave
             if (sp.z <= 0f || (new Vector2(sp.x, sp.y - Screen.height * 0.03f) - screen).magnitude > Screen.height * 0.08f) return false;
             if (token == null || !token.gameObject.activeSelf) { LeaveCity(true); return true; }
             AudioManager.I.Sfx("choice");
-            var from = token.localPosition; var to = cityGateAt + Vector3.up * 0.14f;
-            cityWalk = new CityWalk { from = from, to = to, dur = WalkTime(from, to), started = true, done = () => LeaveCity(true) };
+            cityWalk = WalkTo(token.localPosition, cityGateAt); cityWalk.started = cityWalk.leaves = true;
             return true;
         }
 
@@ -486,13 +473,8 @@ namespace Aetherweave
             // the market: rows of awnings
             var market = CityDistrict("Market", new Vector2(32f, 0f));
             var awn = new[] { red, ochre, teal };
-            for (int r = 0; r < 6; r++)
-                for (int c = 0; c < 3; c++)
-                {
-                    if ((r * 3 + c) % 4 == 1) continue;   // the gaps where the stones stand
-                    float x = 24f + c * 8f, z = -22f + r * 8.5f;
-                    CityBox("Awning", awn[(r + c) % 3], market, x, z, x + 5f, z + 5f, 0.06f, 0.03f);
-                }
+            int aw = 0;
+            foreach (var a in CityAwnings()) CityBox("Awning", awn[aw++ % 3], market, a.xMin, a.yMin, a.xMax, a.yMax, 0.06f, 0.03f);
 
             // houses here and there in each quarter (the rest are drawn on the plan)
             var houses = CityDistrict("Houses", Vector2.zero);
@@ -571,6 +553,9 @@ namespace Aetherweave
                     foreach (var o in CityOpen) if (o.Overlaps(r)) { clear = false; break; }
                     if (clear) foreach (var c in CityCanals) if (Rect.MinMaxRect(c.xMin - 1.5f, c.yMin - 1.5f, c.xMax + 1.5f, c.yMax + 1.5f).Overlaps(r)) { clear = false; break; }
                     if (!clear || rnd.NextDouble() < 0.1) continue;
+                    // a mission's stone stands in a small square, not on a house
+                    foreach (var kv in TonatitlanSpots) if (In(r, kv.Value.x, kv.Value.y)) { clear = false; break; }
+                    if (!clear) continue;
                     cityBlocks.Add(r);
                 }
             return cityBlocks;
@@ -605,6 +590,7 @@ namespace Aetherweave
             if (x >= -216f && x <= -144f && z >= -19.5f && z <= -12.5f) return true;           // the west causeway
             if (x >= 144f && x <= 154f && z >= -13f && z <= -7f) return true;                  // the east causeway
             if (z >= 158f && x >= -3.5f && x <= 3.5f) return true;                            // the north causeway
+            if (z <= -150f && x >= -3.5f && x <= 3.5f) return true;                           // the south causeway
             if (x >= 152f && x <= 198f && z >= -92f && z <= 80f)                              // the chinampas: plots with canals between
             {
                 float fx = (x - 152f) % 23f, fz = (z + 92f) % 14f;
@@ -612,6 +598,9 @@ namespace Aetherweave
             }
             return false;
         }
+
+        /// <summary>Where the west shore runs at z, wavering.</summary>
+        static float CityShore(float z) { return -212f + Mathf.Sin(z * 0.045f) * 4f + (Mathf.PerlinNoise(z * 0.03f, 3.7f) - 0.5f) * 8f; }
 
         static Color32[] PaintCity(CityPlan c, int W, int H)
         {
@@ -623,7 +612,7 @@ namespace Aetherweave
             for (int y = 0; y < H; y++)
             {
                 float z = c.z0 + (y + 0.5f) * mz;
-                float shore = -212f + Mathf.Sin(z * 0.045f) * 4f + (Mathf.PerlinNoise(z * 0.03f, 3.7f) - 0.5f) * 8f;
+                float shore = CityShore(z);
                 int row = y * W;
                 for (int x = 0; x < W; x++) land[row + x] = CityGround(c.x0 + (x + 0.5f) * mx, z, shore) ? (byte)1 : (byte)0;
             }
@@ -703,9 +692,21 @@ namespace Aetherweave
             P.Fill(140f, -13f, 154f, -7f, road, 1f); P.Line(140f, -13f, 154f, -13f, lineM, ink, 0.8f); P.Line(140f, -7f, 154f, -7f, lineM, ink, 0.8f);
             P.Fill(-3.5f, 154f, 3.5f, c.z1, road, 1f); P.Line(-3.5f, 154f, -3.5f, c.z1, lineM, ink, 0.8f); P.Line(3.5f, 154f, 3.5f, c.z1, lineM, ink, 0.8f);
 
+            P.Fill(-3.5f, c.z0, 3.5f, CWallS, road, 1f); P.Line(-3.5f, c.z0, -3.5f, CWallS, lineM, ink, 0.8f); P.Line(3.5f, c.z0, 3.5f, CWallS, lineM, ink, 0.8f);
+
             // inside the walls: lighter ground, the canals, the house blocks
             P.Fill(-CWallX, CWallS, CWallX, CWallN, new Color32(236, 222, 188, 255), 0.55f);
             foreach (var cn in CityCanals) { P.Fill(cn.xMin, cn.yMin, cn.xMax, cn.yMax, water, 1f); P.Stroke(cn.xMin, cn.yMin, cn.xMax, cn.yMax, lineM, ink, 0.7f); }
+            foreach (var br in CityBridges)
+            {
+                // a plank bridge, its boards across the way it runs
+                bool ew = br.xMax - br.xMin > 9.9f && br.yMax - br.yMin < 9.9f;
+                P.Fill(br.xMin, br.yMin, br.xMax, br.yMax, new Color32(196, 160, 110, 255), 1f);
+                if (ew) for (float x = br.xMin + 1.4f; x < br.xMax; x += 1.4f) P.Line(x, br.yMin, x, br.yMax, lineM * 0.6f, ink, 0.35f);
+                else for (float z = br.yMin + 1.4f; z < br.yMax; z += 1.4f) P.Line(br.xMin, z, br.xMax, z, lineM * 0.6f, ink, 0.35f);
+                if (ew) { P.Line(br.xMin, br.yMin, br.xMax, br.yMin, lineM, ink, 0.85f); P.Line(br.xMin, br.yMax, br.xMax, br.yMax, lineM, ink, 0.85f); }
+                else { P.Line(br.xMin, br.yMin, br.xMin, br.yMax, lineM, ink, 0.85f); P.Line(br.xMax, br.yMin, br.xMax, br.yMax, lineM, ink, 0.85f); }
+            }
             var brnd = new System.Random(5);
             foreach (var b in CityBlocks())
             {
