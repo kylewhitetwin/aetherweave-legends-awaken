@@ -54,7 +54,7 @@ namespace Aetherweave
             var sig = Game.DB.Signature(c);
             if (sig != null && sig.CanEquip(c))
             {
-                e.stats.atk += sig.Atk(0);
+                e.stats = sig.Arm(e.stats, 0);
                 foreach (var m in sig.mods) e.mods.Add(m, sig.Scale(0));
                 StageRules.Fold(e);
             }

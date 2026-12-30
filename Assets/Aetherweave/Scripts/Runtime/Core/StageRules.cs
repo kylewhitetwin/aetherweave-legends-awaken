@@ -77,7 +77,7 @@ namespace Aetherweave
                 foreach (var w in Game.DB.weapons)
                 {
                     if (w == null || w.signatureOwner != null || w.rarity != 4 || !w.CanEquip(c)) continue;
-                    e.stats.atk += w.Atk(p.weaponAsc);
+                    e.stats = w.Arm(e.stats, p.weaponAsc);
                     foreach (var m in w.mods) e.mods.Add(m, w.Scale(p.weaponAsc));
                     break;
                 }

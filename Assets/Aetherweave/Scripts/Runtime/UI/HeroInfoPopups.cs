@@ -254,7 +254,7 @@ namespace Aetherweave
         {
             if (d == null) return;
             var lines = new List<string>();
-            lines.Add("<b>ATK +" + d.Atk(asc) + "</b>  <size=20>added to the wielder's attack</size>");
+            lines.Add("<b>" + d.BoostText(asc) + "</b>  <size=20>of the wielder's own</size>");
             foreach (var m in d.mods) lines.Add("<b>" + ModInfo.Text(m.kind, m.value * d.Scale(asc)) + "</b>  <size=20>" + ModMeaning(m.kind) + "</size>");
             Show(d.displayName, UI.RarityColor(d.rarity), d.rarity + "-star weapon · +" + asc, string.Join("\n", lines.ToArray()),
                  (d.IsSignature ? "A signature weapon: only its own hero can wield it." : d.WielderText + ".") + " Forging raises every number.", 40 + 44 * lines.Count);

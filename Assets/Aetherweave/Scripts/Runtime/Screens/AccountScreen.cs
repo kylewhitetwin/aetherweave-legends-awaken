@@ -607,7 +607,7 @@ namespace Aetherweave
                 OneLine(nm, 18, L, 26, R, 38);
                 var st = UI.Stars(row.transform, d.rarity, 24);
                 UI.Place((RectTransform)st.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(L, -68), new Vector2(d.rarity * 25f, 26));
-                OneLine(UI.Text(row.transform, "ATK +" + d.Atk(w.asc), 27, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold), 18, L, 98, R, 34);
+                OneLine(UI.Text(row.transform, d.BoostText(w.asc), 27, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold), 18, L, 98, R, 34);
                 var parts = new List<string>();
                 foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(w.asc)));
                 OneLine(UI.Text(row.transform, string.Join("  ·  ", parts.ToArray()), 24, UI.Ink, TextAnchor.MiddleLeft), 15, L, 134, R, 36);

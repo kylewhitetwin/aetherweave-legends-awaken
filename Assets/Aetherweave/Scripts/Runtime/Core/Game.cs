@@ -609,7 +609,7 @@ namespace Aetherweave
             if (o == null) return s;
             var w = Weapons.Item(o.weapon);
             var wd = Weapons.Data(w);
-            if (wd != null && wd.CanEquip(c)) s.atk += wd.Atk(w.asc);
+            if (wd != null && wd.CanEquip(c)) s = wd.Arm(s, w.asc);
             var m = Mods(id);
             s.hp = Mathf.RoundToInt(s.hp * (1f + m.hpPct));
             s.atk = Mathf.RoundToInt(s.atk * (1f + m.atkPct));

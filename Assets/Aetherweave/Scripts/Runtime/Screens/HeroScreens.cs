@@ -1838,7 +1838,7 @@ namespace Aetherweave
             var parts = new List<string>();
             foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(asc)));
             return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (!wielderTag ? "" : d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : " <size=18><color=#9fd8ff>" + d.WielderText + "</color></size>") +
-                "\n<size=20><color=#e3b341>ATK +" + d.Atk(asc) + "</color>  " + string.Join(" · ", parts.ToArray()) + "</size>";
+                "\n<size=20><color=#e3b341>" + d.BoostText(asc) + "</color>  " + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 
         public static string RelicLine(RelicItem r)

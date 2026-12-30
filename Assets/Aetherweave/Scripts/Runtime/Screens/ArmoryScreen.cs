@@ -143,6 +143,8 @@ namespace Aetherweave
             UI.Click(row, () => { selectedId = wid; Rebuild(); });
         }
 
+        static string Boosted(WeaponData d, int asc) { return Mathf.RoundToInt(d.Boost(asc) * 100f) + "%"; }
+
         static string Number(ModKind k, float v)
         {
             return ModInfo.Flat(k) ? Mathf.RoundToInt(v).ToString() : (v * 100f).ToString(v * 100f < 10f ? "0.#" : "0") + "%";
@@ -247,7 +249,7 @@ namespace Aetherweave
             // the stats, one per box
             float pitch = Mathf.Min(76f, 232f / (1 + d.mods.Count)), sy = 134f;
             int a0 = Mathf.Max(0, best.asc - 1), a1 = best.asc, a2 = best.asc + 1;
-            StatBox(panel.transform, sy, pitch - 8f, "ATK", d.Atk(a0).ToString(), d.Atk(a1).ToString(), maxed ? null : d.Atk(a2).ToString(), fresh && d.Atk(a0) != d.Atk(a1));
+            StatBox(panel.transform, sy, pitch - 8f, "ATK & HP", Boosted(d, a0), Boosted(d, a1), maxed ? null : Boosted(d, a2), fresh && Boosted(d, a0) != Boosted(d, a1));
             foreach (var m in d.mods)
             {
                 sy += pitch;
@@ -383,7 +385,7 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "How the Armory works");
-            GameRoot.ModalText(m, "<b>Forge</b>: put a duplicate copy into a weapon for +1, up to +" + WeaponData.MaxAscension + ". Each + makes its stats " + Mathf.RoundToInt(WeaponData.AscStep * 100) + "% stronger.\n\n" +
+            GameRoot.ModalText(m, "<b>Forge</b>: put a duplicate copy into a weapon for +1, up to +" + WeaponData.MaxAscension + ". Each + gives more ATK and HP, and makes its other effects " + Mathf.RoundToInt(WeaponData.AscStep * 100) + "% stronger.\n\n" +
                 "<b>Temper</b>: a Temper Stone of the weapon's rarity stands in for a copy.\n\n" +
                 "<b>Meld</b>: melt a spare copy into Forge Embers. Spend embers in the Armory shop on Temper Stones and Fang Crystals. Equipped weapons are never melded.\n\n" +
                 "<b>Relics</b>: upgrade them to +" + Relics.MaxLevel + " with Forge Embers, reroll a side effect, or salvage spares. New ones come from the Depths, one a day.", 23, UI.Ink);

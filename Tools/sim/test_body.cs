@@ -46,10 +46,13 @@ Check(cfg.AscensionSpeed(5,5,20)==10 && cfg.AscensionSpeed(3,5,6)==10 && cfg.Asc
 var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); Ascension.AddTotems("kael",-99999); S.totem4=10000; S.totem5=0; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").stars==5 && Game.Owned("kael").awakening==0 && !Ascension.Rainbow(kk),"4-star at +10 becomes a 5-star at +0");
 int after=Game.Stats("tezca").atk; Check(after>before && after<before*1.55f,"ascension raises stats by about half ("+before+" -> "+after+")");
 Check(Ascension.StarColor(5,1,0)!=Ascension.StarColor(5,1,1) && Ascension.StarColor(5,0,0)==UI.Gold,"stars change colour one at a time");
+{ // weapons raise ATK and HP by a share (Kyle, 30 Dec): 20 to 80%, 14 to 56%, and a 3-star signature keeps up with a 4-star weapon
+  string offW=""; foreach(var w in WP.Values){ float lo=w.Boost(0), hi=w.Boost(10); bool sig3=w.rarity==3&&w.signatureOwner!=null; float want=w.rarity==5?0.20f:w.rarity==4||sig3?0.14f:0.093f; if(lo<want-0.001f||lo>want+0.025f||Math.Abs(hi-lo*4f)>0.001f) offW+=" "+w.id+":"+lo; } Check(offW=="","every weapon gives the bonus of its kind, four times over at +10"+offW);
+  var wp0=Game.BaseStats(CH["vesper"],cfg,60,0,0); var wp1=SIG["vesper"].Arm(Game.BaseStats(CH["vesper"],cfg,60,0,0),10); Check(wp1.atk>=wp0.atk*1.79f&&wp1.hp>=wp0.hp*1.79f&&wp1.def==wp0.def&&wp1.spd==wp0.spd,"a +10 signature: ATK "+wp0.atk+" -> "+wp1.atk+", HP "+wp0.hp+" -> "+wp1.hp+", DEF and SPD unchanged"); }
 // weapon gacha
 S.fangCrystals=400; int wgap=0,wmax=0,w5=0;
 for(int i=0;i<40;i++){ var res=Weapons.Pull(10); foreach(var r in res){ wgap++; if(r.weapon.rarity==5){w5++; wmax=Math.Max(wmax,wgap); wgap=0;} } }
-Check(wmax<=40,"weapon 5-star within 40 (longest "+wmax+", "+w5+" in 400)");
+Check(wmax<=60,"weapon 5-star within 60 (longest "+wmax+", "+w5+" in 400)");
 Check(S.fangCrystals==0 && S.forgeRebate==400,"Fang Crystals spent and forge rebate counted");
 int tk=S.tickets; Check(Weapons.RedeemRebate() && S.tickets==tk+1,"forge rebate redeems a Summon Ticket");
 WeaponItem sig=null; foreach(var w in S.weapons) if(w.id=="sig_tezca") sig=w;
@@ -1471,7 +1474,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     // worked out here the way the scorecard builds its heroes (score_body.cs, Make)
     var c=CH[id]; var w=PATH[ch-1]; int L=33; int left,tier; BattleConfig.ClimbTo(c.rarity,Mathf.RoundToInt(20*w[0]),out tier,out left);
     var b0=Game.BaseStats(c,cfg,L,left,5,tier); WeaponData gw=null; foreach(var g in WP.Values) if(g.signatureOwner==null&&g.rarity==4&&g.CanEquip(c)){ gw=g; break; } var t0=new ModTotals(); foreach(var m in gw.mods) t0.Add(m,gw.Scale((int)w[2]));
-    float rk=w[3]>=4?1.5f:1f; float atk=(b0.atk+gw.Atk((int)w[2]))*(1+t0.atkPct+0.08f*rk), hp=b0.hp*(1+t0.hpPct+0.05f*rk);
+    float rk=w[3]>=4?1.5f:1f; float bo=1+gw.Boost((int)w[2]); float atk=b0.atk*bo*(1+t0.atkPct+0.08f*rk), hp=b0.hp*bo*(1+t0.hpPct+0.05f*rk);
     var e=StageRules.LoanEntry(c,new StageData{chapter=ch-1,level=32},L);
     if(Math.Abs(e.stats.atk-atk)>1f||Math.Abs(e.stats.hp-hp)>1f||e.stats.def!=Mathf.RoundToInt(b0.def*(1+t0.defPct))||e.stats.spd!=b0.spd+Mathf.RoundToInt(t0.spd)||e.atkLv!=(int)w[4]||e.ultLv!=(int)w[4]||e.milestones!=Ascension.Milestones(c.rarity,tier,left)||Math.Abs(e.mods.critRate-t0.critRate-(w[3]>=4?0.06f:0f))>1e-4f) badB+=" "+ch+":"+id; }
   Check(badB=="","loans 3: a loan has the everyday build of Chapters 4, 6, 10 and 11"+badB);
@@ -1544,7 +1547,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 
   // 9. what stays as it was
   Fresh(12,f5); var bn=new BannerData{id="lt",featured5=CH["ari"]}; var g9=Trials.Entries(bn).Find(e=>e.character.id=="ari"); var sg=SIG["ari"]; var b9=Game.BaseStats(CH["ari"],cfg,30,0,0); var m9=new ModTotals(); foreach(var m in sg.mods) m9.Add(m,sg.Scale(0));
-  Check(g9.stats.atk==Mathf.RoundToInt((b9.atk+sg.Atk(0))*(1+m9.atkPct))&&g9.stats.hp==Mathf.RoundToInt(b9.hp*(1+m9.hpPct))&&g9.stats.def==Mathf.RoundToInt(b9.def*(1+m9.defPct))&&g9.stats.spd==b9.spd+Mathf.RoundToInt(m9.spd)&&g9.atkLv==3&&g9.skillLv==3&&g9.ultLv==3&&g9.milestones==0,"loans 9: a banner trial's guest is built as before");
+  Check(g9.stats.atk==Mathf.RoundToInt(Mathf.RoundToInt(b9.atk*1.2f)*(1+m9.atkPct))&&g9.stats.hp==Mathf.RoundToInt(Mathf.RoundToInt(b9.hp*1.2f)*(1+m9.hpPct))&&g9.stats.def==Mathf.RoundToInt(b9.def*(1+m9.defPct))&&g9.stats.spd==b9.spd+Mathf.RoundToInt(m9.spd)&&g9.atkLv==3&&g9.skillLv==3&&g9.ultLv==3&&g9.milestones==0,"loans 9: a banner trial's guest is built as before");
   Fresh(4,new[]{"tezca_prince","pip","rowan"}); fl=Game.StageEntries(s11); Check(fl.Count==5&&fl.Find(e=>e.character.id=="bram").stats.hp==Game.BaseStats(CH["bram"],cfg,4,0,0).hp&&fl.Find(e=>e.character.id=="bram").level==4,"loans 9: 1-1 still fights with its two guests");
   StageRules.Focus(null); db.stages.Clear(); db.stages.AddRange(oldStages); Use(save0); }
 { // the festival's enemies and goals (27 Dec)

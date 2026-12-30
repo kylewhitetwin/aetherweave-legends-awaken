@@ -30,12 +30,12 @@ CFG = dict(
     weeklyGems=[50, 100, 150, 100, 100], weeklyTicketAt=4,     # Weekly Quests chests at 20/40/60/80/100 points
     trainCostPerLevel=250, maxLevel=40,
     # hero banners
-    costPerPull=100, baseRate5=0.10, softPityStart=20, softPityStep=0.06, hardPity=30,
+    costPerPull=100, baseRate5=0.05, softPityStart=40, softPityStep=0.06, hardPity=50,
     rate4=0.13, pity4=10, featured5Chance=0.5, std5=7, n4=14, n3=16,
     weaponsInHeroBanners=1, weaponShare4=1 / 3, weaponShare3=1 / 3,
     rebate3=1, rebate4=5, rebate5=15, moonglintsPerTicket=60,
     # the Fangforge
-    weaponRate5=0.08, weaponRate4=0.25, weaponSoftStart=30, weaponSoftStep=0.08, weaponHard=40, weaponPity4=8,
+    weaponRate5=0.04, weaponRate4=0.25, weaponSoftStart=50, weaponSoftStep=0.08, weaponHard=60, weaponPity4=8,
     forgeRebatePerTicket=10, w5pool=10, w4pool=12, w3pool=12, weaponMax=10,
     dupTotems=10,
 )

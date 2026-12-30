@@ -10,7 +10,7 @@ Func<CharacterData,int,float,int,int,int,int,HeroEntry> Make=(c,L,climb,wm,wa,rr
   int left,tier; BattleConfig.ClimbTo(c.rarity,Mathf.RoundToInt(BattleConfig.ClimbRanks*Mathf.Clamp01(climb)),out tier,out left);
   var s=Game.BaseStats(c,cfg,L,left,5,tier); var t=new ModTotals();
   WeaponData w=wm==1&&SIG.ContainsKey(c.id)?SIG[c.id]:null; if(w==null&&wm>0) foreach(var gw in WP.Values) if(gw.signatureOwner==null&&gw.rarity==4&&gw.CanEquip(c)){ w=gw; break; }
-  if(w!=null){ s.atk+=w.Atk(wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }
+  if(w!=null){ s=w.Arm(s,wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }
   if(rr>0){ float k=rr==5?2.1f:rr==4?1.5f:1f; t.Add(new StatMod(ModKind.ATKPct,0.05f*k*1.6f)); t.Add(new StatMod(ModKind.HPPct,0.05f*k)); if(rr>=4) t.Add(new StatMod(ModKind.CritRate,0.04f*k)); if(rr>=5) t.Add(new StatMod(ModKind.DEFPct,0.06f*k)); }
   s.hp=Mathf.RoundToInt(s.hp*(1+t.hpPct)); s.atk=Mathf.RoundToInt(s.atk*(1+t.atkPct)); s.def=Mathf.RoundToInt(s.def*(1+t.defPct)); s.spd+=Mathf.RoundToInt(t.spd);
   return new HeroEntry{character=c,stats=s,mods=t,atkLv=mv,skillLv=mv,ultLv=mv,milestones=Ascension.Milestones(c.rarity,tier,left)};

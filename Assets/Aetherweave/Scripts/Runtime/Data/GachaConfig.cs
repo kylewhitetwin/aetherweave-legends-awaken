@@ -11,12 +11,12 @@ namespace Aetherweave
         public int costPerPull = 100;
         public int multiPullCount = 10;
         [Header("5-star")]
-        [Range(0, 1)] public float baseRate5 = 0.10f;
+        [Range(0, 1)] public float baseRate5 = 0.05f;
         [Tooltip("Pull number after which the 5-star rate starts rising.")]
-        public int softPityStart = 20;
+        public int softPityStart = 40;
         [Range(0, 1)] public float softPityStep = 0.06f;
         [Tooltip("A 5-star is guaranteed on this pull.")]
-        public int hardPity = 30;
+        public int hardPity = 50;
         [Header("4-star")]
         [Range(0, 1)] public float rate4 = 0.13f;
         [Tooltip("A 4-star or better is guaranteed every this many pulls.")]
@@ -173,11 +173,11 @@ namespace Aetherweave
         public Sprite weaponBannerArt;
         [Tooltip("Fang Crystals per weapon summon.")]
         public int weaponCost = 1;
-        [Range(0, 1)] public float weaponRate5 = 0.08f;
+        [Range(0, 1)] public float weaponRate5 = 0.04f;
         [Range(0, 1)] public float weaponRate4 = 0.25f;
-        public int weaponSoftPityStart = 30;
+        public int weaponSoftPityStart = 50;
         [Range(0, 1)] public float weaponSoftPityStep = 0.08f;
-        public int weaponHardPity = 40;
+        public int weaponHardPity = 60;
         public int weaponPity4 = 8;
         [Range(0, 1)] public float weaponFeatured5Chance = 0.75f;
         public WeaponData weaponFeatured5;
