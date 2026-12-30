@@ -246,9 +246,9 @@ namespace Aetherweave
                 if (wide) UI.Place(fr.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(p, p));
                 else UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(p, p));
                 var pb = Widgets.PortraitBox(fr.transform, e.portrait, e.tint);
-                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                Widgets.CarvedFrame(fr, pb, e.isBoss ? 5 : 3);
                 var ei = UI.ElementIcon(fr.transform, e.element, wide ? 40 : 32);
-                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), wide ? new Vector2(40, 40) : new Vector2(32, 32));
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), wide ? new Vector2(40, 40) : new Vector2(32, 32));
                 var weak = new List<string>();
                 foreach (Element a in System.Enum.GetValues(typeof(Element))) if (ElementInfo.Beats(a, e.element)) weak.Add(ElementInfo.Name(a));
                 string name = (e.isBoss ? "<color=#ff8a7a>Boss</color>  " : "") + "<b>" + e.displayName + "</b>";
@@ -270,7 +270,7 @@ namespace Aetherweave
                 var c = who[i];
                 var fr = UI.Image(join.transform, UI.RarityColor(c.rarity), UI.White, "Face");
                 UI.Place(fr.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, 0), new Vector2(112, 136));
-                UI.Fill(Widgets.PortraitBox(fr.transform, c.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                Widgets.CarvedFrame(fr, Widgets.PortraitBox(fr.transform, c.portrait, Color.white), c.rarity);
                 HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(c));
                 x += 122f;
             }

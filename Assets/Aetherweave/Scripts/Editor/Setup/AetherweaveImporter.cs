@@ -267,7 +267,7 @@ namespace Aetherweave.EditorTools
             ti.isReadable = false;
             ti.textureCompression = TextureImporterCompression.Compressed;
             if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
-            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) || path.StartsWith(ReactionRoot) || path.StartsWith(PrivateReactionRoot) ? 1024 : path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || (path.StartsWith(SideRoot) || path.StartsWith(PrivateSideRoot)) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
+            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) || path.StartsWith(ReactionRoot) || path.StartsWith(PrivateReactionRoot) ? 1024 : path.StartsWith(FarmRoot) ? (path.EndsWith("farm_torch.png") ? 1024 : 256) : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || (path.StartsWith(SideRoot) || path.StartsWith(PrivateSideRoot)) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
             AndroidAstc(ti, AndroidBlock(path));
             if (path.Contains("/Art/Enemies/")) ti.mipmapEnabled = true;   // drawn small on the battle stage: without them their edges sparkle (owner's screenshot, 27 Dec)
             if (IsFarmWorldArt(path))

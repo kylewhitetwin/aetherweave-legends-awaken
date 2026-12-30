@@ -557,7 +557,7 @@ namespace Aetherweave
 
         /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
         /// (title and Close out of reach). Now a fixed window: title and a close X on top, element filter, the heroes
-        /// scrolling 8 to a row (the current one first, then 5-stars to 3-stars, A to Z), each with its bond level.</summary>
+        /// scrolling 5 to a row (the current one first, then 5-stars to 3-stars, A to Z), each with its bond level.</summary>
         void PickCompanion()
         {
             var m = GameRoot.I.Modal(1560);
@@ -593,7 +593,7 @@ namespace Aetherweave
             // the element filter: All, then one button per element
             var filters = Widgets.Row(m, 100, 12);
             var holder = UI.Node("Heroes", m);
-            UI.Size(holder, -1, 460);
+            UI.Size(holder, -1, 560);
             var content = UI.Scroll(holder, 10, 4);
             int filter = -1;   // -1 = all
             var buttons = new List<Button>();
@@ -602,7 +602,7 @@ namespace Aetherweave
             {
                 UI.Clear(content);
                 var list = owned.FindAll(c => filter < 0 || (int)c.element == filter);
-                var grid = Widgets.GridOf(content, new Vector2(170, 232), list.Count, 1460);
+                var grid = Widgets.GridOf(content, new Vector2(262, 350), list.Count, 1460);
                 foreach (var c in list)
                 {
                     var ch = c;
@@ -616,20 +616,28 @@ namespace Aetherweave
                     }, false, c == current);
                     var cardRt = grid.GetChild(grid.childCount - 1);
                     var h = Game.Owned(c.id);
-                    // the bond level, a small pill above the nameplate
-                    var pill = UI.Image(cardRt, new Color(0.08f, 0.05f, 0.06f, 0.86f), UI.Pill, "Bond");
-                    pill.raycastTarget = false;
-                    pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                    UI.Place(pill.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 66), new Vector2(104, 30));
-                    var bt = UI.Text(pill.transform, "Bond " + (h != null ? h.bond : 0), 18, new Color32(255, 150, 180, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(bt.rectTransform); bt.raycastTarget = false;
+                    // Kyle, 29 Dec: five large cards to a row; his name and bond on the plate, no level, stars or news marks here
+                    foreach (var gone in new[] { "NamePlate", "NewStory" }) { var g = cardRt.Find(gone); if (g != null) g.gameObject.SetActive(false); }
+                    var plate = UI.Image(cardRt, new Color(0.06f, 0.048f, 0.04f, 0.97f), UI.Pill, "CompanionPlate");
+                    plate.raycastTarget = false;
+                    plate.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    UI.Trim(plate, UI.GoldDeep, true);
+                    plate.rectTransform.anchorMin = new Vector2(Widgets.FrameWindow.x + 0.005f, 0.028f); plate.rectTransform.anchorMax = new Vector2(Widgets.FrameWindow.z - 0.005f, Widgets.FrameWindow.y + 0.05f);
+                    plate.rectTransform.offsetMin = plate.rectTransform.offsetMax = Vector2.zero;
+                    var nt = UI.Text(plate.transform, c.ShortName, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    nt.rectTransform.anchorMin = new Vector2(0.05f, 0.44f); nt.rectTransform.anchorMax = new Vector2(0.95f, 0.98f);
+                    nt.rectTransform.offsetMin = nt.rectTransform.offsetMax = Vector2.zero; nt.raycastTarget = false;
+                    nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 18; nt.resizeTextMaxSize = 30; nt.verticalOverflow = VerticalWrapMode.Truncate;
+                    var bt = UI.Text(plate.transform, "Bond " + (h != null ? h.bond : 0), 24, new Color32(255, 150, 180, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    bt.rectTransform.anchorMin = new Vector2(0.05f, 0.06f); bt.rectTransform.anchorMax = new Vector2(0.95f, 0.46f);
+                    bt.rectTransform.offsetMin = bt.rectTransform.offsetMax = Vector2.zero; bt.raycastTarget = false;
                     if (c == current)
                     {
                         var tag = UI.Image(cardRt, UI.Gold, UI.Pill, "Current");
                         tag.raycastTarget = false;
                         tag.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                        UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -44), new Vector2(110, 30));
-                        var tt = UI.Text(tag.transform, "Current", 18, new Color32(40, 26, 12, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                        UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(136, 38));
+                        var tt = UI.Text(tag.transform, "Current", 24, new Color32(40, 26, 12, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                         UI.Fill(tt.rectTransform); tt.raycastTarget = false;
                     }
                 }
@@ -645,13 +653,15 @@ namespace Aetherweave
                 int k = i;
                 string label = k < 0 ? "All" : ElementInfo.Name((Element)k);
                 var b = UI.Button(filters, label, () => { filter = k; AudioManager.I.Sfx("blip"); fill(); }, BtnStyle.Dark, 22);
-                UI.Size(b, k < 0 ? 120 : 196, 100);
+                UI.Size(b, k < 0 ? 130 : 214, 100);
                 if (k >= 0)
                 {
                     var ic = UI.ElementIcon(b.transform, (Element)k, 30);
                     ic.raycastTarget = false;
                     ic.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(30, 30));
+                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(36, 36));
+                    var el = b.GetComponentInChildren<Text>(true);   // beside its icon, not under it
+                    if (el != null) { el.alignment = TextAnchor.MiddleLeft; UI.Fill(el.rectTransform, 64, 2, 14, 2); el.resizeTextForBestFit = true; el.resizeTextMinSize = 16; el.resizeTextMaxSize = 24; }
                 }
                 buttons.Add(b);
             }

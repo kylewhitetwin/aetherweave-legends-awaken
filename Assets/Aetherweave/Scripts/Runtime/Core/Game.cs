@@ -975,11 +975,42 @@ namespace Aetherweave
             return true;
         }
 
-        public static int UnreadAll()
+        // ---------- new stories (Kyle, 29 Dec: a dot on every hero said nothing) ----------
+        // News is a story that opened since you last had his Bonds tab open. Whatever was open when this began isn't news.
+
+        static List<string> OpenStories(CharacterData c)
         {
-            int n = 0;
-            foreach (var c in OwnedCharacters()) n += Unread(c);
-            return n;
+            var keys = new List<string>();
+            for (int i = 0; i < c.episodes.Count; i++)
+                if (EpisodeUnlocked(c, i) && !Save.readStories.Contains(EpisodeKey(c, i))) keys.Add(EpisodeKey(c, i));
+            if (BonusOpen(c) && !BonusRead(c)) keys.Add("bonus#" + c.id);
+            return keys;
+        }
+
+        public static bool HasNewStory(CharacterData c)
+        {
+            if (c == null || Save == null) return false;
+            if (!Save.storiesShownSet)
+            {
+                Save.storiesShownSet = true;
+                foreach (var o in OwnedCharacters()) foreach (var k in OpenStories(o)) if (!Save.storiesShown.Contains(k)) Save.storiesShown.Add(k);
+            }
+            foreach (var k in OpenStories(c)) if (!Save.storiesShown.Contains(k)) return true;
+            return false;
+        }
+
+        public static bool AnyNewStory()
+        {
+            foreach (var c in OwnedCharacters()) if (HasNewStory(c)) return true;
+            return false;
+        }
+
+        /// <summary>His Bonds tab is open: nothing in it is news any more.</summary>
+        public static void SeeStories(CharacterData c)
+        {
+            if (!HasNewStory(c)) return;
+            foreach (var k in OpenStories(c)) if (!Save.storiesShown.Contains(k)) Save.storiesShown.Add(k);
+            Commit();
         }
 
         public static CharacterData Companion()

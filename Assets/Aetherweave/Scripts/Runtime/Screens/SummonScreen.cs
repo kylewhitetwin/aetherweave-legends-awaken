@@ -83,16 +83,17 @@ namespace Aetherweave
             BannerStrip(left, b, p, cfg);
             GachaSequence.Shrine(art);
             var pr = Widgets.Row(left, PullH, 14);   // one line under the banner: the two summons and the pity (27 Dec)
-            var one = UI.Button(pr, "Summon ×1\n<size=18>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 34);
-            UI.Size(one, 250, PullH); Fit(one);
+            var one = UI.Button(pr, "Summon ×1", () => Pull(b, 1), BtnStyle.Dark, 34);
+            UI.Size(one, 250, PullH); PriceTag(one, 1);
             one.interactable = Game.CanAffordPulls(1);
-            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=18>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 34); // aether: the summon
-            UI.Size(ten, 310, PullH); Fit(ten);
+            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount, () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 34); // aether: the summon
+            UI.Size(ten, 310, PullH); PriceTag(ten, cfg.multiPullCount);
             ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
             var wishNow = b.featured5 == null && !b.limited ? Gacha.WishHero(Game.DB, p) : null;
             string note = wishNow != null ? (p.guaranteed ? "<color=#ffc54a>Next 5-star is " + wishNow.displayName + "</color>" : "50% chance the next 5-star is " + wishNow.ShortName)
                         : b.featured5 == null ? (!b.limited && cfg.WishlistOpen ? "Tap Wishlist to choose a 5-star" : "") : p.guaranteed ? "<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, PityW);
+            if (Game.Save.tickets > 0) OwnLine(left, AccountScreen.IconFor(ShopItemKind.SummonTicket), "You have " + GameRoot.Short(Game.Save.tickets) + (Game.Save.tickets == 1 ? " ticket" : " tickets"));
             // under the list of banners (27 Dec); the lines of small print that stood here are in the Rates window
             Foot("Rates", () => ShowRates(b), "Rebate\n<size=20>" + GameRoot.Short(Game.Save.moonglints) + " Moonglints</size>", ShowRebate, true);
         }
@@ -124,9 +125,9 @@ namespace Aetherweave
                     var ch = f4[i];
                     var fr = UI.Image(strip.transform, UI.RarityColor(4), UI.White, ch.id);
                     UI.Place(fr.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-right, -16), new Vector2(pw, 104));
-                    UI.Fill(Widgets.PortraitBox(fr.transform, ch.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                    Widgets.CarvedFrame(fr, Widgets.PortraitBox(fr.transform, ch.portrait, Color.white), 4);
                     var ei = UI.ElementIcon(fr.transform, ch.element, 30);
-                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(30, 30));
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(30, 30));
                     HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(ch)); // tap: class, personality and moves
                     LongPress.Add(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));   // hold: his page
                     var nm = UI.Text(strip.transform, ch.ShortName, 23, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
@@ -142,7 +143,7 @@ namespace Aetherweave
                 hint = wish != null ? "Wishlist: half of the 5-stars here are " + wish.ShortName + "." : "Tap + to choose the 5-star you wish for.";
                 var fr = UI.Image(strip.transform, wish != null ? UI.RarityColor(5) : (Color)UI.Panel2, wish != null ? UI.White : UI.RoundedSmall, "Pick");
                 UI.Place(fr.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-right, 0), new Vector2(124, 124));
-                if (wish != null) UI.Fill(Widgets.PortraitBox(fr.transform, wish.portrait, Color.white).rectTransform, 3, 3, 3, 3);
+                if (wish != null) Widgets.CarvedFrame(fr, Widgets.PortraitBox(fr.transform, wish.portrait, Color.white), 5);
                 else
                 {
                     UI.Trim(fr, UI.GoldBright);
@@ -171,7 +172,7 @@ namespace Aetherweave
             l.resizeTextForBestFit = true; l.resizeTextMinSize = 17; l.resizeTextMaxSize = 26; l.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
-        const float PullH = 124f, FootH = 100f, ListW = 530f;   // the list is as wide as the currencies above it
+        const float PullH = 146f, FootH = 100f, ListW = 530f;   // the list is as wide as the currencies above it
         /// <summary>The pity tablet takes what the two summon buttons leave.</summary>
         static float PityW { get { return Mathf.Min(760f, GameRoot.Room(40 + ListW + 60 + 250 + 310 + 28)); } }
 
@@ -346,9 +347,9 @@ namespace Aetherweave
                 RelicFloat.On(wi, glow); // it floats, its glow breathes, and a gleam runs across it
                 var info = UI.Image(art.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Rounded, "Info");
                 UI.Trim(info, UI.GoldDeep);
-                UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(560, 210));
+                UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(580, 286));
                 var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#cbb99e><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
-                UI.Fill(it.rectTransform, 24, 14, 24, 14); FitText(it);
+                UI.Fill(it.rectTransform, 32, 26, 30, 22); FitText(it);
             }
             if (wb.featured4.Count > 0)
             {
@@ -381,15 +382,16 @@ namespace Aetherweave
             if (wf != null) { var inf = art.transform.Find("Info"); if (inf != null) inf.SetAsLastSibling(); }
             var pr = Widgets.Row(left, PullH, 14);   // one line under the banner: the two summons and the pity (27 Dec)
             bool free = Tutorial.FreeForge;
-            var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 34);
-            UI.Size(one, 250, PullH); Fit(one);
+            var one = UI.Button(pr, free ? "Forge ×1\n<size=24>Free</size>" : "Forge ×1", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 34);
+            UI.Size(one, 250, PullH); if (free) Fit(one); else CostTag(one, Game.DB.fangIcon, cfg.weaponCost.ToString());
             one.interactable = free || Game.Save.fangCrystals >= cfg.weaponCost;
             TutorialCoach.Mark("forge_1", one);
-            var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Forge, 34); // ember, never aether
-            UI.Size(ten, 310, PullH); Fit(ten);
+            var ten = UI.Button(pr, "Forge ×10", () => PullWeapons(10), BtnStyle.Forge, 34); // ember, never aether
+            UI.Size(ten, 310, PullH); CostTag(ten, Game.DB.fangIcon, (cfg.weaponCost * 10).ToString());
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
             string wnote = p.guaranteed && wf != null ? "<color=#ffc54a>Next 5-star is " + wf.displayName + "</color>" : "5-star " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4-star " + (cfg.weaponRate4 * 100).ToString("0") + "%";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, PityW);
+            OwnLine(left, Game.DB.fangIcon, "You have " + GameRoot.Short(Game.Save.fangCrystals) + " Fang Crystal" + (Game.Save.fangCrystals == 1 ? "" : "s"));
             Foot("Rates", ShowWeaponRates, "Redeem\n<size=20>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</size>",
                 () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, Game.Save.forgeRebate >= cfg.forgeRebatePerTicket);
         }
@@ -612,10 +614,34 @@ namespace Aetherweave
             return ((int)(c.r * 255)).ToString("x2") + ((int)(c.g * 255)).ToString("x2") + ((int)(c.b * 255)).ToString("x2");
         }
 
-        static string PriceLabel(int n)
+        /// <summary>What a summon costs, as a picture and a number under its name: tickets when there are enough, else gems (Kyle, 29 Dec).</summary>
+        static void PriceTag(Button b, int n)
         {
-            if (Game.UsesTickets(n)) return n + " ticket" + (n > 1 ? "s" : "") + " (" + GameRoot.Short(Game.Save.tickets) + " owned)";   // short counts (999.9K) so the line fits the button (owner screenshot, 23 Dec)
-            return (n * Game.DB.gacha.costPerPull).ToString("N0") + " gems";
+            if (Game.UsesTickets(n)) CostTag(b, AccountScreen.IconFor(ShopItemKind.SummonTicket), n.ToString());
+            else CostTag(b, UI.GemIcon, (n * Game.DB.gacha.costPerPull).ToString("N0"));
+        }
+
+        static void CostTag(Button b, Sprite icon, string cost)
+        {
+            var name = b.GetComponentInChildren<Text>(true);
+            UI.Fill(name.rectTransform, 20, 18, 20, 70); FitText(name);
+            name.horizontalOverflow = HorizontalWrapMode.Wrap; name.verticalOverflow = VerticalWrapMode.Truncate;
+            const float Pic = 54f;
+            var t = UI.Text(b.transform, cost, 34, name.color, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            t.raycastTarget = false; t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            float w = t.preferredWidth, all = (icon != null ? Pic + 10f : 0f) + w;
+            UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(all * 0.5f - w, 22), new Vector2(w + 4f, 54));
+            if (icon == null) return;
+            var ic = UI.Image(b.transform, Color.white, icon, "Cost"); ic.preserveAspect = true; ic.raycastTarget = false;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(-all * 0.5f, 22), new Vector2(Pic, 54));
+        }
+
+        /// <summary>Under the summon buttons: how many of what they cost you have.</summary>
+        static void OwnLine(RectTransform left, Sprite icon, string words)
+        {
+            var row = Widgets.Row(left, 36, 12);
+            if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 44, 36); }
+            UI.Size(UI.Text(row, words, 26, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), 640, 36);
         }
 
         void Pull(BannerData b, int n)
@@ -859,9 +885,9 @@ namespace Aetherweave
             var tab = UI.Panel(parent, UI.PanelColor);
             tab.raycastTarget = false;
             // owner, 23 Dec: taller, so the three lines sit inside the carved border instead of under it
-            UI.Size(tab, width, 124);
+            UI.Size(tab, width, 146);
             UI.VLayout(tab, 4, 0, TextAnchor.MiddleLeft);
-            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(34, 32, 16, 14);
+            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(34, 32, 26, 22);
             foreach (var row in new[] { new object[] { l5, v5, max5 }, new object[] { l4, v4, max4 } })
             {
                 var r = Widgets.Row(tab.transform, 29, 10);

@@ -137,6 +137,9 @@ namespace Aetherweave
         public List<PitySave> pity = new List<PitySave>();
         public List<string> cleared = new List<string>();
         public List<string> readStories = new List<string>();
+        /// <summary>Stories already shown to the player in a hero's Bonds tab, read or not: one that opens later is New (Kyle, 29 Dec).</summary>
+        public List<string> storiesShown = new List<string>();
+        public bool storiesShownSet;
         /// <summary>Lodge outing scenes watched to the end, "&lt;scene set&gt;:&lt;outing&gt;" (owner, 25 Dec: ticks and Scenes watched).</summary>
         public List<string> seenScenes = new List<string>();
         /// <summary>3D Lodge invitation choices, "hero/outing/n=answer" (n counts the choices in that scene from 1; answer 1 or 2). The latest play of a scene wins.</summary>

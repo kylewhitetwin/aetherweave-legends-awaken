@@ -669,6 +669,7 @@ namespace Aetherweave
             foreach (var holder in new Transform[] { tabsRow, body })
                 for (int i = holder.childCount - 1; i >= 0; i--) { var old = holder.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); UnityEngine.Object.Destroy(old); }
             tab = Mathf.Clamp(tab, 0, TabNames.Length - 1);
+            if (tab == 3 && Game.Owned(c.id) != null) { Game.SeeStories(c); GameRoot.I.RefreshTopBar(); }
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
@@ -679,6 +680,12 @@ namespace Aetherweave
                 UI.SetFontStyle(tl, false, FontStyle.Bold);   // the plain face, as on the side menu: "Costumes" ran edge to edge
                 tl.fontSize = 30; while (tl.fontSize > 16 && Widest(tl) > tw - 24f) tl.fontSize--;
                 UI.Size(tb, tw, 100);   // owner, 23 Dec: 186 wide, so "Costumes" fits on one line inside the carved border
+                if (k == 3 && Game.Owned(c.id) != null && Game.HasNewStory(c))
+                {
+                    var dot = UI.Image(tb.transform, UI.Red, UI.Circle, "Dot"); dot.raycastTarget = false;
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(30, 30));
+                    UI.Badge(dot, false);
+                }
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
@@ -762,7 +769,6 @@ namespace Aetherweave
         {
             var cfg = Game.DB.battle;
             StatsBlock(p, h);
-            float btnW = Mathf.Clamp(infoW * 0.42f, 400f, 500f), noteW = infoW - btnW - 60f;
             if (h != null)
             {
                 var m = Game.Mods(c.id);
@@ -773,44 +779,42 @@ namespace Aetherweave
             if (h != null && !Unlocks.Has(Feature.LevelUp)) LockedNote(p, Feature.LevelUp);
             else if (h != null)
             {
+                if (h.level >= Game.LevelCap)
+                {
+                    // nothing left to buy: no buttons, no prices (Kyle, 29 Dec)
+                    var mx = UI.Text(p, Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level", 32, UI.GoldBright, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                    UI.Size(mx, -1, 110);
+                    return;
+                }
+                // Train and Feed side by side, what each gives under them
                 int cost = h.level * Game.DB.trainCostPerLevel;
-                var row = Widgets.Row(p, 110, 24);
+                float half = (infoW - 60f) * 0.5f;
+                var row = Widgets.Row(p, 110, 16);
                 var b = UI.Button(row, "Train · " + cost.ToString("N0") + " beans", () =>
                 {
                     Game.Save.gold -= cost; h.level++; h.xp = 0; Game.Commit();
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.Toast(c.displayName + " reached level " + h.level);
                     Rebuild();
-                }, BtnStyle.Banner, 32); // the screen's one main action: red banner
-                UI.Size(b, btnW, 110);
-                b.interactable = h.level < Game.LevelCap && Game.Save.gold >= cost;
-                var note = UI.Text(row, h.level < Game.LevelCap ? "Next level\n" + HeroExtras.NextLevelGain(c, h) : (Game.LevelCap < cfg.maxLevel ? "Highest level in Act 1. Act 2 raises it." : "Max level reached."), 22, UI.Ink);
-                UI.Size(note, noteW, 90);
-                var items = Widgets.Row(p, 110, 24);
-                bool atMax = h.level >= Game.LevelCap;
+                }, BtnStyle.Gold, 32);
+                UI.Size(b, 0, 110, 1);
+                b.interactable = Game.Save.gold >= cost;
                 int dishes = FarmUI.DishCount();
-                var tonic = UI.Button(items, "Feed a dish (" + GameRoot.Short(dishes) + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 30);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
-                UI.Size(tonic, btnW, 110);
-                tonic.interactable = dishes > 0;
+                bool shop = dishes == 0 && Unlocks.Has(Feature.Shop);   // no dishes: the button goes where they are
+                var tonic = UI.Button(row, shop ? "Get dishes" : dishes > 0 ? "Feed a dish (" + GameRoot.Short(dishes) + ")" : "Feed a dish", () =>
+                {
+                    if (shop) GameRoot.I.Navigate(ScreenId.Shop);
+                    else if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild();   // the levelup lesson: one Atole, no picker
+                    else FarmUI.Feed(h, Rebuild);
+                }, BtnStyle.Dark, 30);
+                UI.Size(tonic, 0, 110, 1);
+                tonic.interactable = shop || dishes > 0;
                 TutorialCoach.Mark("hero_tonic", tonic);
-                if (atMax)
-                {
-                    // locked like Train at max level, and dimmed so it reads as locked
-                    var tcg = tonic.gameObject.AddComponent<CanvasGroup>(); tcg.alpha = 0.45f;
-                    var tn = UI.Text(items, "Max level reached.", 22, UI.Mute);
-                    UI.Size(tn, noteW - (dishes == 0 ? 194f : 0f), 90);
-                }
-                else if (Game.DB.shop != null)
-                {
-                    var tn = UI.Text(items, "Atole gives +400 EXP, bigger dishes more\n" + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp).ToString("N0") + " EXP to the next level", 22, UI.Mute);
-                    UI.Size(tn, noteW - (dishes == 0 ? 194f : 0f), 90);
-                }
-                if (dishes == 0)
-                {
-                    var sh = UI.Button(items, "Market", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
-                    if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);
-                    UI.Size(sh, 170, 110);
-                }
+                var notes = Widgets.Row(p, 60, 16);
+                var note = UI.Text(notes, "Next level: " + HeroExtras.NextLevelGain(c, h), 22, UI.Ink, TextAnchor.UpperCenter);
+                UI.Size(note, half, 60, 1); note.resizeTextForBestFit = true; note.resizeTextMinSize = 16; note.resizeTextMaxSize = 24;
+                var tn = UI.Text(notes, "Atole gives +400 EXP. " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp).ToString("N0") + " EXP to the next level", 22, UI.Mute, TextAnchor.UpperCenter);
+                UI.Size(tn, half, 60, 1); tn.resizeTextForBestFit = true; tn.resizeTextMinSize = 16; tn.resizeTextMaxSize = 24;
             }
         }
 
@@ -1635,19 +1639,22 @@ namespace Aetherweave
             UI.Size(UI.Text(head, "Equipment", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), 300, 36);
             UI.Size(UI.Node("Gap", head), 0, 10, 1);
             UI.Size(UI.Text(head, c.Class == Role.Specialist ? "Any class's weapon fits" : "Any " + ClassInfo.Name(c.Class) + " weapon fits", 20, UI.Mute, TextAnchor.MiddleRight), 460, 36);
-            var row = Widgets.Row(p, 104, 16);
+            var row = Widgets.Row(p, 150, 16);
             var w = Weapons.Item(h.weapon);
             var wd = Weapons.Data(w);
-            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc, false) : "<color=#cbb99e>None. Tap to equip.</color>", a => WeaponMenu(a, h), wd));
+            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? wd.displayName : null, wd != null ? wd.rarity : 0, wd != null ? "+" + w.asc : "", wd != null ? "ATK +" + wd.Atk(w.asc) : "", a => WeaponMenu(a, h)));
             var r = Relics.Item(h.relic);
-            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip.</color>", a => RelicMenu(a, h));
+            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? r.name : null, r != null ? r.rarity : 0, r != null ? "+" + r.level : "", r != null ? RelicMain(r) : "", a => RelicMenu(a, h));
         }
 
-        static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open, WeaponData weapon = null)
+        static string RelicMain(RelicItem r) { var eff = Relics.Effective(r); return eff.Count > 0 ? ModInfo.Text(eff[0].kind, eff[0].value) : ""; }
+
+        /// <summary>What he carries, large enough for a phone (Kyle, 29 Dec): its picture, name, stars and first stat. The list a tap opens has the rest.</summary>
+        static Button DropButton(Transform row, string label, Sprite icon, Color tint, string name, int rarity, string plus, string stat, System.Action<RectTransform> open)
         {
             Button b = null;
             b = UI.Button(row, null, () => open(b.GetComponent<RectTransform>()), BtnStyle.Dark);
-            UI.Size(b, -1, 104, 1);
+            UI.Size(b, 0, 150, 1);
             if (UI.QuietRims)
             {
                 // owner, 23 Dec: a recessed stone slot set into the panel (darker at the top, as if sunk)
@@ -1655,21 +1662,38 @@ namespace Aetherweave
                 var gr = b.GetComponent<UIGradient>(); if (gr != null) { gr.top = new Color(0.05f, 0.04f, 0.035f, 1f); gr.bottom = UI.Panel2; }
                 Carve(slot, false);
             }
-            var lab = UI.Text(b.transform, label, 22, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            lab.fontSize = 22;
-            UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(icon != null ? 96 : 24, -14), new Vector2(140, 28));
+            float x = 28f;
             if (icon != null)
             {
-                var ic = UI.Image(b.transform, tint, icon, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(66, 66));
+                var ic = UI.Image(b.transform, tint, icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(104, 104));
+                x = 142f;
             }
-            float right = weapon != null ? WielderMark(b.transform, weapon, 98f, 50f, false) : 0f;   // left of the ▼
-            var t = UI.Text(b.transform, text, 22, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, icon != null ? 96 : 24, 40, Mathf.Max(60f, right + 6f), 12);
-            { t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize; }
+            bool has = !string.IsNullOrEmpty(name);
+            var t = UI.Text(b.transform, has ? name : label, 30, has ? UI.Ink : UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, has ? -18 : -34), new Vector2(100, 40));
+            Stretch(t.rectTransform, x, 62f);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 30; t.verticalOverflow = VerticalWrapMode.Truncate;
+            if (has)
+            {
+                var stars = UI.Stars(b.transform, rarity, 24, UI.RarityColor(rarity));
+                UI.Place(stars, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, -2), new Vector2(rarity * 25, 24));
+                var pt = UI.Text(b.transform, plus, 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                UI.Place(pt.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x + rarity * 25 + 12, -2), new Vector2(80, 34));
+            }
+            var st = UI.Text(b.transform, has ? stat : "None. Tap to choose one.", 25, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Place(st.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, has ? -98 : -78), new Vector2(100, 36));
+            Stretch(st.rectTransform, x, 62f);
+            st.resizeTextForBestFit = true; st.resizeTextMinSize = 18; st.resizeTextMaxSize = 25; st.verticalOverflow = VerticalWrapMode.Truncate;
             var arrow = UI.Text(b.transform, "▼", 26, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(36, 40));
             return b;
+        }
+
+        /// <summary>A line placed from the top left, as wide as its box less the two sides.</summary>
+        static void Stretch(RectTransform rt, float left, float right)
+        {
+            rt.anchorMax = new Vector2(1, rt.anchorMax.y); rt.offsetMin = new Vector2(left, rt.offsetMin.y); rt.offsetMax = new Vector2(-right, rt.offsetMax.y);
         }
 
         void WeaponMenu(RectTransform anchor, HeroSave h)

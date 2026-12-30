@@ -50,7 +50,7 @@ namespace Aetherweave
             if (dark)
             {
                 // the other torch, and gourd bowls with a pitch-pine flame set floating in the canals
-                AddLamp(root, new Vector3(1.5f * SpanX, 1.72f, TorchZ), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
+                AddLamp(root, new Vector3(1.5f * SpanX, shrineFire.y + 0.12f, TorchZ), warm, 7.5f, 2.4f, 1f, false, ref budget, false);
                 var spots = new List<Vector3> {
                     new Vector3(-1.5f * SpanX, 0.02f, RowZ * 0.5f), new Vector3(0.5f * SpanX, 0.02f, RowZ * 0.5f),
                     new Vector3(-0.5f * SpanX, 0.02f, RowZ * 0.5f + 0.2f), new Vector3(1.5f * SpanX, 0.02f, RowZ * 0.5f - 0.2f),
@@ -99,10 +99,13 @@ namespace Aetherweave
                 p.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             // the flame, and the gourd bowl it floats in
-            var body = RenderKit.Lit(null, new Color(1f, 0.7f, 0.3f), 0.2f);
-            RenderKit.Emit(body, col * 2.2f);
-            var shadeGo = Piece("Flame", Meshes.Cone(0.06f, 0.01f, floats ? 0.2f : 0.34f, 7, 3), body, go.transform, new Vector3(0f, floats ? 0.06f : -0.16f, 0f));
-            shadeGo.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (floats || !torchArt)
+            {
+                var body = RenderKit.Lit(null, new Color(1f, 0.7f, 0.3f), 0.2f);
+                RenderKit.Emit(body, col * 2.2f);
+                var shadeGo = Piece("Flame", Meshes.Cone(0.06f, 0.01f, floats ? 0.2f : 0.34f, 7, 3), body, go.transform, new Vector3(0f, floats ? 0.06f : -0.16f, 0f));
+                shadeGo.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
             if (floats) Piece("Gourd", Meshes.Cylinder(0.15f, 0.09f, 12, 1f), RenderKit.Lit(null, new Color(0.62f, 0.38f, 0.16f), 0.25f), go.transform, new Vector3(0f, -0.04f, 0f));
             lp.glowCol = new Color(col.r, col.g, col.b, floats ? 0.5f : 0.6f);
             lp.glow = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, lp.glowCol, 3000);
