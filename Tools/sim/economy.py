@@ -16,21 +16,21 @@ import random, sys, statistics as st
 
 CFG = dict(
     # gems and the like
-    startingGems=3000, dailyGems=300, loginDay7Gems=200, loginFangs=[2, 2, 3, 2, 2, 3, 5],
+    startingGems=3000, dailyGems=200, loginDay7Gems=200, loginFangs=[3, 3, 4, 3, 3, 4, 6],
     missionGems=20, missions=3,
-    stages=30, firstClearGems=200, threeStarGems=20, repeatGems=25, repeatGemsDailyCap=10,
+    stages=147, fights=91, firstClearGems=100, firstClearFangs=1, threeStarGems=20, repeatGems=15, repeatFangs=1, repeatGemsDailyCap=10,
     goldBase=300, goldPerLevel=80, storyGems=30, stories=154 + 6,
     mailGems=1000, mailFangs=10, codeGems=200, codeTickets=1, codeFangs=0,
     pathGems=1850, pathTickets=5, pathFangs=6,
     trialGems=100, trialBanners=3,
-    exGoldPer60Gems=5000, chestGold=40000, chestGems=600,
+    exGoldPer60Gems=5000, chestGold=40000, chestGems=400, chestFangs=2,
     dealTicketGems=60, goldTickets=3, goldTicketPrice=12000,
     eventEveryDays=21, eventGems=60, eventTickets=10 + 10,     # mission tickets + store tickets
     towerGems=480, towerTickets=4, towerFangs=3,   # Act 1's share of both towers (floors 1-16, 27 Dec)
     weeklyGems=[50, 100, 150, 100, 100], weeklyTicketAt=4,     # Weekly Quests chests at 20/40/60/80/100 points
     trainCostPerLevel=250, maxLevel=40,
     # hero banners
-    costPerPull=100, baseRate5=0.05, softPityStart=40, softPityStep=0.06, hardPity=50,
+    costPerPull=100, baseRate5=0.10, softPityStart=20, softPityStep=0.06, hardPity=30,
     rate4=0.13, pity4=10, featured5Chance=0.5, std5=7, n4=14, n3=16,
     weaponsInHeroBanners=1, weaponShare4=1 / 3, weaponShare3=1 / 3,
     rebate3=1, rebate4=5, rebate5=15, moonglintsPerTicket=60,
@@ -88,12 +88,13 @@ def run(p, days, rng):
         fangs += C["loginFangs"][ld - 1]
         target = min(C["stages"], round(C["stages"] * day / p["campaignDays"]))
         new = target - cleared; cleared = target
-        gems += new * (C["firstClearGems"] + p["threeStar"] * C["threeStarGems"])
-        lvl = 5 + cleared * 1.5
+        gems += new * (C["firstClearGems"] + p["threeStar"] * C["threeStarGems"] * C["fights"] / C["stages"]); fangs += new * C["firstClearFangs"]
+        lvl = 5 + cleared * 50 / C["stages"]
         gold += new * (C["goldBase"] + lvl * C["goldPerLevel"])
         reps = max(0, p["battles"] - new)
         rg = reps if not C["repeatGemsDailyCap"] else min(reps, int(C["repeatGemsDailyCap"]))
         gems += rg * C["repeatGems"]
+        if C["repeatGemsDailyCap"] and rg >= C["repeatGemsDailyCap"]: fangs += C["repeatFangs"]
         gold += reps * (C["goldBase"] + lvl * C["goldPerLevel"])
         r = min(4 if p["battles"] < 10 else 8, C["stories"] - read); read += r; gems += r * C["storyGems"]
         if day <= p["towerDays"]:
@@ -110,7 +111,7 @@ def run(p, days, rng):
             gems += C["eventGems"]; tickets += C["eventTickets"]
         for _ in range(p["exchange"]):
             if gold >= C["exGoldPer60Gems"] + 20000: gold -= C["exGoldPer60Gems"]; gems += 60
-        if p["chest"] and gold >= C["chestGold"] + 20000: gold -= C["chestGold"]; gems += C["chestGems"]
+        if p["chest"] and gold >= C["chestGold"] + 20000: gold -= C["chestGold"]; gems += C["chestGems"]; fangs += C["chestFangs"]
         if p["goldTix"]:
             for _ in range(C["goldTickets"]):
                 if gold >= C["goldTicketPrice"] + 20000: gold -= C["goldTicketPrice"]; tickets += 1
@@ -157,7 +158,7 @@ def run(p, days, rng):
             elif wpity4 >= C["weaponPity4"] or rr < w5r + C["weaponRate4"]: wpity4 = 0; grant_weapon(("4", rng.randrange(int(C["w4pool"]))))
             else: grant_weapon(("3", rng.randrange(int(C["w3pool"]))))
     # how far copies take each group
-    ranks4 = [min(36, c - 1) for c in h4.values()]          # each copy after the first is a rank (3-star climbs are 36 ranks long; 4-star 27)
+    ranks4 = [min(20, c - 1) for c in h4.values()]          # each copy after the first is a rank; every climb is 20
     feat_ranks = owned5.get("featured", 0) - 1 if "featured" in owned5 else -1
     wmax = sum(1 for c in weapons.values() if c - 1 >= C["weaponMax"])
     wrank4 = [min(C["weaponMax"], c - 1) for k, c in weapons.items() if k[0] == "4"]

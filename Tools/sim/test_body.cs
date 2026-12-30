@@ -21,12 +21,12 @@ int tot=0; foreach(var t in S.totems) tot+=t.count; Check(tot>0,"duplicates give
 var tz=CH["tezca"]; if(Game.Owned("tezca")==null) S.heroes.Add(new HeroSave{id="tezca"});
 var th=Game.Owned("tezca"); th.awakening=0; int before=Game.Stats("tezca").atk;
 S.totem5=10000; int steps=0; while(Ascension.Ascend(tz)) steps++;
-Check(th.awakening==15 && steps==15,"5-star ascends to +15 ("+th.awakening+")");
-Check(Ascension.Rainbow(tz),"+15 five-star gets the rainbow border");
-var pp=CH["pip"]; Ascension.AddTotems("pip",-99999); S.totem3=10000; S.totem4=0; S.totem5=0; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==0 && Game.Owned("pip").stars==4 && Ascension.Tier(pp)==4 && !Ascension.Rainbow(pp),"3-star at +9 becomes a 4-star at +0 (then needs Silver Totems)");
+Check(th.awakening==20 && steps==20,"5-star ascends to +20 ("+th.awakening+")");
+Check(Ascension.Rainbow(tz),"+20 five-star gets the rainbow border");
+var pp=CH["pip"]; Ascension.AddTotems("pip",-99999); S.totem3=10000; S.totem4=0; S.totem5=0; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==0 && Game.Owned("pip").stars==4 && Ascension.Tier(pp)==4 && !Ascension.Rainbow(pp),"3-star at +7 becomes a 4-star at +0 (then needs Silver Totems)");
 Check(Ascension.StarColor(pp,0)==UI.RarityColor(4),"a climbed 4-star shows purple stars");
-S.totem4=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").stars==5 && Game.Owned("pip").awakening==0,"then at 4-star +12 it becomes a 5-star at +0");
-S.totem5=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==15 && Ascension.Rainbow(pp) && Ascension.TotalRanks(pp,Game.Owned("pip"))==36,"a full climb ends at 5-star +15 (36 ranks) with the rainbow border");
+S.totem4=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").stars==5 && Game.Owned("pip").awakening==0,"then at 4-star +7 it becomes a 5-star at +0");
+S.totem5=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==6 && Ascension.Rainbow(pp) && Ascension.TotalRanks(pp,Game.Owned("pip"))==20,"a full climb ends at 5-star +6 (20 ranks) with the rainbow border");
 // duplicates of fully ascended heroes: 10 Totems of the birth rarity, spare (tradeable) in the Totem Hall
 S.totem5=0; S.spare5=0; S.totem3=0; S.spare3=0; int tk0=S.tickets, tr0=S.treats;
 var dl=Ascension.Duplicate(tz); Check(S.totem5==10 && Ascension.Spare(5)==10 && dl.Contains("Gold Totem"),"a maxed 5-star's duplicate gives 10 spare Gold Totems ("+dl+")");
@@ -36,10 +36,15 @@ Check(Ascension.DoTrade(Ascension.Trades[2])==null,"40 Bronze Totems needed for 
 S.totem5=50; Check(Ascension.Spare(5)==0 && !Ascension.CanTrade(Ascension.Trades[0]),"bought Totems can't be traded (only spare ones)");
 Ascension.AddGeneral(3,-8); Check(Ascension.Spare(3)==2 && !Ascension.CanTrade(Ascension.Trades[5]),"spending Totems uses up spare ones too (2 left, a treat needs 3)");
 S.totem5=10000;
-Check(Math.Abs(cfg.AscensionBonus(3,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(4,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(5,5,15)-0.25f)<0.002f,"every hero's ascension tops out at +25%");
-Check(cfg.AscStep(3,3)<cfg.AscStep(3,4) && cfg.AscStep(3,4)<cfg.AscStep(3,5) && cfg.AscStep(4,4)<cfg.AscStep(4,5),"rank steps grow on the way to 5 stars");
-var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); Ascension.AddTotems("kael",-99999); S.totem4=10000; S.totem5=0; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").stars==5 && Game.Owned("kael").awakening==0 && !Ascension.Rainbow(kk),"4-star at +12 becomes a 5-star at +0");
-int after=Game.Stats("tezca").atk; Check(after>before && after<before*1.3f,"ascension raises stats slightly ("+before+" -> "+after+")");
+Check(Math.Abs(cfg.AscensionBonus(3,5,6)-0.70f)<0.001f && Math.Abs(cfg.AscensionBonus(4,5,10)-0.60f)<0.001f && Math.Abs(cfg.AscensionBonus(5,5,20)-0.50f)<0.001f,"full Ascension gives +70%, +60% and +50% to 3-, 4- and 5-stars");
+Check(cfg.AscensionSpeed(5,5,20)==10 && cfg.AscensionSpeed(3,5,6)==10 && cfg.AscensionSpeed(5,5,1)==0,"full Ascension gives +10 SPD to everyone");
+{ string offA=""; for(int b=3;b<=5;b++){ int bigs=0; for(int n=0;n<20;n++){ int t0,r0,t1,r1; BattleConfig.ClimbTo(b,n,out t0,out r0); BattleConfig.ClimbTo(b,n+1,out t1,out r1); if(BattleConfig.ClimbAt(b,t0,r0)!=n) offA+=" at"+b+"/"+n; float st=cfg.AscStep(b,t0,r0), got=(cfg.AscensionBonus(b,t1,r1)-cfg.AscensionBonus(b,t0,r0))*100f; if(Math.Abs(st-got)>0.01f) offA+=" "+b+"/"+n+":"+st+"/"+got; if(BattleConfig.BigNext(b,t0,r0)) bigs++; } if(bigs!=4) offA+=" bigs"+bigs; } Check(offA=="","each rank gives what it promises, with a big one every fifth"+offA); }
+{ // old saves (Kyle, 30 Dec): the same share of the climb, rounded up, never a star or an ability fewer
+  Func<int,int,int,string> Cv=(b,s,r)=>{ Ascension.ConvertRank(b,ref s,ref r); return s+"+"+r; };
+  Check(Cv(5,0,0)=="0+0"&&Cv(5,0,5)=="0+7"&&Cv(5,0,15)=="0+20"&&Cv(4,0,6)=="0+5"&&Cv(4,5,0)=="5+0"&&Cv(4,5,15)=="5+10"&&Cv(3,0,8)=="0+5"&&Cv(3,4,0)=="4+0"&&Cv(3,5,15)=="5+6","old ranks convert: "+Cv(5,0,5)+" "+Cv(4,0,6)+" "+Cv(4,5,0)+" "+Cv(3,0,8)+" "+Cv(3,4,0)+" "+Cv(3,5,15));
+  string dn=""; for(int b=3;b<=5;b++) for(int s=b;s<=5;s++){ int last=-1; for(int r=0;r<(s<5?s*3:16);r++){ int s2=s,r2=r; Ascension.ConvertRank(b,ref s2,ref r2); int at=BattleConfig.ClimbAt(b,s2,r2); if(s2<s||r2>=BattleConfig.RanksIn(b,s2)&&at<20||at<last) dn+=" "+b+"/"+s+"+"+r; last=at; } } Check(dn=="","no old rank loses a star or passes a lower one"+dn); }
+var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); Ascension.AddTotems("kael",-99999); S.totem4=10000; S.totem5=0; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").stars==5 && Game.Owned("kael").awakening==0 && !Ascension.Rainbow(kk),"4-star at +10 becomes a 5-star at +0");
+int after=Game.Stats("tezca").atk; Check(after>before && after<before*1.55f,"ascension raises stats by about half ("+before+" -> "+after+")");
 Check(Ascension.StarColor(5,1,0)!=Ascension.StarColor(5,1,1) && Ascension.StarColor(5,0,0)==UI.Gold,"stars change colour one at a time");
 // weapon gacha
 S.fangCrystals=400; int wgap=0,wmax=0,w5=0;
@@ -52,7 +57,7 @@ Check(sig!=null,"featured Tezca signature was forged");
 if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && !Weapons.Data(sig).CanEquip(sameClass) && !Weapons.Data(sig).CanEquip(CH["jasper"]),"signature refuses another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+") and Specialists"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
 bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
 // shop totems
-cfg.GetType(); var gc=db.gacha; Check(gc.AscCost(3,0)==10 && gc.AscCost(5,14)==10 && gc.AscCost(3,9)==-1 && gc.DupTotems(3)==10 && gc.DupTotems(5)==10,"every rank costs 10 and every duplicate gives 10");
+cfg.GetType(); var gc=db.gacha; Check(gc.AscCost(3,3,0)==10 && gc.AscCost(5,5,19)==10 && gc.AscCost(3,3,7)==-1 && gc.DupTotems(3)==10 && gc.DupTotems(5)==10,"every rank costs 10 and every duplicate gives 10");
 { int t0=Ascension.Totems("reyn"); if(Game.Owned("reyn")==null) S.heroes.Add(new HeroSave{id="reyn"}); Gacha.Grant(new PullResult{hero=CH["reyn"]}); Check(Ascension.Totems("reyn")==t0+10,"a duplicate gives one rank of his own Totems"); }
 // dungeon
 S.team.Clear(); foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}) S.team.Add(id);
@@ -303,7 +308,9 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 // repeat clears pay gems only for the first few each day
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
   SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;
-  for(int i=0;i<15;i++) paid+=Game.RepeatGems();
+  int fg=0, fgAt=0; for(int i=0;i<15;i++){ paid+=Game.RepeatGems(); int q=Game.RepeatFangs(); fg+=q; if(q>0) fgAt=i+1; }
+  Check(fg==db.battle.repeatFangs && fgAt==db.battle.repeatGemsDailyCap,"the day's tenth repeat clear, and only that one, gives a Fang Crystal ("+fg+" at "+fgAt+")");
+  { int g1=Game.Save.gems, f1=Game.Save.fangCrystals; string said=Shop.Grant(new ShopItem{kind=ShopItemKind.Gems,amount=400,fangs=2},null); Check(Game.Save.gems==g1+400&&Game.Save.fangCrystals==f1+2&&said.Contains("2 Fang Crystals"),"the Aether Chest gives 400 gems and 2 Fang Crystals ("+said+")"); }
   Check(paid==db.battle.repeatGems*db.battle.repeatGemsDailyCap && Game.RepeatGemsLeft()==0,"repeat gems stop after "+db.battle.repeatGemsDailyCap+" clears a day ("+paid+")");
   Game.Save.repeatGemsDate="2000-01-01"; Check(Game.RepeatGemsLeft()==db.battle.repeatGemsDailyCap && Game.RepeatGems()==db.battle.repeatGems,"the count resets the next day");
   SetSave.Invoke(null,new object[]{keep}); }
@@ -504,8 +511,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   LS.mail.Clear(); }
 { // max ascension frame: only an owned hero at the 5-star tier and its last rank
   var mh=Game.Owned("reyn"); if(mh==null){ mh=new HeroSave{id="reyn"}; S.heroes.Add(mh);} int os=mh.stars, oa=mh.awakening;
-  mh.stars=5; mh.awakening=db.gacha.MaxAscension(5)-1; bool mxBefore=Ascension.FullyMaxed(CH["reyn"]);
-  mh.awakening=db.gacha.MaxAscension(5); bool mxAfter=Ascension.FullyMaxed(CH["reyn"]);
+  mh.stars=5; mh.awakening=BattleConfig.RanksIn(3,5)-1; bool mxBefore=Ascension.FullyMaxed(CH["reyn"]);
+  mh.awakening=BattleConfig.RanksIn(3,5); bool mxAfter=Ascension.FullyMaxed(CH["reyn"]);
   mh.stars=4; bool tier4=Ascension.FullyMaxed(CH["reyn"]) && CH["reyn"].rarity<5;
   Check(!mxBefore && mxAfter && !tier4,"the max frame is for fully ascended 5-star-tier heroes only");
   mh.stars=os; mh.awakening=oa; }
@@ -666,9 +673,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 }
 // ---------- Ascension milestones, batch 1 (5-stars) ----------
 {
-  Check(Ascension.Milestones(5,5,4)==0 && Ascension.Milestones(5,5,5)==1 && Ascension.Milestones(5,5,10)==2 && Ascension.Milestones(5,5,15)==3,"5-star milestones open at ranks 5, 10, 15");
-  Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2 && Ascension.Milestones(4,5,15)==3,"4-star milestones: rank 6, turning 5-star, full Ascension");
-  Check(Ascension.Milestones(3,3,9)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2 && Ascension.Milestones(3,5,15)==3,"3-star milestones: turning 4-star, turning 5-star, full Ascension");
+  Check(Ascension.Milestones(5,5,2)==0 && Ascension.Milestones(5,5,3)==1 && Ascension.Milestones(5,5,10)==2 && Ascension.Milestones(5,5,19)==2 && Ascension.Milestones(5,5,20)==3,"5-star milestones open at ranks 3, 10, 20");
+  Check(Ascension.Milestones(4,4,4)==0 && Ascension.Milestones(4,4,5)==1 && Ascension.Milestones(4,5,0)==2 && Ascension.Milestones(4,5,10)==3,"4-star milestones: rank 5, turning 5-star, full Ascension");
+  Check(Ascension.Milestones(3,3,6)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2 && Ascension.Milestones(3,5,6)==3,"3-star milestones: turning 4-star, turning 5-star, full Ascension");
   // a test fight: heroes at level 30 with the given milestones; three sturdy enemies
   Func<string[],int,int,BattleEngine> Ms=(ids,ms,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
     var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,milestones=ms});
@@ -839,7 +846,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<BattleEngine,string,BattleUnit> U=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
   Func<List<BattleEvent>,string,bool> Has=(l,txt)=>l.Exists(x=>x.text==txt);
   foreach(var id in new[]{"kael","rowan","marrek","lucien","noct","ishan","griff","thane","lumen","garrick"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
-  Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2,"4-star milestones open at rank 6 and on turning 5-star");
+  Check(Ascension.Milestones(4,4,4)==0 && Ascension.Milestones(4,4,5)==1 && Ascension.Milestones(4,5,0)==2,"4-star milestones open at rank 5 and on turning 5-star");
   // Mateo
   var k1=B(new[]{"kael"},3,11); var ka=U(k1,"kael"); ka.maxHp=ka.hp=1e7f; ka.cooldown=0; k1.HeroAct(ka,ActionKind.Skill,null); bool kcrit=false;
   foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Mateo r1: Ember Draw's counter crits");
@@ -884,7 +891,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
   Func<BattleEngine,string,BattleUnit> V=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
   foreach(var id in new[]{"pip","toma","bram","hector","reyn","finn","jasper","ozric","corin","kesh"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
-  Check(Ascension.Milestones(3,3,9)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2,"3-star milestones open on turning 4-star and 5-star");
+  Check(Ascension.Milestones(3,3,6)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2,"3-star milestones open on turning 4-star and 5-star");
   // Pip
   var qp=Q(new[]{"pip","durgan"},3,31); var pp3=V(qp,"pip"); pp3.cooldown=0; pp3.shield=0; foreach(var h in qp.heroes) h.energy=0; qp.HeroAct(pp3,ActionKind.Skill,null);
   Check(pp3.shield>0 && V(qp,"durgan").energy>=cfg.pounceTeamEnergy+5f,"Pip r1: Brave Hop gives 5 more energy and a shield");
@@ -1446,7 +1453,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var f5=new[]{"pip","hector","reyn","rowan","renzo"};
   var sv1=Fresh(20,f5); sv1.heroes.Add(new HeroSave{id="bram",level=7}); var one=Game.StageEntries(s1123);
   Check(one.Count==1&&one[0].loan&&one[0].level==55,"loans 1: a level 7 Bram of your own gives the loan");
-  var strong=sv1.heroes.Find(h=>h.id=="bram"); strong.level=60; strong.stars=5; strong.awakening=15; strong.bond=5; strong.atkLv=strong.skillLv=strong.ultLv=10; sv1.weapons.Add(new WeaponItem{uid="lw",id="g_runehammer",asc=10}); strong.weapon="lw";
+  var strong=sv1.heroes.Find(h=>h.id=="bram"); strong.level=60; strong.stars=5; strong.awakening=6; strong.bond=5; strong.atkLv=strong.skillLv=strong.ultLv=10; sv1.weapons.Add(new WeaponItem{uid="lw",id="g_runehammer",asc=10}); strong.weapon="lw";
   one=Game.StageEntries(s1123); Check(one.Count==1&&!one[0].loan&&one[0].stats.hp==Game.Stats("bram").hp&&StageRules.SoloPower(s1123)==Game.Power("bram"),"loans 1: your own Bram fights when he is the stronger ("+StageRules.SoloPower(s1123)+" against "+StageRules.EntryPower(StageRules.LoanEntry(CH["bram"],s1123,60))+")");
   var ta=StageRules.LoanEntry(CH["bram"],s1123,55); var tb=StageRules.LoanEntry(CH["bram"],s1123,55); ta.loan=false; Check(StageRules.Better(ta,tb)==ta&&StageRules.Better(null,tb)==tb,"loans 1: a tie gives your own copy");
 
@@ -1462,7 +1469,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(same,"loans 3: the game's chapter table is path.json"+badP);
   string badB=""; foreach(var ch in new[]{4,6,10,11}) foreach(var id in new[]{"bram","tezca_prince","kael","ari","hildergrant"}) {
     // worked out here the way the scorecard builds its heroes (score_body.cs, Make)
-    var c=CH[id]; var w=PATH[ch-1]; int L=33; int climbN=0; for(int k=c.rarity;k<=5;k++) climbN+=k*3; int left=Mathf.RoundToInt(climbN*w[0]),tier=c.rarity; while(tier<5&&left>=tier*3){ left-=tier*3; tier++; }
+    var c=CH[id]; var w=PATH[ch-1]; int L=33; int left,tier; BattleConfig.ClimbTo(c.rarity,Mathf.RoundToInt(20*w[0]),out tier,out left);
     var b0=Game.BaseStats(c,cfg,L,left,5,tier); WeaponData gw=null; foreach(var g in WP.Values) if(g.signatureOwner==null&&g.rarity==4&&g.CanEquip(c)){ gw=g; break; } var t0=new ModTotals(); foreach(var m in gw.mods) t0.Add(m,gw.Scale((int)w[2]));
     float rk=w[3]>=4?1.5f:1f; float atk=(b0.atk+gw.Atk((int)w[2]))*(1+t0.atkPct+0.08f*rk), hp=b0.hp*(1+t0.hpPct+0.05f*rk);
     var e=StageRules.LoanEntry(c,new StageData{chapter=ch-1,level=32},L);
@@ -1734,7 +1741,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(can&&top&&mine.stars==0&&mine.awakening==2&&Ascension.Totems(mc.id)==own0+3&&Ascension.General(3)==g0[0]&&Ascension.General(4)==g0[1]&&Ascension.General(5)==g0[2]+7,"Test mode: Totems for every hero up to full Ascension, and the real Totems and ranks come back");
   mine.stars=s0; mine.awakening=r0; Ascension.AddTotems(mc.id,-3); Ascension.AddGeneral(5,-7); TestMode.Set(tm); }
 { // the Ascend tab's "next rank" (28 Dec): what it promises is what the ascension gives, the last rank of a star tier included
-  string off=""; foreach(var id in CH.Keys){ var ac=CH[id]; for(int tr=ac.rarity;tr<=5;tr++){ int mx=BattleConfig.RanksIn(tr); var last=Game.BaseStats(ac,cfg,20,mx,2,tr); if(tr<5){ var star=Game.BaseStats(ac,cfg,20,0,2,tr+1); if(last.hp!=star.hp||last.atk!=star.atk||last.def!=star.def||last.spd!=star.spd) off+=" "+id+"/"+tr; } for(int r0=0;r0<mx;r0++){ var a0=Game.BaseStats(ac,cfg,20,r0,2,tr); var b0=Game.BaseStats(ac,cfg,20,r0+1,2,tr); if(b0.hp<=a0.hp||b0.atk<a0.atk||b0.def<a0.def||b0.spd<a0.spd) off+=" "+id+"/"+tr+"+"+r0; } } }
+  string off=""; foreach(var id in CH.Keys){ var ac=CH[id]; for(int tr=ac.rarity;tr<=5;tr++){ int mx=BattleConfig.RanksIn(ac.rarity,tr); var last=Game.BaseStats(ac,cfg,20,mx,2,tr); if(tr<5){ var star=Game.BaseStats(ac,cfg,20,0,2,tr+1); if(last.hp!=star.hp||last.atk!=star.atk||last.def!=star.def||last.spd!=star.spd) off+=" "+id+"/"+tr; } for(int r0=0;r0<mx;r0++){ var a0=Game.BaseStats(ac,cfg,20,r0,2,tr); var b0=Game.BaseStats(ac,cfg,20,r0+1,2,tr); if(b0.hp<=a0.hp||b0.atk<a0.atk||b0.def<a0.def||b0.spd<a0.spd) off+=" "+id+"/"+tr+"+"+r0; } } }
   Check(off=="","Ascend: every rank raises HP and lowers nothing, and a new star keeps what the last rank promised"+off);
 }
 { // the Hearth (28 Dec): every picture measured, and no three heroes cover each other, 16:9 to a long phone

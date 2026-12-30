@@ -25,8 +25,8 @@ namespace Aetherweave
         public static RectTransform Stars(Transform parent, CharacterData c, float size)
         {
             var h = Game.Owned(c.id);
-            int asc = h != null ? h.awakening : 0;
-            if (!Ascension.Climbed(c)) return Stars(parent, c.rarity, asc, size);
+            int asc = h != null ? Ascension.StarSteps(c) : 0;
+            if (!Ascension.Climbed(c)) return Stars(parent, c.rarity, Ascension.StarSteps(c), size);
             int tier = Ascension.Tier(c);
             var row = UI.Node("Stars", parent);
             UI.HLayout(row, 1);

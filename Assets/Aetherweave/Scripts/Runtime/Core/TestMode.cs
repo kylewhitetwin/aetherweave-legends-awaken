@@ -236,6 +236,22 @@ namespace Aetherweave
             return changed;
         }
 
+        /// <summary>The real ranks kept while test mode is on, moved to the 20-rank climb with the save's own (Game.AfterLoad).</summary>
+        public static void ConvertKeptRanks()
+        {
+            if (!PlayerPrefs.HasKey(TotemsKey)) return;
+            var parts = PlayerPrefs.GetString(TotemsKey, "").Split(',');
+            for (int i = 3; i < parts.Length; i++)
+            {
+                var p = parts[i].Split(':'); int stars, rank;
+                var c = p.Length == 3 ? Game.DB.Character(p[0]) : null;
+                if (c == null || !int.TryParse(p[1], out stars) || !int.TryParse(p[2], out rank)) continue;
+                Ascension.ConvertRank(c.rarity, ref stars, ref rank);
+                parts[i] = p[0] + ":" + stars + ":" + rank;
+            }
+            PlayerPrefs.SetString(TotemsKey, string.Join(",", parts)); PlayerPrefs.Save();
+        }
+
         /// <summary>Puts the real Totems back, and each hero to the stars and rank he had: those ranks were bought with test Totems.</summary>
         static void RestoreTotems(SaveData s)
         {

@@ -52606,12 +52606,13 @@
    {
     "id": "gems_chest",
     "name": "Aether Chest",
-    "desc": "A chest of gems for the big spenders of gold. Once a day.",
+    "desc": "A chest of gems and Fang Crystals for the big spenders of gold. Once a day.",
     "kind": "Gems",
     "section": "Exchange",
     "currency": "Gold",
     "price": 4000,
-    "amount": 600,
+    "amount": 400,
+    "fangs": 2,
     "dailyLimit": 1,
     "icon": "gems_chest"
    },

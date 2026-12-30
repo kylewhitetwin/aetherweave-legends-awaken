@@ -64,11 +64,9 @@ namespace Aetherweave
         public static HeroEntry LoanEntry(CharacterData c, StageData st, int level)
         {
             var p = PathOf(st);
-            // the climb runs through every star tier up to 5-star +15
-            int steps = 0;
-            for (int t = c.rarity; t <= 5; t++) steps += BattleConfig.RanksIn(t);
-            int rank = Mathf.RoundToInt(steps * Mathf.Clamp01(p.climb)), tier = c.rarity;
-            while (tier < 5 && rank >= BattleConfig.RanksIn(tier)) { rank -= BattleConfig.RanksIn(tier); tier++; }
+            // the climb runs through every star tier up to full Ascension
+            int rank, tier;
+            BattleConfig.ClimbTo(c.rarity, Mathf.RoundToInt(BattleConfig.ClimbRanks * Mathf.Clamp01(p.climb)), out tier, out rank);
             var own = Game.Owned(c.id);
             var e = new HeroEntry
             {

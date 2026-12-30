@@ -223,6 +223,8 @@ namespace Aetherweave
         public int migrated;
         /// <summary>1 once weapon ranks were doubled for the +10 cap (owner, 23 Dec; old +N became +2N, same power).</summary>
         public int weaponScale;
+        /// <summary>1 once ranks are on the 20-rank climb.</summary>
+        public int ascensionScale;
         /// <summary>Weekly Quests: lifetime counters (hero levels, forges, dungeon floors...), the Monday the week began,
         /// each counter where it stood then, and the chests opened this week.</summary>
         public List<PurchaseCount> stats = new List<PurchaseCount>();
@@ -246,7 +248,7 @@ namespace Aetherweave
         public List<string> trialsDone = new List<string>();
         public List<StageTeam> stageTeams = new List<StageTeam>();   // Chapter XI's split teams (StageRules)
         public List<string> mapFinds = new List<string>();   // war room hidden finds already found (25 Dec): each once, never refilled
-        public string repeatGemsDate = "";
+        public string repeatGemsDate = "", repeatFangsDate = "";
         public int repeatGemsToday;
         public int selectors4, heartsEver, shopBuys, loginsEver;
 

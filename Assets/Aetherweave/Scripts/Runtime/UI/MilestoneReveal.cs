@@ -11,7 +11,7 @@ namespace Aetherweave
     /// into the gem, the gem bursts, and the hero rises before a turning sun with his new power's name and what it does. Each
     /// of the three is bigger than the last: the second adds his pleased face, petals and his line, the third a second burst,
     /// the biggest sun and the max frame. No Ultimate video: not every hero has one, and all of them get the same finale.
-    /// It follows the milestone, not the rank: a 4-star's open at +6, on turning 5-star and at the last rank.
+    /// It follows the milestone, not the rank: a 4-star's open at +5, on turning 5-star and at the last rank.
     /// A tap before the words are up finishes the motion; the next tap closes. Reduce motion fades straight to the words.
     /// </summary>
     public class MilestoneReveal : MonoBehaviour

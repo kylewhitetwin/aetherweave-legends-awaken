@@ -89,8 +89,8 @@ namespace Aetherweave.EditorTools
             LabUtil.Header("Totals");
             foreach (var r in new[] { 3, 4, 5 })
             {
-                int total = 0, max = cfg.MaxAscension(r);
-                for (int i = 0; i < max; i++) total += Mathf.Max(0, cfg.AscCost(r, i));
+                int total = 0, max = BattleConfig.RanksIn(r, r);
+                for (int i = 0; i < max; i++) total += Mathf.Max(0, cfg.AscCost(r, r, i));
                 EditorGUILayout.LabelField(r + "-star: +" + max + " needs " + total + " Totems (about " + Mathf.CeilToInt(total / (float)Mathf.Max(1, cfg.DupTotems(r))) + " duplicates) for +" + (db.battle.AscensionBonus(r, r, max) * 100).ToString("0.#") + "% stats; a full climb to 5 stars gives +" + (db.battle.AscensionBonus(r, 5, 15) * 100).ToString("0.#") + "%");
             }
             LabUtil.Header("Summon rebate (Moonglints)");

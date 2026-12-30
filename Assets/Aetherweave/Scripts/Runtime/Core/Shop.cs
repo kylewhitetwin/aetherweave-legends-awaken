@@ -106,7 +106,7 @@ namespace Aetherweave
                     if (ev == null) return null;
                     EventSys.Save(ev).currency += i.amount;
                     return "+" + i.amount + " " + ev.currencyName + "s";
-                case ShopItemKind.Gems: s.gems += i.amount; return "+" + i.amount.ToString("N0") + " Aether Gems";
+                case ShopItemKind.Gems: s.gems += i.amount; s.fangCrystals += i.fangs; return "+" + i.amount.ToString("N0") + " Aether Gems" + (i.fangs > 0 ? " and " + i.fangs + " Fang Crystal" + (i.fangs > 1 ? "s" : "") : "");
                 case ShopItemKind.Gold: s.gold += i.amount; return "+" + i.amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: Farm.Add(Farm.DishId("atole"), i.amount); return "+" + i.amount + " Atole";   // dishes replaced Wild Tonics
@@ -144,7 +144,7 @@ namespace Aetherweave
             if (i.kind == ShopItemKind.Costume) return "Costume";
             switch (i.kind)
             {
-                case ShopItemKind.Gems: return "×" + i.amount.ToString("N0") + " gems";
+                case ShopItemKind.Gems: return "×" + i.amount.ToString("N0") + " gems" + (i.fangs > 0 ? " · ×" + i.fangs + " Fangs" : "");
                 case ShopItemKind.Gold: return "×" + i.amount.ToString("N0") + " beans";
                 default: return "×" + i.amount;
             }

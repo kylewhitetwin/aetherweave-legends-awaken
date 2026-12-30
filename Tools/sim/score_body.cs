@@ -7,7 +7,7 @@ var inv=System.Globalization.CultureInfo.InvariantCulture;
 // a hero as a player would have him. climb: the share of the whole Ascension climb (through his stars up to 5-star +15).
 // wm: 0 no weapon, 1 his signature (a generic 4-star when he has none), 2 a generic 4-star. rr: the relic's stars. mv: move level
 Func<CharacterData,int,float,int,int,int,int,HeroEntry> Make=(c,L,climb,wm,wa,rr,mv)=>{
-  int steps=0; for(int s0=c.rarity;s0<=5;s0++) steps+=s0*3; int left=Mathf.RoundToInt(steps*Mathf.Clamp01(climb)), tier=c.rarity; while(tier<5 && left>=tier*3){ left-=tier*3; tier++; }
+  int left,tier; BattleConfig.ClimbTo(c.rarity,Mathf.RoundToInt(BattleConfig.ClimbRanks*Mathf.Clamp01(climb)),out tier,out left);
   var s=Game.BaseStats(c,cfg,L,left,5,tier); var t=new ModTotals();
   WeaponData w=wm==1&&SIG.ContainsKey(c.id)?SIG[c.id]:null; if(w==null&&wm>0) foreach(var gw in WP.Values) if(gw.signatureOwner==null&&gw.rarity==4&&gw.CanEquip(c)){ w=gw; break; }
   if(w!=null){ s.atk+=w.Atk(wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }

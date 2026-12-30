@@ -11,12 +11,12 @@ namespace Aetherweave
         public int costPerPull = 100;
         public int multiPullCount = 10;
         [Header("5-star")]
-        [Range(0, 1)] public float baseRate5 = 0.05f;
+        [Range(0, 1)] public float baseRate5 = 0.10f;
         [Tooltip("Pull number after which the 5-star rate starts rising.")]
-        public int softPityStart = 40;
+        public int softPityStart = 20;
         [Range(0, 1)] public float softPityStep = 0.06f;
         [Tooltip("A 5-star is guaranteed on this pull.")]
-        public int hardPity = 50;
+        public int hardPity = 30;
         [Header("4-star")]
         [Range(0, 1)] public float rate4 = 0.13f;
         [Tooltip("A 4-star or better is guaranteed every this many pulls.")]
@@ -215,12 +215,10 @@ namespace Aetherweave
         public int MeldEmbers(int rarity) { return rarity >= 5 ? meldEmbers5 : rarity == 4 ? meldEmbers4 : meldEmbers3; }
         public int TemperCost(int rarity) { return rarity >= 5 ? temperCost5 : rarity == 4 ? temperCost4 : temperCost3; }
 
-        public int MaxAscension(int rarity) { return Mathf.Clamp(rarity, 3, 5) * 3; }
-
-        /// <summary>Totems needed to go from rank asc to asc+1, or -1 at max.</summary>
-        public int AscCost(int rarity, int asc)
+        /// <summary>Totems needed to go from rank asc to asc+1 for a hero born at this rarity, at this star tier, or -1 at max.</summary>
+        public int AscCost(int birth, int tier, int asc)
         {
-            if (asc < 0 || asc >= MaxAscension(rarity)) return -1;
+            if (asc < 0 || asc >= BattleConfig.RanksIn(birth, tier)) return -1;
             return Mathf.Max(1, rankCost);
         }
 

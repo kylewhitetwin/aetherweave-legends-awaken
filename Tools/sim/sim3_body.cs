@@ -1,6 +1,6 @@
 // profile: L, asc (absolute; clamped to rarity max), weapon mode (0 none, 1 signature, 2 generic 4-star), weapon asc, relic rarity (0 none), moves
 Func<CharacterData,int,int,int,int,int,int,HeroEntry> Entry=(c,L,asc,wm,wa,rr,mv)=>{
-  int ma=c.rarity*3; int A=Math.Min(asc,ma);
+  int ma=BattleConfig.RanksIn(c.rarity,c.rarity); int A=Math.Min(asc,ma);
   var s=Game.BaseStats(c,cfg,L,A,5); var t=new ModTotals();
   WeaponData w = wm==1 && SIG.ContainsKey(c.id) ? SIG[c.id] : null; if(wm==2) foreach(var gw in WP.Values) if(gw.signatureOwner==null && gw.rarity==4 && gw.CanEquip(c)) { w=gw; break; }
   if(w!=null){ s.atk+=w.Atk(wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }

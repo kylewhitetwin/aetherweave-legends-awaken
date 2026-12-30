@@ -824,7 +824,7 @@ namespace Aetherweave
             if (statCeil == null)
             {
                 var cfg = Game.DB.battle;
-                int top = Game.DB.gacha != null ? Game.DB.gacha.MaxAscension(5) : 15;
+                int top = BattleConfig.ClimbRanks;
                 int a = 1, d = 1, sp = 1, slow = 999;
                 foreach (var ch in Game.DB.characters)
                 {
@@ -1407,6 +1407,7 @@ namespace Aetherweave
                 UI.Place(fill.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(pad, cy), new Vector2(span * Mathf.Clamp01((asc - 1f) / Mathf.Max(1f, max - 1f)), lineH));
             }
             int nextGem = -1;
+            float gapX = max > 1 ? span / (max - 1f) : span;   // 20 ranks in one tier stand close: the pips shrink to fit, and every fifth is a big one
             RectTransform firstPip = null, nextPip = null;   // where the milestone scene's light starts and ends
             for (int r = 1; r <= max; r++)
             {
@@ -1414,13 +1415,14 @@ namespace Aetherweave
                 bool starStep = tier < 5 && r == max;
                 bool gem = starStep || Ascension.Milestones(c.rarity, tier, r) > Ascension.Milestones(c.rarity, tier, r - 1);
                 if (gem && !done && nextGem < 0) nextGem = r;
+                bool big = BattleConfig.BigNext(c.rarity, tier, r - 1);
                 float x = pad + span * (max > 1 ? (r - 1f) / (max - 1f) : 0f);
                 if (art)
                 {
                     Sprite sp = starStep ? (done ? (starF ?? gemF) : (starE ?? gemE))
                               : gem ? (done ? (tier >= 5 && r == max && starF != null ? starF : gemF) : (r == nextGem && gemN != null ? gemN : gemE))
                               : (done ? pipF : pipE);
-                    float sz = gem ? (done && tier >= 5 && r == max ? 58f : 46f) : 30f;
+                    float sz = gem ? (done && tier >= 5 && r == max ? 58f : 46f) : Mathf.Min(big ? 38f : 30f, gapX * (big ? 1.25f : 0.85f));
                     var im = UI.Image(track, Color.white, sp, "Rank" + r); im.raycastTarget = false; im.preserveAspect = true;
                     UI.Place(im.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, cy), new Vector2(sz, sz));
                     if (gem && done) LivingGem.Attach(im, Ascension.Milestones(c.rarity, tier, r));
@@ -1429,7 +1431,7 @@ namespace Aetherweave
                 }
                 else
                 {
-                    float sz = gem ? 34f : 22f;
+                    float sz = gem ? 34f : Mathf.Min(big ? 28f : 22f, gapX * (big ? 1.2f : 0.8f));
                     var rim = UI.Image(track, done ? UI.GoldBright : (gem ? UI.Sandstone : UI.SandstoneDark), gem ? UI.Diamond : UI.Circle, "Rank" + r);
                     rim.raycastTarget = false;
                     UI.Place(rim.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, cy), new Vector2(sz, sz));
@@ -1445,7 +1447,7 @@ namespace Aetherweave
             }
 
             // what the next rank gives, stat by stat (Kyle, 28 Dec: "I like seeing the ascendancy increase stats")
-            StatGains(left, h, asc < max, cfg.AscStep(c.rarity, tier), cfg.AscensionBonus(c.rarity, tier, asc));
+            StatGains(left, h, asc < max, cfg.AscStep(c.rarity, tier, asc), cfg.AscensionBonus(c.rarity, tier, asc));
 
             // the totems
             var wallet = Widgets.Row(left, 46, 24);
@@ -1478,7 +1480,7 @@ namespace Aetherweave
                 {
                     int have = Ascension.Totems(c.id) + Ascension.General(tier);
                     int lo = int.MaxValue, hi = 0;
-                    for (int r = asc; r < max; r++) { int k = g.AscCost(tier, r); lo = Mathf.Min(lo, k); hi = Mathf.Max(hi, k); }
+                    for (int r = asc; r < max; r++) { int k = g.AscCost(c.rarity, tier, r); lo = Mathf.Min(lo, k); hi = Mathf.Max(hi, k); }
                     string each = lo == hi ? "" : "  ·  later ranks up to " + hi;
                     var note = UI.Text(left, "Costs " + cost + " totems. You have " + have + "." + each, 21, ok ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter);
                     UI.Size(note, -1, 28); note.resizeTextForBestFit = true; note.resizeTextMinSize = 17; note.resizeTextMaxSize = note.fontSize; note.verticalOverflow = VerticalWrapMode.Truncate;

@@ -88,7 +88,7 @@ namespace Aetherweave
         [Tooltip("Totem icons: hero, 3-star, 4-star, 5-star.")]
         public Sprite totemIcon, totem3Icon, totem4Icon, totem5Icon, fangIcon, moonglintIcon;
         [Tooltip("Fang Crystals for each day of the 7-day login calendar.")]
-        public int[] loginFangs = { 2, 2, 3, 2, 2, 3, 5 };
+        public int[] loginFangs = { 3, 3, 4, 3, 3, 4, 6 };
         public int loginDay7Gems = 200;
         [Tooltip("Icons for each archetype, in Personality order: Cheerful, Stoic, Brooding, Fierce, Suave, Gracious, Honorable, Roguish.")]
         public Sprite[] personalityIcons = new Sprite[0];
@@ -228,7 +228,7 @@ namespace Aetherweave
         public int startingGems = 3000;
         public int startingGold = 600;   // ÷10 with cacao beans (owner, 26 Dec)
         public List<CharacterData> startingHeroes = new List<CharacterData>();
-        public int dailyGems = 300;   // owner, 23 Dec: was 500 (Weekly Quests add 500 a week)
+        public int dailyGems = 200;   // Kyle, 30 Dec: was 300; the login gives one more Fang Crystal a day instead
         public int giftCost = 60;
         public int giftBond = 35;
         public int trainCostPerLevel = 25;
