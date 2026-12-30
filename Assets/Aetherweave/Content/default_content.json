@@ -5796,7 +5796,7 @@
    "outro": "stage_9-8_after",
    "place": "",
    "power": 0.48,
-   "attack": 1.357,
+   "attack": 1.628,
    "waves": [
     {
      "enemies": [
@@ -6077,7 +6077,7 @@
    "outro": "stage_10-9_after",
    "place": "",
    "power": 0.94,
-   "attack": 1.238,
+   "attack": 1.486,
    "waves": [
     {
      "enemies": [
@@ -6097,7 +6097,7 @@
    "outro": "",
    "place": "",
    "power": 0.5,
-   "attack": 1.22,
+   "attack": 1.464,
    "waves": [
     {
      "enemies": [
@@ -6295,7 +6295,7 @@
    "outro": "stage_11-6_after",
    "place": "home",
    "power": 0.47,
-   "attack": 1.38,
+   "attack": 1.656,
    "waves": [
     {
      "enemies": [
@@ -6357,7 +6357,7 @@
    "outro": "stage_11-9_after",
    "place": "home",
    "power": 0.65,
-   "attack": 0.9,
+   "attack": 1.08,
    "waves": [
     {
      "enemies": [
@@ -6437,7 +6437,7 @@
    "outro": "stage_11-12_after",
    "place": "home",
    "power": 0.47,
-   "attack": 1.388,
+   "attack": 1.666,
    "waves": [
     {
      "enemies": [
@@ -6506,7 +6506,7 @@
    "outro": "stage_11-14_after",
    "place": "home",
    "power": 0.6,
-   "attack": 0.928,
+   "attack": 1.114,
    "waves": [
     {
      "enemies": [
@@ -6666,7 +6666,7 @@
    "outro": "stage_11-21_after",
    "place": "home",
    "power": 0.61,
-   "attack": 1.389,
+   "attack": 1.667,
    "waves": [
     {
      "enemies": [
@@ -6788,7 +6788,7 @@
    "outro": "stage_11-26_after",
    "place": "home",
    "power": 0.64,
-   "attack": 0.877,
+   "attack": 1.052,
    "waves": [
     {
      "enemies": [
@@ -6969,7 +6969,7 @@
    "outro": "stage_11-26b_after",
    "place": "home",
    "power": 0.44,
-   "attack": 1.092,
+   "attack": 1.31,
    "waves": [
     {
      "enemies": [
