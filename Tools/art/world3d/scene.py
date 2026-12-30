@@ -4,6 +4,7 @@ import world as w,city,numpy as np
 from mathutils import Vector,Euler,noise
 from PIL import Image,ImageDraw,ImageFilter
 sc=bpy.context.scene;D=bpy.data
+import random as _r;R0=_r.Random(3)
 def mat(n,img=None,col=(.8,.8,.8),rough=.85,spec=.15,metal=0,vc=False,emit=0,bump=0,scale=8,var=.25):
     m=D.materials.new(n);m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Roughness'].default_value=rough;b.inputs['Specular IOR Level'].default_value=spec;b.inputs['Metallic'].default_value=metal;L=t.links.new
     if img:
@@ -40,13 +41,28 @@ for j in range(ny+1):
         a,b=(i/nx*2-1)*w.HX,(j/ny*2-1)*w.HZ;x,y=a/w.S+w.C[0],b/w.S+w.C[1];V.append((a,b,.012+w.hgt(x,y)*w.S));UV.append((x/64+.5,y/40+.5))
 F=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]
 import shutil;shutil.copy(w.A+'world_painting.bytes','/tmp/wm/paint.jpg');obj('land',V,F,mat('land','/tmp/wm/paint.jpg'),[UV[k] for f in F for k in f],True)
-la,lb=w.paper(*w.LAKE);q=72;rw=[2.62*(1+.035*math.sin(i*.61)+.025*math.sin(i*.27+1)) for i in range(q)];obj('lake',[(la+math.cos(i*6.28319/q)*rw[i]*w.S,lb+math.sin(i*6.28319/q)*rw[i]*.97*w.S,.024) for i in range(q)],[tuple(range(q))],mat('lake','/tmp/wm/paint.jpg',rough=.25,spec=.4),[(.375+math.cos(i*6.28319/q)*.045,.33+math.sin(i*6.28319/q)*.07) for i in range(q)]);obj('shore',[(la+math.cos(i*6.28319/q)*rw[i]*1.045*w.S,lb+math.sin(i*6.28319/q)*rw[i]*1.02*w.S,.020) for i in range(q)],[tuple(range(q))],mat('shore',col=(.62,.42,.18)))
-v,f,col,(va,vb,vh)=w.volcano();obj('vol',v,f,volmat(),None,True,{'c':[(*c,1) for c,l in col],'e':[(*(np.array((1,.2,.02))*l),1) for c,l in col]})
-obj('crater',[(va+math.cos(i*.4488)*.34*w.S,vb+math.sin(i*.4488)*.34*w.S,vh-.05) for i in range(14)],[tuple(range(14))],mat('lava',col=(1,.28,.03),emit=5))
+import os
+LK=w.seen(*w.LAKE,1.6);VO=w.seen(*w.VOL,2.4)
+if LK:
+    la,lb=w.paper(*w.LAKE);q=72;rw=[(3.75 if w.WHOLE else 2.62)*(1+.035*math.sin(i*.61)+.025*math.sin(i*.27+1)) for i in range(q)];obj('lake',[(la+math.cos(i*6.28319/q)*rw[i]*w.S,lb+math.sin(i*6.28319/q)*rw[i]*.97*w.S,.024) for i in range(q)],[tuple(range(q))],mat('lake','/tmp/wm/paint.jpg',rough=.25,spec=.4),[(.375+math.cos(i*6.28319/q)*.045,.33+math.sin(i*6.28319/q)*.07) for i in range(q)]);obj('shore',[(la+math.cos(i*6.28319/q)*rw[i]*1.045*w.S,lb+math.sin(i*6.28319/q)*rw[i]*1.02*w.S,.020) for i in range(q)],[tuple(range(q))],mat('shore',col=(.62,.42,.18)))
+def rockmesh(q):
+    v,f,col,k=q;obj('vol',v,f,volmat(),None,True,{'c':[(*c,1) for c,l in col],'e':[(*(np.array((1,.2,.02))*l),1) for c,l in col]});return k
+for q in w.peaks():rockmesh(q)
+if VO:
+    va,vb,vh=rockmesh(w.mountain(*w.VOL,2.75*(1.2 if w.WHOLE else 1),3.0*(1.45 if w.WHOLE else 1),0,True));u=w.S*w.BIG
+    obj('crater',[(va+math.cos(i*.4488)*.31*u,vb+math.sin(i*.4488)*.31*u,vh+.004) for i in range(14)],[tuple(range(14))],mat('lava',col=(1,.28,.03),emit=2.2))
 sm=mat('smoke',col=(.72,.68,.66));sm.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.55
 def ball(n,x,y,z,r,m,sq=1):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=r,location=(x,y,z));o=bpy.context.object;o.scale.z=sq;o.data.materials.append(m);bpy.ops.object.shade_smooth();return o
-for i in range(8):ball('s',va+.05*i+.05*i*i*.35,vb+.03*i,vh+.10+i*.15,.09+i*.027,sm)
+z_=w.S/.58*(1.4 if w.WHOLE else 1)
+if VO:
+    for i in range(8):ball('s',va+(.05*i+.05*i*i*.35)*z_,vb+.03*i*z_,vh+(.10+i*.15)*z_,(.09+i*.027)*z_,sm)
+cl=mat('cloud',col=(.93,.93,.95));cl.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.5
+for i,(u,v_) in enumerate(((.652,.30),(.672,.262),(.644,.245),(.625,.195),(.652,.13))):
+    x,y=(u-.5)*64,(v_-.5)*40
+    if w.inside(x,y)>.25:
+        a,b=w.paper(x,y)
+        for k in range(6):ball('cl',a+(k-2.5)*.42*w.S,b+R0.uniform(-.15,.15)*w.S,(2.3+R0.uniform(-.1,.25))*w.S,(.34-.07*abs(k-2.5))*w.S,cl,.42)
 # ---------------- paper ----------------
 W,H=2048,1280;P=Image.new('RGB',(W,H),(196,152,96));d=ImageDraw.Draw(P);import random;R=random.Random(2)
 for i in range(9000):x,y=R.random()*W,R.random()*H;l=R.uniform(10,60);a=R.random()*6.28;k=R.choice([(214,172,114),(176,130,78),(204,160,102)]);d.line([x,y,x+math.cos(a)*l,y+math.sin(a)*l],fill=k,width=R.randint(1,4))
@@ -137,8 +153,10 @@ mg=mat('mg',col=(1,.36,.02),rough=.8)
 for x,y in((7.7,4.75),(-7.75,-4.8),(8.6,-4.6),(8.95,-4.3),(8.75,-4.95)):
     for i in range(16):a=i*2.4;r=.045*math.sqrt(i);ball('m',x+math.cos(a)*r,y+math.sin(a)*r,.12+.05*(1-i/16),.055,mg)
 # Tezca in jade, on Tonatitlan's shore stone
-sx,sy,_=[s for s in w.STONES if s[2]][0];ax,ay=w.paper(sx,sy);z=.12+w.hgt(sx,sy)*w.S;lathe('tz',ax,ay,[(.13,0),(.135,.05),(.07,.1),(.10,.2),(.075,.30),(.03,.36)],jade,20,z);ball('th',ax,ay-.01,z+.40,.085,jade)
-for s in(-1,1):lathe('te',ax+s*.045,ay,[(.032,0),(.004,.09)],jade,8,z+.45)
+T_=[s for s in w.STONES if s[2]]
+if T_ or w.WHOLE:
+    sx,sy=T_[0][:2] if T_ else (-8.4,3.6);ax,ay=w.paper(sx,sy);z=(.12 if T_ else 0)+w.hgt(sx,sy)*w.S;lathe('tz',ax,ay,[(.13,0),(.135,.05),(.07,.1),(.10,.2),(.075,.30),(.03,.36)],jade,20,z);ball('th',ax,ay-.01,z+.40,.085,jade)
+    for s in(-1,1):lathe('te',ax+s*.045,ay,[(.032,0),(.004,.09)],jade,8,z+.45)
 # ---------------- light and camera ----------------
 L=D.lights.new('s','SUN');L.energy=2.9;L.angle=.05;L.color=(1,.88,.70);lo=D.objects.new('s',L);lo.rotation_euler=(math.radians(46),0,math.radians(-48));sc.collection.objects.link(lo)
 wd=D.worlds.new('w');sc.world=wd;wd.use_nodes=True;bg=wd.node_tree.nodes['Background'];bg.inputs[0].default_value=(.72,.66,.72,1);bg.inputs[1].default_value=.30
@@ -146,13 +164,20 @@ cam=D.cameras.new('c');co=D.objects.new('c',cam);sc.collection.objects.link(co);
 sc.render.engine='CYCLES';sc.cycles.use_denoising=True;sc.cycles.max_bounces=3;sc.cycles.diffuse_bounces=2;sc.cycles.glossy_bounces=2;sc.cycles.transparent_max_bounces=12;sc.cycles.sample_clamp_indirect=4;sc.view_settings.view_transform='Standard';sc.render.use_persistent_data=True;sc.render.image_settings.file_format='PNG'
 def shot(name,yaw=0,pitch=50,dist=16.1,look=(-.85,-.95),W=1307,H=735,spp=32):
     e=Euler((math.radians(90-pitch),0,-math.radians(yaw)));co.rotation_euler=e;co.location=Vector((*look,0))-(e.to_matrix()@Vector((0,0,-1)))*dist;sc.render.resolution_x=W;sc.render.resolution_y=H;sc.cycles.samples=spp;sc.render.filepath=name;t=time.time();bpy.ops.render.render(write_still=True);print('SHOT',name,round(time.time()-t,1))
-SH=[(0,50,16.1,(-.85,-.95),5,.5),(-2,43,5.9,(-.6,.6),9,.4),(5,45,6.6,(4.3,1.2),8,.4),(-6,43,6.2,(-4.6,.1),8,.4),(7,42,7.2,(8.3,.6),7,.3)]
-def film(p,i,n,**k):
-    yaw,pit,d,(x,y),sw,mv=SH[p];q=i/(n-1)-.5;shot(k.pop('name'),yaw+q*sw,pit-q*1.5,d*(1-q*.03),(x+q*mv,y),**k)
+V=w.VIEW
+from bpy_extras.object_utils import world_to_camera_view as wc
+def film(name,p,i,n,**k):
+    yaw,pit,d,(x,y),sw,mv=p;q=i/(n-1)-.5;shot(name,yaw+q*sw,pit-q*1.5,d*(1-q*.03),(x+q*mv,y),**k)
+P={'whole':[(0,53,14.9,(-.75,-.75),5,.4),(-5,45,7.6,(-3.4,1.0),7,.6),(6,45,7.8,(3.9,-.9),7,.6)],'middle':[(-2,43,6.4,(-.6,.6),8,.4)],'north':[(-6,42,5.2,(-4.6,1.9),9,.4),(5,42,5.0,(4.6,1.0),9,.4)],'south':[(-5,40,5.4,(-3.2,-.3),9,.4),(5,42,5.2,(3.9,-.9),9,.4)],'east':[(4,42,5.0,(.7,.8),9,.4)],'coast':[(-3,42,5.6,(.2,-.4),9,.5)]}[V]
 if __name__=='__main__':
-    if sys.argv[1]=='pics':
-        pass
-        for p in range(4,5):film(p,4,9,name='/tmp/wm/p%d.png'%p,spp=40)
-    else:
-        for p in range(5):
-            for i in range(8):film(p,i,8,name='/tmp/wm/f/%d_%d.png'%(p,i),W=1024,H=576,spp=10)
+    m=sys.argv[1]
+    for j,p in enumerate(P):
+        if m=='pics':film('/tmp/wm/n_%s%d.png'%(V,j),p,4,9,spp=44 if j==0 else 28)
+        elif m=='quick':film('/tmp/wm/n_%s%d.png'%(V,j),p,4,9,W=1024,H=576,spp=8)
+        else:
+            for i in range(8):film('/tmp/wm/f/%s%d_%d.png'%(V,j,i),p,i,8,W=1024,H=576,spp=9)
+        if V=='whole' and j==0 and m!='film':
+            import json;bpy.context.view_layer.update();o={}
+            for nm,(x,y) in dict(I=w.LAKE,II=(-1.7,9.2),III=(-10.9,13.6),IV=(-21.6,.8),V=(20.8,6.6),VI=(5.4,11.6),VII=(7.8,2.4),VIII=(11.9,-11.9),IX=(24.6,-12.6),X=(-1.9,3.0)).items():
+                a,b=w.paper(x,y);k=wc(sc,co,Vector((a,b,.1)));o[nm]=(k.x,1-k.y)
+            json.dump(o,open('/tmp/wm/badges.json','w'))
