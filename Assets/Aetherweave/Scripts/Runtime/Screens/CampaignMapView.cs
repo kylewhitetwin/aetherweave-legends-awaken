@@ -72,7 +72,7 @@ namespace Aetherweave
         void ApplyView()
         {
             worldRoot.localScale = new Vector3(viewS, viewS, viewS);
-            worldRoot.localPosition = new Vector3(-viewC.x * viewS, 0f, -viewC.y * viewS);
+            worldRoot.localPosition = new Vector3(-viewC.x * viewS, 0.009f * (1f - Mathf.Min(1f, viewS)), -viewC.y * viewS);   // zoomed out the flat sea would sink into the paper: lift it
         }
 
         /// <summary>The first view: where it was left this session, else on Tezca's stone at chapter zoom.</summary>
@@ -374,6 +374,7 @@ namespace Aetherweave
             ClampView();
             bool changed = viewC.x != lastC.x || viewC.y != lastC.y || viewS != lastS || riseR != lastR || revealRise != lastRise;
             ApplyView();
+            if (changed) SizeFoes();
             if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); if (city != null) UpdateCityPlane(); }
             lastC = viewC; lastS = viewS; lastR = riseR; lastRise = revealRise;
             if (city != null) { citySavedC = viewC; citySavedS = viewS; citySavedId = city.id; }
@@ -441,20 +442,29 @@ namespace Aetherweave
             badgeLayer.SetSiblingIndex(labelLayer != null ? labelLayer.GetSiblingIndex() + 1 : 0);
             for (int c = 0; c < RegionAt.Length && city == null; c++)   // no chapter badges on a city's map
             {
-                if (!chapterOpen[c]) continue;
+                if (!chapterOpen[c] || (c == 0 && chapterOpen[10])) continue;   // the siege's seal stands for the capital
                 int ch = c;
-                string name = Game.DB.ChapterName(c);
-                string label = string.IsNullOrEmpty(name) ? "Chapter " + Roman[c] : name.StartsWith("Chapter") ? name : Roman[c] + "  " + name;   // owner screenshot: "I Chapter I" doubled the numeral
-                var b = UI.Button(badgeLayer, label, () =>
+                // a round seal with the chapter's number, so the painting stays in sight: gold for a chapter the story has
+                // left behind, jade for the one it is in
+                bool here = c == StoryAt();
+                var rim = UI.Image(badgeLayer, new Color32(44, 24, 14, 255), UI.Circle, "Seal" + Roman[c]);
+                var rt = rim.rectTransform;
+                rt.sizeDelta = new Vector2(100f, 100f);
+                var face = UI.Image(rim.transform, here ? new Color32(30, 140, 112, 255) : new Color32(226, 176, 78, 255), UI.Circle, "Face");
+                face.raycastTarget = false; UI.Fill(face.rectTransform, 7f, 7f, 7f, 7f);
+                var num = UI.Text(rim.transform, Roman[c], 38, here ? new Color32(255, 248, 226, 255) : new Color32(58, 32, 16, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                num.raycastTarget = false; UI.Fill(num.rectTransform);
+                var b = rim.gameObject.AddComponent<UnityEngine.UI.Button>();
+                b.targetGraphic = rim;
+                b.onClick.AddListener(() =>
                 {
                     var w = WorldAt(RegionAt[ch].x, RegionAt[ch].y);
                     GlideTo(new Vector2(w.x, w.z), ChapterS);
                     AudioManager.I.Sfx("choice");
-                }, BtnStyle.Dark, 27);
-                var rt = b.GetComponent<RectTransform>();
-                rt.sizeDelta = new Vector2(Mathf.Min(460f, 60f + label.Length * 15f), 80f);
-                var cg = b.gameObject.AddComponent<CanvasGroup>();
-                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + Vector3.up * 0.9f, rt = rt, cg = cg });
+                    string name = Game.DB.ChapterName(ch);
+                    GameRoot.I.Toast(string.IsNullOrEmpty(name) ? "Chapter " + Roman[ch] : name);
+                });
+                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + Vector3.up * 0.4f, rt = rt, cg = rim.gameObject.AddComponent<CanvasGroup>() });
             }
             nextArrow = UI.Text(root, "➤", 46, new Color32(120, 236, 190, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold).rectTransform;
             nextArrow.anchorMin = nextArrow.anchorMax = new Vector2(0.5f, 0.5f);

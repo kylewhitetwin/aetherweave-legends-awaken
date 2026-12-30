@@ -244,6 +244,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 { bool mapWas=Settings.StoryMap, listWas=CampaignScreen.FromList; Settings.StoryMap=true; CampaignScreen.FromList=false;
   { // the Story map beside the side menu (Kyle, 28 Dec): the whole paper lies between the buttons on 16:9 and on a long phone
     bool fit=true; foreach(float w in new[]{1920f,2400f}) { var win=new Vector4(180f/w*2f-1f,200f/1080f*2f-1f,(w-10f)/w*2f-1f,(1080f-118f)/1080f*2f-1f); var f=CampaignMapScreen.FitCamera(win,42f,w/1080f); if(f.z<12f||f.z>20f) fit=false; }
+    { string tf=CampaignMapScreen.TrailFaults(); Check(tf=="","the story trail: roads on land, Aldent's ships at sea "+tf); }
     Check(fit,"the Story map's camera finds room for the whole map beside the menu"); Check(GameRoot.NavGroup(ScreenId.CampaignMap3D)==ScreenId.Campaign,"the map lights Story in the side menu"); }
   Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");
   CampaignScreen.FromList=true;

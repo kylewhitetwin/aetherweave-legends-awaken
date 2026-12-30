@@ -68,6 +68,7 @@ namespace Aetherweave
             DestroyTiles();
             DestroyCity();
             DestroyTravel();
+            foes.Clear(); FreePainting();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
@@ -108,6 +109,7 @@ namespace Aetherweave
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
             ReadProgress();   // which chapters are drawn and raised
+            if (city == null) LoadPainting();
             if (!previewAll && city == null) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
             BuildRoom();
             BuildParchment();
@@ -115,7 +117,7 @@ namespace Aetherweave
             if (city != null) BuildCity();   // a city's own map (CampaignCityMap): its plan and buildings instead of the world's land
             else BuildTiles();
             BuildBoard();
-            if (city == null) { BuildHarbours(); BuildFindsAndSpots(); }
+            if (city == null) { BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); }
             StartView();
             UpdateCamera(0f);
         }
