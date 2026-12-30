@@ -167,6 +167,7 @@ namespace Aetherweave
                         Game.Commit();
                         GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                     });
+                    if (Has3DWorld()) add(world3D ? "Show Muse's painted world" : "Show the 3D world", () => { oldWorld = world3D; savedS = 0f; GameRoot.I.Navigate(ScreenId.CampaignMap3D); });
                     add(previewAll ? "Turn the whole-map preview off" : "Preview the whole Act 1 map", TogglePreview);
                 }
                 UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);

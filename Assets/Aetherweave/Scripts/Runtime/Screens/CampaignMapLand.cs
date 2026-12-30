@@ -30,7 +30,7 @@ namespace Aetherweave
             new Vector2(0.31f, 0.65f),   // XI   The siege: Tonatitlan again (its land is Chapter I's, see LandOf)
         };
         /// <summary>Extra centres that belong to a chapter's region (the isthmus is crossed on the way to Intipacha).</summary>
-        static readonly Vector3[] RegionExtra = { new Vector3(0.69f, 0.37f, 7f) };   // the isthmus is crossed on the way to Intipacha
+        static Vector3[] RegionExtra = { new Vector3(0.69f, 0.37f, 7f) };   // the isthmus is crossed on the way to Intipacha
         [AutoStaticsCleanup] static bool[] chapterOpen = { true, false, false, false, false, false, false, false, false, false, false };
 
         /// <summary>The map region a chapter plays in (past the eleventh, the capital's).</summary>
@@ -99,6 +99,7 @@ namespace Aetherweave
         static void BuildTravelRoads()
         {
             travelRoads.Clear(); travelRoadTo.Clear();
+            if (world3D) return;   // its roads are in the ground
             for (int i = 0; i < Legs.Length && i + 1 < RegionAt.Length; i++)
             {
                 var L = Legs[i];
@@ -139,12 +140,13 @@ namespace Aetherweave
         // the relief
         // ---------------------------------------------------------------------
 
-        static readonly Vector2 VolcanoAt = new Vector2(0.215f, 0.63f), Volcano2At = new Vector2(0.20f, 0.68f);   // the twin volcanoes west of the lake
+        static Vector2 VolcanoAt = new Vector2(0.215f, 0.63f), Volcano2At = new Vector2(0.20f, 0.68f);   // the twin volcanoes west of the lake
         static readonly Vector2 CloudPeakAt = new Vector2(0.655f, 0.285f);
 
         /// <summary>Height of the land in world units at a point (0 at sea, in the lakes and in blank regions).</summary>
         static float Height(float u, float v, float f)
         {
+            if (world3D && landData != null) return Raw3D(u, v) * Mathf.Clamp01(1f - Blank(u, v) * 2f);
             if (f <= 0f) return 0f;
             float m; int reg = Region(u, v, out m);
             float n1 = Mathf.PerlinNoise(u * 9f + 1.3f, v * 9f + 7.1f), n2 = Mathf.PerlinNoise(u * 23f + 5f, v * 23f + 1f);

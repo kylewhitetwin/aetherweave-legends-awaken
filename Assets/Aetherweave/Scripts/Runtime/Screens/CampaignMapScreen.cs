@@ -41,7 +41,7 @@ namespace Aetherweave
         Button skipBtn;
 
         // the camera after the unroll: fixed above the parchment (the world slides and scales under it instead)
-        static float Pitch { get { return cityStands ? CityPitch : 62f; } }
+        static float Pitch { get { return cityStands || (city == null && world3D) ? CityPitch : 62f; } }
         [AutoStaticsCleanup] static bool cityStands;           // the open map is the 3D city
         bool dragging; Vector2 dragLast, dragStart; float pinchLast, dragStartTime;
 
@@ -70,7 +70,7 @@ namespace Aetherweave
             DestroyCity();
             FreeTable();
             DestroyTravel();
-            foes.Clear(); FreePainting();
+            foes.Clear(); FreePainting(); Free3DWorld();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
@@ -112,17 +112,19 @@ namespace Aetherweave
 
             if (actShown != 0 && !Game.Act2Started) actShown = 0;
             if (actShown != 0) city = null;
+            UseWorld(city == null && !oldWorld && Has3DWorld());   // our own 3D world, or Muse's painted one (a city's own map uses neither)
             ReadProgress();   // which chapters are drawn and raised
-            if (city == null) LoadPainting();
+            if (city == null && !world3D) LoadPainting();
             if (!previewAll && city == null && actShown == 0) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
             cityStands = city != null && HasModel(quality);
             BuildRoom();
             BuildParchment();
             BuildWorldRoot();
             if (city != null) BuildCity();   // a city's own map (CampaignCityMap): its plan and buildings instead of the world's land
+            else if (world3D) Build3DWorld();
             else BuildTiles();
             BuildBoard();
-            if (city == null && actShown == 0) { BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); }
+            if (city == null && actShown == 0) { if (!world3D) BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); if (world3D) Trail3D(); }
             if (city == null) ClearTreesFromStones();
             StartView();
             UpdateCamera(0f);
@@ -175,13 +177,14 @@ namespace Aetherweave
                 // a newly reached chapter inks itself in (it has the camera meanwhile)
                 if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
                 UpdateView(dt);
-                if (city != null) LeanCity(dt);
+                if (city != null) LeanCity(dt); else if (world3D) LeanWorld(dt);
                 UpdateCamera(1f);
             }
             AnimateRoom(dt);
             AnimateMap(Time.unscaledTime);
             bool risen = !unrolling && landWave >= MapW * 0.5f + 3.4f && (revealPhase == 0 || revealPhase == 5);
             if (city != null) BeforeCityBoard(risen);
+            if (city == null && world3D) { Update3DWorld(); ShowTrail3D(risen); }
             UpdateBoard(dt, risen);   // the piece and labels wait for any reveal
             if (city != null) AfterCityBoard(dt);
         }

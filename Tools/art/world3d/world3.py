@@ -7,6 +7,8 @@ import os
 import terra as t3,spots as SP
 VIEW=os.environ.get('VIEW','whole')   # which part of the world lies on the paper
 C,S={'whole':((0,0),.2328),'full':((0,0),.80),**{'c%d'%k:(v,.80) for k,v in {**__import__('spots').CH,1:(-12.2,5.2),11:(18.4,-3.4),12:(-24.0,8.2)}.items()}}[VIEW];HX,HZ=(25.6,16.0) if VIEW=='full' else (7.45,4.45);WHOLE=VIEW=='whole'
+LITE=os.environ.get('LITE')=='1'
+GAME=os.environ.get('GAME')=='1'   # building the game's own model (export_a.py): no stones, ships or people here, the game places those
 BIG=2.0 if WHOLE else 1.0;TB=1.65 if WHOLE else 1.0
 IM=Image.open(A+'world_painting.bytes').convert('RGB');PX=np.asarray(IM.filter(ImageFilter.GaussianBlur(5)),float);PW,PH=IM.size
 def pix(x,y):return PX[min(PH-1,max(0,int((.5-y/40)*PH))),min(PW-1,max(0,int((x/64+.5)*PW)))]
@@ -21,15 +23,17 @@ FL=[(t3.PL[k],PR[k]*BIG*(.88 if WHOLE else 1)) for k in PR];ZB=1.35 if WHOLE els
 NX,NY=(1280,800) if VIEW=='full' else (1000,600) if os.environ.get('FINE') else (640,384)
 gx_,gy_=np.meshgrid(np.linspace(-HX,HX,NX),np.linspace(-HZ,HZ,NY));WXs,WYs=gx_/S+C[0],gy_/S+C[1]
 T=t3.build(WXs,WYs,BIG,FL)
-_e=np.minimum(HX-np.abs(gx_),HZ-np.abs(gy_));_k=t3.ss(_e/.55);T['h']=np.where(T['h']>.05,.05+(T['h']-.05)*(.12+.88*_k),T['h'])   # low at the paper's edge, like the city
+_e=np.minimum(HX-np.abs(gx_),HZ-np.abs(gy_));_k=t3.ss(_e/.55) if VIEW!='full' else 1.0;T['h']=np.where(T['h']>.05,.05+(T['h']-.05)*(.12+.88*_k),T['h'])   # low at the paper's edge, like the city
 def cell(x,y):a,b=paper(x,y);return min(NY-1,max(0,int(round((b/HZ+1)/2*(NY-1))))),min(NX-1,max(0,int(round((a/HX+1)/2*(NX-1)))))
 def raw(x,y):return float(T['h'][cell(x,y)])
 def hgt(x,y):return max(0,raw(x,y))*ZB
 def biome(x,y):j,i=cell(x,y);return t3.BN[int(T['W'][:,j,i].argmax())]
 # --- city.py's pieces, placed small on the paper
+ANC=[(0.,0.,0)];CUR=[0];TAG={}   # (x, y, kind); kinds: 0 landmark, 1 tree that stays when zoomed out, 2 the other trees and maize, 3 road pieces, 4 causeways
+def anchor(x,y,k):ANC.append((x,y,k));CUR[0]=len(ANC)-1
 PITCH=[0];_add=city.add;XF=[0,0,0,1,0];BG=[1]
 def add(mat,vs,fs,*a,**k):
-    _add(mat,vs,fs,*a,**k);V=city.M[mat][0];n=len(vs);ox,oy,oz,s,t=XF;c,q=math.cos(t),math.sin(t)
+    f0=len(city.M[mat][1]) if mat in city.M else 0;_add(mat,vs,fs,*a,**k);V=city.M[mat][0];n=len(vs);TAG.setdefault(mat,[]).extend([CUR[0]]*(len(city.M[mat][1])-f0));ox,oy,oz,s,t=XF;c,q=math.cos(t),math.sin(t)
     if PITCH[0]:g,k_=math.cos(PITCH[0]),math.sin(PITCH[0]);V[-n:]=[(x,y*g+z*k_,z*g-y*k_) for x,y,z in V[-n:]]
     V[-n:]=[(ox+s*(x*c-y*q),oy+s*(x*q+y*c),oz+s*z) for x,y,z in V[-n:]]
 city.add=add
@@ -63,15 +67,16 @@ def tonatitlan():
         if min(abs(math.cos(q)),abs(math.sin(q)))<.12:continue
         put(lambda:c.tree(0,0,R.uniform(3.4,4.8)),math.cos(q)*130,math.sin(q)*130,0,1.7)
     # Canon (Kyle, 30 Dec): three causeways, north, south and west. The east is open water: a water gate, a stone landing and canoes
-    ln=(3.05*(1.28 if WHOLE else 1)/k)-118+9
+    ln=(3.05*(1.28 if WHOLE else 1)/k)-118+9;anchor(*LAKE,4)
     for ang in(math.pi/2,math.pi,-math.pi/2):
         XF[:]=[base[0]+math.cos(ang)*118*k*S,base[1]+math.sin(ang)*118*k*S,base[2]-6*k*S,k*S,ang];g=ln*.52
         c.box(0,-7,g-6,7,0,8,'stone');c.box(g+6,-7,ln,7,0,8,'stone');c.box(g-7,-6,g+7,6,6.6,8.4,'wood',(1.6,1.3,1))   # the wooden bridge that lifts off the gap
         for sg in(-1,1):XF[2]=base[2];c.fr(-9,sg*13-6,3,sg*13+6,0,22,1,'stone');c.fr(-11,sg*13-8,5,sg*13+8,22,30,6,'red')
-    XF[:]=[base[0]+118*k*S,base[1],base[2]-6*k*S,k*S,0]
+    anchor(*LAKE,0);XF[:]=[base[0]+118*k*S,base[1],base[2]-6*k*S,k*S,0]
     c.box(0,-16,9,16,0,5,'stone',(1.1,1.05,.95));c.box(9,-12,14,12,0,2.6,'stone',(1.1,1.05,.95))
     for sg in(-1,1):XF[2]=base[2];c.fr(-9,sg*13-5,1,sg*13+5,0,16,1,'stone');c.fr(-10,sg*13-6,2,sg*13+6,16,21,4,'red')
     if not WHOLE:
+        anchor(*LAKE,4)
         for x_,y_,t_ in((1.98,.62,.5),(2.35,-.45,-.3),(2.62,.30,.25),(2.2,1.35,2.2)):
             q,w=paper(LAKE[0]+x_,LAKE[1]+y_);XF[:]=[q,w,.022*S,.036*S,t_];c.canoe(0,0,0,5)
         q,w=paper(LAKE[0]+3.0,LAKE[1]+.62);XF[:]=[q,w,.02*S,.05*S,.25];c.box(-5,-1.1,4,1.1,.6,1.2,'wood',(1.5,1.25,1));[c.cyl(p_,e_,-1,2,.25,.2,'wood',5) for p_ in(-4.6,-1.5) for e_ in(-1.1,1.1)]
@@ -147,7 +152,7 @@ def carve():
     for x,y,z,a,b,c in E:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=14,location=(x,y,z));o=bpy.context.object;o.scale=(a,b,c);bpy.ops.object.transform_apply(scale=True,location=True,rotation=False);obs.append(o)
     for o in obs:o.select_set(True)
-    bpy.context.view_layer.objects.active=obs[0];bpy.ops.object.join();o=bpy.context.object;m=o.modifiers.new('r','REMESH');m.mode='VOXEL';m.voxel_size=.17;q=o.modifiers.new('s','SMOOTH');q.iterations=7;q.factor=.6
+    bpy.context.view_layer.objects.active=obs[0];bpy.ops.object.join();o=bpy.context.object;m=o.modifiers.new('r','REMESH');m.mode='VOXEL';m.voxel_size=.17 if not LITE else .30;q=o.modifiers.new('s','SMOOTH');q.iterations=7;q.factor=.6
     me=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh();HEAD=([tuple(v.co) for v in me.vertices],[tuple(p.vertices) for p in me.polygons]);bpy.data.objects.remove(o)
 SMOOTH=[]   # heads: drawn smooth by the scene
 def olmec(x,y):
@@ -306,7 +311,7 @@ def deck(r=5.2):
     for i in range(6):q=i*1.047;c.cyl(math.cos(q)*r*.85,math.sin(q)*r*.85,-3,1.7,.45,.4,'wood',5)
 def path3():
     c=city;FS=1.9 if WHOLE else 1
-    for p in t3.SEA:
+    for p in ([] if GAME else t3.SEA):
         for x,y in spline(p,.8 if WHOLE else .38):
             if inside(x,y)<0 or raw(x,y)>-.02 or any(math.dist((x,y),v)<.45 for v in SP.ST.values()):continue
             a,b=paper(x,y);XF[:]=[a,b,.012,.075*S*FS,0];c.cyl(0,0,0,.4,1.0,.9,'aw_gold',8,(1.5,1.25,.8))
@@ -319,7 +324,7 @@ def path3():
             if len(run)>1:
                 (x0,y0),(x1,y1)=run[0],run[-1];l=math.dist(run[0],run[-1]);t=math.atan2(y1-y0,x1-x0);e=.16
                 x0-=math.cos(t)*e;y0-=math.sin(t)*e;x1+=math.cos(t)*e;y1+=math.sin(t)*e;z0,z1=max(.5,hgt(x0,y0))*S,max(.5,hgt(x1,y1))*S;W_=.17*(1.35 if WHOLE else 1);m=max(8,int((l+.4)/.10));sg_=.22*S*(l+.3)/1.5
-                P_=[(x0+(x1-x0)*j/m,y0+(y1-y0)*j/m,z0+(z1-z0)*j/m-sg_*math.sin(math.pi*j/m)+.02*S) for j in range(m+1)]
+                anchor((x0+x1)/2,(y0+y1)/2,3);P_=[(x0+(x1-x0)*j/m,y0+(y1-y0)*j/m,z0+(z1-z0)*j/m-sg_*math.sin(math.pi*j/m)+.02*S) for j in range(m+1)]
                 for j in range(m):
                     a,b=P_[j],P_[j+1];ax,ay=paper((a[0]+b[0])/2,(a[1]+b[1])/2);k=S*W_;XF[:]=[ax,ay,(a[2]+b[2])/2,k,t];h_=(math.dist(a[:2],b[:2])/W_)/2;c.box(-h_*.8,-1,h_*.8,1,-.12,.08,'wood',(1.7,1.35,1.0))
                     for g in(-1,1):c.box(-h_*1.05,g*1.05-.09,h_*1.05,g*1.05+.09,.85+.5*abs(j/m*2-1)**2,1.05+.5*abs(j/m*2-1)**2,'thatch',(1.25,1.1,.8));c.box(-.06,g*1.05-.06,.06,g*1.05+.06,0,1.0,'thatch')
@@ -334,18 +339,26 @@ def path3():
             if wet:run.append((x,y));continue
             if len(run)>1:
                 (x0,y0),(x1,y1)=run[0],run[-1];l=math.dist(run[0],run[-1])
-                if .15<l<2.4:a,b=paper((x0+x1)/2,(y0+y1)/2);k=.1*S*(1.6 if WHOLE else 1);XF[:]=[a,b,.02,k,math.atan2(y1-y0,x1-x0)];h=l/2/.1/(1.6 if WHOLE else 1)+1;c.bridge(-h,-1.9,h,1.9,True)
+                if .15<l<2.4:anchor((x0+x1)/2,(y0+y1)/2,3);a,b=paper((x0+x1)/2,(y0+y1)/2);k=.1*S*(1.6 if WHOLE else 1);XF[:]=[a,b,.02,k,math.atan2(y1-y0,x1-x0)];h=l/2/.1/(1.6 if WHOLE else 1)+1;c.bridge(-h,-1.9,h,1.9,True)
             run=[]
     if WHOLE:return
     for k,(x,y) in SP.ST.items():
         if inside(x,y)<.12:continue
+        anchor(x,y,3)
+        if GAME:
+            STONES.append((x,y,False,k))
+            if k in SP.DECK+SP.ISLET:
+                a,b=paper(x,y);XF[:]=[a,b,.05*S,.066*S,.52]
+                if k in SP.DECK:deck()
+                else:c.cyl(0,0,-1.5,.5,6.5,5.4,'roof',12,(1.1,1.02,.8));c.cyl(0,0,.5,.8,4.6,4.2,'leaf',12,(1.2,1.2,.7));c.palm(4,2,8)
+            continue
         STONES.append((x,y,k=='2-2',k));a,b=paper(x,y);nxt=k=='2-2'
         z=max(.05 if k in SP.DECK+SP.ISLET else 0,hgt(x,y)*S);XF[:]=[a,b,z,.066*S,.52]
         if k in SP.DECK:deck()
         elif k in SP.ISLET:c.cyl(0,0,-1.5,.5,6.5,5.4,'roof',12,(1.1,1.02,.8));c.cyl(0,0,.5,.8,4.6,4.2,'leaf',12,(1.2,1.2,.7));c.palm(4,2,8)
         if k in SP.DECK+SP.ISLET:XF[2]+=.7*XF[3]
         c.cyl(0,0,-1,.9,3.3,3.1,'darkstone',6,(.5,.45,.45));c.cyl(0,0,.9,1.15,3.0,2.9,'roof',6,(1.25,.95,.35));c.cyl(0,0,1.15,1.35,2.3,2.25,'teal' if nxt else 'dark',6,(1.3,1.6,1.4) if nxt else (1.1,1.1,1.2))
-    for n,(x,y) in SP.FINDS.items():
+    for n,(x,y) in ({} if GAME else SP.FINDS).items():
         if inside(x,y)<.12:continue
         at(x,y,.055);
         if n=='chest':c.box(-2.6,-1.7,2.6,1.7,0,2.4,'thatch',(1,.85,.6));c.box(-2.8,-1.9,2.8,1.9,2.4,3.1,'wood',(1.4,1.1,.8));c.box(-.5,-2.1,.5,-1.6,1.6,2.9,'aw_gold',(1.5,1.3,.8))
@@ -354,7 +367,7 @@ def path3():
         else:c.fr(-1.5,-.8,1.5,.8,0,4.6,.25,'stone');c.band(-1.45,-.78,1.45,.78,2.6,3.8,'fretc');c.blob(1.8,.4,.4,.7)
     for n,(x,y) in SP.SPOTS.items():
         if inside(x,y)<.2:continue
-        at(x,y,.055);c.cyl(0,0,-1,.8,8.4,8,'stone',16)
+        anchor(x,y,0);at(x,y,.055);c.cyl(0,0,-1,.8,8.4,8,'stone',16)
         if n=='Starlit Ascent':c.star_tower(0,0)
         elif n=='Prism Spire':
             for q,w,h,rr in((0,0,19,2.6),(-2.6,.8,11,1.6),(2.4,1.2,13,1.7),(.6,-2.6,8,1.4)):c.cyl(q,w,.8,h*.72,rr,rr*.85,'aw_teal' if rr<1.7 else 'teal',6,(1.5,1.7,1.9));c.cyl(q,w,h*.72,h,rr*.85,.05,'white',6,(.75,1.15,1.3),cap=False)
@@ -389,7 +402,6 @@ def tinted(mat,vs,fs,col=(1,1,1),*a,**k):
     if TINT[0] and mat=='leaf':mat=TINT[0][0];col=tuple(q*w for q,w in zip(col,TINT[0][1]))
     _ba(mat,vs,fs,col,*a,**k)
 city.add=tinted
-LITE=os.environ.get('LITE')=='1'
 def lump(x,y,z,r,mat='leaf',col=(1,1,1),flat=.85):
     """a rounded clump: 5 sides, two rings, no underside (nobody sees it from above)"""
     v=[];q0=R.random()*6.28;n=6
@@ -423,7 +435,7 @@ def grow():
         if any(math.dist((x,y),a)<r for a,r in KEEP) or any(math.dist((x,y),a)<.85*(1.4 if WHOLE else 1) for a in CAMPS) or any(math.dist((x,y),(a,e))<.62 for a,e,*_ in STONES):continue
         if t3.smp(t3.VIS,[x],[y])[0]<(.50 if not WHOLE else .3):continue
         if any(math.dist((x,y),a)<d for i in(-1,0,1) for e in(-1,0,1) for a in P.get((q[0]+i,q[1]+e),())):continue
-        P.setdefault(q,[]).append((x,y));n[b]=n.get(b,0)+1;TINT[0]=R.choice(TP[b]);at(x,y,.1*TB*R.uniform(.85,1.2),0,-.02);z=R.random()
+        P.setdefault(q,[]).append((x,y));anchor(x,y,1 if R.random()<.36 else 2);n[b]=n.get(b,0)+1;TINT[0]=R.choice(TP[b]);at(x,y,.1*TB*R.uniform(.85,1.2),0,-.02);z=R.random()
         def pine(k=(.62,.85,.72)):
             for m in range(2 if LITE else 3):
                 if LITE:n_=6;zz=.8+m*2.2;rr=2.25-m*.75;c.add('leaf',[(math.cos(q*6.283/n_)*rr,math.sin(q*6.283/n_)*rr,zz) for q in range(n_)]+[(0,0,zz+3.4)],[(q,(q+1)%n_,n_) for q in range(n_)],k)
@@ -449,21 +461,22 @@ def grow():
         j,k_=cell(x,y);h=T['h'][j,k_];b=t3.BN[int(T['W'][:,j,k_].argmax())]
         if any(math.dist((x,y),a)<r for a,r in KEEP if a!=LAKE):continue
         if b=='farm' and h>.12 and T['rod'][j,k_]>.35 and noise.noise(Vector((x*.7,y*.7,3)))>.05:
-            x=round(x/.32)*.32;at(x,y,.1*TB);m+=1;c.cyl(0,0,0,2.2,.6,.1,'leaf',5,(1.3,1.3,.6),cap=False);c.blob(0,0,2.1,.34,'thatch',(1.2,1.05,.6))
+            x=round(x/.32)*.32;anchor(x,y,2);at(x,y,.1*TB);m+=1;c.cyl(0,0,0,2.2,.6,.1,'leaf',5,(1.3,1.3,.6),cap=False);c.blob(0,0,2.1,.34,'thatch',(1.2,1.05,.6))
         elif 0<h<.10 and (T['wet'][j,k_]>-.5 and T['wet'][j,k_]!=0 or b=='swamp'):
-            at(x,y,.1*TB)
+            anchor(x,y,2);at(x,y,.1*TB)
             for e in range(4):c.cyl(R.uniform(-1,1),R.uniform(-1,1),0,R.uniform(2,3.4),.22,.03,'leaf',4,(1.3,1.35,.7),cap=False)
     print('maize',m)
 path3()
+anchor(*LAKE,0)
 if seen(*LAKE,1.6):tonatitlan()
 for f,k in((tlaxcatlan,'IV'),(village,'II'),(ehecatepec,'X'),(tetzcatlan,'III'),(chalchapan,'VI'),(olmec,'VII'),(ekchan,'V'),(intipacha,'VIII'),(paranatuba,'IX')):
-    if seen(*P3[k]):f(*P3[k])
+    if seen(*P3[k]):anchor(*P3[k],0);HEADS0=len(SMOOTH);f(*P3[k])
 CAMPS=[q for q in CAMPS if inside(*q)<0 or T['mesa'][cell(*q)]<.1 and raw(*q)>.08]
-for q in CAMPS:camp(*q)
+for q in ([] if GAME else CAMPS):camp(*q)
 BG[0]=1;e=1.38 if WHOLE else 1
 if seen(*LAKE,1.6):
     pass   # no sailing ships on the lake: no river reaches it now (Kyle, 30 Dec)
 for x,y,t in((-9,-6.4,2.7),(-5.2,-8.0,2.9),(15.0,15.2,-.3),(14.8,7.4,-.9),(18.6,.6,-1.9),(-29.4,-10,.4),(3,-6.4,.2),(26.4,1.8,2.4),(28.6,17.0,.1)):
-    if raw(x,y)<-.1:ship(x,y,t,.046)
-for x,y,t in((-16.5,-11.6,.4),(-7.4,-17.4,2.6),(1.6,-17,.3),(30,16.4,2.8),(14.6,18.0,.2)):whale(x,y,t)
+    if raw(x,y)<-.1 and not GAME:ship(x,y,t,.046)
+for x,y,t in((-16.5,-11.6,.4),(-7.4,-17.4,2.6),(1.6,-17,.3),(30,16.4,2.8),(14.6,18.0,.2)):GAME or whale(x,y,t)
 grow()

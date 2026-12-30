@@ -51,6 +51,7 @@ namespace Aetherweave
             int fresh = open & ~seen;
             if (fresh == 0) { PlayerPrefs.SetInt(SeenKey, open | seen); PlayerPrefs.Save(); return; }
             for (int c = 0; c < chapterOpen.Length; c++) if ((fresh & (1 << c)) != 0) revealing.Add(c);
+            if (world3D) { revealRise = 0f; revealPhase = 1; return; }   // the 3D world inks in by itself (MakeBlank)
             int W, H;
             afterPx = PaintParchment(quality, out W, out H);
             foreach (var c in revealing) chapterOpen[c] = false;
@@ -113,6 +114,7 @@ namespace Aetherweave
                     revealT += dt / 2.6f;
                     // the texture is sent to the screen every other frame (it is big); each time, the next stretch of ink
                     revealFrame += 1f;
+                    if (world3D) { if (((int)revealFrame & 1) == 0 || revealT >= 1f) ShowBlank(Mathf.Clamp01(revealT)); if (revealT >= 1f) { revealPhase = 4; revealT = 0f; } return true; }
                     int upTo = Mathf.Min(Buckets, Mathf.CeilToInt(Mathf.Clamp01(revealT) * Buckets));
                     if (((int)revealFrame & 1) == 0 || revealT >= 1f)
                     {
@@ -138,6 +140,7 @@ namespace Aetherweave
 
         void FinishInk()
         {
+            if (world3D && blankTex != null) { ShowBlank(1f); return; }
             if (revealTex == null) return;
             CopyBuckets(Buckets);
             revealTex.SetPixels32(livePx); revealTex.Apply(false, false);
@@ -148,6 +151,7 @@ namespace Aetherweave
             revealPhase = 5;
             PlayerPrefs.SetInt(SeenKey, OpenMask() | (PlayerPrefs.HasKey(SeenKey) ? PlayerPrefs.GetInt(SeenKey, 1) : 0));
             PlayerPrefs.Save();
+            if (world3D) return;
             // this is now the map for the run (no mipmaps, which is fine at this size)
             if (parchTex != null && parchTex != revealTex) Object.Destroy(parchTex);
             parchTex = revealTex; parchQuality = quality; parchMask = PaintKey();

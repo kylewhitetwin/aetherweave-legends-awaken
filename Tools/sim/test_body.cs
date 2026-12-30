@@ -284,6 +284,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
       Check(walk(1,1,false)=="1-1 2-2 2-3 3-1 3-2 4-1 4-2","the map's arrow on: mission by mission, the capital once a visit: "+walk(1,1,false));
       Check(walk(11,-1,false)=="4-2 4-1 3-2 3-1 2-3 2-2 1-1","the map's arrow back: "+walk(11,-1,false));
       Check(walk(1,1,true)=="1-1 1-2 1-3 2-1 3-2 3-3" && walk(9,-1,true)=="3-3 3-2 2-1 1-3 1-2 1-1","in the city the arrows go through its own missions"); }
+    { var js=System.IO.File.ReadAllText("Assets/Aetherweave/Content/default_content.json"); var wl=new List<StageData>(); foreach(var cn in CAMPN){ var pt=cn.Split('-'); int cq; if(pt.Length!=2||!int.TryParse(pt[0],out cq)) continue; int i0=js.IndexOf("\"id\": \""+cn+"\""), i1=js.IndexOf("\"id\": ",i0+5); if(i1<0) i1=js.Length; wl.Add(new StageData{id=cn,chapter=cq-1,place=i0>=0&&js.Substring(i0,i1-i0).Contains("\"place\": \"home\"")?"home":""}); }
+      string wf=CampaignMapScreen.WorldFaults(System.IO.File.ReadAllBytes("Assets/Aetherweave/Resources/MapArt/world_land.bytes"),wl); Check(wf=="","the 3D world: every mission has its own stone on dry ground, with a way there "+wf); }
     { string tf=CampaignMapScreen.TrailFaults(); Check(tf=="","the story trail: roads on land, Aldent's ships at sea "+tf); }
     Check(fit,"the Story map's camera finds room for the whole map beside the menu"); Check(GameRoot.NavGroup(ScreenId.CampaignMap3D)==ScreenId.Campaign,"the map lights Story in the side menu"); }
   Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");

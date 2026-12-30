@@ -158,7 +158,7 @@ namespace Aetherweave
                     top += Height(cu, cv, Land(cu, cv)) / 7f;
                 }
                 var wa = WorldAt(uv.x, uv.y);
-                h.top = new Vector3(wa.x, 0.009f + top + 0.045f, wa.z);
+                h.top = new Vector3(wa.x, 0.009f + top + 0.045f + place.lift, wa.z);
                 var go = new GameObject("Hex " + s.id); go.transform.SetParent(parent, false); go.transform.position = new Vector3(h.top.x, 0f, h.top.z);
                 h.t = go.transform;
                 bool boss = s.isBoss;
@@ -168,7 +168,7 @@ namespace Aetherweave
                 var inl = Piece("Inlay", HexPrism(InlayR, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
                 inl.transform.localPosition = Vector3.zero;
                 PaintHex(h);
-                if (place.sea)
+                if (place.sea && !(world3D && city == null))   // (the 3D world has its own islets)
                 {
                     // a sea stage's stone stands on a small rock islet
                     var rock = Piece("Islet", Meshes.Blob(0.5f, 12, 7), islet, h.t);
@@ -180,7 +180,7 @@ namespace Aetherweave
                 h.label = MakeLabel(h);
             }
             // stepping stones between neighbouring hexes on the map (a city's plan has its streets instead)
-            for (int i = 0; i + 1 < hexes.Count && city == null; i++)
+            for (int i = 0; i + 1 < hexes.Count && city == null && !world3D; i++)
             {
                 var a = hexes[i]; var b = hexes[i + 1];
                 Place pa, pb;   // only between neighbours in one loop (a road or a voyage is walked or sailed instead)
@@ -479,6 +479,11 @@ namespace Aetherweave
         void HopTo(Hex best)
         {
             hops.Clear();
+            if (city == null && world3D)
+            {
+                hops.Add(best.index); hopFrom = token.localPosition; hopT = 0f; journeyChecked = -1; openAfterHops = best.index; SetRush(best);   // straight there by the roads
+                return;
+            }
             if (city != null)
             {
                 // straight there by the streets, not by way of every mission between

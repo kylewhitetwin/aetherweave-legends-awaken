@@ -50,7 +50,7 @@ namespace Aetherweave
         };
         // round seas cut into the land: the gulf between Chalchapan and Ek'chan, the strait south of the peninsula
         static readonly Vector3[] Seas = { new Vector3(0.69f, 0.72f, 0.07f), new Vector3(0.73f, 0.56f, 0.035f) };
-        static readonly Vector2 LakeAt = new Vector2(0.3f, 0.62f);
+        static Vector2 LakeAt = new Vector2(0.3f, 0.62f);
         const float LakeRX = 0.05f, LakeRY = 0.04f, CityR = 0.011f;
         static readonly Vector2 Lake2At = new Vector2(0.36f, 0.835f);   // Tetzcatlan's lake
         const float Lake2R = 0.025f;
@@ -58,6 +58,7 @@ namespace Aetherweave
         /// <summary>Signed: above 0 on land, below 0 at sea or in a lake; roughly the distance to the shore in v units.</summary>
         static float Land(float u, float v)
         {
+            if (world3D && landData != null) return landData.Shore(u, v) / 40f;
             var p = new Vector2(u * Aspect, v);
             float f = -1f;
             for (int i = 0; i + 1 < Spine.Length; i++)

@@ -56,7 +56,7 @@ namespace Aetherweave
         // capital's, road stones spaced along the road into their chapter, sea stones on islets along its voyage
         // ---------------------------------------------------------------------
 
-        class Place { public Vector2 uv; public int leg = -1; public float arc; public bool sea; public int loop = -1; }
+        class Place { public Vector2 uv; public int leg = -1; public float arc; public bool sea; public int loop = -1; public float lift; }
         class LegPath { public List<Vector2> uv = new List<Vector2>(); public List<bool> sea = new List<bool>(); public List<float> arc = new List<float>(); }
         [AutoStaticsCleanup] static Dictionary<int, Place> places = new Dictionary<int, Place>();
         [AutoStaticsCleanup] static LegPath[] legPaths;
@@ -135,6 +135,7 @@ namespace Aetherweave
         static void BuildPlaces()
         {
             places.Clear();
+            if (world3D && landData != null) { Place3D(); return; }
             legPaths = new LegPath[Legs.Length];
             for (int i = 0; i < Legs.Length; i++) legPaths[i] = BuildLegPath(i);
             var st = MapStages;
@@ -204,6 +205,7 @@ namespace Aetherweave
         {
             Place pa, pb;
             if (!places.TryGetValue(a.index, out pa) || !places.TryGetValue(b.index, out pb)) return null;
+            if (world3D) return Journey3D(a.top, b.top);
             int leg = pb.leg >= 0 ? pb.leg : pa.leg >= 0 ? pa.leg : (pa.loop >= 0 && pb.loop == pa.loop + 1 ? pa.loop : -1);
             if (leg < 0)
             {
@@ -570,6 +572,7 @@ namespace Aetherweave
         void TestJourney()
         {
             if (journey != null || token == null) return;
+            if (world3D) { Test3D(); return; }
             int leg = testLeg % Legs.Length; testLeg++;
             var from = RoadStop(leg, StagesIn(leg) - 1, StagesIn(leg)); var to = RoadStop(leg + 1, 0, StagesIn(leg + 1));
             var a = MapPoint(from.x, from.y); var b = MapPoint(to.x, to.y);

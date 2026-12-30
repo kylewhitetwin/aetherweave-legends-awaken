@@ -30,7 +30,7 @@ namespace Aetherweave
         static float MinS { get { return city != null ? Mathf.Max((MapH - 2f * FrameM) / WorldH, (MapW - 2f * FrameM) / WorldW) : (MapH - 2f * FrameM) / WorldH; } }   // zoomed right out: the whole world; a city's plan always fills the window
 
         Transform worldRoot;
-        [AutoStaticsCleanup] static Vector2 savedC; [AutoStaticsCleanup] static float savedS;   // the view is kept for the session
+        [AutoStaticsCleanup] static Vector2 savedC; [AutoStaticsCleanup] static float savedS; [AutoStaticsCleanup] static bool savedOurs;   // the view is kept for the session
         Vector2 viewC; float viewS = ChapterS;
         Vector2 glideV;                                     // pan speed after a drag lets go (world units a second)
         Vector2 viewGoalC; float viewGoalS; bool viewGoing; // a glide to a spot (a chapter badge, back to Tezca)
@@ -79,7 +79,7 @@ namespace Aetherweave
         void StartView()
         {
             if (city != null) StartCityView();
-            else if (savedS > 0f) { viewC = savedC; viewS = savedS; }
+            else if (savedS > 0f && savedOurs == world3D) { viewC = savedC; viewS = savedS; }
             else
             {
                 var h = HexFor(tokenAt);
@@ -378,7 +378,7 @@ namespace Aetherweave
             if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); if (city != null) { UpdateCityPlane(); UpdateCityModel(); } }
             lastC = viewC; lastS = viewS; lastR = riseR; lastRise = revealRise;
             if (city != null) { citySavedC = viewC; citySavedS = viewS; citySavedId = city.id; }
-            else { savedC = viewC; savedS = viewS; }
+            else { savedC = viewC; savedS = viewS; savedOurs = world3D; }
             if (!unrolling && city == null) UpdatePainting();
             if (city != null) UpdateCityLabels();
             UpdateBackToTezca();
@@ -464,7 +464,7 @@ namespace Aetherweave
                     string name = Game.DB.ChapterName(ch);
                     GameRoot.I.Toast(string.IsNullOrEmpty(name) ? "Chapter " + Roman[ch] : name);
                 });
-                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + Vector3.up * 0.4f, rt = rt, cg = rim.gameObject.AddComponent<CanvasGroup>() });
+                badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + (world3D ? new Vector3(0f, 0.3f, -2.7f) : Vector3.up * 0.4f), rt = rt, cg = rim.gameObject.AddComponent<CanvasGroup>() });
             }
             nextArrow = UI.Text(root, "➤", 46, new Color32(120, 236, 190, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold).rectTransform;
             nextArrow.anchorMin = nextArrow.anchorMax = new Vector2(0.5f, 0.5f);

@@ -95,8 +95,10 @@ namespace Aetherweave
                 Fold(g, 0.2f);
                 finds.Add(new FindLive { def = d, t = g, glint = gl.transform, top = at + Vector3.up * 0.15f });
             }
+            int si = 0;
             foreach (var s in SpotDefs())
             {
+                if (world3D && si < Ours.spots.Length) s.at = Ours.spots[si]; si++;
                 float m; int region = Region(s.at.x, s.at.y, out m);
                 if (region < 0 || region >= chapterOpen.Length || !chapterOpen[region]) continue;   // its land is still a sketch
                 s.open = Unlocks.Has(s.feature);
@@ -113,7 +115,8 @@ namespace Aetherweave
             var dark = RenderKit.Lit(null, new Color32(92, 88, 84, 255), 0.2f);
             System.Func<Color32, Material> Lit = c => s.open ? RenderKit.Lit(null, c, 0.25f) : dark;
             float h = 0.6f;
-            switch (s.kind)
+            if (world3D) h = s.kind == 1 ? 0.7f : 0.45f;   // it is part of the 3D world already: only its name is put up here
+            else switch (s.kind)
             {
                 case 0:   // a tall stepped tower with a star at the top
                     for (int i = 0; i < 5; i++) Piece("Tier", Meshes.Box(0.36f - i * 0.06f, 0.14f, 0.36f - i * 0.06f, 1f), Lit(new Color32(176, 160, 196, 255)), g).transform.localPosition = Vector3.up * (i * 0.14f);

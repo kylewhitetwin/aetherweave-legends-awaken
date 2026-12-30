@@ -114,7 +114,7 @@ namespace Aetherweave
         static readonly Color32 Cream = new Color32(255, 242, 212, 255), FootCol = new Color32(104, 38, 18, 255), SeaCol = new Color32(12, 88, 96, 255), AldentCol = new Color32(158, 18, 20, 255);
 
         // where Aldent's fleet lies in each chapter (I to X; it stays at X's place in XI), and the way it came
-        static readonly Vector2[][] FleetAt =
+        static Vector2[][] FleetAt =
         {
             new[] { new Vector2(0.7f, 0.915f) },
             new[] { new Vector2(0.705f, 0.89f) },
@@ -127,13 +127,13 @@ namespace Aetherweave
             new[] { new Vector2(0.625f, 0.722f), new Vector2(0.65f, 0.7f), new Vector2(0.65f, 0.735f) },
             new[] { new Vector2(0.605f, 0.716f), new Vector2(0.625f, 0.7f), new Vector2(0.635f, 0.728f), new Vector2(0.655f, 0.705f) },
         };
-        static readonly Vector2[] FleetWay =
+        static Vector2[] FleetWay =
         {
             new Vector2(0.72f, 0.965f), new Vector2(0.7f, 0.915f), new Vector2(0.705f, 0.89f), new Vector2(0.71f, 0.87f), new Vector2(0.72f, 0.835f), new Vector2(0.73f, 0.745f),
             new Vector2(0.645f, 0.805f), new Vector2(0.675f, 0.74f), new Vector2(0.655f, 0.72f), new Vector2(0.635f, 0.715f), new Vector2(0.615f, 0.71f),
         };
         // the high road his army takes from there: near Ehecatepec by X, at the lake by XI
-        static readonly Vector2[] MarchWay = { new Vector2(0.585f, 0.675f), new Vector2(0.53f, 0.63f), new Vector2(0.475f, 0.585f), new Vector2(0.43f, 0.555f), new Vector2(0.39f, 0.57f), new Vector2(0.365f, 0.6f) };
+        static Vector2[] MarchWay = { new Vector2(0.585f, 0.675f), new Vector2(0.53f, 0.63f), new Vector2(0.475f, 0.585f), new Vector2(0.43f, 0.555f), new Vector2(0.39f, 0.57f), new Vector2(0.365f, 0.6f) };
 
         /// <summary>The furthest chapter reached (0 is Chapter I).</summary>
         static int StoryAt() { int c = 0; for (int i = 0; i < chapterOpen.Length; i++) if (chapterOpen[i]) c = i; return c; }
@@ -280,6 +280,7 @@ namespace Aetherweave
         {
             foes.Clear();
             int story = StoryAt();
+            if (world3D) { Foes3D(story); return; }
             var hull = RenderKit.Lit(null, new Color32(92, 52, 32, 255), 0.2f);
             var deck = RenderKit.Lit(null, new Color32(150, 104, 62, 255), 0.15f);
             var cloth = RenderKit.Lit(null, new Color32(248, 244, 232, 255), 0.1f);
