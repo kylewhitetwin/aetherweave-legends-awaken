@@ -52896,7 +52896,7 @@
      "currency": 40,
      "bg": "night",
      "intro": "",
-     "goal": "rounds:10",
+     "goal": "rounds:7",
      "goalReward": 20,
      "place": "Causeway Night Clear"
     },
@@ -53498,7 +53498,7 @@
      "currency": 35,
      "bg": "night",
      "intro": "",
-     "goal": "rounds:8",
+     "goal": "rounds:6",
      "goalReward": 20,
      "place": "City Night Clear"
     },
