@@ -181,7 +181,7 @@ namespace Aetherweave
             railPill.sizeDelta = new Vector2(0, phone ? 76 : 50);
             bool carved = UI.SkinBar(strip, "currencybar", phone ? 76 : 50) || UI.SkinFrame(strip, "currency_bar", phone ? 76 : 50, 0.5f);   // Muse's carved bar, when it comes
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = carved ? new RectOffset(phone ? 46 : 32, phone ? 48 : 34, 0, 0) : new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);   // clear of the carved ends
+            shl.padding = carved ? new RectOffset(phone ? 60 : 40, phone ? 62 : 42, 0, 0) : new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);   // clear of the carved ends
             shl.spacing = phone ? 10 : 8;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;

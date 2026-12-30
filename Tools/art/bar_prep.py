@@ -5,7 +5,7 @@ game repeats the middle (UI.SkinBar), so nothing is stretched. python3 Tools/art
 With a folder of Muse's own pieces (<bar>_end.png, <bar>_middle.png) it puts those together instead."""
 import os, re, sys, hashlib
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../Assets/Aetherweave/Resources/Rail/")
 L = lambda n: Image.open(R + n + ".png").convert("RGBA")
 btn = L("nameplate_button")
@@ -60,6 +60,32 @@ def build(src, out, H, capw, rail, muse):
     m = re.sub(r"spriteBorder: \{.*?\}", "spriteBorder: {x: %d, y: 0, z: %d, w: 0}" % (b, b), m, count=1)
     open(R + out + ".png.meta", "w").write(m); print(out, o.size, "ends", b, "middle", mid.width)
 
+def whole(src, out, H, cap, period, turns, patch=None):
+    """Muse's finished bar (29 Dec): its two ends and enough turns of its pattern (it repeats to the dot) for the longest the game
+    draws it, so the middle is cut, never tiled: a tile's edge picked up the gold collar beside it as a faint line. patch: the blank gold
+    beside the name bar's stone, made dark like the inside (Kyle agreed), with a soft shadow under its carved rim."""
+    im = Image.open(src).convert("RGBA")
+    if patch:
+        S = 4; m = Image.new("L", (im.width * S, im.height * S)); d = ImageDraw.Draw(m)
+        d.polygon([(x * S, y * S) for x, y in patch], fill=255); d.polygon([((im.width - x) * S, y * S) for x, y in patch], fill=255)
+        m = m.resize(im.size, Image.LANCZOS); dark = im.getpixel((im.width // 2, im.height // 2))
+        a = np.asarray(m.filter(ImageFilter.GaussianBlur(7))).astype(float)[..., None] / 255
+        shade = np.asarray(im.convert("RGB")).astype(float) * 0; shade[:] = dark[:3]; shade *= 0.45 + 0.55 * a ** 1.5
+        im.paste(Image.fromarray(shade.astype(np.uint8)), (0, 0), m)
+    mid = period * turns; o = Image.new("RGBA", (cap * 2 + mid, im.height)); o.paste(im.crop((0, 0, cap, im.height)), (0, 0))
+    for i in range(turns): o.paste(im.crop((cap, 0, cap + period, im.height)), (cap + i * period, 0))
+    o.paste(im.crop((im.width - cap, 0, im.width, im.height)), (cap + mid, 0))
+    k = H / im.height; o = o.resize((round(o.width * k), H), Image.LANCZOS); b = round(cap * k); o.save(R + out + ".png", optimize=True)
+    m = open(R + out + ".png.meta").read(); m = re.sub(r"spriteBorder: \{.*?\}", "spriteBorder: {x: %d, y: 0, z: %d, w: 0}" % (b, b), m, count=1)
+    open(R + out + ".png.meta", "w").write(m); print(out, o.size, "ends", b)
+
+if len(sys.argv) > 2 and sys.argv[1] == "whole":   # bar_prep.py whole <folder with namebar, currencybar and bar_divider>: what the game uses
+    z = sys.argv[2] + "/"
+    rim = [(156, 132), (170, 132), (174, 102), (195, 100), (202, 79), (223, 79), (223, 318), (202, 318), (190, 295), (173, 295), (168, 265), (156, 263)]
+    whole(z + "namebar.png", "namebar", 256, 264, 127, 18, rim)
+    whole(z + "currencybar.png", "currencybar", 160, 225, 91, 26)
+    d = Image.open(z + "bar_divider.png").convert("RGBA").crop((36, 0, 124, 640)); d.resize((35, 256), Image.LANCZOS).save(R + "currency_divider.png", optimize=True)
+    sys.exit()
 muse = sys.argv[1] if len(sys.argv) > 1 else None
 build("nameplate", "namebar", 256, 118, .17, muse)
 build("currency_bar", "currencybar", 160, 101, .13, muse)

@@ -283,9 +283,9 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(770, PlateH));
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(816, PlateH));
             if (!UI.SkinBar(plate, "namebar", PlateH)) UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
-            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter).padding = new RectOffset(78, 72, 8, 8);   // between the carved ends
+            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter).padding = new RectOffset(100, 92, 8, 8);   // between the carved ends
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
             var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -318,7 +318,7 @@ namespace Aetherweave
             // Kyle, 29 Dec: no Change button; a tap on his name (or his hearts) opens the list of heroes who can stand here
             var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
             pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Fill(pick.rectTransform, 0, 0, 182 + 74 + 24, 0);   // all of the bar but Stories
+            UI.Fill(pick.rectTransform, 0, 0, 182 + 94 + 24, 0);   // all of the bar but Stories
             UI.Click(pick, () => { PlayerPrefs.SetInt(NameTipKey, 1); PickCompanion(); });
             Say(c, Birthdays.Greeting(c));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
