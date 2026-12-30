@@ -201,7 +201,7 @@ namespace Aetherweave
                 float k = Mathf.Clamp01((R - px - 0.9f) / 0.9f);
                 if (Revealing(g.chapter)) k = Mathf.Clamp01((revealRise - 0.45f) / 0.55f);   // a new chapter's miniatures pop once its land is up
                 float s = k <= 0f ? 0f : k >= 1f ? 1f : 1f + Mathf.Sin(k * Mathf.PI) * 0.18f;
-                if (g.k <= 0f && k > 0f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
+                if (g.k <= 0f && k > 0f && Mathf.Abs(px) < MapW * 0.5f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
                 g.k = k;
                 g.t.gameObject.SetActive(k > 0f);
                 g.t.localScale = new Vector3(1f, Mathf.Max(0.001f, k >= 1f ? 1f : s * k), 1f);

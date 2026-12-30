@@ -164,7 +164,7 @@ namespace Aetherweave
             else
             {
                 // the land keeps rising for a moment after the paper lies flat, out to the far edge
-                if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave); }
+                if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave < MapW * 0.5f + 3.4f ? landWave : 99f); }   // at the end everything stands, also far east of the view (chapters V to X stayed hidden)
                 // a newly reached chapter inks itself in (it has the camera meanwhile)
                 if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
                 UpdateView(dt);
