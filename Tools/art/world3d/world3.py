@@ -237,7 +237,7 @@ def village(x,y):
                 for e in(-2.5,2.5):c.cyl(a_,e,0,R.uniform(2.6,4.8),.3,.22,'dark',5,(1.2,1,1))
             c.add('dark',[(-4,-2.4,1.2),(1.5,-2.4,1.6),(1.5,2.4,3.4),(-4,2.4,2.6)],[(0,1,2,3)],(1.9,1.4,1.1))
             for e in range(5):c.blob(R.uniform(-3,3),R.uniform(-3,2),1.6,R.uniform(.4,.7),'aw_gold',(2.6,1.0,.3))
-            for e in range(7):c.blob(e*.5,e*.55,5+e*2.1,.9+e*.33,'stone',(.42-.0*e,.39,.40),.9)
+            for e in range(0 if os.environ.get('FX')=='1' else 7):c.blob(e*.5,e*.55,5+e*2.1,.9+e*.33,'stone',(.42-.0*e,.39,.40),.9)
     XF[:]=b
     for i in range(22):   # a broken ring of stakes
         a_=i*2*math.pi/22+.1

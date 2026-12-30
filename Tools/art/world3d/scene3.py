@@ -72,12 +72,14 @@ sm=mat('smoke',col=(.72,.68,.66));sm.node_tree.nodes['Principled BSDF'].inputs['
 def ball(n,x,y,z,r,m,sq=1):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=r,location=(x,y,z));o=bpy.context.object;o.scale.z=sq;o.data.materials.append(m);bpy.ops.object.shade_smooth();return o
 z_=w.S/.58*(1.4 if w.WHOLE else 1)
-if VO:
+import os
+FX=os.environ.get('FX')=='1'   # the moving mist, smoke and cloud are drawn by fx.py instead
+if VO and not FX:
     for i in range(8):ball('s',va+(.05*i+.05*i*i*.35)*z_,vb+.03*i*z_,vh+(.10+i*.15)*z_,(.09+i*.027)*z_,sm)
 cl=mat('cloud',col=(.93,.93,.95));cl.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.5
 for i,(u,v_) in enumerate(((.695,.31),(.672,.25),(.640,.215),(.655,.15),(.628,.12))):
     x,y=(u-.5)*64,(v_-.5)*40
-    if w.inside(x,y)>.25:
+    if w.inside(x,y)>.25 and not FX:
         a,b=w.paper(x,y)
         for k in range(6):ball('cl',a+(k-2.5)*.42*w.S,b+R0.uniform(-.15,.15)*w.S,(2.9+R0.uniform(-.1,.25))*w.S,(.34-.07*abs(k-2.5))*w.S,cl,.42)
 # ---------------- paper ----------------
