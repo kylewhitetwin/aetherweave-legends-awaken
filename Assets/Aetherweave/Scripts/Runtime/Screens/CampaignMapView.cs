@@ -455,7 +455,7 @@ namespace Aetherweave
                 var num = UI.Text(rim.transform, Roman[c], 38, here ? new Color32(255, 248, 226, 255) : new Color32(58, 32, 16, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 num.raycastTarget = false; UI.Fill(num.rectTransform);
                 var b = rim.gameObject.AddComponent<UnityEngine.UI.Button>();
-                b.targetGraphic = rim;
+                rim.raycastTarget = true; b.targetGraphic = rim;
                 b.onClick.AddListener(() =>
                 {
                     var w = WorldAt(RegionAt[ch].x, RegionAt[ch].y);
