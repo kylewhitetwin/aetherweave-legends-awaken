@@ -16,9 +16,9 @@ namespace Aetherweave
         public float defenseConstant = 100f;
 
         [Header("Energy and cooldowns")]
-        public float startEnergy = 0f;
-        public float energyOnAttack = 20f;
-        public float energyOnSkill = 10f;
+        public float startEnergy = 30f;   // faster Ultimates, one or two a hero a mission (Kyle, 30 Dec): were 0, 20, 10 and Guard 30
+        public float energyOnAttack = 40f;
+        public float energyOnSkill = 30f;
         public float energyWhenHit = 5f;
         public float ultimateCost = 100f;
 
@@ -28,6 +28,14 @@ namespace Aetherweave
         /// <summary>Power follows cost, so a cheap ultimate isn't simply a better one.</summary>
         public float UltimateCostPower(UltimateData u) { return ultimateCost > 0f ? UltimateCost(u) / ultimateCost : 1f; }
         public int buffTurns = 2;
+
+        [Header("Speed (Kyle, 30 Dec 2026)")]
+        [Tooltip("SPD a hero gains for each level he is above the fight's level...")]
+        public int leadSpeed = 2;
+        [Tooltip("...up to this much. Heroes below it lose nothing.")]
+        public int leadSpeedMax = 40;
+        /// <summary>SPD a hero of this level gains against enemies of that level.</summary>
+        public int LeadSpeed(int level, int enemyLevel) { return level <= 0 ? 0 : Mathf.Clamp((level - enemyLevel) * leadSpeed, 0, leadSpeedMax); }
 
         [Header("Skill cooldowns")]
         [Tooltip("Turns a skill waits after use. Stronger skills wait longer. Every skill is ready at the start of a battle.")]
@@ -63,7 +71,7 @@ namespace Aetherweave
 
         [Header("Defend")]
         [Tooltip("Energy a hero gains when they defend.")]
-        public float energyOnDefend = 30f;
+        public float energyOnDefend = 45f;
         [Tooltip("Share of incoming damage blocked until the defender's next turn.")]
         [Range(0, 0.95f)] public float defendDamageReduction = 0.5f;
         [Tooltip("Shield look and sound. Edit it in Character Lab > Battle Effects.")]
@@ -251,37 +259,60 @@ namespace Aetherweave
             };
         }
         public float growthPerLevel = 0.07f;
-        [Tooltip("Old flat stat bonus per ascension rank. Ascension now uses the per-tier steps below; kept for older assets.")]
+        [Tooltip("Old flat stat bonus per ascension rank. Ascension now uses the ranks below; kept for older assets.")]
         public float awakeningBonus = 0.015f;
-        [Header("Ascension steps (% stats per rank, by birth rarity, then by star tier)")]
-        [Tooltip("A 3-star's ranks as a 3-star, 4-star and 5-star. 9, 12 and 15 ranks: 4.5% + 7.5% + 13% = 25%.")]
-        public float[] ascSteps3 = { 0.5f, 0.625f, 0.8667f };
-        [Tooltip("A 4-star's ranks as a 4-star, then as a 5-star. 12 and 15 ranks: 9% + 16% = 25%.")]
-        public float[] ascSteps4 = { 0.75f, 1.0667f };
-        [Tooltip("A 5-star's ranks. 15 ranks: 25%.")]
-        public float[] ascSteps5 = { 1.6667f };
+        [Header("Ascension (Kyle, 30 Dec 2026): 20 ranks for every hero, a big one every fifth")]
+        [Tooltip("% stats a normal rank gives, for a hero born at 3, 4 and 5 stars.")]
+        public float[] ascRank = { 2f, 1.75f, 1.5f };
+        [Tooltip("% stats every fifth rank gives instead, for the same three. Full Ascension: +70%, +60%, +50%.")]
+        public float[] ascBigRank = { 9.5f, 8f, 6.5f };
+        [Tooltip("SPD a fully ascended hero has gained, evenly over his ranks. SPD only decides the order in a round.")]
+        public int ascSpeed = 10;
 
-        /// <summary>Ranks in a star tier (3-star 9, 4-star 12, 5-star 15).</summary>
-        public static int RanksIn(int tier) { return Mathf.Clamp(tier, 3, 5) * 3; }
+        /// <summary>Ranks in a whole climb, whatever star a hero was born at, and how often a big one comes.</summary>
+        public const int ClimbRanks = 20, BigRankEvery = 5;
 
-        /// <summary>% stats one rank gives, for a hero born at this rarity while at this star tier.</summary>
-        public float AscStep(int birth, int tier)
+        /// <summary>Ranks a hero born at this rarity has in a star tier. A born 3-star gains his stars at ranks 7 and 14 of the climb, a
+        /// born 4-star at 10, and a born 5-star has all 20 in his one tier.</summary>
+        public static int RanksIn(int birth, int tier)
         {
             birth = Mathf.Clamp(birth, 3, 5); tier = Mathf.Clamp(tier, birth, 5);
-            var t = birth == 3 ? ascSteps3 : birth == 4 ? ascSteps4 : ascSteps5;
-            int i = tier - birth;
-            return t != null && t.Length > 0 ? t[Mathf.Clamp(i, 0, t.Length - 1)] : awakeningBonus * 100f;
+            return birth == 5 ? ClimbRanks : birth == 4 ? 10 : tier == 5 ? 6 : 7;
         }
 
-        /// <summary>Total stat bonus from ascension (0.25 = +25%): every tier already climbed in full, plus the ranks in the current one.</summary>
+        /// <summary>How far up the whole climb (0 to 20) a hero is at this rank of this star tier.</summary>
+        public static int ClimbAt(int birth, int tier, int rank)
+        {
+            birth = Mathf.Clamp(birth, 3, 5); tier = Mathf.Clamp(tier, birth, 5);
+            int n = Mathf.Clamp(rank, 0, RanksIn(birth, tier));
+            for (int t = birth; t < tier; t++) n += RanksIn(birth, t);
+            return n;
+        }
+
+        /// <summary>The star tier and rank a number of climbed ranks stands for.</summary>
+        public static void ClimbTo(int birth, int climbed, out int tier, out int rank)
+        {
+            tier = Mathf.Clamp(birth, 3, 5); rank = Mathf.Clamp(climbed, 0, ClimbRanks);
+            while (tier < 5 && rank >= RanksIn(birth, tier)) { rank -= RanksIn(birth, tier); tier++; }
+        }
+
+        /// <summary>Whether the rank after this one is one of the big ones.</summary>
+        public static bool BigNext(int birth, int tier, int rank) { return (ClimbAt(birth, tier, rank) + 1) % BigRankEvery == 0; }
+
+        static float Of(float[] a, int birth) { return a != null && a.Length > 0 ? a[Mathf.Clamp(birth - 3, 0, a.Length - 1)] : 0f; }
+
+        /// <summary>% stats the next rank gives, for a hero born at this rarity, at this star tier and rank.</summary>
+        public float AscStep(int birth, int tier, int rank) { return Of(BigNext(birth, tier, rank) ? ascBigRank : ascRank, birth); }
+
+        /// <summary>Total stat bonus from ascension (0.5 = +50%): every rank climbed so far, across star tiers.</summary>
         public float AscensionBonus(int birth, int tier, int rank)
         {
-            birth = Mathf.Clamp(birth, 3, 5); tier = Mathf.Clamp(tier, birth, 5);
-            float pct = 0f;
-            for (int t = birth; t < tier; t++) pct += RanksIn(t) * AscStep(birth, t);
-            pct += Mathf.Clamp(rank, 0, RanksIn(tier)) * AscStep(birth, tier);
-            return pct / 100f;
+            int n = ClimbAt(birth, tier, rank), big = n / BigRankEvery;
+            return ((n - big) * Of(ascRank, birth) + big * Of(ascBigRank, birth)) / 100f;
         }
+
+        /// <summary>SPD gained from ascension.</summary>
+        public int AscensionSpeed(int birth, int tier, int rank) { return ascSpeed * ClimbAt(birth, tier, rank) / ClimbRanks; }
         public float bondBonus = 0.03f;
         [Tooltip("The highest hero level, once Act 2 has started (Kyle, 26 Dec 2026).")]
         public int maxLevel = 100;
@@ -359,8 +390,12 @@ namespace Aetherweave
         public static int FrontCount(Formation f) { return f == Formation.ArrowLine ? 2 : 3; }
 
         [Header("Rewards")]
-        public int firstClearGems = 200;
-        public int repeatGems = 25;
+        public int firstClearGems = 100;   // a quarter of the gem rewards became Fang Crystals (Kyle, 30 Dec)
+        [Tooltip("Fang Crystals for a campaign mission's first clear.")]
+        public int firstClearFangs = 1;
+        public int repeatGems = 15;
+        [Tooltip("Fang Crystals for the day's last repeat clear that pays (the tenth).")]
+        public int repeatFangs = 1;
         [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]
         public int repeatGemsDailyCap = 10;
         public int goldBase = 30;   // ÷10 with cacao beans

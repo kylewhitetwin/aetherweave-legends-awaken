@@ -227,8 +227,8 @@ namespace Aetherweave
         /// <summary>The rank text that opens milestone i (0-2) for a hero born at this rarity.</summary>
         public static string OpensAt(int rarity, int i)
         {
-            if (rarity >= 5) return i == 0 ? "Rank 5" : i == 1 ? "Rank 10" : "Rank 15";
-            if (rarity == 4) return i == 0 ? "Rank 6" : i == 1 ? "Turns 5-star" : "Full Ascension";
+            if (rarity >= 5) return i == 0 ? "Rank 3" : i == 1 ? "Rank 10" : "Rank 20";
+            if (rarity == 4) return i == 0 ? "Rank 5" : i == 1 ? "Turns 5-star" : "Full Ascension";
             return i == 0 ? "Turns 4-star" : i == 1 ? "Turns 5-star" : "Full Ascension";
         }
     }

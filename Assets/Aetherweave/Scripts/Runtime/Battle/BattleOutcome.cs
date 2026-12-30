@@ -43,7 +43,7 @@ namespace Aetherweave
             if (IsTrial) return Trials.Entries(trial);
             if (IsDungeon) return DungeonSys.Entries();
             if (!IsTower && stage != null) return Game.StageEntries(stage);   // campaign: guests, duels, split teams; an event fight may lend a hero
-            return Game.TeamEntries();
+            return Game.TeamEntries(stage);
         }
         public Formation Formation { get { return IsTrial ? Formation.ShieldWall : Game.Formation; } }
 
@@ -99,6 +99,7 @@ namespace Aetherweave
                 int threads = first ? BeyondShop.OnStageCleared(main) : 0;   // Bound from Beyond: a chapter's last stage pays once
                 StageRules.RecordWin(main, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
+                int fangs = first ? cfg.firstClearFangs : Game.RepeatFangs();   // a part of the gems became Fang Crystals (Kyle, 30 Dec)
                 // the campaign doesn't grade its fights (Kyle, 27 Dec): every win counts as three stars, so the first one always pays
                 // the three-star gems too. A win from before the change that had fewer pays the rest the next time. Stars are kept
                 // for events (ResultsUI still draws them when it is given some).
@@ -108,7 +109,7 @@ namespace Aetherweave
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
-                Game.Save.gems += gems; Game.Save.gold += gold;
+                Game.Save.gems += gems; Game.Save.gold += gold; Game.Save.fangCrystals += fangs;
                 var levelled = new List<string>();
                 var bonds = new List<string>();
                 HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
@@ -137,6 +138,7 @@ namespace Aetherweave
                 {
                     rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
                 }
+                if (fangs > 0) rewards.Add(new ResultsUI.Reward(Game.DB.fangIcon != null ? Game.DB.fangIcon : UI.Diamond, Color.white, "×" + fangs, "Fang Crystals"));
                 rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 if (!quiet)

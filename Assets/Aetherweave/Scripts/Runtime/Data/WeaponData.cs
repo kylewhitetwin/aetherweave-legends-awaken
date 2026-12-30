@@ -39,9 +39,9 @@ namespace Aetherweave
         [Range(3, 5)] public int rarity = 4;
         public WeaponType type;
         public Sprite icon;
-        [Tooltip("Flat ATK added to the wielder.")]
+        [Tooltip("How strong it is: the wielder's ATK and HP rise by a third of this, in %, at +0 (60 gives 20%, 42 gives 14%, 28 gives 9%). A 3-star signature gives half of it instead (28 gives 14%), as much as a 4-star weapon.")]
         public int baseAtk = 30;
-        [Tooltip("Extra effects. Each ascension raises ATK and these by Asc Step.")]
+        [Tooltip("Extra effects. Each ascension raises these by Asc Step.")]
         public List<StatMod> mods = new List<StatMod>();
         [Tooltip("If set, only this hero can equip it.")]
         public CharacterData signatureOwner;
@@ -59,7 +59,18 @@ namespace Aetherweave
         public const float AscStep = 0.06f;
 
         public float Scale(int asc) { return 1f + AscStep * Mathf.Clamp(asc, 0, MaxAscension); }
-        public int Atk(int asc) { return Mathf.RoundToInt(baseAtk * Scale(asc)); }
+        /// <summary>Each + adds this share of the +0 bonus to ATK and HP (Kyle, 30 Dec): a +10 weapon gives four times what it did new.</summary>
+        public const float BoostStep = 0.30f;
+        /// <summary>The share of the wielder's ATK and HP it adds (0.2 = +20%), so it counts the same at every level.</summary>
+        public float Boost(int asc) { return baseAtk / (rarity == 3 && IsSignature ? 200f : 300f) * (1f + BoostStep * Mathf.Clamp(asc, 0, MaxAscension)); }
+        public string BoostText(int asc) { return "ATK & HP +" + Mathf.RoundToInt(Boost(asc) * 100f) + "%"; }
+        /// <summary>His stats with this weapon in hand. The percent effects (mods) come after, worked in by the caller.</summary>
+        public HeroStats Arm(HeroStats s, int asc)
+        {
+            float k = 1f + Boost(asc);
+            s.hp = Mathf.RoundToInt(s.hp * k); s.atk = Mathf.RoundToInt(s.atk * k);
+            return s;
+        }
         public bool CanEquip(CharacterData c)
         {
             if (c == null) return false;

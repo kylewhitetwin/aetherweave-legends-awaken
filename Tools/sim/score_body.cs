@@ -7,13 +7,13 @@ var inv=System.Globalization.CultureInfo.InvariantCulture;
 // a hero as a player would have him. climb: the share of the whole Ascension climb (through his stars up to 5-star +15).
 // wm: 0 no weapon, 1 his signature (a generic 4-star when he has none), 2 a generic 4-star. rr: the relic's stars. mv: move level
 Func<CharacterData,int,float,int,int,int,int,HeroEntry> Make=(c,L,climb,wm,wa,rr,mv)=>{
-  int steps=0; for(int s0=c.rarity;s0<=5;s0++) steps+=s0*3; int left=Mathf.RoundToInt(steps*Mathf.Clamp01(climb)), tier=c.rarity; while(tier<5 && left>=tier*3){ left-=tier*3; tier++; }
+  int left,tier; BattleConfig.ClimbTo(c.rarity,Mathf.RoundToInt(BattleConfig.ClimbRanks*Mathf.Clamp01(climb)),out tier,out left);
   var s=Game.BaseStats(c,cfg,L,left,5,tier); var t=new ModTotals();
   WeaponData w=wm==1&&SIG.ContainsKey(c.id)?SIG[c.id]:null; if(w==null&&wm>0) foreach(var gw in WP.Values) if(gw.signatureOwner==null&&gw.rarity==4&&gw.CanEquip(c)){ w=gw; break; }
-  if(w!=null){ s.atk+=w.Atk(wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }
+  if(w!=null){ s=w.Arm(s,wa); foreach(var m in w.mods) t.Add(m,w.Scale(wa)); }
   if(rr>0){ float k=rr==5?2.1f:rr==4?1.5f:1f; t.Add(new StatMod(ModKind.ATKPct,0.05f*k*1.6f)); t.Add(new StatMod(ModKind.HPPct,0.05f*k)); if(rr>=4) t.Add(new StatMod(ModKind.CritRate,0.04f*k)); if(rr>=5) t.Add(new StatMod(ModKind.DEFPct,0.06f*k)); }
   s.hp=Mathf.RoundToInt(s.hp*(1+t.hpPct)); s.atk=Mathf.RoundToInt(s.atk*(1+t.atkPct)); s.def=Mathf.RoundToInt(s.def*(1+t.defPct)); s.spd+=Mathf.RoundToInt(t.spd);
-  return new HeroEntry{character=c,stats=s,mods=t,atkLv=mv,skillLv=mv,ultLv=mv,milestones=Ascension.Milestones(c.rarity,tier,left)};
+  return new HeroEntry{character=c,stats=s,mods=t,atkLv=mv,skillLv=mv,ultLv=mv,milestones=Ascension.Milestones(c.rarity,tier,left),level=L};
 };
 Func<string[],int,float,int,int,int,int,List<HeroEntry>> Squad=(ids,L,cl,wm,wa,rr,mv)=>{ var l=new List<HeroEntry>(); foreach(var id in ids) l.Add(Make(CH[id],L,cl,wm,wa,rr,mv)); return l; };
 // [win %, average rounds, average heroes lost, longest]
@@ -92,14 +92,15 @@ if(mode=="events"){
   for(int t=0;t<TEAMS.Length;t++){ var ids=TEAMS[t]; var r=Fight(st,()=>Squad(ids,L,0.2f,2,1,3,4),RUNS,700); line+="\t"+TEAMN[t]+"="+F(r[0])+","+F(r[1])+","+F(r[2])+","+F(r[3]); } Console.WriteLine(line); }
 }
 // goals: for each event fight, per everyday team that fits the goal's rule about who comes: wins, wins with nobody knocked out, and the special goal among wins (EventGoals)
-if(mode=="goals"){ // a player who goes for the Snatchers first whenever he can reach one
+if(mode=="goals"){ var gb=Array.ConvertAll((Environment.GetEnvironmentVariable("BUILD")??"0.2,1,3,4").Split(','),x=>float.Parse(x,inv)); // BUILD="ascension share,weapon rank,relic,moves"
+  // a player who goes for the Snatchers first whenever he can reach one
  Func<StageData,List<HeroEntry>,int,BattleEngine> Hunt=(st,tm,seed)=>{ var or=new List<int>(); for(int q=0;q<tm.Count;q++) or.Add(q); or.Sort((x,y)=>{ int dd=Game.RowPreference(tm[x].character.Class).CompareTo(Game.RowPreference(tm[y].character.Class)); return dd!=0?dd:x.CompareTo(y); }); for(int q=0;q<or.Count;q++) tm[or[q]].slot=q;
   var b=new BattleEngine(st,tm,cfg,seed,BattleEngine.SimFormation); b.NextWave(); while(!b.over&&b.totalTurns<LONG){ var sp=b.Advance(); if(sp==BattleStep.WaveCleared){ b.NextWave(); continue; } if(sp==BattleStep.Victory||sp==BattleStep.Defeat) break; var u=b.current;
    if(sp==BattleStep.HeroTurn){ BattleUnit t; var kk=b.AutoAction(u,out t); if(BattleEngine.SingleTarget(u,kk)){ var s1=b.LegalTargets(u,kk).Find(x=>x.enemy.trait==MonsterTrait.Snatch); if(s1!=null) t=s1; } b.HeroAct(u,kk,t); } else b.EnemyAct(u); b.EndTurn(u); } return b; };
  for(int i=0;i<CAMP.Count;i++){ var id=CAMPN[i]; if(!GOALS.ContainsKey(id)||i%parts!=part) continue; var st=CAMP[i]; var g=GOALS[id]; int L=Math.Min(cfg.maxLevel,st.level+1); var line="G\t"+id+"\t"+g;
   for(int t=0;t<5;t++){ var ids=new List<string>(TEAMS[t]); if(g=="heroes:4") ids.RemoveAt(4); if(g.StartsWith("hero:")){ var hw=g.Substring(5); int at=hw=="tezca"?ids.FindIndex(x=>CH[x].Class==Role.Support||CH[x].Class==Role.Healer):ids.FindIndex(x=>CH[x].Class==CH[hw].Class); if(!ids.Contains(hw)) ids[at<0?4:at]=hw; }
    var tm=ids.ConvertAll(x=>CH[x]); if(EventGoals.TeamFits(g,tm)==false&&g.StartsWith("without:")){ var ro=E<Role>(g.Substring(8)); for(int q=0;q<5;q++) if(CH[ids[q]].Class==ro){ foreach(var sp in new[]{"griff","kesh","bram","tavi","corin","renzo"}) if(!ids.Contains(sp)&&CH[sp].Class!=ro){ ids[q]=sp; break; } } }
-   int won=0,clean=0,met=0; for(int k=0;k<RUNS;k++){ var b=Hunt(st,Squad(ids.ToArray(),L,0.2f,2,1,3,4),700+k); if(!b.won) continue; won++; if(b.heroes.TrueForAll(h=>!h.dead)) clean++; if(EventGoals.Met(g,b)) met++; }
+   int won=0,clean=0,met=0; for(int k=0;k<RUNS;k++){ var b=Hunt(st,Squad(ids.ToArray(),L,gb[0],2,(int)gb[1],(int)gb[2],(int)gb[3]),700+k); if(!b.won) continue; won++; if(b.heroes.TrueForAll(h=>!h.dead)) clean++; if(EventGoals.Met(g,b)) met++; }
    line+="\t"+TEAMN[t]+"="+(100*won/RUNS)+","+(100*clean/RUNS)+","+(100*met/RUNS); }
   Console.WriteLine(line); }
 }

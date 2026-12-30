@@ -173,11 +173,11 @@ namespace Aetherweave
         public Sprite weaponBannerArt;
         [Tooltip("Fang Crystals per weapon summon.")]
         public int weaponCost = 1;
-        [Range(0, 1)] public float weaponRate5 = 0.08f;
+        [Range(0, 1)] public float weaponRate5 = 0.04f;
         [Range(0, 1)] public float weaponRate4 = 0.25f;
-        public int weaponSoftPityStart = 30;
+        public int weaponSoftPityStart = 50;
         [Range(0, 1)] public float weaponSoftPityStep = 0.08f;
-        public int weaponHardPity = 40;
+        public int weaponHardPity = 60;
         public int weaponPity4 = 8;
         [Range(0, 1)] public float weaponFeatured5Chance = 0.75f;
         public WeaponData weaponFeatured5;
@@ -215,12 +215,10 @@ namespace Aetherweave
         public int MeldEmbers(int rarity) { return rarity >= 5 ? meldEmbers5 : rarity == 4 ? meldEmbers4 : meldEmbers3; }
         public int TemperCost(int rarity) { return rarity >= 5 ? temperCost5 : rarity == 4 ? temperCost4 : temperCost3; }
 
-        public int MaxAscension(int rarity) { return Mathf.Clamp(rarity, 3, 5) * 3; }
-
-        /// <summary>Totems needed to go from rank asc to asc+1, or -1 at max.</summary>
-        public int AscCost(int rarity, int asc)
+        /// <summary>Totems needed to go from rank asc to asc+1 for a hero born at this rarity, at this star tier, or -1 at max.</summary>
+        public int AscCost(int birth, int tier, int asc)
         {
-            if (asc < 0 || asc >= MaxAscension(rarity)) return -1;
+            if (asc < 0 || asc >= BattleConfig.RanksIn(birth, tier)) return -1;
             return Mathf.Max(1, rankCost);
         }
 

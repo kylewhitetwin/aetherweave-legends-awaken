@@ -87,31 +87,29 @@ namespace Aetherweave
         public static bool FullyMaxed(CharacterData c)
         {
             var h = c != null ? Game.Owned(c.id) : null;
-            return h != null && Tier(c) >= 5 && h.awakening >= Cfg.MaxAscension(5);
+            return h != null && Tier(c) >= 5 && h.awakening >= BattleConfig.RanksIn(c.rarity, 5);
         }
 
-        /// <summary>How many of the three milestones are open (owner, 21 Dec). Born 5-star: ranks 5, 10, 15. Born 4-star: rank 6 of the
+        /// <summary>How many of the three milestones are open (owner, 21 Dec; ranks Kyle, 30 Dec). Born 5-star: ranks 3, 10, 20. Born 4-star: rank 5 of the
         /// 4-star tier, turning 5-star, full Ascension. Born 3-star: turning 4-star, turning 5-star, full Ascension.</summary>
         public static int Milestones(int rarity, int tier, int rank)
         {
             tier = Mathf.Clamp(Mathf.Max(rarity, tier), 3, 5);
-            if (tier >= 5 && rank >= 15) return 3;
-            if (rarity >= 5) return rank >= 10 ? 2 : rank >= 5 ? 1 : 0;
+            if (tier >= 5 && rank >= BattleConfig.RanksIn(rarity, 5)) return 3;
+            if (rarity >= 5) return rank >= 10 ? 2 : rank >= 3 ? 1 : 0;
             if (tier >= 5) return 2;
-            if (rarity == 4) return rank >= 6 ? 1 : 0;
+            if (rarity == 4) return rank >= 5 ? 1 : 0;
             return tier >= 4 ? 1 : 0;
         }
 
         /// <summary>The max rank in the hero's current star tier.</summary>
-        public static int Max(CharacterData c) { return Cfg.MaxAscension(Tier(c)); }
+        public static int Max(CharacterData c) { return BattleConfig.RanksIn(c != null ? c.rarity : 5, Tier(c)); }
 
         /// <summary>Every rank climbed so far, across star tiers (for missions and records).</summary>
         public static int TotalRanks(CharacterData c, HeroSave h)
         {
             if (c == null || h == null) return 0;
-            int tier = Mathf.Clamp(Mathf.Max(c.rarity, h.stars), c.rarity, 5), n = h.awakening;
-            for (int t = c.rarity; t < tier; t++) n += Cfg.MaxAscension(t);
-            return n;
+            return BattleConfig.ClimbAt(c.rarity, Mathf.Max(c.rarity, h.stars), h.awakening);
         }
 
         /// <summary>Set by Ascend when the last rank of a tier turned the hero into the next star (the new tier), else 0.</summary>
@@ -125,7 +123,7 @@ namespace Aetherweave
             cost = -1;
             if (h == null) { why = "Not recruited"; return false; }
             int tier = Tier(c);
-            cost = Cfg.AscCost(tier, h.awakening);
+            cost = Cfg.AscCost(c.rarity, tier, h.awakening);
             if (cost < 0) { why = "Max rank"; return false; }
             if (Totems(c.id) + General(tier) < cost) { why = "Need " + cost + " Totems"; return false; }
             return true;
@@ -144,7 +142,7 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             h.awakening++;
             WeeklyQuests.Count("ascend");
-            if (tier < 5 && h.awakening >= Cfg.MaxAscension(tier))
+            if (tier < 5 && h.awakening >= BattleConfig.RanksIn(c.rarity, tier))
             {
                 h.stars = tier + 1;
                 h.awakening = 0;
@@ -167,6 +165,28 @@ namespace Aetherweave
             return UI.Gold;
         }
 
+        /// <summary>Star colour steps reached in his tier (three for each star, all of them at its last rank), however many ranks the tier has.</summary>
+        public static int StarSteps(CharacterData c)
+        {
+            var h = c != null ? Game.Owned(c.id) : null;
+            return h == null ? 0 : Tier(c) * 3 * Mathf.Clamp(h.awakening, 0, Max(c)) / Max(c);
+        }
+
+        /// <summary>A saved rank from the old climb (9, 12 and 15 ranks a tier) in the 20-rank one: the same share of the climb, rounded up,
+        /// and never a star or an ability fewer than he had (Kyle, 30 Dec).</summary>
+        public static void ConvertRank(int birth, ref int stars, ref int rank)
+        {
+            birth = Mathf.Clamp(birth, 3, 5);
+            int tier = Mathf.Clamp(Mathf.Max(birth, stars), birth, 5), was = Mathf.Clamp(rank, 0, tier * 3), all = 0;
+            int had = tier >= 5 && was >= 15 ? 3 : birth == 5 ? (was >= 10 ? 2 : was >= 5 ? 1 : 0) : tier >= 5 ? 2 : birth == 4 ? (was >= 6 ? 1 : 0) : tier - 3;
+            int n = was;
+            for (int t = birth; t <= 5; t++) { all += t * 3; if (t < tier) n += t * 3; }
+            n = Mathf.Max(BattleConfig.ClimbAt(birth, tier, 0), (n * BattleConfig.ClimbRanks + all - 1) / all);
+            int nt, nr;
+            for (; ; n++) { BattleConfig.ClimbTo(birth, n, out nt, out nr); if (n >= BattleConfig.ClimbRanks || Milestones(birth, nt, nr) >= had) break; }
+            stars = nt > birth || stars > birth ? nt : stars; rank = nr;
+        }
+
         /// <summary>Colour of a hero's star i: a hero climbed to 4 stars shows them in the 4-star colour (silver); otherwise
         /// (birth tier, or climbed to 5 stars, which start gold) the stars step with rank as before.</summary>
         public static Color StarColor(CharacterData c, int i)
@@ -174,7 +194,7 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             int tier = Tier(c), asc = h != null ? h.awakening : 0;
             if (Climbed(c) && tier < 5) return UI.RarityColor(tier);
-            return StarColor(tier, asc, i);
+            return StarColor(tier, StarSteps(c), i);
         }
 
         /// <summary>A 5-star tier at max rank (born or climbed) gets the rainbow border.</summary>

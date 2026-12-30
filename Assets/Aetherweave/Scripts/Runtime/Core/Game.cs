@@ -52,7 +52,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { staminaUtc = true, beansDeflated = true, campaign = CampaignVersion, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { staminaUtc = true, beansDeflated = true, campaign = CampaignVersion, weaponScale = 1, ascensionScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -159,6 +159,18 @@ namespace Aetherweave
             {
                 foreach (var w in Save.weapons) if (w != null) w.asc = Mathf.Min(WeaponData.MaxAscension, w.asc * 2);
                 Save.weaponScale = 1;
+                changed = true;
+            }
+            // every hero now climbs 20 ranks (Kyle, 30 Dec): old ranks keep their share of the climb, once
+            if (Save.ascensionScale < 1)
+            {
+                foreach (var h in Save.heroes)
+                {
+                    var hc = h != null ? DB.Character(h.id) : null;
+                    if (hc != null) Ascension.ConvertRank(hc.rarity, ref h.stars, ref h.awakening);
+                }
+                TestMode.ConvertKeptRanks();
+                Save.ascensionScale = 1;
                 changed = true;
             }
             if (Save.economy < EconomyVersion)
@@ -341,7 +353,7 @@ namespace Aetherweave
             var guests = StageGuests(st);
             if (guests.Count == 0) return list;
             var cfg = DB.battle;
-            int lv = GuestLevel();
+            int lv = TestMode.MatchLevel ? StageRules.LoanLevel(st) : GuestLevel();
             foreach (var c in guests)
             {
                 if (list.Count >= 5) break;
@@ -524,7 +536,7 @@ namespace Aetherweave
         }
 
         /// <summary>The team as battle entries, each knowing its slot (and so its row).</summary>
-        public static List<HeroEntry> TeamEntries()
+        public static List<HeroEntry> TeamEntries(StageData st = null)
         {
             var list = new List<HeroEntry>();
             for (int i = 0; i < Save.team.Count && i < 5; i++)
@@ -533,7 +545,7 @@ namespace Aetherweave
                 if (string.IsNullOrEmpty(id) || Owned(id) == null) continue;
                 var c = DB.Character(id);
                 if (c == null) continue;
-                var e = Entry(c);
+                var e = Entry(c, st);
                 e.slot = i;
                 list.Add(e);
             }
@@ -576,7 +588,7 @@ namespace Aetherweave
             var r = cfg.Rarity(c.rarity);
             var m = cfg.RoleOf(c.Class);
             float asc = cfg.AscensionBonus(c.rarity, Mathf.Max(c.rarity, stars), awakening);
-            // level growth, Ascension and bond multiply (owner, 21 Dec): +25% at full Ascension and +3% a bond level
+            // level growth, Ascension and bond multiply (owner, 21 Dec): full Ascension and +3% a bond level
             // are real at any level (added together, the level-40 growth hid them: +25% came out as about +7%)
             float k = (1f + (level - 1) * cfg.growthPerLevel) * (1f + asc) * (1f + BondStatBonus(bond, cfg));
             var mod = c.statModifiers ?? new StatModifiers();
@@ -585,7 +597,7 @@ namespace Aetherweave
                 hp = Mathf.RoundToInt(r.hp * m.hp * mod.hp * k),
                 atk = Mathf.RoundToInt(r.atk * m.atk * mod.atk * k),
                 def = Mathf.RoundToInt(r.def * m.def * mod.def * k),
-                spd = m.speed + mod.speedBonus + Mathf.FloorToInt(asc * 20f + 0.001f)   // +5 SPD at the +25% top
+                spd = m.speed + mod.speedBonus + cfg.AscensionSpeed(c.rarity, Mathf.Max(c.rarity, stars), awakening)   // +10 SPD at the top
             };
         }
 
@@ -597,7 +609,7 @@ namespace Aetherweave
             if (o == null) return s;
             var w = Weapons.Item(o.weapon);
             var wd = Weapons.Data(w);
-            if (wd != null && wd.CanEquip(c)) s.atk += wd.Atk(w.asc);
+            if (wd != null && wd.CanEquip(c)) s = wd.Arm(s, w.asc);
             var m = Mods(id);
             s.hp = Mathf.RoundToInt(s.hp * (1f + m.hpPct));
             s.atk = Mathf.RoundToInt(s.atk * (1f + m.atkPct));
@@ -629,15 +641,18 @@ namespace Aetherweave
             return Mathf.RoundToInt(Stats(id).Power * (1f + moves * 0.02f));
         }
 
-        public static HeroEntry Entry(CharacterData c)
+        /// <summary>A hero as he fights. st, when it is known, is only for test mode (TestMode.Fit: the fight's own level).</summary>
+        public static HeroEntry Entry(CharacterData c, StageData st = null)
         {
             var h = Owned(c.id);
-            return new HeroEntry
+            var e = new HeroEntry
             {
                 character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0, mods = Mods(c.id),
                 atkLv = h != null ? h.MoveLevel(MoveKind.Attack) : 1, skillLv = h != null ? h.MoveLevel(MoveKind.Skill) : 1, ultLv = h != null ? h.MoveLevel(MoveKind.Ultimate) : 1,
-                milestones = h != null ? Ascension.Milestones(c.rarity, h.stars, h.awakening) : 0
+                milestones = h != null ? Ascension.Milestones(c.rarity, h.stars, h.awakening) : 0, level = h != null ? h.level : 1
             };
+            TestMode.Fit(e, h, st);
+            return e;
         }
 
         // ---------- move levels ----------
@@ -943,6 +958,15 @@ namespace Aetherweave
             if (cfg.repeatGemsDailyCap > 0 && Save.repeatGemsToday >= cfg.repeatGemsDailyCap) return 0;
             Save.repeatGemsToday++;
             return cfg.repeatGems;
+        }
+
+        /// <summary>Fang Crystals for the repeat clear just counted by RepeatGems: only the last one of the day that pays (Kyle, 30 Dec).</summary>
+        public static int RepeatFangs()
+        {
+            var cfg = DB.battle;
+            if (cfg.repeatGemsDailyCap <= 0 || Save.repeatFangsDate == Today || Save.repeatGemsDate != Today || Save.repeatGemsToday < cfg.repeatGemsDailyCap) return 0;
+            Save.repeatFangsDate = Today;
+            return cfg.repeatFangs;
         }
 
         /// <summary>Repeat clears left today that still pay gems (-1 if there is no limit).</summary>

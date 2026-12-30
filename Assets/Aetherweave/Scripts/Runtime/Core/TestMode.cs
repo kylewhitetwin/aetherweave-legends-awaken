@@ -55,6 +55,7 @@ namespace Aetherweave
                 }
                 RestoreWeapons(s);
                 RestoreLevels(s);
+                RestoreBuild(s);    // before the Totems: these are the ranks climbed with test Totems, those the real ones
                 RestoreTotems(s);
                 RemoveLentHeroes(s);
                 PlayerPrefs.SetInt(Key, 0);
@@ -91,7 +92,8 @@ namespace Aetherweave
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
             if (FillTotems(s)) changed = true;
             if (MaxLevels && FillLevels(s)) changed = true;
-            if (MaxWeapons && LendWeapons(s)) changed = true;
+            if (Build > 0 && FillBuild(s)) changed = true;
+            if ((MaxWeapons || Build > 0) && LendWeapons(s)) changed = true;
             if (Farm.Count(Farm.SeedId("maize")) < 99) { Farm.FillForTest(); changed = true; }
             if (!changed) return;
             Write(s, v);
@@ -141,6 +143,87 @@ namespace Aetherweave
             PlayerPrefs.DeleteKey(LevelsKey); PlayerPrefs.Save();
         }
 
+        // ---------- a team's build, and the fight's own level (Kyle, 30 Dec) ----------
+
+        const string BuildKey = "aw.test.build", RanksKey = "aw.test.ranks", MatchKey = "aw.test.match";
+        /// <summary>The builds in the setting's order: off, no duplicates, half-built, maxed. Ranks climbed of 20, and the lent weapon's rank.</summary>
+        static readonly int[] BuildClimb = { 0, 0, BattleConfig.ClimbRanks / 2, BattleConfig.ClimbRanks }, BuildArms = { 0, 0, WeaponData.MaxAscension / 2, WeaponData.MaxAscension };
+
+        /// <summary>Setting under Test mode: every hero stands at this build's rank and wears a lent weapon of its rank. In a fight he also has
+        /// the bond, relic and move levels the fights are tuned for (Fit), which never touch the save. Off puts his ranks and weapon back.</summary>
+        public static int Build
+        {
+            get { return Mathf.Clamp(PlayerPrefs.GetInt(BuildKey, 0), 0, BuildClimb.Length - 1); }
+            set
+            {
+                int v = Mathf.Clamp(value, 0, BuildClimb.Length - 1), was = Build;
+                if (v == was) return;
+                PlayerPrefs.SetInt(BuildKey, v); PlayerPrefs.Save();
+                var s = Game.Save;
+                if (s == null || !On) return;
+                RestoreBuild(s);
+                if (v > 0) TopUp();
+                if (v > 0 || MaxWeapons) SetLentRank(s); else RestoreWeapons(s);
+                Game.Commit();
+            }
+        }
+
+        /// <summary>Switch under Test mode: your heroes fight one level above each stage, as the fights are tuned. Their own levels stay.</summary>
+        public static bool MatchLevel { get { return On && PlayerPrefs.GetInt(MatchKey, 0) == 1; } set { PlayerPrefs.SetInt(MatchKey, value ? 1 : 0); PlayerPrefs.Save(); } }
+
+        static int LentRank { get { return Build > 0 ? BuildArms[Build] : WeaponData.MaxAscension; } }
+        static void SetLentRank(SaveData s) { foreach (var w in s.weapons) if (w != null && w.uid != null && w.uid.StartsWith(LentUid)) w.asc = LentRank; }
+
+        /// <summary>Each hero once, so you can still ascend one by hand afterwards. His rank before it is remembered.</summary>
+        static bool FillBuild(SaveData s)
+        {
+            string kept = null; bool changed = false;
+            foreach (var h in s.heroes)
+            {
+                if (h == null) continue;
+                if (kept == null) kept = PlayerPrefs.GetString(RanksKey, "");
+                if (("," + kept).Contains("," + h.id + ":")) continue;
+                var c = Game.DB.Character(h.id);
+                if (c == null) continue;
+                kept += (kept.Length > 0 ? "," : "") + h.id + ":" + h.stars + ":" + h.awakening;
+                BattleConfig.ClimbTo(c.rarity, BuildClimb[Build], out h.stars, out h.awakening);
+                changed = true;
+            }
+            if (changed) { PlayerPrefs.SetString(RanksKey, kept); PlayerPrefs.Save(); }
+            return changed;
+        }
+
+        static void RestoreBuild(SaveData s)
+        {
+            foreach (var part in PlayerPrefs.GetString(RanksKey, "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                var p = part.Split(':'); int stars, rank;
+                if (p.Length != 3 || !int.TryParse(p[1], out stars) || !int.TryParse(p[2], out rank)) continue;
+                var h = s.heroes.Find(x => x != null && x.id == p[0]);
+                if (h != null) { h.stars = stars; h.awakening = rank; }
+            }
+            PlayerPrefs.DeleteKey(RanksKey); PlayerPrefs.Save();
+        }
+
+        /// <summary>An own hero as he fights under the two settings: at the stage's level, and with the build's bond, relic and moves.</summary>
+        public static void Fit(HeroEntry e, HeroSave h, StageData st)
+        {
+            if (!On || e == null || h == null) return;
+            bool match = MatchLevel && st != null, built = Build > 0;
+            if (!match && !built) return;
+            var c = e.character; var cfg = Game.DB.battle;
+            int lv = match ? Mathf.Min(st.level + 1, cfg.maxLevel) : h.level;
+            var p = StageRules.PathAt(lv);
+            var stats = Game.BaseStats(c, cfg, lv, h.awakening, built ? StageRules.LoanBond : h.bond, h.stars);
+            var mods = new ModTotals();
+            var w = Weapons.Item(h.weapon); var wd = Weapons.Data(w);
+            if (wd != null && wd.CanEquip(c)) { stats = wd.Arm(stats, w.asc); foreach (var m in wd.mods) mods.Add(m, wd.Scale(w.asc)); }
+            e.stats = stats; e.mods = mods; e.level = lv;
+            if (built) { StageRules.AddRelic(mods, p.relic); e.atkLv = e.skillLv = e.ultLv = p.moves; }
+            else { var r = Relics.Item(h.relic); if (r != null) foreach (var m in Relics.Effective(r)) mods.Add(m); }
+            StageRules.Fold(e);
+        }
+
         // ---------- every hero with his signature weapon at full rank (Kyle, 29 Dec) ----------
 
         const string ArmsKey = "aw.test.maxweapons", WornKey = "aw.test.worn", LentUid = "test-";
@@ -154,7 +237,10 @@ namespace Aetherweave
             {
                 PlayerPrefs.SetInt(ArmsKey, value ? 1 : 0); PlayerPrefs.Save();
                 if (Game.Save == null || !On) return;
-                if (value) TopUp(); else { RestoreWeapons(Game.Save); Game.Commit(); }
+                if (value) { TopUp(); SetLentRank(Game.Save); }
+                else if (Build > 0) SetLentRank(Game.Save);   // the team build still lends them
+                else RestoreWeapons(Game.Save);
+                Game.Commit();
             }
         }
 
@@ -195,7 +281,7 @@ namespace Aetherweave
                 worn += (worn.Length > 1 ? "," : "") + h.id + ":" + h.weapon;
                 changed = true;
                 if (w == null) continue;
-                s.weapons.Add(new WeaponItem { uid = LentUid + h.id, id = w.id, asc = WeaponData.MaxAscension });
+                s.weapons.Add(new WeaponItem { uid = LentUid + h.id, id = w.id, asc = LentRank });
                 h.weapon = LentUid + h.id;
             }
             if (changed) { PlayerPrefs.SetString(WornKey, worn.Substring(1)); PlayerPrefs.Save(); }
@@ -234,6 +320,22 @@ namespace Aetherweave
             bool changed = false;
             for (int r = 3; r <= 5; r++) if (Ascension.General(r) < Full) { Ascension.AddGeneral(r, Full - Ascension.General(r)); changed = true; }
             return changed;
+        }
+
+        /// <summary>The real ranks kept while test mode is on, moved to the 20-rank climb with the save's own (Game.AfterLoad).</summary>
+        public static void ConvertKeptRanks()
+        {
+            if (!PlayerPrefs.HasKey(TotemsKey)) return;
+            var parts = PlayerPrefs.GetString(TotemsKey, "").Split(',');
+            for (int i = 3; i < parts.Length; i++)
+            {
+                var p = parts[i].Split(':'); int stars, rank;
+                var c = p.Length == 3 ? Game.DB.Character(p[0]) : null;
+                if (c == null || !int.TryParse(p[1], out stars) || !int.TryParse(p[2], out rank)) continue;
+                Ascension.ConvertRank(c.rarity, ref stars, ref rank);
+                parts[i] = p[0] + ":" + stars + ":" + rank;
+            }
+            PlayerPrefs.SetString(TotemsKey, string.Join(",", parts)); PlayerPrefs.Save();
         }
 
         /// <summary>Puts the real Totems back, and each hero to the stars and rank he had: those ranks were bought with test Totems.</summary>

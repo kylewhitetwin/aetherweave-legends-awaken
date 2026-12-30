@@ -17,6 +17,8 @@ namespace Aetherweave
         public int price = 100;
         [Tooltip("How many gems, gold, tickets or items one purchase gives.")]
         public int amount = 1;
+        [Tooltip("Fang Crystals that come with it, on top.")]
+        public int fangs;
         [Tooltip("Purchases allowed per day. 0 means no limit.")]
         public int dailyLimit;
         [Tooltip("Purchases allowed ever (per account, or per event in an event store). 0 means no limit.")]

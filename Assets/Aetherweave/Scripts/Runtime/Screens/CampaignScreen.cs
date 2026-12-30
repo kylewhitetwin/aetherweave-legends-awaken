@@ -25,7 +25,7 @@ namespace Aetherweave
             // owner, 27 Dec: Story opens on the 3D map; this list is the map's "Mission list" button, and leads back to it
             FromList = true;
             UI.Size(UI.Button(evRow, "3D map", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Dark, 30), 280, 100);
-            UI.Size(UI.Text(content, "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems and double hero EXP, and can unlock new features.", 24, UI.Mute), -1, GameRoot.Room(72) < 1900f ? 68 : 36);
+            UI.Size(UI.Text(content, "Team power " + power.ToString("N0") + ". The first win of each battle awards " + (Game.DB.battle.firstClearGems + Game.DB.battle.threeStarGems) + " Aether Gems, " + Game.DB.battle.firstClearFangs + " Fang Crystal" + (Game.DB.battle.firstClearFangs == 1 ? "" : "s") + " and double hero EXP, and can unlock new features.", 24, UI.Mute), -1, GameRoot.Room(72) < 1900f ? 68 : 36);
             var stages = Game.DB.stages;
             int chapters = 0;
             foreach (var s in stages) if (s != null) chapters = Mathf.Max(chapters, s.chapter + 1);
@@ -361,7 +361,7 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(1000);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
-            GameRoot.ModalText(m, "A story stage: no battle." + (Game.Save.cleared.Contains(s.id) ? "" : " First viewing awards " + Game.DB.battle.firstClearGems + " Aether Gems."), 24, UI.Mute);
+            GameRoot.ModalText(m, "A story stage: no battle." + (Game.Save.cleared.Contains(s.id) ? "" : " First viewing awards " + Game.DB.battle.firstClearGems + " Aether Gems and " + Game.DB.battle.firstClearFangs + " Fang Crystal" + (Game.DB.battle.firstClearFangs == 1 ? "." : "s.")), 24, UI.Mute);
             JoinLine(m, s);
             var br = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(br, "Play", () => { GameRoot.I.CloseModal(); PlayStory(s); }, BtnStyle.Gold, 30), 260, 70);
@@ -377,7 +377,7 @@ namespace Aetherweave
             System.Action done = () =>
             {
                 bool first = !Game.Save.cleared.Contains(s.id);
-                if (first) { Game.Save.cleared.Add(s.id); Game.Save.gems += Game.DB.battle.firstClearGems; }
+                if (first) { Game.Save.cleared.Add(s.id); Game.Save.gems += Game.DB.battle.firstClearGems; Game.Save.fangCrystals += Game.DB.battle.firstClearFangs; }
                 // Garrick's blades (3-12, owner 26 Dec): Fang Crystals for one forge pull
                 if (first && s.id == "3-12") { Game.Save.fangCrystals += Mathf.Max(1, Game.DB.gacha.weaponCost); GameRoot.I.Toast("Garrick's gift: Fang Crystals +" + Mathf.Max(1, Game.DB.gacha.weaponCost)); }
                 // Bound from Beyond (26 Dec): a chapter's last stage pays Beyond Threads the first time
