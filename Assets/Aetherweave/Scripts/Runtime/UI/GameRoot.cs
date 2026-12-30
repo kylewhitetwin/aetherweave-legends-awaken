@@ -394,6 +394,7 @@ namespace Aetherweave
             if (navButtons.TryGetValue(ScreenId.Farm, out nb)) Unlocks.Badge(nb, Feature.Farm);
             if (navButtons.TryGetValue(ScreenId.Armory, out nb)) Unlocks.Badge(nb, Feature.Weapons);
             var group = NavGroup(CurrentId);
+            if (homeTrip && group == ScreenId.Campaign) group = ScreenId.Home;   // Towers and events opened from Home keep Home lit (Kyle, 29 Dec)
             foreach (var kv in navButtons)
             {
                 bool on = kv.Key == group;
@@ -423,6 +424,8 @@ namespace Aetherweave
                 default: return id;
             }
         }
+
+        bool homeTrip;   // the towers or an event were opened from Home
 
         /// <summary>A side menu tile: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
         void NavTap(ScreenId id)
@@ -465,6 +468,9 @@ namespace Aetherweave
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();
+            // a tower or event opened from Home belongs to Home until you go somewhere else; its battles don't end that
+            if (NavGroup(id) == ScreenId.Campaign && id != ScreenId.Campaign && id != ScreenId.CampaignMap3D) homeTrip |= CurrentId == ScreenId.Home;
+            else if (id != ScreenId.Battle) homeTrip = false;
             CurrentId = id;
             switch (id)
             {

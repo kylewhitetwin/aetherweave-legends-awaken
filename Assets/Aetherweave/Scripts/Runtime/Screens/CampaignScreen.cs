@@ -162,7 +162,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(CardW);
             { var ml = m.GetComponent<VerticalLayoutGroup>(); if (ml != null) ml.spacing = 12; }
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
-            GameRoot.ModalText(m, s.waves.Count + (s.waves.Count == 1 ? " wave" : " waves") + " · enemy level " + s.level, 24, UI.Mute);
+            GameRoot.ModalText(m, s.waves.Count + (s.waves.Count == 1 ? " wave" : " waves") + " · enemy level " + s.level + " · no stamina needed", 24, UI.Mute);
             EnemyRow(m, s, CardW - 80f);
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
             var solo = StageRules.SoloHero(s);   // Chapter XI's duels: one hero alone, the team isn't used

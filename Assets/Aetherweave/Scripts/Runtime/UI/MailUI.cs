@@ -114,7 +114,7 @@ namespace Aetherweave
                 Claimed(MailSys.ClaimAll());
                 says = "All of it? My back says thank you.";
                 Draw();
-            }, BtnStyle.Gold, 34);
+            }, BtnStyle.Free, 34);
             At((RectTransform)claim.transform, 34, 932, 306, 116); claim.interactable = gifts;
             var clear = UI.Button(frame, "Clear read", () =>
             {
@@ -244,7 +244,7 @@ namespace Aetherweave
                 Claimed(MailSys.Claim(cur));
                 says = "One less on my back. Thank you.";
                 Draw();
-            }, cur.claimed ? BtnStyle.Dark : BtnStyle.Gold, 44);
+            }, cur.claimed ? BtnStyle.Dark : BtnStyle.Free, 44);
             At((RectTransform)b.transform, bx, 764, W - 44 - bx, 128); b.interactable = !cur.claimed;
         }
 

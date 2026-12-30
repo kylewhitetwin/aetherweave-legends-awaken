@@ -1016,7 +1016,7 @@ namespace Aetherweave
             }
             int gold, sc, tm;
             cfg.MoveCost(lv, out gold, out sc, out tm);
-            string cost = gold.ToString("N0") + " beans" + (sc > 0 || tm > 0 ? "\n" : "") + (sc > 0 ? sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? (sc > 0 ? "  ·  " : "") + tm + " tome" + (tm > 1 ? "s" : "") : "");
+            string cost = gold.ToString("N0") + " beans" + (sc > 0 || tm > 0 ? "\n" : "") + (sc > 0 ? sc + (sc > 1 ? " Painted Codices" : " Painted Codex") : "") + (tm > 0 ? (sc > 0 ? "  ·  " : "") + tm + (tm > 1 ? " Old Codices" : " Old Codex") : "");
             string why;
             bool ok = Game.CanLevelMove(h, k, out why);
             if (!Unlocks.Has(Feature.Skills)) { ok = false; why = "Clear " + Unlocks.Of(Feature.Skills).stage; }

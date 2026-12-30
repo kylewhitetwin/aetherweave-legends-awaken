@@ -67,15 +67,23 @@ namespace Aetherweave
                 UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
                 var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 23, UI.Mute, TextAnchor.MiddleLeft);
                 UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(460, 16), new Vector2(240, 36));
-                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 24, UI.GoldLight, TextAnchor.MiddleRight, true);
-                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-262, 0), new Vector2(320, 96));
+                // the reward as a picture and a number, as in Missions (Kyle, 29 Dec); a tap says what it is
+                var gift = UI.Image(row.transform, new Color(0, 0, 0, 0.004f), UI.White, "Reward");
+                UI.Place(gift.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-268, 0), new Vector2(210, 96));
+                var art = AccountScreen.IconFor(ms.kind);
+                var gi = UI.Image(gift.transform, Color.white, art != null ? art : UI.Diamond, "Icon"); gi.preserveAspect = true;
+                UI.Place(gi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(4, 0), new Vector2(72, 72));
+                if (claimed) gi.color = new Color(1f, 1f, 1f, 0.45f);
+                var rw = UI.Text(gift.transform, "×" + ms.amount.ToString("N0"), 32, claimed ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Fill(rw.rectTransform, 88, 0, 0, 0);
+                UI.Click(gift, () => ItemInfo.Show(mission.kind));
                 Button cb;
                 if (claimed) cb = UI.Button(row.transform, "Claimed", null, BtnStyle.Dark, 28);
                 else cb = UI.Button(row.transform, done ? "Claim" : "In progress", () =>
                 {
                     var got = WeaversPath.Claim(mission);
                     if (got != null) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(got); Reopen(); }
-                }, done ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                }, done ? BtnStyle.Free : BtnStyle.Dark, 28);
                 cb.interactable = !claimed && WeaversPath.CanClaim(ms);
                 UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(236, 102));
             }
@@ -95,7 +103,7 @@ namespace Aetherweave
                 GameRoot.I.CloseModal();
                 GameRoot.I.Toast(got);
                 GameRoot.I.RefreshScreen();
-            }, BtnStyle.Gold, 30);
+            }, BtnStyle.Free, 30);
             fb.interactable = WeaversPath.FinalReady;
             UI.Place(fb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(240, 102));
 
@@ -116,7 +124,7 @@ namespace Aetherweave
                 foreach (var ms in WeaversPath.All()) if (WeaversPath.Claim(ms) != null) n++;
                 if (n > 0) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(n + " rewards claimed"); }
                 Reopen();
-            }, BtnStyle.Gold, 30);
+            }, BtnStyle.Free, 30);
             UI.Size(ca, 270, 100);
             ca.interactable = all > 0;
         }

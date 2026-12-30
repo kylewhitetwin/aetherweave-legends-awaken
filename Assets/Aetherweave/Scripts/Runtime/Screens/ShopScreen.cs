@@ -157,7 +157,7 @@ namespace Aetherweave
             add(ShopItemKind.SummonTicket, "Summon Tickets", s.tickets); add(ShopItemKind.FangCrystal, "Fang Crystals", s.fangCrystals); add(ShopItemKind.Moonglint, "Moonglints", s.moonglints);
             add(ShopItemKind.Totem3, "Bronze Totems", s.totem3); add(ShopItemKind.Totem4, "Silver Totems", s.totem4); add(ShopItemKind.Totem5, "Gold Totems", s.totem5);
             add(ShopItemKind.XpTonic, "Dishes", FarmUI.DishCount()); add(ShopItemKind.BondTreat, "Honey Treats", s.treats); add(ShopItemKind.StaminaDrink, "Stamina Drinks", s.staminaDrinks);
-            add(ShopItemKind.SkillScroll, "Painted Codices", s.scrolls); add(ShopItemKind.ElderTome, "Tomes", s.tomes);
+            add(ShopItemKind.SkillScroll, "Painted Codices", s.scrolls); add(ShopItemKind.ElderTome, "Old Codices", s.tomes);
             if (s.selectors > 0) add(ShopItemKind.Selector, "Starlight Selectors", s.selectors);
             return l;
         }
@@ -404,7 +404,7 @@ namespace Aetherweave
             }
             var d = UI.Text(card.transform, item.description, 23, UI.Mute, TextAnchor.UpperLeft);
             UI.Place(d.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(26, -160), new Vector2(ItemW - 52, 70)); FitIn(d, 15, 25);
-            string label = soldOut ? "Sold out" : priceLabel;
+            string label = soldOut ? (free ? "Claimed" : "Sold out") : priceLabel;
             var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : free ? BtnStyle.Free : BtnStyle.Gold, 36); // gold = pay, jade = free
             UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(ItemW - 36, 104));
             var bt = buy.GetComponentInChildren<Text>(true);
