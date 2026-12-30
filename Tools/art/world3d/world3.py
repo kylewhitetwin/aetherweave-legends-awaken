@@ -330,7 +330,7 @@ def path3():
     for p in t3.ROAD:   # a bridge wherever a road meets the water
         q=[(float(x),float(y)) for x,y in t3.spl(p,False,40)];run=[]
         for x,y in q+[(None,None)]:
-            wet=x is not None and not pl8(x,y) and inside(x,y)>.02 and raw(x,y)<.02 and math.dist((x,y),LAKE)>3.3
+            wet=x is not None and not pl8(x,y) and inside(x,y)>.02 and raw(x,y)<.02 and math.dist((x,y),LAKE)>(4.9 if WHOLE else 3.5)   # never a road bridge onto Tonatitlan's lake
             if wet:run.append((x,y));continue
             if len(run)>1:
                 (x0,y0),(x1,y1)=run[0],run[-1];l=math.dist(run[0],run[-1])
