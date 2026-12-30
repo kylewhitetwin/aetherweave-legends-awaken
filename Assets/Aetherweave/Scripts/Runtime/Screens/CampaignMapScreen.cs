@@ -41,7 +41,8 @@ namespace Aetherweave
         Button skipBtn;
 
         // the camera after the unroll: fixed above the parchment (the world slides and scales under it instead)
-        const float Pitch = 62f;
+        static float Pitch { get { return cityStands ? CityPitch : 62f; } }
+        [AutoStaticsCleanup] static bool cityStands;           // the open map is the 3D city
         bool dragging; Vector2 dragLast, dragStart; float pinchLast, dragStartTime;
 
         public override void Build()
@@ -113,6 +114,7 @@ namespace Aetherweave
             ReadProgress();   // which chapters are drawn and raised
             if (city == null) LoadPainting();
             if (!previewAll && city == null && actShown == 0) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
+            cityStands = city != null && HasModel(quality);
             BuildRoom();
             BuildParchment();
             BuildWorldRoot();
@@ -172,6 +174,7 @@ namespace Aetherweave
                 // a newly reached chapter inks itself in (it has the camera meanwhile)
                 if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
                 UpdateView(dt);
+                if (city != null) LeanCity(dt);
                 UpdateCamera(1f);
             }
             AnimateRoom(dt);
@@ -186,7 +189,7 @@ namespace Aetherweave
         /// the map as it opens; after that, the player's pan and zoom.</summary>
         void UpdateCamera(float open)
         {
-            var endRot = Quaternion.Euler(Pitch, 0f, 0f);
+            var endRot = Quaternion.Euler(Pitch + leanTip, leanTurn, 0f);
             var endPos = look - endRot * Vector3.forward * dist;
             if (open >= 1f) { cam.transform.position = endPos; cam.transform.rotation = endRot; return; }
             var startLook = new Vector3(-MapW * 0.5f + 1.2f, 0.2f, 0f);

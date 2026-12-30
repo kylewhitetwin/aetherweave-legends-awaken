@@ -375,7 +375,7 @@ namespace Aetherweave
             bool changed = viewC.x != lastC.x || viewC.y != lastC.y || viewS != lastS || riseR != lastR || revealRise != lastRise;
             ApplyView();
             if (changed) SizeFoes();
-            if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); if (city != null) UpdateCityPlane(); }
+            if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); if (city != null) { UpdateCityPlane(); UpdateCityModel(); } }
             lastC = viewC; lastS = viewS; lastR = riseR; lastRise = revealRise;
             if (city != null) { citySavedC = viewC; citySavedS = viewS; citySavedId = city.id; }
             else { savedC = viewC; savedS = viewS; }

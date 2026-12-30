@@ -56,83 +56,81 @@ namespace Aetherweave
         // Chapter I's missions at the places they happen (Lodge metres)
         static readonly Dictionary<string, Vector2> TonatitlanSpots = new Dictionary<string, Vector2>
         {
-            { "1-1",  new Vector2(30f, -6f) },       // the market
+            { "1-1",  new Vector2(30.2f, -3.2f) },       // the market
             { "1-2",  new Vector2(164f, -14f) },     // the canal gardens: the chinampas
-            { "1-3",  new Vector2(-29f, 68f) },      // the council hall, in the palace
-            { "1-4",  new Vector2(38f, 17f) },       // Corin's clinic, near the market
+            { "1-3",  new Vector2(-30f, 66.3f) },      // the council hall, in the palace
+            { "1-4",  new Vector2(39.1f, 27.9f) },       // Corin's clinic, near the market
             { "1-5",  new Vector2(-168f, -27f) },    // the herb plots
-            { "1-6",  new Vector2(-157f, -38f) },    // Lanu's patch, at the plots' end
-            { "1-7",  new Vector2(-44f, -56f) },     // the schoolroom off the temple plaza
+            { "1-6",  new Vector2(-158.1f, -36.4f) },    // Lanu's patch, at the plots' end
+            { "1-7",  new Vector2(-42f, -56f) },     // the schoolroom off the temple plaza
             { "1-8",  new Vector2(-76f, -50f) },     // the lane
-            { "1-9", new Vector2(49f, -24f) },      // Garrick's forge, at the market's edge
-            { "1-10", new Vector2(96f, -138f) },     // the quarry gate
+            { "1-9", new Vector2(50f, -17.1f) },      // Garrick's forge, at the market's edge
+            { "1-10", new Vector2(92.2f, -134.8f) },     // the quarry gate
             { "1-11", new Vector2(0f, 28f) },        // outside the council doors
             { "2-1",  new Vector2(128f, -10f) },     // Chapter II sets out from the East Gate's water stairs
-            { "3-10", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
-            { "3-11", new Vector2(-14f, 74f) },      // the envoy named before the council
-            { "3-12", new Vector2(138f, 4f) },       // setting out again from the East Gate
-            { "4-15", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
+            { "3-10", new Vector2(-37.3f, 54.9f) },      // Chapter III's homecoming in the council hall
+            { "3-11", new Vector2(-18.9f, 77.5f) },      // the envoy named before the council
+            { "3-12", new Vector2(132.3f, -1.7f) },       // setting out again from the East Gate
+            { "4-15", new Vector2(-23.9f, 96.8f) },      // Chapter IV's homecoming before the council
             { "5-1",  new Vector2(-53f, 82f) },      // Elden's desk in the palace archive
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing
             { "5-11", new Vector2(-53f, 98f) },     // Chapter V's homecoming: the archive, then the council
-            { "6-1",  new Vector2(-46f, 66f) },      // the council sends the envoy to Chalchapan
-            { "7-9", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
-            { "7-10", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
-            { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
-            { "9-11", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
+            { "6-1",  new Vector2(-50f, 66f) },      // the council sends the envoy to Chalchapan
+            { "7-9", new Vector2(-0.8f, 81.3f) },       // Chapter VII's homecoming: the palace steps, then the council
+            { "7-10", new Vector2(10f, 110f) },      // the corridor outside Tezca's room
+            { "8-1",  new Vector2(-38.9f, 67.1f) },      // the council lets Tezca go south
+            { "9-11", new Vector2(-30f, 58f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
             { "10-1", new Vector2(-20f, -40f) },     // One Day: the steam bath and the market
-            { "10-2", new Vector2(39f, -82f) },      // the great ball court, then Mazātl's garden
-            { "10-3", new Vector2(-14f, 66f) },      // Kanek's confession, then the council
-            { "11-1", new Vector2(2f, 42f) }, // home over the south causeway; Huemac forgives Tezca on the palace steps
-            { "11-2", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour; then Kanek's cell
+            { "10-2", new Vector2(45f, -82f) },      // the great ball court, then Mazātl's garden
+            { "10-3", new Vector2(-9.1f, 81.2f) },      // Kanek's confession, then the council
+            { "11-1", new Vector2(1.2f, 41.4f) }, // home over the south causeway; Huemac forgives Tezca on the palace steps
+            { "11-2", new Vector2(-50.6f, 89.3f) }, // the war council, the lake drawn in flour; then Kanek's cell
             { "11-3", new Vector2(172f, 12f) }, // the timber yard on the east shore
             { "11-4", new Vector2(120f, 22f) }, // the eastern wall: Aldent's answer
-            { "11-5", new Vector2(30f, 140f) }, // Tochin and Huemac on the north wall
-            { "11-6", new Vector2(-20f, 150f) }, // Bartholomew at the last cut of the north causeway
+            { "11-5", new Vector2(32.7f, 141.3f) }, // Tochin and Huemac on the north wall
+            { "11-6", new Vector2(-21f, 148.3f) }, // Bartholomew at the last cut of the north causeway
             { "11-7", new Vector2(52f, 92f) }, // night on the walls
             { "11-8", new Vector2(-150f, -4f) }, // Tezca can't sleep, on the west wall
-            { "11-9", new Vector2(-172f, -22f) }, // Vesper among the torches
-            { "11-10", new Vector2(-8f, 82f) }, // the split, on the palace stairs
+            { "11-9", new Vector2(-167.4f, -18.4f) }, // Vesper among the torches
+            { "11-10", new Vector2(14.8f, 84.7f) }, // the split, on the palace stairs
             { "11-11", new Vector2(182f, -80f) }, // war canoes on the lake
             { "11-12", new Vector2(160f, -112f) }, // Aurelian on the shallows
             { "11-13", new Vector2(0f, -178f) }, // Bram's line on the south causeway
             { "11-14", new Vector2(0f, -161f) }, // Caelum on the south causeway
-            { "11-15", new Vector2(26f, 2f) }, // the basin in the great plaza
+            { "11-15", new Vector2(19.1f, -2f) }, // the basin in the great plaza
             { "11-16", new Vector2(-252f, 40f) }, // the aqueduct on the western hill
-            { "11-17", new Vector2(-60f, -20f) }, // thirst: the cisterns, the west gate, the temple plaza
+            { "11-17", new Vector2(-68.7f, -22.2f) }, // thirst: the cisterns, the west gate, the temple plaza
             { "11-18", new Vector2(-30f, -60f) }, // the clinic behind Renzo's stall
             { "11-19", new Vector2(-240f, 10f) }, // the spring run under the hill
             { "11-20", new Vector2(80f, -60f) }, // Elden's archive, and the street to the schoolroom
-            { "11-21", new Vector2(50f, -80f) }, // Elden in the archive streets
-            { "11-22", new Vector2(12f, -92f) }, // the hill road
-            { "11-23", new Vector2(0f, -100f) }, // Durgan at the temple hill gates
-            { "11-24", new Vector2(24f, -104f) }, // the last bridge over the great canal
-            { "11-25", new Vector2(-6f, -116f) }, // the last night on the temple steps
-            { "11-26", new Vector2(13f, -126f) }, // Carrasco on the steps
-            { "11-27", new Vector2(0f, -132f) }, // the Sun Chamber
-            { "11-28", new Vector2(-8f, -137f) }, // Tezca against Aldent
-            { "11-29", new Vector2(-60f, 30f) }, // the burning city; the canoe in the canals
-            { "11-30", new Vector2(8f, 68f) }, // dawn on the palace steps: the exile
+            { "11-21", new Vector2(44.3f, -74.3f) }, // Elden in the archive streets
+            { "11-22", new Vector2(30f, -92f) }, // the hill road
+            { "11-23", new Vector2(-12.9f, -109.4f) }, // Durgan at the temple hill gates
+            { "11-24", new Vector2(30f, -104f) }, // the last bridge over the great canal
+            { "11-25", new Vector2(-19.8f, -113.6f) }, // the last night on the temple steps
+            { "11-26", new Vector2(11.1f, -128.3f) }, // Carrasco on the steps
+            { "11-27", new Vector2(13.7f, -113.6f) }, // the Sun Chamber
+            { "11-28", new Vector2(-1.8f, -129.2f) }, // Tezca against Aldent
+            { "11-29", new Vector2(-53f, 30f) }, // the burning city; the canoe in the canals
+            { "11-30", new Vector2(27.8f, 65.4f) }, // dawn on the palace steps: the exile
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn
         static readonly Vector2[] TonatitlanHomes =
         {
-            new Vector2(0f, -8f), new Vector2(0f, -44f), new Vector2(0f, 90f), new Vector2(24f, 70f), new Vector2(98f, 118f),
-            new Vector2(-98f, 100f), new Vector2(-96f, -96f), new Vector2(-118f, 40f), new Vector2(118f, 56f), new Vector2(-30f, 120f),
-            new Vector2(40f, -120f), new Vector2(110f, 10f),
+            new Vector2(-3.5f, -12.9f), new Vector2(1.9f, -41.7f), new Vector2(-14.1f, 97.4f), new Vector2(32.7f, 72.2f), new Vector2(95.5f, 113.7f), new Vector2(-96.9f, 108.9f), new Vector2(-87.5f, -78f), new Vector2(-117.4f, 10.4f), new Vector2(133.8f, 51.8f), new Vector2(-32.9f, 113.6f), new Vector2(40f, -120f), new Vector2(108f, -3.5f),
         };
 
         // the district names on the plan (all the Lodge's own)
         static readonly KeyValuePair<string, Vector2>[] TonatitlanNames =
         {
-            new KeyValuePair<string, Vector2>("Temple Plaza", new Vector2(0f, -111f)),
+            new KeyValuePair<string, Vector2>("Temple of the Sun", new Vector2(0f, -119f)),
             new KeyValuePair<string, Vector2>("Tonatitlan Market", new Vector2(33f, 32f)),
             new KeyValuePair<string, Vector2>("Royal Gardens", new Vector2(0f, 110f)),
-            new KeyValuePair<string, Vector2>("The Feather-workers' Quarter", new Vector2(-100f, 132f)),
-            new KeyValuePair<string, Vector2>("The Fishers' Quarter", new Vector2(100f, 140f)),
-            new KeyValuePair<string, Vector2>("The Potters' Quarter", new Vector2(-96f, -128f)),
-            new KeyValuePair<string, Vector2>("The Stonemasons' Quarter", new Vector2(96f, -108f)),
+            new KeyValuePair<string, Vector2>("The Feather-workers' Quarter", new Vector2(-112f, 68f)),
+            new KeyValuePair<string, Vector2>("The Fishers' Quarter", new Vector2(112f, 68f)),
+            new KeyValuePair<string, Vector2>("The Potters' Quarter", new Vector2(-112f, -121f)),
+            new KeyValuePair<string, Vector2>("The Stonemasons' Quarter", new Vector2(112f, -121f)),
             new KeyValuePair<string, Vector2>("The Chinampas", new Vector2(176f, 92f)),
             new KeyValuePair<string, Vector2>("Mazātl's Herb Garden", new Vector2(-163f, -54f)),
             new KeyValuePair<string, Vector2>("Bram's Training Yard", new Vector2(-238f, -44f)),
@@ -265,9 +263,9 @@ namespace Aetherweave
             cityLabelLayer.SetAsFirstSibling();
             foreach (var kv in TonatitlanNames)
             {
-                var t = UI.Text(cityLabelLayer, kv.Key, 22, new Color32(70, 44, 26, 255), TextAnchor.MiddleCenter, false, FontStyle.BoldAndItalic);
+                var t = UI.Text(cityLabelLayer, kv.Key, 22, HasModel(quality) ? new Color32(255, 240, 206, 255) : new Color32(70, 44, 26, 255), TextAnchor.MiddleCenter, false, FontStyle.BoldAndItalic);
                 t.raycastTarget = false;
-                var o = t.gameObject.AddComponent<UnityEngine.UI.Outline>(); o.effectColor = new Color(1f, 0.95f, 0.84f, 0.7f); o.effectDistance = new Vector2(1.5f, -1.5f);
+                var o = t.gameObject.AddComponent<UnityEngine.UI.Outline>(); o.effectColor = HasModel(quality) ? new Color(0.16f, 0.08f, 0.04f, 0.9f) : new Color(1f, 0.95f, 0.84f, 0.7f); o.effectDistance = new Vector2(1.5f, -1.5f);
                 t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
                 t.rectTransform.sizeDelta = new Vector2(420, 34);
                 cityLabels.Add(new CityLabel { rt = t.rectTransform, cg = t.gameObject.AddComponent<CanvasGroup>(), at = CityPoint(kv.Value) + Vector3.up * 0.05f });
@@ -287,6 +285,7 @@ namespace Aetherweave
             if (cityMesh != null) Object.Destroy(cityMesh);
             cityMesh = null; cityPlane = null;   // the plan's painting is kept for the session
             cityLabels.Clear();
+            FreeCityModel();
         }
 
         /// <summary>The first view of a city: where it was left, or (just come in) on the road in at a middling zoom.</summary>
@@ -435,7 +434,8 @@ namespace Aetherweave
 
         void BuildCityBuildings()
         {
-            // Muse's painting stands alone (Kyle, 29 Dec: standing buildings looked like stickers on it); the blocks are only for a city without one
+            if (BuildCityModel()) return;   // the 3D city (CampaignCityModel)
+            // else Muse's painting stands alone (Kyle, 29 Dec: standing buildings looked like stickers on it); the blocks are only for a city without one
             if (Resources.Load<TextAsset>("MapArt/city_" + city.id) != null) { cityGateMat = null; cityGateAt = CityPoint(city.gate); cityGateAt.y = 0.05f; return; }
             float k = CityM;
             var stone = RenderKit.Lit(null, new Color32(204, 190, 166, 255), 0.25f);
@@ -567,7 +567,8 @@ namespace Aetherweave
         {
             if (cityTex != null && cityTexQuality == quality && cityTexId == city.id) return cityTex;
             // Muse's painting of the city (29 Dec; Tools/art/map_city.py) on the same edges as the plan; without it the plan inks itself as before
-            var painted = Resources.Load<TextAsset>("MapArt/city_" + city.id);
+            var painted = HasModel(quality) ? Resources.Load<TextAsset>("MapArt/city_ground") : null;   // the same painting with the 3D buildings' shadows on it
+            if (painted == null) painted = Resources.Load<TextAsset>("MapArt/city_" + city.id);
             if (painted != null)
             {
                 var t = new Texture2D(2, 2, TextureFormat.RGB24, true);

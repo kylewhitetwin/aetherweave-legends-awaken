@@ -29,7 +29,12 @@ namespace Aetherweave
         // solid things on the plan: the temple's foot, the palace's walls and halls, the city walls between the gates
         static readonly Rect[] CitySolid =
         {
-            Rect.MinMaxRect(-27f, -104f, 24f, -56f),
+            // the temple, the ball court's stands, the basin, the tavern, the bathhouse, the archive, the school, the quarters' temples
+            Rect.MinMaxRect(-27f, -114f, 27f, -54f), Rect.MinMaxRect(34.5f, -97f, 41f, -67f), Rect.MinMaxRect(48.5f, -97f, 55f, -67f),
+            Rect.MinMaxRect(-8f, -10f, 8f, 6f), Rect.MinMaxRect(-51f, 5.5f, -25f, 18f), Rect.MinMaxRect(18f, -142f, 54f, -126f),
+            Rect.MinMaxRect(89f, -57f, 118f, -43f), Rect.MinMaxRect(-69f, -77f, -45f, -57f), Rect.MinMaxRect(-134.5f, -116f, -107.5f, -85.5f),
+            Rect.MinMaxRect(-134.5f, 82.5f, -107.5f, 110.5f), Rect.MinMaxRect(103.5f, -116f, 130.5f, -85.5f), Rect.MinMaxRect(103.5f, 82.5f, 130.5f, 110.5f),
+            Rect.MinMaxRect(-126f, 72f, -116f, 78.5f), Rect.MinMaxRect(112f, 72f, 122f, 78.5f),
             Rect.MinMaxRect(-47f, 33f, -8f, 37f), Rect.MinMaxRect(8f, 33f, 47f, 37f), Rect.MinMaxRect(-47f, 101f, 47f, 104.5f),
             Rect.MinMaxRect(-47f, 33f, -43f, 104f), Rect.MinMaxRect(43f, 33f, 47f, 104f),
             Rect.MinMaxRect(-21f, 49f, 21f, 65f), Rect.MinMaxRect(-41f, 73f, -23f, 85f), Rect.MinMaxRect(15f, 71f, 31f, 81f),
@@ -44,12 +49,13 @@ namespace Aetherweave
         /// <summary>The market's awnings (metres), leaving gaps; the 3D pieces and the streets both read it.</summary>
         static IEnumerable<Rect> CityAwnings()
         {
-            for (int r = 0; r < 6; r++)
-                for (int c = 0; c < 3; c++)
+            // where Muse painted them, and where the 3D stalls stand
+            float[] rows = { -27.2f, -19.2f, -11.5f, -3.7f, 4.2f, 11.8f, 19.8f }, cols = { 25f, 33.5f, 41.8f };
+            for (int r = 0; r < rows.Length; r++)
+                for (int c = 0; c < cols.Length; c++)
                 {
-                    if ((r * 3 + c) % 4 == 1) continue;
-                    float x = 24f + c * 8f, z = -22f + r * 8.5f;
-                    yield return Rect.MinMaxRect(x, z, x + 5f, z + 5f);
+                    if (r == 3 && c < 2) continue;   // goods on mats
+                    yield return Rect.MinMaxRect(cols[c] - 3.2f, rows[r] - 2.6f, cols[c] + 3.2f, rows[r] + 2.6f);
                 }
         }
 
