@@ -35,10 +35,10 @@ namespace Aetherweave
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Hearth", icon = "nav_heroes", scene = "tut_camp", desc = "Visit your heroes at the Hearth (Heroes > Hearth) to raise their bond." },
             new Rule { feature = Feature.Events, stage = "1-8", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The dawn feast is coming. Under Events: its own story, fights with goals to reach, a store and a game." },
             new Rule { feature = Feature.Ascend, stage = "1-7", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
-            new Rule { feature = Feature.Towers, stage = "1-11", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower under Events. Every fifth floor pays well." },
+            new Rule { feature = Feature.Towers, stage = "1-11", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower, under Towers at Home. Every fifth floor pays well." },
             new Rule { feature = Feature.Prism, stage = "3-3", name = "Prism Spire", icon = "nav_events", scene = "tut_prism", desc = "A tower where each floor allows only one element." },
             new Rule { feature = Feature.Presets, stage = "2-1", name = "Team presets", icon = "team", scene = "tut_presets", desc = "Save up to ten teams on Build Team and switch before any battle." },
-            new Rule { feature = Feature.Depths, stage = "3-6", name = "Serpent Roots", icon = "nav_events", scene = "tut_depths", desc = "A daily dungeon under Events, with relics in its depths." },
+            new Rule { feature = Feature.Depths, stage = "3-6", name = "Serpent Roots", icon = "nav_events", scene = "tut_depths", desc = "A daily dungeon, under Towers at Home, with relics in its depths." },
         };
 
         public static Rule Of(Feature f)
@@ -82,6 +82,7 @@ namespace Aetherweave
                 case ScreenId.Team: return Feature.BuildTeam;
                 case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.Lodge3D: return Feature.Interact;
                 case ScreenId.Shop: return Feature.Shop;
+                case ScreenId.Farm: return Feature.Farm;
                 case ScreenId.Events: return Feature.Events; // the tab opens with the festival (1-6); its tower cards stay locked until 2-4
                 case ScreenId.Event: return Feature.Events;
                 case ScreenId.Dungeon: return Feature.Depths;

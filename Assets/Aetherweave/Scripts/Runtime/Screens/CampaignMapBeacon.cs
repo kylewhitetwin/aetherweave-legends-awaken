@@ -38,32 +38,36 @@ namespace Aetherweave
             beacon.gameObject.SetActive(false); beaconRing.gameObject.SetActive(false);
 
             nextStage = CampaignScreen.NextIndex();
+            cardStage = openNextOnArrival && openStage >= 0 ? openStage : nextStage;
+            openStage = -1;
             BuildNextCard();
+            BuildStepArrows();
         }
 
         int nextStage = -1;                                      // the stage the button opens
         [AutoStaticsCleanup] static bool openNextOnArrival;      // the button led to another map: the card opens once it is up
 
-        public static void OpenNextOnArrival() { openNextOnArrival = true; }
+        public static void OpenNextOnArrival() { openNextOnArrival = true; openStage = -1; }
 
         /// <summary>Opens the next stage's card, wherever the view is. In the same chapter Tezca is simply there; into a new
         /// chapter he makes the journey first. A stage on another map (the city's, or the world) turns to that map.</summary>
         void OpenNext()
         {
-            if (nextStage < 0 || CampaignScreen.Waiting()) return;
-            var s = Game.DB.stages[nextStage];
+            if (cardStage < 0 || CampaignScreen.Waiting()) return;
+            var s = Game.DB.stages[cardStage];
             if (CityOf(s) != city)
             {
-                city = CityOf(s); cityWalkInPending = false; openNextOnArrival = true;
+                city = CityOf(s); cityWalkInPending = false; openNextOnArrival = true; openStage = cardStage;
                 AudioManager.I.Sfx("page");
                 GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 return;
             }
-            var h = HexFor(nextStage); var at = HexFor(tokenAt);
+            var h = HexFor(cardStage); var at = HexFor(tokenAt);
             if (h != null && at != null && at != h && token != null && city == null && at.chapter != h.chapter) { HopTo(h); return; }
             if (h != null)
             {
-                tokenAt = nextStage; tokenShown = 1f;
+                if (!InFocus(h)) { cityFocus = h.chapter; ApplyFocus(); }
+                tokenAt = cardStage; tokenShown = 1f;
                 if (token != null) { token.gameObject.SetActive(true); token.localPosition = h.top + Vector3.up * 0.14f; }
                 GlideTo(new Vector2(h.top.x, h.top.z), Mathf.Max(viewS, city != null ? 0.8f : ChapterS));
             }
@@ -80,9 +84,10 @@ namespace Aetherweave
             bool vis = h != null && risen && !busy && h.index != tokenAt && h.t.gameObject.activeInHierarchy;
             if (vis) vis = Inside(OnPaper(h.top.x, h.top.z)) > 0.15f;
             if (beacon.gameObject.activeSelf != vis) { beacon.gameObject.SetActive(vis); beaconRing.gameObject.SetActive(vis); }
+            UpdateSteps(risen, busy);
             if (nextBtn != null)
             {
-                bool b = nextStage >= 0 && risen && !busy;
+                bool b = cardStage >= 0 && risen && !busy;
                 if (nextCard.gameObject.activeSelf != b) nextCard.gameObject.SetActive(b);
                 if (b && openNextOnArrival && tokenShown >= 1f) { openNextOnArrival = false; OpenNext(); return; }
             }

@@ -52,7 +52,7 @@ namespace Aetherweave
         Text gemsText, goldText;
         RectTransform testBadge;   // TEST MODE (remove before release)
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
-        Image heroesDot, interactDot, avatar;   // Daily Missions' red dot is on the home screen's Missions button
+        Image heroesDot, farmDot, avatar;   // Daily Missions' red dot is on the home screen's Missions button
         Text staminaText, playerText;
         float staminaTick;
 
@@ -308,13 +308,13 @@ namespace Aetherweave
             var ic = UI.Image(b.transform, Color.white, icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             if (icon == null) ic.color = Color.clear;
-            float isz = phone ? 66 : 32;
-            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -8 : -4), new Vector2(isz, isz));
+            float isz = phone ? 64 : 32;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -6 : -4), new Vector2(isz, isz));
             if (t == null) return;
             t.alignment = TextAnchor.MiddleCenter;
             var rt = t.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 0);
-            rt.offsetMin = new Vector2(4, phone ? 6 : 3); rt.offsetMax = new Vector2(-4, (phone ? 6 : 3) + (phone ? 38 : 26));
+            rt.offsetMin = new Vector2(4, phone ? 13 : 3); rt.offsetMax = new Vector2(-4, (phone ? 13 : 3) + (phone ? 38 : 26));   // clear of the picked frame's foot (Kyle, 29 Dec)
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;
@@ -360,7 +360,6 @@ namespace Aetherweave
                     while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
                     shared = Mathf.Min(shared, bt.fontSize);
                 }
-            if (gearText != null) { gearText.fontSize = shared; while (gearText.fontSize > 12 && gearText.preferredWidth > w + 14f) gearText.fontSize--; }
             navFitted = navButtons.Count > 0;
         }
 
@@ -392,8 +391,10 @@ namespace Aetherweave
             if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
             if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Events);
             if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
+            if (navButtons.TryGetValue(ScreenId.Farm, out nb)) Unlocks.Badge(nb, Feature.Farm);
             if (navButtons.TryGetValue(ScreenId.Armory, out nb)) Unlocks.Badge(nb, Feature.Weapons);
             var group = NavGroup(CurrentId);
+            if (homeTrip && group == ScreenId.Campaign) group = ScreenId.Home;   // Towers and events opened from Home keep Home lit (Kyle, 29 Dec)
             foreach (var kv in navButtons)
             {
                 bool on = kv.Key == group;
@@ -407,8 +408,8 @@ namespace Aetherweave
                 else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
-            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
-            if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
+            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.AnyNewStory());
+            if (farmDot != null) farmDot.gameObject.SetActive(Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0);
         }
 
         // ---------- navigation ----------
@@ -423,6 +424,8 @@ namespace Aetherweave
                 default: return id;
             }
         }
+
+        bool homeTrip;   // the towers or an event were opened from Home
 
         /// <summary>A side menu tile: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
         void NavTap(ScreenId id)
@@ -465,6 +468,9 @@ namespace Aetherweave
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();
+            // a tower or event opened from Home belongs to Home until you go somewhere else; its battles don't end that
+            if (NavGroup(id) == ScreenId.Campaign && id != ScreenId.Campaign && id != ScreenId.CampaignMap3D) homeTrip |= CurrentId == ScreenId.Home;
+            else if (id != ScreenId.Battle) homeTrip = false;
             CurrentId = id;
             switch (id)
             {
@@ -734,7 +740,7 @@ namespace Aetherweave
 
         public void ShowSoundSettings() { ShowSettings(); }
 
-        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear at the foot of the side menu.</summary>
+        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the account page (tap the portrait), on its Settings tab.</summary>
         public void ShowSettings()
         {
             var a = AudioManager.I;
@@ -875,6 +881,7 @@ namespace Aetherweave
                 UI.Place(see.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
                 TestButton(pg, "Your birthday", "The bundle of letters, as if it were today. Its gift is real.", () => { close(); MailSys.Send(Birthdays.Bundle(Game.OwnedCharacters(), "")); MailUI.Show(); });
                 TestButton(pg, "A hero's birthday", "The next hero's letter. Its gift is real.", () => { close(); var who = Game.OwnedCharacters().FindAll(w => BirthdayLetters.Get(w.FormGroup) != null); MailSys.Send(Birthdays.His(who[testBorn++ % who.Count], "")); MailUI.Show(); });
+                TestButton(pg, "A letter comes", "Mapach runs in with it at Home. It gives nothing.", () => { close(); MailRunner.Try(); });
             }
             // the unfinished features (Beta; moved here from Home, Kyle, 28 Dec)
             if (beta)

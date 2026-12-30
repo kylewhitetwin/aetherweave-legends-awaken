@@ -25,6 +25,8 @@ namespace Aetherweave
         CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
         Text tipGo;
+        const string NameTipKey = "aw.home.nametip";
+        RectTransform mailBeside;   // the banners Mapach stops beside when he brings a letter
 
         public override void Build()
         {
@@ -37,6 +39,7 @@ namespace Aetherweave
 
             BuildCompanion();
             BuildMenu();
+            MailRunner.On(root, mailBeside);
             if (!HomeBanner.HasArt) BuildCorner();   // without Muse's banner art: the old fold-up column on the left
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
@@ -280,43 +283,32 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(960, PlateH));   // with the suns it ends just short of the cards
-            UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
-            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter);
-            var ei = UI.ElementIcon(plate.transform, c.element, 40);
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(816, PlateH));
+            if (!UI.SkinBar(plate, "namebar", PlateH)) UI.SkinFrame(plate, "nameplate", PlateH, 0.4f);   // Muse's carved name bar (Kyle, 28 Dec: he likes it better than a plain one)
+            UI.HLayout(plate, 16, 8, TextAnchor.MiddleCenter).padding = new RectOffset(100, 92, 8, 8);   // between the carved ends
             // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
-            var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 34, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Size(nm, 270, 50).minWidth = 200;
-            int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
-            if (hcap > 5)
-            {
-                // owner, 23 Dec: ten hearts stacked as two rows of five
-                int bond = Mathf.Min(h.bond, hcap);
-                var two = UI.Node("Hearts2", plate.transform);
-                var vl = UI.VLayout(two, 3, 0, TextAnchor.MiddleCenter);
-                // the rows take their sizes from their LayoutElements (UI.Hearts sets them); without control they stay 0 x 0
-                vl.childControlWidth = vl.childControlHeight = true; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
-                SkinHearts(UI.Hearts(two, Mathf.Min(bond, 5), 5, 22), Mathf.Min(bond, 5));
-                SkinHearts(UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22), Mathf.Max(0, bond - 5));
-                UI.Size(two, 5 * 25, 22 * 2 + 3);
-            }
-            else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
+            // no hearts here (Kyle, 29 Dec): his bond is in the list a tap on his name opens, and on his Bonds tab. The bar is as long as his name needs
+            float nameW = Mathf.Clamp(Mathf.Round(nm.preferredWidth) + 6f, 170f, 400f);
+            UI.Size(nm, nameW, 50);
+            plate.rectTransform.sizeDelta = new Vector2(100f + nameW + 16f + 20f + 16f + 182f + 92f, PlateH);
             int unread = Game.Unread(c);
-            var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 30);
-            UI.Size(st, 222, MinTap);
-            SkinPlateButton(st);
-            var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 30);
-            UI.Size(ch, 176, MinTap);
-            SkinPlateButton(ch);
-            // sun medallions capping both ends of the nameplate
-            foreach (var side in new[] { 0f, 1f })
-            {
-                var sn = Relic.Sun(plate.transform, 64);
-                sn.anchorMin = sn.anchorMax = new Vector2(side, 0.5f);
-                sn.anchoredPosition = new Vector2(side < 0.5f ? -30 : 30, 0); // outside the plate, clear of the buttons
-                sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            }
+            var divide = Resources.Load<Sprite>("Rail/currency_divider");
+            if (divide != null) { var dv = UI.Image(plate.transform, Color.white, divide, "Divider"); dv.preserveAspect = true; UI.Size(dv, 20, 78); }
+            var st = UI.Button(plate.transform, unread > 0 ? "Stories\u00A0(" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 30);
+            UI.Size(st, 182, MinTap);
+            // a part of the bar behind a carved divider, not a frame inside the frame (Kyle, 29 Dec)
+            var sg = st.GetComponent<UIGradient>(); if (sg != null) UnityEngine.Object.DestroyImmediate(sg);
+            var sTrim = st.transform.Find(UI.TrimName); if (sTrim != null) sTrim.gameObject.SetActive(false);
+            st.GetComponent<Image>().color = new Color(0, 0, 0, 0.004f);
+            var sText = st.GetComponentInChildren<Text>(true);
+            if (sText != null) { sText.color = UI.GoldLight; UI.Fill(sText.rectTransform); sText.resizeTextForBestFit = true; sText.resizeTextMinSize = 20; sText.resizeTextMaxSize = sText.fontSize; }
+            // Kyle, 29 Dec: no Change button; a tap on his name opens the list of heroes who can stand here
+            var pick = UI.Image(plate.transform, new Color(0, 0, 0, 0.004f), UI.White, "ChangeHero");
+            pick.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Fill(pick.rectTransform, 0, 0, 182 + 94 + 24, 0);   // all of the bar but Stories
+            UI.Click(pick, () => { PlayerPrefs.SetInt(NameTipKey, 1); PickCompanion(); });
             Say(c, Birthdays.Greeting(c));
             tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
@@ -325,6 +317,15 @@ namespace Aetherweave
         bool ShowTip()
         {
             var c = Game.Companion();
+            // once, the first time at Home after the tutorial: nothing on the bar shows that it can be tapped (Kyle, 29 Dec)
+            if (c != null && !Tutorial.Active && PlayerPrefs.GetInt(NameTipKey, 0) == 0 && Game.OwnedCharacters().Count > 1)
+            {
+                PlayerPrefs.SetInt(NameTipKey, 1);
+                tip = new CompanionTips.Tip { key = "name", text = "Want someone else here? Tap my name.", go = PickCompanion };
+                AudioManager.I.Sfx("tip");
+                Say(c, tip.text);
+                return true;
+            }
             var all = CompanionTips.All();
             if (c == null || all.Count == 0) return false;
             tip = all[tipIndex % all.Count];
@@ -506,45 +507,46 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
-        /// <summary>The home menu as short red banners hanging in a row from the card above (Codex, Mail, Events, Farm), one
-        /// charm each, rolled up and down together by the sun on the card's edge. waiting: one of them has something new.</summary>
+        /// <summary>The home menu as short red banners hanging in a row from the card above (Mail, Towers, Codex), one
+        /// charm each, rolled up and down with the column by the sun on top. waiting: one of them has something new.</summary>
         CardBanners CardMenu(RectTransform card, out bool waiting)
         {
             var host = UI.Node("CardBanners", card);
-            host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1);
+            host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1); mailBeside = host;
             host.anchoredPosition = new Vector2(0, 2); host.sizeDelta = new Vector2(card.sizeDelta.x, 10);
             var items = new List<RectTransform>();
 
-            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");   // a drawn book, until Muse paints one
+            // Kyle, 29 Dec: Mail first, beside Mapach when he brings a letter; the towers in place of Events (the card above lists
+            // those); the Codex, opened every day, at the thumb's corner. The farm is on the side menu, Settings behind the portrait
+            var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
+            if (MailSys.Waiting > 0) Relic.GemDot(mail.transform, HomeDot);
+            items.Add(mail.GetComponent<RectTransform>());
+
+            bool descent = Unlocks.Has(Feature.Depths) && DungeonSys.CanStart;   // today's run in the Serpent Roots is waiting
+            if (Unlocks.Has(Feature.Towers))
+            {
+                var tw = RoundIcon(host, "towers", "Towers", EventsScreen.OpenTowers, Resources.Load<Sprite>("Rail/icon_towers"));
+                if (descent) Relic.GemDot(tw.transform, HomeDot);
+                items.Add(tw.GetComponent<RectTransform>());
+            }
+            else descent = false;
+
+            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");
             var cx = RoundIcon(host, "codex", "Codex", CodexUI.Show, codexIcon);
             if (CodexUI.AnyDot) Relic.GemDot(cx.transform, HomeDot);
             items.Add(cx.GetComponent<RectTransform>());
 
-            var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
-            if (MailSys.Waiting > 0) Relic.GemDot(mail.transform, HomeDot);
-            items.Add(mail.GetComponent<RectTransform>());
-
-            var ev = RoundIcon(host, "nav_events", "Events", () => GameRoot.I.Navigate(ScreenId.Events));
-            Unlocks.Badge(ev, Feature.Events, 30);
-            items.Add(ev.GetComponent<RectTransform>());
-
-            var farm = FarmIcon(host);
-            if (farm != null) items.Add(farm.GetComponent<RectTransform>());
-
-            waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || (farm != null && Farm.ReadyCount() > 0);
-            var knob = UI.Button(host, null, null, BtnStyle.Dark);
-            var dot = Relic.GemDot(knob.transform, HomeDot);
+            waiting = CodexUI.AnyDot || MailSys.Waiting > 0 || descent;
             var bn = host.gameObject.AddComponent<CardBanners>();
-            bn.Setup(root, items, knob.GetComponent<RectTransform>(), dot, waiting);
-            knob.onClick.AddListener(bn.Toggle);
+            bn.Setup(root, items);
             return bn;
         }
 
         /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
         /// (title and Close out of reach). Now a fixed window: title and a close X on top, element filter, the heroes
-        /// scrolling 8 to a row (the current one first, then 5-stars to 3-stars, A to Z), each with its bond level.</summary>
+        /// scrolling 5 to a row (the current one first, then 5-stars to 3-stars, A to Z), each with its bond level.</summary>
         void PickCompanion()
         {
             var m = GameRoot.I.Modal(1560);
@@ -580,7 +582,7 @@ namespace Aetherweave
             // the element filter: All, then one button per element
             var filters = Widgets.Row(m, 100, 12);
             var holder = UI.Node("Heroes", m);
-            UI.Size(holder, -1, 460);
+            UI.Size(holder, -1, 560);
             var content = UI.Scroll(holder, 10, 4);
             int filter = -1;   // -1 = all
             var buttons = new List<Button>();
@@ -589,7 +591,7 @@ namespace Aetherweave
             {
                 UI.Clear(content);
                 var list = owned.FindAll(c => filter < 0 || (int)c.element == filter);
-                var grid = Widgets.GridOf(content, new Vector2(170, 232), list.Count, 1460);
+                var grid = Widgets.GridOf(content, new Vector2(262, 350), list.Count, 1460);
                 foreach (var c in list)
                 {
                     var ch = c;
@@ -603,20 +605,26 @@ namespace Aetherweave
                     }, false, c == current);
                     var cardRt = grid.GetChild(grid.childCount - 1);
                     var h = Game.Owned(c.id);
-                    // the bond level, a small pill above the nameplate
-                    var pill = UI.Image(cardRt, new Color(0.08f, 0.05f, 0.06f, 0.86f), UI.Pill, "Bond");
-                    pill.raycastTarget = false;
-                    pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                    UI.Place(pill.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 66), new Vector2(104, 30));
-                    var bt = UI.Text(pill.transform, "Bond " + (h != null ? h.bond : 0), 18, new Color32(255, 150, 180, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(bt.rectTransform); bt.raycastTarget = false;
+                    // Kyle, 29 Dec: five large cards to a row; his name and bond on the plate, no level, stars or news marks here
+                    foreach (var gone in new[] { "NamePlate", "NewStory" }) { var g = cardRt.Find(gone); if (g != null) g.gameObject.SetActive(false); }
+                    var plate = UI.Image(cardRt, new Color(0.06f, 0.048f, 0.04f, 0.97f), UI.Pill, "CompanionPlate");
+                    plate.raycastTarget = false;
+                    plate.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    UI.Trim(plate, UI.GoldDeep, true);
+                    plate.rectTransform.anchorMin = new Vector2(Widgets.FrameWindow.x + 0.005f, 0.028f); plate.rectTransform.anchorMax = new Vector2(Widgets.FrameWindow.z - 0.005f, Widgets.FrameWindow.y + 0.05f);
+                    plate.rectTransform.offsetMin = plate.rectTransform.offsetMax = Vector2.zero;
+                    var nt = UI.Text(plate.transform, c.ShortName, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    nt.rectTransform.anchorMin = new Vector2(0.05f, 0.44f); nt.rectTransform.anchorMax = new Vector2(0.95f, 0.98f);
+                    nt.rectTransform.offsetMin = nt.rectTransform.offsetMax = Vector2.zero; nt.raycastTarget = false;
+                    nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 18; nt.resizeTextMaxSize = 30; nt.verticalOverflow = VerticalWrapMode.Truncate;
+                    BondMark(plate.transform, c, h != null ? h.bond : 0);
                     if (c == current)
                     {
                         var tag = UI.Image(cardRt, UI.Gold, UI.Pill, "Current");
                         tag.raycastTarget = false;
                         tag.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                        UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -44), new Vector2(110, 30));
-                        var tt = UI.Text(tag.transform, "Current", 18, new Color32(40, 26, 12, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                        UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(136, 38));
+                        var tt = UI.Text(tag.transform, "Current", 24, new Color32(40, 26, 12, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                         UI.Fill(tt.rectTransform); tt.raycastTarget = false;
                     }
                 }
@@ -632,13 +640,15 @@ namespace Aetherweave
                 int k = i;
                 string label = k < 0 ? "All" : ElementInfo.Name((Element)k);
                 var b = UI.Button(filters, label, () => { filter = k; AudioManager.I.Sfx("blip"); fill(); }, BtnStyle.Dark, 22);
-                UI.Size(b, k < 0 ? 120 : 196, 100);
+                UI.Size(b, k < 0 ? 130 : 214, 100);
                 if (k >= 0)
                 {
                     var ic = UI.ElementIcon(b.transform, (Element)k, 30);
                     ic.raycastTarget = false;
                     ic.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(30, 30));
+                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(36, 36));
+                    var el = b.GetComponentInChildren<Text>(true);   // beside its icon, not under it
+                    if (el != null) { el.alignment = TextAnchor.MiddleLeft; UI.Fill(el.rectTransform, 64, 2, 14, 2); el.resizeTextForBestFit = true; el.resizeTextMinSize = 16; el.resizeTextMaxSize = 24; }
                 }
                 buttons.Add(b);
             }
@@ -716,25 +726,27 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>The name bar's buttons in Muse's carved plaque (pressed: the darker one), when the art is there.</summary>
-        static void SkinPlateButton(Button b)
+        /// <summary>A hero's bond under his name (Kyle, 29 Dec): an empty heart at 0, a red one and the number, and at the highest he can
+        /// ever reach (10; 5 for a child) one big gold heart alone, with a slow glow. Act 1's ceiling of 5 isn't that.</summary>
+        static void BondMark(Transform plate, CharacterData c, int bond)
         {
-            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", MinTap, 0.3f)) return;
-            var down = Resources.Load<Sprite>("Rail/nameplate_button_down");
-            if (down != null) { b.transition = Selectable.Transition.SpriteSwap; var ss = b.spriteState; ss.pressedSprite = down; b.spriteState = ss; }
-        }
-
-        /// <summary>Muse's gold-rimmed hearts on a row of bond hearts (the first filled ones on, the rest off), when the art is there.</summary>
-        static void SkinHearts(RectTransform row, int filled)
-        {
-            var on = Resources.Load<Sprite>("Rail/heart_on"); var off = Resources.Load<Sprite>("Rail/heart_off");
-            if (on == null || off == null || row == null) return;
-            int i = 0;
-            foreach (Transform ch in row)
+            bool full = bond >= (c.child ? 5 : Game.MaxBond);
+            float size = full ? 56f : 38f, drop = full ? -11f : 0f;   // the gold one hangs over the plate's foot like a medal, clear of his name
+            var spot = new Vector2(0.5f, 0.27f);
+            if (full && !Settings.ReduceMotion)
             {
-                var img = ch.GetComponent<Image>(); if (img == null) continue;
-                img.sprite = i < filled ? on : off; img.color = Color.white; img.preserveAspect = true; i++;
+                var glow = UI.Image(plate, new Color(1f, 0.8f, 0.35f, 0.5f), UI.Soft, "Glow"); glow.raycastTarget = false;
+                UI.Place(glow.rectTransform, spot, new Vector2(0.5f, 0.5f), new Vector2(0, drop), new Vector2(130, 84));
+                glow.gameObject.AddComponent<RelicPulse>().period = 3.2f;
             }
+            var art = Resources.Load<Sprite>(full ? "Rail/heart_gold" : bond > 0 ? "Rail/heart_on" : "Rail/heart_off");
+            var heart = art != null ? UI.Image(plate, Color.white, art, "Bond") : UI.HeartImage(plate, bond > 0);
+            heart.raycastTarget = false; heart.preserveAspect = true;
+            UI.Place(heart.rectTransform, spot, new Vector2(0.5f, 0.5f), new Vector2(full || bond <= 0 ? 0f : -18f, drop), new Vector2(size, size));
+            if (full || bond <= 0) return;
+            var t = UI.Text(plate, bond.ToString(), 30, new Color32(255, 170, 192, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            t.raycastTarget = false; t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UI.Place(t.rectTransform, spot, new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(40, 40));
         }
 
         /// <summary>A cut-out sprite as a RawImage (the companion field's type), its own part of the texture.</summary>
@@ -1167,12 +1179,11 @@ namespace Aetherweave
 
     /// <summary>
     /// Option B's menu (owner, 23 Dec): short red banners in a row under the card above, one charm each, rolled up into
-    /// little rolls under its edge and unrolled together by the sun knob on the edge. The same pieces as HomeBanner
-    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short. Remembers open or closed.
+    /// little rolls under its edge and unrolled again with the whole column by the sun on top. The same pieces as HomeBanner
+    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short.
     /// </summary>
     public class CardBanners : MonoBehaviour
     {
-        const string Key = "aw.home.cardbanners";
         const float Dur = 0.4f, Stagger = 0.05f;
 
         class Strand
@@ -1197,19 +1208,18 @@ namespace Aetherweave
 
         readonly List<Strand> strands = new List<Strand>();
         RectTransform screen;
-        Image arrowDot;
-        bool open, anyDot, animating, fitted;
+        bool open, animating, fitted;
         float t = 9f, w, fullH, tasH, swayT = 99f;
 
-        public void Setup(RectTransform screenRoot, List<RectTransform> items, RectTransform knob, Image dot, bool dotInside)
+        public void Setup(RectTransform screenRoot, List<RectTransform> items)
         {
-            screen = screenRoot; arrowDot = dot; anyDot = dotInside;
+            screen = screenRoot;
             bool phone = UI.Phone;
             var host = (RectTransform)transform;
             float cardW = host.sizeDelta.x;
             int n = Mathf.Max(1, items.Count);
             float pitch = (cardW - 40f) / n;
-            w = Mathf.Min(phone ? 140f : 120f, pitch - 8f);
+            w = Mathf.Min(phone ? 170f : 140f, pitch - 8f);
             float charm = Mathf.Min(phone ? 104f : 74f, w - 34f), labelH = phone ? 38f : 22f, topPad = phone ? 18f : 14f;
             fullH = topPad + charm + labelH + 10f;
             var tasArt = Art("banner_tassels");
@@ -1249,8 +1259,6 @@ namespace Aetherweave
                 b.anchoredPosition = new Vector2(0, -topPad);
                 b.localScale = Vector3.one;
                 HomeBanner.Charm(b, charm, labelH);
-                // left of the middle the waiting dot sits on the charm's left shoulder: on the right one the knob covered Mail's (Kyle, 27 Dec)
-                if (x < 0f) foreach (Transform ch in b) if (ch.name == "GemDot") { var dr = (RectTransform)ch; dr.anchoredPosition = new Vector2(-dr.anchoredPosition.x, dr.anchoredPosition.y); }
                 st.item = b;
                 st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
                 st.seed = i * 1.9f + UnityEngine.Random.value * 0.6f;   // each banner on its own timing
@@ -1271,45 +1279,20 @@ namespace Aetherweave
                 strands.Add(st);
             }
 
-            // the knob over the middle of the card's edge
-            float ks = phone ? 84f : 56f;
-            knob.SetAsLastSibling();
-            knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
-            knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);
-            var ki = knob.GetComponent<Image>();
-            if (ki != null) { ki.color = new Color(0, 0, 0, 0.004f); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }   // only the sun shows (owner: no yellow square)
-            var ktr = knob.Find(UI.TrimName); if (ktr != null) ktr.gameObject.SetActive(false);
-            var sun = Relic.Sun(knob, ks + 14f, 0f);
-            sun.SetAsFirstSibling();
-            sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.5f); sun.anchoredPosition = Vector2.zero;
-            var tap = knob.Find("TouchPad") as RectTransform;
-            if (tap != null) UI.Fill(tap, -14, -14, -14, -14);   // a thumb's size round the sun
-            if (arrowDot != null) { var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da; }
-
-            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            open = true;   // rolled up only with the whole column (ColumnRoll); the sun of their own is gone (Kyle, 29 Dec)
             t = 9f;
             Apply();
         }
 
-        public void Toggle()
-        {
-            if (AudioManager.I != null) AudioManager.I.Sfx("click");
-            Haptics.Tick();
-            Set(!open, true);
-        }
-
-        /// <summary>Whether the player left the banners down (what the card restores when it unrolls).</summary>
-        public bool WantOpen { get { return PlayerPrefs.GetInt(Key, 1) == 1; } }
         public bool IsOpen { get { return open; } }
         /// <summary>The time a full roll takes, every strand included.</summary>
         public float RollTime { get { return Dur + Stagger * strands.Count; } }
 
-        /// <summary>Rolls the banners up or down; remember = false when the card's crown does it (the player's choice stays).</summary>
-        public void Set(bool down, bool remember)
+        /// <summary>Rolls the banners up or down.</summary>
+        public void Set(bool down)
         {
             if (down == open) return;
             open = down;
-            if (remember) PlayerPrefs.SetInt(Key, open ? 1 : 0);
             t = Settings.BatterySaver ? 9f : 0f;
             animating = true;
             swayT = 99f;
@@ -1387,7 +1370,6 @@ namespace Aetherweave
                 bool shown = p > 0.75f;
                 st.group.blocksRaycasts = st.group.interactable = shown;
             }
-            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
         }
     }
 
@@ -1519,7 +1501,7 @@ namespace Aetherweave
         /// <summary>How far down the column shows, at time at of rolling up.</summary>
         public static float Height(float at, float foot, float storyFoot)
         {
-            float top = foot + SunRoom;   // the banners' little rolls and their sun still hang under the edge at the start
+            float top = foot + SunRoom;   // the banners' little rolls still hang under the edge at the start
             if (foot > storyFoot + 1f)
             {
                 if (at < EventsT) return Mathf.Lerp(top, storyFoot, Ease(at / EventsT));
@@ -1558,11 +1540,11 @@ namespace Aetherweave
             if (Settings.BatterySaver)
             {
                 t = rolled ? total : 0f;
-                if (banners != null) { if (rolled) banners.SnapUp(); else if (banners.WantOpen) banners.Set(true, false); }
+                if (banners != null) { if (rolled) banners.SnapUp(); else banners.Set(true); }
                 Apply();
                 return;
             }
-            if (rolled && banners != null && banners.IsOpen) { banners.Set(false, false); wait = banners.RollTime * 0.85f; }
+            if (rolled && banners != null && banners.IsOpen) { banners.Set(false); wait = banners.RollTime * 0.85f; }
             animating = true;
             Apply();
         }
@@ -1576,7 +1558,7 @@ namespace Aetherweave
             if (t <= 0f || t >= total)
             {
                 animating = false;
-                if (!rolled && banners != null && banners.WantOpen) banners.Set(true, false);
+                if (!rolled && banners != null) banners.Set(true);
             }
             Apply();
         }

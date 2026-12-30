@@ -203,11 +203,23 @@ namespace Aetherweave
             foreach (float x in new[] { -1.5f, 1.5f })
             {
                 var at = new Vector3(x * SpanX, 0f, TorchZ);
+                var art = Resources.Load<Texture2D>("Farm/farm_torch");
+                if (art != null)
+                {
+                    // Muse's torch (29 Dec): a standing picture, its foot in the water; the flame sits where the lamp's light is
+                    var pic = Piece("Torch", Meshes.Quad(0.8f, 3.2f, 0f), RenderKit.Unlit(art, Color.white, 2990), root, at + new Vector3(0f, -0.75f, 0f));
+                    var away = pic.transform.position - cam.transform.position; away.y = 0f;
+                    pic.transform.rotation = Quaternion.LookRotation(away);
+                    pic.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    torchArt = true;
+                    continue;
+                }
                 Piece("TorchPost", Meshes.Cylinder(0.075f, 1.9f, 8, 1f), mWood, root, at + new Vector3(0f, -0.6f, 0f));
                 Piece("Bowl", Meshes.Frustum(0.3f, 0.5f, 0.24f, 1f), mStone, root, at + new Vector3(0f, 1.28f, 0f));
             }
-            shrineFire = new Vector3(-1.5f * SpanX, 1.6f, TorchZ);
+            shrineFire = new Vector3(-1.5f * SpanX, torchArt ? 1.9f : 1.6f, TorchZ);
         }
+        bool torchArt;   // the painted torches carry their own flame
         Vector3 shrineFire;
 
         // ---------- the camera ----------

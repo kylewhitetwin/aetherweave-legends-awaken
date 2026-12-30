@@ -27,6 +27,19 @@ namespace Aetherweave
             return mask;
         }
 
+        /// <summary>Muse's carved mini-card frame (Rail/minicard_frame_3 bronze, _4 silver, _5 gold) round a small picture, in place of a
+        /// flat coloured edge (Kyle, 29 Dec: Summon's 4-stars, the stage card's monsters and heroes). Call it before adding icons, so they lie on top.</summary>
+        public static void CarvedFrame(Image box, Image picture, int rarity, Color? tint = null)
+        {
+            var art = Resources.Load<Sprite>("Rail/minicard_frame_" + Mathf.Clamp(rarity, 3, 5));
+            if (art == null) return;
+            box.sprite = null; box.type = Image.Type.Simple; box.color = new Color(0.05f, 0.04f, 0.035f, 0f);
+            UI.Fill(picture.rectTransform, 7, 7, 7, 7);
+            var fr = UI.Image(box.transform, tint ?? Color.white, art, "Carved"); fr.raycastTarget = false;
+            if (art.border.w > 0f) { fr.type = Image.Type.Sliced; fr.pixelsPerUnitMultiplier = art.border.w / 22f * (100f / art.pixelsPerUnit); }
+            UI.Fill(fr.rectTransform);
+        }
+
         public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true, bool bigStars = false)
         {
             var root = UI.Image(parent, UI.Panel1, UI.Rounded, "Card_" + c.id);
@@ -233,10 +246,14 @@ namespace Aetherweave
                     UI.Fill(at.rectTransform);
                 }
             }
-            if (owned != null && Game.Unread(c) > 0)
+            bool story = owned != null && !isNew && Game.HasNewStory(c);   // a story opened since you last looked (Kyle, 29 Dec)
+            if (story)
             {
-                var dot = Relic.GemDot(root.transform); // an unread story: red gem
-                dot.rectTransform.anchoredPosition = plate ? new Vector2(-ix - 6, -iy - 6) : new Vector2(-ix - 10, -iy - 48);   // top-right corner on list cards
+                var n = UI.Image(root.transform, UI.BannerRed, UI.RoundedSmall, "NewStory"); n.raycastTarget = false;
+                UI.Trim(n, UI.GoldBright, true);
+                UI.Place(n.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-ix, -iy), new Vector2(78, 34));
+                var nt = UI.Text(n.transform, "New", 22, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(nt.rectTransform);
             }
             if (isNew)
             {
@@ -506,7 +523,7 @@ namespace Aetherweave
                 TutorialCoach.Mark("herotab_" + i, b);
                 if (k == 1) Unlocks.Badge(b, Feature.BuildTeam, 30);
                 if (k == 2) Unlocks.Badge(b, Feature.Interact, 30);
-                if (k == 0 && Game.UnreadAll() > 0)
+                if (k == 0 && Game.AnyNewStory())
                 {
                     var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
@@ -568,21 +585,22 @@ namespace Aetherweave
                 var h = Game.Owned(c.id);
                 var pb = PortraitBox(fr.transform, c.GetPortrait(h != null ? h.costume : 0), c.GetTint(h != null ? h.costume : 0));
                 UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                CarvedFrame(fr, pb, c.rarity, ok ? (Color?)null : new Color(1f, 0.45f, 0.42f, 1f));
                 float es = big ? 38f : 30f;
                 var ei = UI.ElementIcon(fr.transform, c.element, es);
-                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(6, -6), new Vector2(es, es));
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(9, -9), new Vector2(es, es));
                 float plateH = big ? 66f : 52f;
                 var plate = UI.Image(fr.transform, new Color(0.045f, 0.03f, 0.02f, 0.9f), UI.White, "Plate"); plate.raycastTarget = false;
                 plate.rectTransform.anchorMin = Vector2.zero; plate.rectTransform.anchorMax = new Vector2(1, 0); plate.rectTransform.pivot = new Vector2(0.5f, 0);
-                plate.rectTransform.offsetMin = new Vector2(3, 3); plate.rectTransform.offsetMax = new Vector2(-3, plateH);
+                plate.rectTransform.offsetMin = new Vector2(11, 11); plate.rectTransform.offsetMax = new Vector2(-11, plateH + 4f);
                 if (!ok)
                 {
                     // Kyle, 29 Dec: his face stays clear; he's dimmed, with a red strip over his name
                     var off = UI.Image(fr.transform, new Color(0.03f, 0.02f, 0.02f, 0.5f), UI.White, "Off"); off.raycastTarget = false;
-                    UI.Fill(off.rectTransform, 3, 3, 3, plateH);
+                    UI.Fill(off.rectTransform, 11, 11, 11, plateH + 4f);
                     var x = UI.Image(fr.transform, new Color32(178, 38, 44, 255), UI.White, "Bad"); x.raycastTarget = false;
                     x.rectTransform.anchorMin = Vector2.zero; x.rectTransform.anchorMax = new Vector2(1, 0); x.rectTransform.pivot = new Vector2(0.5f, 0);
-                    x.rectTransform.offsetMin = new Vector2(3, plateH); x.rectTransform.offsetMax = new Vector2(-3, plateH + 30f);
+                    x.rectTransform.offsetMin = new Vector2(11, plateH + 4f); x.rectTransform.offsetMax = new Vector2(-11, plateH + 34f);
                     var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(xt.rectTransform);
                 }

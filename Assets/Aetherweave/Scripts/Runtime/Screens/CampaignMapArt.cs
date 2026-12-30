@@ -104,12 +104,12 @@ namespace Aetherweave
             new Leg { walk = new Vector2[] {  } },   // I to II
             new Leg { walk = new Vector2[] {  } },   // II to III
             new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.76f), new Vector2(0.15f, 0.64f) } },   // III to IV
-            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.42f), new Vector2(0.42f, 0.43f), new Vector2(0.6f, 0.42f), new Vector2(0.71f, 0.45f) }, sea = new[] { new Vector2(0.71f, 0.45f), new Vector2(0.75f, 0.51f), new Vector2(0.774f, 0.566f) }, walk2 = new Vector2[] {  } },   // IV to V
-            new Leg { walk = new Vector2[] { new Vector2(0.77f, 0.72f) }, sea = new[] { new Vector2(0.77f, 0.72f), new Vector2(0.7f, 0.78f), new Vector2(0.6f, 0.81f) }, walk2 = new Vector2[] {  } },   // V to VI
-            new Leg { walk = new Vector2[] { new Vector2(0.58f, 0.68f) } },   // VI to VII
-            new Leg { walk = new Vector2[] { new Vector2(0.66f, 0.44f), new Vector2(0.69f, 0.36f), new Vector2(0.69f, 0.29f) } },   // VII to VIII
+            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.505f), new Vector2(0.42f, 0.462f), new Vector2(0.6f, 0.455f), new Vector2(0.71f, 0.45f) }, sea = new[] { new Vector2(0.71f, 0.45f), new Vector2(0.75f, 0.51f), new Vector2(0.774f, 0.566f) }, walk2 = new Vector2[] {  } },   // IV to V
+            new Leg { walk = new Vector2[] { new Vector2(0.778f, 0.692f) }, sea = new[] { new Vector2(0.778f, 0.692f), new Vector2(0.7f, 0.78f), new Vector2(0.6f, 0.81f) }, walk2 = new Vector2[] {  } },   // V to VI
+            new Leg { walk = new Vector2[] { new Vector2(0.515f, 0.765f), new Vector2(0.502f, 0.732f), new Vector2(0.525f, 0.695f), new Vector2(0.58f, 0.655f) } },   // VI to VII
+            new Leg { walk = new Vector2[] { new Vector2(0.665f, 0.44f), new Vector2(0.706f, 0.365f), new Vector2(0.702f, 0.3f) } },   // VII to VIII
             new Leg { walk = new Vector2[] { new Vector2(0.76f, 0.16f) } },   // VIII to IX
-            new Leg { walk = new Vector2[] { new Vector2(0.89f, 0.29f) }, sea = new[] { new Vector2(0.895f, 0.318f), new Vector2(0.86f, 0.36f), new Vector2(0.78f, 0.38f), new Vector2(0.735f, 0.42f), new Vector2(0.71f, 0.45f) }, walk2 = new Vector2[] { new Vector2(0.62f, 0.42f), new Vector2(0.53f, 0.47f) } },   // IX to X
+            new Leg { walk = new Vector2[] { new Vector2(0.87f, 0.29f) }, sea = new[] { new Vector2(0.85f, 0.314f), new Vector2(0.83f, 0.36f), new Vector2(0.78f, 0.38f), new Vector2(0.735f, 0.42f), new Vector2(0.71f, 0.45f) }, walk2 = new Vector2[] { new Vector2(0.62f, 0.42f), new Vector2(0.53f, 0.47f) } },   // IX to X
         };
         // the voyages, as dashed lines at sea: the legs that cross water
         static readonly Vector2[][] Voyages = { Legs[3].sea, Legs[4].sea, Legs[8].sea };
@@ -154,7 +154,7 @@ namespace Aetherweave
 
         static Texture2D ParchmentTexture(int quality)
         {
-            if (parchTex != null && parchQuality == quality && parchMask == OpenMask()) return parchTex;   // again only when the quality or the reached chapters change
+            if (parchTex != null && parchQuality == quality && parchMask == PaintKey()) return parchTex;   // again only when the quality or the reached chapters change
             int W, H;
             var px = PaintParchment(quality, out W, out H);
             if (parchTex != null) Object.Destroy(parchTex);
@@ -163,7 +163,7 @@ namespace Aetherweave
             parchTex.Apply(true, true);   // mipmaps, then let the CPU copy go
             parchTex.wrapMode = TextureWrapMode.Clamp;
             parchTex.anisoLevel = quality >= 1 ? 4 : 1;
-            parchQuality = quality; parchMask = OpenMask();
+            parchQuality = quality; parchMask = PaintKey();
             return parchTex;
         }
 
@@ -204,6 +204,7 @@ namespace Aetherweave
             var rng = new System.Random(4211);
             var stains = new Vector4[6];
             for (int i = 0; i < stains.Length; i++) stains[i] = new Vector4((float)rng.NextDouble(), (float)rng.NextDouble(), 0.03f + (float)rng.NextDouble() * 0.07f, 0.4f + (float)rng.NextDouble() * 0.6f);
+            float paintDetail = painting != null ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(2800f, 5600f, W / (u1 - u0))) : 0f;
             Vector2 rose = new Vector2(0.33f, 0.21f); float roseR = 0.07f;   // in the open western ocean
             for (int y = y0; y < y1; y++)
             {
@@ -237,7 +238,14 @@ namespace Aetherweave
                     float scale = Mathf.Max(0.6f, pxPerV * Aspect / 4096f);   // line widths are fixed in world units (at chapter zoom they look as they did on the old one-screen map), never thinner than readable on the overview
                     // the lake is water inside the land: a wash, no sea ripples
                     bool inLake = InLake(u, v);
-                    if (f > 0f)
+                    if (painting != null)
+                    {
+                        // Muse's painting, soaking out into bare paper at the world's edge
+                        float cr, cg, cb; Painted(u, v, paintDetail, out cr, out cg, out cb);
+                        float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((edgeD - 0.034f) / 0.03f));
+                        r = Mathf.Lerp(r, cr, k); g = Mathf.Lerp(g, cg, k); b = Mathf.Lerp(b, cb, k);
+                    }
+                    else if (f > 0f)
                     {
                         // land: a warm green-ochre wash, lighter on the rises, so it stands clear of the sea
                         float hill = Mathf.PerlinNoise(u * 11f + 2f, v * 11f + 9f);
@@ -252,8 +260,9 @@ namespace Aetherweave
                         // a lake is painted in its water's own colour, so it reads the same where its 3D water hides near the frame
                         if (inLake) { r = Mathf.Lerp(r, 84f, 0.7f); g = Mathf.Lerp(g, 136f, 0.7f); b = Mathf.Lerp(b, 136f, 0.7f); }
                     }
-                    ink = Mathf.Max(ink, 1f - Mathf.Clamp01((Mathf.Abs(dPx) - 0.9f * scale) / (0.9f * scale)));
-                    if (f < 0f && !inLake)
+                    if (painting == null) ink = Mathf.Max(ink, 1f - Mathf.Clamp01((Mathf.Abs(dPx) - 0.9f * scale) / (0.9f * scale)));
+                    if (painting != null) { }
+                    else if (f < 0f && !inLake)
                     {
                         for (int k = 1; k <= 4; k++)
                         {
@@ -270,7 +279,8 @@ namespace Aetherweave
                     }
                     // rivers (a blue wash with an inked edge), the great Inca road (dotted) and the voyages (dashed, at sea)
                     var sp2 = new Vector2(u * Aspect, v);
-                    if (f > 0f)
+                    if (painting != null) { }   // the painting has its own rivers, and the story trail its own roads
+                    else if (f > 0f)
                     {
                         float rd = Mathf.Min(SegDist(sp2, Amazon), SegDist(sp2, LakamtunRiver)) * pxPerV;
                         float rw = 2.2f * scale;
@@ -333,6 +343,7 @@ namespace Aetherweave
                     px[y * W + x] = new Color32((byte)Mathf.Clamp(r, 0, 255), (byte)Mathf.Clamp(g, 0, 255), (byte)Mathf.Clamp(b, 0, 255), 255);
                 }
             }
+            if (painting != null) PaintTrail(u0, v0, u1, v1, W, H, px, y0, y1);
         }
 
         [AutoStaticsCleanup] static Texture2D paperFrame;

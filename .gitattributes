@@ -12,3 +12,4 @@
 *.fbx binary
 *.blend binary
 *.glb binary
+*.bytes binary

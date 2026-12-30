@@ -26,7 +26,7 @@ namespace Aetherweave
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
-                var b = UI.Button(tabsCol, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                var b = UI.Button(tabsCol, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); if (k == 3) GameRoot.I.ShowSettings(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 28);   // Settings opens its window at once (Kyle, 29 Dec: it left the side menu)
                 UI.Size(b, -1, 100);
             }
             var area = UI.Node("Content", root);
@@ -176,9 +176,8 @@ namespace Aetherweave
                 var rec = UI.Node("Records", card.transform);
                 UI.Place(rec, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -258), new Vector2(888, 88));
                 UI.HLayout(rec, 12);
-                int owned = 0;
-                foreach (var h in s.heroes) if (Game.DB.Character(h.id) != null) owned++;
-                Stat(rec, "Heroes", owned + "/" + Game.DB.characters.Count);
+                int owned, heroes; HeroCount(out owned, out heroes);
+                Stat(rec, "Heroes", owned + "/" + heroes);
                 Stat(rec, "Battles won", s.battlesWon.ToString("N0"));
                 Stat(rec, "Story", s.cleared.Count + "/" + Game.DB.stages.Count);
                 Stat(rec, "Tower best", Account.BestTowerFloor().ToString());
@@ -460,6 +459,7 @@ namespace Aetherweave
 
         public static Sprite IconFor(ShopItemKind k)
         {
+            if (k == ShopItemKind.XpTonic) { var atole = Farm.Art("dish_atole"); if (atole != null) return atole; }   // not the old potion bottle (Kyle, 29 Dec)
             if (k == ShopItemKind.SkillScroll) return Game.DB.scrollIcon;
             if (k == ShopItemKind.ElderTome) return Game.DB.tomeIcon;
             if (k == ShopItemKind.FangCrystal) return Game.DB.fangIcon;
@@ -507,7 +507,7 @@ namespace Aetherweave
             Currency(cur, UI.StaminaIcon != null ? UI.StaminaIcon : IconFor(ShopItemKind.StaminaDrink), "Stamina", Account.Stamina + " / " + Account.MaxStamina, new Color32(127, 224, 122, 255));
             Currency(cur, Game.DB.fangIcon, "Fang Crystals", s.fangCrystals.ToString("N0"), new Color32(255, 120, 90, 255));
             Currency(cur, Game.DB.moonglintIcon, "Moonglints", s.moonglints.ToString("N0"), new Color32(190, 200, 255, 255));
-            Currency(cur, null, "Forge rebate", s.forgeRebate + " / " + Game.DB.gacha.forgeRebatePerTicket, new Color32(255, 160, 90, 255));
+            Currency(cur, Resources.Load<Sprite>("Rail/item_forge_rebate"), "Forge rebate", s.forgeRebate + " / " + Game.DB.gacha.forgeRebatePerTicket, new Color32(255, 160, 90, 255));
             foreach (var oe in evs) Currency(cur, oe.currencyIcon, oe.currencyName + "s", EventSys.Currency(oe).ToString("N0"), UI.Gold);
 
             var h2 = UI.Text(content, "Items", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -803,6 +803,16 @@ namespace Aetherweave
 
         // ---------- records ----------
 
+        /// <summary>Heroes you have, and heroes there are: a hero's other forms count as him (Kyle, 29 Dec: Records counted them once
+        /// among yours but each on its own in the total, so it could never be full).</summary>
+        static void HeroCount(out int owned, out int all)
+        {
+            var mine = new HashSet<string>(); var every = new HashSet<string>();
+            foreach (var c in Game.DB.characters) if (c != null) every.Add(c.FormGroup);
+            foreach (var h in Game.Save.heroes) { var c = Game.DB.Character(h.id); if (c != null) mine.Add(c.FormGroup); }
+            owned = mine.Count; all = every.Count;
+        }
+
         void Records(RectTransform content)
         {
             var s = Game.Save;
@@ -818,7 +828,8 @@ namespace Aetherweave
                 if (c.rarity == 5) fiveCards.Add(c.FormGroup);
                 if (h.bond >= 5) maxCards.Add(c.FormGroup);
             }
-            int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
+            int owned, heroes; HeroCount(out owned, out heroes);
+            int fives = fiveCards.Count, maxBond = maxCards.Count;
             int read = 0, episodes = 0;
             var cardsSeen = new HashSet<string>();   // forms share their card's stories: count each card once
             foreach (var c in db.characters) if (c != null && cardsSeen.Add(c.FormGroup)) for (int i = 0; i < c.episodes.Count; i++) { episodes++; if (s.readStories.Contains(Game.EpisodeKey(c, i))) read++; }
@@ -827,7 +838,7 @@ namespace Aetherweave
             var a = Widgets.Row(content, h4, 16);
             RecordBox(a, half, h4, 1, "Collection", new List<Rec>
             {
-                new Rec("Heroes collected", of(owned, db.characters.Count), owned, db.characters.Count),
+                new Rec("Heroes collected", of(owned, heroes), owned, heroes),
                 new Rec("5-star heroes", fives.ToString()),
                 new Rec("Weapons owned", s.weapons.Count.ToString()),
                 new Rec("Relics owned", s.relics.Count.ToString()),

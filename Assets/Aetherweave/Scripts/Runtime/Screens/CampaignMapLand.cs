@@ -67,27 +67,20 @@ namespace Aetherweave
         /// <summary>0 where the map is drawn, 1 where it is still blank (a chapter not yet reached), soft at the borders.</summary>
         static float Blank(float u, float v)
         {
-            float m; int r = Region(u, v, out m);
-            int other = NearestOther(u, v, r);
-            float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(m / 0.05f));
-            bool here = chapterOpen[r], there = other < 0 || chapterOpen[other];
-            if (here == there) return here ? 0f : 1f;     // both reached, or both still blank: no seam along the border
-            return here ? 0.5f - 0.5f * s : 0.5f + 0.5f * s;
-        }
-
-        /// <summary>The nearest chapter region to this point other than its own.</summary>
-        static int NearestOther(float u, float v, int own)
-        {
-            float best = 9f; int other = -1;
+            bool all = true; for (int i = 0; i < 10; i++) all &= chapterOpen[i];   // (XI has no land of its own)
+            if (all) return 0f;
+            // the edge wanders like wet paint, not straight across the paper
+            float wu = u + ((Mathf.PerlinNoise(u * 9f + 4f, v * 7f + 11f) - 0.5f) * 0.09f + (Mathf.PerlinNoise(u * 31f + 2f, v * 23f + 6f) - 0.5f) * 0.03f) / Aspect;
+            float wv = v + (Mathf.PerlinNoise(u * 9f + 14f, v * 7f + 1f) - 0.5f) * 0.09f + (Mathf.PerlinNoise(u * 31f + 12f, v * 23f + 16f) - 0.5f) * 0.03f;
+            float near = 9f, far = 9f;   // to the nearest reached chapter, and to the nearest one not reached
             for (int i = 0; i < RegionAt.Length + RegionExtra.Length; i++)
             {
                 var c = i < RegionAt.Length ? RegionAt[i] : new Vector2(RegionExtra[i - RegionAt.Length].x, RegionExtra[i - RegionAt.Length].y);
                 int ch = i < RegionAt.Length ? LandOf(i) : (int)RegionExtra[i - RegionAt.Length].z;
-                if (ch == own) continue;
-                float d = RegionDist(u, v, c, ch);
-                if (d < best) { best = d; other = ch; }
+                float d = RegionDist(wu, wv, c, ch);
+                if (chapterOpen[ch]) near = Mathf.Min(near, d); else far = Mathf.Min(far, d);
             }
-            return other;
+            return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(0.5f + (near - far) / 0.1f));
         }
 
         static int OpenMask() { int m = 0; for (int i = 0; i < chapterOpen.Length; i++) if (chapterOpen[i]) m |= 1 << i; return m; }
@@ -139,7 +132,7 @@ namespace Aetherweave
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)
                 if (st[i] != null && st[i].InCampaign && Game.IsStageOpen(i)) chapterOpen[ChapterRegion(st[i].chapter)] = true;
-            if (previewAll) for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = true;   // Test Mode preview: the whole map
+            if (previewAll || actShown != 0) for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = true;   // Test Mode preview: the whole map
         }
 
         // ---------------------------------------------------------------------
@@ -208,7 +201,7 @@ namespace Aetherweave
                 float k = Mathf.Clamp01((R - px - 0.9f) / 0.9f);
                 if (Revealing(g.chapter)) k = Mathf.Clamp01((revealRise - 0.45f) / 0.55f);   // a new chapter's miniatures pop once its land is up
                 float s = k <= 0f ? 0f : k >= 1f ? 1f : 1f + Mathf.Sin(k * Mathf.PI) * 0.18f;
-                if (g.k <= 0f && k > 0f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
+                if (g.k <= 0f && k > 0f && Mathf.Abs(px) < MapW * 0.5f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
                 g.k = k;
                 g.t.gameObject.SetActive(k > 0f);
                 g.t.localScale = new Vector3(1f, Mathf.Max(0.001f, k >= 1f ? 1f : s * k), 1f);
@@ -241,7 +234,7 @@ namespace Aetherweave
             var cloud = RenderKit.Lit(null, new Color32(244, 240, 232, 255), 0.1f);
             var ash = RenderKit.Lit(null, new Color32(60, 50, 44, 255), 0.2f);
 
-            for (int c = 0; c < RegionAt.Length; c++)
+            for (int c = 0; c < RegionAt.Length && actShown == 0; c++)
             {
                 if (!chapterOpen[c]) continue;
                 var g = new GameObject("Chapter" + (c + 1)).transform;
@@ -309,8 +302,9 @@ namespace Aetherweave
             }
             Mini("Shrine", Meshes.Box(0.05f, 0.05f, 0.05f, 1f), red, g, new Vector3(c.x, y + 0.2f, c.z));
             Mini("Crest", Meshes.Pyramid(0.05f, 0.04f), gold, g, new Vector3(c.x, y + 0.25f, c.z));
-            var water = RenderKit.Lit(null, new Color32(70, 128, 132, 255), 0.92f);
+            var water = RenderKit.Lit(null, new Color32(34, 96, 132, 255), 0.92f);
             var lake = Piece("LakeWater", Meshes.Disc(1f, 40, 1f), water, worldRoot);
+            if (painting != null) lake.GetComponent<MeshRenderer>().enabled = false;   // the painting has its own water
             lake.transform.position = new Vector3(c.x, 0.013f, c.z);   // just above the flat painted tile
             lake.transform.localScale = new Vector3(LakeRX * WorldH * 1.12f, 1f, LakeRY * WorldH * 1.12f);
             Fold(lake.transform, LakeRX * WorldH * 1.12f);
@@ -332,9 +326,10 @@ namespace Aetherweave
         /// <summary>A small lake city (Tetzcatlan): its water, a low pyramid and a ring of houses on the shore.</summary>
         void LakeCity(Transform g, Material stone, Material plaster, Material red, Vector2 at, float r)
         {
-            var water = RenderKit.Lit(null, new Color32(74, 140, 120, 255), 0.92f);
+            var water = RenderKit.Lit(null, new Color32(62, 136, 172, 255), 0.92f);
             var c = MapPoint(at.x, at.y);
             var lake = Piece("LakeWater", Meshes.Disc(1f, 28, 1f), water, worldRoot);
+            if (painting != null) lake.GetComponent<MeshRenderer>().enabled = false;   // the painting has its own water
             lake.transform.position = new Vector3(c.x, 0.013f, c.z);   // just above the flat painted tile
             lake.transform.localScale = new Vector3(r * WorldH * 1.1f, 1f, r * WorldH * 1.1f);
             Fold(lake.transform, r * WorldH * 1.1f);
@@ -549,6 +544,7 @@ namespace Aetherweave
         /// <summary>Little life on the finished map: the cloud over the Andes crater drifts.</summary>
         void AnimateMap(float time)
         {
+            RockFoes(time);
             if (clouds != null)
                 for (int i = 0; i < clouds.childCount; i++)
                 {

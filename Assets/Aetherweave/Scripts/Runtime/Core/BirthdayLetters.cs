@@ -26,7 +26,7 @@ namespace Aetherweave
         static BirthdayLetters()
         {
             Add("vesper", 10, 13,
-                "Weaver,\n\nI don't usually do birthdays. But I walked over your roof last night and fixed the loose tile. It's been dripping on your mat. You never said.\n\nLook up later. I'll be the part of the dark that isn't moving.",
+                "Weaver,\n\nI don't usually do birthdays. But I walked over your roof last night and fixed the loose thatch. It's been dripping on your mat. You never said.\n\nLook up later. I'll be the part of the dark that isn't moving.",
                 "Happy birthday. Don't look round. ...I just wanted to say it.",
                 "Weaver,\n\nNobody knows my birthday. I don't either. So I've decided it's tonight, the night I came back.\n\nThere's a second cup on the roof. I poured it myself. That's all I'm saying.",
                 "It's my birthday. I decided. You're allowed to know.");

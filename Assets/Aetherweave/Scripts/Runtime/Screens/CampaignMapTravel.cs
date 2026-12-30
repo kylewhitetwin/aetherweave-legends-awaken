@@ -208,7 +208,7 @@ namespace Aetherweave
             if (leg < 0)
             {
                 if (pa.loop == pb.loop) return null;
-                var j0 = new Journey { lookS = 0.62f }; AddSeg(j0, false, a.top, new List<Vector2>(), b.top); return j0;   // e.g. back home: straight along the ground
+                var j0 = new Journey { lookS = 0.62f }; AddGround(j0, a.top, b.top); return j0;   // e.g. back home: straight along the ground
             }
             var lp = legPaths[leg];
             float end = lp.arc[lp.arc.Count - 1];

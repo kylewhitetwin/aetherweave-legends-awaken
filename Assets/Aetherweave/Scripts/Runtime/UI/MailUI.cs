@@ -114,7 +114,7 @@ namespace Aetherweave
                 Claimed(MailSys.ClaimAll());
                 says = "All of it? My back says thank you.";
                 Draw();
-            }, BtnStyle.Gold, 34);
+            }, BtnStyle.Free, 34);
             At((RectTransform)claim.transform, 34, 932, 306, 116); claim.interactable = gifts;
             var clear = UI.Button(frame, "Clear read", () =>
             {
@@ -140,7 +140,7 @@ namespace Aetherweave
             if (!on && !gift && x.read) s.color = new Color(0.74f, 0.71f, 0.68f, 1f);
             UI.Click(s, () => { if (cur == x) return; cur = x; leaf = 0; says = null; Read(); Draw(); });
             Pic(s.transform, Art("glyph_" + MailSys.GlyphOf(x)), 20, 24, 112, 112);
-            var t = ResultsUI.Line(s.transform, x.title, 29, Ink, 146, 20, 366, 44, false, TextAnchor.MiddleLeft, 0); t.fontStyle = FontStyle.Bold;
+            var t = ResultsUI.Line(s.transform, x.title, 29, Ink, 146, 20, tied ? 276 : 366, 44, false, TextAnchor.MiddleLeft, 0); t.fontStyle = FontStyle.Bold;
             ResultsUI.Line(s.transform, x.from, 27, Clay, 146, 64, 250, 38, false, TextAnchor.MiddleLeft, 0);
             if (x.HasRewards && x.claimed) ResultsUI.Line(s.transform, "Claimed", 26, new Color32(28, 106, 76, 255), 146, 102, 250, 38, false, TextAnchor.MiddleLeft, 0).fontStyle = FontStyle.Bold;
             if (gift && !tied) Pic(s.transform, AccountScreen.IconFor(x.rewards[0].kind), 424, 70, 76, 76);
@@ -244,7 +244,7 @@ namespace Aetherweave
                 Claimed(MailSys.Claim(cur));
                 says = "One less on my back. Thank you.";
                 Draw();
-            }, cur.claimed ? BtnStyle.Dark : BtnStyle.Gold, 44);
+            }, cur.claimed ? BtnStyle.Dark : BtnStyle.Free, 44);
             At((RectTransform)b.transform, bx, 764, W - 44 - bx, 128); b.interactable = !cur.claimed;
         }
 

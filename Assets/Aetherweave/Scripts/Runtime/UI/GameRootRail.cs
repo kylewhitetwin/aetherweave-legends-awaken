@@ -12,8 +12,8 @@ namespace Aetherweave
     {
         /// <summary>The side menu's width, its tiles and the room round them (Tools/sim test: they fit 1080 and stay thumb-sized).</summary>
         public static float RailW { get { return 170f; } }
-        public const float TileH = 120f, GearH = 112f, RailPad = 14f, TileGap = 8f;
-        public const int Tiles = 7;   // the portrait, Home and five tabs; the gear is extra
+        public const float TileH = 120f, RailPad = 14f, TileGap = 8f;
+        public const int Tiles = 8;   // the portrait, Home and six tabs (Settings is on the account page behind the portrait; Kyle, 29 Dec)
 
         /// <summary>The room the side menu takes from a menu screen.</summary>
         public static float FrameLeft { get { return RailW; } }
@@ -21,7 +21,6 @@ namespace Aetherweave
         /// <summary>The width a menu screen has beside the side menu, less its own margins.</summary>
         public static float Room(float margins) { return ScreenFit.Width - FrameLeft - margins; }
 
-        Text gearText;   // "Settings", sized with the tabs' names
         RectTransform railPill;   // the currencies, top right, while the rail is on
 
         /// <summary>How far down the currency strip reaches at the top-right corner: whatever a screen has there starts below it.</summary>
@@ -129,7 +128,7 @@ namespace Aetherweave
             navButtons[ScreenId.Account] = chip;
             chip.gameObject.AddComponent<PressedLook>();
 
-            // owner, 23 Dec: the tabs sit centred between the portrait and Settings (a flexible gap above them, as below)
+            // owner, 23 Dec: the tabs sit centred under the portrait (a flexible gap above them, as below)
             var gapTop = UI.Node("GapTop", col);
             var gte = gapTop.gameObject.AddComponent<LayoutElement>(); gte.flexibleHeight = 1; gte.minHeight = 0;
             // Home, then the six tabs, as in the bar
@@ -140,8 +139,8 @@ namespace Aetherweave
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
             // Events moved into the Story screen, a button at its top (owner, 23 Dec)
-            var navs = new[] { ScreenId.Campaign, ScreenId.Heroes, ScreenId.Armory, ScreenId.Summon, ScreenId.Shop };   // owner, 23 Dec: play, your team, then spending
-            var icons = new[] { "nav_campaign", "nav_heroes", "shop_armory", "nav_summon", "nav_shop" };
+            var navs = new[] { ScreenId.Campaign, ScreenId.Farm, ScreenId.Heroes, ScreenId.Armory, ScreenId.Summon, ScreenId.Shop };   // places to go, your team, then spending (Kyle, 29 Dec: the farm is one of them)
+            var icons = new[] { "nav_campaign", null, "nav_heroes", "shop_armory", "nav_summon", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];
@@ -149,28 +148,21 @@ namespace Aetherweave
                 var b = UI.Button(col, sid == ScreenId.Shop ? "Market" : sid == ScreenId.Campaign ? "Story" : sid.ToString(), () => NavTap(sid), style, NavLabelSize);
                 UI.Size(b, tile, tileH);
                 if (sid == ScreenId.Summon) SkinTab(b, "rail_tab_summon", "rail_tab_summon_on"); else SkinTab(b, "rail_tab", "rail_tab_on");
-                StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
+                StackLabel(b, sid == ScreenId.Farm ? Farm.Art("ui_farm") : Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
                 TutorialCoach.Mark("nav_" + sid, b);
-                if (sid == ScreenId.Heroes)
+                if (sid == ScreenId.Heroes || sid == ScreenId.Farm)
                 {
-                    heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-16, -14), new Vector2(34, 34));   // owner, 23 Dec: the flat dot reads at this size (the ruby needed 64)
-                    UI.Badge(heroesDot, false);
-                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
-                    UI.Place(interactDot.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(16, -14), new Vector2(40, 40));   // owner, 24 Dec: looks as big as the red dot (the heart art fills less of its square), top-left corner
-                    UI.Badge(interactDot, true);
+                    // the heart for heroes still to pet is on the Hearth button inside Heroes (Kyle, 29 Dec: two marks were one too many)
+                    var d = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(d.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-16, -14), new Vector2(34, 34));   // owner, 23 Dec: the flat dot reads at this size (the ruby needed 64)
+                    UI.Badge(d, false);
+                    if (sid == ScreenId.Farm) farmDot = d; else heroesDot = d;
                 }
             }
             var spacer = UI.Node("Spacer", col);
             var sle = spacer.gameObject.AddComponent<LayoutElement>(); sle.flexibleHeight = 1; sle.minHeight = 0;
-            // settings at the foot
-            var gear = UI.Button(col, "Settings", ShowSettings, BtnStyle.Dark, NavLabelSize);
-            UI.Size(gear, tile, GearH);
-            SkinTab(gear, "rail_tab", "rail_tab_on");
-            StackLabel(gear, UI.SettingsIcon, phone);
-            gearText = gear.GetComponentInChildren<Text>(true);
 
             BuildRailPill();
         }
@@ -187,9 +179,9 @@ namespace Aetherweave
             var fit = strip.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             railPill.sizeDelta = new Vector2(0, phone ? 76 : 50);
-            bool carved = UI.SkinFrame(strip, "currency_bar", phone ? 76 : 50, 0.5f);   // Muse's carved bar, when it comes
+            bool carved = UI.SkinBar(strip, "currencybar", phone ? 76 : 50) || UI.SkinFrame(strip, "currency_bar", phone ? 76 : 50, 0.5f);   // Muse's carved bar, when it comes
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = carved ? new RectOffset(phone ? 46 : 32, phone ? 48 : 34, 0, 0) : new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);   // clear of the carved ends
+            shl.padding = carved ? new RectOffset(phone ? 60 : 40, phone ? 62 : 42, 0, 0) : new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);   // clear of the carved ends
             shl.spacing = phone ? 10 : 8;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;

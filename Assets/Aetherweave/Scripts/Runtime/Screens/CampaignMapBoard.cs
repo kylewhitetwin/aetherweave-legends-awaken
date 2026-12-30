@@ -105,6 +105,7 @@ namespace Aetherweave
             public int chapter;
             public RectTransform label;
             public CanvasGroup labelGroup;
+            public GameObject mark;            // on a city map: the small gold mark while another chapter is shown
         }
         readonly List<Hex> hexes = new List<Hex>();
         Hex HexFor(int index) { foreach (var h in hexes) if (h.index == index) return h; return null; }
@@ -126,6 +127,7 @@ namespace Aetherweave
         {
             labelLayer = UI.Fill(UI.Node("HexLabels", root));
             labelLayer.SetAsFirstSibling();   // under the buttons
+            if (actShown != 0) { BuildComingCard(); return; }   // Act II has no missions yet
             var stone = RenderKit.Lit(null, new Color32(190, 180, 160, 255), 0.3f);   // pale carved limestone (the wall texture read orange)
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
@@ -198,7 +200,7 @@ namespace Aetherweave
             if (city == null && gateStone >= 0 && tokenAt >= 0 && tokenAt < st.Count && CityOf(st[tokenAt]) != null) tokenAt = gateStone;   // in the city: at its gate stone
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
             BuildToken();
-            if (city != null) StartCityWalkIn();
+            if (city != null) { StartFocus(); StartCityWalkIn(); }
             BuildBeacon();
         }
 
@@ -349,12 +351,13 @@ namespace Aetherweave
                     if (tokenShown >= 1f) Landing(HexFor(tokenAt));
                 }
                 var cur = HexFor(tokenAt);
-                if (journey != null && journey.test) UpdateTestJourney(dt);
+                if (cityWalk != null) { if (cityWalk.started && StepCityWalk(dt)) EndCityWalk(); }
+                else if (journey != null && journey.test) UpdateTestJourney(dt);
                 else if (hops.Count > 0 && (journey != null || StartJourneyTo(cur, HexFor(hops[0]))))
                 {
                     // the next stone is along a road or a voyage, or in the next chapter: the way there, on foot and by boat
                     var to = HexFor(hops[0]);
-                    if (UpdateJourney(dt))
+                    if (UpdateJourney(dt * tripRush))
                     {
                         journey = null; ClearRouteInk(); journeyChecked = -1;
                         tokenAt = hops[0]; hops.RemoveAt(0);
@@ -368,12 +371,9 @@ namespace Aetherweave
                 else if (hops.Count > 0)
                 {
                     var to = HexFor(hops[0]);
-                    // in a city he walks the streets (a stone can be a long way off): a step's bob, not a leap
-                    float far = (to.top - hopFrom).magnitude;
-                    hopT += dt / (city != null ? Mathf.Max(0.34f, far / 3.2f) : 0.34f);
+                    hopT += dt * tripRush / 0.34f;
                     float k = Mathf.Clamp01(hopT);
-                    float lift = city != null ? Mathf.Abs(Mathf.Sin(k * far * 2.6f)) * 0.06f : Mathf.Sin(k * Mathf.PI) * 0.38f;
-                    var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, city != null ? Mathf.SmoothStep(0f, 1f, k) : k) + Vector3.up * lift;
+                    var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.38f;
                     token.localPosition = p;
                     var dir = to.top - hopFrom; dir.y = 0f;
                     if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
@@ -447,7 +447,8 @@ namespace Aetherweave
         /// not open yet: says which stage comes first.</summary>
         void TapAt(Vector2 screen)
         {
-            if (hops.Count > 0 || tokenShown < 1f || journey != null || cityWalk != null) return;
+            if (tokenShown < 1f) return;
+            if (hops.Count > 0 || journey != null || cityWalk != null) { FinishTrip(); return; }   // another tap: he is there
             if (TapFindOrSpot(screen)) return;
             if (city != null && TapCityGate(screen)) return;
             Hex best = null; float bestD = Screen.height * 0.07f;
@@ -456,10 +457,11 @@ namespace Aetherweave
                 if (!h.t.gameObject.activeInHierarchy) continue;
                 var sp = cam.WorldToScreenPoint(worldRoot.TransformPoint(h.top));
                 if (sp.z <= 0f) continue;
-                float d = (new Vector2(sp.x, sp.y) - screen).magnitude;
+                float d = (new Vector2(sp.x, sp.y) - screen).magnitude * (InFocus(h) ? 1f : 1.6f);   // the chapter shown comes first
                 if (d < bestD) { bestD = d; best = h; }
             }
             if (best == null) return;
+            if (!InFocus(best)) { Focus(best.chapter, false); return; }   // a small mark: its chapter comes up
             if (!best.open)
             {
                 var prev = best.index > 0 ? MapStages[best.index - 1] : null;
@@ -477,15 +479,23 @@ namespace Aetherweave
         void HopTo(Hex best)
         {
             hops.Clear();
+            if (city != null)
+            {
+                // straight there by the streets, not by way of every mission between
+                cityWalk = WalkTo(token.localPosition, best.top); cityWalk.to = best; cityWalk.open = cityWalk.started = true;
+                return;
+            }
+            bool far = Mathf.Abs(best.index - tokenAt) > 12;   // a long way: only the road's stones and each loop's ends
             int step = best.index > tokenAt ? 1 : -1;
             for (int i = tokenAt + step; ; i += step)
             {
                 var h = HexFor(i);
-                if (h != null && h.open && (!previewAll || i == best.index || PreviewWaypoint(i))) hops.Add(i);
+                if (h != null && h.open && ((!previewAll && !far) || i == best.index || PreviewWaypoint(i))) hops.Add(i);
                 if (i == best.index) break;
             }
             hopFrom = token.localPosition; hopT = 0f;
             openAfterHops = best.index;
+            SetRush(best);
         }
 
         void PlaceLabels(bool risen)
@@ -498,7 +508,7 @@ namespace Aetherweave
                 order++;
                 if (h.label == null) continue;
                 var sp = cam.WorldToScreenPoint(worldRoot.TransformPoint(h.top + Vector3.up * 0.02f));
-                bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy && (viewS >= 0.5f || h.index == tokenAt || h.next);   // zoomed out, only Tezca's and the next stage keep their plaques
+                bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy && (viewS >= 0.5f || h.index == tokenAt || h.next) && (InFocus(h) || h.next);   // zoomed out, only Tezca's and the next stage keep their plaques
                 Vector2 local;
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
                     h.label.anchoredPosition = local + new Vector2(0f, -46f);   // just below the hex

@@ -270,6 +270,7 @@ namespace Aetherweave
     public class PressedLook : MonoBehaviour
     {
         public bool On { get; private set; }
+        bool ready;
         UIGradient g;
         Color top, bottom;
         Image shade, trim;
@@ -279,7 +280,10 @@ namespace Aetherweave
 
         void Init()
         {
-            if (g != null) return;
+            // once only (Kyle, 29 Dec): the side menu's tiles have no gradient, so testing that ran this on every visit, and each
+            // time added another dark line and took the pushed-down icon for its resting place: the menu sank as you played
+            if (ready) return;
+            ready = true;
             g = GetComponent<UIGradient>();
             if (g != null) { top = g.top; bottom = g.bottom; }
             var tr = transform.Find(UI.TrimName);

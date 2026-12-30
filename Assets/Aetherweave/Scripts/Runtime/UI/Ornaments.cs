@@ -277,7 +277,7 @@ namespace Aetherweave
 
         [AutoStaticsCleanup] static Sprite glint;
         /// <summary>A four-pointed glint: two thin crossing rays with a soft bright core.</summary>
-        static Sprite Glint()
+        internal static Sprite Glint()
         {
             if (glint != null) return glint;
             const int n = 64;

@@ -114,6 +114,16 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var solo=new SaveData(); var one=new List<CharacterData>{extra}; bool alone=Greeter.Draw(solo,one,gr)==extra&&Greeter.Draw(solo,one,gr)==extra;
   Check(once&&row&&next&&rest==7&&!left.Contains(extra.id)&&alone,"daily greeter: a full round before a repeat, never twice running, a new hero next ("+once+row+next+rest+alone+")");
   int homes=0; string miss=""; foreach(var cc in db.characters) if(cc!=null){ if(HearthPlaces.Get(HearthPlaces.HomeOf(cc.id))!=null) homes++; else miss+=cc.id+" "; } Check(miss=="","every hero has a place for his room ("+homes+") "+miss); }
+{ // the capital's map (29 Dec): Tezca keeps to the streets, bridges and causeways between any two missions
+  var sp=new List<KeyValuePair<string,Vector2>>(CampaignMapScreen.CitySpots()); int trips=0; string lost="",through="",close="",wetStone="";
+  foreach(var mA in sp){ if(CampaignMapScreen.CityShut(mA.Value)&&mA.Key!="11-29") foreach(var cn in new[]{-61f,61f}) if(System.Math.Abs(mA.Value.x-cn)<3.2f&&mA.Value.y>-140&&mA.Value.y<148) wetStone+=mA.Key+" ";
+   foreach(var mB in sp){ if(mA.Key==mB.Key) continue; trips++;
+    if(mA.Key.Split('-')[0]==mB.Key.Split('-')[0]&&(mA.Value-mB.Value).magnitude<6.2f) close+=mA.Key+"/"+mB.Key+" ";
+    var wy=CampaignMapScreen.CityRoute(mA.Value,mB.Value); if(wy==null||wy.Count==0){ lost+=mA.Key+">"+mB.Key+" "; continue; }
+    int hit=0; foreach(var lg in wy) for(int pi=1;pi<lg.pts.Count;pi++){ float len=(lg.pts[pi]-lg.pts[pi-1]).magnitude; for(float d=0;d<len;d+=1f){ var q=Vector2.Lerp(lg.pts[pi-1],lg.pts[pi],d/len); if((q-mA.Value).magnitude>16f&&(q-mB.Value).magnitude>16f&&CampaignMapScreen.CityShut(q)) hit++; } }
+    if(hit>1) through+=mA.Key+">"+mB.Key+" "; } }
+  Check(lost==""&&through==""&&wetStone=="","the capital's streets: "+trips+" trips between missions, none through a building, a wall or a canal "+lost+through+wetStone);
+  Check(close=="","the capital's missions: no two of one chapter on top of each other "+close); }
 { // birthday letters (29 Dec): one of each from every hero, on the right day, once a year
   string none="", off=""; string[] mon={"January","February","March","April","May","June","July","August","September","October","November","December"};
   foreach(var cc in db.characters) if(cc!=null&&cc.FormGroup==cc.id&&!cc.unreleased){ var o=BirthdayLetters.Get(cc.id); if(o==null){ none+=cc.id+" "; continue; }
@@ -219,7 +229,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && Unlocks.Has(Feature.Login),"a save that had opened summoning at 1-2 keeps it");
   Game.Save.keptUnlocks.Clear(); Game.Save.unlockSeen.Clear(); Game.Save.cleared.Add("1-3");
   Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-3 opens Summon, Build Team and the beginner banner");
-  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Farm,null)==Feature.Farm && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
   foreach(var sid in new[]{"1-5","1-7"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
   { bool f3=Unlocks.Has(Feature.Farm); Game.Save.cleared.Add("1-4"); Game.Save.cleared.Add("1-5"); bool f5=Unlocks.Has(Feature.Farm), a5=Unlocks.Has(Feature.Ascend); Game.Save.unlockSeen.Add("Ascend"); After.Invoke(null,null); bool kept=Unlocks.Has(Feature.Ascend); Game.Save.keptUnlocks.Remove("Ascend"); Game.Save.cleared.Add("1-7"); bool a7=Unlocks.Has(Feature.Ascend);
     Check(!f3&&f5&&!a5&&kept&&a7,"the farm opens at 1-5 and Ascension at 1-7; a save that had already met Ascension keeps it");
@@ -269,6 +279,12 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 { bool mapWas=Settings.StoryMap, listWas=CampaignScreen.FromList; Settings.StoryMap=true; CampaignScreen.FromList=false;
   { // the Story map beside the side menu (Kyle, 28 Dec): the whole paper lies between the buttons on 16:9 and on a long phone
     bool fit=true; foreach(float w in new[]{1920f,2400f}) { var win=new Vector4(180f/w*2f-1f,200f/1080f*2f-1f,(w-10f)/w*2f-1f,(1080f-118f)/1080f*2f-1f); var f=CampaignMapScreen.FitCamera(win,42f,w/1080f); if(f.z<12f||f.z>20f) fit=false; }
+    { var ms=new List<StageData>(); foreach(var q in "trial:-1: 1-1:0: 1-2:0: 1-3:0: 2-1:1:home 2-2:1:road 2-3:1: 3-1:2: 3-2:2:home 3-3:2:home 4-1:3:road 4-2:3:".Split(' ')){ var qq=q.Split(':'); ms.Add(new StageData{id=qq[0],chapter=int.Parse(qq[1]),place=qq[2]}); }
+      System.Func<int,int,bool,string> walk=(from,dir,inCity)=>{ string o=""; int n=0; for(int at=from;at>=0&&n++<50;at=CampaignMapScreen.StepStage(ms,at,dir,inCity)) o+=ms[at].id+" "; return o.Trim(); };
+      Check(walk(1,1,false)=="1-1 2-2 2-3 3-1 3-2 4-1 4-2","the map's arrow on: mission by mission, the capital once a visit: "+walk(1,1,false));
+      Check(walk(11,-1,false)=="4-2 4-1 3-2 3-1 2-3 2-2 1-1","the map's arrow back: "+walk(11,-1,false));
+      Check(walk(1,1,true)=="1-1 1-2 1-3 2-1 3-2 3-3" && walk(9,-1,true)=="3-3 3-2 2-1 1-3 1-2 1-1","in the city the arrows go through its own missions"); }
+    { string tf=CampaignMapScreen.TrailFaults(); Check(tf=="","the story trail: roads on land, Aldent's ships at sea "+tf); }
     Check(fit,"the Story map's camera finds room for the whole map beside the menu"); Check(GameRoot.NavGroup(ScreenId.CampaignMap3D)==ScreenId.Campaign,"the map lights Story in the side menu"); }
   Check(CampaignScreen.OpensMap(null,ScreenId.Home) && CampaignScreen.OpensMap(null,ScreenId.Battle) && !CampaignScreen.OpensMap("list",ScreenId.CampaignMap3D),"Story opens the 3D map, and Mission list opens the list");
   CampaignScreen.FromList=true;
@@ -1781,10 +1797,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(meet==0&&worst<1f&&small>=520f,"Hearth: "+trios+" trios stand clear of each other, the smallest at "+small.ToString("0")+(meet>0?"; "+meet+" meet, by up to "+worst.ToString("0"):""));
 }
 { // the side menu (27 Dec: the only menu): every tile a thumb's size, and all of them on a 1080 screen
-  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+GameRoot.GearH+(GameRoot.Tiles+2)*GameRoot.TileGap;
-  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.GearH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" and the gear take "+tall+" of 1080");
+  float tall=2*GameRoot.RailPad+GameRoot.Tiles*GameRoot.TileH+(GameRoot.Tiles+1)*GameRoot.TileGap;
+  Check(tall<=1080f&&GameRoot.TileH>=100f&&GameRoot.RailW-22f>=100f&&GameRoot.PillClear>=88f,"Side menu: "+GameRoot.Tiles+" tiles of "+GameRoot.TileH+" take "+tall+" of 1080");
   // Home's right column (Kyle, 28 Dec): every button a thumb tall, clear of the currencies, and the hanging banners above the bottom edge
-  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.EventH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&GameRoot.GearH>=HomeScreen.MinTap&&HomeScreen.PlayTop-HomeScreen.SunSize*0.5f>=88f&&HomeScreen.SunSize+20f>=HomeScreen.MinTap&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
+  Check(HomeScreen.PlayBtnH>=HomeScreen.MinTap&&HomeScreen.EventH>=HomeScreen.MinTap&&HomeScreen.PlateH>=HomeScreen.MinTap+16f&&GameRoot.TileH>=HomeScreen.MinTap&&HomeScreen.PlayTop-HomeScreen.SunSize*0.5f>=88f&&HomeScreen.SunSize+20f>=HomeScreen.MinTap&&HomeScreen.ColFoot+215f<=1080f,"Home: every button is at least "+HomeScreen.MinTap+" tall and the column ends at "+(HomeScreen.ColFoot+215f)+" of 1080");
   // the events box goes round either way, and the column rolls up past the events, then the story, never backwards
   bool round=EventReel.Wrap(-1,3)==2&&EventReel.Wrap(3,3)==0&&Mathf.Abs(EventReel.Offset(0,2.9f,3)-0.1f)<0.001f&&Mathf.Abs(EventReel.Offset(2,0.1f,3)+1.1f)<0.001f&&Mathf.Abs(EventReel.Offset(1,-0.2f,2)+0.8f)<0.001f&&EventReel.Offset(0,5f,1)==0f;
   bool down=true; foreach(var ft in new[]{692f,480f}){ float was=9999f; for(float at=0f;at<=0.9f;at+=0.01f){ float hh=ColumnRoll.Height(at,ft,480f); if(hh>was+0.001f) down=false; was=hh; } if(Mathf.Abs(was-34f)>0.01f) down=false; }

@@ -909,6 +909,20 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>A long carved bar (Rail/namebar, Rail/currencybar; Tools/art/bar_prep.py): its ends keep their shape and the carved
+        /// middle repeats, so nothing is stretched at any width (Kyle, 29 Dec).</summary>
+        public static bool SkinBar(Image img, string name, float height)
+        {
+            var art = img != null ? Resources.Load<Sprite>("Rail/" + name) : null;
+            if (art == null || height <= 0f || art.border.x <= 0f) return false;
+            var g = img.GetComponent<UIGradient>(); if (g != null) UnityEngine.Object.Destroy(g);
+            var tr = img.transform.Find(TrimName); if (tr != null) tr.gameObject.SetActive(false);
+            img.sprite = art; img.color = Color.white;
+            img.type = UnityEngine.UI.Image.Type.Tiled;
+            img.pixelsPerUnitMultiplier = art.rect.height / (height * 1.002f) * (100f / art.pixelsPerUnit);   // a hair over the height: one row of tiles, never a second
+            return true;
+        }
+
         /// <summary>Muse's jewel badge (Resources/Rail/notif_dot or notif_heart) on a plain red dot or pink heart badge,
         /// when the art is there (owner, 23 Dec); the badge keeps its size and place.</summary>
         public static Image Badge(Image img, bool heart)

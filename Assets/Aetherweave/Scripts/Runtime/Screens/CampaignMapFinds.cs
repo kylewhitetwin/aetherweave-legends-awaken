@@ -154,7 +154,8 @@ namespace Aetherweave
             string txt = s.open ? s.name : s.name + "  <color=#a89a86>(" + (rule != null ? rule.stage : "locked") + ")</color>";
             var t = UI.Text(plate.transform, txt, 22, s.open ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(t.rectTransform, 6, 2, 6, 2); t.raycastTarget = false;
-            plate.rectTransform.sizeDelta = new Vector2(30f + txt.Length * 11f * (s.open ? 1f : 0.62f), 38f);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            plate.rectTransform.sizeDelta = new Vector2(t.preferredWidth + 44f, 38f);   // as wide as its name (Kyle, 29 Dec: "Trial Grounds" ran off it)
             s.label = plate.rectTransform;
             s.group = plate.gameObject.AddComponent<CanvasGroup>(); s.group.blocksRaycasts = false;
         }

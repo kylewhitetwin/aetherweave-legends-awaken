@@ -68,6 +68,7 @@ namespace Aetherweave
             DestroyTiles();
             DestroyCity();
             DestroyTravel();
+            foes.Clear(); FreePainting();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
@@ -107,15 +108,18 @@ namespace Aetherweave
             QualitySettings.pixelLightCount = quality >= 2 ? 6 : quality == 1 ? 4 : 2;
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
+            if (actShown != 0 && !Game.Act2Started) actShown = 0;
+            if (actShown != 0) city = null;
             ReadProgress();   // which chapters are drawn and raised
-            if (!previewAll && city == null) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
+            if (city == null) LoadPainting();
+            if (!previewAll && city == null && actShown == 0) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
             BuildRoom();
             BuildParchment();
             BuildWorldRoot();
             if (city != null) BuildCity();   // a city's own map (CampaignCityMap): its plan and buildings instead of the world's land
             else BuildTiles();
             BuildBoard();
-            if (city == null) { BuildHarbours(); BuildFindsAndSpots(); }
+            if (city == null && actShown == 0) { BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); }
             StartView();
             UpdateCamera(0f);
         }
@@ -127,6 +131,7 @@ namespace Aetherweave
         void BuildHud()
         {
             BuildTopRow();
+            BuildActTabs();
             skipBtn = UI.Button(root, "Skip ›", () => { unrollTime = unrollLen; }, BtnStyle.Dark, 26);
             UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(200, 100));
             BuildTestTools();
@@ -162,7 +167,7 @@ namespace Aetherweave
             else
             {
                 // the land keeps rising for a moment after the paper lies flat, out to the far edge
-                if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave); }
+                if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave < MapW * 0.5f + 3.4f ? landWave : 99f); }   // at the end everything stands, also far east of the view (chapters V to X stayed hidden)
                 // a newly reached chapter inks itself in (it has the camera meanwhile)
                 if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
                 UpdateView(dt);

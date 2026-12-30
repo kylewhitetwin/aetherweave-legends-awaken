@@ -70,7 +70,7 @@ namespace Aetherweave
                     GameRoot.I.RefreshTopBar();
                     GameRoot.I.CloseModal();
                     if (reopen != null) reopen();
-                }, ready ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                }, ready ? BtnStyle.Free : BtnStyle.Dark, 28);
                 b.interactable = ready;
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(230, 100));
             }
