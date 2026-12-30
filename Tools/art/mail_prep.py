@@ -40,3 +40,4 @@ x0, x1 = 90, 600   # the plain stretch between the left folds and the cord
 add = int(h * 892 / 284) - w; mid = np.array(Image.fromarray(a[:, x0:x1]).convert("RGBa").resize((x1 - x0 + add, h), Image.LANCZOS).convert("RGBA"))
 put(row(wide(np.hstack([a[:, :x0], mid, a[:, x1:]]))), "Mail/paper_folded")
 t = clean(rd("letter_tied"), 1, 1); put(fit(t, 256, 4), "UI/Relic/menu_mail"); put(fit(t, 512, 14), "Keepsakes/jasper")
+c = Image.fromarray(trim(clean(rd("mail_carry"), 1, 1))); c.thumbnail((400, 400), Image.LANCZOS); put(c, "Mail/mail_carry")   # he runs across Home when there is new mail

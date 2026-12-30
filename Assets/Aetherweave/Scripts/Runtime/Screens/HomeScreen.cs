@@ -25,6 +25,7 @@ namespace Aetherweave
         CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
         Text tipGo;
+        RectTransform mailBeside;   // the banners Mapach stops beside when he brings a letter
 
         public override void Build()
         {
@@ -37,6 +38,7 @@ namespace Aetherweave
 
             BuildCompanion();
             BuildMenu();
+            MailRunner.On(root, mailBeside);
             if (!HomeBanner.HasArt) BuildCorner();   // without Muse's banner art: the old fold-up column on the left
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
@@ -511,7 +513,7 @@ namespace Aetherweave
         CardBanners CardMenu(RectTransform card, out bool waiting)
         {
             var host = UI.Node("CardBanners", card);
-            host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1);
+            host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1); mailBeside = host;
             host.anchoredPosition = new Vector2(0, 2); host.sizeDelta = new Vector2(card.sizeDelta.x, 10);
             var items = new List<RectTransform>();
 

@@ -873,6 +873,7 @@ namespace Aetherweave
                 UI.Place(see.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
                 TestButton(pg, "Your birthday", "The bundle of letters, as if it were today. Its gift is real.", () => { close(); MailSys.Send(Birthdays.Bundle(Game.OwnedCharacters(), "")); MailUI.Show(); });
                 TestButton(pg, "A hero's birthday", "The next hero's letter. Its gift is real.", () => { close(); var who = Game.OwnedCharacters().FindAll(w => BirthdayLetters.Get(w.FormGroup) != null); MailSys.Send(Birthdays.His(who[testBorn++ % who.Count], "")); MailUI.Show(); });
+                TestButton(pg, "A letter comes", "Mapach runs in with it at Home. It gives nothing.", () => { close(); MailRunner.Try(); });
             }
             // the unfinished features (Beta; moved here from Home, Kyle, 28 Dec)
             if (beta)
