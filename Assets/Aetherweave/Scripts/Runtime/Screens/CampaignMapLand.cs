@@ -240,6 +240,7 @@ namespace Aetherweave
                 var g = new GameObject("Chapter" + (c + 1)).transform;
                 g.SetParent(worldRoot, false);
                 groups.Add(new Group { t = g, anchor = MapPoint(RegionAt[c].x, RegionAt[c].y), chapter = c });
+                if (PaintedMarks(g, c)) continue;   // Muse's pictures (CampaignMapMarks); the block miniatures stand in without them
                 switch (c)
                 {
                     case 0: Tonatitlan(g, stone, plaster, red, gold); Forest(g, 0, 22, new Color32(78, 110, 58, 255)); break;

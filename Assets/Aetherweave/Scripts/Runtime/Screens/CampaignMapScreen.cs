@@ -119,6 +119,7 @@ namespace Aetherweave
             if (city != null) BuildCity();   // a city's own map (CampaignCityMap): its plan and buildings instead of the world's land
             else BuildTiles();
             BuildBoard();
+            if (city == null) ClearTreesFromStones();
             if (city == null && actShown == 0) { BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); }
             StartView();
             UpdateCamera(0f);

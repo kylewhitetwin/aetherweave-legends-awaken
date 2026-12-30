@@ -435,6 +435,8 @@ namespace Aetherweave
 
         void BuildCityBuildings()
         {
+            // Muse's painting stands alone (Kyle, 29 Dec: standing buildings looked like stickers on it); the blocks are only for a city without one
+            if (Resources.Load<TextAsset>("MapArt/city_" + city.id) != null) { cityGateMat = null; cityGateAt = CityPoint(city.gate); cityGateAt.y = 0.05f; return; }
             float k = CityM;
             var stone = RenderKit.Lit(null, new Color32(204, 190, 166, 255), 0.25f);
             var plaster = RenderKit.Lit(null, new Color32(238, 230, 212, 255), 0.2f);
@@ -564,6 +566,22 @@ namespace Aetherweave
         static Texture2D CityTexture(int quality)
         {
             if (cityTex != null && cityTexQuality == quality && cityTexId == city.id) return cityTex;
+            // Muse's painting of the city (29 Dec; Tools/art/map_city.py) on the same edges as the plan; without it the plan inks itself as before
+            var painted = Resources.Load<TextAsset>("MapArt/city_" + city.id);
+            if (painted != null)
+            {
+                var t = new Texture2D(2, 2, TextureFormat.RGB24, true);
+                bool ok = t.LoadImage(painted.bytes);
+                Resources.UnloadAsset(painted);
+                if (ok)
+                {
+                    if (cityTex != null) Object.Destroy(cityTex);
+                    cityTex = t; cityTex.wrapMode = TextureWrapMode.Clamp; cityTex.anisoLevel = quality >= 1 ? 4 : 1;
+                    cityTexQuality = quality; cityTexId = city.id;
+                    return cityTex;
+                }
+                Object.Destroy(t);
+            }
             int W = quality >= 2 ? 2048 : quality == 1 ? 1664 : 1280;   // painted once a session (about a second on a phone at the top setting)
             int H = Mathf.RoundToInt(W * city.h / city.w);
             var px = PaintCity(city, W, H);

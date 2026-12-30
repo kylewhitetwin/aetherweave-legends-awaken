@@ -490,6 +490,13 @@ namespace Aetherweave
 
         void Harbour(Vector2 at, Vector2 toward, Material wood, Material canoeMat, Material lampMat)
         {
+            if (MarkMat("mark_harbor") != null)
+            {
+                float hm; if (Region(at.x, at.y, out hm) == 5) return;   // Chalchapan's own picture stands on the water already
+                var from = MapPoint(at.x, at.y); var way = WorldAt(toward.x, toward.y) - from; way.y = 0f;
+                Fold(MarkCard("mark_harbor", worldRoot, from + way.normalized * 0.3f, 1.5f, 0.72f), 0.4f);
+                return;
+            }
             var g = new GameObject("Harbour").transform; g.SetParent(worldRoot, false);
             var shore = MapPoint(at.x, at.y);
             var sea = WorldAt(toward.x, toward.y);

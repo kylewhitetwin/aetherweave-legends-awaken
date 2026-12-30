@@ -285,12 +285,15 @@ namespace Aetherweave
             var cloth = RenderKit.Lit(null, new Color32(248, 244, 232, 255), 0.1f);
             var red = RenderKit.Lit(null, new Color32(160, 24, 24, 255), 0.15f);
             var fleet = FleetAt[Mathf.Min(story, FleetAt.Length - 1)];
-            for (int i = 0; i < fleet.Length; i++) AddFoe(BuildShip(hull, deck, cloth, red, 2), WorldAt(fleet[i].x, fleet[i].y) + Vector3.up * 0.015f, 1f, 205f + i * 13f, 1.6f);
+            bool pic = MarkMat("ship_aldent") != null;
+            if (pic) for (int i = 0; i < fleet.Length; i++) PaintedShip(WorldAt(fleet[i].x, fleet[i].y), 1.35f - 0.12f * (i % 2));
+            else for (int i = 0; i < fleet.Length; i++) AddFoe(BuildShip(hull, deck, cloth, red, 2), WorldAt(fleet[i].x, fleet[i].y) + Vector3.up * 0.015f, 1f, 205f + i * 13f, 1.6f);
             if (story < 10) return;
             // Chapter XI: his small boats on the lake, his camps all round it
             for (int i = 0; i < 5; i++)
             {
                 float a = 0.35f + i * 1.25f;
+                if (pic) { PaintedShip(WorldAt(LakeAt.x + Mathf.Cos(a) * LakeRX * 0.8f / Aspect, LakeAt.y + Mathf.Sin(a) * LakeRY * 0.86f), 0.7f); continue; }
                 AddFoe(BuildShip(hull, deck, cloth, red, 1), WorldAt(LakeAt.x + Mathf.Cos(a) * LakeRX * 0.66f / Aspect, LakeAt.y + Mathf.Sin(a) * LakeRY * 0.7f) + Vector3.up * 0.02f, 0.55f, 150f + i * 22f, 2.4f);
             }
             var fire = RenderKit.Lit(null, new Color32(255, 176, 80, 255), 0.2f); RenderKit.Emit(fire, new Color(1f, 0.5f, 0.15f) * 1.8f);
@@ -312,6 +315,12 @@ namespace Aetherweave
             }
         }
 
+        void PaintedShip(Vector3 at, float w)
+        {
+            var t = MarkCard("ship_aldent", worldRoot, at, w, 1f);
+            AddFoe(t, t.localPosition, 1f, 0f, 1.4f);
+        }
+
         void AddFoe(Transform t, Vector3 at, float scale, float yaw, float roll)
         {
             t.localPosition = at; t.localRotation = Quaternion.Euler(0f, yaw, 0f); t.localScale = Vector3.one * scale;
@@ -323,6 +332,7 @@ namespace Aetherweave
         {
             float k = Mathf.Lerp(2.1f, 1f, Mathf.InverseLerp(0.25f, 0.95f, viewS));
             foreach (var f in foes) f.f.baseScale = f.scale * k;
+            foreach (var l in landmarks) l.baseScale = Vector3.one * Mathf.Lerp(1.7f, 1f, Mathf.InverseLerp(0.25f, 0.95f, viewS));
         }
 
         void RockFoes(float time)
