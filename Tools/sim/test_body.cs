@@ -138,6 +138,30 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   TestMode.MaxWeapons=true; TestMode.TopUp(); TestMode.Set(false); bool back2=a0.weapon=="wTest1"&&SV.weapons.Count==n0+1;
   Check(all&&sigN>20&&safe&&back&&back2,"test mode: signature weapons lent at full rank ("+sigN+" signatures, "+clsN+" class weapons) and real ones back ("+all+safe+back+back2+")");
   SV.weapons.Remove(real); a0.weapon=w0; TestMode.MaxWeapons=mw; if(mine) SV.heroes.Remove(a0); TestMode.Set(tm); }
+{ // test mode's team build and "Match the fight's level" (30 Dec)
+  bool tm=TestMode.On, mw=TestMode.MaxWeapons, mx=TestMode.MaxLevels; TestMode.Set(false); TestMode.Build=0; TestMode.MatchLevel=false; TestMode.MaxWeapons=false; TestMode.MaxLevels=false;
+  var SV=Game.Save; bool mine=SV.heroes.Count==0; if(mine) SV.heroes.Add(new HeroSave{id="tezca"}); var team0=new List<string>(SV.team);
+  var a0=SV.heroes[0]; var c0=db.Character(a0.id); WeaponData own=null; foreach(var w in db.weapons) if(!w.IsSignature&&w.CanEquip(c0)) { own=w; break; }
+  int o1=a0.level,o2=a0.awakening,o3=a0.stars,o4=a0.bond,o5=a0.atkLv; string ow=a0.weapon; var real=new WeaponItem{uid="wTest2",id=own.id,asc=2}; SV.weapons.Add(real);
+  a0.level=7; a0.awakening=3; a0.stars=0; a0.bond=2; a0.atkLv=2; a0.weapon="wTest2";
+  Func<string> snap=()=>{ var b=new System.Text.StringBuilder(); foreach(var h in SV.heroes) b.Append(h.id+":"+h.level+":"+h.xp+":"+h.stars+":"+h.awakening+":"+h.bond+":"+h.bondPoints+":"+h.atkLv+":"+h.skillLv+":"+h.ultLv+":"+h.weapon+":"+h.relic+";"); foreach(var w in SV.weapons) b.Append(w.uid+":"+w.id+":"+w.asc+";"); foreach(var x in SV.totems) b.Append(x.id+":"+x.count+";"); return b.ToString(); };
+  string snap0=snap(); TestMode.Set(true); string lent=snap();
+  Func<int,int,bool> are=(climb,arm)=>{ foreach(var h in SV.heroes){ if(Game.Owned(h.id)!=h) continue; int st,rk; BattleConfig.ClimbTo(db.Character(h.id).rarity,climb,out st,out rk); var it=Weapons.Item(h.weapon); if(h.stars!=st||h.awakening!=rk||it==null||it.asc!=arm) return false; } return true; };
+  TestMode.Build=2; bool half=are(10,5); TestMode.Build=3; bool max=are(20,10); TestMode.Build=1; bool none=are(0,0); TestMode.Build=2; half=half&&are(10,5); TestMode.TopUp(); half=half&&are(10,5);
+  bool saveKept=a0.level==7&&a0.bond==2&&a0.atkLv==2; var en=Game.Entry(c0); bool fit=en.atkLv==StageRules.PathAt(7).moves&&en.level==7;
+  TestMode.Build=0; bool back=snap()==lent;
+  TestMode.MaxWeapons=true; TestMode.Build=1; bool wins=are(0,0); TestMode.Build=0; var li=Weapons.Item(a0.weapon); bool kept10=li!=null&&li.asc==WeaponData.MaxAscension&&a0.awakening==3; TestMode.Build=2; TestMode.MaxWeapons=false; wins=wins&&are(10,5); TestMode.Build=0; bool back2=snap()==lent;
+  TestMode.Build=3; TestMode.MaxLevels=true; TestMode.MaxWeapons=true; TestMode.Set(false); bool back3=snap()==snap0; TestMode.Set(true); bool again=are(20,10); TestMode.MaxLevels=false; TestMode.MaxWeapons=false; TestMode.Build=0; TestMode.Set(false); bool back4=snap()==snap0;
+  Check(none&&half&&max&&wins,"test mode's team build: every hero at rank 0, 10 or 20 with a lent weapon at +0, +5 or +10 ("+none+half+max+wins+")");
+  Check(saveKept&&fit&&back&&kept10&&back2&&back3&&again&&back4,"a team build leaves levels, bond and moves alone, and off puts everything back ("+saveKept+fit+back+kept10+back2+back3+again+back4+")");
+  // the matched level: only in a fight, and only while test mode is on
+  SV.team.Clear(); SV.team.Add(a0.id); var st5=db.stages.Find(s=>s.InCampaign&&s.level>10&&s.waves.Count>0&&!StageRules.IsSolo(s)&&StageRules.Extra(s)==null&&Game.StageGuests(s).Count==0)??new StageData{id="tm",level=25}; var plain=Game.StageEntries(st5).Find(e=>e.character==c0&&!e.loan); TestMode.MatchLevel=true; var off=Game.Entry(c0,st5); TestMode.Set(true); var m5=Game.StageEntries(st5).Find(e=>e.character==c0&&!e.loan);
+  int statLv=Game.Entry(c0).level; var tf=new StageData{id="tw-t",level=33}; var te=new BattleOutcome(new BattleRequest{stage=tf,tower=new TowerData{id="prism"},floor=9}).Team()[0];
+  bool lvl=plain.level==7&&off.level==7&&m5.level==st5.level+1&&m5.stats.atk>plain.stats.atk&&statLv==7&&a0.level==7&&te.level==34;
+  bool gear=m5.mods.atkPct==plain.mods.atkPct&&m5.atkLv==2; a0.level=60; var low=Game.Entry(c0,st5); a0.level=7; bool down=low.level==st5.level+1&&low.stats.hp==m5.stats.hp;
+  TestMode.MatchLevel=false; bool gone=Game.Entry(c0,st5).level==7; TestMode.Set(false);
+  Check(lvl&&gear&&down&&gone,"Match the fight's level: one level above the stage in campaign and towers, up or down, own level and gear kept ("+lvl+gear+down+gone+")");
+  SV.weapons.Remove(real); a0.level=o1; a0.awakening=o2; a0.stars=o3; a0.bond=o4; a0.atkLv=o5; a0.weapon=ow; SV.team.Clear(); SV.team.AddRange(team0); if(mine) SV.heroes.Remove(a0); TestMode.MaxWeapons=mw; TestMode.MaxLevels=mx; TestMode.Set(tm); }
 { // the health bars follow the hits (29 Dec): what each event says is left, played in order, ends at the real health
   int acts=0, off=0, rises=0; string first="";
   foreach(var ids in new[]{ new[]{"vesper","griff","reyn","caelum","hildergrant"}, new[]{"hector","durgan","tezca","elden","rowan"}, new[]{"bartholomew","ollin","aurelian","kael","kemmet"}, new[]{"lanu","bram","corin","thane","cuica"} })

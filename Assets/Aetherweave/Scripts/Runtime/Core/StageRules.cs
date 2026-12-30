@@ -58,7 +58,7 @@ namespace Aetherweave
         public static int LoanLevel(StageData st) { return Mathf.Min((st != null ? st.level : 1) + 1, Game.DB.battle.maxLevel); }
 
         /// <summary>A required hero's or a duellist's level on loan: the same, or the team's best if that is higher.</summary>
-        public static int RequiredLevel(StageData st) { return Mathf.Max(LoanLevel(st), Game.GuestLevel()); }
+        public static int RequiredLevel(StageData st) { return TestMode.MatchLevel ? LoanLevel(st) : Mathf.Max(LoanLevel(st), Game.GuestLevel()); }
 
         /// <summary>A hero lent for one fight at a level, built like an everyday hero of the stage's chapter.</summary>
         public static HeroEntry LoanEntry(CharacterData c, StageData st, int level)
@@ -81,16 +81,29 @@ namespace Aetherweave
                     foreach (var m in w.mods) e.mods.Add(m, w.Scale(p.weaponAsc));
                     break;
                 }
-            if (p.relic > 0)
-            {
-                float k = p.relic >= 5 ? 2.1f : p.relic == 4 ? 1.5f : 1f;
-                e.mods.Add(new StatMod(ModKind.ATKPct, 0.05f * k * 1.6f));
-                e.mods.Add(new StatMod(ModKind.HPPct, 0.05f * k));
-                if (p.relic >= 4) e.mods.Add(new StatMod(ModKind.CritRate, 0.04f * k));
-                if (p.relic >= 5) e.mods.Add(new StatMod(ModKind.DEFPct, 0.06f * k));
-            }
+            AddRelic(e.mods, p.relic);
             Fold(e);
             return e;
+        }
+
+        /// <summary>A typical relic of that many stars (0: none), as the fights are fitted.</summary>
+        public static void AddRelic(ModTotals mods, int stars)
+        {
+            if (stars <= 0) return;
+            float k = stars >= 5 ? 2.1f : stars == 4 ? 1.5f : 1f;
+            mods.Add(new StatMod(ModKind.ATKPct, 0.05f * k * 1.6f));
+            mods.Add(new StatMod(ModKind.HPPct, 0.05f * k));
+            if (stars >= 4) mods.Add(new StatMod(ModKind.CritRate, 0.04f * k));
+            if (stars >= 5) mods.Add(new StatMod(ModKind.DEFPct, 0.06f * k));
+        }
+
+        /// <summary>The everyday build at a hero level; past Act 1's levels it keeps growing at the same pace (PathAt in score_body.cs).</summary>
+        public static Path PathAt(int level)
+        {
+            int ch = Mathf.Max(1, (level + 4) / 5), n = Paths.Length;
+            if (ch <= n) return Paths[ch - 1];
+            var q = Paths[n - 1]; int x = ch - n;
+            return new Path(Mathf.Min(1f, q.climb + 0.04f * x), q.weapon, Mathf.Min(5, q.weaponAsc + x / 4), x >= 4 ? 5 : q.relic, Mathf.Min(10, q.moves + x / 2));
         }
 
         /// <summary>Works a lent hero's percent modifiers and speed into his stats, as Game.Stats does for an owned hero.</summary>
@@ -120,7 +133,7 @@ namespace Aetherweave
         static HeroEntry OwnOrLoan(CharacterData c, StageData st, int level)
         {
             if (c.lendOnly) return LoanEntry(c, st, level);   // nobody has a copy of his own
-            return Better(Game.Owned(c.id) != null ? Game.Entry(c) : null, LoanEntry(c, st, level));
+            return Better(Game.Owned(c.id) != null ? Game.Entry(c, st) : null, LoanEntry(c, st, level));
         }
 
         // ---------- duels ----------
@@ -293,7 +306,7 @@ namespace Aetherweave
         /// slot to move to. Resting heroes are still in the list. The saved team is not touched. outs: who sits out.</summary>
         public static List<HeroEntry> Lineup(StageData st, List<CharacterData> outs)
         {
-            var list = Game.TeamEntries();
+            var list = Game.TeamEntries(st);
             var extras = new List<HeroEntry>(); var at = new List<int>();
             var story = Extra(st);
             if (story != null) { extras.Add(story); at.Add(-1); }

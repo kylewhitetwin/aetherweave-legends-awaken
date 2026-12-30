@@ -40,7 +40,7 @@ namespace Aetherweave
             var list = new List<HeroEntry>();
             foreach (var c in Team(b))
             {
-                if (!IsGuest(b, c)) { list.Add(Game.Entry(c)); continue; }
+                if (!IsGuest(b, c)) { list.Add(Game.Entry(c, Game.DB.Stage(StageId))); continue; }
                 list.Add(GuestEntry(c, Level, MoveLevel));
             }
             return list;

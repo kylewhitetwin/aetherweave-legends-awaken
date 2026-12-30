@@ -844,6 +844,8 @@ namespace Aetherweave
             };
             ToggleRow(pg, "Max level heroes", "Every hero at the top level. Off puts the real ones back.", TestMode.MaxLevels, v => { TestMode.MaxLevels = v; again(); });
             ToggleRow(pg, "Max signature weapons", "Every hero wears his own at +" + WeaponData.MaxAscension + ". Off puts back what he wore.", TestMode.MaxWeapons, v => { TestMode.MaxWeapons = v; again(); });
+            CycleRow(pg, "Team build", "", new[] { "Off", "No duplicates", "Half-built", "Maxed" }, TestMode.Build, v => { TestMode.Build = v; again(); });
+            ToggleRow(pg, "Match the fight's level", "Heroes fight one level above each stage.", TestMode.MatchLevel, v => { TestMode.MatchLevel = v; again(); });
 
             // Save data: set apart, a red-trimmed tablet with a warning glyph
             pg = pages[4];

@@ -353,7 +353,7 @@ namespace Aetherweave
             var guests = StageGuests(st);
             if (guests.Count == 0) return list;
             var cfg = DB.battle;
-            int lv = GuestLevel();
+            int lv = TestMode.MatchLevel ? StageRules.LoanLevel(st) : GuestLevel();
             foreach (var c in guests)
             {
                 if (list.Count >= 5) break;
@@ -536,7 +536,7 @@ namespace Aetherweave
         }
 
         /// <summary>The team as battle entries, each knowing its slot (and so its row).</summary>
-        public static List<HeroEntry> TeamEntries()
+        public static List<HeroEntry> TeamEntries(StageData st = null)
         {
             var list = new List<HeroEntry>();
             for (int i = 0; i < Save.team.Count && i < 5; i++)
@@ -545,7 +545,7 @@ namespace Aetherweave
                 if (string.IsNullOrEmpty(id) || Owned(id) == null) continue;
                 var c = DB.Character(id);
                 if (c == null) continue;
-                var e = Entry(c);
+                var e = Entry(c, st);
                 e.slot = i;
                 list.Add(e);
             }
@@ -641,15 +641,18 @@ namespace Aetherweave
             return Mathf.RoundToInt(Stats(id).Power * (1f + moves * 0.02f));
         }
 
-        public static HeroEntry Entry(CharacterData c)
+        /// <summary>A hero as he fights. st, when it is known, is only for test mode (TestMode.Fit: the fight's own level).</summary>
+        public static HeroEntry Entry(CharacterData c, StageData st = null)
         {
             var h = Owned(c.id);
-            return new HeroEntry
+            var e = new HeroEntry
             {
                 character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0, mods = Mods(c.id),
                 atkLv = h != null ? h.MoveLevel(MoveKind.Attack) : 1, skillLv = h != null ? h.MoveLevel(MoveKind.Skill) : 1, ultLv = h != null ? h.MoveLevel(MoveKind.Ultimate) : 1,
                 milestones = h != null ? Ascension.Milestones(c.rarity, h.stars, h.awakening) : 0, level = h != null ? h.level : 1
             };
+            TestMode.Fit(e, h, st);
+            return e;
         }
 
         // ---------- move levels ----------
