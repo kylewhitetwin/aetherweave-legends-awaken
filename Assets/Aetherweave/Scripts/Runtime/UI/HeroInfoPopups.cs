@@ -100,7 +100,7 @@ namespace Aetherweave
                 case "HP": what = "His health. At 0 he is knocked out for the rest of the battle unless a revive brings him back."; break;
                 case "ATK": what = "How hard his attacks, skills and ultimates hit. The poison and burn he puts on enemies grow with it too."; break;
                 case "DEF": what = "Lowers the damage he takes from every hit."; break;
-                default: what = "Decides who acts first in each round. Slows lower it, and some buffs raise it."; break;
+                default: what = "Decides who acts first in each round. Slows lower it, some buffs raise it, and he is faster against enemies below his level."; break;
             }
             int gear = total - withoutGear, rest = withoutGear - fromLevel;
             string box = stat == "HP"

@@ -16,9 +16,9 @@ namespace Aetherweave
         public float defenseConstant = 100f;
 
         [Header("Energy and cooldowns")]
-        public float startEnergy = 0f;
-        public float energyOnAttack = 20f;
-        public float energyOnSkill = 10f;
+        public float startEnergy = 30f;   // faster Ultimates, one or two a hero a mission (Kyle, 30 Dec): were 0, 20, 10 and Guard 30
+        public float energyOnAttack = 40f;
+        public float energyOnSkill = 30f;
         public float energyWhenHit = 5f;
         public float ultimateCost = 100f;
 
@@ -28,6 +28,14 @@ namespace Aetherweave
         /// <summary>Power follows cost, so a cheap ultimate isn't simply a better one.</summary>
         public float UltimateCostPower(UltimateData u) { return ultimateCost > 0f ? UltimateCost(u) / ultimateCost : 1f; }
         public int buffTurns = 2;
+
+        [Header("Speed (Kyle, 30 Dec 2026)")]
+        [Tooltip("SPD a hero gains for each level he is above the fight's level...")]
+        public int leadSpeed = 2;
+        [Tooltip("...up to this much. Heroes below it lose nothing.")]
+        public int leadSpeedMax = 40;
+        /// <summary>SPD a hero of this level gains against enemies of that level.</summary>
+        public int LeadSpeed(int level, int enemyLevel) { return level <= 0 ? 0 : Mathf.Clamp((level - enemyLevel) * leadSpeed, 0, leadSpeedMax); }
 
         [Header("Skill cooldowns")]
         [Tooltip("Turns a skill waits after use. Stronger skills wait longer. Every skill is ready at the start of a battle.")]
@@ -63,7 +71,7 @@ namespace Aetherweave
 
         [Header("Defend")]
         [Tooltip("Energy a hero gains when they defend.")]
-        public float energyOnDefend = 30f;
+        public float energyOnDefend = 45f;
         [Tooltip("Share of incoming damage blocked until the defender's next turn.")]
         [Range(0, 0.95f)] public float defendDamageReduction = 0.5f;
         [Tooltip("Shield look and sound. Edit it in Character Lab > Battle Effects.")]

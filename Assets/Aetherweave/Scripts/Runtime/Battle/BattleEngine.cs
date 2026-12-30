@@ -187,7 +187,7 @@ namespace Aetherweave
         public int milestones;
         /// <summary>The hero's slot in the team (0-4), which sets the row; -1 uses the order in the list.</summary>
         public int slot = -1;
-        /// <summary>Lent for this fight: not the player's own copy (who may still be owned). level is the level he fights at.</summary>
+        /// <summary>Lent for this fight: not the player's own copy (who may still be owned). level is the level he fights at (own heroes too: it gives SPD against lower enemies).</summary>
         public bool loan;
         public int level;
     }
@@ -274,7 +274,7 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = true, hero = h.character, name = h.character.ShortName,
                     element = h.character.element, maxHp = h.stats.hp, hp = Mathf.Max(1f, Mathf.Round(h.stats.hp * Mathf.Clamp01(h.hpStart))), atk = h.stats.atk * (1 + bonus),
-                    def = h.stats.def, spd = h.stats.spd, ultCost = cfg.UltimateCost(h.character.ultimate), energy = Mathf.Min(cfg.UltimateCost(h.character.ultimate), (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
+                    def = h.stats.def, spd = h.stats.spd + (stage != null ? cfg.LeadSpeed(h.level, stage.level) : 0), ultCost = cfg.UltimateCost(h.character.ultimate), energy = Mathf.Min(cfg.UltimateCost(h.character.ultimate), (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
                     statusChance = h.mods.statusChance, resolve = Mathf.Min(cfg.resolveCap, h.mods.resolve), cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones, loan = h.loan, level = h.level,

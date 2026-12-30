@@ -648,7 +648,7 @@ namespace Aetherweave
             {
                 character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0, mods = Mods(c.id),
                 atkLv = h != null ? h.MoveLevel(MoveKind.Attack) : 1, skillLv = h != null ? h.MoveLevel(MoveKind.Skill) : 1, ultLv = h != null ? h.MoveLevel(MoveKind.Ultimate) : 1,
-                milestones = h != null ? Ascension.Milestones(c.rarity, h.stars, h.awakening) : 0
+                milestones = h != null ? Ascension.Milestones(c.rarity, h.stars, h.awakening) : 0, level = h != null ? h.level : 1
             };
         }
 

@@ -49,6 +49,9 @@ Check(Ascension.StarColor(5,1,0)!=Ascension.StarColor(5,1,1) && Ascension.StarCo
 { // weapons raise ATK and HP by a share (Kyle, 30 Dec): 20 to 80%, 14 to 56%, and a 3-star signature keeps up with a 4-star weapon
   string offW=""; foreach(var w in WP.Values){ float lo=w.Boost(0), hi=w.Boost(10); bool sig3=w.rarity==3&&w.signatureOwner!=null; float want=w.rarity==5?0.20f:w.rarity==4||sig3?0.14f:0.093f; if(lo<want-0.001f||lo>want+0.025f||Math.Abs(hi-lo*4f)>0.001f) offW+=" "+w.id+":"+lo; } Check(offW=="","every weapon gives the bonus of its kind, four times over at +10"+offW);
   var wp0=Game.BaseStats(CH["vesper"],cfg,60,0,0); var wp1=SIG["vesper"].Arm(Game.BaseStats(CH["vesper"],cfg,60,0,0),10); Check(wp1.atk>=wp0.atk*1.79f&&wp1.hp>=wp0.hp*1.79f&&wp1.def==wp0.def&&wp1.spd==wp0.spd,"a +10 signature: ATK "+wp0.atk+" -> "+wp1.atk+", HP "+wp0.hp+" -> "+wp1.hp+", DEF and SPD unchanged"); }
+{ // a hero above the fight's level is quicker (Kyle, 30 Dec): +2 a level, up to +40, never slower
+  Func<int,float> Sp=lv=>{ var ls=new StageData{level=10}; var le=new BattleEngine(ls,new List<HeroEntry>{new HeroEntry{character=CH["hector"],stats=Game.BaseStats(CH["hector"],cfg,lv,0,0),level=lv}},cfg,1); return le.heroes[0].spd-Game.BaseStats(CH["hector"],cfg,lv,0,0).spd; };
+  Check(Sp(5)==0&&Sp(10)==0&&Sp(11)==2&&Sp(20)==20&&Sp(30)==40&&Sp(60)==40,"SPD for levels above the enemy: "+Sp(5)+" "+Sp(11)+" "+Sp(20)+" "+Sp(60)); int fst=0; foreach(var en in EN.Values) fst=Math.Max(fst,en.speed); int slowest=999; foreach(var c in CH.Values) slowest=Math.Min(slowest,Game.BaseStats(c,cfg,1,0,0).spd); Check(slowest+40>=fst,"twenty levels up, the slowest hero ("+slowest+"+40) keeps up with the quickest enemy ("+fst+")"); }
 // weapon gacha
 S.fangCrystals=400; int wgap=0,wmax=0,w5=0;
 for(int i=0;i<40;i++){ var res=Weapons.Pull(10); foreach(var r in res){ wgap++; if(r.weapon.rarity==5){w5++; wmax=Math.Max(wmax,wgap); wgap=0;} } }
