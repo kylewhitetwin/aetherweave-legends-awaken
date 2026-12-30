@@ -34,6 +34,7 @@ Shader "Aetherweave/CityMap"
                 o.color = v.color.rgb * 2 * _Tint.rgb;
                 o.uv = v.uv;
                 o.paper = (v.vertex.xz - _View.xy) * _View.z;
+                if (k * up < 0.15) { o.paper = float2(9999, 9999); at.y = 0; o.pos = UnityObjectToClipPos(at); }   // nearly flat: gone, the painting shows
                 return o;
             }
             fixed4 frag (v2f i) : SV_Target

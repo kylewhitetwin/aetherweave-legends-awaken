@@ -125,7 +125,7 @@ namespace Aetherweave
         static readonly KeyValuePair<string, Vector2>[] TonatitlanNames =
         {
             new KeyValuePair<string, Vector2>("Temple of the Sun", new Vector2(0f, -119f)),
-            new KeyValuePair<string, Vector2>("Tonatitlan Market", new Vector2(33f, 32f)),
+            new KeyValuePair<string, Vector2>("Tonatitlan Market", new Vector2(50f, -47f)),
             new KeyValuePair<string, Vector2>("Royal Gardens", new Vector2(0f, 110f)),
             new KeyValuePair<string, Vector2>("The Feather-workers' Quarter", new Vector2(-112f, 68f)),
             new KeyValuePair<string, Vector2>("The Fishers' Quarter", new Vector2(112f, 68f)),

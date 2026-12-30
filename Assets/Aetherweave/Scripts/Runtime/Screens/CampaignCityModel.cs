@@ -12,17 +12,22 @@ namespace Aetherweave
     /// own temples, the palace, the market, the ball court, the bathhouse and the rest, built offline (Tools/art/city3d) on the same
     /// streets as the plan. Its light and shade are baked into its colours and its shadows into the ground, so a phone only draws one
     /// material with no lights. The shader folds each building down near the paper's edge and stands it up behind the roll.
-    /// On the lowest quality the painting lies flat, as before. The camera turns and tips a little with where you are in town.
+    /// On a device that can't draw it the painting lies flat. The camera turns and tips a little with where you are in town.
     /// </summary>
     public partial class CampaignMapScreen
     {
         const float CityPitch = 50f, CityTurn = 6f, CityTip = 2.5f;   // degrees: the city map is seen a little lower than the world map, and how far it leans
         [AutoStaticsCleanup] static Mesh[] cityChunks; [AutoStaticsCleanup] static Texture2DArray cityStuff; [AutoStaticsCleanup] static string cityModelId;
-        Material cityModelMat, cityGroundMat;
+        Material cityModelMat, cityGroundMat; Transform cityModel;
         float leanTurn, leanTip;
 
-        /// <summary>Whether the open city has its 3D model (and this phone draws it).</summary>
-        static bool HasModel(int quality) { return city != null && quality >= 1 && Resources.Load<TextAsset>("MapArt/city_model") != null && Resources.Load<Shader>("Shaders/CityMap") != null && Resources.Load<Shader>("Shaders/CityGround") != null; }
+        /// <summary>Whether the open city has its 3D model and this device can draw it (any quality: it is one unlit material).</summary>
+        static bool HasModel(int quality)
+        {
+            if (city == null || !SystemInfo.supports2DArrayTextures) return false;
+            var a = Resources.Load<Shader>("Shaders/CityMap"); var b = Resources.Load<Shader>("Shaders/CityGround");
+            return a != null && a.isSupported && b != null && b.isSupported && Resources.Load<TextAsset>("MapArt/city_model") != null;
+        }
 
         bool BuildCityModel()
         {
@@ -34,7 +39,7 @@ namespace Aetherweave
             cityGroundMat = new Material(Resources.Load<Shader>("Shaders/CityGround"));
             cityGroundMat.mainTexture = CityTexture(quality);
             cityPlane.GetComponent<MeshRenderer>().sharedMaterial = cityGroundMat;
-            var t = new GameObject("CityModel").transform; t.SetParent(worldRoot, false);
+            var t = cityModel = new GameObject("CityModel").transform; t.SetParent(worldRoot, false);
             foreach (var m in cityChunks)
             {
                 var r = Piece(m.name, m, cityModelMat, t).GetComponent<MeshRenderer>();
@@ -49,8 +54,9 @@ namespace Aetherweave
         void UpdateCityModel()
         {
             if (cityModelMat == null) return;
+            cityModel.localPosition = new Vector3(0f, 0.008f / Mathf.Max(0.05f, viewS), 0f);   // on the ground, which floats just over the paper (UpdateCityPlane)
             cityModelMat.SetVector("_View", new Vector4(viewC.x, viewC.y, viewS, riseR));
-            cityModelMat.SetVector("_Win", new Vector4(HalfX, HalfZ, Mathf.Min(HalfX, contactR - 0.15f), 0.8f));
+            cityModelMat.SetVector("_Win", new Vector4(HalfX, HalfZ, Mathf.Min(HalfX, contactR - 0.15f), 0.6f));
         }
 
         /// <summary>The lean: turned towards the side of town in view, and tipped lower towards the north. Upright when zoomed right out.</summary>

@@ -106,10 +106,14 @@ namespace Aetherweave
         /// <summary>Once the missions' stones stand: trees that would cover one go.</summary>
         void ClearTreesFromStones()
         {
+            var keep = new List<Vector3>();   // stones, enemy camps, and the places to play
+            foreach (var h in hexes) keep.Add(h.top);
+            foreach (var f in foes) if (f.t != null && f.t.parent == worldRoot) keep.Add(f.t.localPosition);
+            if (actShown == 0) foreach (var s in SpotDefs()) keep.Add(WorldAt(s.at.x, s.at.y));
             foreach (var tc in treeCards)
-                foreach (var h in hexes)
+                foreach (var at in keep)
                 {
-                    var d = h.top - tc.t.localPosition;
+                    var d = at - tc.t.localPosition;
                     if (Mathf.Abs(d.x) > tc.w * 0.5f + 0.35f || d.z < -0.35f || d.z > tc.w + 0.45f) continue;
                     folders.RemoveAll(f => f.t == tc.t);
                     Object.Destroy(tc.t.gameObject);
