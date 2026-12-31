@@ -940,6 +940,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<BattleEngine,string,BattleUnit> V=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
   foreach(var id in new[]{"pip","toma","bram","hector","reyn","finn","jasper","ozric","corin","kesh"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
   Check(Ascension.Milestones(3,3,6)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2,"3-star milestones open on turning 4-star and 5-star");
+  // team poison (Kyle, 30 Dec): the same hit on the same enemy, poisoned and not
+  Func<int,float> One=pt=>{ var b=Q(new[]{"durgan"},0,77); var x=b.enemies[0]; x.poisonTurns=pt; float was=x.hp; b.HeroAct(b.heroes[0],ActionKind.Attack,x); return was-x.hp; };
+  { float p0=One(0),p1=One(3); Check(p0>0&&Math.Abs(p1/p0-(1+cfg.poisonOpens))<0.03f,"team poison: a poisoned enemy takes "+cfg.poisonOpens+" more ("+p0+" to "+p1+")"); }
   // Pip
   var qp=Q(new[]{"pip","durgan"},3,31); var pp3=V(qp,"pip"); pp3.cooldown=0; pp3.shield=0; foreach(var h in qp.heroes) h.energy=0; qp.HeroAct(pp3,ActionKind.Skill,null);
   Check(pp3.shield>0 && V(qp,"durgan").energy>=cfg.pounceTeamEnergy+5f,"Pip r1: Brave Hop gives 5 more energy and a shield");

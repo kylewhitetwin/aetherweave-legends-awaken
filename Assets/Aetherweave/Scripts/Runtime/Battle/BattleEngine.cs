@@ -1512,6 +1512,7 @@ namespace Aetherweave
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
             float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
+            if (a.isHero && !t.isHero && t.poisonTurns > 0) d *= 1f + cfg.poisonOpens;   // team poison: everybody hits a poisoned enemy harder
             if (t.feathers > 0 && a.isHero && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
             d *= WeighingDamage(a, t);
             bool guarded = t.defending;

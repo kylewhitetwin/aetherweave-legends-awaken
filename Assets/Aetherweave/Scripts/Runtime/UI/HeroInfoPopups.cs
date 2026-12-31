@@ -162,7 +162,7 @@ namespace Aetherweave
             string box, foot = "";
             switch (name)
             {
-                case "Poison": box = "Deals " + Mathf.RoundToInt(cfg.poisonPower * 100) + "% of the poisoner's ATK at the start of each of the target's turns, for " + cfg.poisonTurns + " turns."; foot = "Reduced by DEF like a hit, and never crits. A stronger poison replaces a weaker one."; break;
+                case "Poison": box = "Deals " + Mathf.RoundToInt(cfg.poisonPower * 100) + "% of the poisoner's ATK at the start of each of the target's turns, for " + cfg.poisonTurns + " turns. While poisoned, the target takes " + Mathf.RoundToInt(cfg.poisonOpens * 100) + "% more damage from everyone's hits."; foot = "Reduced by DEF like a hit, and never crits. A stronger poison replaces a weaker one."; break;
                 case "Paralyze": box = "For " + cfg.paralyzeTurns + " turns, each of the enemy's turns has a " + Mathf.RoundToInt(cfg.paralyzeSkip * 100) + "% chance to be lost."; foot = "Bosses resist: " + Mathf.RoundToInt(cfg.bossParalyzeSkip * 100) + "% chance instead."; break;
                 case "Slow": box = "Cuts SPD by " + Mathf.RoundToInt(cfg.slowAmount * 100) + "% and damage by " + Mathf.RoundToInt(cfg.slowDamageDown * 100) + "% for " + cfg.buffTurns + " turns, and pushes the target to the back of the round."; foot = "Controllers deal extra damage to slowed foes."; break;
                 case "Seal": box = "Locks the target's skill and ultimate for " + cfg.sealTurns + " of its own turns."; foot = "Re-sealing refreshes it instead of stacking. Bosses shake it off in half the time, and after a seal ends the target can't be sealed again for " + cfg.sealImmuneTurns + " turn."; break;

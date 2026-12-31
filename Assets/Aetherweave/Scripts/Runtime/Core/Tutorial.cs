@@ -188,7 +188,7 @@ namespace Aetherweave
             {
                 case Role.Tank: return "Guardian: taunts and shields the team. You already have Tlachi, so a second Guardian makes battles slower but safer.";
                 case Role.DPS: return "Striker: heavy damage. Bosses fall faster.";
-                case Role.Afflictor: return "Afflictor: poisons and paralyzes. Strong against bosses.";
+                case Role.Afflictor: return "Afflictor: poisons and paralyzes. Poisoned enemies take more damage from everyone.";
                 case Role.Controller: return "Controller: slows enemies and pushes their turns back.";
                 case Role.Support: return "Support: raises the team's attack and energy.";
                 case Role.Healer: return "Healer: keeps the team alive.";

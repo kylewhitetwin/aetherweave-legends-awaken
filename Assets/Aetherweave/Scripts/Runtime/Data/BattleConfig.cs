@@ -116,6 +116,8 @@ namespace Aetherweave
         [Tooltip("Poison damage each turn, as a share of the poisoner's ATK (reduced by DEF like a hit, never crits).")]
         public float poisonPower = 0.8f;
         public int poisonTurns = 3;
+        [Tooltip("Heroes' hits on a poisoned enemy deal this much more damage (team poison, Kyle, 30 Dec).")]
+        [Range(0, 1)] public float poisonOpens = 0.2f;
         public int paralyzeTurns = 2;
         [Tooltip("Turns of paralysis on an enemy judged by a Stasis ultimate (Kemmet).")]
         public int judgeParalyzeTurns = 1;
