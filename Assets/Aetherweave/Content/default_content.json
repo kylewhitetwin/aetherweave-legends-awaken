@@ -16660,7 +16660,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tochin looks at you. He climbs down off the table, drags a stool across, and sits down behind you. Then Tlachi gets up, and carries his own stool over without a word. Then the keeper does. The two old men come, and the woman who sells the peppers, and a porter who only came in to get out of the rain.",
+     "text": "Tochin looks at you. He climbs down off the table, drags a stool across, and sits down behind you. Then Tlachi gets up, and carries his own stool over without a word. Then the keeper does. The two old men come, and Renzo, and a porter who only came in to get out of the rain.",
      "choices": []
     },
     {
@@ -32692,7 +32692,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I love them, Tezca. I love them so much that it frightens me. The old women who shout at me in the market. The boys who fall in the canal every single summer. I know the sound this city makes when it's happy. I lie awake and listen for it.",
+     "text": "I love them, Tezca. I love them so much that it frightens me. The stallholder who won't let me leave hungry. The boys who fall in the canal every single summer. I know the sound this city makes when it's happy. I lie awake and listen for it.",
      "choices": [],
      "name": "Huemac",
      "emotion": "happy"
@@ -39273,7 +39273,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca isn't looking at the food. He's looking at everything else: the old woman shouting about peppers, two boys falling in the canal, the smoke going straight up from ten thousand kitchens.",
+     "text": "Tezca isn't looking at the food. He's looking at everything else: Renzo haggling over a squash, two boys falling in the canal, the smoke going straight up from ten thousand kitchens.",
      "choices": []
     },
     {
@@ -46493,7 +46493,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "And because he isn't looking, he hears it. Behind him, a long way back, there's a woman shouting about peppers. There's a baby crying. There's a splash, and then a boy's voice, yelling that he was pushed.",
+     "text": "And because he isn't looking, he hears it. Behind him, a long way back, there's Tzayul, calling out that the tamales are ready. There's a baby crying. There's a splash, and then a boy's voice, yelling that he was pushed.",
      "choices": []
     },
     {
@@ -46655,17 +46655,16 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You! With the peppers! You've shouted at me every market day for thirty years. Shout for me now.",
+     "text": "Tzayul! You've practised on the doves long enough. Shout for me.",
      "choices": [],
      "name": "Huemac",
      "emotion": "yelling"
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "SHUT UP, THE LOT OF YOU! THE GREAT CHIEF'S TALKING!",
+     "speaker": "tzayul",
+     "text": "HEAR YE! THE GREAT CHIEF'S TALKING! SO SHUT UP! ...Please!",
      "choices": [],
-     "name": "Pepper Seller",
      "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
@@ -46752,16 +46751,14 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "Even the peppers?",
+     "text": "Even the part where I said shut up?",
      "choices": [],
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Start with the peppers.",
+     "text": "Start with that.",
      "choices": [],
      "name": "Huemac",
      "emotion": "happy"
@@ -48827,18 +48824,17 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Leave the peppers!",
+     "text": "Leave the pot!",
      "choices": [],
      "name": "Huemac",
      "emotion": "yelling"
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "I will NOT!",
+     "speaker": "renzo",
+     "text": "I will not.",
      "choices": [],
-     "name": "Pepper Seller",
-     "emotion": "yelling",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     },
@@ -48875,7 +48871,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I don't know. But look who's over there. Your mother. Your street. The lady with the peppers. Wherever they are, that's it. That's home.",
+     "text": "I don't know. But look who's over there. Your mother. Your street. Renzo and his pot. Wherever they are, that's it. That's home.",
      "choices": [],
      "name": "Huemac",
      "emotion": "serious"
@@ -49065,15 +49061,14 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then, behind them, on the temple steps, somebody treads on somebody's foot in the dark.",
+     "text": "Then, behind them, on the temple steps, somebody treads on somebody in the dark.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "text": "THAT WAS MY FOOT! Were you born in a CANAL?",
+     "speaker": "bram",
+     "text": "THAT WAS MY TAIL! Were you born in a CANAL?",
      "choices": [],
-     "name": "Pepper Seller",
      "emotion": "yelling",
      "enter": "fade",
      "at": "right"
@@ -50782,13 +50777,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "All the way down the steps, people wake up, and see who it is, and get to their feet. The pepper seller is waiting at the bottom. She's got a red pepper in her hand, the best one she has.",
+     "text": "All the way down the steps, people wake up, and see who it is, and get to their feet. Renzo is waiting at the bottom. He's got a tamale in his hand, wrapped in a leaf. There's always one left over for a friend.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She opens her mouth to shout at him, the way she has every market day for thirty years. Nothing comes out. She puts it on the blanket, next to the feather.",
+     "text": "He opens his mouth to say \"sit, eat\", the way he always does. Nothing comes out. He puts it on the blanket, next to the feather.",
      "choices": []
     },
     {
@@ -50954,10 +50949,9 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
+     "speaker": "renzo",
      "text": "THAT BOY BROUGHT US WATER!",
      "choices": [],
-     "name": "Pepper Seller",
      "emotion": "yelling",
      "enter": "fade",
      "at": "center"
@@ -50965,13 +50959,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's the voice that shut up a whole plaza. Yaotl looks down at her. He moves one finger. Two guards come down the steps, and lower their spears.",
+     "text": "Nobody there has ever heard Renzo shout. Yaotl looks down at him. He moves one finger. Two guards come down the steps, and lower their spears.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She has shouted at a chief for thirty years. She has never been afraid of one before. She closes her mouth.",
+     "text": "Renzo's hands are shaking. He closes his mouth.",
      "choices": []
     },
     {

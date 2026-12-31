@@ -76,7 +76,7 @@ SCENES = [
         ("C", A, [("What are they called?", "...You really want to know? It's twenty names. Nobody ever wants all twenty."),
                   ("(Hold up the spoon.)", "What's that for? The race is over, little Weaver. We won.")]),
         ("N", "You go back to the bench, and you sit down in the front seat."),
-        ("N", "Tochin looks at you. He climbs down off the table, drags a stool across, and sits down behind you. Then Tlachi gets up, and carries his own stool over without a word. Then the keeper does. The two old men come, and the woman who sells the peppers, and a porter who only came in to get out of the rain."),
+        ("N", "Tochin looks at you. He climbs down off the table, drags a stool across, and sits down behind you. Then Tlachi gets up, and carries his own stool over without a word. Then the keeper does. The two old men come, and Renzo, and a porter who only came in to get out of the rain."),
         ("N", "The potter puts his head round the doorway to ask if anybody's seen his hat. He looks at nineteen people sitting in a row, in the middle of the tavern, holding spoons."),
         ("S", "The potter", None, "...Shove up, then."),
         ("X", "The potter"),
