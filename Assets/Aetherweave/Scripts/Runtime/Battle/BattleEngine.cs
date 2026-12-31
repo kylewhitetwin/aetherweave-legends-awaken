@@ -1548,14 +1548,19 @@ namespace Aetherweave
             if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance * Pure(a) + a.statusChance) Poison(a, t, ev);
             if (!t.dead && Sub(a, Personality.Brooding) && t.poisonTurns <= 0 && rng.NextDouble() < cfg.subBroodingPoison + a.statusChance) Poison(a, t, ev);
             if (!t.dead && Sub(a, Personality.Stoic) && rng.NextDouble() < cfg.subStoicSlow) Slow(t, ev);
-            if (!t.dead && t.isHero && t.counter && !a.isHero && !a.dead)
+            if (!a.isHero && !a.dead && t.isHero)
             {
-                if (!t.counterAll) t.counter = false;   // a counterAll stance keeps answering until his next turn
-                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Counter!" });
-                ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = t });
-                Hit(t, a, cfg.counterPower * t.atkMul, ev, null, MsCounterCrit(t));
-                MsAfterCounter(t, a, ev);
-                CounterAlly(t, a, ev);
+                // his own stance first; else a Duelist's, which answers for the whole team (Kyle, 30 Dec: they were hardly ever hit themselves)
+                var g = !t.dead && t.counter ? t : Allies(t).Find(x => x.counter && !x.counterAll && !x.swallowed && x.hero != null && x.hero.skill != null && x.hero.skill.type == SkillType.Riposte);
+                if (g != null)
+                {
+                    if (!g.counterAll) g.counter = false;   // a counterAll stance keeps answering until his next turn
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = g, target = g, text = "Counter!" });
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = g });
+                    Hit(g, a, cfg.counterPower * g.atkMul, ev, null, MsCounterCrit(g));
+                    MsAfterCounter(g, a, ev);
+                    CounterAlly(g, a, ev);
+                }
             }
             return dmg;
         }

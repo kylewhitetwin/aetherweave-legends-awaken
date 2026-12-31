@@ -605,7 +605,7 @@ namespace Aetherweave
                 case SkillType.Venom: return "Hits one enemy for " + Pct(p) + " ATK and poisons it for " + poisonTurns + " turns (" + Pct(poisonPower) + " ATK each turn). Hits already-poisoned foes 30% harder." + cd;
                 case SkillType.Shock: return "Hits one enemy for " + Pct(p) + " ATK and paralyzes it for " + paralyzeTurns + " turns (" + Pct(paralyzeSkip) + " chance to lose each turn; bosses " + Pct(bossParalyzeSkip) + ")." + cd;
                 case SkillType.Hinder: return "Hits one enemy for " + Pct(p) + " ATK, slows it by " + Pct(slowAmount) + " SPD (and " + Pct(slowDamageDown) + " damage) for " + buffTurns + " turns and pushes its turn back." + cd;
-                case SkillType.Riposte: return "A fast strike for " + Pct(p) + " ATK, then SPD +20% and a counter stance: the next enemy hit is answered with " + Pct(counterPower) + " ATK" + (s.counterAlly > 0f ? ", and your hardest-hitting ally strikes with him for " + Pct(s.counterAlly) + " of his own." : ".") + cd;
+                case SkillType.Riposte: return "A fast strike for " + Pct(p) + " ATK, then SPD +20% and a counter stance: the next enemy to hit anyone on the team is answered with " + Pct(counterPower) + " ATK" + (s.counterAlly > 0f ? ", and your hardest-hitting ally strikes with him for " + Pct(s.counterAlly) + " of his own." : ".") + cd;
                 case SkillType.Trick: return "Adapts to the fight: heals a badly hurt ally, executes a weakened foe, poisons a fresh one, or breaks a poisoned one's DEF. Base power " + Pct(p) + " ATK." + cd;
                 case SkillType.Inspire: return "Party ATK +" + Pct(p) + " and SPD +" + Pct(inspireSpdUp) + " for " + inspireTurns + " turns, and +" + inspireEnergy + " energy." + cd;
             }

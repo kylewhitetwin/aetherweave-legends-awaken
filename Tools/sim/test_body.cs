@@ -186,7 +186,12 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   Check(acts>500&&off*100<=acts&&rises==0,"health bars follow each hit and end at the real health"); }
 var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Nsaku paralyzes; Noct seals now (seal tests below)
 Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
-Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");
+{ // counted over many fights: one fixed fight can go by without a lost turn (30 Dec)
+  int fights=0,put=0,lost=0; for(int sd=1;sd<=30;sd++){ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["boss_caelum"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); foreach(var id in new[]{"griff","reyn","caelum"}) tm.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,30,0,0)});
+    var b=new BattleEngine(st,tm,cfg,sd); b.NextWave(); fights++; Action<List<BattleEvent>> See=ev=>{ if(ev!=null) foreach(var e in ev){ if(e.text=="Paralyzed") put++; if(e.text=="Paralyzed!") lost++; } };
+    while(!b.over&&b.totalTurns<300){ var s=b.Advance(); if(s==BattleStep.WaveCleared){ b.NextWave(); continue; } if(s==BattleStep.Victory||s==BattleStep.Defeat) break; var u=b.current; if(s==BattleStep.HeroTurn){ BattleUnit x; var k=b.AutoAction(u,out x); See(b.HeroAct(u,k,x)); } else See(b.EnemyAct(u)); b.EndTurn(u); } }
+  Check(put>=fights&&lost>=put/10,"Shock paralyzes and enemies lose turns ("+put+" times in "+fights+" fights, "+lost+" turns lost)"); }
 Check(T1.Contains("Slowed"),"Controllers slow");
 var TD=Texts(new[]{"caelum","kael","finn","hector","pip"});   // the Duelists together, so a counter is sure to come up
 Check(TD.Contains("Counter stance") && TD.Contains("Counter!"),"Duelists counter");
@@ -945,6 +950,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     Check(Math.Abs(a1/a0-0.8f)<0.02f&&Math.Abs(a2-a1)<0.5f&&Math.Abs(a3-a0)<0.5f,"Bram: Tail Slam cuts the target's attack by 20% through its next turn, then it's gone ("+a0+", "+a1+", "+a2+", "+a3+")");
     var q=Q(new[]{"xico","rowan","durgan"},0,79); var xi=V(q,"xico"); xi.cooldown=0; var du=V(q,"durgan"); var fo=q.enemies[0]; q.HeroAct(xi,ActionKind.Skill,fo); int joined=0,others=0,cnt=0; for(int k=0;k<12&&cnt==0;k++){ foreach(var h in q.heroes) h.hp=h.maxHp=1e6f; var ev=q.EnemyAct(fo); foreach(var v in ev){ if(v.text=="Counter!") cnt++; if(v.type==BattleEventType.Damage&&v.target==fo&&v.source==du) joined++; if(v.type==BattleEventType.Damage&&v.target==fo&&v.source!=du&&v.source!=xi) others++; } }
     Check(cnt==1&&joined==1&&others==0,"Xico: when he counters, the ally with the highest attack strikes too ("+cnt+" counter, "+joined+" by Durgan, "+others+" by anyone else)");
+    foreach(var id in new[]{"xico","kael","finn","caelum"}){ var w=Q(new[]{id,"rowan"},0,80); var me=V(w,id); var ro=V(w,"rowan"); me.cooldown=0; var f1=w.enemies[0]; w.HeroAct(me,ActionKind.Skill,f1); me.hp=me.maxHp=1e6f; ro.hp=ro.maxHp=1e6f; int c1=0,onAlly=0; for(int k=0;k<30&&onAlly==0;k++){ me.counter=true; var ev=w.EnemyAct(f1); bool ally=ev.Exists(v=>v.type==BattleEventType.Damage&&v.target==ro)&&!ev.Exists(v=>v.type==BattleEventType.Damage&&v.target==me); if(ally){ onAlly++; c1=ev.FindAll(v=>v.text=="Counter!"&&v.source==me).Count; } } Check(onAlly==1&&c1==1&&!me.counter,id+" answers a hit on an ally, once ("+c1+")"); }
     Check(cfg.DescribeSkill(CH["bram"].skill).Contains("knocks the wind out")&&cfg.DescribeSkill(CH["xico"].skill).Contains("hardest-hitting ally")&&!cfg.DescribeSkill(CH["caelum"].skill).Contains("hardest-hitting"),"both moves say what they do"); }
   // team poison (Kyle, 30 Dec): the same hit on the same enemy, poisoned and not
   Func<int,float> One=pt=>{ var b=Q(new[]{"durgan"},0,77); var x=b.enemies[0]; x.poisonTurns=pt; float was=x.hp; b.HeroAct(b.heroes[0],ActionKind.Attack,x); return was-x.hp; };
