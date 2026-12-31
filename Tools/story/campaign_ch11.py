@@ -988,7 +988,7 @@ stage("11-24", "The Last Bridge", 54, 0.32, [["ironshod_soldier", "ironshod_houn
           ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Across the canal, the roofs begin to catch, street after street. Huemac stands and watches. He knows the name of every one. There's no sound but the fire.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He's listening for something. Tezca knows what it is. He heard his father say it once, through a curtain.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Then, behind them, on the temple steps, somebody treads on somebody in the dark.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Then, behind them, on the temple steps, there's a thump in the dark, and a yelp.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "bram", "text": "THAT WAS MY TAIL! Were you born in a CANAL?", "choices": [], "emotion": "yelling", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Nearly!", "choices": [], "name": "Canal Boy", "emotion": "happy", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Somebody laughs. Then a lot of people do. They're tired, and dirty, and they've lost everything, and it goes all the way up the steps.", "choices": []}),
