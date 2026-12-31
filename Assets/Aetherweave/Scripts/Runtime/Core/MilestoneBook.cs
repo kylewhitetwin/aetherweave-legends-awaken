@@ -77,7 +77,7 @@ namespace Aetherweave
                 "Every enemy Dawnconch Blast hits is pushed back in the turn order." } } },
             // Lanu and Pizo (owner-approved, 23 Dec): the first 3-star and 4-star heroes who hit every enemy
             { "lanu", new Entry { passive = "Playing Possum", text = new[] {
-                "Thorn-Rot also poisons its target.",
+                "Thorn-Rot also spreads to one more enemy.",
                 "Once per battle, a hit that would down him leaves him at 1 HP. Enemies leave him alone until his next turn, when he gets back up with 20% HP.",
                 "Nightbloom Burst also poisons every enemy it hits." } } },
             { "pizo", new Entry { passive = "Nose First", text = new[] {

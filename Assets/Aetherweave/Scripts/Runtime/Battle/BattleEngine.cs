@@ -83,7 +83,9 @@ namespace Aetherweave
         public float burnDmg;
         public BattleUnit burner;
         public bool Burning { get { return burnStacks > 0 && burnTurns > 0; } }
-        public BattleUnit poisoner;
+        public BattleUnit poisoner, paralyzer;
+        /// <summary>Lanu's rot: this poison never wears off and grows by this share each turn, up to three times its first strength.</summary>
+        public float rot, rotCap;
         /// <summary>Duelist counter stance: answers the next enemy hit before their next turn.</summary>
         public bool counter;
         /// <summary>The counter stance answers every hit until his next turn (SkillData.counterAll).</summary>
@@ -759,6 +761,7 @@ namespace Aetherweave
                 case SkillType.Hex:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     HitT(u, t, p, ev, s.effect);
+                    if (s.rot > 0f && t != null && !t.dead) Poison(u, t, ev);
                     if (t != null && !t.dead) AddBuff(t, StatKind.DEF, -cfg.hexDefenseDown, ev);
                     break;
                 case SkillType.Pounce:
@@ -1163,13 +1166,14 @@ namespace Aetherweave
             }
             if (u.poisonTurns > 0)
             {
-                u.poisonTurns--;
+                if (u.rot <= 0f) u.poisonTurns--;
                 int dmg = Mathf.Max(1, Mathf.RoundToInt(u.poison * DefK / (DefK + u.Stat(StatKind.DEF))));
                 u.hp = Mathf.Max(0, u.hp - dmg);
                 if (u.poisoner != null) u.poisoner.damageDealt += dmg;
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Poison" });
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.poisoner, target = u, amount = dmg, element = u.poisoner != null ? u.poisoner.element : u.element });
                 if (u.poisonTurns == 0) u.poison = 0;
+                else if (u.rot > 0f) u.poison = Mathf.Max(u.poison, Mathf.Min(u.rotCap, u.poison * (1f + u.rot)));
                 if (Yields(u)) return ev;
                 if (u.hp <= 0)
                 {
@@ -1182,9 +1186,11 @@ namespace Aetherweave
             if (u.paralyzed > 0)
             {
                 u.paralyzed--;
-                if (rng.NextDouble() < (u.isBoss ? cfg.bossParalyzeSkip : cfg.paralyzeSkip))
+                var ps = u.paralyzer != null && u.paralyzer.hero != null ? u.paralyzer.hero.skill : null;
+                if (rng.NextDouble() < (u.isBoss && (ps == null || !ps.shockBosses) ? cfg.bossParalyzeSkip : cfg.paralyzeSkip))
                 {
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Paralyzed!" });
+                    if (ps != null && ps.lostTurnEnergy > 0f) foreach (var h in Alive(heroes)) GainEnergy(h, ps.lostTurnEnergy);   // Nsaku collects, then gives it all away
                     return ev;
                 }
             }
@@ -1581,8 +1587,12 @@ namespace Aetherweave
         {
             if (t == null || t.dead || t.isHero) return;
             t.poison = Mathf.Max(t.poison, src.Stat(StatKind.ATK) * cfg.poisonPower * (1 + src.statusChance) * MsPoisonPower(src));
-            t.poisonTurns = cfg.poisonTurns + MsPoisonTurns(src);
-            t.poisoner = src;
+            float rot = src.hero != null && src.hero.skill != null ? src.hero.skill.rot : 0f;
+            bool rotting = t.rot > 0f && t.poisonTurns > 0;
+            t.poisonTurns = Mathf.Max(rotting ? t.poisonTurns : 0, cfg.poisonTurns + MsPoisonTurns(src));
+            if (rot > 0f) { t.rot = rot; t.rotCap = src.Stat(StatKind.ATK) * cfg.poisonPower * 3f; }
+            else if (!rotting) t.rot = t.rotCap = 0f;
+            if (rot > 0f || !rotting) t.poisoner = src;   // somebody else's poison doesn't stop Lanu's rot
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Poisoned" });
         }
 
@@ -1592,7 +1602,7 @@ namespace Aetherweave
         void Paralyze(BattleUnit src, BattleUnit t, List<BattleEvent> ev, int turns)
         {
             if (t == null || t.dead || t.isHero) return;
-            t.paralyzed = Mathf.Max(t.paralyzed, turns + (src.statusChance >= 0.15f ? 1 : 0));
+            t.paralyzer = src; t.paralyzed = Mathf.Max(t.paralyzed, turns + (src.statusChance >= 0.15f ? 1 : 0));
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" });
         }
 

@@ -129,7 +129,7 @@ namespace Aetherweave
                 l.Add((b.value >= 0 ? "<color=#7be0a0>" + b.stat + " +" : "<color=#ff8c78>" + b.stat + " −") + pct + "</color> (" + b.turns + "t)");
             }
             if (u.enraged) l.Add("<color=#ff6a4c>Enraged</color>");
-            if (u.poisonTurns > 0) l.Add("<color=#8ee07a>Poisoned</color> (" + u.poisonTurns + "t)");
+            if (u.poisonTurns > 0) l.Add("<color=#8ee07a>Poisoned</color>" + (u.rot > 0f ? "" : " (" + u.poisonTurns + "t)"));
             if (u.paralyzed > 0) l.Add("<color=#ffe066>Paralyzed</color>");
             if (u.sealLeft > 0) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color> (" + u.sealLeft + "t)");
             if (u.ultSealed > 0) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Ultimate sealed</color> (" + u.ultSealed + "t)");

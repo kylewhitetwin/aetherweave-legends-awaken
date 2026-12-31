@@ -155,8 +155,8 @@ namespace Aetherweave
             if (M(u, "renzo", 2)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.DEF, 0.1f, ev, 2);
             // Tzayul, The Herald's Voice: Hear Ye! gives the ally with the least energy 10 more
             if (M(u, "tzayul", 1)) { BattleUnit low = null; foreach (var a in heroes) if (!a.dead && (low == null || a.energy < low.energy)) low = a; if (low != null) GainEnergy(low, 10f); }
-            // Lanu, Playing Possum: Thorn-Rot also poisons its target
-            if (M(u, "lanu", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) Poison(u, f, ev);
+            // Lanu, Playing Possum: Thorn-Rot also spreads to one more enemy (it poisons its target by itself since 30 Dec)
+            if (M(u, "lanu", 1)) { var near = Foes(u).FindAll(f => !hitLog.Contains(f)); if (near.Count > 0) Poison(u, near.Find(f => f.poisonTurns <= 0) ?? near[0], ev); }   // the rot spreads anyway
             // Breno, Born in the Mask: the bolas wrap the legs of each enemy Tangle Toss hits (-15% SPD for 2 turns)
             if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
             // Ari, Captain's Rhythm: Riverdrum Cadence also heals each ally 5% of his max HP

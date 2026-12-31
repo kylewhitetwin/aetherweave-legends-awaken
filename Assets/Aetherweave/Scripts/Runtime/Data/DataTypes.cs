@@ -296,6 +296,12 @@ namespace Aetherweave
         [Range(0f, 2f)] public float counterAlly;
         [Tooltip("Strike only: cuts the target's ATK by this share through its next turn (Bram's Tail Slam).")]
         [Range(0f, 1f)] public float winds;
+        [Tooltip("Shock only: his paralysis costs a boss its turn as often as anyone else (Nsaku's Chain Rush).")]
+        public bool shockBosses;
+        [Tooltip("Shock only: energy every ally gains each time an enemy loses a turn to his paralysis.")]
+        public float lostTurnEnergy;
+        [Tooltip("His poison never wears off and grows by this share each turn, up to three times as strong; a Hex skill with it also poisons (Lanu's Thorn-Rot).")]
+        [Range(0f, 1f)] public float rot;
         [Tooltip("Chance (0-1) per hit to add a Burn stack (up to BattleConfig.burnMaxStacks): fire damage each turn and halved healing.")]
         [Range(0f, 1f)] public float burn;
         [Header("Regrowth")]

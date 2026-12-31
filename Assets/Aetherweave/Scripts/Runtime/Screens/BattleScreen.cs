@@ -385,7 +385,7 @@ namespace Aetherweave
             if (u.taunt > 0) st.Append("\n<color=#ffe08a>Taunt</color>: enemies usually attack this fighter.");
             if (u.defending) st.Append("\n<color=#bfe4ff>Guard</color>: takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until its next turn.");
             if (u.enraged) st.Append("\n<color=#ff7a5a>Enraged</color>: hits much harder.");
-            if (u.poisonTurns > 0) st.Append("\n<color=#b4f06a>Poison</color>: takes damage each turn for " + u.poisonTurns + " more turn" + (u.poisonTurns > 1 ? "s" : "") + ".");
+            if (u.poisonTurns > 0) st.Append("\n<color=#b4f06a>Poison</color>: takes damage each turn" + (u.rot > 0f ? "" : " for " + u.poisonTurns + " more turn" + (u.poisonTurns > 1 ? "s" : "")) + ".");
             if (u.sealLeft > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color>: " + (u.isHero ? "can't use his Skill" : "its trait and special are off") + " (" + u.sealLeft + " turn" + (u.sealLeft > 1 ? "s" : "") + " left).");
             if (u.ultSealed > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Ultimate sealed</color>: energy keeps building (" + u.ultSealed + " turn" + (u.ultSealed > 1 ? "s" : "") + " left).");
             if (u.wardTurns > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + ">Ward</color>: blocks the next debuff (" + u.wardTurns + " turn" + (u.wardTurns > 1 ? "s" : "") + " left).");
