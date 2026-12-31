@@ -20791,7 +20791,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "They came back for the rest. The coyotes are from the hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
+     "text": "They came back for the rest. The coyotes are from the hills. Not my hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -22013,6 +22013,12 @@
      "text": "Raiders. Coyotes. Hill trash. They come down from everyone's hills, boy.",
      "choices": [],
      "name": "Cacamatl"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn doesn't say a word. But his ears go flat.",
+     "choices": []
     },
     {
      "kind": "Say",
