@@ -765,7 +765,7 @@ namespace Aetherweave
             var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 330, pageH);
             var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1200, pageH);
             // Kyle, 29 Dec: short pages with big text; Testing has its own, with the unfinished features under the test switches
-            var names = new List<string> { "Sound", "Display", "Battle", "Phone", "Save data", "Testing" };
+            var names = new List<string> { "Sound", "Display", "Battle", "Phone", "Save data", "Testing", "Credits" };   // Testing goes before release; Credits stays last
             bool beta = sideMenu != null && sideMenu.gameObject.activeSelf;   // not in a battle: its buttons would leave the fight
             var pages = new RectTransform[names.Count];
             var holders = new RectTransform[names.Count];
@@ -899,7 +899,11 @@ namespace Aetherweave
                 }
             }
 
+            // Credits (Kyle, 30 Dec): the names are in Core/Credits.cs
+            foreach (var g in Credits.All) { SettingsHeader(pages[6], g.title); foreach (var c in g.entries) CreditRow(pages[6], c.name, c.line); }
+
             // the tabs: the open one in gold; it opens on Sound every time
+            float tabH = names.Count > 6 ? 98 : 114;
             Action<int> show = null;
             show = sel =>
             {
@@ -909,7 +913,7 @@ namespace Aetherweave
                 {
                     int k = i;
                     var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
-                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 32), 330, 114);
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 32), 330, tabH);
                 }
             };
             show(0);
@@ -945,6 +949,16 @@ namespace Aetherweave
         {
             var b = UI.Button(SettingRow(page, label, sub), "Show", go, BtnStyle.Dark, 32);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
+        }
+
+        /// <summary>One name in the credits: like a setting, but the words have the whole row.</summary>
+        static void CreditRow(Transform page, string name, string line)
+        {
+            var row = SettingRow(page, name, line); UI.Size(row, -1, 128);
+            var t = row.GetComponentsInChildren<Text>(true);
+            if (t.Length == 1) UI.Fill(t[0].rectTransform, 38, 0, 30, 0);
+            else if (t.Length > 1) UI.Fill(t[0].rectTransform, 38, 12, 30, 66);
+            if (t.Length > 1) UI.Fill(t[1].rectTransform, 38, 66, 30, 12);
         }
 
         /// <summary>One setting on its own tablet: its name, a short line under it, and room for its control on the right.</summary>
