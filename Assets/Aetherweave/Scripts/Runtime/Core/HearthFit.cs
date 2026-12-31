@@ -33,7 +33,7 @@ namespace Aetherweave
             "lumen_royal-court-minstrel:1:92 marrek:11:93 marrek_lantern-boatman:14:94 marrek_tide-admiral:16:93 nilo:3:91 " +
             "noct:10:81 noct_aztec-warrior-bard:5:93 noct_sun-festival-mourner:25:72 ollin:21:81 ozric:3:89 " +
             "ozric_ancient-chinese:5:92 ozric_conquistador-merchant:26:73 pip:15:84 pip_aztec-temple-guard:11:82 " +
-            "pip_pirate-cabin-mouse:26:76 pizo:8:92 renzo:0:86 reyn:22:76 reyn_mirage-dancer:2:98 reyn_night-hunter:18:82 " +
+            "pip_pirate-cabin-mouse:26:76 pizo:8:92 renzo:0:86 reyn:21:83 reyn_mirage-dancer:1:97 reyn_night-hunter:23:81 " +
             "rowan:20:81 rowan_blacksmiths-apprentice:23:83 rowan_cherry-blossom-monk:10:86 tavi:0:100 tezca:14:91 " +
             "tezca_eclipse-herald:20:90 tezca_prince:9:93 tezca_sun-festival-dancer:19:87 thane:9:94 " +
             "thane_sun-temple-elder:10:94 thane_winter-warden:2:99 toma:19:73 toma_aztec-sun-priest:3:87 " +

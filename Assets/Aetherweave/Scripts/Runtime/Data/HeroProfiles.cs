@@ -595,7 +595,7 @@ namespace Aetherweave
                 "\"Name and reason.\" He went red as soon as he said it.",
                 "He practises with the tepoztopilli until his arms shake. Then he does ten more.",
                 "He showed me the warden's line in the gate book. It's blank. He says that's his.") },
-            { "reyn", P("Running hyena",
+            { "reyn", P("Coyote",
                 "29",
                 "27 September",
                 "5'11\" (180 cm)",

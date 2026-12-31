@@ -41,7 +41,7 @@ namespace Aetherweave
             { "kesh", new Vector2(0.620f, 0.988f) }, { "kusi", new Vector2(0.687f, 0.990f) }, { "lanu", new Vector2(0.589f, 0.962f) }, { "lin", new Vector2(0.619f, 0.997f) },
             { "lucien", new Vector2(0.589f, 0.997f) }, { "lumen", new Vector2(0.529f, 0.995f) }, { "marrek", new Vector2(0.600f, 0.997f) }, { "nilo", new Vector2(0.575f, 1.000f) },
             { "noct", new Vector2(0.453f, 0.906f) }, { "ollin", new Vector2(0.510f, 1.000f) }, { "ozric", new Vector2(0.581f, 0.972f) }, { "pip", new Vector2(0.579f, 0.969f) },
-            { "pizo", new Vector2(0.554f, 0.998f) }, { "renzo", new Vector2(0.580f, 1.000f) }, { "reyn", new Vector2(0.574f, 0.997f) }, { "rowan", new Vector2(0.479f, 0.990f) },
+            { "pizo", new Vector2(0.554f, 0.998f) }, { "renzo", new Vector2(0.580f, 1.000f) }, { "reyn", new Vector2(0.577f, 0.995f) }, { "rowan", new Vector2(0.479f, 0.990f) },
             { "tavi", new Vector2(0.645f, 0.997f) }, { "tezca", new Vector2(0.507f, 0.996f) }, { "tezca_prince", new Vector2(0.521f, 0.995f) }, { "thane", new Vector2(0.609f, 0.998f) },
             { "toma", new Vector2(0.487f, 0.929f) }, { "tzayul", new Vector2(0.551f, 0.998f) }, { "vesper", new Vector2(0.670f, 0.998f) }, { "xico", new Vector2(0.622f, 1.000f) },
             // bust frames: end

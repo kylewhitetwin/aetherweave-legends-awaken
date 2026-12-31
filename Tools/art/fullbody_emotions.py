@@ -105,7 +105,7 @@ FIT = {"pip_grieving": (1.071, -40, -54), "pip_surprised": (1.056, -16, -81),
 WINDOW = {"tezca": (-60, 86, 1136, 2004), "tezca_prince": (-100, 126, 1136, 1890),
           "pip": (17, -18, 1053, 2000), "rowan": (-39, -3, 1139, 1968), "hector": (-109, 139, 1139, 2008),
           "xico": (-12, 9, 1148, 2016), "kael": (-3, 41, 1138, 2015), "bram": (-8, 229, 1143, 2003),
-          "reyn": (48, 124, 1087, 1997), "marrek": (41, 250, 1095, 1999), "tzayul": (-12, 228, 1147, 2007)}
+          "reyn": (-12, 66, 1148, 1966), "marrek": (41, 250, 1095, 1999), "tzayul": (-12, 228, 1147, 2007)}
 HEIGHT = 1500
 # head and shoulders for the text box: the window's width, then the centre x of the head in each pose
 HEAD = {
@@ -118,7 +118,7 @@ HEAD = {
     "xico": dict(w=700, awe=600, determined=560, frightened=630, grieving=540, teary=530, yelling=570),
     "kael": dict(w=520, awe=513, determined=510, frightened=527, grieving=527, teary=510, yelling=568),
     "bram": dict(w=620, awe=591, determined=585, frightened=(600, 405), grieving=631, teary=623, yelling=616),
-    "reyn": dict(w=520, awe=485, determined=455, frightened=535, grieving=470, teary=445, yelling=560),
+    "reyn": dict(w=520, awe=490, determined=455, frightened=610, grieving=425, teary=425, yelling=515),
     "marrek": dict(w=480, awe=562, determined=625, frightened=580, grieving=625, teary=640, yelling=578),
     "tzayul": dict(w=560, awe=502, determined=538, frightened=495, grieving=558, teary=492, yelling=534),
 }
