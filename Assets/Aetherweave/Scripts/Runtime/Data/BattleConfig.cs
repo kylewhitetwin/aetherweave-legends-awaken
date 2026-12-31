@@ -459,7 +459,7 @@ namespace Aetherweave
 
         [Header("Daily missions")]
         [Tooltip("Aether Gems for each daily mission.")]
-        public int missionGems = 20;
+        public int missionGems = 40;   // was 20 (Kyle, 31 Dec)
         [Tooltip("Battles to win for the daily mission.")]
         public int missionWins = 3;
         [Tooltip("Stamina to spend for the daily mission.")]

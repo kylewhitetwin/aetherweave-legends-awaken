@@ -52554,13 +52554,13 @@
    {
     "id": "ticket_gold",
     "name": "Cacao-bought Ticket",
-    "desc": "One Summon Ticket, bought with cacao beans. Three a day.",
+    "desc": "One Summon Ticket, bought with cacao beans. One a day.",
     "kind": "SummonTicket",
     "section": "Summoning",
     "currency": "Gold",
     "price": 1200,
     "amount": 1,
-    "dailyLimit": 3,
+    "dailyLimit": 1,
     "icon": "ticket"
    },
    {
@@ -52588,13 +52588,13 @@
    {
     "id": "gems_gold",
     "name": "Gem Exchange",
-    "desc": "Trade cacao beans for Aether Gems. Five a day.",
+    "desc": "Trade cacao beans for Aether Gems. Three a day.",
     "kind": "Gems",
     "section": "Exchange",
     "currency": "Gold",
     "price": 500,
     "amount": 60,
-    "dailyLimit": 5,
+    "dailyLimit": 3,
     "icon": "gems_small"
    },
    {
@@ -52605,7 +52605,7 @@
     "section": "Exchange",
     "currency": "Gems",
     "price": 60,
-    "amount": 600,
+    "amount": 300,
     "icon": "gold"
    },
    {
@@ -52646,18 +52646,6 @@
     "icon": "fang"
    },
    {
-    "id": "th_bronze_10",
-    "name": "10 Bronze Totems",
-    "desc": "One rank for any 3-star hero.",
-    "kind": "Totem3",
-    "section": "TotemHall",
-    "currency": "Gems",
-    "price": 100,
-    "amount": 10,
-    "dailyLimit": 5,
-    "icon": "totem_3"
-   },
-   {
     "id": "th_bronze_1",
     "name": "Bronze Totem",
     "desc": "One Totem for any 3-star hero. Ten make a rank.",
@@ -52666,20 +52654,8 @@
     "currency": "Gold",
     "price": 30,
     "amount": 1,
-    "dailyLimit": 10,
+    "dailyLimit": 3,
     "icon": "totem_3"
-   },
-   {
-    "id": "th_silver_10",
-    "name": "10 Silver Totems",
-    "desc": "One rank for any 4-star hero.",
-    "kind": "Totem4",
-    "section": "TotemHall",
-    "currency": "Gems",
-    "price": 100,
-    "amount": 10,
-    "dailyLimit": 5,
-    "icon": "totem_4"
    },
    {
     "id": "th_silver_1",
@@ -52690,20 +52666,8 @@
     "currency": "Gold",
     "price": 30,
     "amount": 1,
-    "dailyLimit": 10,
+    "dailyLimit": 3,
     "icon": "totem_4"
-   },
-   {
-    "id": "th_gold_10",
-    "name": "10 Gold Totems",
-    "desc": "One rank for any 5-star hero.",
-    "kind": "Totem5",
-    "section": "TotemHall",
-    "currency": "Gems",
-    "price": 100,
-    "amount": 10,
-    "dailyLimit": 5,
-    "icon": "totem_5"
    },
    {
     "id": "th_gold_1",
@@ -52712,9 +52676,9 @@
     "kind": "Totem5",
     "section": "TotemHall",
     "currency": "Gold",
-    "price": 30,
+    "price": 600,
     "amount": 1,
-    "dailyLimit": 10,
+    "dailyLimit": 2,
     "icon": "totem_5"
    }
   ]
@@ -54087,7 +54051,7 @@
      "scene": "ev_regatta_1",
      "stamina": 0,
      "currency": 0,
-     "gems": 100,
+     "gems": 300,
      "waves": []
     },
     {
@@ -54098,7 +54062,7 @@
      "scene": "ev_regatta_2",
      "stamina": 0,
      "currency": 0,
-     "gems": 100,
+     "gems": 300,
      "afterGame": true,
      "waves": []
     }
@@ -54112,40 +54076,40 @@
      {
       "level": 1,
       "kind": "Gems",
-      "amount": 50
+      "amount": 150
      },
      {
       "level": 1,
       "clean": true,
       "kind": "Gems",
-      "amount": 50
+      "amount": 150
      },
      {
       "level": 2,
       "kind": "Gems",
-      "amount": 100
+      "amount": 350
      },
      {
       "level": 2,
-      "clean": true,
-      "kind": "SummonTicket",
-      "amount": 1
-     },
-     {
-      "level": 3,
-      "kind": "Gems",
-      "amount": 100
-     },
-     {
-      "level": 3,
-      "kind": "SummonTicket",
-      "amount": 1
-     },
-     {
-      "level": 3,
       "clean": true,
       "kind": "SummonTicket",
       "amount": 3
+     },
+     {
+      "level": 3,
+      "kind": "Gems",
+      "amount": 350
+     },
+     {
+      "level": 3,
+      "kind": "SummonTicket",
+      "amount": 3
+     },
+     {
+      "level": 3,
+      "clean": true,
+      "kind": "SummonTicket",
+      "amount": 5
      }
     ]
    },
