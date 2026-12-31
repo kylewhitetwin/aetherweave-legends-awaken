@@ -232,7 +232,7 @@ stage("4-6", "Xico's Secret", 24, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "xico", "text": "You got up eleven times today. I counted. Nobody gets up eleven times. Someone else noticed too.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Listen. That box the mockingbird gave him is a stone. She says it's a piece of your Sunstone, and whoever holds it holds the panther. Tomorrow night at the feast, he sets it in the Maize Crown, in front of everyone.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "And you don't want that.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "xico", "text": "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling, with extra steps.", "choices": [], "emotion": "angry"}),
+          ("L", {"kind": "Say", "speaker": "xico", "text": "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling. It just takes longer.", "choices": [], "emotion": "angry"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "I swore never to raise my spear against my own lord. But I can show you a door.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He draws in the dust: the granary, and a line from it to the feast hall.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Under the old granary there's a tunnel. Grain-carriers dug it in my grandfather's time, to feed the hall in a siege. It comes out in the storerooms under the feast, where they keep the steel. And the panther.", "choices": []}),
@@ -332,8 +332,8 @@ stage("4-10", "Glowmoss", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
           ("L", {"kind": "Say", "speaker": "hector", "text": "Bram. No.", "choices": [], "emotion": "serious"}),
       ]))
 
-stage("4-11", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
-      ("Boss: Durgan at the feast", "palace_hall_night", [
+stage("4-11", "Durgan at the Feast", 28, 1.2, [[IB, IB], [DU]], "",
+      ("Durgan at the Feast", "palace_hall_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. The enormous boar eats like three people. The tiger in red and gold stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tzayul steps forward. His voice shakes on the first word, then fills the hall.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Hear me, people of Tlaxcatlan! Tezca, son of Huemac, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?", "choices": [], "emotion": "yelling", "enter": "fade", "at": "left"}),
@@ -379,8 +379,8 @@ stage("4-11", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Everyone, down! Back through the floor!", "choices": [], "emotion": "yelling"}),
       ]))
 
-stage("4-12", "Boss: Shadow Panther", 29, 1.2, [[VB], [VF]], "",
-      ("Boss: Shadow Panther", "depths", [
+stage("4-12", "Shadow Panther", 29, 1.2, [[VB], [VF]], "",
+      ("Shadow Panther", "depths", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The whole crew drops back down through the broken floor, Xico with them. In the storeroom, the chains of light pull tight. The black panther rises without a sound. The last order the old lord gave him still holds: nobody leaves.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "He's not looking at us. He's looking through us.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "He came for both of us. Let me have him.", "choices": [], "emotion": "angry", "enter": "fade", "at": "right"}),
@@ -391,8 +391,8 @@ stage("4-12", "Boss: Shadow Panther", 29, 1.2, [[VB], [VF]], "",
           ("L", {"kind": "Say", "speaker": "xico", "text": "I would be.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "hector", "text": "", "choices": [{"text": "Hold him off.", "reply": ""}, {"text": "Get me to his chain.", "reply": ""}]}),
       ]),
-      ("Boss: Shadow Panther", "depths", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "The chain snapped, but he kept fighting. He was wild and terrified, because he thought everyone in the room had been holding the leash. Now, at last, he stops. He blinks.", "choices": []}),
+      ("Shadow Panther", "depths", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "The chain snaps, but he keeps fighting, wild and terrified. He thinks everyone in the room was holding the leash. Then, at last, he stops. He blinks.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "vesper", "text": "...Tch. Don't look at me like that. I'm fine.", "choices": [], "enter": "fade", "at": "left", "name": "Shadow Panther"}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "You're fading.", "choices": [], "emotion": "teary", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "vesper", "text": "Am I.", "choices": [], "name": "Shadow Panther"}),
@@ -406,8 +406,8 @@ stage("4-12", "Boss: Shadow Panther", 29, 1.2, [[VB], [VF]], "",
           ("L", {"kind": "Stage", "speaker": "vesper", "text": "", "exit": "dark", "choices": []}),
       ]))
 
-stage("4-13", "Boss: Xico", 30, 1.2, [[XI]], "",
-      ("Boss: Xico", "tavern_night", [
+stage("4-13", "Xico", 30, 1.2, [[XI]], "",
+      ("Xico", "tavern_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "They run back through the tunnel, all of them now, while Tlaxcatlan's guards search the city above. They climb out into the old granary, breathing hard. Starlight falls through the hole in the roof. Xico stops in the doorway, spear in hand, and doesn't let anyone past.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Before we go one step further. My lord isn't my lord any more.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then come with us.", "choices": [], "enter": "fade", "at": "right"}),
@@ -431,10 +431,11 @@ stage("4-13", "Boss: Xico", 30, 1.2, [[XI]], "",
           ("L", {"kind": "Say", "speaker": "xico", "text": "Best thing anyone's said to me all day.", "choices": [], "emotion": "happy"}),
       ]))
 
-stage("4-14", "Boss: Mateo on the bridge", 31, 1.25, [[KA]], "",
-      ("Boss: Mateo on the bridge", "dawn", [
-          ("L", {"kind": "Narrate", "speaker": "", "text": "They run through the maize until sunrise. The city's drums beat behind them, but Xico knows every row. Then the maize ends at a deep gorge, with one rope bridge across it. It's the only way north.", "choices": []}),
+stage("4-14", "Mateo on the Bridge", 31, 1.25, [[KA]], "",
+      ("Mateo on the Bridge", "dawn", [
+          ("L", {"kind": "Narrate", "speaker": "", "text": "They run through the maize until sunrise. The city's drums beat behind them, but Xico knows every row. Then the maize ends at a deep gorge, with one rope bridge across it. It's the fastest way north.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "In the middle of the bridge stands the tiger in red and gold, sword drawn.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He has been standing there all night. There is dew on his sleeves.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "Stone.", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You want the shard.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "Yes.", "choices": []}),
@@ -463,9 +464,9 @@ stage("4-15", "Second Homecoming", 31, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "xico", "text": "Maxixcatl's former favourite. Hello.", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Xico of Tlaxcatlan. Your city has fought mine for forty years.", "choices": [], "name": "Huemac", "emotion": "serious", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Forty-one, great chief. And we've never lost.", "choices": [], "emotion": "happy"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "A long pause. Then Huemac laughs, once, short.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Huemac laughs, once, short.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "No. You haven't. Why are you here?", "choices": [], "name": "Huemac", "emotion": "happy"}),
-          ("L", {"kind": "Say", "speaker": "xico", "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now pays strangers a new kind: in stones, and in knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "xico", "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now fills a stranger's baskets instead, and sends knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "The envoy at the feast, Neli, the mockingbird... she said her lord wants to meet me.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Huemac goes very still.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Then he already knows your face.", "choices": [], "name": "Huemac", "emotion": "serious"}),
@@ -481,7 +482,7 @@ stage("4-15", "Second Homecoming", 31, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "breno", "text": "Your guards look down. Nobody ever looks up. That's what I came to tell you.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He stops smiling.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "breno", "text": "I know every rooftop in this city. Somebody else has been up there. He has nails in his boots, and he's been counting your guards. Three nights now.", "choices": [], "emotion": "serious"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody on the terrace is laughing anymore.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody on the terrace is laughing any more.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Why bring this to us?", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "breno", "text": "Because it's my city too. People forget that when they see the mask.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "And why should we believe a thief?", "choices": [], "emotion": "serious", "enter": "fade", "at": "centerright"}),

@@ -46,7 +46,7 @@ stage("6-1", "The Steel Trail", 41, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "", "text": "Chalchapan. Three days east, on the coast. It has sent us salt, fish and shell since my grandfather's day.", "choices": [], "name": "Huemac", "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "And now its harbour brings steel to our enemies. Send soldiers.", "choices": [], "name": "Yaotl", "emotion": "angry", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Send me first. If soldiers go in, the people in the middle get hurt.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerleft"}),
-          ("L", {"kind": "Say", "speaker": "", "text": "There is something else. Old Lord Atlaco keeps a piece of the Sunstone. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.", "choices": [], "name": "Itzel", "enter": "fade", "at": "centerright"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "There is something else. Three shards can hear better than one. Last night they hummed, and something answered from the coast. If old Lord Atlaco has a piece of the Sunstone, he would never hand it to a boar. And if he hid it, he hid it where only the sea could find it.", "choices": [], "name": "Itzel", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "So we stop the steel, we help Atlaco, and we find the shard before Durgan does.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "I'll get my pack.", "choices": [], "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Not you, Tlachi. Every guard in this city learned to fight obsidian. You've fought steel. Teach them.", "choices": [], "name": "Huemac", "emotion": "serious"}),
@@ -184,6 +184,8 @@ stage("6-5", "Atlaco", 45, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "", "text": "Tonight's tide is the lowest of the moon. You have until an hour before dawn. Go, before the boar's champion finds you.", "choices": [], "name": "Atlaco"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "His champion?", "choices": [], "emotion": "surprised", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Mine. The night the ships came, I asked the stone for somebody to guard my harbour. It sent me a boy. The boar's hound caught hold of his chain before I'd even learned his name. So I hid the stone, where nobody could ask it for another.", "choices": [], "name": "Atlaco", "emotion": "sad"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "But it was your stone. Why doesn't he listen to you?", "choices": [], "emotion": "confused"}),
+          ("L", {"kind": "Say", "speaker": "", "text": "The stone calls him. The chain pulls him. I had one, and the hound got hold of the other.", "choices": [], "name": "Atlaco", "emotion": "sad"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Footsteps in the corridor. Not steel boots this time. Lighter ones, tapping on the stone. Unhurried.", "choices": []}),
       ]))
 
@@ -250,8 +252,8 @@ stage("6-7", "The Reef at Low Tide", 46, 1.2, [[RJ, TB], [RJ, TB, RJ]], "",
           ("L", {"kind": "Say", "speaker": "marrek", "text": "...That's my nose.", "choices": [], "emotion": "happy"}),
       ]))
 
-stage("6-8", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
-      ("Boss: Aurelian", "lake_gate", [
+stage("6-8", "Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
+      ("Aurelian", "lake_gate", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Kanek hauls on the rope. Pizo comes up out of the channel half drowned, coughing and grinning, holding something that glows.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "Found it! Hot stone after rain! I told you! I...", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He stops. The first light is coming, and the water is rising fast. On the black rocks above them stands the lion in the blue coat, dripping, sword drawn. Behind him is the war-hound, with the chain in his fist.", "choices": []}),
@@ -275,7 +277,7 @@ stage("6-8", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
           ("L", {"kind": "Say", "speaker": "rowan", "text": "But you didn't. You told me to run.", "choices": [], "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "aurelian", "text": "...My father's ship was going down. I was holding his hand. Then there was a light, and a voice in my chest, and it told me to guard a harbour that was not mine.", "choices": [], "emotion": "teary"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "You don't have to guard it any more.", "choices": [], "emotion": "sad"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "He breathes out, as if he hasn't in a long time. Then he bows, properly this time, first to him, and then to Tezca.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He breathes out, as if he hasn't in a long time. Then he bows, properly this time, first to Mazātl, and then to Tezca.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "aurelian", "text": "Prince. I owe you a kingdom, and I have none to give. But I will remember that I owe it.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Stage", "speaker": "aurelian", "text": "", "exit": "light", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Light rises round him like sea mist. He fades, a little at a time, until only the drops of water where he stood are left.", "choices": []}),
@@ -297,7 +299,7 @@ stage("6-9", "The Rising", 48, 1.2, [[IR, IG], [IR, IC, IG]], "",
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and TAKE BACK YOUR HARBOUR!", "choices": [], "emotion": "yelling"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Three thin children run along the pier with their arms full of stones.", "choices": []}),
           ("L", {"kind": "Picture"}),
-          ("L", {"kind": "Say", "speaker": "marrek", "text": "...Well. I'll be paid in full. Cut the chain, lads! Cut it, and the fish go free!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Say", "speaker": "marrek", "text": "...Well. I'll be paid in full. Drop the chain, lads! Drop it, and the fish go free!", "choices": [], "emotion": "happy", "enter": "fade", "at": "centerleft"}),
       ]),
       ("The Rising", "fishers_dock", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Street by street, the steel soldiers fall back. Nets drop on them from the rooftops. Somebody's grandmother has a helmet, and won't give it back.", "choices": []}),
@@ -307,8 +309,8 @@ stage("6-9", "The Rising", 48, 1.2, [[IR, IG], [IR, IC, IG]], "",
           ("L", {"kind": "Say", "speaker": "bram", "text": "One left. He's sitting on the palace steps. And he's mine.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerleft"}),
       ]))
 
-stage("6-10", "Boss: Durgan on the palace steps", 49, 1.3, [[DU]], "",
-      ("Boss: Durgan on the palace steps", "steps", [
+stage("6-10", "Durgan on the Palace Steps", 49, 1.3, [[DU]], "",
+      ("Durgan on the Palace Steps", "steps", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The palace steps. Durgan sits at the top with a roast fish in one hand and his great sword across his knees, laughing at the crowd.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "The lizard! And the prince who doesn't stay down! You took my champion. That was rude.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "He's mine. I've waited since the feast.", "choices": [], "emotion": "angry", "enter": "fade", "at": "right"}),
@@ -335,7 +337,7 @@ stage("6-10", "Boss: Durgan on the palace steps", 49, 1.3, [[DU]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "NELI! I know where you came from! You were born one of us!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "At the rail, the grey figure goes very still.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "You can come HOME! Ix Kanul kept your brushes!", "choices": [], "emotion": "yelling"}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "For one beat, she puts her hand on the rail as if the deck had moved. Then she turns away. The ship sails out past the broken chain. She doesn't look back. But she has stopped giving orders.", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "For one beat, she puts her hand on the rail as if the deck had moved. Then she turns away. The ship sails out past the sunken chain. She doesn't look back. But she has stopped giving orders.", "choices": []}),
       ]))
 
 stage("6-11", "Chalchapan Free", 49, 1.0, [], "",
@@ -360,6 +362,16 @@ stage("6-11", "Chalchapan Free", 49, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "bram", "text": "I'm going home. Somebody has to tell the Pit about the fountain.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "You got the boar. Again. I got a corridor.", "choices": [], "emotion": "angry", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "", "text": "Stay tonight, all of you. In the morning, I'll tell you a story my grandmother told me. It's about a city that sank into the jungle, and what it took down with it.", "choices": [], "name": "Atlaco", "enter": "fade", "at": "right"}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "fishers_dock_night", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "Late that night. The whole town is still singing. Tezca is sitting on the harbour wall by himself, and the Weaver sits down next to him.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "He was holding his father's hand. Aurelian. The ship was going down, and then he was here.", "choices": [], "emotion": "sad", "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He picks at a bit of dried salt on the stone.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "When the chain breaks, they just go. The white warrior. Vesper. Now him. And you came out of the Sunstone, too.", "choices": [], "emotion": "serious"}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "So if you got hurt. Really badly. If you... Would you go home? Or would you just be gone?", "choices": [], "emotion": "frightened"}),
+          ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "I don't know.", "reply": "...Me neither. I was hoping you did."}, {"text": "Maybe I'd wake up at home.", "reply": "Maybe. That would be the good one."}]}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then we're never finding out. You stay behind me. Or behind Bram. He's wider.", "choices": [], "emotion": "determined"}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "It's nearly a joke. He isn't laughing.", "choices": []}),
+          ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "I wouldn't know, you see. Which one it was. I'd only see you fade.", "choices": [], "emotion": "sad"}),
       ]))
 
 def main():

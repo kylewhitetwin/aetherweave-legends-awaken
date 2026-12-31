@@ -4004,7 +4004,7 @@
   },
   {
    "id": "3-6",
-   "name": "Boss: The White Warrior",
+   "name": "The White Warrior",
    "chapter": 2,
    "level": 11,
    "boss": true,
@@ -4428,7 +4428,7 @@
   },
   {
    "id": "4-11",
-   "name": "Boss: Durgan at the feast",
+   "name": "Durgan at the Feast",
    "chapter": 3,
    "level": 16,
    "boss": true,
@@ -4458,7 +4458,7 @@
   },
   {
    "id": "4-12",
-   "name": "Boss: Shadow Panther",
+   "name": "Shadow Panther",
    "chapter": 3,
    "level": 16,
    "boss": true,
@@ -4487,7 +4487,7 @@
   },
   {
    "id": "4-13",
-   "name": "Boss: Xico",
+   "name": "Xico",
    "chapter": 3,
    "level": 17,
    "boss": true,
@@ -4513,7 +4513,7 @@
   },
   {
    "id": "4-14",
-   "name": "Boss: Mateo on the bridge",
+   "name": "Mateo on the Bridge",
    "chapter": 3,
    "level": 17,
    "boss": true,
@@ -4742,7 +4742,7 @@
   },
   {
    "id": "5-9",
-   "name": "Boss: Elden on the star tower",
+   "name": "Elden on the Star Tower",
    "chapter": 4,
    "level": 22,
    "boss": true,
@@ -4965,7 +4965,7 @@
   },
   {
    "id": "6-8",
-   "name": "Boss: Aurelian",
+   "name": "Aurelian",
    "chapter": 5,
    "level": 26,
    "boss": true,
@@ -5027,7 +5027,7 @@
   },
   {
    "id": "6-10",
-   "name": "Boss: Durgan on the palace steps",
+   "name": "Durgan on the Palace Steps",
    "chapter": 5,
    "level": 27,
    "boss": true,
@@ -5228,7 +5228,7 @@
   },
   {
    "id": "7-7",
-   "name": "Boss: the Jadeheart Golem",
+   "name": "The Jadeheart Golem",
    "chapter": 6,
    "level": 30,
    "boss": true,
@@ -5258,7 +5258,7 @@
   },
   {
    "id": "7-8",
-   "name": "Boss: Mateo again",
+   "name": "What He Read",
    "chapter": 6,
    "level": 32,
    "boss": true,
@@ -5493,7 +5493,7 @@
   },
   {
    "id": "8-8",
-   "name": "Boss: Caelum",
+   "name": "Caelum",
    "chapter": 7,
    "level": 36,
    "boss": true,
@@ -5561,7 +5561,7 @@
   },
   {
    "id": "8-11",
-   "name": "Boss: Leoncio",
+   "name": "Leoncio",
    "chapter": 7,
    "level": 37,
    "boss": true,
@@ -5793,7 +5793,7 @@
   },
   {
    "id": "9-8",
-   "name": "Boss: Captain Carrasco",
+   "name": "Captain Carrasco",
    "chapter": 8,
    "level": 42,
    "boss": true,
@@ -6074,7 +6074,7 @@
   },
   {
    "id": "10-9",
-   "name": "Boss: Durgan",
+   "name": "Durgan",
    "chapter": 9,
    "level": 46,
    "boss": true,
@@ -6094,7 +6094,7 @@
   },
   {
    "id": "10-10",
-   "name": "Boss: Aldent",
+   "name": "Aldent",
    "chapter": 9,
    "level": 46,
    "boss": true,
@@ -6292,7 +6292,7 @@
   },
   {
    "id": "11-6",
-   "name": "Boss: The White Warrior",
+   "name": "The White Warrior",
    "chapter": 10,
    "level": 50,
    "boss": true,
@@ -6354,7 +6354,7 @@
   },
   {
    "id": "11-9",
-   "name": "Boss: Vesper",
+   "name": "Vesper",
    "chapter": 10,
    "level": 51,
    "boss": true,
@@ -6434,7 +6434,7 @@
   },
   {
    "id": "11-12",
-   "name": "Boss: Aurelian",
+   "name": "Aurelian",
    "chapter": 10,
    "level": 52,
    "boss": true,
@@ -6503,7 +6503,7 @@
   },
   {
    "id": "11-14",
-   "name": "Boss: Caelum",
+   "name": "Caelum",
    "chapter": 10,
    "level": 52,
    "boss": true,
@@ -6663,7 +6663,7 @@
   },
   {
    "id": "11-21",
-   "name": "Boss: Elden",
+   "name": "Elden",
    "chapter": 10,
    "level": 53,
    "boss": true,
@@ -6725,7 +6725,7 @@
   },
   {
    "id": "11-23",
-   "name": "Boss: Durgan",
+   "name": "Durgan",
    "chapter": 10,
    "level": 54,
    "boss": true,
@@ -6785,7 +6785,7 @@
   },
   {
    "id": "11-26",
-   "name": "Boss: Captain Carrasco",
+   "name": "Captain Carrasco",
    "chapter": 10,
    "level": 54,
    "boss": true,
@@ -6835,7 +6835,7 @@
   },
   {
    "id": "11-28",
-   "name": "Boss: Aldent",
+   "name": "Aldent",
    "chapter": 10,
    "level": 55,
    "boss": true,
@@ -13777,7 +13777,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn leaps from the rooftop and lands hard, scraping up his leg, but he still sends the last Mossling scrambling back toward the canal.",
+     "text": "Reyn leaps from the rooftop and lands hard and scrapes his leg, but he still sends the last Mossling scrambling back toward the canal.",
      "choices": []
     },
     {
@@ -13820,7 +13820,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunstone.",
+     "text": "Everyone, this is the Weaver. I brought them here. Through the Sunstone.",
      "choices": [],
      "emotion": "embarrassed"
     },
@@ -13854,7 +13854,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Heroes stood behind the Weaver, from places no one had ever seen. The Weaver never carried a spear, only guided them: where to stand, when to strike. The priests say that's why they never fell.",
+     "text": "Heroes stood in front of the Weaver, from places no one had ever seen. The Weaver never carried a spear, only guided them: where to stand, when to strike. The priests say that's why they never fell.",
      "choices": [],
      "emotion": "serious"
     },
@@ -16780,7 +16780,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You lie at the foot of a great round stone, its carved rings glowing. Across from you kneels someone young in jade and gold feathers, hands shaking.",
+     "text": "You lie at the foot of a great round stone, its carved rings glowing. Across from you kneels someone young in a red cape, with one orange feather in his headband. His hands are shaking.",
      "choices": []
     },
     {
@@ -17339,7 +17339,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The next morning, the sanctum. The Sunstone still glows, its rings turned toward you as if it has been waiting.",
+     "text": "Later that morning, the sanctum. The Sunstone still glows, its rings turned toward the Weaver as if it has been waiting.",
      "choices": []
     },
     {
@@ -17941,6 +17941,12 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At his right hand stands Yaotl, the war chief, an old harpy eagle with a scar through one eye. He has the Great Chief's feathered cloak over his arm.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
      "name": "Huemac",
@@ -18019,7 +18025,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
+     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid any more.",
      "choices": [],
      "emotion": "teary"
     },
@@ -18404,7 +18410,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "His face goes hot, and he tugs at his feathers.",
+     "text": "His face goes hot, and he tugs at his feather.",
      "choices": []
     },
     {
@@ -18474,6 +18480,12 @@
      "speaker": "",
      "text": "The curtain falls shut. Outside, the canals whisper, and somewhere far off a drum keeps time with the stars.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You lie awake for a while, trying the name on. The Weaver. By morning, it almost fits.",
+     "choices": []
     }
    ]
   },
@@ -18526,7 +18538,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The council sits. You will stay inside the palace, Prince, both of you, until it is decided what this stranger is.",
+     "text": "The council sits. You will stay inside the palace, Prince. Both of you, until it is decided what this stranger is.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -19286,7 +19298,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Marigold first, to clean the wounds. Then feverleaf, for the fevers. Renzo has twenty-three people waiting.",
+     "text": "Marigold first, to clean the wounds. Then feverleaf, for the fevers. Renzo's mats are full.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -19327,6 +19339,15 @@
     },
     {
      "kind": "Say",
+     "speaker": "reyn",
+     "text": "Same tracks as yesterday. Still running from the coast.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
      "speaker": "pip",
      "text": "Can I carry it? I won't drop it.",
      "choices": [],
@@ -19338,9 +19359,7 @@
      "kind": "Say",
      "speaker": "reyn",
      "text": "You'll drop it.",
-     "choices": [],
-     "enter": "fade",
-     "at": "right"
+     "choices": []
     }
    ]
   },
@@ -19354,7 +19373,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the shade at the end of the plots, a woolly possum hangs by his tail from a branch, glaring at them upside down.",
+     "text": "In the shade at the end of the plots, a woolly opossum hangs by his tail from a branch, glaring at them upside down.",
      "choices": []
     },
     {
@@ -19687,7 +19706,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Through the rough quarter? Beasts and worse. Mind your feet, Prince, and bring it back in one piece.",
+     "text": "Through the rough quarter? Beasts and worse. Keep your head down, Prince, and bring it back in one piece.",
      "choices": [],
      "emotion": "happy"
     },
@@ -20127,13 +20146,19 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "text": "The Great Chief needs Bram here, in case the beasts come back. He says to come home safe, or he'll be very cross.",
+     "text": "The Great Chief needs Bram here, in case the beasts come back. Bram says come home safe, or he'll be very cross.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca says it under his breath, like a lesson.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Cuauhtla. Two days' walk past the far shore. Raiders took their food, and their chief will only speak to the royal house. So Father is sending me.",
+     "text": "Cuauhtla. Two days' walk past the far shore. Raiders took their food, and their chief will only speak to the royal house. ...That's me. I'm the royal house.",
      "choices": [],
      "emotion": "serious"
     },
@@ -20199,13 +20224,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "High on the temple steps, a figure in red and gold stands watching the boat. He doesn't wave. He doesn't leave, either.",
+     "text": "High on the temple steps, a figure in red and gold stands watching them go. He doesn't wave. He doesn't leave, either.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The crew go down to the boat. Ollin waves from the gate until they are small against the water, and keeps waving after that.",
+     "text": "The crew go down the long stairs to the water. Ollin waves from the gate the whole way, and keeps waving after that.",
      "choices": []
     },
     {
@@ -20796,7 +20821,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "They came back for the rest. The coyotes are from the hills. Not my hills. But look at the big ones. Steel, head to foot. Same as the arrowhead.",
+     "text": "They came back for the rest. The coyotes are from the hills. Not my hills. But look at the big ones. Foreign metal, head to foot. Same as the arrowhead.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -20944,7 +20969,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The village granary is on fire. Villagers pass jars of water from hand to hand, but it isn't enough.",
+     "text": "Flames climb the granary walls. Villagers pass jars of water from hand to hand, but it isn't enough.",
      "choices": []
     },
     {
@@ -21362,7 +21387,7 @@
      "speaker": "",
      "text": "You're the prince.",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "enter": "fade",
      "at": "left"
     },
@@ -21379,7 +21404,7 @@
      "speaker": "",
      "text": "You saved my maize.",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "emotion": "happy"
     },
     {
@@ -21393,7 +21418,7 @@
      "speaker": "",
      "text": "I'm going to plant it.",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "emotion": "happy"
     },
     {
@@ -21408,7 +21433,7 @@
      "speaker": "",
      "text": "The warrior didn't help.",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "emotion": "serious"
     },
     {
@@ -21423,7 +21448,7 @@
      "speaker": "",
      "text": "On the ridge, when the raiders came. A warrior in white armour, all shiny, up on the rocks. He watched the whole time.",
      "choices": [],
-     "name": "Tochi"
+     "name": "Mili"
     },
     {
      "kind": "Say",
@@ -21436,7 +21461,7 @@
      "speaker": "",
      "text": "He wasn't far. I saw his eyes. They were empty. Like nobody was inside.",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "emotion": "sad"
     },
     {
@@ -21463,7 +21488,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Tochi says there was a warrior on the ridge. Watching.",
+     "text": "Mili says there was a warrior on the ridge. Watching.",
      "choices": [],
      "emotion": "serious"
     },
@@ -21523,7 +21548,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Tochi, ask your chief to send her fastest runner to my father. He should hear her words, and where I've gone.",
+     "text": "Mili, ask your chief to send her fastest runner to my father. He should hear her words, and where I've gone.",
      "choices": []
     },
     {
@@ -21531,7 +21556,7 @@
      "speaker": "",
      "text": "I can do that. Can I come?",
      "choices": [],
-     "name": "Tochi",
+     "name": "Mili",
      "emotion": "happy"
     },
     {
@@ -21618,7 +21643,7 @@
     {
      "kind": "Say",
      "speaker": "thane",
-     "text": "Those boots. I know those boots.",
+     "text": "Captain Becerro. I know those boots.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21973,7 +21998,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Weaver, that's him. The white warrior Tochi saw.",
+     "text": "Weaver, that's him. The white warrior Mili saw.",
      "choices": [],
      "emotion": "frightened",
      "enter": "fade",
@@ -22241,9 +22266,22 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "The ones in steel. They come at night, by the lake gate. Three moons ago they brought him the warrior. And the stone.",
+     "text": "The ones in steel. They come at night, by the lake gate. Three moons ago they brought him a stone. It was only a stone. Then, a few nights ago, it lit up all by itself, and they called the warrior out of it.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca counts the nights. He goes cold.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...That was me.",
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -22497,7 +22535,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "That's him. He's hurting him right now.",
+     "text": "That's the warrior. Cacamatl's hurting him right now.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -22558,7 +22596,7 @@
    "id": "stage_3-6",
    "owner": "",
    "episode": -1,
-   "title": "Boss: The White Warrior",
+   "title": "The White Warrior",
    "background": "black_sanctuary",
    "lines": [
     {
@@ -22668,7 +22706,7 @@
    "id": "stage_3-6_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: The White Warrior",
+   "title": "The White Warrior",
    "background": "black_sanctuary",
    "lines": [
     {
@@ -22803,7 +22841,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Thieves! Guards! Sound the conches!",
+     "text": "Thieves! Guards! Sound the drums!",
      "choices": [],
      "name": "Cacamatl",
      "emotion": "angry",
@@ -23069,7 +23107,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The crew have left the lake behind. They walk home through the maize fields all night, because Cacamatl's war hounds have their scent. Every time they stop, something finds them.",
+     "text": "The crew have left the lake behind. They walk home through the maize fields all night, because Cacamatl's war-hounds have their scent. Every time they stop, something finds them.",
      "choices": []
     },
     {
@@ -23234,7 +23272,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Chief Yaretzi gave me words for you, and I said I'd bring them word for word. She said: \"I will not bow for help he already owes us. A promise unkept is only a price.\"",
+     "text": "Chief Yaretzi gave me words for you, and I said I'd bring them word for word. She said: \"I will not bow to your father for help he already owes us. A promise unkept is only a price.\"",
      "choices": [],
      "emotion": "serious"
     },
@@ -23335,7 +23373,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "This is a shard of the Sunstone. There are eight.",
+     "text": "This is one of the eight.",
      "choices": [],
      "name": "Itzel",
      "emotion": "serious"
@@ -23530,7 +23568,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning. The council again. The shard rests on a cushion before the Sunstone's sketch.",
+     "text": "Morning. The council again. The shard rests on a cushion in the middle of the ring.",
      "choices": []
     },
     {
@@ -23826,6 +23864,20 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You told us you had nothing.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "I told you I had no ore. ...I don't mind making a blade, lad. I mind not knowing who gets it.",
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -25081,7 +25133,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling, with extra steps.",
+     "text": "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling. It just takes longer.",
      "choices": [],
      "emotion": "angry"
     },
@@ -25706,7 +25758,7 @@
    "id": "stage_4-11",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan at the feast",
+   "title": "Durgan at the Feast",
    "background": "palace_hall_night",
    "lines": [
     {
@@ -26025,7 +26077,7 @@
    "id": "stage_4-12",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Shadow Panther",
+   "title": "Shadow Panther",
    "background": "depths",
    "lines": [
     {
@@ -26110,13 +26162,13 @@
    "id": "stage_4-12_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Shadow Panther",
+   "title": "Shadow Panther",
    "background": "depths",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The chain snapped, but he kept fighting. He was wild and terrified, because he thought everyone in the room had been holding the leash. Now, at last, he stops. He blinks.",
+     "text": "The chain snaps, but he keeps fighting, wild and terrified. He thinks everyone in the room was holding the leash. Then, at last, he stops. He blinks.",
      "choices": []
     },
     {
@@ -26203,7 +26255,7 @@
    "id": "stage_4-13",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Xico",
+   "title": "Xico",
    "background": "tavern_night",
    "lines": [
     {
@@ -26364,19 +26416,25 @@
    "id": "stage_4-14",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Mateo on the bridge",
+   "title": "Mateo on the Bridge",
    "background": "dawn",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They run through the maize until sunrise. The city's drums beat behind them, but Xico knows every row. Then the maize ends at a deep gorge, with one rope bridge across it. It's the only way north.",
+     "text": "They run through the maize until sunrise. The city's drums beat behind them, but Xico knows every row. Then the maize ends at a deep gorge, with one rope bridge across it. It's the fastest way north.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
      "text": "In the middle of the bridge stands the tiger in red and gold, sword drawn.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He has been standing there all night. There is dew on his sleeves.",
      "choices": []
     },
     {
@@ -26584,7 +26642,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long pause. Then Huemac laughs, once, short.",
+     "text": "Huemac laughs, once, short.",
      "choices": []
     },
     {
@@ -26598,7 +26656,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now pays strangers a new kind: in stones, and in knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.",
+     "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now fills a stranger's baskets instead, and sends knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.",
      "choices": [],
      "emotion": "serious"
     },
@@ -26713,7 +26771,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody on the terrace is laughing anymore.",
+     "text": "Nobody on the terrace is laughing any more.",
      "choices": []
     },
     {
@@ -26902,12 +26960,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mazātl holds up a page from the desk. The ink is still fresh.",
+     "text": "Nilo holds up a page from the desk. The ink is still fresh.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "rowan",
+     "speaker": "nilo",
      "text": "This is what he wanted to show you. \"The shard that went south was a gift to the star-watchers of Ek'chan. It is in their city, Lakamtun, at the top of the tower where they watch the sky.\"",
      "choices": [],
      "emotion": "serious"
@@ -26921,7 +26979,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "rowan",
+     "speaker": "nilo",
      "text": "There's a line at the bottom. \"Ask the prince. He will want to go.\"",
      "choices": []
     },
@@ -27274,12 +27332,43 @@
     },
     {
      "kind": "Say",
-     "speaker": "nilo",
-     "text": "That vine just blinked.",
+     "speaker": "tezca_prince",
+     "text": "He's been gone for six nights.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "sad",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He'll be cold. He always forgets his cloak.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "He'll be correcting somebody.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "That helps, a little. Nilo reaches up and takes hold of a vine, to steady himself.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "...That vine just blinked.",
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -28063,7 +28152,7 @@
    "id": "stage_5-9",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Elden on the star tower",
+   "title": "Elden on the Star Tower",
    "background": "night_ridge",
    "lines": [
     {
@@ -28168,7 +28257,7 @@
    "id": "stage_5-9_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Elden on the star tower",
+   "title": "Elden on the Star Tower",
    "background": "night_ridge",
    "lines": [
     {
@@ -28470,7 +28559,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Five days in a canoe with a singing otter? Thank you, no.",
+     "text": "Five days in a canoe with a singing otter? Thank you, no. The stone remembers the way I came. I'm afraid it won't carry anybody else.",
      "choices": []
     },
     {
@@ -28484,6 +28573,12 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "The shard flares white, the same white as in the archive. When they can see again, the old owl is gone. Far to the north, a chair is not empty any more.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks at the shard in his hand. Then he looks at the Weaver, and puts it away quickly.",
      "choices": []
     },
     {
@@ -28819,7 +28914,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "There is something else. Old Lord Atlaco keeps a piece of the Sunstone. He would never hand it to a boar. If he hid it, he hid it where only the sea could find it.",
+     "text": "There is something else. Three shards can hear better than one. Last night they hummed, and something answered from the coast. If old Lord Atlaco has a piece of the Sunstone, he would never hand it to a boar. And if he hid it, he hid it where only the sea could find it.",
      "choices": [],
      "name": "Itzel",
      "enter": "fade",
@@ -29761,6 +29856,21 @@
      "emotion": "sad"
     },
     {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "But it was your stone. Why doesn't he listen to you?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The stone calls him. The chain pulls him. I had one, and the hound got hold of the other.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "sad"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Footsteps in the corridor. Not steel boots this time. Lighter ones, tapping on the stone. Unhurried.",
@@ -30180,7 +30290,7 @@
    "id": "stage_6-8",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aurelian",
+   "title": "Aurelian",
    "background": "lake_gate",
    "lines": [
     {
@@ -30365,7 +30475,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He breathes out, as if he hasn't in a long time. Then he bows, properly this time, first to him, and then to Tezca.",
+     "text": "He breathes out, as if he hasn't in a long time. Then he bows, properly this time, first to Mazātl, and then to Tezca.",
      "choices": []
     },
     {
@@ -30494,7 +30604,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "...Well. I'll be paid in full. Cut the chain, lads! Cut it, and the fish go free!",
+     "text": "...Well. I'll be paid in full. Drop the chain, lads! Drop it, and the fish go free!",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -30554,7 +30664,7 @@
    "id": "stage_6-10",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan on the palace steps",
+   "title": "Durgan on the Palace Steps",
    "background": "steps",
    "lines": [
     {
@@ -30750,7 +30860,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For one beat, she puts her hand on the rail as if the deck had moved. Then she turns away. The ship sails out past the broken chain. She doesn't look back. But she has stopped giving orders.",
+     "text": "For one beat, she puts her hand on the rail as if the deck had moved. Then she turns away. The ship sails out past the sunken chain. She doesn't look back. But she has stopped giving orders.",
      "choices": []
     }
    ]
@@ -30915,6 +31025,83 @@
      "name": "Atlaco",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "fishers_dock_night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Late that night. The whole town is still singing. Tezca is sitting on the harbour wall by himself, and the Weaver sits down next to him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He was holding his father's hand. Aurelian. The ship was going down, and then he was here.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He picks at a bit of dried salt on the stone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "When the chain breaks, they just go. The white warrior. Vesper. Now him. And you came out of the Sunstone, too.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "So if you got hurt. Really badly. If you... Would you go home? Or would you just be gone?",
+     "choices": [],
+     "emotion": "frightened"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I don't know.",
+       "reply": "...Me neither. I was hoping you did."
+      },
+      {
+       "text": "Maybe I'd wake up at home.",
+       "reply": "Maybe. That would be the good one."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we're never finding out. You stay behind me. Or behind Bram. He's wider.",
+     "choices": [],
+     "emotion": "determined"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's nearly a joke. He isn't laughing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I wouldn't know, you see. Which one it was. I'd only see you fade.",
+     "choices": [],
+     "emotion": "sad"
     }
    ]
   },
@@ -31154,7 +31341,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It stops. The water goes flat. Then a shark rises out of it, an arm's length from Tezca: grey, scarred, and full of teeth. Nobody breathes.",
+     "text": "It stops. The water goes flat. Then a shark rises out of it, an arm's length from Tezca: grey, scarred, and full of teeth.",
      "choices": []
     },
     {
@@ -31921,7 +32108,7 @@
    "id": "stage_7-7",
    "owner": "",
    "episode": -1,
-   "title": "Boss: the Jadeheart Golem",
+   "title": "The Jadeheart Golem",
    "background": "black_sanctuary",
    "lines": [
     {
@@ -32071,7 +32258,7 @@
    "id": "stage_7-8",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Mateo again",
+   "title": "What He Read",
    "background": "fishers_dock",
    "lines": [
     {
@@ -32282,6 +32469,35 @@
      "at": "centerright"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something drops off the wall behind Tlachi: a weasel, with half a guava.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Breno. Did you find him? The one with the nailed boots?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I found where he's been. Every roof. Every stair. He never sleeps in the same place twice.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "He's better than me. I hate him.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
      "kind": "Background",
      "speaker": "",
      "text": "",
@@ -32412,13 +32628,21 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Huemac is silent for a long time. When he was a boy chief, others made a promise in his name, and broke it in his name too. Forty years of war came out of it.",
+     "text": "Huemac is silent for a long time.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "...Chalchapan's tribute ends. From today.",
+     "text": "When I was a boy on this seat, men made a promise in my name, and they broke it in my name. We've had forty years of war out of it. ...Nobody ever went to look.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Chalchapan's tribute ends. From today.",
      "choices": [],
      "name": "Huemac",
      "emotion": "serious"
@@ -32555,7 +32779,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Huemac is quiet for a long time. For the first time, the son is teaching the father.",
+     "text": "Huemac is quiet for a long time.",
      "choices": []
     },
     {
@@ -32708,7 +32932,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He is quiet for a while. When he speaks again, his voice is lower.",
+     "text": "When he speaks again, his voice is lower.",
      "choices": []
     },
     {
@@ -32911,6 +33135,44 @@
      "choices": [],
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Reyn! When did you get back?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Last night. Cacamatl's steel soldiers have gone. All of them, down to the coast.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The east. I said so.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Did you jump off any more roofs?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "One.",
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -33438,7 +33700,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent straightens up. He doesn't seem angry. He seems like a man crossing something off a list.",
+     "text": "Aldent straightens up. He doesn't seem angry. He seems like somebody crossing something off a list.",
      "choices": []
     },
     {
@@ -34289,7 +34551,7 @@
    "id": "stage_8-8",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Caelum",
+   "title": "Caelum",
    "background": "cloud_throne",
    "lines": [
     {
@@ -34610,7 +34872,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody knows what to hum. Then Tlachi, going red to the tips of his ears, hums the rowing song that Ari sings. Badly.",
+     "text": "Nobody knows what to hum. Then Tlachi, staring very hard at the floor, hums the rowing song that Ari sings. Badly.",
      "choices": []
     },
     {
@@ -34684,7 +34946,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, in a cell at the top of the cord-keepers' tower. Thousands of knotted cords hang from the rafters, like the roots of a forest. The cloth over the doorway lifts, and an old condor comes in, bent and slow, with a torch in one claw.",
+     "text": "Night, in a cell at the top of the cord-keepers' tower. Thousands of knotted cords hang from the rafters, like the roots of a forest. A bar scrapes back, the cloth over the doorway lifts, and an old condor comes in, bent and slow, with a torch in one claw.",
      "choices": []
     },
     {
@@ -34965,9 +35227,15 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Now. The other reason I climbed all these stairs. These came through my tower in the same moon, both from the war-hound. This one went to the king: \"Your brother is coming to burn your city. Take my steel, and strike first.\" And this one went to the general: \"Your brother has chained a demon. Take my steel, and strike first.\"",
+     "text": "Now. The other reason I climbed all these stairs. These came through my tower in the same moon, both from the war-hound. One went to the king. One went to the general. These ones you can read, Kusi.",
      "choices": [],
      "name": "Yupanqui"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi runs the first cord through his fingers, and then the second. He stops. He goes back to the first.",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -35329,7 +35597,7 @@
    "id": "stage_8-11",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Leoncio",
+   "title": "Leoncio",
    "background": "great_bridge",
    "lines": [
     {
@@ -35386,7 +35654,7 @@
    "id": "stage_8-11_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Leoncio",
+   "title": "Leoncio",
    "background": "great_bridge",
    "lines": [
     {
@@ -35782,7 +36050,7 @@
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "The cords. Leoncio could read whatever came through the tower. He must have read the old one, too.",
+     "text": "The cords. Leoncio had ears in that tower. Somebody must have told him what the old cord says.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -35812,7 +36080,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "He walks behind them, too. A long way behind. See? His prints are on top of theirs. And he puts his feet down like he doesn't want to wake anybody.",
+     "text": "He's days ahead of them. See? Their prints are on top of his. And he puts his feet down like he doesn't want to wake anybody.",
      "choices": [],
      "emotion": "serious"
     },
@@ -35860,15 +36128,9 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "So why's he walking behind?",
+     "text": "So why's he walking on his own?",
      "choices": [],
      "emotion": "confused"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Nobody has an answer.",
-     "choices": []
     }
    ]
   },
@@ -36204,7 +36466,7 @@
     {
      "kind": "Say",
      "speaker": "jasper",
-     "text": "(whispering) I didn't know he knew that many words.",
+     "text": "I didn't know he knew that many words.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -37643,7 +37905,7 @@
    "id": "stage_9-8",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Captain Carrasco",
+   "title": "Captain Carrasco",
    "background": "sacred_lagoon",
    "lines": [
     {
@@ -37958,7 +38220,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The evening of the next day. The second shard is in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.",
+     "text": "The evening of the next day. Both new shards are in Tezca's satchel, and Aldent has gone north with a head start. Home is over the mountains, forty days on foot.",
      "choices": []
     },
     {
@@ -38959,7 +39221,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn is asleep, with both eyes shut. Mapach is showing Kusi the city. That leaves five of them, and Mazātl marches them all to the temazcal.",
+     "text": "Reyn is asleep, with both eyes shut. Mapach is showing Kusi the city. That leaves six of them, and Mazātl marches them all to the temazcal.",
      "choices": []
     },
     {
@@ -39132,6 +39394,31 @@
      "speaker": "",
      "text": "Tlachi doesn't say \"young lord\". He just puts his hand on the back of Tezca's neck, and leaves it there.",
      "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fifth pour. Mazātl holds the cup out to the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "rowan",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm scared I'll never get home.",
+       "reply": "Then you're stuck with us. There's room on the shelf for your cup."
+      },
+      {
+       "text": "I'm scared I'll have to go home.",
+       "reply": "...Me too. I'd have to put out another cup."
+      },
+      {
+       "text": "(Say nothing.)",
+       "reply": "That's allowed. The steam still heard you."
+      }
+     ]
     },
     {
      "kind": "Narrate",
@@ -39598,7 +39885,7 @@
       },
       {
        "text": "(Pass to Mazātl.)",
-       "reply": "A LOVELY PASS! TO A MAN WHO ISN'T LOOKING!"
+       "reply": "A LOVELY PASS! TO A HEALER WHO ISN'T LOOKING!"
       }
      ],
      "name": "Court Keeper"
@@ -39761,6 +40048,12 @@
      "kind": "Say",
      "speaker": "kael",
      "text": "I told you not to move.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlachi and Mateo have him up on their shoulders before he can argue.",
      "choices": []
     },
     {
@@ -39967,7 +40260,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "You owe me a favour, little prince. I'm using it now.",
+     "text": "You owe me a favour, little prince.",
      "choices": [],
      "emotion": "serious"
     },
@@ -40049,7 +40342,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I write everything down. Every debt. The day I met you, I stopped, because I couldn't put you in the book.",
+     "text": "I write everything down. Every debt. After Chalchapan I stopped, because I couldn't put you in the book.",
      "choices": [],
      "emotion": "teary"
     },
@@ -40062,7 +40355,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "And because tonight, in the harbour, a fisherman told me where the white sails are now. They're lying off Ehecatepec. I drew them the way there.",
+     "text": "And because tonight, in the harbour, a fisherman told me where the white sails are now. They're lying off the coast below Ehecatepec. I drew them the way there.",
      "choices": [],
      "emotion": "sad"
     },
@@ -40230,7 +40523,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody answers. Nobody knows. But they've all had the same thought.",
+     "text": "They've all had the same thought.",
      "choices": []
     },
     {
@@ -40321,6 +40614,29 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Huemac holds out a folded message to the raccoon by the door.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Chalchapan. For Lord Atlaco, and nobody else. Don't read it.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "...It's a bit late for that, Great Chief.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Itzel holds out her hands for the satchel. The two new shards are glowing through the cloth.",
      "choices": []
     },
@@ -40329,7 +40645,9 @@
      "speaker": "",
      "text": "Leave those with me, prince.",
      "choices": [],
-     "name": "Itzel"
+     "name": "Itzel",
+     "enter": "fade",
+     "at": "center"
     },
     {
      "kind": "Say",
@@ -41111,7 +41429,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "So they'd guessed right. Nobody is pleased about it.",
+     "text": "So they'd guessed right.",
      "choices": []
     },
     {
@@ -41208,7 +41526,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "Little shield-bearer! Oh, thank goodness. I mean... what a surprise.",
+     "text": "Little prince! Oh, thank goodness. I mean... what a surprise.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -41791,7 +42109,7 @@
    "id": "stage_10-9",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan",
+   "title": "Durgan",
    "background": "wind_temple",
    "lines": [
     {
@@ -42104,13 +42422,13 @@
    "id": "stage_10-10",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aldent",
+   "title": "Aldent",
    "background": "wind_temple",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Lord Aldent turns round at last. He looks at them politely, one after another, like a man choosing from a tray.",
+     "text": "Lord Aldent turns round at last. He looks at them politely, one after another, like somebody choosing from a tray.",
      "choices": []
     },
     {
@@ -42301,7 +42619,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They pour up on to the summit from every side, until the crew is standing in a ring of spears.",
+     "text": "They pour up onto the summit from every side, until the crew is standing in a ring of spears.",
      "choices": []
     },
     {
@@ -42370,7 +42688,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Two soldiers push the tiger down on to his knees. His sword is lying on the stones, and his hand is still on it.",
+     "text": "Two soldiers push the tiger down onto his knees. His sword is lying on the stones, and his hand is still on it.",
      "choices": []
     },
     {
@@ -42591,7 +42909,37 @@
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "Mateo. Give me your hand.",
+     "text": "Tlachi. That's your blood.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's only an arm.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It's your spear arm. What happened?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He went for the Weaver. I was in the way.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...Hold still. Mateo, you're next. Give me your hand.",
      "choices": [],
      "emotion": "serious"
     },
@@ -43147,7 +43495,7 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "(whispering) Something's poking me.",
+     "text": "Something's poking me.",
      "choices": [],
      "enter": "fade",
      "at": "centerright"
@@ -43609,7 +43957,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The first of Aldent's boats are already on the lake, a handful of white sails, low and quick. All along the shore hangs the smoke of an army's cooking fires.",
+     "text": "The first of Aldent's boats are already on the lake, a handful of white sails, slow and heavy. All along the shore hangs the smoke of an army's cooking fires.",
      "choices": []
     },
     {
@@ -43791,7 +44139,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Something heavy drops through the roof opening and lands on the council floor: a soldier, tied up in his own bootlaces. His boots have nails in them. Breno climbs down after him, eating a guava.",
+     "text": "Something heavy drops out of the sky and lands on the council floor: a soldier, tied up in his own bootlaces. His boots have nails in them. Breno climbs down after him, eating a guava.",
      "choices": []
     },
     {
@@ -43885,12 +44233,6 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerleft"
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Everyone looks at him.",
-     "choices": []
     },
     {
      "kind": "Say",
@@ -44268,7 +44610,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "An hour later, two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Mateo, Reyn, Xico and Pizo.",
+     "text": "An hour later, two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Mateo, Reyn, Xico and Xook.",
      "choices": []
     },
     {
@@ -44289,7 +44631,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then this is the plan. Pizo goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Mateo take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once.",
+     "text": "Then this is the plan. Xook goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Mateo take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once.",
      "choices": [],
      "emotion": "determined"
     },
@@ -44309,17 +44651,24 @@
     },
     {
      "kind": "Say",
-     "speaker": "pizo",
-     "text": "I'll be quick. Don't light anything while I'm under it.",
+     "speaker": "finn",
+     "text": "I'll go in front.",
      "choices": [],
-     "emotion": "happy",
+     "emotion": "serious",
      "enter": "fade",
      "at": "center"
     },
     {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Try not to smile at them.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pizo slips over the side without a ripple. The canoes wait. The third drum sounds across the water. By the far stack, a hound lifts its head, and sniffs, and turns toward the water where Pizo is.",
+     "text": "Xook slips over the side without a ripple. The canoes wait. The third drum sounds across the water. By the far stack, a hound lifts its head, and sniffs, and turns toward the water where Xook is.",
      "choices": []
     },
     {
@@ -44357,8 +44706,8 @@
        "reply": "Xico, Mateo, the stacks! Everyone else, with me!"
       },
       {
-       "text": "Protect Pizo!",
-       "reply": "Get to Pizo before the hound does!"
+       "text": "Protect Xook!",
+       "reply": "Get to Xook before the hound does!"
       }
      ]
     }
@@ -44374,7 +44723,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: the first stack goes up with a roar, then the second. Mateo walks along the ribs of the half-built boats throwing torches into them as if he is planting seeds. Pizo comes up out of the shallows dragging three cut ropes and grinning.",
+     "text": "Afterwards: the first stack goes up with a roar, then the second. Mateo walks along the ribs of the half-built boats throwing torches into them as if he were planting seeds. Xook comes up out of the shallows, dragging three cut ropes behind him in his teeth. He's grinning. For once, he hasn't tried to hide it.",
      "choices": []
     },
     {
@@ -44592,7 +44941,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A great horn sounds from the flagship. Then a voice comes across the water, deep and slow, and for the first time it is not Neli's. It is Aldent's own, in their own tongue.",
+     "text": "A great horn sounds from the flagship. Then a voice comes across the water, deep and slow, and for the first time it is not Neli's. It is Aldent's, and he is speaking their language.",
      "choices": []
     },
     {
@@ -44849,7 +45198,7 @@
    "id": "stage_11-6",
    "owner": "",
    "episode": -1,
-   "title": "Boss: The White Warrior",
+   "title": "The White Warrior",
    "background": "causeway_siege",
    "lines": [
     {
@@ -44944,7 +45293,7 @@
    "id": "stage_11-6_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: The White Warrior",
+   "title": "The White Warrior",
    "background": "causeway_siege",
    "lines": [
     {
@@ -44980,7 +45329,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the wall, afterwards, Tlachi finds Tochin still holding the plume. Mazātl is strapping Tlachi's arm again, tighter than before.",
+     "text": "Later, on the wall, Tlachi finds Tochin still holding the plume. Mazātl is strapping Tlachi's arm again, tighter than before.",
      "choices": []
     },
     {
@@ -45102,11 +45451,18 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Aldent. His name is Aldent.",
+     "text": "I never told you. I said I'd bring it. ...Aldent. His name is Aldent.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "embarrassed",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I know. The whole city knows. I wanted it from you.",
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -45240,7 +45596,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hildergrant comes up the street with his arms full of broken swords, and tips them on to the heap.",
+     "text": "Hildergrant comes up the street with his arms full of broken swords, and tips them onto the heap.",
      "choices": []
     },
     {
@@ -45392,6 +45748,21 @@
      "text": "I am always on stairs!",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mapach strolls by the other way, reading somebody's orders.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "You're both going the wrong way.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Narrate",
@@ -45585,7 +45956,7 @@
    "id": "stage_11-9",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Vesper",
+   "title": "Vesper",
    "background": "city_wall_night",
    "lines": [
     {
@@ -45700,7 +46071,7 @@
    "id": "stage_11-9_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Vesper",
+   "title": "Vesper",
    "background": "city_wall_night",
    "lines": [
     {
@@ -46062,7 +46433,7 @@
    "id": "stage_11-12",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aurelian",
+   "title": "Aurelian",
    "background": "reeds",
    "lines": [
     {
@@ -46144,7 +46515,7 @@
    "id": "stage_11-12_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aurelian",
+   "title": "Aurelian",
    "background": "reeds",
    "lines": [
     {
@@ -46180,7 +46551,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Something moves in the mud under the bow. A man climbs out of it, covered from his ears to his boots. He's holding a round brass thing over his head, to keep it dry.",
+     "text": "Something moves in the mud under the bow. Somebody climbs out of it, covered from his ears to his boots. He's holding a round brass thing over his head, to keep it dry.",
      "choices": []
     },
     {
@@ -46514,7 +46885,7 @@
    "id": "stage_11-14",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Caelum",
+   "title": "Caelum",
    "background": "causeway_siege",
    "lines": [
     {
@@ -46582,7 +46953,7 @@
    "id": "stage_11-14_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Caelum",
+   "title": "Caelum",
    "background": "causeway_siege",
    "lines": [
     {
@@ -47408,14 +47779,14 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Don't listen to her.",
+     "text": "Don't listen to her. The ships came first. That's why you woke it.",
      "choices": [],
      "emotion": "angry"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "She isn't wrong.",
+     "text": "She isn't wrong. I lit all eight.",
      "choices": [],
      "emotion": "grieving",
      "enter": "fade",
@@ -48006,6 +48377,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "There's a bundle of feverleaf on the clinic step, neatly cut. It's Lanu's whole patch. He only ever gives three.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "In the clinic, the clean smell of wet earth. Mazātl is going along the wall with a jar, one pot after another, and not all of the marigolds are dead.",
      "choices": []
     },
@@ -48037,6 +48414,12 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "The evening of the eighth day. The palace archive is dark, and it smells of old bark paper. Tavi is sitting in Elden's big chair, with the Weaver beside him. There are two cups on the desk. The cacao in them went cold eight days ago.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "There's fresh paint on the wall by the door. Nilo has been here. He's painted the owl back into his chair.",
      "choices": []
     },
     {
@@ -48167,7 +48550,7 @@
    "id": "stage_11-21",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Elden",
+   "title": "Elden",
    "background": "market_eve",
    "lines": [
     {
@@ -48281,7 +48664,7 @@
    "id": "stage_11-21_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Elden",
+   "title": "Elden",
    "background": "market_eve",
    "lines": [
     {
@@ -48396,7 +48779,7 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "...It's wine. For the boar. He owes me a mead. Two, now.",
+     "text": "...It's octli. For the boar. He owes me a mead. Two, now.",
      "choices": [],
      "emotion": "embarrassed"
     },
@@ -48549,7 +48932,7 @@
    "id": "stage_11-23",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan",
+   "title": "Durgan",
    "background": "hill_road",
    "lines": [
     {
@@ -48617,7 +49000,7 @@
    "id": "stage_11-23_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan",
+   "title": "Durgan",
    "background": "hill_road",
    "lines": [
     {
@@ -48759,7 +49142,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Huemac stands on the far side, at the foot of the bridge, on the city's side. He's been there since noon.",
+     "text": "Huemac stands at the foot of the bridge, on the side that's burning. He's been there since noon.",
      "choices": []
     },
     {
@@ -48849,6 +49232,42 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "Then come the twelve from Elden's schoolroom, stamping and clapping. A coyote in red feathers is dancing backward in front of them, so that they watch his feet, and not the smoke.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Halfway over, a beam cracks, and the whole bridge dips. Then it stops. Under it, up to his chest in the canal, stands a huge old badger with his shield across his shoulders.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I've got the bridge. Keep walking.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're the badger with the roof.",
+     "choices": [],
+     "name": "Huemac",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Cuauhtla sent back your fifty pairs of hands, Great Chief. I came with them.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "The two canal boys come last of their street, holding hands. The smaller one stops.",
      "choices": []
     },
@@ -48933,7 +49352,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She goes on knocking until he comes: Tlachi, black with soot, with a man over his shoulder and eleven more behind him, each one holding on to the next. His father is at the back, with a torch in his left hand.",
+     "text": "She goes on knocking until he comes: Tlachi, black with soot, with one of the wounded over his shoulder and eleven more behind him, each one holding on to the next. His father is at the back, with a torch in his left hand.",
      "choices": []
     },
     {
@@ -49009,6 +49428,12 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "The street is clear, for a moment. Huemac sends them over, one by one, and then his son. He walks backward across the bridge himself, with the jade sword in his hand, looking at his city the whole way.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Under the planks, a huge old badger lets go at last, and wades to the hill side.",
      "choices": []
     },
     {
@@ -49184,7 +49609,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "In the morning the priests found my father. No blade. Nobody there. They said the Sunstone had taken his life, and they took hammers to it. And I let them.",
+     "text": "In the morning the priests found my father. No blade. Nobody there. The stone was dark again, as if it had never woken. They said it had taken his life. So they cut the last picture off the wall, and they told the city it had always slept. And I let them.",
      "choices": [],
      "name": "Huemac",
      "emotion": "sad"
@@ -49386,7 +49811,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Every way into the Sun Chamber is guarded. I've seen to it myself.",
+     "text": "Every way into the sanctum is guarded. I've seen to it myself.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -49459,7 +49884,7 @@
    "id": "stage_11-26",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Captain Carrasco",
+   "title": "Captain Carrasco",
    "background": "dawn",
    "lines": [
     {
@@ -49480,7 +49905,7 @@
    "id": "stage_11-26_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Captain Carrasco",
+   "title": "Captain Carrasco",
    "background": "steps",
    "lines": [
     {
@@ -49623,7 +50048,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Sun Chamber. The great curtain has been torn down from the doorway. The guards Yaotl promised are not there. Tezca and the Weaver come in at a run.",
+     "text": "The sanctum. The great curtain has been torn down from the doorway. The guards Yaotl promised are not there. Tezca and the Weaver come in at a run.",
      "choices": []
     },
     {
@@ -49905,6 +50330,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
+     "text": "In the dark under the slab, something shifts its weight. Nobody looks down.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
      "text": "Tezca and the Weaver are already running.",
      "choices": []
     }
@@ -49914,7 +50345,7 @@
    "id": "stage_11-28",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aldent",
+   "title": "Aldent",
    "background": "sanctum",
    "lines": [
     {
@@ -49986,7 +50417,7 @@
    "id": "stage_11-28_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aldent",
+   "title": "Aldent",
    "background": "sanctum",
    "lines": [
     {
@@ -50231,7 +50662,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mateo is looking at the other one: the big man on the floor, with half a sword in his hand. He bends down, and straightens his collar.",
+     "text": "Mateo is looking at the other one: the big bull on the floor, with half a sword in his hand. He bends down, and straightens his collar.",
      "choices": []
     },
     {
@@ -50662,7 +51093,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Yaotl turns him round, softly, as if he is giving him a gift.",
+     "text": "Yaotl turns him round, softly, as if he were giving him a gift.",
      "choices": []
     },
     {
@@ -50724,7 +51155,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The middle of the night. Tlachi comes up the temple steps three at a time, black with smoke, with his arm hanging. He gets to the Sun Chamber, and stops. There's nobody there but Huemac. Somebody has put a blanket over him, and tucked in the corner. There's one orange feather on his chest.",
+     "text": "The middle of the night. Tlachi comes up the temple steps three at a time, black with smoke, with his arm hanging. He gets to the sanctum, and stops. There's nobody there but Huemac. Somebody has put a blanket over him, and tucked in the corner. There's one orange feather on his chest.",
      "choices": []
     },
     {
@@ -51043,7 +51474,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Nobody answers him. He looks at the blanket, and the one orange feather. Tezca has worn it every day of his life. You'd only leave it behind if you weren't coming back for it.",
+     "text": "He sees the blanket, and the one orange feather. Tezca has worn it every day of his life. You'd only leave it behind if you weren't coming back for it.",
      "choices": []
     },
     {
@@ -51068,7 +51499,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the Sun Chamber, Mateo finds the jade sword on the floor, where the Great Chief was lying, and picks it up.",
+     "text": "In the sanctum, Mateo finds the jade sword on the floor, where the Great Chief was lying, and picks it up.",
      "choices": []
     },
     {
@@ -51127,13 +51558,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He runs his finger down the list, and stops at the name at the top.",
+     "text": "He runs his finger down the list, and stops at the name at the top. Then he goes on, and stops again, at a drawing with no fur and no feathers.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "...There's one missing.",
+     "text": "...There's two missing.",
      "choices": [],
      "emotion": "grieving"
     },
@@ -51159,7 +51590,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "That morning, in the clinic, Mazātl takes down his two cups, and fills them. Then he puts out a third.",
+     "text": "That morning, in the clinic, Mazātl takes down his two cups, and fills them. Then he puts out a third. He looks at the shelf for a while. Then he puts out a fourth.",
      "choices": []
     },
     {
@@ -51172,13 +51603,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the empty council chamber, Itzel lays the half of the Sunstone, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. Then he looks at the stones on the cushion, and speaks to no one at all.",
+     "text": "In the empty council chamber, Itzel lays the half of the Sunstone, and the few shards that fell, on the cushion where the stones always lay, and goes out to the wounded. Yaotl waits until her footsteps are gone. He smooths the cloak on his shoulders, and speaks to no one at all.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The boy took the blame. The stones are mine.",
+     "text": "Forty years I carried this for you, Huemac. ...I only had to open one door.",
      "choices": [],
      "name": "Yaotl",
      "enter": "fade",
@@ -51187,7 +51618,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "High in the roof beams, a weasel with a dark mask holds his breath. Nobody ever looks up.",
+     "text": "He gathers the stones off the cushion, one by one, into its folds.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "High on top of a pillar, a weasel with a dark mask holds his breath. Nobody ever looks up.",
      "choices": []
     },
     {
@@ -51637,7 +52074,7 @@
    "id": "stage_11-23b_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Durgan",
+   "title": "Durgan",
    "background": "steps",
    "lines": [
     {
@@ -51875,7 +52312,7 @@
    "id": "stage_11-26b_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Captain Carrasco",
+   "title": "Captain Carrasco",
    "background": "steps",
    "lines": [
     {
@@ -52014,7 +52451,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Light, from the very top of the temple: gold, then every colour at once, pouring out of the Sun Chamber into the morning sky.",
+     "text": "Light, from the very top of the temple: gold, then every colour at once, pouring out of the sanctum into the morning sky.",
      "choices": []
     },
     {
@@ -52164,7 +52601,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He turns his back on him. He puts both hands on the Sunstone, and shuts his eyes, like a man who has come to the end of a very long walk. Deep inside the light, shapes begin to stand up. Ten. A hundred. More than anyone could count. Every one of them is already in chains.",
+     "text": "He turns his back on him. He puts both hands on the Sunstone, and shuts his eyes, like somebody who has come to the end of a very long walk. Deep inside the light, shapes begin to stand up. Ten. A hundred. More than anyone could count. Every one of them is already in chains.",
      "choices": []
     },
     {
@@ -52266,7 +52703,7 @@
    "id": "stage_11-28b_after",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Aldent",
+   "title": "Aldent",
    "background": "sanctum",
    "lines": [
     {
