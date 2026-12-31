@@ -940,6 +940,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<BattleEngine,string,BattleUnit> V=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
   foreach(var id in new[]{"pip","toma","bram","hector","reyn","finn","jasper","ozric","corin","kesh"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
   Check(Ascension.Milestones(3,3,6)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2,"3-star milestones open on turning 4-star and 5-star");
+  { // Bram's Tail Slam and Xico's Obsidian Answer (Kyle, 30 Dec)
+    var b=Q(new[]{"bram"},0,78); var br=V(b,"bram"); br.cooldown=0; var x=b.enemies[0]; float a0=x.Stat(StatKind.ATK); b.HeroAct(br,ActionKind.Skill,x); float a1=x.Stat(StatKind.ATK); b.EndTurn(br); b.Advance(); while(b.current!=x&&!b.over){ b.EndTurn(b.current); b.Advance(); } float a2=x.Stat(StatKind.ATK); b.EnemyAct(x); b.EndTurn(x); float a3=x.Stat(StatKind.ATK);
+    Check(Math.Abs(a1/a0-0.8f)<0.02f&&Math.Abs(a2-a1)<0.5f&&Math.Abs(a3-a0)<0.5f,"Bram: Tail Slam cuts the target's attack by 20% through its next turn, then it's gone ("+a0+", "+a1+", "+a2+", "+a3+")");
+    var q=Q(new[]{"xico","rowan","durgan"},0,79); var xi=V(q,"xico"); xi.cooldown=0; var du=V(q,"durgan"); var fo=q.enemies[0]; q.HeroAct(xi,ActionKind.Skill,fo); int joined=0,others=0,cnt=0; for(int k=0;k<12&&cnt==0;k++){ foreach(var h in q.heroes) h.hp=h.maxHp=1e6f; var ev=q.EnemyAct(fo); foreach(var v in ev){ if(v.text=="Counter!") cnt++; if(v.type==BattleEventType.Damage&&v.target==fo&&v.source==du) joined++; if(v.type==BattleEventType.Damage&&v.target==fo&&v.source!=du&&v.source!=xi) others++; } }
+    Check(cnt==1&&joined==1&&others==0,"Xico: when he counters, the ally with the highest attack strikes too ("+cnt+" counter, "+joined+" by Durgan, "+others+" by anyone else)");
+    Check(cfg.DescribeSkill(CH["bram"].skill).Contains("knocks the wind out")&&cfg.DescribeSkill(CH["xico"].skill).Contains("hardest-hitting ally")&&!cfg.DescribeSkill(CH["caelum"].skill).Contains("hardest-hitting"),"both moves say what they do"); }
   // team poison (Kyle, 30 Dec): the same hit on the same enemy, poisoned and not
   Func<int,float> One=pt=>{ var b=Q(new[]{"durgan"},0,77); var x=b.enemies[0]; x.poisonTurns=pt; float was=x.hp; b.HeroAct(b.heroes[0],ActionKind.Attack,x); return was-x.hp; };
   { float p0=One(0),p1=One(3); Check(p0>0&&Math.Abs(p1/p0-(1+cfg.poisonOpens))<0.03f,"team poison: a poisoned enemy takes "+cfg.poisonOpens+" more ("+p0+" to "+p1+")"); }

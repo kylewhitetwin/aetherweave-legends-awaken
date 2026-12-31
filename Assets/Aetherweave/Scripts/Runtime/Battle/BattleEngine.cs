@@ -750,6 +750,7 @@ namespace Aetherweave
                 case SkillType.Strike:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     HitT(u, t, p, ev, s.effect);
+                    if (s.winds > 0f && t != null && !t.dead) AddBuff(t, StatKind.ATK, -s.winds, ev, 1);   // through the target's next turn
                     break;
                 case SkillType.Blast:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
@@ -1554,8 +1555,21 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = t });
                 Hit(t, a, cfg.counterPower * t.atkMul, ev, null, MsCounterCrit(t));
                 MsAfterCounter(t, a, ev);
+                CounterAlly(t, a, ev);
             }
             return dmg;
+        }
+
+        /// <summary>Xico's Obsidian Answer (Kyle, 30 Dec): the living ally with the highest attack strikes the same enemy with him.</summary>
+        void CounterAlly(BattleUnit h, BattleUnit foe, List<BattleEvent> ev)
+        {
+            var s = h.hero != null ? h.hero.skill : null;
+            if (s == null || s.counterAlly <= 0f || h.dead || foe.dead || Yielded) return;
+            BattleUnit best = null;
+            foreach (var x in Allies(h)) if (x != h && !x.dead && !x.swallowed && (best == null || x.Stat(StatKind.ATK) > best.Stat(StatKind.ATK))) best = x;
+            if (best == null) return;
+            ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = best });
+            Hit(best, foe, s.counterAlly * best.atkMul, ev, null);
         }
 
         void Poison(BattleUnit src, BattleUnit t, List<BattleEvent> ev)

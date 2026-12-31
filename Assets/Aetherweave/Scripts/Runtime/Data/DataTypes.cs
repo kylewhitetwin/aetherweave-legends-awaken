@@ -292,6 +292,10 @@ namespace Aetherweave
         public bool ward;
         [Tooltip("Riposte only: the counter stance answers every enemy hit until his next turn, not just the first.")]
         public bool counterAll;
+        [Tooltip("Riposte only: when he counters, the ally with the highest attack strikes too, for this share of that ally's ATK (Xico's Obsidian Answer).")]
+        [Range(0f, 2f)] public float counterAlly;
+        [Tooltip("Strike only: cuts the target's ATK by this share through its next turn (Bram's Tail Slam).")]
+        [Range(0f, 1f)] public float winds;
         [Tooltip("Chance (0-1) per hit to add a Burn stack (up to BattleConfig.burnMaxStacks): fire damage each turn and halved healing.")]
         [Range(0f, 1f)] public float burn;
         [Header("Regrowth")]
