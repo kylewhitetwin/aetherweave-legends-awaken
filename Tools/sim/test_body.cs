@@ -1186,6 +1186,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
   Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
   hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }
+{ // a tower floor pays beans and EXP once (Kyle, 31 Dec)
+  var tw=new TowerData(); tw.id="ttest"; for(int k=0;k<4;k++) tw.floors.Add(new TowerFloor()); var ts=TowerSys.Save(tw); ts.cleared=2;
+  Check(TowerSys.Pays(tw,2)&&!TowerSys.Pays(tw,1)&&!TowerSys.Pays(tw,0),"towers: the next floor pays beans and EXP, a cleared one doesn't");
+  TowerSys.Win(tw,2); Check(!TowerSys.Pays(tw,2)&&TowerSys.Pays(tw,3),"towers: once won, a floor stops paying and the next one starts"); Game.Save.towers.Remove(ts); }
 { // shared limited pity, clock guard, stamina in UTC (owner, 23 Dec)
   var SP=Game.Save; var la=new BannerData{id="ltA",name="A",limited=true}; var lb=new BannerData{id="ltB",name="B",limited=true};
   db.gacha.banners.Add(la); db.gacha.banners.Add(lb);

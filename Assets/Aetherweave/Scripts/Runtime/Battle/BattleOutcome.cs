@@ -225,12 +225,12 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
-        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
+        /// <summary>Hero EXP, bond and beans, shared by event and tower wins. With pays false (a tower floor cleared before) only bond.</summary>
+        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds, bool pays = true)
         {
             var cfg = Cfg;
-            gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
-            xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+            gold = pays ? cfg.goldBase + stage.level * cfg.goldPerLevel : 0;
+            xp = pays ? cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel : 0;
             Game.Save.gold += gold;
             HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
         }
@@ -296,16 +296,17 @@ namespace Aetherweave
         void EndTower()
         {
             Game.Save.battlesWon++;
+            bool pays = TowerSys.Pays(tower, floor);
             var lines = TowerSys.Win(tower, floor);
             int gold, xp;
             var levelled = new List<string>();
             var bonds = new List<string>();
-            HeroRewards(out gold, out xp, levelled, bonds);
+            HeroRewards(out gold, out xp, levelled, bonds, pays);
             Game.Commit();
             AudioManager.I.Sfx("coin");
             var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
-            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+            if (gold > 0) rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
+            if (xp > 0) rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
             var notes = new List<string>(lines);   // the tower's own floor rewards
             int next = floor + 1;
             // Next floor when it can be fought; otherwise back to the tower (with Team, if the team is the problem)
