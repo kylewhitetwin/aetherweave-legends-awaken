@@ -34,10 +34,25 @@ namespace Aetherweave
 
             var leaf = UI.Image(p, Color.white, UI.StaminaIcon != null ? UI.StaminaIcon : UI.Diamond, "Leaf"); leaf.preserveAspect = true; leaf.raycastTarget = false; ResultsUI.At(leaf.rectTransform, 10, 16, 126, 126);
             int have = Account.Stamina, max = Account.MaxStamina, full = Account.SecondsToFull;
-            ResultsUI.Line(p, have + " / " + max, 56, UI.Ink, 160, 8, 500, 74, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
-            ResultsUI.Line(p, full <= 0 ? (have < Account.StaminaTop ? "Full, still filling to " + Account.StaminaTop.ToString("N0") : "Full") : "Full in " + (full >= 3600 ? full / 3600 + " h " : "") + Mathf.Max(1, full / 60 % 60) + " m", 30, UI.Parchment, 660, 26, 510, 44, false, TextAnchor.MiddleRight);
+            var num = ResultsUI.Line(p, have.ToString("N0") + " / " + max, 56, UI.Ink, 160, 8, 500, 74, false, TextAnchor.MiddleLeft); num.fontStyle = FontStyle.Bold;
+            int saved = have - max;   // the overflow: in gold, beside the number and over the bar (Kyle, 31 Dec)
+            if (saved > 0)
+            {
+                float nx = 160 + Mathf.Min(300f, num.preferredWidth) + 22;
+                ResultsUI.Line(p, "+" + saved.ToString("N0") + " saved", 34, UI.GoldBright, nx, 20, 670 - nx, 56, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+            }
+            ResultsUI.Line(p, full <= 0 ? (have < Account.StaminaTop ? "Full, still filling to " + Account.StaminaTop.ToString("N0") : "Full") : "Full in " + (full >= 3600 ? full / 3600 + " h " : "") + Mathf.Max(1, full / 60 % 60) + " m", 30, UI.Parchment, 680, 26, 490, 44, false, TextAnchor.MiddleRight);
             var bar = UI.Node("Bar", p); ResultsUI.At(bar, 160, 90, 1010, 36);
             UI.Fill((RectTransform)Widgets.Bar(bar, max > 0 ? Mathf.Clamp01(have / (float)max) : 0f, UI.JadeBright, 36).transform.parent);
+            if (saved > 0)
+            {
+                // gold over the green: how much of the overflow is saved up. Never thinner than 3%, so the first points can be seen
+                int room = Mathf.Max(1, Account.StaminaTop - max);
+                var gold = UI.Image(bar, UI.GoldBright, UI.White, "Overflow"); gold.raycastTarget = false;
+                gold.type = Image.Type.Filled; gold.fillMethod = Image.FillMethod.Horizontal; gold.fillAmount = Mathf.Clamp(saved / (float)room, 0.03f, 1f);
+                var shade = gold.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
+                UI.Fill(gold.rectTransform, 4, 3, 4, 3);
+            }
             bool needs = !string.IsNullOrEmpty(reason);
             ResultsUI.Line(p, needs ? reason : "Story missions are free. One point comes back every " + db.staminaRegenMinutes.ToString("0.#") + " minutes" + (db.staminaOverflowDays > 0f ? ", and more slowly past full." : "."), needs ? 31 : 28, needs ? (Color)new Color32(255, 154, 138, 255) : UI.Parchment, 10, 152, 1160, 48, false);
 
