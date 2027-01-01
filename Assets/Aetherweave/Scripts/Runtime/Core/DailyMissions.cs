@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>
-    /// Three daily missions on the Events hub (log in, win battles, spend stamina), each worth Aether Gems and cacao beans.
+    /// Three daily missions on the Events hub (log in, win battles, spend stamina; a story mission until events open), each worth Aether Gems and cacao beans.
     /// They reset at midnight. Progress is read from the save's running totals (battles won, stamina spent),
     /// measured from where they stood when the day began, so no other code has to report to this.
     /// </summary>
@@ -29,6 +29,7 @@ namespace Aetherweave
             S.missionDate = Game.Today;
             S.missionWinsStart = S.battlesWon;
             S.missionStaminaStart = S.staminaSpent;
+            S.missionClearsStart = S.cleared.Count;
             S.missionClaimed.Clear();
             Game.Commit();
         }
@@ -42,7 +43,10 @@ namespace Aetherweave
                 {
                     new Mission { id = "login", title = "Log in", goal = 1, count = () => 1, target = ScreenId.Home },
                     new Mission { id = "wins", title = "Win " + Cfg.missionWins + " battles", goal = Cfg.missionWins, count = () => S.battlesWon - S.missionWinsStart, target = ScreenId.Campaign },
-                    new Mission { id = "stamina", title = "Spend " + Cfg.missionStamina + " stamina", goal = Cfg.missionStamina, count = () => S.staminaSpent - S.missionStaminaStart, target = ScreenId.Campaign },
+                    // only events use stamina, so until they open it is a story mission instead (Kyle, 31 Dec). One id: it can be claimed once a day
+                    Unlocks.Has(Feature.Events)
+                        ? new Mission { id = "stamina", title = "Spend " + Cfg.missionStamina + " stamina", goal = Cfg.missionStamina, count = () => S.staminaSpent - S.missionStaminaStart, target = ScreenId.Events }
+                        : new Mission { id = "stamina", title = "Clear 1 new story mission", goal = 1, count = () => S.cleared.Count - S.missionClearsStart, target = ScreenId.Campaign },
                 };
             }
         }

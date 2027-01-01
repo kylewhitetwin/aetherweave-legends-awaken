@@ -35,9 +35,10 @@ CFG = dict(
     chestGold=_p("gems_chest", "price"), chestGems=_p("gems_chest", "amount"), chestFangs=_p("gems_chest", "fangs"),
     dealTicketGems=60, goldTickets=_p("ticket_gold", "dailyLimit"), goldTicketPrice=_p("ticket_gold", "price"),
     goldTotems=_p("th_gold_1", "dailyLimit"), goldTotemPrice=_p("th_gold_1", "price"), rankTotems=10, ranks=20,
-    eventEveryDays=28, eventGems=800, eventTickets=25, eventFangs=5, eventTotems=5,   # a full event: trials, store and game
+    eventEveryDays=28, eventGems=800, eventTickets=25, eventFangs=5, eventTotems=5, eventSackBeans=10000,   # a full event: trials, store and game
     towerGems=480, towerTickets=4, towerFangs=3,   # Act 1's share of both towers (floors 1-16, 27 Dec)
     weeklyGems=[100, 150, 200, 200, 250], weeklyBeans=[1000, 0, 0, 1500, 0], weeklyTicketAt=4,     # Weekly Quests chests at 20/40/60/80/100 points
+    beansPerStaminaEarly=10.0, beansPerStaminaLate=23.0, eventsOpenAt=8,   # event battles pay about this for each point spent, by campaign progress
     trainCostPerLevel=25, maxLevel=60,
     # hero banners
     costPerPull=100, baseRate5=0.05, softPityStart=40, softPityStep=0.06, hardPity=50,
@@ -53,12 +54,13 @@ for a in sys.argv[1:]:
     k, v = a.split("=")
     CFG[k] = type(CFG[k])(float(v)) if not isinstance(CFG[k], list) else CFG[k]
 
+# stamina: points spent in events a day. 244 = once a day with overflow; 668 = all of it, a gem refill and three drinks
 # farm: beans a day from crops sold, butterflies and favours once the plots are open (estimates, 31 Dec)
 PROFILES = {
-    "Casual, no bean shop": dict(battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, totems=0, farm=620, towerDays=30, threeStar=1.0, weeklyChests=3),
-    "Casual (10 min/day)":  dict(battles=4,  campaignDays=21, exchange=3, chest=False, deal=True, goldTix=True, totems=2, farm=620, towerDays=30, threeStar=1.0, weeklyChests=3),
-    "Regular (30 min/day)": dict(battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True, totems=2, farm=1330, towerDays=20, threeStar=1.0, weeklyChests=5),
-    "Grinder (2 h/day)":    dict(battles=60, campaignDays=6,  exchange=5, chest=True,  deal=True, goldTix=True, totems=2, farm=2610, towerDays=10, threeStar=1.0, weeklyChests=5),
+    "Casual, no bean shop": dict(stamina=244, battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, totems=0, farm=620, towerDays=30, threeStar=1.0, weeklyChests=3),
+    "Casual (10 min/day)":  dict(stamina=244, battles=4,  campaignDays=21, exchange=3, chest=False, deal=True, goldTix=True, totems=2, farm=620, towerDays=30, threeStar=1.0, weeklyChests=3),
+    "Regular (30 min/day)": dict(stamina=320, battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True, totems=2, farm=1330, towerDays=20, threeStar=1.0, weeklyChests=5),
+    "Grinder (2 h/day)":    dict(stamina=668, refillGems=100, drinkBeans=1800, battles=60, campaignDays=6,  exchange=5, chest=True,  deal=True, goldTix=True, totems=2, farm=2610, towerDays=10, threeStar=1.0, weeklyChests=5),
 }
 
 
@@ -113,6 +115,10 @@ def run(p, days, rng, goal=None):
         ch = min(C["chapters"] - 1, int(C["chapters"] * cleared / C["stages"]))
         gold += C["missions"] * (C["missionBeansStart"] + (C["missionBeans"] - C["missionBeansStart"]) * ch / (C["chapters"] - 1))
         gold += C["repeatBeans"] * reps * (C["goldBase"] + lvl * C["goldPerLevel"])
+        if cleared >= C["eventsOpenAt"]:
+            prog = cleared / C["stages"]
+            gold += p["stamina"] * (C["beansPerStaminaEarly"] + (C["beansPerStaminaLate"] - C["beansPerStaminaEarly"]) * prog) + C["eventSackBeans"] / C["eventEveryDays"]
+            gold -= p.get("drinkBeans", 0); gems -= p.get("refillGems", 0)
         r = min(4 if p["battles"] < 10 else 8, C["stories"] - read); read += r; gems += r * C["storyGems"]
         if day <= p["towerDays"]:
             gems += C["towerGems"] / p["towerDays"]; tickets += C["towerTickets"] / p["towerDays"]; fangs += C["towerFangs"] / p["towerDays"]

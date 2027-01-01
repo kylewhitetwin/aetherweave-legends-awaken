@@ -364,6 +364,10 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(kg==0&&kf==0&&!db.battle.repeatBeans,"a repeated campaign battle pays no gems, Fangs or beans"); SetSave.Invoke(null,new object[]{Game.NewSave()});
   Check(Game.RepeatGems()==0&&Game.RepeatFangs()==0&&Game.RepeatGemsLeft()==-1,"and says nothing of a daily count");
   { var dm=DailyMissions.All[0]; int g0=Game.Save.gems, b0=Game.Save.gold, bn=DailyMissions.Beans; bool c1=DailyMissions.Claim(dm), c2=DailyMissions.Claim(dm); Check(c1&&!c2&&Game.Save.gems==g0+40&&Game.Save.gold==b0+bn&&bn>=250,"a daily mission pays 40 gems and its beans, once ("+bn+")");
+    { var sv=Game.Save; var cl=new List<string>(sv.cleared); int cs=sv.missionClearsStart; bool tmo=TestMode.On; TestMode.Set(false);
+      sv.cleared.Clear(); sv.missionClearsStart=0; var m3=DailyMissions.All[2]; bool early=m3.target==ScreenId.Campaign&&!DailyMissions.Done(m3); sv.cleared.Add("1-1"); early=early&&DailyMissions.Done(DailyMissions.All[2]);
+      sv.cleared.Add("1-8"); var m4=DailyMissions.All[2]; Check(early&&m4.target==ScreenId.Events&&m4.goal==60&&m4.id==m3.id,"the third daily mission is a story mission until events open at 1-8, then 60 stamina, and Go opens Events");
+      sv.cleared.Clear(); sv.cleared.AddRange(cl); sv.missionClearsStart=cs; TestMode.Set(tmo); }
     Check(DailyMissions.BeansIn(0)==250&&DailyMissions.BeansIn(5)==625&&DailyMissions.BeansIn(10)==1000&&DailyMissions.BeansIn(14)==1000,"mission beans grow from 250 in Chapter I to 1,000 in Chapter XI, and stay there"); }
   db.battle.repeatGems=15; db.battle.repeatFangs=1;   // the daily count still works if repeats ever pay again
   SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;

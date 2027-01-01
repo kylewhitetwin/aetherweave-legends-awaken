@@ -17,7 +17,7 @@ namespace Aetherweave
                 var row = UI.Image(parent, new Color(0.12f, 0.1f, 0.085f, 0.95f), UI.RoundedSmall, "Mission_" + m.id);
                 UI.Size(row, -1, 148);
                 UI.Trim(row, UI.SandstoneDark);
-                var icon = m.id == "login" ? Game.DB.MenuIcon("login") : m.id == "wins" ? UI.StatAtk : UI.StaminaIcon;
+                var icon = m.id == "login" ? Game.DB.MenuIcon("login") : m.id == "wins" ? UI.StatAtk : m.target == ScreenId.Events ? UI.StaminaIcon : UI.StarFilled;
                 var ic = UI.Image(row.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
                 UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(92, 92));
                 int prog = DailyMissions.Progress(m);
