@@ -185,14 +185,23 @@ namespace Aetherweave
 
         // ---------- who is where ----------
 
-        /// <summary>The hour's entry of a hero who is at his own place now. The favourite pinned by the fire stays there, and a hero with
-        /// a favour to ask waits where he asks it.</summary>
+        /// <summary>The hour's entry of a hero who is at his own place now. The pinned favourite keeps his hours
+        /// too (Kyle, 1 Jan; he still greets you on the map), and a hero with a favour to ask waits where he asks it.</summary>
         public static bool AtPlace(CharacterData c, int hour, out HeroCityHours.Entry e)
         {
             e = default(HeroCityHours.Entry);
-            if (c == null || HearthDay.Pinned(c)) return false;
+            if (c == null) return false;
             foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { if (Asks(c)) return false; e = x; return true; }
             return false;
+        }
+
+        /// <summary>Who comes to meet you as the map opens: the pinned favourite, wherever he is; else the first by the fire.</summary>
+        public static CharacterData Greeter()
+        {
+            var his = Game.OwnedCharacters().Find(HearthDay.Pinned);
+            if (his != null) return his;
+            var l = HearthDay.ByTheFire();
+            return l.Count > 0 ? l[0] : null;
         }
 
         /// <summary>He waits somewhere on the map with a favour to ask. (Favours.AskedBy says no in Test mode, where the map still shows them.)</summary>
@@ -203,7 +212,7 @@ namespace Aetherweave
         }
 
         /// <summary>He isn't by the fire now: he is at his own place. Never while the beta is off.</summary>
-        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && (AtPlace(c, Hour, out e) || (!HearthDay.Pinned(c) && Asks(c))); }
+        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && (AtPlace(c, Hour, out e) || Asks(c)); }
 
         /// <summary>Your heroes at their own places there now.</summary>
         public static List<CharacterData> Here(Place p)

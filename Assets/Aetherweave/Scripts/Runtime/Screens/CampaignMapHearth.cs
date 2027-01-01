@@ -348,8 +348,8 @@ namespace Aetherweave
         RectTransform welcome; HearthScene welcomePlayer;
         [AutoStaticsCleanup] static string greeted;   // he speaks on the first look of an hour, not every time you come back from a place
 
-        /// <summary>Who comes to meet you: the pinned favourite, else the first by the fire (somebody with news comes first there).</summary>
-        static CharacterData Greeter() { var l = HearthDay.ByTheFire(); return l.Count > 0 ? l[0] : null; }
+        /// <summary>Who comes to meet you: the pinned favourite, wherever he is, else the first by the fire (somebody with news comes first there).</summary>
+        static CharacterData Greeter() { return HearthCity.Greeter(); }
 
         /// <summary>He stands at the foot of the map, big and close, with a word for you (Kyle, 1 Jan: the map had put everybody a step
         /// further away). Tap him to spend time or talk, without going anywhere first.</summary>
