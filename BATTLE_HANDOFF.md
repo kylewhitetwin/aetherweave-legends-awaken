@@ -122,3 +122,4 @@ Kyle asked for the places to be checked against the story, events and towers too
 - 10-8 is now the temple stair and 10-9, 10-10 its summit, without festival dress. The Weighing has no guards or our idols; tower tops have no bystanders; the Dawnfeather storm fights have no feather fans.
 - Swept all places the game uses on High and Low: no errors, at most 35 draws and 53.6k triangles. ContentVersion 391 (three event places).
 - NOT yet seen in Unity or on a phone.
+- **No humans anywhere, carvings included (Kyle, 1 Jan).** Masks, idols, shrine faces, skulls, fire pots, toys, class pictures and stone guards were redrawn as animals (jaguar, frog, rabbit, owl). Check any new face or statue against this rule. The little doll the opossum girl holds is part of her own sprite and was left.

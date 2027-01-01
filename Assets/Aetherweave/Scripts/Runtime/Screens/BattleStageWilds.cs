@@ -207,8 +207,8 @@ namespace Aetherweave
             var q = Quaternion.Euler(0f, 24f, 0f) * Quaternion.Euler(4f, 0f, -7f); var at = At(i.side, -0.15f, i.depth); var b = k[carved];
             System.Action<Vector3, Vector3, float> box = (mid, size, dark) => { int n = b.Count; b.Box(at + q * mid, size, q, 1.5f); for (; n < b.Count; n++) b.col[n] = Paint(Color.white, dark); };
             box(new Vector3(0f, 0.22f, 0f), new Vector3(1.7f, 0.44f, 1.2f), 0.8f); box(new Vector3(0f, 1.05f, 0f), new Vector3(1.16f, 1.3f, 0.72f), 1f); box(new Vector3(0f, 1.82f, 0f), new Vector3(1.42f, 0.26f, 0.92f), 1f);
-            // a face: brow, eyes, a broad mouth
-            box(new Vector3(0f, 1.42f, -0.40f), new Vector3(0.94f, 0.14f, 0.16f), 1f); box(new Vector3(0f, 1.16f, -0.41f), new Vector3(0.20f, 0.36f, 0.18f), 1f);
+            // a jaguar's face: ears, brow, eyes, a broad muzzle with its fangs
+            box(new Vector3(0f, 1.42f, -0.40f), new Vector3(0.94f, 0.14f, 0.16f), 1f); box(new Vector3(0f, 1.02f, -0.50f), new Vector3(0.62f, 0.34f, 0.34f), 1.05f); box(new Vector3(0f, 1.15f, -0.69f), new Vector3(0.24f, 0.11f, 0.06f), 0.25f); for (int s = -1; s <= 1; s += 2) { box(new Vector3(s * 0.48f, 2.08f, -0.18f), new Vector3(0.34f, 0.34f, 0.24f), 1f); box(new Vector3(s * 0.48f, 2.07f, -0.31f), new Vector3(0.18f, 0.18f, 0.03f), 0.3f); box(new Vector3(s * 0.20f, 0.74f, -0.60f), new Vector3(0.10f, 0.24f, 0.08f), 1.25f); }
             for (int s = -1; s <= 1; s += 2) { box(new Vector3(s * 0.28f, 1.22f, -0.37f), new Vector3(0.22f, 0.16f, 0.05f), 0.18f); box(new Vector3(s * 0.66f, 1.2f, -0.05f), new Vector3(0.2f, 0.5f, 0.5f), 0.9f); }
             box(new Vector3(0f, 0.80f, -0.38f), new Vector3(0.66f, 0.22f, 0.08f), 0.9f); box(new Vector3(0f, 0.80f, -0.43f), new Vector3(0.48f, 0.08f, 0.02f), 0.15f);
         }
