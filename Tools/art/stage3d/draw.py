@@ -14,7 +14,7 @@ VS='''#version 330
 in vec3 p;in vec3 n;in vec2 uv;in vec4 col;uniform mat4 VP;uniform mat4 SP;uniform vec4 st;out vec3 w;out vec3 N;out vec2 t;out vec4 c;out vec4 s;
 void main(){w=p;N=n;t=uv*st.xy+st.zw;c=col;s=SP*vec4(p,1);gl_Position=VP*vec4(p,1);}'''
 FS='''#version 330
-in vec3 w;in vec3 N;in vec2 t;in vec4 c;in vec4 s;out vec4 o;uniform sampler2D tex,bump,tex2,sh;uniform int mode;uniform vec4 col,emit;uniform float hasBump,bs,clipA,smo,shStr,time;uniform vec3 L,sun,sky,eq,gr,fog,eye;uniform vec2 fr;uniform vec4 P0,P1,P2,P3,P4,P5;
+in vec3 w;in vec3 N;in vec2 t;in vec4 c;in vec4 s;out vec4 o;uniform sampler2D tex,bump,tex2,sh;uniform int mode;uniform vec4 col,emit;uniform float hasBump,bs,clipA,smo,shStr,time;uniform vec3 L,sun,sky,eq,gr,fog,eye;uniform vec2 fr;uniform vec4 P0,P1,P2,P3,P4,P5,F0,F1,F2,F3,F4,F5;
 float shadow(vec3 nn){vec3 q=s.xyz/s.w*.5+.5;float b=max(.0012*(1-dot(nn,-L)),.0005),a=0;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)a+=texture(sh,q.xy+vec2(i,j)*.6/4096.).r<q.z-b?0.:1.;return mix(1,a/25.,shStr);}
 vec3 amb(vec3 n){return max(vec3(0),eq+(sky-eq)*(max(n.y,0)*1.0)+(gr-eq)*max(-n.y,0.));}
 //STAGE
@@ -113,7 +113,7 @@ def render(d,out,cam=(19,30,30,19.5,(0,1.4,.8)),W=1600,H=720,heroes=True,dof=Tru
             else: ctx.disable(moderngl.BLEND); fb.depth_mask=True
             if stg and not F.get('_Cutoff'): ctx.enable(moderngl.CULL_FACE); ctx.front_face='cw'
             else: ctx.disable(moderngl.CULL_FACE)
-            U(pr,ground=1 if 'Ground' in q['kind'] else 2 if 'Water' in q['kind'] else 0,VP=VP,SP=SP,st=(*q['scale'],*q['off']),tex=0,bump=1,tex2=2,sh=3,mode=0 if spr else 2 if stg else 1,col=tuple(q['color']),emit=tuple(C.get('_EmissionColor',(0,0,0,0))),hasBump=1. if b>=0 else 0.,bs=F.get('_BumpScale',1.),clipA=F.get('_Cutoff',0.),smo=F.get('_Smoothness',0.),shStr=S['shadow'],L=tuple(L),sun=tuple(np.array(S['sun'][:3])*S['power']),sky=tuple(S['sky'][:3]),eq=tuple(S['eq'][:3]),gr=tuple(S['gr'][:3]),fog=tuple(S['fog'][:3]),eye=tuple(eye),fr=(S['fs'],S['fe']),time=time,**{f'P{i}':tuple(C.get(f'_P{i}',(0,0,0,0))) for i in range(6)})
+            U(pr,ground=1 if 'Ground' in q['kind'] else 2 if 'Water' in q['kind'] else 0,VP=VP,SP=SP,st=(*q['scale'],*q['off']),tex=0,bump=1,tex2=2,sh=3,mode=0 if spr else 2 if stg else 1,col=tuple(q['color']),emit=tuple(C.get('_EmissionColor',(0,0,0,0))),hasBump=1. if b>=0 else 0.,bs=F.get('_BumpScale',1.),clipA=F.get('_Cutoff',0.),smo=F.get('_Smoothness',0.),shStr=S['shadow'],L=tuple(L),sun=tuple(np.array(S['sun'][:3])*S['power']),sky=tuple(S['sky'][:3]),eq=tuple(S['eq'][:3]),gr=tuple(S['gr'][:3]),fog=tuple(S['fog'][:3]),eye=tuple(eye),fr=(S['fs'],S['fe']),time=time,**{f'P{i}':tuple(C.get(f'_P{i}',(0,0,0,0))) for i in range(6)},**{f'F{i}':tuple(C.get(f'_F{i}',(0,0,0,0))) for i in range(6)})
             vao(pr,q).render()
     draw_queue(0,2950 if heroes else 9999)
     ctx.disable(moderngl.CULL_FACE)

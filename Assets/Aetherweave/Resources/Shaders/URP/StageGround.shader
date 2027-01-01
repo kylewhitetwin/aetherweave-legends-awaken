@@ -15,6 +15,12 @@ Shader "Aetherweave/StageGround"
         _P3 ("Shade tint (rgb)", Vector) = (1,1,1,1)
         _P4 ("Mist: top, strength, start, light through leaves", Vector) = (0,0,0,0)
         _P5 ("Mist colour, distance", Vector) = (1,1,1,0)
+        _F0 ("Fire 1: where, strength", Vector) = (0,0,0,0)
+        _F1 ("Fire 2: where, strength", Vector) = (0,0,0,0)
+        _F2 ("Fire 3: where, strength", Vector) = (0,0,0,0)
+        _F3 ("Fire 4: where, strength", Vector) = (0,0,0,0)
+        _F4 ("Fire 5: where, strength", Vector) = (0,0,0,0)
+        _F5 ("Fire 6: where, strength", Vector) = (0,0,0,0)
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Cull", Float) = 2
     }
     SubShader
@@ -27,7 +33,7 @@ Shader "Aetherweave/StageGround"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "StageCore.hlsl"
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5; float _Cull;
+            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5, _F0, _F1, _F2, _F3, _F4, _F5; float _Cull;
         CBUFFER_END
         ENDHLSL
 
@@ -87,6 +93,7 @@ Shader "Aetherweave/StageGround"
                 #endif
                 float sun = saturate(dot(n, L.direction)) * L.shadowAttenuation * AwCloud(w, _Time.y, _P2);
                 float3 light = max(SampleSH(n), 0.0) * _P3.rgb * baked * ao + L.color * sun * lerp(1.0, baked, hold);
+                light += AwFires(w, n, _Time.y, _F0, _F1, _F2, _F3, _F4, _F5) * lerp(1.0, baked, 0.6) * ao;
                 float3 c = albedo * light;
                 if (wet > 0.001)
                 {

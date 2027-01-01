@@ -143,6 +143,8 @@ namespace Aetherweave
         /// <summary>The air of a rebuilt place, set before its surfaces are made: low mist (top in metres, strength, how far from the camera it starts, light through
         /// leaves), its colour, and how strongly distance softens and pales things.</summary>
         protected Vector4 airMist; protected Color mistTint = Color.white; protected float distance;
+        /// <summary>Up to six fires whose light falls on the surfaces, on every quality: where they burn and how strongly (set before the surfaces are made).</summary>
+        protected Vector4[] hearths;
         /// <summary>Where Medium graphics' blur begins and is full, in metres from the camera (the fighters stand 16 to 24 m off).</summary>
         public float BlurFrom = 55f, BlurTo = 180f;
 
@@ -162,6 +164,7 @@ namespace Aetherweave
             if (normal != null) { m.SetTexture("_BumpMap", normal); normal.wrapMode = TextureWrapMode.Repeat; }
             m.SetFloat("_BumpScale", normal != null ? bump : 0f);
             m.SetVector("_P2", clouds);
+            if (hearths != null) for (int i = 0; i < hearths.Length && i < 6; i++) m.SetVector("_F" + i, hearths[i]);
             m.SetVector("_P4", airMist); m.SetVector("_P5", new Vector4(mistTint.r, mistTint.g, mistTint.b, distance));
             return m;
         }

@@ -10,7 +10,7 @@ G='''
 #define saturate(x) clamp(x,0.,1.)
 uniform int ground;
 '''+core+'''
-vec3 shine(vec3 al,vec3 n,vec3 fn,float baked,float wet){float q=max(dot(n,-L),0.)*shadow(normalize(N))*AwCloud(w,time,P2);vec3 li=amb(n)*baked+sun*q*mix(1.,baked,ground==1?.85:.45);vec3 c=al*li;
+vec3 shine(vec3 al,vec3 n,vec3 fn,float baked,float wet){float q=max(dot(n,-L),0.)*shadow(normalize(N))*AwCloud(w,time,P2);vec3 li=amb(n)*baked+sun*q*mix(1.,baked,ground==1?.85:.45);li+=AwFires(w,n,time,F0,F1,F2,F3,F4,F5)*mix(1.,baked,.6);vec3 c=al*li;
  if(wet>.001){vec3 V=normalize(eye-w),H=normalize(V-L);float f=1.-saturate(dot(fn,V));float bt=AwNoise(vec2(w.x*1.9-w.z*1.1,(w.z*1.9+w.x*1.1)*.35))*.7+AwNoise(w.xz*2.7+time*.25)*.3;c=mix(c,fog*baked*mix(.42,1.12,bt),wet*(.16+.55*f*f*f));c+=sun*q*wet*pow(saturate(dot(fn,H)),180.)*.7;}return c;}
 vec4 stage(vec4 a,vec3 n){vec3 fn=normalize(N);vec3 C;
  if(ground==2){float q=mix(.35,1.,shadow(fn))*AwCloud(w,time,P2);C=AwWater(w,time,normalize(eye-w),-L,sun*q,P0.rgb,P1.rgb,fog,P3.rgb,c)*mix(.72,1.,q);}

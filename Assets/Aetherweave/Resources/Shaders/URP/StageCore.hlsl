@@ -79,6 +79,20 @@ float3 AwAir(float3 c, float3 w, float3 eye, float t, float4 mist, float4 tint)
 // how much softer a far thing's picture is (mip levels)
 float AwSoft(float3 w, float3 eye, float far_) { return saturate((length(eye - w) - 27.0) / 34.0) * 2.4 * far_; }
 
+// One fire's light on a surface: f = where it burns, w = how strong (0 = none). It flickers; k tells the fires apart.
+float AwFire(float3 w, float3 n, float t, float4 f, float k)
+{
+    float3 d = f.xyz - w; float l = length(d);
+    float a = saturate(1.0 - l / (4.2 + 2.2 * f.w)); a *= a;
+    float turned = saturate(dot(n, d / max(l, 0.01)) * 0.62 + 0.38);
+    return f.w * a * turned * (0.88 + 0.12 * sin(t * (7.3 + k) + k * 2.1) * sin(t * (4.1 + k * 0.7)));
+}
+float3 AwFires(float3 w, float3 n, float t, float4 a, float4 b, float4 c, float4 d, float4 e, float4 f)
+{
+    if (a.w <= 0.0) return float3(0, 0, 0);
+    return float3(1.0, 0.50, 0.19) * 1.9 * (AwFire(w, n, t, a, 0.0) + AwFire(w, n, t, b, 1.0) + AwFire(w, n, t, c, 2.0) + AwFire(w, n, t, d, 3.0) + AwFire(w, n, t, e, 4.0) + AwFire(w, n, t, f, 5.0));
+}
+
 // Still water that moves a little: the sky in it, the dark bank close to the edge, sparkles where the sun catches. paint: light, near a bank.
 float3 AwWater(float3 w, float t, float3 V, float3 L, float3 sun, float3 deep, float3 zenith, float3 horizon, float3 bank, float4 paint)
 {

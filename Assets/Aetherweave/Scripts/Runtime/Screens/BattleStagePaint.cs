@@ -104,6 +104,15 @@ namespace Aetherweave
             f.b.Apply();
         }
 
+        /// <summary>One picture from a painted sheet of cells by cells, on an upright card. As leaves it is lit like a clump; flat, like the wall it hangs on.
+        /// v1 cuts the picture's empty top off (the friezes fill the lower two thirds of their cell).</summary>
+        protected static void Picture(StageMesh.Builder b, int cells, int cell, Vector3 foot, float w, float h, Vector3 right, bool flip, Color tint, float low, float high, bool flat = false, float v1 = 1f)
+        {
+            int i = b.Count; Foliage(b, foot, w, h, right, flip, tint, low, high); float s = 1f / cells, pad = cells == 2 ? 0.004f : 0.006f;
+            var face = new Vector3(right.z, 0f, -right.x);
+            for (int j = 0; j < 4; j++) { var u = b.uv[i + j]; b.uv[i + j] = new Vector2((cell % cells + pad + u.x * (1f - 2f * pad)) * s, (cell / cells + pad + u.y * (v1 - 2f * pad)) * s); if (flat) b.n[i + j] = face; }
+        }
+
         /// <summary>A tube through points with its own thickness and paint at each, smooth all round: trunks, roots, lianas. swell(angle, t) widens it.</summary>
         protected static void Limb(StageMesh.Builder b, Vector3[] path, System.Func<float, float> thick, System.Func<float, float, float> swell, System.Func<float, float, Color> paint, int sides, float tile)
         {

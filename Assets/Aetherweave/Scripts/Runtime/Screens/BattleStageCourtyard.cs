@@ -9,7 +9,7 @@ namespace Aetherweave
     /// Tonatitlan, then mountain ridges, a smoking volcano and the morning sky. Static scenery is merged into one mesh per material to keep draw calls low.
     /// The camera's far clip must reach about 600 m to see the sky card. By day it is the owner's warm morning; the same
     /// courtyard also stands at dusk, by night, in smoke and in the siege (Atmosphere).</summary>
-    public class CourtyardStage : StagePlace
+    public partial class CourtyardStage : StagePlace
     {
         /// <summary>The painted dawn pano in the texture pack is a dark blue night-like sky, which reads wrong for a warm
         /// morning; while this is false the sky is a vertex-coloured gradient instead.</summary>
@@ -35,8 +35,10 @@ namespace Aetherweave
         public static CourtyardStage Build(Transform root, int quality, StageChoice look)
         {
             var s = new CourtyardStage { look = look };
+            s.fresh = StageShaders; s.detail = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2);
             s.Atmosphere(root, quality);
             s.TakeSavedLight(look);
+            if (s.fresh) { s.Plaza(root, quality); return s; }
             var kit = new Kit(s);
             s.Floor(kit, root);
             s.Courtyard(kit, root, quality);
@@ -107,7 +109,9 @@ namespace Aetherweave
             else if (look.mood == StageMood.Storm) skyTint = StormCloud(skyTint, look.hour);
             else if (look.hour == StageHour.Night) moteTint = new Color(0.62f, 0.78f, 1f);
             if (look.hour != StageHour.Day || look.mood != StageMood.Clear) ClearColor = FogColor;
-            MakeSun(root, quality, sun, power, tilt, turn);
+            if (fresh) PlazaAir(ref sun, ref power, ref tilt, ref turn);
+            MakeSun(root, quality, sun, power, tilt, turn, fresh ? 0.8f : 0.7f);
+            if (fresh) PlazaFighters();
         }
 
         // ---------------------------------------------------------------- materials
@@ -315,7 +319,7 @@ namespace Aetherweave
         void Backdrop(Transform root)
         {
             var soft = UI.Soft != null ? UI.Soft.texture : null;
-            var haze = new Color(0.95f, 0.81f, 0.66f);
+            var haze = fresh ? new Color(0.94f, 0.85f, 0.74f) : new Color(0.95f, 0.81f, 0.66f);
             // one unlit mesh painted back to front (sky, sun glow, clouds, far ridge ... volcano): a single draw call.
             // Solid parts sample the middle of the soft texture (alpha 1), so they can share its material.
             var b = new StageMesh.Builder();
@@ -439,6 +443,7 @@ namespace Aetherweave
             var camPos = cam != null ? cam.transform.position : RestCam;
 
             TickShared(time, dt, camPos);
+            if (fresh) PlazaTick(time, camPos);
 
             if (smoke != null)
             {
