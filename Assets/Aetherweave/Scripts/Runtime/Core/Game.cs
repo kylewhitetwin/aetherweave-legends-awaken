@@ -950,6 +950,23 @@ namespace Aetherweave
             return n;
         }
 
+        /// <summary>Counts a repeat campaign win, and says whether it still gives hero EXP today.</summary>
+        public static bool RepeatXp()
+        {
+            int cap = DB.battle.repeatXpDailyCap;
+            if (Save.repeatXpDate != Today) { Save.repeatXpDate = Today; Save.repeatXpToday = 0; }
+            if (cap > 0 && Save.repeatXpToday >= cap) return false;
+            Save.repeatXpToday++;
+            return true;
+        }
+
+        /// <summary>Repeat campaign wins left today that give hero EXP (-1 if there is no limit).</summary>
+        public static int RepeatXpLeft()
+        {
+            int cap = DB.battle.repeatXpDailyCap;
+            return cap <= 0 ? -1 : Save.repeatXpDate != Today ? cap : Mathf.Max(0, cap - Save.repeatXpToday);
+        }
+
         /// <summary>Gems for a repeat campaign clear: the usual amount for the first few each day, then none.</summary>
         public static int RepeatGems()
         {
@@ -957,7 +974,7 @@ namespace Aetherweave
             if (Save.repeatGemsDate != Today) { Save.repeatGemsDate = Today; Save.repeatGemsToday = 0; }
             if (cfg.repeatGemsDailyCap > 0 && Save.repeatGemsToday >= cfg.repeatGemsDailyCap) return 0;
             Save.repeatGemsToday++;
-            return cfg.repeatGems;
+            return cfg.repeatGems;   // 0 since 31 Dec: repeats pay no gems
         }
 
         /// <summary>Fang Crystals for the repeat clear just counted by RepeatGems: only the last one of the day that pays (Kyle, 30 Dec).</summary>
@@ -973,7 +990,7 @@ namespace Aetherweave
         public static int RepeatGemsLeft()
         {
             var cfg = DB.battle;
-            if (cfg.repeatGemsDailyCap <= 0) return -1;
+            if (cfg.repeatGemsDailyCap <= 0 || cfg.repeatGems <= 0) return -1;
             return Save.repeatGemsDate != Today ? cfg.repeatGemsDailyCap : Mathf.Max(0, cfg.repeatGemsDailyCap - Save.repeatGemsToday);
         }
 

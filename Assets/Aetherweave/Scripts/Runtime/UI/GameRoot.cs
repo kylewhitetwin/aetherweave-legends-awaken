@@ -241,7 +241,7 @@ namespace Aetherweave
         static string StaminaLabel()
         {
             int s = Account.SecondsToNext;
-            string sub = s <= 0 ? "<color=#78dc8c>Full</color>" : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
+            string sub = s <= 0 ? (Account.SecondsToOverflow > 0 ? "<color=#78dc8c>Full, +" + (Account.Stamina - Account.MaxStamina) + " extra</color>" : "<color=#78dc8c>Full</color>") : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
             return Account.Stamina + "/" + Account.MaxStamina + "\n<size=" + (UI.Phone ? 20 : 14) + ">" + sub + "</size>";
         }
 

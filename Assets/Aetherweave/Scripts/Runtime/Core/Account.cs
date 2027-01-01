@@ -38,17 +38,29 @@ namespace Aetherweave
 
         static long RegenTicks { get { return (long)(Mathf.Max(0.05f, DB.staminaRegenMinutes) * TimeSpan.TicksPerMinute); } }
 
-        /// <summary>Applies regeneration since the last check. Stamina above the maximum (from drinks or level-ups) is kept but does not regenerate.</summary>
+        /// <summary>Where natural refill stops: the maximum, and then the overflow, 14 days of it (Kyle, 31 Dec). Drinks and level-ups can still go past it.</summary>
+        public static int StaminaTop { get { return MaxStamina + (int)(Mathf.Max(0f, DB.staminaOverflowDays) * TimeSpan.TicksPerDay / OverTicks); } }
+
+        static long OverTicks { get { return (long)(RegenTicks * (double)Mathf.Max(1f, DB.staminaOverflowSlow)); } }
+
+        /// <summary>Applies regeneration since the last check: full speed up to the maximum, then slower up to StaminaTop, so time away isn't wasted.</summary>
         public static void Tick()
         {
             if (S == null || DB == null) return;
             long now = Now;
             if (S.stamina < 0 || S.staminaStamp <= 0 || S.staminaStamp > now) { if (S.stamina < 0) S.stamina = MaxStamina; S.staminaStamp = now; return; }
-            if (S.stamina >= MaxStamina) { S.staminaStamp = now; return; }
-            long gained = (now - S.staminaStamp) / RegenTicks;
-            if (gained <= 0) return;
-            S.stamina = (int)Math.Min(MaxStamina, S.stamina + gained);
-            S.staminaStamp = S.stamina >= MaxStamina ? now : S.staminaStamp + gained * RegenTicks;
+            int max = MaxStamina, top = StaminaTop;
+            if (S.stamina >= top) { S.staminaStamp = now; return; }
+            if (S.stamina < max)
+            {
+                long gained = Math.Min((now - S.staminaStamp) / RegenTicks, max - S.stamina);
+                if (gained <= 0) return;
+                S.stamina += (int)gained; S.staminaStamp += gained * RegenTicks;
+                if (S.stamina < max) return;
+            }
+            long over = Math.Min((now - S.staminaStamp) / OverTicks, top - S.stamina);
+            if (over > 0) { S.stamina += (int)over; S.staminaStamp += over * OverTicks; }
+            if (S.stamina >= top) S.staminaStamp = now;
         }
 
         public static int Stamina { get { Tick(); return S.stamina; } }
@@ -62,6 +74,17 @@ namespace Aetherweave
                 if (S.stamina >= MaxStamina) return 0;
                 long left = RegenTicks - (Now - S.staminaStamp);
                 return Mathf.Max(0, (int)(left / TimeSpan.TicksPerSecond));
+            }
+        }
+
+        /// <summary>Seconds until the next overflow point, or 0 below the maximum and when the overflow is full too.</summary>
+        public static int SecondsToOverflow
+        {
+            get
+            {
+                Tick();
+                if (S.stamina < MaxStamina || S.stamina >= StaminaTop) return 0;
+                return Mathf.Max(1, (int)((OverTicks - (Now - S.staminaStamp)) / TimeSpan.TicksPerSecond));
             }
         }
 
@@ -81,7 +104,11 @@ namespace Aetherweave
             get
             {
                 int s = SecondsToNext;
-                if (s <= 0) return "Full";
+                if (s <= 0)
+                {
+                    int o = SecondsToOverflow;
+                    return o <= 0 ? "Full" : "Full  ·  overflow +1 in " + (o / 60) + ":" + (o % 60).ToString("00") + ", up to " + StaminaTop;
+                }
                 int full = s + (int)((MaxStamina - S.stamina - 1) * (RegenTicks / TimeSpan.TicksPerSecond));
                 return "+1 in " + (s / 60) + ":" + (s % 60).ToString("00") + "  ·  full in " + (full / 3600 > 0 ? (full / 3600) + "h " : "") + ((full / 60) % 60) + "m";
             }
@@ -92,7 +119,7 @@ namespace Aetherweave
             if (n <= 0) return true;
             Tick();
             if (S.stamina < n) return false;
-            if (S.stamina >= MaxStamina) S.staminaStamp = Now; // regen starts counting now
+            if (S.stamina >= MaxStamina && S.stamina - n < MaxStamina) S.staminaStamp = Now; // out of the overflow: the normal refill starts counting now
             S.stamina -= n;
             S.staminaSpent += n;
             AddXp(n);

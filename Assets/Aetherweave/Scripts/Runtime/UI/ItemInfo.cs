@@ -48,7 +48,7 @@ namespace Aetherweave
                     get = "The daily " + LoginUI.Title.ToLowerInvariant() + " (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
                 case ShopItemKind.Gold:
                     does = "The money of Tonatitlan, \"beans\" for short: real cacao beans, counted out in every market. Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
-                    get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
+                    get = "Daily missions, first wins in the campaign, events, towers, the Chinampa Fields, salvaging relics, and trading Aether Gems in the Shop."; break;
                 case ShopItemKind.SummonTicket:
                     does = "Pays for one summon on any hero banner instead of " + pull + " Aether Gems.";
                     get = "The Shop, events and their mini-games, towers, redeem codes, the Moonglint rebate exchange and the forge rebate on the weapon banner."; break;
@@ -84,7 +84,7 @@ namespace Aetherweave
                 case ShopItemKind.Totem5:
                     int r = k == ShopItemKind.Totem3 ? 3 : k == ShopItemKind.Totem4 ? 4 : 5;
                     does = "Ascends any " + r + "-star hero, like his own Totems. Every rank costs " + Game.DB.gacha.rankCost + " Totems and raises all stats, with a bigger jump every fifth rank.";
-                    get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 30 beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
+                    get = "The Shop's Totem Hall (a few a day, for beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
                 case ShopItemKind.FangCrystal:
                     does = "Pays for summons on the Fangforge weapon banner, which forges weapons and signature weapons.";
                     get = "The daily " + LoginUI.Title.ToLowerInvariant() + ", first clears of stages, events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
@@ -155,7 +155,7 @@ namespace Aetherweave
                 case "Fang Crystals": body = Describe(ShopItemKind.FangCrystal); break;
                 case "Moonglints": body = Describe(ShopItemKind.Moonglint); break;
                 case "Stamina":
-                    body = "<color=#e3b341><b>What it does</b></color>\nEvery battle costs stamina. It refills by itself over time: " + Account.NextText + ".\n\n<color=#e3b341><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
+                    body = "<color=#e3b341><b>What it does</b></color>\nEvent battles cost stamina. It refills by itself over time: " + Account.NextText + ". Once full it keeps filling at half speed for " + Game.DB.staminaOverflowDays.ToString("0.#") + " days, up to " + Account.StaminaTop.ToString("N0") + ".\n\n<color=#e3b341><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
                     break;
                 case "Forge rebate":
                     var g = Game.DB.gacha;

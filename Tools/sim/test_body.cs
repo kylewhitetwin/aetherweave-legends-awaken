@@ -360,13 +360,23 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   db.bonusStories.Clear(); SetSave.Invoke(null,new object[]{keep}); }
 // repeat clears pay gems only for the first few each day
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  int kg=db.battle.repeatGems, kf=db.battle.repeatFangs;
+  Check(kg==0&&kf==0&&!db.battle.repeatBeans,"a repeated campaign battle pays no gems, Fangs or beans"); SetSave.Invoke(null,new object[]{Game.NewSave()});
+  Check(Game.RepeatGems()==0&&Game.RepeatFangs()==0&&Game.RepeatGemsLeft()==-1,"and says nothing of a daily count");
+  { var dm=DailyMissions.All[0]; int g0=Game.Save.gems, b0=Game.Save.gold, bn=DailyMissions.Beans; bool c1=DailyMissions.Claim(dm), c2=DailyMissions.Claim(dm); Check(c1&&!c2&&Game.Save.gems==g0+40&&Game.Save.gold==b0+bn&&bn>=250,"a daily mission pays 40 gems and its beans, once ("+bn+")");
+    { var sv=Game.Save; var cl=new List<string>(sv.cleared); int cs=sv.missionClearsStart; bool tmo=TestMode.On; TestMode.Set(false);
+      sv.cleared.Clear(); sv.missionClearsStart=0; var m3=DailyMissions.All[2]; bool early=m3.target==ScreenId.Campaign&&!DailyMissions.Done(m3); sv.cleared.Add("1-1"); early=early&&DailyMissions.Done(DailyMissions.All[2]);
+      sv.cleared.Add("1-8"); var m4=DailyMissions.All[2]; Check(early&&m4.target==ScreenId.Events&&m4.goal==60&&m4.id==m3.id,"the third daily mission is a story mission until events open at 1-8, then 60 stamina, and Go opens Events");
+      sv.cleared.Clear(); sv.cleared.AddRange(cl); sv.missionClearsStart=cs; TestMode.Set(tmo); }
+    Check(DailyMissions.BeansIn(0)==250&&DailyMissions.BeansIn(5)==625&&DailyMissions.BeansIn(10)==1000&&DailyMissions.BeansIn(14)==1000,"mission beans grow from 250 in Chapter I to 1,000 in Chapter XI, and stay there"); }
+  db.battle.repeatGems=15; db.battle.repeatFangs=1;   // the daily count still works if repeats ever pay again
   SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;
   int fg=0, fgAt=0; for(int i=0;i<15;i++){ paid+=Game.RepeatGems(); int q=Game.RepeatFangs(); fg+=q; if(q>0) fgAt=i+1; }
   Check(fg==db.battle.repeatFangs && fgAt==db.battle.repeatGemsDailyCap,"the day's tenth repeat clear, and only that one, gives a Fang Crystal ("+fg+" at "+fgAt+")");
   { int g1=Game.Save.gems, f1=Game.Save.fangCrystals; string said=Shop.Grant(new ShopItem{kind=ShopItemKind.Gems,amount=400,fangs=2},null); Check(Game.Save.gems==g1+400&&Game.Save.fangCrystals==f1+2&&said.Contains("2 Fang Crystals"),"the Aether Chest gives 400 gems and 2 Fang Crystals ("+said+")"); }
   Check(paid==db.battle.repeatGems*db.battle.repeatGemsDailyCap && Game.RepeatGemsLeft()==0,"repeat gems stop after "+db.battle.repeatGemsDailyCap+" clears a day ("+paid+")");
   Game.Save.repeatGemsDate="2000-01-01"; Check(Game.RepeatGemsLeft()==db.battle.repeatGemsDailyCap && Game.RepeatGems()==db.battle.repeatGems,"the count resets the next day");
-  SetSave.Invoke(null,new object[]{keep}); }
+  db.battle.repeatGems=kg; db.battle.repeatFangs=kf; SetSave.Invoke(null,new object[]{keep}); }
 // Weaver's Path: days open one by one, claims pay once, 24 claims give the 4-Star Selector
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
   var ws=Game.NewSave(); ws.allUnlocked=true; SetSave.Invoke(null,new object[]{ws});
@@ -490,11 +500,11 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   WS.battlesWon+=30; WeeklyQuests.Count("gift");
   Check(WeeklyQuests.Points==20 && WeeklyQuests.CanClaim(0) && !WeeklyQuests.CanClaim(1),"30 wins (15) and a gift (5) open the 20-point chest only ("+WeeklyQuests.Points+")");
   int g0=WS.gems, gold0=WS.gold; var lines=WeeklyQuests.Claim(0);
-  Check(lines!=null && WS.gems==g0+50 && WS.gold==gold0+1000 && WeeklyQuests.Claimed(0) && WeeklyQuests.Claim(0)==null,"a chest pays once");
+  Check(lines!=null && WS.gems==g0+100 && WS.gold==gold0+1000 && WeeklyQuests.Claimed(0) && WeeklyQuests.Claim(0)==null,"a chest pays once");
   for(int k=0;k<3;k++) WeeklyQuests.Count("dailyclaims");
   Check(WeeklyQuests.Points==26 && WeeklyQuests.DailyClaims==3,"each daily mission claimed adds 2 points");
   int wgem=0; foreach(var wc in WeeklyQuests.Chests) foreach(var wr in wc.rewards) if(wr.kind==ShopItemKind.Gems) wgem+=wr.amount;
-  Check(wgem==500 && WeeklyQuests.Chests[4].points==WeeklyQuests.MaxPoints,"the chests hold 500 gems in all, the last at 100 points");
+  Check(wgem==900 && WeeklyQuests.Chests[4].points==WeeklyQuests.MaxPoints,"the chests hold 900 gems in all, the last at 100 points");
   int wsum=0; foreach(var wq in WeeklyQuests.All) wsum+=wq.points;
   Check(wsum>=WeeklyQuests.MaxPoints+15,"the quests alone can fill the track with room to spare ("+wsum+")");
   WS.weekStart="2000-01-03"; WeeklyQuests.Tick();
@@ -1181,6 +1191,23 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
   Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
   hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }
+{ // repeats: EXP ten times a day, no seeds; event trials drop them (Kyle, 31 Dec)
+  string xd=Game.Save.repeatXpDate; int xt=Game.Save.repeatXpToday; Game.Save.repeatXpDate=""; int paidXp=0;
+  for(int k=0;k<25;k++) if(Game.RepeatXp()) paidXp++;
+  Check(paidXp==10&&Game.RepeatXpLeft()==0,"repeats: the first ten a day give hero EXP ("+paidXp+")");
+  Game.Save.repeatXpDate="2000-01-01"; Check(Game.RepeatXpLeft()==10&&Game.RepeatXp(),"repeats: the EXP count starts again the next day");
+  Game.Save.repeatXpDate=xd; Game.Save.repeatXpToday=xt;
+  Func<int> seedN=()=>{ int n=0; foreach(var id in new[]{"cacao","maguey","metz","amaranth","marigold"}) n+=Farm.Count(Farm.SeedId(id)); return n; };
+  int sd0=seedN(); for(int k=0;k<200;k++) Farm.StageSeeds(true,false); Check(seedN()==sd0,"seeds: a repeated campaign boss gives none");
+  Farm.StageSeeds(true,true); Check(seedN()>=sd0+2,"seeds: a campaign boss's first clear still gives two rare ones");
+  float rv=UnityEngine.Random.value; var got3=new List<int>();   // the stub's dice are set by hand
+  foreach(var v in new[]{0.1f,0.32f,0.5f}) { UnityEngine.Random.value=v; sd0=seedN(); Farm.EventBossSeeds(3); got3.Add(seedN()-sd0); } UnityEngine.Random.value=rv;
+  Check(got3[0]==6&&got3[1]==3&&got3[2]==0,"seeds: three event trials roll 30% for a rare seed and 35% for a common one, each ("+got3[0]+", "+got3[1]+", "+got3[2]+")");
+  Check(EventSys.DropsSeeds(new EventMission{kind=EventMissionKind.Trial})&&!EventSys.DropsSeeds(new EventMission{kind=EventMissionKind.Battle}),"seeds: event trials drop them, event battles don't"); }
+{ // a tower floor pays beans and EXP once (Kyle, 31 Dec)
+  var tw=new TowerData(); tw.id="ttest"; for(int k=0;k<4;k++) tw.floors.Add(new TowerFloor()); var ts=TowerSys.Save(tw); ts.cleared=2;
+  Check(TowerSys.Pays(tw,2)&&!TowerSys.Pays(tw,1)&&!TowerSys.Pays(tw,0),"towers: the next floor pays beans and EXP, a cleared one doesn't");
+  TowerSys.Win(tw,2); Check(!TowerSys.Pays(tw,2)&&TowerSys.Pays(tw,3),"towers: once won, a floor stops paying and the next one starts"); Game.Save.towers.Remove(ts); }
 { // shared limited pity, clock guard, stamina in UTC (owner, 23 Dec)
   var SP=Game.Save; var la=new BannerData{id="ltA",name="A",limited=true}; var lb=new BannerData{id="ltB",name="B",limited=true};
   db.gacha.banners.Add(la); db.gacha.banners.Add(lb);
@@ -1196,7 +1223,19 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   SP.latestSeen=DateTime.Now.AddDays(40).Ticks;
   Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
   SP.latestSeen=ls0;
-  Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
+  { int g0=SP.gems, s0=SP.stamina, rc=SP.refillCount; string rd=SP.refillDate; SP.gems=500; SP.refillDate=""; bool a1=Account.RefillWithGems(), a2=Account.RefillWithGems();
+    Check(a1&&!a2&&SP.gems==400,"stamina: a gem refill costs 100, once a day"); SP.gems=g0; SP.stamina=s0; SP.refillCount=rc; SP.refillDate=rd; }
+  Check(SP.staminaUtc,"stamina: the save counts stamina in UTC");
+  { int st0=SP.stamina; long sp0=SP.staminaStamp; int xp0=SP.accountXp, sp1=SP.staminaSpent; int mx=Account.MaxStamina, tp=Account.StaminaTop; long mn=TimeSpan.TicksPerMinute, u=DateTime.UtcNow.Ticks;
+    Check(tp==mx+14*24*60/8,"stamina: overflow holds 14 days at one every 8 minutes ("+mx+", "+tp+")");
+    SP.stamina=mx-10; SP.staminaStamp=u-39*mn; Check(Account.Stamina==mx-1,"stamina: below full it refills as before, one every 4 minutes");
+    SP.stamina=mx-10; SP.staminaStamp=u-(40+80)*mn; Check(Account.Stamina==mx+10 && Account.SecondsToNext==0 && Account.SecondsToOverflow>0,"stamina: past full it goes on at half speed");
+    SP.stamina=0; SP.staminaStamp=u-60*24*30*mn; Check(Account.Stamina==tp && Account.SecondsToOverflow==0,"stamina: a month away stops at the overflow's top");
+    SP.stamina=mx; SP.staminaStamp=u-60*24*7*mn; Check(Account.Stamina==mx+1260,"stamina: a week away from a full bar saves 1,260");
+    SP.stamina=tp+50; SP.staminaStamp=u-600*mn; Check(Account.Stamina==tp+50,"stamina: drinks past the top are kept, and don't grow");
+    SP.accountXp=0; int m1=Account.MaxStamina; SP.stamina=m1+5; SP.staminaStamp=u-7*mn; Account.Spend(10); Check(Account.Stamina==m1-5,"stamina: spending out of the overflow gives no free points");
+    SP.stamina=m1+40; SP.staminaStamp=u-7*mn; Account.Spend(10); Check(SP.stamina==m1+30 && Account.SecondsToOverflow<=61,"stamina: spending inside it keeps the wait already done");
+    SP.stamina=st0; SP.staminaStamp=sp0; SP.accountXp=xp0; SP.staminaSpent=sp1; } }
 { var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && c.id!="lin" && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
   Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish (Lin waits for his; "+string.Join(",",noTrait.ToArray())+")"); }
 // Chapter XI (26 Dec): a duel (soloHero) fights one hero alone, a loan if not owned; a split team (excludeTeamOf) rests who fought its pair

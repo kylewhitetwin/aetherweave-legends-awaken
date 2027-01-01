@@ -35,11 +35,11 @@ namespace Aetherweave
             var leaf = UI.Image(p, Color.white, UI.StaminaIcon != null ? UI.StaminaIcon : UI.Diamond, "Leaf"); leaf.preserveAspect = true; leaf.raycastTarget = false; ResultsUI.At(leaf.rectTransform, 10, 16, 126, 126);
             int have = Account.Stamina, max = Account.MaxStamina, full = Account.SecondsToFull;
             ResultsUI.Line(p, have + " / " + max, 56, UI.Ink, 160, 8, 500, 74, false, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
-            ResultsUI.Line(p, full <= 0 ? "Full" : "Full in " + (full >= 3600 ? full / 3600 + " h " : "") + Mathf.Max(1, full / 60 % 60) + " m", 30, UI.Parchment, 660, 26, 510, 44, false, TextAnchor.MiddleRight);
+            ResultsUI.Line(p, full <= 0 ? (have < Account.StaminaTop ? "Full, still filling to " + Account.StaminaTop.ToString("N0") : "Full") : "Full in " + (full >= 3600 ? full / 3600 + " h " : "") + Mathf.Max(1, full / 60 % 60) + " m", 30, UI.Parchment, 660, 26, 510, 44, false, TextAnchor.MiddleRight);
             var bar = UI.Node("Bar", p); ResultsUI.At(bar, 160, 90, 1010, 36);
             UI.Fill((RectTransform)Widgets.Bar(bar, max > 0 ? Mathf.Clamp01(have / (float)max) : 0f, UI.JadeBright, 36).transform.parent);
             bool needs = !string.IsNullOrEmpty(reason);
-            ResultsUI.Line(p, needs ? reason : "Story missions are free. One point comes back every " + db.staminaRegenMinutes.ToString("0.#") + " minutes.", needs ? 31 : 28, needs ? (Color)new Color32(255, 154, 138, 255) : UI.Parchment, 10, 152, 1160, 48, false);
+            ResultsUI.Line(p, needs ? reason : "Story missions are free. One point comes back every " + db.staminaRegenMinutes.ToString("0.#") + " minutes" + (db.staminaOverflowDays > 0f ? ", and more slowly past full." : "."), needs ? 31 : 28, needs ? (Color)new Color32(255, 154, 138, 255) : UI.Parchment, 10, 152, 1160, 48, false);
 
             int drinks = Game.Save.staminaDrinks, today = Farm.StaminaItemsLeft();
             Card(p, 0, AccountScreen.IconFor(ShopItemKind.StaminaDrink), "Stamina Drink", "+" + (db.shop != null ? db.shop.staminaDrink : 60),

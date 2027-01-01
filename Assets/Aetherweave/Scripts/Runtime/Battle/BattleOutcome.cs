@@ -93,8 +93,9 @@ namespace Aetherweave
                 var cfg = Cfg;
                 var main = stage.Mission;   // a second fight clears, and pays for, the mission it ends
                 Game.Save.battlesWon++;
-                int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(main.id);
+                int accXp = first ? 20 + stage.level * 2 : 0;   // first wins only: each account level fills the stamina bar, so repeats would farm stamina (Kyle, 31 Dec)
+                int levelsUp = Account.AddXp(accXp);
                 if (first) Game.Save.cleared.Add(main.id);
                 int threads = first ? BeyondShop.OnStageCleared(main) : 0;   // Bound from Beyond: a chapter's last stage pays once
                 StageRules.RecordWin(main, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
@@ -106,8 +107,8 @@ namespace Aetherweave
                 bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer
                 int starGems = Game.SetStars(main.id, 3) < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
-                int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
-                int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+                int gold = first || cfg.repeatBeans ? cfg.goldBase + stage.level * cfg.goldPerLevel : 0;   // repeats pay none: the daily missions do (Kyle, 31 Dec)
+                int xp = first || Game.RepeatXp() ? cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel : 0;   // ten repeats a day (Kyle, 31 Dec)
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
                 Game.Save.gems += gems; Game.Save.gold += gold; Game.Save.fangCrystals += fangs;
                 var levelled = new List<string>();
@@ -139,18 +140,20 @@ namespace Aetherweave
                     rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
                 }
                 if (fangs > 0) rewards.Add(new ResultsUI.Reward(Game.DB.fangIcon != null ? Game.DB.fangIcon : UI.Diamond, Color.white, "×" + fangs, "Fang Crystals"));
-                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
+                if (gold > 0) rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 if (!quiet)
                 {
-                    rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+                    if (xp > 0) rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                     rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
                 }
-                rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
+                if (accXp > 0) rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + accXp, "Account EXP"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
                 // owner, 20 Dec: "First clear!" is a tag on the stage plaque, Account EXP a reward; only what's left stays as a (bigger) note
                 if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
+                int xpLeft = Game.RepeatXpLeft();
+                if (!first && xpLeft >= 0) notes.Add(xp == 0 ? "No more EXP from practice today. Come back tomorrow" : xpLeft == 0 ? "That was today's last practice win with EXP" : "Practice wins with EXP left today: " + xpLeft);
                 var seedNote = Farm.StageSeeds(stage.isBoss, first);   // the Chinampa Fields' seeds
                 if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
                 if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");
@@ -224,12 +227,12 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
-        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
+        /// <summary>Hero EXP, bond and beans, shared by event and tower wins. With pays false (a tower floor cleared before) only bond.</summary>
+        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds, bool pays = true)
         {
             var cfg = Cfg;
-            gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
-            xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+            gold = pays ? cfg.goldBase + stage.level * cfg.goldPerLevel : 0;
+            xp = pays ? cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel : 0;
             Game.Save.gold += gold;
             HeroesEarn(eng.heroes, xp, cfg.bondPerBattle, levelled, bonds);
         }
@@ -295,16 +298,17 @@ namespace Aetherweave
         void EndTower()
         {
             Game.Save.battlesWon++;
+            bool pays = TowerSys.Pays(tower, floor);
             var lines = TowerSys.Win(tower, floor);
             int gold, xp;
             var levelled = new List<string>();
             var bonds = new List<string>();
-            HeroRewards(out gold, out xp, levelled, bonds);
+            HeroRewards(out gold, out xp, levelled, bonds, pays);
             Game.Commit();
             AudioManager.I.Sfx("coin");
             var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
-            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+            if (gold > 0) rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
+            if (xp > 0) rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
             var notes = new List<string>(lines);   // the tower's own floor rewards
             int next = floor + 1;
             // Next floor when it can be fought; otherwise back to the tower (with Team, if the team is the problem)

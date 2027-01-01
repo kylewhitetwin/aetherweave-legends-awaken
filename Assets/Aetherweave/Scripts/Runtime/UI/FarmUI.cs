@@ -117,7 +117,7 @@ namespace Aetherweave
                     b.interactable = sale && Game.Save.gold >= price * n;
                 }
             }
-            UI.Size(UI.Text(parent, "Cacao, maguey and Metzxochitl seeds aren't sold: they come from bosses and events.", 20, UI.Mute), -1, 36);
+            UI.Size(UI.Text(parent, "Cacao, maguey and Metzxochitl seeds aren't sold: they come from a boss's first clear, and from event trials.", 20, UI.Mute), -1, 36);
         }
 
         static void Sell(Farm.CropDef c, int n, Action refresh)
@@ -156,8 +156,8 @@ namespace Aetherweave
                 + "Grows in " + Hrs(c.hours) + (c.night ? " of darkness (only after dark)" : "") + " · " + c.yield + " per harvest\n"
                 + "Sells for " + Farm.SellPrice(c) + " cacao beans at the Tianguis\n"
                 + "Cooks into: " + (uses.Count > 0 ? string.Join(", ", uses.ToArray()) : "nothing yet; sell it");
-            string seeds = c.rare ? "Rare seeds aren't sold: a boss stage's first clear gives 2 (a repeat sometimes gives 1), and events give more."
-                : c.seedLevel > 0 ? "Seeds: " + Farm.SeedPrice(c) + " cacao beans at the Tianguis from account level " + c.seedLevel + "; any campaign win may drop one."
+            string seeds = c.rare ? "Rare seeds aren't sold: a boss stage's first clear gives 2. Event trials sometimes drop one, and event stores sell them."
+                : c.seedLevel > 0 ? "Seeds: " + Farm.SeedPrice(c) + " cacao beans at the Tianguis from account level " + c.seedLevel + "; first campaign wins and event trials may drop one."
                 : "Seeds: " + Farm.SeedPrice(c) + " cacao beans at the Tianguis.";
             HeroInfoPopups.Card(c.name, c.color, ElementInfo.Name(c.element) + " crop" + (c.rare ? " · rare" : ""), box, seeds + " Tenders can make it grow faster or give more.", 200);
         }

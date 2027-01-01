@@ -396,17 +396,30 @@ namespace Aetherweave
             return string.Join(", ", parts.ToArray());
         }
 
-        /// <summary>Seeds from a campaign win: a boss's first clear gives 2 rare seeds (30% for 1 on a repeat); any win
-        /// has a 35% chance of an amaranth or marigold seed. Returns a note for the results, or null.</summary>
-        public static string StageSeeds(bool boss, bool first)
+        /// <summary>Seeds from a campaign mission's first clear: 2 rare ones from a boss, and a 35% chance of an amaranth or marigold
+        /// seed. Repeats give none: event bosses do (Kyle, 31 Dec). Returns a note for the results, or null.</summary>
+        public static string StageSeeds(bool boss, bool first) { return first ? GiveSeeds(boss ? 2 : 0, Random.value < CommonSeedChance ? 1 : 0) : null; }
+
+        public const float RareSeedChance = 0.3f, CommonSeedChance = 0.35f;
+
+        /// <summary>Seeds from event bosses, fought or skipped: each win has a 30% chance of a rare seed and 35% of an amaranth or marigold one.</summary>
+        public static string EventBossSeeds(int wins)
+        {
+            int rare = 0, common = 0;
+            for (int i = 0; i < wins; i++) { if (Random.value < RareSeedChance) rare++; if (Random.value < CommonSeedChance) common++; }
+            return GiveSeeds(rare, common);
+        }
+
+        static string GiveSeeds(int rare, int common)
         {
             var parts = new List<string>();
-            if (boss && (first || Random.value < 0.3f)) parts.Add(GiveRareSeeds(first ? 2 : 1));
-            if (Random.value < 0.35f)
+            if (rare > 0) parts.Add(GiveRareSeeds(rare));
+            int am = 0; for (int i = 0; i < common; i++) if (Random.value < 0.5f) am++;
+            foreach (var kv in new[] { new KeyValuePair<string, int>("amaranth", am), new KeyValuePair<string, int>("marigold", common - am) })
             {
-                var c = Random.value < 0.5f ? "amaranth" : "marigold";
-                Add(SeedId(c), 1);
-                parts.Add("+1 " + Crop(c).name + " seed");
+                if (kv.Value <= 0) continue;
+                Add(SeedId(kv.Key), kv.Value);
+                parts.Add("+" + kv.Value + " " + Crop(kv.Key).name + " seed" + (kv.Value > 1 ? "s" : ""));
             }
             if (parts.Count == 0) return null;
             Game.Commit();

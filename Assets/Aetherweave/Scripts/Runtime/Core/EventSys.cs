@@ -106,6 +106,9 @@ namespace Aetherweave
         /// <summary>Event currency for every Plume Snatcher caught or heart freed, every win.</summary>
         public const int SnatcherReward = 3;
 
+        /// <summary>An event's bosses are its trials: they drop seeds for the Chinampa Fields (Kyle, 31 Dec).</summary>
+        public static bool DropsSeeds(EventMission m) { return m != null && m.kind == EventMissionKind.Trial; }
+
         /// <summary>Grants mission rewards after a win and returns lines describing them.</summary>
         public static List<string> Win(EventData e, EventMission m, BattleEngine fight = null)
         {
@@ -119,6 +122,7 @@ namespace Aetherweave
                 if (fight.Caught > 0) { int back = fight.Caught * SnatcherReward; s.currency += back; lines.Add((fight.Caught == 1 ? "A Snatcher" : fight.Caught + " Snatchers") + " caught: " + e.currencyName + "s  <b>+" + back + "</b>"); }
             }
             if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.currencyName + "s  <b>+" + m.currencyReward + "</b>"); }
+            if (DropsSeeds(m)) { var seeds = Farm.EventBossSeeds(1); if (seeds != null) lines.Add("<color=#9fe08a>" + seeds + "</color>"); }
             if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
             if (!s.firstClaimed.Contains(m.id))
             {
@@ -169,6 +173,7 @@ namespace Aetherweave
             if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
             lines.Add("Beans  <b>+" + gold.ToString("N0") + "</b>");
             lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
+            if (DropsSeeds(m)) { var seeds = Farm.EventBossSeeds(times); if (seeds != null) lines.Add("<color=#9fe08a>" + seeds + "</color>"); }
             if (levelled.Count > 0) lines.Add("<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
             return lines;
         }

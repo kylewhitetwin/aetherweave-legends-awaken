@@ -205,9 +205,13 @@ namespace Aetherweave
         public int staminaPerLevel = 2;
         [Tooltip("Minutes to regain one stamina.")]
         public float staminaRegenMinutes = 4f;
+        [Tooltip("Overflow: how many days stamina keeps refilling past the maximum. 0 = it stops at full.")]
+        public float staminaOverflowDays = 14f;
+        [Tooltip("Overflow refills this many times slower than the normal bar.")]
+        public float staminaOverflowSlow = 2f;
         [Tooltip("Gem price of a full stamina refill.")]
-        public int staminaRefillGems = 40;
-        public int staminaRefillsPerDay = 3;
+        public int staminaRefillGems = 100;   // was 40, three a day: spent in an event a refill earned back more than it cost (Kyle, 31 Dec)
+        public int staminaRefillsPerDay = 1;
         [Tooltip("Account EXP needed for level 2. Each level needs this much more.")]
         public int accountXpBase = 100;
         public int accountXpStep = 25;

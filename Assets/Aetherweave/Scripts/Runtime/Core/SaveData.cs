@@ -182,7 +182,7 @@ namespace Aetherweave
         // stage star ratings (id = stage id, count = best stars 1-3) and daily missions
         public List<PurchaseCount> stageStars = new List<PurchaseCount>();
         public string missionDate = "";
-        public int missionWinsStart, missionStaminaStart;
+        public int missionWinsStart, missionStaminaStart, missionClearsStart;
         public List<string> missionClaimed = new List<string>();
         public string playerName = "Weaver", title = "Last Weaver", created = "";
         public List<string> redeemed = new List<string>();
@@ -252,6 +252,9 @@ namespace Aetherweave
         public List<StageTeam> stageTeams = new List<StageTeam>();   // Chapter XI's split teams (StageRules)
         public List<string> mapFinds = new List<string>();   // war room hidden finds already found (25 Dec): each once, never refilled
         public string repeatGemsDate = "", repeatFangsDate = "";
+        /// <summary>Repeat campaign wins today that paid hero EXP (Kyle, 31 Dec: ten a day).</summary>
+        public string repeatXpDate = "";
+        public int repeatXpToday;
         public int repeatGemsToday;
         public int selectors4, heartsEver, shopBuys, loginsEver;
 

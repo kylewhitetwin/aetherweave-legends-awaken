@@ -18,6 +18,9 @@ namespace Aetherweave
 
         public static bool Unlocked(TowerData t, int floor) { return TestMode.On || floor <= Cleared(t); }
 
+        /// <summary>Whether winning this floor pays beans and hero EXP: the first clear only, so no floor is worth farming (Kyle, 31 Dec). Ask before Win.</summary>
+        public static bool Pays(TowerData t, int floor) { return floor == Cleared(t); }
+
         /// <summary>Checks the current team against a floor. Returns null when it is allowed, otherwise the reason.</summary>
         public static string TeamProblem(TowerData t, int floor)
         {
@@ -57,7 +60,7 @@ namespace Aetherweave
                     if (got != null) lines.Add(got);
                 }
             }
-            else lines.Add("<color=#cbb99e>Already cleared: no floor rewards this time.</color>");
+            else lines.Add("<color=#cbb99e>Already cleared: prizes, beans and EXP are for the first clear.</color>");
             Game.Commit();
             return lines;
         }

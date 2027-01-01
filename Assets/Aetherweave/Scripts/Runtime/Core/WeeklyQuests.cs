@@ -7,7 +7,7 @@ namespace Aetherweave
     /// <summary>
     /// Weekly Quests (owner, 23 Dec): a set of quests that resets every Monday at local midnight. Each finished quest
     /// gives Weekly Points, and every daily mission claimed this week adds 2 more; chests open on a points track at
-    /// 20 / 40 / 60 / 80 / 100. Rewards are a balanced mix: about 500 gems and a Summon Ticket a week, plus materials.
+    /// 20 / 40 / 60 / 80 / 100. Rewards are a balanced mix: 900 gems and a Summon Ticket a week, plus materials.
     ///
     /// Progress is read from lifetime counters (the save's own totals, and <see cref="Count"/> for the rest), measured
     /// from where they stood when the week began, as the daily missions do.
@@ -143,14 +143,14 @@ namespace Aetherweave
 
         static ShopItem It(ShopItemKind k, int n) { return new ShopItem { kind = k, amount = n, displayName = k.ToString() }; }
 
-        /// <summary>The five chests: about 500 gems and one Summon Ticket in all, with a spread of materials.</summary>
+        /// <summary>The five chests: 900 gems and one Summon Ticket in all, with a spread of materials.</summary>
         public static readonly Chest[] Chests =
         {
-            new Chest { points = 20,  rewards = new[] { It(ShopItemKind.Gems, 50),  It(ShopItemKind.Gold, 1000), It(ShopItemKind.SkillScroll, 2) } },
-            new Chest { points = 40,  rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.BondTreat, 2), It(ShopItemKind.StaminaDrink, 1) } },
-            new Chest { points = 60,  rewards = new[] { It(ShopItemKind.Gems, 150), It(ShopItemKind.ElderTome, 1), It(ShopItemKind.Totem3, 10) } },
-            new Chest { points = 80,  rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.Gold, 1500), It(ShopItemKind.SkillScroll, 3) } },
-            new Chest { points = 100, rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.SummonTicket, 1), It(ShopItemKind.Totem4, 5) } },
+            new Chest { points = 20,  rewards = new[] { It(ShopItemKind.Gems, 100),  It(ShopItemKind.Gold, 1000), It(ShopItemKind.SkillScroll, 2) } },
+            new Chest { points = 40,  rewards = new[] { It(ShopItemKind.Gems, 150), It(ShopItemKind.BondTreat, 2), It(ShopItemKind.StaminaDrink, 1) } },
+            new Chest { points = 60,  rewards = new[] { It(ShopItemKind.Gems, 200), It(ShopItemKind.ElderTome, 1), It(ShopItemKind.Totem3, 10) } },
+            new Chest { points = 80,  rewards = new[] { It(ShopItemKind.Gems, 200), It(ShopItemKind.Gold, 1500), It(ShopItemKind.SkillScroll, 3) } },
+            new Chest { points = 100, rewards = new[] { It(ShopItemKind.Gems, 250), It(ShopItemKind.SummonTicket, 1), It(ShopItemKind.Totem4, 5) } },
         };
 
         public static bool Claimed(int i) { Tick(); return S.weekClaimed != null && S.weekClaimed.Contains(i); }
