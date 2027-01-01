@@ -1,0 +1,28 @@
+using System; using System.IO; using System.Collections.Generic; using System.Globalization; using System.Text; using UnityEngine; using Aetherweave;
+static class D{
+ static readonly string RES=Environment.GetEnvironmentVariable("AW")+"/Assets/Aetherweave/Resources/";
+ static Dictionary<string,UnityEngine.Object> cache=new Dictionary<string,UnityEngine.Object>();
+ static UnityEngine.Object Load(string p,Type t){ UnityEngine.Object o; if(cache.TryGetValue(p+t.Name,out o)) return o; o=null;
+  if(t==typeof(RenderRefs)){ Func<string,Material> M=n=>new Material(new Shader{name=n}); o=new RenderRefs{lit=M("lit"),litBump=M("lit"),litEmit=M("lit"),water=M("water")}; }
+  else if(t==typeof(Texture2D)){ foreach(var e in new[]{".png",".jpg"}) if(File.Exists(RES+p+e)){ var b=new byte[24]; using(var f=File.OpenRead(RES+p+e)) f.Read(b,0,24); o=new Texture2D((b[18]<<8)|b[19],(b[22]<<8)|b[23]){name=RES+p+e}; break; } }
+  else if(t==typeof(Shader)){ foreach(var d in new[]{"",}) if(File.Exists(RES+p+".shader")) o=new Shader{name="Aetherweave/"+Path.GetFileName(p),isSupported=true}; }
+  cache[p+t.Name]=o; return o; }
+ static string F(float x){return x.ToString("R",CultureInfo.InvariantCulture);}
+ static string C(Color c){return "["+F(c.r)+","+F(c.g)+","+F(c.b)+","+F(c.a)+"]";}
+ static Dictionary<Texture,int> tid=new Dictionary<Texture,int>(); static List<string> tj=new List<string>(); static string O;
+ static string T(Texture t){ if(ReferenceEquals(t,null)) return "-1"; int i; if(tid.TryGetValue(t,out i)) return i.ToString(); i=tid.Count; tid[t]=i; var t2=t as Texture2D;
+  if(t.name!=null&&t.name.StartsWith("/")) tj.Add("{\"file\":\""+t.name+"\",\"clamp\":"+(t.wrapMode==TextureWrapMode.Clamp?1:0)+"}");
+  else if(t2!=null&&t2.px!=null){ var b=new byte[t2.px.Length*4]; for(int k=0;k<t2.px.Length;k++){b[k*4]=t2.px[k].r;b[k*4+1]=t2.px[k].g;b[k*4+2]=t2.px[k].b;b[k*4+3]=t2.px[k].a;} File.WriteAllBytes(O+"/t"+i+".bin",b); tj.Add("{\"bin\":\"t"+i+".bin\",\"w\":"+t.width+",\"h\":"+t.height+",\"clamp\":"+(t.wrapMode==TextureWrapMode.Clamp?1:0)+"}"); }
+  else tj.Add("{}"); return i.ToString(); }
+ static void Main(string[] a){ O=a[0]; Directory.CreateDirectory(O); Resources.Loader=Load; UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline=new UnityEngine.Rendering.RenderPipelineAsset(); Camera cam=null;
+  StageChoice ch; if(!BattleStagePlaces.Parse(a[1],out ch)) { Console.WriteLine("bad place "+a[1]); return; } int q=a.Length>2?int.Parse(a[2]):2;
+  var root=new GameObject("root"); var w=System.Diagnostics.Stopwatch.StartNew(); var s=CityStage.Build(root.transform,q,ch); s.Tick(float.Parse(a.Length>3?a[3]:"3"),0.016f,cam); Console.WriteLine("built in "+w.ElapsedMilliseconds+" ms");
+  var sb=new StringBuilder(); var g=s.Grade; var fw=s.Sun.transform.rotation*new Vector3(0,0,1);
+  sb.Append("{\"sunDir\":["+F(fw.x)+","+F(fw.y)+","+F(fw.z)+"],\"sun\":"+C(s.Sun.color)+",\"power\":"+F(s.Sun.intensity)+",\"shadow\":"+F(s.Sun.shadowStrength)+",\"sky\":"+C(s.AmbientSky)+",\"eq\":"+C(s.AmbientEquator)+",\"gr\":"+C(s.AmbientGround)+",\"fog\":"+C(s.FogColor)+",\"fs\":"+F(s.FogStart)+",\"fe\":"+F(s.FogEnd)+",\"clear\":"+C(s.ClearColor)+",\"grade\":{\"exposure\":"+F(g.exposure)+",\"contrast\":"+F(g.contrast)+",\"saturation\":"+F(g.saturation)+",\"temperature\":"+F(g.temperature)+",\"bloom\":"+F(g.bloom)+",\"th\":"+F(g.bloomThreshold)+",\"vignette\":"+F(g.vignette)+",\"filter\":"+C(g.filter)+",\"ss\":"+C(g.splitShadows)+",\"sh\":"+C(g.splitHighlights)+",\"bal\":"+F(g.splitBalance)+"},\n\"pieces\":[");
+  int n=0,tris=0; bool first=true; foreach(var go in GameObject.All){ var mf=go.GetComponent<MeshFilter>(); var mr=go.GetComponent<MeshRenderer>(); if(mf==null||mr==null||mf.sharedMesh==null||mf.sharedMesh.vertices==null) continue; var m=mf.sharedMesh; var mt=mr.sharedMaterial; var p=go.transform.position; var lp=go.transform.localPosition;
+   using(var bw=new BinaryWriter(File.Create(O+"/m"+n+".bin"))){ bw.Write(m.vertices.Length); bw.Write(m.triangles.Length); for(int i=0;i<m.vertices.Length;i++){ var v=m.vertices[i]; bw.Write(v.x+lp.x);bw.Write(v.y+lp.y);bw.Write(v.z+lp.z); var nn=m.normals!=null&&i<m.normals.Length?m.normals[i]:new Vector3(0,1,0); bw.Write(nn.x);bw.Write(nn.y);bw.Write(nn.z); var u=m.uv!=null&&i<m.uv.Length?m.uv[i]:new Vector2(); bw.Write(u.x);bw.Write(u.y); var c=m.colors!=null&&i<m.colors.Length?m.colors[i]:new Color(1,1,1,1); bw.Write(c.r);bw.Write(c.g);bw.Write(c.b);bw.Write(c.a);} foreach(var t in m.triangles) bw.Write(t); }
+   tris+=m.triangles.Length/3; if(!first) sb.Append(",\n"); first=false;
+   sb.Append("{\"name\":\""+go.name+"\",\"id\":"+n+",\"kind\":\""+mt.kind+"\",\"queue\":"+mt.renderQueue+",\"color\":"+C(mt.color)+",\"tex\":"+T(mt.mainTexture)+",\"scale\":["+F(mt.mainTextureScale.x)+","+F(mt.mainTextureScale.y)+"],\"off\":["+F(mt.mainTextureOffset.x)+","+F(mt.mainTextureOffset.y)+"],\"cast\":"+(mr.shadowCastingMode==UnityEngine.Rendering.ShadowCastingMode.Off?0:1)+",\"f\":{");
+   int j=0; foreach(var kv in mt.f) sb.Append((j++>0?",":"")+"\""+kv.Key+"\":"+F(kv.Value)); sb.Append("},\"c\":{"); j=0; foreach(var kv in mt.c) sb.Append((j++>0?",":"")+"\""+kv.Key+"\":"+C(kv.Value)); foreach(var kv in mt.v) sb.Append((j++>0?",":"")+"\""+kv.Key+"\":["+F(kv.Value.x)+","+F(kv.Value.y)+","+F(kv.Value.z)+","+F(kv.Value.w)+"]"); sb.Append("},\"t\":{"); j=0; foreach(var kv in mt.t) sb.Append((j++>0?",":"")+"\""+kv.Key+"\":"+T(kv.Value)); sb.Append("}}"); n++; }
+  sb.Append("],\n\"tex\":["+string.Join(",\n",tj.ToArray())+"]}"); File.WriteAllText(O+"/scene.json",sb.ToString()); Console.WriteLine(n+" meshes, "+tris+" triangles"); }
+}

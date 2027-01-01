@@ -68,6 +68,8 @@ namespace Aetherweave
             public bool mirror;   // a borrowed set drawn facing right, flipped to face the heroes
             public Color tint = Color.white;
             public Transform shadow;
+            // the shadow the sun casts of him on the floor (places with LightsFighters)
+            public Mesh castMesh; public Material castMat; public Vector3[] castVerts; public GameObject cast;
             public MeshRenderer renderer;
             // movement (step 2)
             public Vector3 pos;          // where his feet are now
@@ -323,6 +325,7 @@ namespace Aetherweave
         {
             if (f.t != null) Object.Destroy(f.t.gameObject);
             Free(f.shadow); Free(f.ring);
+            DropCast(f);
             if (f.mesh != null) Object.Destroy(f.mesh);
             if (f.mat != null) Object.Destroy(f.mat);
         }
@@ -659,7 +662,11 @@ namespace Aetherweave
                 f.mesh.vertices = f.verts; f.mesh.uv = f.uv;
                 f.mesh.RecalculateBounds();
                 float lit = f == dimFocus ? 1f : 1f - 0.6f * dim;   // the stage darkens for an Ultimate; he stays lit
-                f.mat.color = new Color(SpriteLight.r * f.tint.r * lit, SpriteLight.g * f.tint.g * lit, SpriteLight.b * f.tint.b * lit, c.alpha * f.fade);
+                // he takes the light of the place he is in now (the lab changes places under him)
+                bool inLight = f.shader && stage != null && stage.LightsFighters;
+                if (inLight && f.castMat == null) LightFighter(f); else if (!inLight && f.castMat != null) UnlightFighter(f);
+                var tone = inLight ? stage.FighterTint : SpriteLight;
+                f.mat.color = new Color(tone.r * f.tint.r * lit, tone.g * f.tint.g * lit, tone.b * f.tint.b * lit, c.alpha * f.fade);
                 if (f.shader) { f.mat.SetColor("_Flash", new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash)); f.mat.SetFloat("_Sat", c.sat); }
             }
             else if (f.mat != null)
@@ -687,6 +694,63 @@ namespace Aetherweave
                 if (f.ring != null) f.ring.position = new Vector3(p.x, 0.04f, p.z);
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
             }
+            if (f.castMat != null) StepCast(f, p, rot);
+        }
+
+        static void DropCast(Fig f)
+        {
+            if (f.cast != null) Object.Destroy(f.cast);
+            if (f.castMesh != null) Object.Destroy(f.castMesh);
+            if (f.castMat != null) Object.Destroy(f.castMat);
+            f.cast = null; f.castMesh = null; f.castMat = null; f.castVerts = null;
+        }
+
+        static void UnlightFighter(Fig f)
+        {
+            DropCast(f);
+            var off = new Color(1f, 1f, 1f, 0f); f.mat.SetColor("_Rim", off); f.mat.SetColor("_Shade", off);
+        }
+
+        /// <summary>Gives a fighter the place's light: the sun's edge, the shaded side, and his own shadow on the floor.</summary>
+        void LightFighter(Fig f)
+        {
+            // which way the sun comes from, as the camera sees it
+            float from = stage.Sun != null && Vector3.Dot(stage.Sun.transform.forward, StageDraw.Right) < 0f ? 1f : -1f;
+            f.mat.SetColor("_Rim", stage.FighterRim); f.mat.SetColor("_Shade", stage.FighterShade);
+            f.mat.SetVector("_RimStep", new Vector4(from * 0.011f * (f.mirror ? -1f : 1f), 0.010f, from * (f.mirror ? 1f : -1f), 0f));
+            f.castMat = new Material(f.mat.shader);
+            f.castMat.SetFloat("_Silhouette", 1f); f.castMat.SetFloat("_Soft", 0.012f);
+            var s = stage.ShadowTint; f.castMat.SetColor("_Flash", new Color(s.r, s.g, s.b, 0f));
+            f.castMat.renderQueue = 2002;
+            f.castVerts = new Vector3[f.verts.Length];
+            f.castMesh = new Mesh(); f.castMesh.MarkDynamic();
+            f.castMesh.vertices = f.castVerts; f.castMesh.uv = f.uv; f.castMesh.triangles = chibiTris;
+            f.cast = new GameObject("CastShadow");
+            f.cast.transform.SetParent(world.transform, false);
+            f.cast.AddComponent<MeshFilter>().sharedMesh = f.castMesh;
+            var mr = f.cast.AddComponent<MeshRenderer>(); mr.sharedMaterial = f.castMat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+        }
+
+        /// <summary>Lays his outline of this frame on the floor, away from the sun. p is where his feet are, rot how he's turned.</summary>
+        void StepCast(Fig f, Vector3 p, Quaternion rot)
+        {
+            bool shown = f.shadow != null && f.shadow.gameObject.activeSelf && f.t.gameObject.activeSelf;
+            if (f.cast == null) return;
+            if (f.cast.activeSelf != shown) f.cast.SetActive(shown);
+            if (!shown || stage.Sun == null) return;
+            var sun = stage.Sun.transform.forward; float down = Mathf.Max(0.35f, -sun.y);
+            var fall = new Vector3(sun.x / down, 0f, sun.z / down) * 0.62f;      // a little shorter than true, so it stays clear of the next fighter
+            var at = f.t.position; var size = f.t.localScale; var b = new Bounds();
+            for (int i = 0; i < f.verts.Length; i++)
+            {
+                var v = at + rot * new Vector3(f.verts[i].x * size.x, f.verts[i].y * size.y, 0f);
+                f.castVerts[i] = new Vector3(v.x, 0.022f, v.z) + fall * Mathf.Max(0f, v.y);
+                if (i == 0) b = new Bounds(f.castVerts[i], Vector3.zero); else b.Encapsulate(f.castVerts[i]);
+            }
+            f.castMesh.vertices = f.castVerts; f.castMesh.uv = f.uv; f.castMesh.bounds = b;
+            if (f.castMat.mainTexture != f.mat.mainTexture) f.castMat.mainTexture = f.mat.mainTexture;
+            f.castMat.color = new Color(1f, 1f, 1f, stage.ShadowTint.a * f.mat.color.a * (1f - dim));
         }
 
         int layoutSeen = -1;

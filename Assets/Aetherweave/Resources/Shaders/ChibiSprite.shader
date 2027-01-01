@@ -10,6 +10,11 @@ Shader "Aetherweave/ChibiSprite"
         _Flash ("Flash (rgb colour, a amount)", Color) = (1,1,1,0)
         _Sat ("Saturation", Range(0,1)) = 1
         _Silhouette ("Silhouette only (smear ghosts)", Range(0,1)) = 0
+        // the battle place's light (StagePlace.LightsFighters); all off by default
+        _Rim ("Edge the sun lights (rgb, a amount)", Color) = (1,1,1,0)
+        _RimStep ("Toward the sun, in picture sizes", Vector) = (0,0,0,0)
+        _Shade ("The side away from the sun (rgb, a amount)", Color) = (1,1,1,0)
+        _Soft ("Soft outline (cast shadows)", Range(0,0.05)) = 0
     }
     SubShader
     {
@@ -31,6 +36,9 @@ Shader "Aetherweave/ChibiSprite"
             fixed4 _Flash;
             half _Sat;
             half _Silhouette;
+            fixed4 _Rim, _Shade;
+            float4 _RimStep;
+            float _Soft;
 
             struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -46,8 +54,18 @@ Shader "Aetherweave/ChibiSprite"
             fixed4 frag (v2f i) : SV_Target
             {
                 fixed4 c = tex2D(_MainTex, i.uv);
+                if (_Soft > 0.0)
+                    c.a = (c.a * 2.0 + tex2D(_MainTex, i.uv + float2(_Soft, 0)).a + tex2D(_MainTex, i.uv - float2(_Soft, 0)).a
+                        + tex2D(_MainTex, i.uv + float2(0, _Soft)).a + tex2D(_MainTex, i.uv - float2(0, _Soft)).a) / 6.0;
                 half g = dot(c.rgb, half3(0.3, 0.59, 0.11));
                 c.rgb = lerp(half3(g, g, g) * half3(0.92, 0.95, 1.05), c.rgb, _Sat);
+                if (_Shade.a + _Rim.a > 0.0)
+                {
+                    half away = saturate((i.uv.x - 0.5) * 1.5 * _RimStep.z + (0.42 - i.uv.y) * 1.1);
+                    half edge = (1.0 - tex2D(_MainTex, i.uv + _RimStep.xy).a) * smoothstep(0.5, 1.0, c.a);
+                    half lum = dot(c.rgb, half3(0.33, 0.33, 0.33));
+                    c.rgb = c.rgb * lerp(half3(1,1,1), _Shade.rgb, _Shade.a * away) + _Rim.rgb * (_Rim.a * edge * (0.35 + lum));
+                }
                 c.rgb = lerp(c.rgb, _Flash.rgb, saturate(_Flash.a + _Silhouette));
                 c *= _Color;
                 return c;

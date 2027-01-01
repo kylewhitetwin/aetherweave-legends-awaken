@@ -39,7 +39,12 @@ namespace Aetherweave
             /// <summary>A flat quad, corners clockwise as seen from its front; the normal comes from the winding.</summary>
             public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud)
             {
-                var nm = Vector3.Cross(b - a, c - a).normalized;
+                // a stone's top runs to a point: then the other half says which way it faces (no direction at all turned it black)
+                var nm = Vector3.Cross(b - a, c - a);
+                var other = Vector3.Cross(c - a, d - a);
+                if (other.sqrMagnitude > nm.sqrMagnitude) nm = other;
+                float len = nm.magnitude;
+                nm = len > 1e-9f ? nm / len : Vector3.up;
                 QuadN(a, b, c, d, ua, ub, uc, ud, nm, nm, nm, nm);
             }
 

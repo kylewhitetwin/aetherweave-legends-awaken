@@ -73,6 +73,7 @@ namespace Aetherweave
             {
                 if (f.t != null && f.t.gameObject.activeSelf != fighters) f.t.gameObject.SetActive(fighters);
                 if (f.shadow != null && f.shadow.gameObject.activeSelf != fighters) f.shadow.gameObject.SetActive(fighters);
+                if (f.cast != null && !fighters) f.cast.SetActive(false);
                 if (!fighters && f.ring != null) f.ring.gameObject.SetActive(false);
             }
             if (labHud == null) { labHud = root.GetComponent<CanvasGroup>(); if (labHud == null) labHud = root.gameObject.AddComponent<CanvasGroup>(); }

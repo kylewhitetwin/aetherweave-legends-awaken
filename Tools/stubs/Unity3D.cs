@@ -33,7 +33,7 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
 }
 
 namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }
-namespace UnityEngine{ public struct Bounds{ public Vector3 center,size,extents,min,max; public void Expand(Vector3 a){} public Bounds(Vector3 c,Vector3 s){center=c;size=s;extents=s;min=c;max=c;} } }
+namespace UnityEngine{ public struct Bounds{ public Vector3 center,size,extents,min,max; public void Expand(Vector3 a){} public void Encapsulate(Vector3 p){} public Bounds(Vector3 c,Vector3 s){center=c;size=s;extents=s;min=c;max=c;} } }
 
 namespace UnityEngine{
 public class Motion:Object{}

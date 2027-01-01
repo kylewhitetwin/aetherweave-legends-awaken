@@ -47,6 +47,12 @@ namespace Aetherweave
         /// <summary>Camera background behind everything.</summary>
         public Color ClearColor;
 
+        // what the place's light does to the fighters (BattleStageScreen reads it); off in the places that aren't rebuilt yet
+        /// <summary>Whether the fighters take this place's light: tint, a lit edge, a shaded side, and a shadow cast by the sun.</summary>
+        public bool LightsFighters;
+        /// <summary>The fighters' colour in this light; the edge the sun lights and the shade on the other side (alpha = how much); their shadow.</summary>
+        public Color FighterTint = Color.white, FighterRim, FighterShade, ShadowTint;
+
         // ---------------------------------------------------------------- the frame: where things may stand
 
         // Places are laid out as the camera sees them: "side" is left-right and "depth" away from the camera, in metres
@@ -122,6 +128,45 @@ namespace Aetherweave
 
         protected Material Lit(Texture tex, Color c, float smooth = 0.12f, float metal = 0f) { return Own(RenderKit.Lit(tex, c, smooth, metal)); }
         protected Material Unlit(Texture tex, Color c, int queue) { return Own(RenderKit.Unlit(tex, c, queue)); }
+
+        /// <summary>Whether the rebuilt places' shaders can be used (URP, and this device runs them).</summary>
+        protected static bool StageShaders
+        {
+            get
+            {
+                if (!RenderKit.Ready) return false;
+                var a = Shader.Find("Aetherweave/StageLit"); var b = Shader.Find("Aetherweave/StageGround");
+                return a != null && b != null && a.isSupported && b.isSupported;
+            }
+        }
+
+        Material Stage(string shader, Texture tex, Texture normal, Color tint, float bump, Vector4 clouds)
+        {
+            var m = Own(new Material(Shader.Find(shader)));
+            m.color = tint;
+            if (tex != null) { m.mainTexture = tex; tex.wrapMode = TextureWrapMode.Repeat; }
+            if (normal != null) { m.SetTexture("_BumpMap", normal); normal.wrapMode = TextureWrapMode.Repeat; }
+            m.SetFloat("_BumpScale", normal != null ? bump : 0f);
+            m.SetVector("_P2", clouds);
+            return m;
+        }
+
+        /// <summary>A weathered surface (StageLit.shader): age is grime height, strength, colour change, streaks. Mesh colours paint it; their alpha is baked light.</summary>
+        protected Material WornMat(Texture tex, Texture normal, Color tint, float bump, Vector4 age, Color grime, Vector4 clouds)
+        {
+            var m = Stage("Aetherweave/StageLit", tex, normal, tint, bump, clouds);
+            m.SetVector("_P0", age); m.SetVector("_P1", new Vector4(grime.r, grime.g, grime.b, 1f));
+            return m;
+        }
+
+        /// <summary>A painted ground (StageGround.shader): paving, with loose earth over it where the mesh colours say so.</summary>
+        protected Material GroundMat(Texture tex, Texture normal, Texture loose, Color tint, float bump, Color earth, Vector4 mood, Vector4 clouds)
+        {
+            var m = Stage("Aetherweave/StageGround", tex, normal, tint, bump, clouds);
+            if (loose != null) { m.SetTexture("_Tex2", loose); loose.wrapMode = TextureWrapMode.Repeat; }
+            m.SetVector("_P0", mood); m.SetVector("_P1", new Vector4(earth.r, earth.g, earth.b, 1f));
+            return m;
+        }
 
         readonly Dictionary<string, Material> surfaces = new Dictionary<string, Material>();
 

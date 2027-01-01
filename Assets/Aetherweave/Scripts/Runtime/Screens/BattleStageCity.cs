@@ -11,7 +11,7 @@ namespace Aetherweave
     /// Tetzcatlan; an army's iron-grey cloth on the walls; overturned stalls. In war the houses burn.
     /// Layout decides where everything stands (tests check it), then Build puts it up, like the other places.
     /// </summary>
-    public class CityStage : StagePlace
+    public partial class CityStage : StagePlace
     {
         enum Kind { House, Temple, Stall, Fallen, Basket, Jar, Sack, Canoe, Mast, Fire, Drum, Pole, Plant, Bed, Crop, Fence, Tree, Front, Plank }
 
@@ -38,12 +38,14 @@ namespace Aetherweave
         {
             var s = new CityStage { look = look, detail = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
             s.dice = new System.Random(300 + (int)look.kind);
+            s.fresh = Rebuilt(look) && StageShaders;
             s.Air(root, quality);
             s.TakeSavedLight(look);
             s.modelTint = new Color(0.72f, 0.78f, 0.62f);
             var k = new Near();
             s.Surfaces(k);
             s.Ground(k, root);
+            if (s.fresh) s.FreshBackdrop(k, root);
             s.Scenery(k, root, quality);
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "CityNear", root);
@@ -98,8 +100,9 @@ namespace Aetherweave
                 FogColor = Color.Lerp(FogColor, Burning ? new Color(0.60f, 0.31f, 0.20f) : new Color(0.40f, 0.36f, 0.34f), Night ? 0.45f : 0.65f); FogStart = 27f; FogEnd = 78f;
                 power *= 0.88f; Grade.contrast += 3f; moteFall = true; moteTint = Burning ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f);
             }
+            if (fresh) { FreshAir(ref sun, ref power, ref tilt, ref turn); LightFighters(); }
             ClearColor = FogColor;
-            MakeSun(root, quality, sun, power, tilt, turn, 0.6f);
+            MakeSun(root, quality, sun, power, tilt, turn, fresh ? 0.82f : 0.6f);
         }
 
         /// <summary>What an unlit thing of this colour would look like lying flat in this light.</summary>
@@ -138,6 +141,7 @@ namespace Aetherweave
             cloth = Has(StageDress.Held) ? Lit(ProtoTextures.Sand(), new Color(0.27f, 0.30f, 0.37f), 0.08f) : Has(StageDress.Drums) ? Lit(ProtoTextures.Sand(), new Color(0.08f, 0.30f, 0.19f), 0.05f)
                 : Mat("banner_fabric_red", new Color(0.70f, 0.13f, 0.10f), new Color(0.96f, 0.90f, 0.86f), 0.05f, 0f, 0.6f);
             var frond = CityTex.Load("foliage_frond"); leaves = Lit(frond != null ? frond : CityTex.Frond(), new Color(0.72f, 0.84f, 0.62f), 0.05f); AlphaCut(leaves, 0.45f);
+            if (fresh) { FreshSurfaces(k); return; }
             k.flat.Add(town.window); k.flat.Add(town.door); if (town.night != null) k.flat.Add(town.night);
             k.flat.Add(clay); k.flat.Add(sack); k.flat.Add(wattle); k.flat.Add(leaves); k.flat.Add(turf); k.flat.Add(soil); k.flat.Add(town.trim); k.flat.Add(cloth); k.flat.Add(town.wood); if (Gardens) k.flat.Add(Path());
             if (floor != null) k.flat.Add(floor);
@@ -156,10 +160,10 @@ namespace Aetherweave
             }
             else
             {
-                StageDraw.Floor(k[floor], -70f, 80f, -14f, Quay, 0f, 1.7f);
+                if (fresh) FreshGround(k); else StageDraw.Floor(k[floor], -70f, 80f, -14f, Quay, 0f, 1.7f);
                 StageDraw.Block(k[stone], 5f, -1.2f, Quay - 0.2f, 150f, 1.34f, 0.5f, 1.4f);
                 // the other bank, and the street up to the temple
-                StageDraw.Floor(k[floor], -90f, 100f, Bank, 120f, 0f, 2.2f);
+                if (!fresh) StageDraw.Floor(k[floor], -90f, 100f, Bank, 120f, 0f, 2.2f);
                 StageDraw.Block(k[stone], 5f, -1.2f, Bank + 0.2f, 190f, 1.34f, 0.5f, 1.4f);
                 // steps down to the water, and the bridge: a low stone hump with a kerb on both sides
                 for (int i = 0; i < 3; i++) StageDraw.Block(k[stone], -9.4f, -1.2f, Bank - 0.35f - i * 0.36f, 3.2f, 1.02f - i * 0.24f, 0.4f, 1.2f);
@@ -252,6 +256,18 @@ namespace Aetherweave
             Rows(put, roll, new[,] { { 15.6f, 2.5f, 3.9f, 2f }, { 22.6f, 3f, 4.6f, 1f }, { 30f, 3f, 4.4f, 1f }, { 38f, 3f, 4f, 0f } });
             put(Kind.Temple, BridgeAt, 50f, 9f, 5f, 0f, 4f);
             for (int i = 0; i < 9; i++) { float s = -17f + i * 4.6f; if (Mathf.Abs(s - BridgeAt) > 2.6f) put(Kind.Plant, s, 13.4f, 0.55f, roll(0.8f, 1.3f), 0f, 0f); }
+            if (fires || harbour || drums || held || (dress & StageDress.Festival) != 0) return l;
+            // Tonatitlan's own market by day (BattleStageMarket): houses closing our side of the street at both ends and carrying the rows on, and things close to us
+            put(Kind.House, -23.4f, 1.6f, 2.4f, 4.7f, 0f, 2f); put(Kind.House, -28.6f, 5.2f, 2.6f, 4.2f, 0f, 2f); put(Kind.House, -24.2f, -3.2f, 2.2f, 3.6f, 0f, 2f); put(Kind.House, 27.2f, 4.6f, 2.6f, 4.4f, 0f, 2f); put(Kind.House, 30.6f, -0.8f, 2.4f, 3.8f, 0f, 2f);
+            float[,] on = { { 15.4f, 2.6f, 4.2f, 2f }, { 22.4f, 3.2f, 4.8f, 1f }, { 31f, 3f, 4.6f, 1f } };
+            for (int r = 0; r < on.GetLength(0); r++)
+                for (int e = -1; e <= 1; e += 2)
+                {
+                    float s = 15.2f + on[r, 0] * 0.66f + 1.5f;
+                    for (int i = 0; i < (detail == 0 ? 2 : e < 0 ? 5 : 3); i++) { float w = roll(3.6f, 5.4f); put(Kind.House, e * (s + w * 0.5f), on[r, 0] + roll(-0.4f, 0.4f), w * 0.5f, roll(on[r, 1], on[r, 2]), 0f, on[r, 3]); s += w + 0.3f; }
+                }
+            put(Kind.Jar, 8.0f, -6.2f, 0.42f, 1.2f, 0f, 0f); put(Kind.Basket, 6.9f, -6.5f, 0.46f, 0.55f, 0f, 0f); put(Kind.Sack, 9.3f, -5.9f, 0.6f, 0.75f, 0f, 0f);
+            put(Kind.Front, 8.8f, -6.6f, 0.8f, 1.4f, 0f, 0f); put(Kind.Front, -8.9f, -6.2f, 0.8f, 1.25f, 0f, 0f); put(Kind.Front, -7.9f, -6.6f, 0.7f, 1.3f, 0f, 0f); put(Kind.Jar, -9.6f, -5.7f, 0.4f, 1.0f, 0f, 0f);
             return l;
         }
 
@@ -296,7 +312,8 @@ namespace Aetherweave
                     case Kind.House:
                     {
                         float yaw = (Hash(i.seed * 1.9f) - 0.5f) * 5f, deep = 3.6f + 1.2f * Hash(i.seed * 2.3f); houses++;
-                        House(k, town, at, yaw, i.r * 2f, i.h, deep, i.seed, Mathf.Min((int)i.d, detail == 0 ? 1 : 2));
+                        if (fresh) FreshHouse(k, at, yaw, i.r * 2f, i.h, deep, i.seed, Mathf.Min((int)i.d, detail == 0 ? 1 : 2));
+                        else House(k, town, at, yaw, i.r * 2f, i.h, deep, i.seed, Mathf.Min((int)i.d, detail == 0 ? 1 : 2));
                         if (i.d > 0.5f && houses % 5 == 2) roofs.Add(new Vector3(i.side + i.r * 0.5f, i.h + 0.3f, i.depth + 0.5f));
                         if (Burning && i.depth < 34f && houses % 3 == 1 && Mathf.Abs(i.side) < 26f)
                         {
@@ -316,13 +333,13 @@ namespace Aetherweave
                     }
                     case Kind.Temple: SmallTemple(k, stone, town, at, 0f, i.r * 2f, 5, i.h / 5f * 0.8f); break;
                     case Kind.Stall: Stall(k, i, 0f); break;
-                    case Kind.Fallen: Stall(k, i, 1f); break;
+                    case Kind.Fallen: if (fresh) Wreck(k, i); else Stall(k, i, 1f); break;
                     case Kind.Basket:
                         k[wattle].Frustum(at, i.r * 0.72f, i.r, i.h, 10, 1f, false, Quaternion.identity);
-                        Stone(k[flip ? sack : town.trim], at + new Vector3(0f, i.h * 0.72f, 0f), i.r * 0.92f, i.h * 0.62f, i.seed);
+                        Heap(k[flip ? sack : town.trim], at + new Vector3(0f, i.h * 0.72f, 0f), i.r * 0.92f, i.h * 0.62f, i.seed);
                         break;
                     case Kind.Jar: Jar(k, at, i.r, i.h); break;
-                    case Kind.Sack: Stone(k[sack], at, i.r, i.h, i.seed); break;
+                    case Kind.Sack: Heap(k[sack], at, i.r, i.h, i.seed); break;
                     case Kind.Canoe: WaterStage.Canoe(k[town.wood], at, 30f + (i.seed * 37 % 24 - 12), i.r, i.h, 0f); break;
                     case Kind.Mast:
                         k[town.wood].Frustum(at, 0.12f, 0.07f, i.h, 7, 1.2f, true, Quaternion.Euler(0f, 0f, i.seed % 5 - 2f));
@@ -367,11 +384,14 @@ namespace Aetherweave
             }
         }
 
+        void Heap(StageMesh.Builder b, Vector3 at, float r, float h, int seed) { int i = b.Count; Stone(b, at, r, h, seed); if (fresh) Round(b, i, at); }
+
         void Jar(Near k, Vector3 at, float r, float h)
         {
             k[clay].Frustum(at, r * 0.55f, r, h * 0.55f, 10, 1f, false, Quaternion.identity);
             k[clay].Frustum(at + new Vector3(0f, h * 0.55f, 0f), r, r * 0.5f, h * 0.32f, 10, 1f, false, Quaternion.identity);
             k[clay].Frustum(at + new Vector3(0f, h * 0.87f, 0f), r * 0.5f, r * 0.66f, h * 0.13f, 10, 1f, true, Quaternion.identity);
+            if (fresh) for (int i = k[clay].Count - 12; i < k[clay].Count; i++) k[clay].col[i] = new Color(0.20f, 0.17f, 0.16f, 0.5f);      // it's dark inside
         }
 
         /// <summary>One of the farm's painted crops: maize, marigolds, beans.</summary>
@@ -404,19 +424,20 @@ namespace Aetherweave
             // the awning slopes toward us; seen from above and below
             Vector3 a = at + q * new Vector3(-w * 0.54f, 2.02f, -d * 0.62f), b = at + q * new Vector3(-w * 0.54f, 2.55f, d * 0.5f), c = at + q * new Vector3(w * 0.54f, 2.55f, d * 0.5f), e = at + q * new Vector3(w * 0.54f, 2.02f, -d * 0.62f);
             Vector2 ua = new Vector2(0f, 0f), ub = new Vector2(0f, 1f), uc = new Vector2(2f, 1f), ue = new Vector2(2f, 0f);
-            k[awning].Quad(a, b, c, e, ua, ub, uc, ue); k[awning].Quad(e, c, b, a, ue, uc, ub, ua);
+            if (fresh) StallRoof(k, i, at, q, w, d);
+            else { k[awning].Quad(a, b, c, e, ua, ub, uc, ue); k[awning].Quad(e, c, b, a, ue, uc, ub, ua); }
             if (down > 0f)
             {
                 // what was on it, on the ground
                 for (int j = 0; j < 5; j++) Stone(k[j % 2 == 0 ? sack : town.trim], At(i.side + (Hash(i.seed + j * 1.3f) - 0.5f) * 2.6f, 0f, i.depth - 0.7f - 0.3f * Hash(j + i.seed * 2f)), 0.13f, 0.18f, i.seed + j);
                 return;
             }
-            hems.Add(new Vector3(i.side, 2.04f, i.depth - d * 0.62f));
+            if (!fresh || (i.seed % 4 != 1 && i.seed % 4 != 2)) hems.Add(new Vector3(i.side, 2.04f, i.depth - d * (fresh ? 0.66f : 0.62f)));
             for (int j = 0; j < 3; j++)
             {
                 var g = at + q * new Vector3((j - 1) * w * 0.29f, 0.83f, -0.05f); int what = (i.seed + j) % 3;
                 if (what == 2) { Jar(k, g, 0.2f, 0.5f); continue; }
-                k[wattle].Frustum(g, 0.26f, 0.36f, 0.2f, 9, 1f, false, Quaternion.identity); Stone(k[what == 0 ? sack : town.trim], g + new Vector3(0f, 0.12f, 0f), 0.33f, 0.28f, i.seed + j);
+                k[wattle].Frustum(g, 0.26f, 0.36f, 0.2f, 9, 1f, false, Quaternion.identity); Heap(k[what == 0 ? sack : town.trim], g + new Vector3(0f, 0.12f, 0f), 0.33f, 0.28f, i.seed + j);
             }
         }
         Material Skirt(Item i) { return i.seed % 2 == 0 ? cloth : wattle; }
@@ -442,13 +463,14 @@ namespace Aetherweave
                 }
                 for (int i = 0; i < 14; i++) { float w = Roll(0.6f, 1.6f); green.a = 0.5f; StageDraw.Lie(b, Roll(-13f, 16f), 0.010f, Roll(-4.6f, 4.8f), w, w * 0.4f, green); }
             }
-            for (int i = 0; i < (detail == 0 ? 8 : 18); i++)
+            if (fresh) FreshPaint(b);
+            else for (int i = 0; i < (detail == 0 ? 8 : 18); i++)
             {
                 float w = Roll(1.8f, 4.8f);
                 StageDraw.Lie(b, Roll(-14f, 17f), 0.012f, Roll(-5f, 5.6f), w, w * Roll(0.3f, 0.5f), i % 2 == 0 ? new Color(0.05f, 0.04f, 0.06f, look.mood == StageMood.Smoke || Burning ? 0.42f : 0.22f) : new Color(Sun.color.r, Sun.color.g, Sun.color.b, Night ? 0.07f : 0.16f));
             }
             // under each stall, and firelight, on every quality
-            foreach (var h in hems) StageDraw.Lie(b, h.x, 0.011f, h.z + 0.8f, 4.4f, 2.4f, new Color(0.04f, 0.03f, 0.05f, 0.42f));
+            if (!fresh) foreach (var h in hems) StageDraw.Lie(b, h.x, 0.011f, h.z + 0.8f, 4.4f, 2.4f, new Color(0.04f, 0.03f, 0.05f, 0.42f));
             foreach (var f in warm) StageDraw.Lie(b, f.x, 0.02f, f.y - 1.3f, 5.4f, 3.6f, new Color(1f, 0.52f, 0.20f, Night ? 0.44f : 0.30f));
             Piece("GroundTones", b.ToMesh("GroundTones"), Unlit(soft, Color.white, 2001), root, false);
         }
@@ -509,6 +531,7 @@ namespace Aetherweave
                 System.Array.Sort(afloat, (a, b) => b.p.z.CompareTo(a.p.z));
                 floatB = Batch("LampsOnLeaves", afloat.Length, Unlit(FestivalArt.Raft(), Color.white, 2989), root);
             }
+            if (fresh) FreshEffects(root);
             Tick(0f, 0f, null);
         }
 
@@ -521,6 +544,7 @@ namespace Aetherweave
         {
             var eye = cam != null ? cam.transform.position : RestCamera;
             TickShared(time, dt, eye);
+            if (fresh) FreshTick(time);
             if (water != null) water.mainTextureOffset = new Vector2(Mathf.Repeat(-time * 0.012f, 1f), Mathf.Repeat(0.01f * Mathf.Sin(time * 0.4f), 1f));
             if (ringB != null)
             {
