@@ -1219,6 +1219,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   SP.latestSeen=DateTime.Now.AddDays(40).Ticks;
   Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
   SP.latestSeen=ls0;
+  { int g0=SP.gems, s0=SP.stamina, rc=SP.refillCount; string rd=SP.refillDate; SP.gems=500; SP.refillDate=""; bool a1=Account.RefillWithGems(), a2=Account.RefillWithGems();
+    Check(a1&&!a2&&SP.gems==400,"stamina: a gem refill costs 100, once a day"); SP.gems=g0; SP.stamina=s0; SP.refillCount=rc; SP.refillDate=rd; }
   Check(SP.staminaUtc,"stamina: the save counts stamina in UTC");
   { int st0=SP.stamina; long sp0=SP.staminaStamp; int xp0=SP.accountXp, sp1=SP.staminaSpent; int mx=Account.MaxStamina, tp=Account.StaminaTop; long mn=TimeSpan.TicksPerMinute, u=DateTime.UtcNow.Ticks;
     Check(tp==mx+14*24*60/8,"stamina: overflow holds 14 days at one every 8 minutes ("+mx+", "+tp+")");

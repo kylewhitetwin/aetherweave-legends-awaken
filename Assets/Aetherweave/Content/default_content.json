@@ -53618,7 +53618,7 @@
     "kind": "StaminaDrink",
     "section": "Supplies",
     "currency": "Gold",
-    "price": 250,
+    "price": 600,
     "amount": 1,
     "dailyLimit": 3,
     "icon": "stamina"
