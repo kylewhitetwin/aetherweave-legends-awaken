@@ -35,10 +35,10 @@ namespace Aetherweave
             s.dice = new System.Random(442);
             s.Air(root, quality);
             s.TakeSavedLight(look);
-            var k = new Near();
+            var k = new Near(); if (StageShaders) s.Renew(k, quality);
             s.Surfaces(k);
             if (s.Under) s.Cellar(k);
-            s.Scenery(k, root);
+            s.Scenery(k, root); if (s.refit) s.Dress(k);
             s.AddSavedProps(k, root, look.kind, quality);
             if (!s.Under) k.Reflect(0f);
             k.Emit(s, "TruthsNear", root);
@@ -83,10 +83,10 @@ namespace Aetherweave
 
         void Surfaces(Near k)
         {
-            black = Lit(ProtoTextures.Rock(), new Color(0.15f, 0.135f, 0.20f), 0.55f);
+            black = Plainly(ProtoTextures.Rock(), refit ? new Color(0.19f, 0.16f, 0.29f) : new Color(0.15f, 0.135f, 0.20f), 0.55f);
             gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), new Color(1f, 0.95f, 0.88f), 0.5f, 0.35f, 0.4f); RenderKit.Emit(gold, new Color(0.20f, 0.12f, 0.03f));
-            clay = Lit(ProtoTextures.Dirt(), new Color(0.78f, 0.45f, 0.29f), 0.16f);
-            rough = Lit(ProtoTextures.Rock(), new Color(0.30f, 0.25f, 0.27f), 0.08f);
+            clay = Plainly(ProtoTextures.Dirt(), new Color(0.78f, 0.45f, 0.29f), 0.16f);
+            rough = refit ? Aged("stone_paving", new Color(0.74f, 0.60f, 0.64f), 1f, 1.2f, 0.25f) : Plainly(ProtoTextures.Rock(), new Color(0.30f, 0.25f, 0.27f), 0.08f);
             k.flat.Add(black); k.flat.Add(gold); k.flat.Add(clay); k.flat.Add(rough);       // nothing here has one sharp shadow: a hundred small lights
         }
 
@@ -152,6 +152,40 @@ namespace Aetherweave
                     case Kind.Rubble: Stone(k[rough], at, i.r, i.h, i.seed); break;
                 }
             }
+        }
+
+        // ================================================================ rebuilt, 31 Dec
+
+        void Renew(Near k, int quality)
+        {
+            hearthTint = Under ? new Color(1f, 0.42f, 0.20f) : new Color(1f, 0.56f, 0.26f); var at = new List<Vector4>(); if (Under) for (int i = 0; i < 6; i++) { var p = At(-13f + i * 5.6f, 1.6f, 7.2f); at.Add(new Vector4(p.x, p.y, p.z, 2.0f)); } else { foreach (var q in new[] { new Vector3(-7.7f, 1.0f, 7.2f), new Vector3(7.7f, 1.0f, 7.2f), new Vector3(0f, 3.4f, 9.6f), new Vector3(-7.7f, 1.0f, 13f), new Vector3(7.7f, 1.0f, 13f) }) { var p = At(q.x, q.y, q.z); at.Add(new Vector4(p.x, p.y, p.z, q.y > 2f ? 2.0f : 1.5f)); } } hearths = at.ToArray();
+            Sun.intensity *= 1.35f; Grade.exposure += Under ? 0.30f : 0.26f; Grade.contrast = 12f; airMist = new Vector4(-3f, 0.2f, 30f, 0.1f); mistTint = FogColor; distance = 0.15f; BlurFrom = 90f; BlurTo = 300f; refitLift = 1.35f; Refit(k, quality, 0f, new Color(1f, 0.70f, 0.40f, 0.55f), Under ? new Color(1f, 0.92f, 0.86f) : new Color(0.97f, 0.93f, 1f), 0.45f);
+        }
+
+        /// <summary>Jackal-headed keepers between the columns, offering stands, lotus jars, rows of lamps; under the floor, broken stone and roots round the hearts.</summary>
+        void Dress(Near k)
+        {
+            var s = k[solid]; var g = k[sprung]; var gold2 = new Color(1f, 0.76f, 0.34f);
+            if (Under)
+            {
+                for (int i = 0; i < 9; i++) { float x = new[] { -14.6f, -12.9f, 14.9f, 16.8f, -16.4f, 13.4f, -13.4f, 15.2f, -11.6f }[i], d = new[] { 4.6f, 2.0f, 4.4f, 1.6f, 0.2f, -1.4f, -2.8f, -3.0f, 5.2f }[i]; Rubble(s, At(x, 0f, d), 0.7f + 0.6f * Hash(i * 3f), detail == 0 ? 5 : 9, i, new Color(0.44f, 0.36f, 0.40f)); } for (int i = 0; i < 12; i++) { float x = -15f + i * 2.8f; Rope(s, At(x, Slab + 0.4f, 6.7f), At(x + 0.3f, Slab - 0.7f - 0.9f * Hash(i), 6.5f), -0.05f, 0.045f, 3, new Color(0.34f, 0.24f, 0.24f, 0.8f)); }
+                float[,] low = { { -9.2f, -6.3f }, { -7.6f, -6.9f }, { 7.2f, -6.9f }, { 9.0f, -6.3f } }; for (int i = 0; i < 4; i++) Rubble(s, At(low[i, 0], 0f, low[i, 1]), FrontHeight(low[i, 1]) * 0.55f, 6, i, new Color(0.24f, 0.18f, 0.20f)); return;
+            }
+            foreach (float e in new[] { -1f, 1f })
+            {
+                Keeper(k, At(e * 14.2f, 0f, 9.4f), 4.6f, -e); Keeper(k, At(e * 4.6f - 0f, 0f, 21f), 4.6f, -e); Keeper(k, At(e * 14.2f, 0f, 16f), 4.6f, -e);
+                // offering stands: a gold bowl on a lotus stem, flowers in it
+                foreach (float d in new[] { 6.6f, 10.4f }) { var f = At(e * 6.0f, 0f, d + 1.2f); Turned(k[gold], f, 1f, 14, Color.white, Color.white, 0.34f, 0f, 0.30f, 0.08f, 0.07f, 0.16f, 0.06f, 0.95f, 0.12f, 1.02f, 0.42f, 1.22f, 0.46f, 1.32f, 0.36f, 1.30f, 0.05f, 1.20f); for (int j = 0; j < 9; j++) { float a = j * 0.698f; Blade(g, f + Vector3.up * 1.22f, new Vector3(Mathf.Sin(a), 1.3f, Mathf.Cos(a)), Vector3.zero, 0.55f, 0.15f, LeafShape, 2, Vector3.up - StageDraw.Away, 0.4f, t => Lit01(Color.Lerp(new Color(0.46f, 0.34f, 0.78f), new Color(1f, 0.88f, 0.98f), t), 1f)); } }
+                for (int i = 0; i < 3; i++) Jar(s, At(e * (11.9f + 0.9f * i), 0f, 6.3f + 0.4f * (i % 2)), 1.2f + 0.35f * Hash(i + e), 11, new Color(0.34f, 0.28f, 0.52f), gold2); for (int i = 0; i < 2; i++) Jar(s, At(e < 0 ? -12.4f - i : 14.0f + i, 0f, 2.6f - 2.2f * i), 1.1f, 11, new Color(0.34f, 0.28f, 0.52f), gold2);
+            }
+        }
+        /// <summary>A keeper of the hall: a tall black figure with a jackal's head, a gold collar and kilt, a staff before it.</summary>
+        void Keeper(Near k, Vector3 foot, float h, float way)
+        {
+            var b = k[black]; var s = k[solid]; var u = Vector3.up; var f = -StageDraw.Away; var r = StageDraw.Right; var c = new Color(1f, 1f, 1f, 1f); var gold2 = new Color(1f, 0.74f, 0.32f, 1f); int i = b.Count; b.Box(foot + u * (h * 0.05f), new Vector3(h * 0.34f, h * 0.10f, h * 0.30f), StageDraw.Facing, 2f);
+            for (int e = -1; e <= 1; e += 2) { Beam(b, foot + u * (h * 0.10f) + r * (e * h * 0.055f), foot + u * (h * 0.46f) + r * (e * h * 0.05f), h * 0.042f, h * 0.055f, 8, c, c); Beam(b, foot + u * (h * 0.76f) + r * (e * h * 0.13f), foot + u * (h * 0.55f) + r * (e * h * 0.16f) + f * (h * 0.02f), h * 0.034f, h * 0.030f, 7, c, c); Beam(b, foot + u * (h * 0.55f) + r * (e * h * 0.16f) + f * (h * 0.02f), foot + u * (h * 0.56f) + r * (e * h * 0.05f) + f * (h * 0.14f), h * 0.030f, h * 0.026f, 7, c, c); Blade(b, foot + u * (h * 0.94f) + r * (e * h * 0.045f), u + r * (e * 0.15f), Vector3.zero, h * 0.13f, h * 0.026f, LeafShape, 2, f, 0.2f, t => c); }
+            Beam(b, foot + u * (h * 0.52f), foot + u * (h * 0.78f), h * 0.085f, h * 0.13f, 11, c, c); Beam(b, foot + u * (h * 0.78f), foot + u * (h * 0.86f), h * 0.05f, h * 0.045f, 8, c, c); Ball(b, foot + u * (h * 0.90f), h * 0.062f, 10, c); Beam(b, foot + u * (h * 0.90f) + f * (h * 0.02f), foot + u * (h * 0.875f) + f * (h * 0.15f), h * 0.050f, h * 0.018f, 8, c, c); for (; i < b.Count; i++) b.col[i] = Paint(Color.white, 0.55f + 0.45f * Mathf.Clamp01((b.v[i].y - foot.y) / h * 1.4f));
+            Turned(k[gold], foot + u * (h * 0.34f), h, 12, Color.white, Color.white, 0.135f, 0f, 0.11f, 0.10f, 0.092f, 0.20f); Turned(k[gold], foot + u * (h * 0.745f), h, 14, Color.white, Color.white, 0.155f, 0f, 0.13f, 0.035f, 0.06f, 0.06f); for (int e = -1; e <= 1; e += 2) Ball(s, foot + u * (h * 0.91f) + f * (h * 0.055f) + r * (e * h * 0.030f), h * 0.011f, 5, new Color(1.8f, 1.2f, 0.4f)); var t0 = foot + f * (h * 0.15f); Beam(k[gold], t0, t0 + u * (h * 0.98f), h * 0.012f, h * 0.012f, 6, Color.white, Color.white); Ball(k[gold], t0 + u * (h * 1.0f), h * 0.030f, 9, Color.white);
         }
 
         /// <summary>A great black column: a round foot, a bundle swelling a little above it, gold bands, pointed leaves of gold round its base.</summary>

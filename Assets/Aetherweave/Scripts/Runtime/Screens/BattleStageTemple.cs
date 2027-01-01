@@ -38,12 +38,13 @@ namespace Aetherweave
             s.Air(root, quality);
             s.TakeSavedLight(look);
             if (s.Storm) { s.high = StormCloud(s.high, look.hour); s.low = StormCloud(s.low, look.hour); }
-            var k = new Near();
+            var k = new Near(); if (StageShaders) s.Renew(k, quality);
             s.Surfaces(k);
             s.Sky(root);
             s.Below(root);
             if (s.Summit) s.Top(k, root); else s.Stair(k);
             s.Scenery(k, root, quality);
+            if (s.refit) s.Dress(k, root);
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "TempleNear", root);
             s.Painted(root);
@@ -130,7 +131,7 @@ namespace Aetherweave
             fret = Mat("fret_trim", new Color(0.55f, 0.42f, 0.30f), new Color(1.15f, 1.10f, 1.05f), 0.15f, 0f, 1f);
             red = Mat("roof_red", new Color(0.66f, 0.20f, 0.14f), new Color(0.60f, 0.62f, 0.64f), 0.1f, 0f, 0.5f);
             gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), Color.white, 0.55f, 0.8f, 0.6f);
-            clay = Lit(ProtoTextures.Dirt(), new Color(0.74f, 0.42f, 0.27f), 0.16f);
+            clay = Plainly(ProtoTextures.Dirt(), new Color(0.74f, 0.42f, 0.27f), 0.16f); if (refit) floor = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), Summit ? new Color(1.9f, 2.5f, 4.6f) : new Color(1.75f, 2.4f, 4.5f), 1f, new Color(0.52f, 0.52f, 0.38f), new Vector4(0.38f, 0f, 1f, 0f), overhead);
             bed = Lit(null, new Color(1f, 0.55f, 0.18f), 0f, 0f); RenderKit.Emit(bed, new Color(3.2f, 1.45f, 0.35f));
             k.flat.Add(floor); k.flat.Add(carved); k.flat.Add(fret); k.flat.Add(red); k.flat.Add(gold); k.flat.Add(clay); k.flat.Add(bed);
         }
@@ -230,7 +231,7 @@ namespace Aetherweave
 
         void Stair(Near k)
         {
-            StageDraw.Floor(k[floor], -60f, 70f, -14f, Edge, 0f, 5.2f);
+            Paving(k);
             StageDraw.Block(k[stone], -31.4f, -1.4f, Edge - 0.3f, 60f, 1.62f, 0.6f, 1.8f);             // a kerb along the open side
             // the flight itself, a painted edge on every step, far enough up for any shot
             float mid = (StairLeft + StairRight) * 0.5f, wide = StairRight - StairLeft; int steps = 34;
@@ -264,7 +265,7 @@ namespace Aetherweave
 
         void Top(Near k, Transform root)
         {
-            StageDraw.Floor(k[floor], -60f, 70f, -14f, Edge, 0f, 5.2f);
+            Paving(k);
             // a kerb with a red band; stepped merlons stand on it (Scenery)
             StageDraw.Block(k[stone], 5f, -1.6f, Edge - 0.3f, 130f, 1.88f, 0.6f, 1.8f); StageDraw.Block(k[red], 5f, 0.10f, Edge - 0.31f, 130f, 0.12f, 0.64f, 2f);
             var medal = CityTex.Load("plaza_medallion");
@@ -347,11 +348,13 @@ namespace Aetherweave
                         StageDraw.Block(k[stone], i.side, i.y, i.depth, i.r * 2f, i.h * 0.55f, 0.42f, 1.2f); StageDraw.Block(k[stone], i.side, i.y + i.h * 0.55f, i.depth, i.r * 1.05f, i.h * 0.45f, 0.42f, 1.2f);
                         break;
                     case Kind.Jar:
+                        if (refit) { Jar(k[solid], at, i.h * 1.2f, detail == 0 ? 8 : 11, Clay, i.seed % 2 == 0 ? Cream : new Color(0.18f, 0.48f, 0.48f)); break; }
                         k[clay].Frustum(at, i.r * 0.55f, i.r, i.h * 0.55f, 10, 1f, false, Quaternion.identity); k[clay].Frustum(at + new Vector3(0f, i.h * 0.55f, 0f), i.r, i.r * 0.5f, i.h * 0.32f, 10, 1f, false, Quaternion.identity);
                         k[clay].Frustum(at + new Vector3(0f, i.h * 0.87f, 0f), i.r * 0.5f, i.r * 0.66f, i.h * 0.13f, 10, 1f, true, Quaternion.identity);
                         break;
                     case Kind.Flowers:
                     {
+                        if (refit) { FlowerClump(k[sprung], at, i.h * 1.25f, 0.62f, detail == 0 ? 6 : 10, i.seed, new Color(1f, 0.60f, 0.12f), new Color(0.84f, 0.34f, 0.08f), RestCamera); break; }
                         // marigolds, laid down as an offering
                         var t = Resources.Load<Texture2D>("Farm/grow_marigold_3");
                         if (petals == null) { petals = Lit(t != null ? t : CityTex.Frond(), new Color(0.86f, 0.84f, 0.76f), 0.05f); if (t != null) t.wrapMode = TextureWrapMode.Clamp; AlphaCut(petals, 0.45f); k.flat.Add(petals); }
@@ -433,6 +436,45 @@ namespace Aetherweave
         }
 
         // ---------------------------------------------------------------- painted on the ground
+
+        // ================================================================ rebuilt, 31 Dec
+
+        /// <summary>The new light on the old temple: brighter stone, fires that light it, fighters lit to match.</summary>
+        void Renew(Near k, int quality)
+        {
+            bool dark = Night || look.hour == StageHour.Dusk || Storm; Sun.intensity *= Night ? 1.25f : Storm ? 1.1f : 1.32f; Sun.shadowStrength = 0.8f; Grade.exposure += Night ? 0.36f : Storm ? 0.55f : 0.20f; Grade.contrast = 13f; Grade.saturation += 3f; airMist = new Vector4(-4f, 0.25f, 30f, 0.15f); mistTint = Color.Lerp(FogColor, Color.white, 0.15f); distance = 0.25f; BlurFrom = 80f; BlurTo = 260f;
+            if (dark) { var at = new List<Vector4>(); foreach (var i in Layout(Summit, detail)) if (i.kind == Kind.Fire && at.Count < 6) { var p = At(i.side, i.y + 1.8f, i.depth); at.Add(new Vector4(p.x, p.y, p.z, Night ? 2.1f : 1.5f)); } hearths = at.ToArray(); }
+            var s = Sun.color; Refit(k, quality, Storm ? 0.2f : 0.36f, dark ? new Color(1f, 0.68f, 0.36f, 0.5f) : new Color(s.r, s.g * 0.96f, s.b * 0.86f, 0.55f), Night ? new Color(0.88f, 0.91f, 1f) : look.hour == StageHour.Day ? new Color(1f, 0.97f, 0.91f) : new Color(1f, 0.91f, 0.84f), Night ? 0.46f : 0.55f);
+        }
+
+        void Paving(Near k)
+        {
+            if (!refit) { StageDraw.Floor(k[floor], -60f, 70f, -14f, Edge, 0f, 5.2f); return; }
+            foreach (var i in Layout(Summit, detail)) if (i.kind != Kind.Merlon && i.y < 0.1f) Darken(i.side + 0.2f, i.depth, i.r * 1.6f, i.r * 1.1f, 0.45f); if (!Summit) Darken((StairLeft + StairRight) * 0.5f, StairFoot + 0.2f, 7f, 0.8f, 0.35f);
+            System.Func<float, float, Color> paint = (s, d) => { float wob = Mathf.PerlinNoise(s * 0.27f + 5f, d * 0.27f + 2f) - 0.5f, wob2 = Mathf.PerlinNoise(s * 0.9f + 9f, d * 0.9f) - 0.5f, edge = Mathf.Clamp01((Mathf.Abs(s - 1f) - 9f) / 8f) + Mathf.Clamp01((d - 5f) / 2.4f) * 0.6f; float l = LightAt(s, d) * Mathf.Lerp(0.55f, 1f, Mathf.SmoothStep(0f, 1f, (d + 9.5f) / 6.8f)) * Mathf.Lerp(1f, 0.68f, Mathf.SmoothStep(0f, 1f, (Mathf.Abs(s - 1f) - 8f) / 10f)) * (1f + 0.22f * wob); return new Color(l, Mathf.Clamp01(0.05f + 0.6f * edge + 0.9f * wob + 0.5f * wob2), Storm ? Mathf.Clamp01(0.25f + 1.4f * wob) : 0f, 1f); };
+            PaintedFloor(k[floor], -28f, 32f, -14f, Edge, detail == 0 ? 1f : 0.7f, 3.4f, paint); PaintedFloor(k[floor], -60f, -28f, -14f, Edge, 9f, 3.4f, paint); PaintedFloor(k[floor], 32f, 70f, -14f, Edge, 9f, 3.4f, paint);
+            // rays of coloured stone: round the sun on the summit, a broad band before the stair
+            var laid = WornMat(CityTex.Load("plaza_stone"), null, new Color(1.9f, 2.5f, 4.6f), 0f, new Vector4(0f, 0f, 1.5f, 0f), Color.white, overhead); k.flat.Add(laid); var q = k[laid]; var clay2 = new Color(0.86f, 0.44f, 0.32f); var teal = new Color(0.40f, 0.64f, 0.60f); var pale = new Color(1.1f, 0.96f, 0.74f);
+            System.Action<Vector3, Vector3, Vector3, Vector3, Color> put = (a, b, c, e, col) => { int z = q.Count; q.Quad(a, b, c, e, new Vector2(a.x, a.z) / 3f, new Vector2(b.x, b.z) / 3f, new Vector2(c.x, c.z) / 3f, new Vector2(e.x, e.z) / 3f); for (; z < q.Count; z++) { var v = q.v[z]; q.n[z] = Vector3.up; q.col[z] = Paint(col, paint(v.x * 0.8660254f - (v.z - 0.7f) * 0.5f, v.x * 0.5f + (v.z - 0.7f) * 0.8660254f).r); } };
+            System.Func<float, float, Vector3> on = (r, t) => At(1f + Mathf.Sin(t) * r, 0.007f, 0.6f + Mathf.Cos(t) * r); float[] ring = { 3.75f, 3.95f, 6.0f, 6.18f, 6.28f, 6.85f, 6.95f, 7.12f }; const int N = 52; for (int j = 0; j < 4; j++) for (int i = 0; i < N; i++) { float t0 = i * 6.2831853f / N, t1 = (i + (j == 2 ? 0.9f : 1f)) * 6.2831853f / N; put(on(ring[j * 2], t0), on(ring[j * 2 + 1], t0), on(ring[j * 2 + 1], t1), on(ring[j * 2], t1), j == 2 ? (i % 2 == 0 ? clay2 : teal) : j == 1 ? pale : clay2); }
+            for (int i = 0; i < 16; i++) { float t = i * Mathf.PI / 8f, w = i % 2 == 0 ? 0.14f : 0.09f; put(on(4.05f, t - w), on(i % 2 == 0 ? 5.85f : 5.1f, t), on(i % 2 == 0 ? 5.85f : 5.1f, t), on(4.05f, t + w), i % 2 == 0 ? clay2 : teal); }
+            if (Summit) return; for (int i = 0; i < 12; i++) { float t = i * Mathf.PI / 6f; put(on(0.5f, t - 0.24f), on(3.5f, t - 0.07f), on(3.5f, t + 0.07f), on(0.5f, t + 0.24f), i % 2 == 0 ? pale : clay2); }
+        }
+
+        /// <summary>The festival's own things: feather fans, flowers in pots, garlands, drums, baskets of petals, and petals all over the stone.</summary>
+        void Dress(Near k, Transform root)
+        {
+            var s = k[solid]; var g = k[sprung]; int few = detail == 0 ? 1 : 0; System.Action<float, float, float, int> fan = (x, d, h, seed) => { var f = At(x, 0f, d); FeatherFan(g, f, h, RestCamera - f + StageDraw.Away * -10f, few > 0 ? 11 : 15, seed); };
+            var bloom = new[] { new Color(1f, 0.58f, 0.12f), new Color(0.92f, 0.24f, 0.36f), new Color(1f, 0.90f, 0.66f) };
+            if (Summit) { fan(-3.9f, 7.0f, 3.0f, 1); fan(2.6f, 7.0f, 3.0f, 2); fan(13.2f, 6.9f, 2.7f, 3); Planter(g, At(-6.9f, 0f, 6.9f), 1.5f, detail, 2, bloom[0]); Planter(g, At(7.5f, 0f, 6.9f), 1.5f, detail, 4, bloom[1]); Planter(g, At(11.2f, 0f, 7.0f), 1.4f, detail, 6, bloom[2]); Drum(s, At(-9.9f, 0f, 6.4f), 1.2f, 12, new Color(0.62f, 0.34f, 0.19f), new Color(0.18f, 0.52f, 0.52f)); }
+            else { fan(StairLeft - 3.9f, 7.0f, 3.1f, 1); fan(StairRight + 3.6f, 7.0f, 3.1f, 2); fan(-10.3f, 7.0f, 2.8f, 3); Planter(g, At(-7.9f, 0f, 6.8f), 1.5f, detail, 2, bloom[0]); Planter(g, At(StairRight + 5.9f, 0f, 6.7f), 1.6f, detail, 4, bloom[1]); for (int i = 0; i < 7; i++) for (int e = 0; e < 2; e++) { float d = StairFoot + 0.62f + i * 2f * Run; FlowerClump(g, At(e == 0 ? StairLeft + 0.55f : StairRight - 0.55f, (i * 2 + 1) * Rise, d), 0.62f, 0.34f, detail == 0 ? 4 : 6, i * 3 + e, bloom[(i + e) % 3], new Color(1f, 0.82f, 0.30f), RestCamera); } }
+            // the two ends of the floor, and low in the near corners
+            Planter(g, At(-12.4f, 0f, 3.4f), 1.9f, detail, 7, bloom[1]); Planter(g, At(14.4f, 0f, 2.8f), 1.9f, detail, 8, bloom[0]); Jar(s, At(-11.7f, 0f, 1.2f), 1.1f, 10, Clay, Cream); Jar(s, At(13.6f, 0f, 0.7f), 1.2f, 10, Clay, new Color(0.18f, 0.48f, 0.48f)); Drum(s, At(-13.6f, 0f, 5.6f), 1.5f, 12, new Color(0.62f, 0.34f, 0.19f), new Color(0.84f, 0.30f, 0.20f)); Drum(s, At(15.8f, 0f, 5.2f), 1.4f, 12, new Color(0.56f, 0.30f, 0.17f), new Color(0.18f, 0.52f, 0.52f)); Basket(s, At(13.3f, 0f, 4.8f), 0.55f, 10, 3, bloom[0]); Basket(s, At(-11.6f, 0f, 4.9f), 0.52f, 10, 5, bloom[1]);
+            float[,] low = { { -9.5f, -6.1f }, { -8.1f, -6.7f }, { 6.9f, -6.9f }, { 8.3f, -6.5f }, { 9.7f, -5.9f } }; for (int i = 0; i < 5; i++) { float h = FrontHeight(low[i, 1]); if (i % 2 == 0) FlowerClump(g, At(low[i, 0], 0f, low[i, 1]), h * 0.85f, 0.7f, detail == 0 ? 5 : 8, i, bloom[i % 3] * 0.62f, new Color(0.6f, 0.45f, 0.2f), RestCamera); else Rosette(g, At(low[i, 0], 0f, low[i, 1]), h, 13, i, new Color(0.08f, 0.20f, 0.13f), new Color(0.30f, 0.44f, 0.26f)); }
+            // garlands from pole to pole above the floor's edge
+            float y = 4.1f, d0 = 7.15f; float[] poles = Summit ? new[] { -14.5f, -6.2f, 4.4f, 12.2f, 20f } : new[] { -21f, -14.4f, -6.4f }; for (int i = 0; i < poles.Length; i++) { Beam(s, At(poles[i], 0f, d0), At(poles[i], y + 0.2f, d0), 0.09f, 0.07f, 7, Paint(Timber * 0.8f, 0.6f), Paint(Timber * 1.2f, 1f)); Ball(s, At(poles[i], y + 0.32f, d0), 0.15f, 8, new Color(0.98f, 0.76f, 0.32f)); if (i == 0) continue; var a = At(poles[i - 1], y, d0); var b = At(poles[i], y, d0); int n = Mathf.RoundToInt((poles[i] - poles[i - 1]) / (detail == 0 ? 0.62f : 0.42f)); for (int j = 0; j <= n; j++) { float t = j / (float)n; var p = Vector3.Lerp(a, b, t) - Vector3.up * (0.8f * 4f * t * (1f - t)); Bloom(g, p, -StageDraw.Away + Vector3.up * 0.2f, 0.20f, bloom[j % 3], new Color(1f, 0.84f, 0.34f), 5, 1); } }
+            for (int i = 0; i < (detail == 0 ? 70 : 170); i++) { float x = Roll(-14f, 17f), d = Roll(-7f, 6.6f), a = Roll(0f, 6.28f); var c = bloom[i % 3]; Blade(g, At(x, 0.02f, d), new Vector3(Mathf.Sin(a), 0.06f, Mathf.Cos(a)), Vector3.zero, Roll(0.14f, 0.26f), 0.06f, LeafShape, 1, Vector3.up, 0.1f, t => Lit01(c, 0.8f), true); }
+        }
 
         void Painted(Transform root)
         {

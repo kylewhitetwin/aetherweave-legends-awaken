@@ -17,8 +17,10 @@ namespace Aetherweave
         /// <summary>Each line: place, hour, air, then the fights.</summary>
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
-            "Courtyard Day Clear 1-7 1-8 6-10",
-            "Courtyard Night Clear 3-5 5-9",
+            "Courtyard Day Clear+School 1-7 1-8",
+            "Courtyard Day Clear+Palace 6-10",
+            "Courtyard Night Clear 3-5",
+            "Courtyard Night Clear+Stars 5-9",
             "Courtyard Dusk Smoke 10-7",
             "Courtyard Day Smoke 10-8 10-9 10-10",
 
@@ -202,6 +204,7 @@ namespace Aetherweave
 
         static StagePlace BuildPlace(StageChoice c, Transform root, int quality)
         {
+            if (FreshStage.Mine(c.kind)) return FreshStage.Build(root, quality, c);      // rebuilt 31 Dec; what follows is the old look, for devices without the stage shaders
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);

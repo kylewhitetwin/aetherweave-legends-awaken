@@ -10,17 +10,17 @@ namespace Aetherweave
     public abstract partial class StagePlace
     {
         /// <summary>A leaf, petal or feather: it runs from its foot along dir and bends toward bend, folded along its rib. wide(t) is its half width from foot (0) to tip (1); up is the side that takes the light.</summary>
-        protected static void Blade(StageMesh.Builder b, Vector3 foot, Vector3 dir, Vector3 bend, float length, float half, System.Func<float, float> wide, int segs, Vector3 up, float fold, System.Func<float, Color> paint)
+        protected static void Blade(StageMesh.Builder b, Vector3 foot, Vector3 dir, Vector3 bend, float length, float half, System.Func<float, float> wide, int segs, Vector3 up, float fold, System.Func<float, Color> paint, bool still = false)
         {
             dir.Normalize(); int at = b.Count;
             for (int i = 0; i <= segs; i++)
             {
                 float t = i / (float)segs; var along = (dir + bend * (2f * t)).normalized; var side = Vector3.Cross(up, along); if (side.sqrMagnitude < 1e-4f) side = Vector3.Cross(Vector3.forward, along); side.Normalize();
                 var n = Vector3.Cross(along, side).normalized; if (Vector3.Dot(n, up) < 0f) n = -n;
-                var p = foot + (dir * t + bend * (t * t)) * length; float w = half * wide(t); var c = paint(t); var rib = c * 1.1f; rib.a = c.a;
-                b.v.Add(p - side * w + n * (w * fold)); b.n.Add((n + side * (fold * 0.8f)).normalized); b.uv.Add(Vector2.zero); b.col.Add(c);
-                b.v.Add(p); b.n.Add(n); b.uv.Add(Vector2.zero); b.col.Add(rib);
-                b.v.Add(p + side * w + n * (w * fold)); b.n.Add((n - side * (fold * 0.8f)).normalized); b.uv.Add(Vector2.zero); b.col.Add(c * new Color(0.88f, 0.88f, 0.88f, 1f));
+                var p = foot + (dir * t + bend * (t * t)) * length; float w = half * wide(t); var c = paint(t); var tip = new Vector2(0f, still ? 0f : t * Mathf.Min(1f, length)); var rib = c * 1.1f; rib.a = c.a;
+                b.v.Add(p - side * w + n * (w * fold)); b.n.Add((n + side * (fold * 0.8f)).normalized); b.uv.Add(tip); b.col.Add(c);
+                b.v.Add(p); b.n.Add(n); b.uv.Add(tip); b.col.Add(rib);
+                b.v.Add(p + side * w + n * (w * fold)); b.n.Add((n - side * (fold * 0.8f)).normalized); b.uv.Add(tip); b.col.Add(c * new Color(0.88f, 0.88f, 0.88f, 1f));
             }
             for (int i = 0; i < segs; i++) { int r = at + i * 3; bool point = i == segs - 1 && wide(1f) <= 0f; for (int j = 0; j < 2; j++) { int a = r + j; if (point) { b.t.Add(a); b.t.Add(r + 4); b.t.Add(a + 1); continue; } b.t.Add(a); b.t.Add(a + 3); b.t.Add(a + 4); b.t.Add(a); b.t.Add(a + 4); b.t.Add(a + 1); } }
         }
@@ -30,7 +30,7 @@ namespace Aetherweave
         protected static float FeatherShape(float t) { return t >= 1f ? 0.34f : 0.34f + 0.80f * t * (1f - Mathf.Pow(t, 5f)) + 0.1f; }
 
         static Vector3 Times(Vector3 a, Vector3 b) { return new Vector3(a.x * b.x, a.y * b.y, a.z * b.z); }
-        static Color Lit01(Color c, float light) { c.a = light; return c; }
+        protected static Color Lit01(Color c, float light) { c.a = light; return c; }
 
         /// <summary>A rosette of stiff pointed leaves, as an agave grows.</summary>
         protected static void Rosette(StageMesh.Builder b, Vector3 foot, float h, int leaves, int seed, Color low, Color high)
@@ -47,7 +47,7 @@ namespace Aetherweave
         protected static void Bloom(StageMesh.Builder b, Vector3 at, Vector3 dir, float r, Color petal, Color heart, int petals, int rings = 2)
         {
             dir.Normalize(); var x = Vector3.Cross(dir, Vector3.right); if (x.sqrMagnitude < 0.01f) x = Vector3.Cross(dir, Vector3.forward); x.Normalize(); var y = Vector3.Cross(dir, x);
-            for (int ring = 0; ring < rings; ring++) for (int i = 0; i < petals; i++) { float a = (i + ring * 0.5f) * Mathf.PI * 2f / petals; var o = x * Mathf.Cos(a) + y * Mathf.Sin(a); var c = petal * (ring == 0 ? 0.86f : 1.08f); Blade(b, at + dir * (ring * r * 0.12f), o + dir * (ring == 0 ? 0.25f : 0.8f), Vector3.zero, r * (ring == 0 ? 1f : 0.72f), r * 0.34f, LeafShape, 2, dir, 0.25f, t => Lit01(c, 0.65f + 0.35f * t)); }
+            for (int ring = 0; ring < rings; ring++) for (int i = 0; i < petals; i++) { float a = (i + ring * 0.5f) * Mathf.PI * 2f / petals; var o = x * Mathf.Cos(a) + y * Mathf.Sin(a); var c = petal * (ring == 0 ? 0.86f : 1.08f); Blade(b, at + dir * (ring * r * 0.12f), o + dir * (ring == 0 ? 0.25f : 0.8f), Vector3.zero, r * (ring == 0 ? 1f : 0.72f), r * 0.34f, LeafShape, 2, dir, 0.25f, t => Lit01(c, 0.65f + 0.35f * t), true); }
             int k = b.Count; b.Frustum(at, r * 0.30f, r * 0.14f, r * 0.34f, rings == 1 ? 4 : 6, 1f, true, Quaternion.FromToRotation(Vector3.up, dir)); for (; k < b.Count; k++) b.col[k] = Lit01(heart, 1f);
         }
 
@@ -78,7 +78,7 @@ namespace Aetherweave
         /// <summary>A crown of leaves: a dark heart with leaves standing off it all round, lit as one round mass.</summary>
         protected static void Crown(StageMesh.Builder b, Vector3 mid, Vector3 size, int leaves, int seed, Color low, Color high, Vector3 eye)
         {
-            const int Round = 7, Rows = 4; int at = b.Count; var see = eye - mid; see.y = 0f; see.Normalize();
+            const int Round = 9, Rows = 5; int at = b.Count; var see = eye - mid; see.y = 0f; see.Normalize();
             for (int j = 0; j <= Rows; j++) for (int i = 0; i <= Round; i++) { float a = i * Mathf.PI * 2f / Round, e = Mathf.PI * (j / (float)Rows - 0.5f); var n = new Vector3(Mathf.Cos(e) * Mathf.Sin(a), Mathf.Sin(e), Mathf.Cos(e) * Mathf.Cos(a)); b.v.Add(mid + Times(n, size) * 0.80f); b.n.Add(n); b.uv.Add(Vector2.zero); b.col.Add(Lit01(Color.Lerp(low, high, 0.22f + 0.15f * n.y), 0.72f + 0.16f * n.y)); }
             for (int j = 0; j < Rows; j++) for (int i = 0; i < Round; i++) { int q = at + j * (Round + 1) + i, r = q + Round + 1; b.t.Add(q); b.t.Add(r); b.t.Add(r + 1); b.t.Add(q); b.t.Add(r + 1); b.t.Add(q + 1); }
             for (int i = 0; i < leaves; i++)
@@ -131,7 +131,7 @@ namespace Aetherweave
             float r = h * 0.27f, ph = h * 0.40f; int sides = detail == 0 ? 8 : 12, k = b.Count; b.Frustum(foot, r * 0.72f, r, ph, sides, 1f, false, Quaternion.identity); for (; k < b.Count; k++) b.col[k] = new Color(0.93f, 0.87f, 0.76f, b.v[k].y > foot.y + ph * 0.5f ? 1f : 0.62f);
             b.Frustum(foot + Vector3.up * (ph * 0.90f), r * 1.12f, r * 1.12f, ph * 0.16f, sides, 1f, false, Quaternion.identity); for (; k < b.Count; k++) b.col[k] = new Color(0.72f, 0.24f, 0.16f, 1f);
             b.Frustum(foot + Vector3.up * (ph * 0.98f), r * 1.12f, r * 0.55f, 0.01f, sides, 1f, true, Quaternion.identity); for (; k < b.Count; k++) b.col[k] = new Color(0.30f, 0.21f, 0.14f, 0.6f);
-            for (int i = 0; i < 10; i++) { float a = (i + 0.5f) * Mathf.PI / 5f; var o = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)); var c = i % 2 == 0 ? new Color(0.78f, 0.26f, 0.17f) : new Color(0.13f, 0.50f, 0.48f); Blade(b, foot + o * (r * 0.845f) + Vector3.up * (ph * 0.28f), Vector3.up + o * 0.19f, Vector3.zero, ph * 0.50f, r * 0.24f, t => 1f - t, 1, o, 0f, t => Lit01(c, 0.95f)); }
+            for (int i = 0; i < 10; i++) { float a = (i + 0.5f) * Mathf.PI / 5f; var o = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)); var c = i % 2 == 0 ? new Color(0.78f, 0.26f, 0.17f) : new Color(0.13f, 0.50f, 0.48f); Blade(b, foot + o * (r * 0.845f) + Vector3.up * (ph * 0.28f), Vector3.up + o * 0.19f, Vector3.zero, ph * 0.50f, r * 0.24f, t => 1f - t, 1, o, 0f, t => Lit01(c, 0.95f), true); }
             var top = foot + Vector3.up * (ph * 0.96f); Rosette(b, top, h * 0.62f, detail == 0 ? 11 : 17, seed, new Color(0.14f, 0.32f, 0.20f), new Color(0.56f, 0.74f, 0.38f));
             for (int i = 0; i < 5; i++) { float a = i * 2.39996f + seed * 1.3f; var o = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)); Bloom(b, top + o * (r * 0.75f) + Vector3.up * (h * (0.14f + 0.06f * (i % 3))), Vector3.up + o * 0.6f - Vector3.forward * 0.6f, h * 0.085f, petal, new Color(1f, 0.82f, 0.30f), 5, 1); }
         }

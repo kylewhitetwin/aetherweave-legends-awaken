@@ -79,6 +79,12 @@ float3 AwAir(float3 c, float3 w, float3 eye, float t, float4 mist, float4 tint)
 // how much softer a far thing's picture is (mip levels)
 float AwSoft(float3 w, float3 eye, float far_) { return saturate((length(eye - w) - 27.0) / 34.0) * 2.4 * far_; }
 
+// Leaves move in the wind: nothing at the foot of a leaf (uv.y 0), most at its tip
+float3 AwWind(float3 w, float tip, float amount, float t)
+{
+    return float3(sin(t * 1.7 + w.x * 0.9 + w.z * 0.6) + 0.5 * sin(t * 3.9 + w.x * 2.3), 0.30 * sin(t * 2.6 + w.z * 1.7), 0.6 * sin(t * 1.3 + w.z * 1.1 + w.x * 0.4)) * (tip * amount * 0.055);
+}
+
 // One fire's light on a surface: f = where it burns, w = how strong (0 = none). It flickers; k tells the fires apart.
 float AwFire(float3 w, float3 n, float t, float4 f, float k)
 {
@@ -87,10 +93,10 @@ float AwFire(float3 w, float3 n, float t, float4 f, float k)
     float turned = saturate(dot(n, d / max(l, 0.01)) * 0.62 + 0.38);
     return f.w * a * turned * (0.88 + 0.12 * sin(t * (7.3 + k) + k * 2.1) * sin(t * (4.1 + k * 0.7)));
 }
-float3 AwFires(float3 w, float3 n, float t, float4 a, float4 b, float4 c, float4 d, float4 e, float4 f)
+float3 AwFires(float3 w, float3 n, float t, float4 a, float4 b, float4 c, float4 d, float4 e, float4 f, float3 tint)
 {
     if (a.w <= 0.0) return float3(0, 0, 0);
-    return float3(1.0, 0.50, 0.19) * 1.9 * (AwFire(w, n, t, a, 0.0) + AwFire(w, n, t, b, 1.0) + AwFire(w, n, t, c, 2.0) + AwFire(w, n, t, d, 3.0) + AwFire(w, n, t, e, 4.0) + AwFire(w, n, t, f, 5.0));
+    return tint * 1.9 * (AwFire(w, n, t, a, 0.0) + AwFire(w, n, t, b, 1.0) + AwFire(w, n, t, c, 2.0) + AwFire(w, n, t, d, 3.0) + AwFire(w, n, t, e, 4.0) + AwFire(w, n, t, f, 5.0));
 }
 
 // Still water that moves a little: the sky in it, the dark bank close to the edge, sparkles where the sun catches. paint: light, near a bank.

@@ -278,13 +278,13 @@ namespace Aetherweave.EditorTools
         void ExtrasGUI()
         {
             StageDress can = look.kind == StageKind.Temple ? StageDress.Summit : look.kind == StageKind.BlackRiver ? StageDress.Marigold : look.kind == StageKind.TwoTruths ? StageDress.Below : look.kind == StageKind.Storeroom ? StageDress.Flooded
-                : look.kind == StageKind.City ? StageDress.Festival | StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Upset : StageDress.None;
+                : look.kind == StageKind.City ? StageDress.Festival | StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Upset : look.kind == StageKind.Courtyard ? StageDress.School | StageDress.Stars | StageDress.Palace : StageDress.None;
             if (can == StageDress.None) return;
             EditorGUILayout.BeginHorizontal();
             foreach (StageDress d in System.Enum.GetValues(typeof(StageDress)))
             {
                 if (d == StageDress.None || (can & d) == 0) continue;
-                bool was = (look.dress & d) != 0, on = EditorGUILayout.ToggleLeft(Tip(d == StageDress.Summit ? "The summit" : d == StageDress.Marigold ? "Petal road" : d == StageDress.Below ? "Under the scale" : d.ToString(), "An extra this place can show."), was, GUILayout.Width(90));
+                bool was = (look.dress & d) != 0, on = EditorGUILayout.ToggleLeft(Tip(d == StageDress.Summit ? "The summit" : d == StageDress.Marigold ? "Petal road" : d == StageDress.Below ? "Under the scale" : d == StageDress.Stars ? "Star tower" : d.ToString(), "An extra this place can show."), was, GUILayout.Width(90));
                 if (on != was) { look.dress ^= d; fight = ""; Rebuild(0); }
             }
             EditorGUILayout.EndHorizontal();

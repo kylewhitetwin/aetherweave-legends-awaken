@@ -100,9 +100,10 @@ namespace Aetherweave
                 FogColor = Color.Lerp(FogColor, Burning ? new Color(0.60f, 0.31f, 0.20f) : new Color(0.40f, 0.36f, 0.34f), Night ? 0.45f : 0.65f); FogStart = 27f; FogEnd = 78f;
                 power *= 0.88f; Grade.contrast += 3f; moteFall = true; moteTint = Burning ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f);
             }
-            if (fresh) { if (Gardens) GardenAir(ref sun, ref power, ref tilt, ref turn); else FreshAir(ref sun, ref power, ref tilt, ref turn); LightFighters(); }
+            if (fresh) { if (Gardens) GardenAir(ref sun, ref power, ref tilt, ref turn); else FreshAir(ref sun, ref power, ref tilt, ref turn); }
             ClearColor = FogColor;
             MakeSun(root, quality, sun, power, tilt, turn, fresh ? 0.82f : 0.6f);
+            if (fresh) LightFighters();
         }
 
         /// <summary>What an unlit thing of this colour would look like lying flat in this light.</summary>
@@ -178,7 +179,7 @@ namespace Aetherweave
                 for (int s = -1; s <= 1; s += 2) for (int e = 0; e < 2; e++) StageDraw.Block(k[stone], BridgeAt + s * 1.45f, 0f, e == 0 ? Quay - 0.1f : Bank + 0.1f, 0.5f, 0.95f, 0.5f, 1.1f);
             }
             var t2 = CityTex.Load("water_lake");
-            if (fresh) { var c = new StageMesh.Builder(); PaintedFloor(c, -60f, 70f, Quay - 0.3f, Bank + 0.3f, 1.2f, 5f, (s, d) => { float near = Mathf.Max(1f - (d - Quay) / 1.1f, 1f - (Bank - d) / 2.4f); near = Mathf.Max(near, 1f - Mathf.Abs(s - BridgeAt) / 2.3f); return new Color(Mathf.Lerp(1f, 0.7f, Mathf.Clamp01(near)), Mathf.Clamp01(near), 0f, 1f); }, Level); Piece("Canal", c.ToMesh("Canal"), WaterMat(new Color(0.14f, 0.32f, 0.36f), new Color(0.46f, 0.68f, 0.84f), new Color(0.34f, 0.27f, 0.20f), Clouds), root, false); return; }
+            if (fresh) { var c = new StageMesh.Builder(); PaintedFloor(c, -60f, 70f, Quay - 0.3f, Bank + 0.3f, 1.2f, 5f, (s, d) => { float near = Mathf.Max(1f - (d - Quay) / 1.1f, 1f - (Bank - d) / 2.4f); near = Mathf.Max(near, 1f - Mathf.Abs(s - BridgeAt) / 2.3f); return new Color(Mathf.Lerp(1f, 0.7f, Mathf.Clamp01(near)), Mathf.Clamp01(near), 0f, 1f); }, Level); Piece("Canal", c.ToMesh("Canal"), WaterMat(Night ? new Color(0.03f, 0.09f, 0.17f) : look.hour == StageHour.Dusk ? new Color(0.16f, 0.18f, 0.28f) : new Color(0.14f, 0.32f, 0.36f), Night ? new Color(0.10f, 0.18f, 0.36f) : look.hour == StageHour.Dusk || Ashes ? Color.Lerp(FogColor, new Color(0.60f, 0.46f, 0.60f), 0.4f) : new Color(0.46f, 0.68f, 0.84f), new Color(0.34f, 0.27f, 0.20f), Clouds), root, false); return; }
             water = Lit(t2 != null ? t2 : ProtoTextures.Rock(), t2 != null ? new Color(0.40f, 0.45f, 0.42f) : new Color(0.24f, 0.42f, 0.44f), 0.8f, 0f);
             var w = new StageMesh.Builder();
             StageDraw.Floor(w, -90f, 100f, Quay - 0.4f, Gardens ? 32f : Bank + 0.4f, Level, 5f);
@@ -259,8 +260,7 @@ namespace Aetherweave
             Rows(put, roll, new[,] { { 15.6f, 2.5f, 3.9f, 2f }, { 22.6f, 3f, 4.6f, 1f }, { 30f, 3f, 4.4f, 1f }, { 38f, 3f, 4f, 0f } });
             put(Kind.Temple, BridgeAt, 50f, 9f, 5f, 0f, 4f);
             for (int i = 0; i < 9; i++) { float s = -17f + i * 4.6f; if (Mathf.Abs(s - BridgeAt) > 2.6f) put(Kind.Plant, s, 13.4f, 0.55f, roll(0.8f, 1.3f), 0f, 0f); }
-            if (fires || harbour || drums || held || (dress & StageDress.Festival) != 0) return l;
-            // Tonatitlan's own market by day (BattleStageMarket): houses closing our side of the street at both ends and carrying the rows on, and things close to us
+            // the rebuilt street (BattleStageMarket): houses closing our side of the street at both ends and carrying the rows on, and things close to us
             put(Kind.House, -23.4f, 1.6f, 2.4f, 4.7f, 0f, 2f); put(Kind.House, -28.6f, 5.2f, 2.6f, 4.2f, 0f, 2f); put(Kind.House, -24.2f, -3.2f, 2.2f, 3.6f, 0f, 2f); put(Kind.House, 27.2f, 4.6f, 2.6f, 4.4f, 0f, 2f); put(Kind.House, 30.6f, -0.8f, 2.4f, 3.8f, 0f, 2f);
             float[,] on = { { 15.4f, 2.6f, 4.2f, 2f }, { 22.4f, 3.2f, 4.8f, 1f }, { 31f, 3f, 4.6f, 1f } };
             for (int r = 0; r < on.GetLength(0); r++)
@@ -299,6 +299,8 @@ namespace Aetherweave
         readonly List<Vector3> ruins = new List<Vector3>();      // where a burning house's smoke does
         Material[] crops;
 
+        bool Fires { get { return (Dark && !Gardens && !Has(StageDress.Festival) && look.mood != StageMood.Smoke) || Has(StageDress.Drums); } }
+
         void Scenery(Near k, Transform root, int quality)
         {
             Material bed = null, hide = null; int lit = 0, houses = 0;
@@ -307,9 +309,9 @@ namespace Aetherweave
                 var cord = new Vector3[25]; for (int j = 0; j < cord.Length; j++) { var c = OnString(j / 24f); cord[j] = At(c.x, c.y, c.z + 0.02f); }
                 StageDraw.Tube(k[town.wood], cord, 0.025f, 0.025f, 4, 1f);
             }
-            foreach (var i in Layout(look.kind, look.dress, (Dark && !Gardens && !Has(StageDress.Festival) && look.mood != StageMood.Smoke) || Has(StageDress.Drums), detail))
+            foreach (var i in Layout(look.kind, look.dress, Fires, detail))
             {
-                var at = At(i.side, i.y, i.depth); var right = StageMesh.YawRight(at, RestCamera); bool flip = i.seed % 2 == 0;
+                var at = At(i.side, i.y, i.depth); if (fresh && Plundered(k, i, at)) continue; var right = StageMesh.YawRight(at, RestCamera); bool flip = i.seed % 2 == 0;
                 Vector2 u0 = new Vector2(flip ? 1f : 0f, 0f), u1 = new Vector2(flip ? 0f : 1f, 1f);
                 if (fresh && Gardens && Garden(k, i, at, right)) continue;
                 switch (i.kind)
@@ -470,7 +472,7 @@ namespace Aetherweave
                 }
                 for (int i = 0; i < 14; i++) { float w = Roll(0.6f, 1.6f); green.a = 0.5f; StageDraw.Lie(b, Roll(-13f, 16f), 0.010f, Roll(-4.6f, 4.8f), w, w * 0.4f, green); }
             }
-            if (fresh) FreshPaint(b);
+            int f0 = b.Count; if (fresh) FreshPaint(b); if (Dark) for (int q = f0; q < b.Count; q++) { var cq = b.col[q]; float m = Night ? 0.42f : 0.72f; b.col[q] = new Color(cq.r * m, cq.g * m, cq.b * (Night ? 0.62f : 0.72f), cq.a); }
             else for (int i = 0; i < (detail == 0 ? 8 : 18); i++)
             {
                 float w = Roll(1.8f, 4.8f);

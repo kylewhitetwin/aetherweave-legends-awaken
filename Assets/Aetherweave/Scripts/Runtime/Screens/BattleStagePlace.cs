@@ -8,8 +8,8 @@ namespace Aetherweave
     public enum StageKind { Courtyard, Jungle, Fields, Causeway, Halls, Mountains, City, Ruins, Shore, Storeroom, Tomb, Throne, Roots, Sunwheel, RopeBridge, HighPass, Gardens, Temple, BlackRiver, TwoTruths }
 
     /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the
-    /// temple's, Marigold the black river's, Below the Hall of Two Truths'.)</summary>
-    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256 }   // saved looks keep the number: add new ones at the end
+    /// temple's, Marigold the black river's, Below the Hall of Two Truths'; School, Stars and Palace the courtyard's.)</summary>
+    [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256, School = 512, Stars = 1024, Palace = 2048 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, the siege (smoke and ash), or a storm
     /// (rain, gusts, far lightning: BattleStageStorm).</summary>
@@ -144,7 +144,7 @@ namespace Aetherweave
         /// leaves), its colour, and how strongly distance softens and pales things.</summary>
         protected Vector4 airMist; protected Color mistTint = Color.white; protected float distance;
         /// <summary>Up to six fires whose light falls on the surfaces, on every quality: where they burn and how strongly (set before the surfaces are made).</summary>
-        protected Vector4[] hearths;
+        protected Vector4[] hearths; protected Color hearthTint = new Color(1f, 0.50f, 0.19f);
         /// <summary>Where Medium graphics' blur begins and is full, in metres from the camera (the fighters stand 16 to 24 m off).</summary>
         public float BlurFrom = 55f, BlurTo = 180f;
 
@@ -165,6 +165,7 @@ namespace Aetherweave
             m.SetFloat("_BumpScale", normal != null ? bump : 0f);
             m.SetVector("_P2", clouds);
             if (hearths != null) for (int i = 0; i < hearths.Length && i < 6; i++) m.SetVector("_F" + i, hearths[i]);
+            if (hearths != null) m.SetVector("_FT", new Vector4(hearthTint.r, hearthTint.g, hearthTint.b, 0f));
             m.SetVector("_P4", airMist); m.SetVector("_P5", new Vector4(mistTint.r, mistTint.g, mistTint.b, distance));
             return m;
         }
@@ -194,6 +195,12 @@ namespace Aetherweave
             return m;
         }
 
+        /// <summary>The event places keep their own building but wear the new surfaces: worn stone, firelight, distance (31 Dec). Set after the light, before the first surface.</summary>
+        protected bool refit; protected float refitLift = 1.25f;
+        protected void Refit(Near k, int quality, float clouds, Color rimLight, Color tint, float shadow) { refit = true; StartKit(k, quality, clouds); FightersTake(tint, 0.55f, 0.40f, shadow); FighterRim = rimLight; }
+        /// <summary>A plain coloured surface: the old lit one, or the new worn one.</summary>
+        protected Material Plainly(Texture t, Color c, float smooth) { return refit ? WornMat(t, null, new Color(c.r * refitLift, c.g * refitLift, c.b * refitLift), 0f, new Vector4(0.6f, 0.4f, 0.7f, 0.12f), new Color(0.52f, 0.46f, 0.38f), overhead) : Lit(t, c, smooth); }
+
         readonly Dictionary<string, Material> surfaces = new Dictionary<string, Material>();
 
         /// <summary>A lit material from the artist's texture (tinted), or a plain colour when the texture is missing.</summary>
@@ -204,6 +211,7 @@ namespace Aetherweave
             Material m;
             if (surfaces.TryGetValue(key, out m)) return m;
             var t = CityTex.Load(tex);
+            if (refit && t != null) { m = Aged(tex, new Color(tint.r * refitLift, tint.g * refitLift, tint.b * refitLift), bump, 1.1f, 0.18f); surfaces[key] = m; return m; }
             m = Lit(t, t != null ? tint : fallback, smooth, metal);
             if (t != null) RenderKit.Bump(m, CityTex.LoadNormal(tex), bump);
             surfaces[key] = m;
@@ -262,6 +270,9 @@ namespace Aetherweave
             {
                 foreach (var b in near.Values) for (int i = 0; i < b.v.Count; i++) b.v[i] = to + (b.v[i] - to) * size;
             }
+
+            /// <summary>Moves everything gathered so far.</summary>
+            public void Shift(Vector3 by) { foreach (var b in near.Values) for (int i = 0; i < b.v.Count; i++) b.v[i] += by; }
 
             /// <summary>Gives everything gathered so far its reflection: the same again, upside down under a floor at height y. It
             /// goes into the same meshes, so it costs no draw calls; the floor over it must let a little through.</summary>

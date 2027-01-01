@@ -40,10 +40,11 @@ namespace Aetherweave
             else { sun = new Color(0.56f, 0.70f, 1f); power = 0.62f; tilt = 40f; AmbientSky = new Color(0.20f, 0.28f, 0.52f); AmbientEquator = new Color(0.19f, 0.24f, 0.42f); AmbientGround = new Color(0.13f, 0.14f, 0.23f); FogColor = new Color(0.14f, 0.20f, 0.35f); }
             Grade.exposure = NightTime ? 0.42f : Siege ? 0.12f : Ashen ? 0.16f : 0.20f; Grade.temperature = NightTime ? -3f : Ashen ? 6f : 3f; Grade.saturation = Siege ? 4f : Ashen ? 0f : 8f; Grade.vignette = 0.24f; Grade.bloom = NightTime ? 0.95f : 0.8f;
             airMist = new Vector4(-0.1f, NightTime ? 0.30f : Ashen ? 0.55f : 0.18f, 30f, 0.14f); if (Ashen) airMist.x = 1.4f;
-            mistTint = Ashen ? FogColor : NightTime ? new Color(0.20f, 0.28f, 0.46f) : new Color(0.84f, 0.88f, 0.92f); distance = dayClear ? 0.32f : 0.5f; BlurFrom = 31f; BlurTo = 110f;
+            mistTint = Ashen ? FogColor : NightTime ? new Color(0.20f, 0.28f, 0.46f) : new Color(0.84f, 0.88f, 0.92f); distance = dayClear ? 0.32f : 0.5f; BlurFrom = Tower ? 70f : 31f; BlurTo = Tower ? 220f : 110f;
             // fire tells most at night; by day it only warms the stone beside it
-            float f = NightTime ? 2.3f : look.hour == StageHour.Dusk ? 0.85f : Siege ? 1.3f : Ashen ? 0.8f : 0.30f; hearths = new Vector4[Bowls.Length];
-            for (int i = 0; i < Bowls.Length; i++) hearths[i] = new Vector4(Bowls[i].x, 2.9f, Bowls[i].z - 0.3f, f);
+            float f = NightTime ? 2.3f : look.hour == StageHour.Dusk ? 0.85f : Siege ? 1.3f : Ashen ? 0.8f : 0.30f; if (School) return;
+            var burn = Tower ? Lamps : Palace ? new[] { new Vector3(0.3f, 0f, 11.6f), new Vector3(13.7f, 0f, 11.6f) } : Bowls; hearths = new Vector4[burn.Length];
+            for (int i = 0; i < burn.Length; i++) hearths[i] = new Vector4(burn[i].x, 2.9f, burn[i].z - 0.3f, f);
         }
 
         void PlazaFighters()
@@ -61,16 +62,19 @@ namespace Aetherweave
 
         void Surfaces(Near k)
         {
-            drift = new Vector4(NightTime ? 0.25f : 0.36f, 13f, 0.5f, 0.25f); var grime = new Color(0.52f, 0.46f, 0.38f); var old = new Vector4(1.3f, 0.7f, 0.9f, 0.18f);
+            StartKit(k, detail, NightTime ? 0.25f : 0.36f); drift = new Vector4(NightTime ? 0.25f : 0.36f, 13f, 0.5f, 0.25f); var grime = new Color(0.52f, 0.46f, 0.38f); var old = new Vector4(1.3f, 0.7f, 0.9f, 0.18f);
             System.Func<string, Color, float, Vector4, Material> worn = (t, c, b, a) => WornMat(CityTex.Load(t), CityTex.LoadNormal(t), c, b, a, grime, drift);
-            slabs = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), new Color(1.95f, 2.72f, 5.5f), 1f, new Color(0.56f, 0.52f, 0.36f), new Vector4(0.42f, 0f, 1f, 0f), drift);
+            slabs = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), new Color(1.95f, 2.72f, 5.5f), 1f, new Color(0.56f, 0.52f, 0.36f), new Vector4(0.42f, 0f, 1f, 0f), drift); if (School) slabs.SetVector("_P1", new Vector4(0.72f, 0.60f, 0.42f, 1f));
             stucco = worn("plaster_wall", new Color(1.02f, 1.10f, 1.18f), 0.9f, old); redPaint = worn("roof_red", new Color(0.88f, 0.90f, 0.92f), 0.6f, new Vector4(1f, 0.5f, 0.9f, 0.16f));
             rough = worn("stone_block_wall", new Color(0.86f, 0.92f, 0.94f), 1f, old); woodM = worn("wood_planks", new Color(0.84f, 0.72f, 0.60f), 0.9f, new Vector4(0.5f, 0.4f, 0.6f, 0.1f));
             goldM = worn("gold_leaf", new Color(1.2f, 1.1f, 0.9f), 0.5f, new Vector4(0.1f, 0f, 0.3f, 0f)); bedM = Lit(null, new Color(1f, 0.55f, 0.18f), 0f, 0f); RenderKit.Emit(bedM, new Color(3.2f, 1.45f, 0.35f));
             System.Func<string, Color, Material> cut = (t, c) => { var x = CityTex.Load(t); if (x == null) return null; x.wrapMode = TextureWrapMode.Clamp; var m = LeafMat(x, c, drift); k.flat.Add(m); return m; };
             carvings = cut("court_carvings", new Color(1f, 0.98f, 0.95f)); leavesM = cut("jungle_leaves", new Color(1f, 0.98f, 0.90f)); growM = cut("garden_plants", new Color(1f, 0.97f, 0.90f)); waresM = cut("market_goods", new Color(1f, 0.98f, 0.95f));
             inlay = WornMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), new Color(1.95f, 2.72f, 5.5f), 1f, new Vector4(0f, 0f, 1.6f, 0f), grime, drift); k.flat.Add(inlay);
-            plants = LeafMat(null, Color.white, drift); k.flat.Add(plants);
+            plants = sprung; k.flat.Add(plants);
+            if (Tower) { slabs = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), new Color(1.0f, 1.65f, 4.6f), 1f, new Color(0.40f, 0.42f, 0.48f), new Vector4(0.3f, 0f, 1f, 0f), drift); darkStone = worn("stone_block_wall", new Color(0.62f, 0.72f, 0.92f), 1f, old); }
+            if (Palace) { slabs = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), new Color(2.15f, 3.25f, 7.2f), 1f, new Color(0.60f, 0.60f, 0.46f), new Vector4(0.42f, 0f, 1f, 0f), drift); bluePaint = worn("plaster_wall", new Color(0.20f, 0.46f, 0.98f), 0.7f, old); stucco = worn("plaster_wall", new Color(1.10f, 1.22f, 1.40f), 0.8f, old); channel = WaterMat(new Color(0.06f, 0.30f, 0.42f), new Color(0.50f, 0.76f, 0.95f), new Color(0.55f, 0.72f, 0.80f), drift); k.flat.Add(channel); k.flat.Add(bluePaint); }
+            if (School) { thatch = worn("farm_thatch", new Color(0.98f, 0.94f, 0.86f), 1f, new Vector4(0.1f, 0f, 0.9f, 0.1f)); }
             k.flat.Add(slabs); k.flat.Add(bedM); k.flat.Add(goldM); if (detail < 2) { k.flat.Add(redPaint); k.flat.Add(woodM); }
         }
 
@@ -81,6 +85,7 @@ namespace Aetherweave
         {
             if (c == Carving.Vines || c == Carving.Ivy)
             {
+                if (Ashen) return;
                 bool climbs = c == Carving.Ivy; var right = left ? Vector3.back : Vector3.right;
                 Creeper(k[plants], foot - right * (w * 0.5f) + (climbs ? Vector3.zero : Vector3.up * h), right, left ? Vector3.left : Vector3.back, w, h, Mathf.RoundToInt(w * (detail == 0 ? 2.0f : 2.9f)), Mathf.RoundToInt(foot.x * 7f + foot.y * 3f), climbs, LeafLow, LeafHigh); return;
             }
@@ -107,7 +112,7 @@ namespace Aetherweave
             // to the camera's own left-right and depth, for where the fighters and the picture's edges are
             float s = x * 0.8660254f - (z - 0.7f) * 0.5f, d = x * 0.5f + (z - 0.7f) * 0.8660254f, wob = Mathf.PerlinNoise(s * 0.27f + 5f, d * 0.27f + 2f) - 0.5f, wob2 = Mathf.PerlinNoise(s * 0.9f + 9f, d * 0.9f) - 0.5f;
             float edge = Mathf.Clamp01((Mathf.Abs(s - 1f) - 9f) / 7f) + Mathf.Clamp01((z - 8.6f) / 2.2f) * 0.75f + Mathf.Clamp01((-d - 4.2f) / 4f) * 0.7f;      // grass and earth gather where nobody walks
-            float grown = Mathf.Clamp01(0.06f + edge * 0.85f + wob * 0.9f + wob2 * 0.5f), wet = 0f; if (look.mood == StageMood.Mist || look.mood == StageMood.Storm) wet = Mathf.Max(Bell((s + 6.8f) / 2f) * Bell((d + 3.5f) / 0.55f), Bell((s - 8.6f) / 1.9f) * Bell((d - 4.3f) / 0.5f));
+            if (School) edge += 0.34f; float grown = Mathf.Clamp01(0.06f + edge * 0.85f + wob * 0.9f + wob2 * 0.5f), wet = 0f; if (look.mood == StageMood.Mist || look.mood == StageMood.Storm) wet = Mathf.Max(Bell((s + 6.8f) / 2f) * Bell((d + 3.5f) / 0.55f), Bell((s - 8.6f) / 1.9f) * Bell((d - 4.3f) / 0.5f));
             float light = LightAt(s, d) * (1f + 0.22f * wob + 0.16f * wob2) * Mathf.Lerp(0.55f, 1f, Mathf.SmoothStep(0f, 1f, (d + 9.5f) / 6.5f)) * Mathf.Lerp(1f, 0.62f, Mathf.SmoothStep(0f, 1f, (Mathf.Abs(s - 1f) - 8f) / 10f)) * Mathf.Lerp(1f, 0.66f, Mathf.Clamp01((z - 9.3f) / 1.7f));
             if (Ashen) light *= (Siege ? 0.80f : 0.88f) - (Siege ? 0.55f : 0.32f) * Mathf.Clamp01((Mathf.PerlinNoise(s * 0.33f + 31f, d * 0.38f + 17f) - 0.46f) * 3.2f);      // soot and scorch
             return new Color(light, grown, wet, 1f);
@@ -122,14 +127,17 @@ namespace Aetherweave
 
         void PlazaFloor(Near k, Transform root)
         {
-            foreach (var t in Things(detail, Ashen)) if (t.y < 0.1f) Darken(t.side + 0.15f, t.depth, t.h * t.wide * 0.62f, 0.6f, 0.42f);
-            foreach (var p in Bowls) { float s = p.x * 0.8660254f - (p.z - 0.7f) * 0.5f, d = p.x * 0.5f + (p.z - 0.7f) * 0.8660254f; Darken(s + 0.2f, d, 1.3f, 0.9f, 0.45f); }
-            Darken(AltarAt.x * 0.8660254f - (AltarAt.z - 0.7f) * 0.5f + 0.4f, AltarAt.x * 0.5f + (AltarAt.z - 0.7f) * 0.8660254f, 4.6f, 4.2f, 0.5f);
+            if (!Own1) foreach (var t in Things(detail, Ashen)) if (t.y < 0.1f) Darken(t.side + 0.15f, t.depth, t.h * t.wide * 0.62f, 0.6f, 0.42f);
+            if (Tower) foreach (var p in Lamps) Darken(p.x * 0.8660254f - (p.z - 0.7f) * 0.5f, p.x * 0.5f + (p.z - 0.7f) * 0.8660254f, 1.2f, 0.8f, 0.4f);
+            if (!Own1) foreach (var p in Bowls) { float s = p.x * 0.8660254f - (p.z - 0.7f) * 0.5f, d = p.x * 0.5f + (p.z - 0.7f) * 0.8660254f; Darken(s + 0.2f, d, 1.3f, 0.9f, 0.45f); }
+            if (!Own1) Darken(AltarAt.x * 0.8660254f - (AltarAt.z - 0.7f) * 0.5f + 0.4f, AltarAt.x * 0.5f + (AltarAt.z - 0.7f) * 0.8660254f, 4.6f, 4.2f, 0.5f);
+            if (Tower) { Pave(k[slabs], -16f, 23f, -22f, 15f, detail == 0 ? 1.0f : 0.72f, Slab); StarChart(k); return; }
             Pave(k[slabs], -26f, 38f, -24f, 11f, detail == 0 ? 1.0f : 0.72f, Slab); System.Func<float, float, Color> plain = (x, z) => new Color(0.66f, 0.55f, 0f, 1f);
             Pave(k[slabs], -80f, -26f, -24f, 11f, 18f, plain); Pave(k[slabs], 38f, 90f, -24f, 11f, 18f, plain); Pave(k[slabs], -80f, 90f, 12.2f, 18f, 2.6f, (x, z) => new Color(0.80f, 0.45f, 0f, 1f), T);
             // two steps up to the terrace, their edges painted red, and its lip over the lake
             var st = k[rough]; Painted(st, new Vector3(5f, 0.15f, 11.4f), new Vector3(170f, 0.3f, 0.9f), 2f, new Color(0.9f, 0.88f, 0.84f, 0.7f), Color.white); Painted(st, new Vector3(5f, 0.3f, 12.0f), new Vector3(170f, 0.6f, 0.9f), 2f, new Color(0.9f, 0.88f, 0.84f, 0.7f), Color.white); Painted(st, new Vector3(5f, -0.4f, 18.1f), new Vector3(170f, 1.99f, 0.4f), 2f, Color.white, Color.white);
             Painted(k[redPaint], new Vector3(5f, 0.262f, 10.955f), new Vector3(170f, 0.075f, 0.03f), 2f, Color.white, Color.white); Painted(k[redPaint], new Vector3(5f, 0.562f, 11.555f), new Vector3(170f, 0.075f, 0.03f), 2f, Color.white, Color.white);
+            if (School) { Chalk(k); return; }
             Inlay(k);
             var sun = CityTex.Load("plaza_medallion"); if (sun == null) return;
             var m = LeafMat(sun, NightTime ? new Color(2.5f, 2.5f, 2.3f) : new Color(3.0f, 2.9f, 2.5f), drift); var b = new StageMesh.Builder(); const float R = 3.5f; var mid = new Vector3(0f, 0.014f, 0.6f);
@@ -139,7 +147,7 @@ namespace Aetherweave
         /// <summary>Coloured stone set in the floor, worn by feet: rays and rings round the sun, and bands that cross the whole plaza.</summary>
         void Inlay(Near k)
         {
-            var b = k[inlay]; var mid = new Vector3(0f, 0.009f, 0.6f); var clay = new Color(0.86f, 0.47f, 0.35f); var teal = new Color(0.45f, 0.66f, 0.62f); var pale = new Color(1.12f, 1.05f, 0.92f);
+            var b = k[inlay]; var mid = new Vector3(0f, 0.009f, 0.6f); var clay = new Color(0.86f, 0.47f, 0.35f); var teal = new Color(0.45f, 0.66f, 0.62f); var pale = new Color(1.12f, 1.05f, 0.92f); if (Palace) { clay = new Color(0.30f, 0.46f, 0.72f); teal = new Color(0.62f, 0.78f, 0.86f); }
             System.Func<Color, float, float, Color> laid = (c, x, z) => { var o = c * (0.90f + 0.2f * Hash(x * 1.3f + z * 2.1f)); o.a = Slab(x, z).r; return o; };
             System.Action<Vector3, Vector3, Vector3, Vector3, Color> quad = (p0, p1, p2, p3, c) => { int i = b.Count; b.Quad(p0, p1, p2, p3, new Vector2(p0.x, p0.z) / 2.6f, new Vector2(p1.x, p1.z) / 2.6f, new Vector2(p2.x, p2.z) / 2.6f, new Vector2(p3.x, p3.z) / 2.6f); for (; i < b.Count; i++) { b.n[i] = Vector3.up; b.col[i] = laid(c, b.v[i].x, b.v[i].z); } };
             System.Func<float, float, Vector3> on = (r, a) => mid + new Vector3(Mathf.Sin(a) * r, 0f, Mathf.Cos(a) * r);
@@ -192,6 +200,7 @@ namespace Aetherweave
             if (NightTime || Siege) for (int e = -1; e <= 1; e += 2) { Brazier(k, root, new Vector3(c.x + e * 6.4f, T + High, front0 + 1.0f), 0.62f, rough, goldM, bedM, 1f, false, e + 3f); Brazier(k, root, new Vector3(c.x + e * 9.6f, T, front0 - 1.2f), 0.7f, rough, goldM, bedM, 1f, false, e + 5f); }
             Wall(k); Hall(k); Altar(k, root);
             // tall trees between the wall and the pyramid, and past the hall, so no bare sky shows there
+            if (Ashen) for (int i = 0; i < 4; i++) DeadTree(k[solid], new Vector3(-14f + i * 2.6f, 0f, 19f + i % 2), 8.5f, i * 3, new Color(0.24f, 0.19f, 0.17f)); else
             for (int i = 0; i < 9; i++)
             {
                 float x = i < 6 ? -14.5f + i * 1.5f : 24f + (i - 6) * 4f, z = (i < 6 ? 19.6f : 21f) + Hash(i * 1.9f) * 2f, h = 6f + 1.6f * Hash(i * 3.7f); var foot = new Vector3(x, -0.5f, z);
@@ -225,7 +234,7 @@ namespace Aetherweave
             }
             for (int p = 0; p < 9; p += 1 + (detail == 0 ? 1 : 0)) Painted(wall, new Vector3(X1 - 1.4f - p * 3f, T + H + 0.86f, Z), new Vector3(0.8f, 0.72f, 0.8f), 2f, cream, cream);      // merlons
             int trees = detail == 0 ? 7 : 11;
-            for (int i = 0; i < trees; i++) Crown(k[plants], new Vector3(-9.6f - i * (30f / trees), T + 3.9f + 1.3f * Hash(i * 1.3f), Z + 2.3f + Hash(i * 2.9f) * 1.4f), new Vector3(2.5f, 1.9f + 0.5f * Hash(i * 3.3f), 1.9f), detail == 0 ? 22 : 36, i * 5 + 1, LeafLow, Color.Lerp(LeafHigh, new Color(0.66f, 0.70f, 0.24f), Hash(i * 4.1f)), RestCam);
+            if (!Ashen) for (int i = 0; i < trees; i++) Crown(k[plants], new Vector3(-9.6f - i * (30f / trees), T + 3.9f + 1.3f * Hash(i * 1.3f), Z + 2.3f + Hash(i * 2.9f) * 1.4f), new Vector3(2.5f, 1.9f + 0.5f * Hash(i * 3.3f), 1.9f), detail == 0 ? 22 : 36, i * 5 + 1, LeafLow, Color.Lerp(LeafHigh, new Color(0.66f, 0.70f, 0.24f), Hash(i * 4.1f)), RestCam);
         }
 
         /// <summary>The pillared hall on the right, where the floor used to run out into nothing.</summary>
@@ -242,7 +251,7 @@ namespace Aetherweave
                 if (n < 8) { Carve(k, n % 2 == 0 ? Carving.Glyphs : Carving.Mask, new Vector3(x + 1.55f, T + 1.0f, Z1 - 0.24f), 1.9f, 1.9f, 0.50f); if (n % 2 == 0) Carve(k, Siege ? Carving.Rubble : Carving.Offering, new Vector3(x + 1.5f, T, Z0 + 0.8f), 1.5f, 1.35f, 0.75f); }
                 if (n % 3 == 1 && !Siege) Carve(k, Carving.Vines, new Vector3(x + 1.2f, T + H - 1.5f, Z0 - 0.72f), 2.4f, 1.9f, 0.95f);
             }
-for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T + H + 1.3f, Z1 + 2.4f), new Vector3(2.7f, 1.9f, 1.8f), detail == 0 ? 16 : 26, i * 7 + 3, LeafLow, LeafHigh, RestCam);
+if (!Ashen) for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T + H + 1.3f, Z1 + 2.4f), new Vector3(2.7f, 1.9f, 1.8f), detail == 0 ? 16 : 26, i * 7 + 3, LeafLow, LeafHigh, RestCam);
         }
 
         // ================================================================ loose things, as the camera sees them
@@ -304,9 +313,10 @@ for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T +
         void Loose(Near k)
         {
             var sheets = new[] { carvings, growM, waresM, leavesM }; int n = 0;
-            foreach (var t in Things(detail, Ashen))
+            foreach (var was in Things(detail, Ashen))
             {
-                n++; if (Grown(k, t, n)) continue; var m = sheets[t.sheet]; if (m == null) continue;
+                var t = was; if (Ashen && t.sheet == 0 && (t.cell == (int)Carving.Fan || t.cell == (int)Carving.Planter)) { t.cell = (int)(n % 2 == 0 ? Carving.Rubble : Carving.Spoils); t.h = Mathf.Min(t.h, 1.5f); }
+                n++; if (Tower || Own1 && t.depth > -4f) continue; if (Grown(k, t, n)) continue; var m = sheets[t.sheet]; if (m == null) continue;
                 var at = At(t.side, t.y, t.depth); var tint = Color.white; float high = 1f, low = 0.55f; if (t.sheet == 3) low = 0.3f;
                 if (t.depth < -4f) { tint = NightTime ? new Color(0.62f, 0.66f, 0.70f) : new Color(0.60f, 0.62f, 0.60f); high = 0.72f; } else if (t.depth < 5.5f) { tint = new Color(0.78f, 0.78f, 0.76f); high = 0.82f; } else if (t.y < 0.1f) high = 0.92f;
                 Picture(k[m], t.sheet == 3 ? 2 : 4, t.cell, at - new Vector3(0f, 0.03f, 0f), t.h * t.wide, t.h, StageMesh.YawRight(at, RestCamera), n % 2 == 0, tint, low, high);
@@ -335,9 +345,9 @@ for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T +
 
         void Plaza(Transform root, int quality)
         {
-            var k = new Near(); Surfaces(k); PlazaFloor(k, root); Build(k, root, quality); Loose(k); Banners(k, root); AddSavedProps(k, root, StageKind.Courtyard, quality);
+            var k = new Near(); Surfaces(k); PlazaFloor(k, root); if (School) SchoolHouse(k, root); else if (Tower) StarTower(k, root); else if (Palace) PalaceSteps(k, root); else { Build(k, root, quality); if (Ashen) Wrecked(k); } Loose(k); if (!Own1) Banners(k, root); AddSavedProps(k, root, StageKind.Courtyard, quality);
             // the lake, and the city on its isles with real houses
-            var lake = new StageMesh.Builder(); Pave(lake, -260f, 300f, 17f, 230f, 24f, (x, z) => new Color(1f, 0f, 0f, 1f), -0.6f);
+            var lake = new StageMesh.Builder(); Pave(lake, -260f, 300f, 17f, 230f, 24f, (x, z) => new Color(1f, 0f, 0f, 1f), Tower ? -5.6f : -0.6f);
             Piece("Lake", lake.ToMesh("Lake"), WaterMat(NightTime ? new Color(0.03f, 0.08f, 0.16f) : new Color(0.08f, 0.28f, 0.36f), NightTime ? new Color(0.10f, 0.17f, 0.32f) : Ashen ? FogColor * 0.8f : new Color(0.42f, 0.66f, 0.84f), new Color(0.2f, 0.26f, 0.16f), drift), root, false);
             var town = new HousePaint { wallA = stucco, wallB = stucco, trim = redPaint, wood = woodM, window = WornMat(CityTex.Load("window"), null, new Color(0.86f, 0.82f, 0.78f), 0f, Vector4.zero, Color.white, drift), lit = NightTime ? 0.6f : look.hour == StageHour.Dusk ? 0.35f : 0f, reach = 140f }; town.door = town.window;
             if (town.lit > 0f) { var w = CityTex.Load("window_night"); town.night = Unlit(w != null ? (Texture)w : SoftDotTexture(), new Color(1f, 0.92f, 0.80f), 2003); }
@@ -345,10 +355,11 @@ for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T +
             if (detail == 0) { var few = new float[6, 4]; for (int i = 0; i < 6; i++) for (int j = 0; j < 4; j++) few[i, j] = isles[i < 3 ? i : i + 1, j]; isles = few; }
             var grass = WornMat(CityTex.Load("farm_grass"), null, new Color(0.80f, 0.84f, 0.62f), 0f, Vector4.zero, Color.white, drift); TownOnIsles(far, rough, grass, isles, roads, 77, 2.6f, 4.6f, town);
             if (growM != null) for (int i = 0; i < isles.GetLength(0); i++) for (int j = 0; j < 5; j++) { var at = new Vector3(isles[i, 0] + (Hash(i * 3.3f + j) - 0.5f) * isles[i, 2], 0.2f, isles[i, 1] - isles[i, 3] * 0.5f + 0.4f); float h = 4f + 2.5f * Hash(i + j * 2.7f); Picture(far[growM], 4, 12, at, h * 0.8f, h, StageMesh.YawRight(at, RestCam), j % 2 == 0, Color.white, 0.45f, 1f); }
+            if (Tower) { far.Shrink(new Vector3(8f, 0f, 60f), 0.72f); far.Shift(new Vector3(0f, -5.2f, 24f)); }
             far.flat.Add(rough); far.flat.Add(grass); if (growM != null) far.flat.Add(growM);
             if (Siege) { Blaze(new Vector3(-22f, 3.4f, 30f), 4.2f, 0.3f); Blaze(new Vector3(-33f, 3f, 34f), 3.4f, 1.9f); Blaze(new Vector3(33f, 3.6f, 34f), 4.4f, 2.7f); Blaze(new Vector3(-16f, T + 3.9f, 14.4f), 2.1f, 4.1f); Blaze(new Vector3(27f, T + 5.2f, 15f), 2.4f, 5.3f); Blaze(new Vector3(15.6f, T + 2.1f, 16.6f), 1.8f, 0.9f); }
             k.Emit(this, "Plaza", root); far.Emit(this, "IsleTown", root);
-            Backdrop(root); if (NightTime) Stars(root); Effects(root, quality);
+            Backdrop(root); if (NightTime) Stars(root); if (Tower) CityLights(root); Effects(root, quality);
             if (!Ashen && look.hour != StageHour.Night && look.mood != StageMood.Storm) { SunGlow(root, -20f, 5.4f, 34f, 22f, 0.42f); Sunbeams(root, new[,] { { -7.6f, 8.6f, 2.4f }, { 0.4f, 11.4f, 3f }, { 8.8f, 13f, 3f } }, 0.13f); if (detail > 0) wingsB = MakeWings(root, new[,] { { -3.4f, 8.2f }, { 3.4f, 9.6f }, { 9f, 12f }, { 12.6f, 10.4f } }, 1.3f, 0.24f, new[] { new Color(1f, 0.62f, 0.16f), new Color(0.40f, 0.70f, 1f) }); }
             if (Ashen)
             {

@@ -428,8 +428,8 @@ namespace Aetherweave
 
         // ---------------------------------------------------------------- the Sunwheel
 
-        static readonly Vector2 WheelInPicture = new Vector2(0.4934f, 0.5903f);        // the wheel's middle in bg_sanctum, and its half size
-        static readonly Vector2 WheelHalf = new Vector2(0.1047f, 0.1861f);
+        internal static readonly Vector2 WheelInPicture = new Vector2(0.4934f, 0.5903f);        // the wheel's middle in bg_sanctum, and its half size
+        internal static readonly Vector2 WheelHalf = new Vector2(0.1047f, 0.1861f);
         // Left of the middle and low, so a duel's screen leaves it whole: clear of the turn order (middle, down to 22%), the
         // boss bar (right) and the buttons (left, down to 9%), at 16:9 and wider. Seen covered in Unity, 27 Dec.
         const float WheelSide = -5.36f, WheelR = 1.9f, WheelHigh = 2.42f;

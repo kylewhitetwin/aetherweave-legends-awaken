@@ -12,11 +12,10 @@ namespace Aetherweave
     /// </summary>
     public partial class CityStage
     {
-        /// <summary>Whether this is a place with the new look. A test copy: Tonatitlan's market on a clear day.</summary>
+        /// <summary>Whether this is a place with the new look. Every city street at any hour, and the gardens by clear day.</summary>
         public static bool Rebuilt(StageChoice c)
         {
-            return (c.kind == StageKind.City || c.kind == StageKind.Gardens) && c.hour == StageHour.Day && c.mood == StageMood.Clear
-                && (c.dress & (StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Festival)) == 0;
+            return c.kind == StageKind.City || c.kind == StageKind.Gardens && c.hour == StageHour.Day && c.mood == StageMood.Clear;
         }
 
         bool fresh;
@@ -32,11 +31,36 @@ namespace Aetherweave
             FogColor = new Color(0.80f, 0.86f, 0.88f); moteTint = new Color(1f, 0.92f, 0.70f);
             FogStart = 27f; FogEnd = 112f; airMist = new Vector4(0.9f, 0.16f, 26f, 0.16f); mistTint = new Color(0.90f, 0.90f, 0.86f); distance = 0.6f; BlurFrom = 30f; BlurTo = 85f;
             Grade.exposure = 0.24f; Grade.contrast = 13f; Grade.saturation = 8f; Grade.temperature = 1f; Grade.bloom = 0.7f; Grade.vignette = 0.22f;
+            if (!PlainDay) OtherAir(ref sun, ref power, ref tilt, ref turn);
+        }
+
+        bool PlainDay { get { return look.hour == StageHour.Day && look.mood == StageMood.Clear; } }
+        bool Ashes { get { return look.mood == StageMood.Smoke || Burning; } }
+
+        /// <summary>The same street at the other hours, and when it burns: the sun low and orange or gone, and the fires' light doing the work.</summary>
+        void OtherAir(ref Color sun, ref float power, ref float tilt, ref float turn)
+        {
+            float fire = 0f;
+            if (look.hour == StageHour.Dusk) { sun = new Color(1f, 0.64f, 0.38f); power = 1.55f; tilt = 20f; turn = 92f; AmbientSky = new Color(0.44f, 0.42f, 0.66f); AmbientEquator = new Color(0.50f, 0.42f, 0.52f); AmbientGround = new Color(0.38f, 0.28f, 0.28f); FogColor = new Color(0.86f, 0.60f, 0.50f); mistTint = new Color(0.96f, 0.72f, 0.58f); moteTint = new Color(1f, 0.76f, 0.44f); Grade.exposure = 0.34f; Grade.temperature = 5f; Grade.bloom = 0.85f; fire = 1.3f; }
+            else if (look.hour == StageHour.Dawn) { sun = new Color(1f, 0.80f, 0.62f); power = 1.4f; tilt = 24f; AmbientSky = new Color(0.48f, 0.52f, 0.72f); AmbientEquator = new Color(0.52f, 0.48f, 0.54f); FogColor = new Color(0.90f, 0.78f, 0.72f); mistTint = FogColor; Grade.exposure = 0.28f; }
+            else if (look.hour == StageHour.Night) { sun = new Color(0.56f, 0.70f, 1f); power = 0.72f; tilt = 42f; turn = 70f; AmbientSky = new Color(0.22f, 0.30f, 0.54f); AmbientEquator = new Color(0.21f, 0.26f, 0.44f); AmbientGround = new Color(0.15f, 0.16f, 0.25f); FogColor = new Color(0.13f, 0.19f, 0.34f); mistTint = new Color(0.20f, 0.28f, 0.46f); moteTint = new Color(1f, 0.80f, 0.50f); Grade.exposure = 0.46f; Grade.temperature = -3f; Grade.bloom = 0.95f; fire = 2.0f; }
+            if (look.mood == StageMood.Mist) { mistTint = Color.Lerp(mistTint, new Color(0.86f, 0.90f, 0.93f), 0.5f); airMist = new Vector4(1.6f, 0.6f, 22f, 0.12f); FogStart = 24f; FogEnd = 80f; power *= 0.8f; }
+            if (Ashes) { FogColor = Color.Lerp(FogColor, Burning ? new Color(0.62f, 0.31f, 0.20f) : new Color(0.40f, 0.36f, 0.34f), Night ? 0.35f : 0.65f); mistTint = FogColor; airMist = new Vector4(1.5f, 0.55f, 25f, 0.10f); FogStart = 24f; FogEnd = 88f; power *= Night ? 0.95f : 0.72f; Grade.saturation = Burning ? 3f : 0f; Grade.exposure -= Night ? 0.02f : 0.14f; fire = Burning ? 1.5f : Mathf.Max(fire, 0.7f); }
+            if (fire > 0f) { var at = new List<Vector4>(); foreach (var i in Layout(look.kind, look.dress, Fires, detail)) if (i.kind == Kind.Fire && at.Count < 6) { var p = At(i.side, 2.2f, i.depth); at.Add(new Vector4(p.x, p.y, p.z, fire)); } if (Burning && at.Count < 6) { var p = At(-16f, 2.4f, 12.6f); at.Add(new Vector4(p.x, p.y, p.z, 2.4f)); p = At(20f, 2.4f, 12.6f); if (at.Count < 6) at.Add(new Vector4(p.x, p.y, p.z, 2.4f)); } hearths = at.ToArray(); }
+        }
+
+        /// <summary>A plundered street: some of the goods are gone, broken stone and burned beams in their place.</summary>
+        bool Plundered(Near k, Item i, Vector3 at)
+        {
+            if (!Has(StageDress.Held) && !Ashes || i.kind != Kind.Goods || i.seed % 5 > 2) return false; if (i.depth < 5.8f && i.depth > ClearNear || i.seed % 5 == 0) return true;
+            var b = k[solid]; var c = i.seed % 2 == 0 ? new Color(0.70f, 0.63f, 0.55f) : new Color(0.56f, 0.24f, 0.18f); float r = Mathf.Min(0.85f, i.h * 0.75f); if (i.depth > ClearFar && i.side > ClearLeft && i.side < ClearRight) r = Mathf.Min(r, 0.3f + (i.depth - ClearFar) * 0.5f); Rubble(b, at, r, detail == 0 ? 5 : 8, i.seed, c);
+            if (i.seed % 3 == 0 && i.depth > 6f) for (int j = 0; j < 2; j++) Beam(b, at, at + StageDraw.Right * ((j * 2 - 1) * 0.9f) + Vector3.up * (0.8f + 0.5f * Hash(i.seed + j)), 0.08f, 0.05f, 5, new Color(0.13f, 0.10f, 0.09f, 0.6f), new Color(0.26f, 0.20f, 0.18f, 1f)); return true;
         }
 
         /// <summary>The fighters take the street's light: warm from the sun's side, cooler and darker at the feet, a thin bright edge.</summary>
         void LightFighters()
         {
+            if (!PlainDay) { FightersTake(Night ? new Color(0.88f, 0.91f, 1f) : look.hour == StageHour.Dusk ? new Color(1f, 0.90f, 0.82f) : new Color(1f, 0.95f, 0.90f), 0.55f, 0.42f, 0.5f); if (Night) FighterRim = new Color(1f, 0.66f, 0.34f, 0.5f); return; }
             LightsFighters = true;
             FighterTint = new Color(1f, 0.965f, 0.90f);
             FighterRim = new Color(1f, 0.86f, 0.58f, 0.55f);
@@ -52,18 +76,18 @@ namespace Aetherweave
         {
             var grime = new Color(0.52f, 0.44f, 0.37f);
             System.Func<string, Color, float, Vector4, Material> worn = (tex, tint, bump, age) => WornMat(CityTex.Load(tex), CityTex.LoadNormal(tex), tint, bump, age, grime, Clouds);
-            var old = new Vector4(1.0f, 0.75f, 0.9f, 0.16f);
+            StartKit(k, detail, Clouds.x); var old = new Vector4(1.0f, 0.75f, 0.9f, Ashes ? 0.34f : 0.16f); bool sea = Has(StageDress.Harbour), hill = Has(StageDress.Drums); float lit = town.lit; var glow = town.night; var wallTint = sea ? new Color(0.92f, 1.20f, 1.62f) : hill ? new Color(0.98f, 1.22f, 1.40f) : Ashes ? new Color(0.88f, 0.92f, 1.02f) : new Color(1.06f, 1.16f, 1.30f);
             town = new HousePaint
             {
-                wallA = worn("plaster_wall", new Color(1.06f, 1.16f, 1.30f), 0.9f, old), trim = worn("roof_red", new Color(0.92f, 0.92f, 0.92f), 0.6f, new Vector4(0.8f, 0.55f, 0.9f, 0.16f)),
+                wallA = worn("plaster_wall", wallTint, 0.9f, old), trim = worn(sea || hill ? "plaster_wall" : "roof_red", sea ? new Color(0.20f, 0.48f, 0.98f) : hill ? new Color(0.14f, 0.50f, 0.42f) : new Color(0.92f, 0.92f, 0.92f), 0.6f, new Vector4(0.8f, 0.55f, 0.9f, 0.16f)),
                 wood = worn("wood_planks", new Color(0.86f, 0.74f, 0.62f), 0.9f, new Vector4(0.6f, 0.5f, 0.6f, 0.1f)),
                 window = worn("window", new Color(0.86f, 0.82f, 0.78f), 0f, new Vector4(0.1f, 0f, 0.3f, 0f)), door = worn("door_wood_carved", new Color(1.05f, 0.90f, 0.76f), 0.5f, new Vector4(0.7f, 0.5f, 0.5f, 0.08f)),
-                lit = 0f
-            };
+                lit = lit, night = glow, reach = 90f
+            }; if (glow != null) k.flat.Add(glow);
             town.wallB = town.wallA;
             stone = worn("stone_block_wall", new Color(0.80f, 0.80f, 0.78f), 1f, new Vector4(0.7f, 0.6f, 0.9f, 0.14f));
             wattle = worn("farm_wattle", new Color(0.98f, 0.88f, 0.74f), 1f, new Vector4(0.3f, 0.45f, 0.5f, 0.05f));
-            cloth = worn("banner_fabric_red", new Color(1.02f, 0.92f, 0.86f), 0.5f, new Vector4(0.5f, 0.4f, 0.6f, 0.06f));
+            cloth = Has(StageDress.Held) ? WornMat(ProtoTextures.Sand(), null, new Color(0.30f, 0.33f, 0.42f), 0f, new Vector4(0.5f, 0.4f, 0.6f, 0.06f), grime, Clouds) : hill ? WornMat(ProtoTextures.Sand(), null, new Color(0.10f, 0.38f, 0.24f), 0f, new Vector4(0.5f, 0.4f, 0.6f, 0.06f), grime, Clouds) : worn("banner_fabric_red", new Color(1.02f, 0.92f, 0.86f), 0.5f, new Vector4(0.5f, 0.4f, 0.6f, 0.06f));
             awning = worn("awning_striped", new Color(1.0f, 0.95f, 0.88f), 0.5f, new Vector4(0.5f, 0.5f, 0.5f, 0.07f));
             clay = WornMat(ProtoTextures.Dirt(), null, new Color(1.0f, 0.60f, 0.40f), 0f, new Vector4(0.35f, 0.5f, 0.8f, 0.10f), grime, Clouds);
             sack = WornMat(ProtoTextures.Sand(), null, new Color(1f, 0.98f, 0.94f), 0f, new Vector4(0.25f, 0.4f, 0.4f, 0.04f), grime, Clouds);      // plain cloth and goods: the paint is in the mesh
@@ -93,6 +117,7 @@ namespace Aetherweave
             float light = LightAt(s, d);
             light *= Mathf.Lerp(0.46f, 1f, Mathf.SmoothStep(0f, 1f, (d + 9.5f) / 7f));       // darker close to us
             light *= Mathf.Lerp(1f, 0.58f, Mathf.SmoothStep(0f, 1f, (Mathf.Abs(s - 1f) - 7f) / 9f));       // and out to the sides
+            if (Ashes) { wet = 0f; light *= 0.88f - 0.5f * Mathf.Clamp01((Mathf.PerlinNoise(s * 0.33f + 31f, d * 0.38f + 17f) - 0.48f) * 3f); }      // soot
             return new Color(light, Mathf.Clamp01(sand - wet * 0.3f), Mathf.Clamp01(wet), 1f);
         }
 
@@ -227,7 +252,7 @@ namespace Aetherweave
                 {
                     float x = (i + 0.5f) / across * w - w * 0.5f, y = floors == 2 && f == 1 ? h * 0.60f : Mathf.Min(h * 0.42f, 1.25f), size = Mathf.Min(0.80f, h * 0.27f);
                     if (near > 0 && f == 0 && Mathf.Abs(x - doorAt) < 1.25f) continue;
-                    card(town.window, new Vector3(x, y, front), size, size, Color.white);
+                    card(town.Glows(at, Hash(seed * 2.9f + x * 5f + y * 3f)) ? town.night : town.window, new Vector3(x, y, front), size, size, Color.white);
                     if (near < 1) continue;
                     box(trim, new Vector3(x, y - 0.06f, front - 0.06f), new Vector3(size + 0.24f, 0.10f, 0.18f), Paint(band, 1f), 2f);       // a sill (the trim casts only on High: on Medium its shadow came out jagged)
                     if (Hash(seed * 2.9f + i * 3.1f + f) < 0.4f)      // a shade cloth over it
@@ -447,7 +472,7 @@ namespace Aetherweave
 
         void Sky(Transform root, Color tint)
         {
-            var t = CityTex.Load("sky_pano_day"); if (t == null) return;
+            var t = CityTex.Load(look.hour == StageHour.Night ? "sky_pano_night" : look.hour == StageHour.Dusk ? "sky_pano_dusk" : look.hour == StageHour.Dawn ? "sky_pano_dawn" : "sky_pano_day"); if (t == null) return;
             var b = new StageMesh.Builder(); StageDraw.Panel(b, 0f, -6f, 135f, 420f, 84f, new Vector2(0f, 0.02f), new Vector2(1.25f, 0.98f), Color.white);
             t.wrapMode = TextureWrapMode.Repeat; Piece("Sky", b.ToMesh("Sky"), Unlit(t, tint, 1500), root, false);
         }
@@ -455,9 +480,10 @@ namespace Aetherweave
         void FreshBackdrop(Near k, Transform root)
         {
             if (Gardens) { GardenBackdrop(k, root); return; }
-            Sky(root, new Color(1f, 0.97f, 0.90f));
+            Sky(root, Ashes ? FogColor * 1.2f : Night ? Color.white : new Color(1f, 0.97f, 0.90f));
             // the city's other temples, far off in the haze
             SmallTemple(k, stone, town, At(-31f, 0f, 66f), 6f, 19f, 6, 2.1f); SmallTemple(k, stone, town, At(36f, 0f, 74f), -5f, 23f, 6, 2.5f); SmallTemple(k, stone, town, At(-66f, 0f, 70f), 4f, 16f, 5, 2f);
+            if (Ashes || Has(StageDress.Held)) return;      // nobody stays to watch
             // people who ran over the bridge, packed on the other bank; more look out of doors and down from the roofs (FreshHouse)
             float[] on = { -19.5f, -17.2f, -13.3f, -12.4f, -11.6f, -5.6f, -4.9f, 5.4f, 6.1f, 9.2f, 13.6f, 14.5f, 18.3f, 20.6f, -2.7f, -2.0f, -1.2f, 3.3f, 4.0f, 4.7f };
             for (int i = 0; i < on.Length; i++) if (detail > 0 || i % 2 == 0) Stand(At(on[i], 0f, 12.95f + 0.28f * (i % 3)), 1.55f + 0.2f * Hash(i * 1.7f), (i * 5 + 2) % 12, i % 2 == 0, 1f);
@@ -467,7 +493,7 @@ namespace Aetherweave
         }
 
         /// <summary>One of the crowd: where his feet are, how tall, which one he is, which way he looks, how much light he has.</summary>
-        void Stand(Vector3 at, float h, int who, bool flip, float light) { crowd.Add(new Person { at = at, h = who == 6 || who == 10 ? h * 0.74f : h, who = who, flip = flip, light = light }); }
+        void Stand(Vector3 at, float h, int who, bool flip, float light) { if (Ashes || Has(StageDress.Held)) return; crowd.Add(new Person { at = at, h = who == 6 || who == 10 ? h * 0.74f : h, who = who, flip = flip, light = light }); }
         struct Person { public Vector3 at; public float h, light; public int who; public bool flip; }
         readonly List<Person> crowd = new List<Person>();
 
@@ -479,7 +505,7 @@ namespace Aetherweave
             foreach (var p in crowd)
             {
                 int i = b.Count; float u0 = (p.who % 6) * 340f / 2048f, u1 = u0 + 340f / 2048f, v0 = p.who / 6 * 0.5f; b.Card(p.at, p.h * 340f / 512f, p.h, StageMesh.YawRight(p.at, RestCamera), new Vector2(p.flip ? u1 : u0, v0 + 0.002f), new Vector2(p.flip ? u0 : u1, v0 + 0.498f));
-                for (int j = 0; j < 4; j++) b.col[i + j] = new Color(0.98f * p.light, 0.95f * p.light, 0.92f * p.light, 1f);
+                for (int j = 0; j < 4; j++) { var l = PlainDay ? new Color(0.98f, 0.95f, 0.92f) : Night ? new Color(0.50f, 0.50f, 0.66f) : new Color(0.88f, 0.70f, 0.62f); b.col[i + j] = new Color(l.r * p.light, l.g * p.light, l.b * p.light, 1f); }
             }
             Piece("Folk", b.ToMesh("Folk"), Unlit(t, Color.white, 2600), root, false);
         }
@@ -528,8 +554,8 @@ namespace Aetherweave
         void FreshEffects(Transform root)
         {
             if (Gardens) { GardenEffects(root); return; }
-            Crowd(root); SunGlow(root, -24f, 6f, 40f, 22f, 0.40f);
-            Sunbeams(root, new[,] { { -8.2f, 9.5f, 2.6f }, { 1.4f, 16f, 2.6f }, { 9.4f, 10f, 2.6f } }, 0.11f);
+            Crowd(root); if (!Night && !Ashes) SunGlow(root, -24f, 6f, 40f, 22f, 0.40f);
+            if (!Night && !Ashes) Sunbeams(root, new[,] { { -8.2f, 9.5f, 2.6f }, { 1.4f, 16f, 2.6f }, { 9.4f, 10f, 2.6f } }, 0.11f);
             washB = Batch("Washing", Wash, Unlit(ProtoTextures.Sand(), Color.white, 2700), root);
             if (detail > 0) birdB = Batch("Birds", Birds * 2, Unlit(null, new Color(0.20f, 0.18f, 0.22f, 0.85f), 2992), root);
         }

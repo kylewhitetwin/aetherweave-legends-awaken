@@ -15,12 +15,14 @@ Shader "Aetherweave/StageLit"
         _P3 ("Shade tint (rgb)", Vector) = (1,1,1,1)
         _P4 ("Mist: top, strength, start, light through leaves", Vector) = (0,0,0,0)
         _P5 ("Mist colour, distance", Vector) = (1,1,1,0)
+        _FT ("Firelight colour", Vector) = (1,0.5,0.19,0)
         _F0 ("Fire 1: where, strength", Vector) = (0,0,0,0)
         _F1 ("Fire 2: where, strength", Vector) = (0,0,0,0)
         _F2 ("Fire 3: where, strength", Vector) = (0,0,0,0)
         _F3 ("Fire 4: where, strength", Vector) = (0,0,0,0)
         _F4 ("Fire 5: where, strength", Vector) = (0,0,0,0)
         _F5 ("Fire 6: where, strength", Vector) = (0,0,0,0)
+        _Wind ("Wind in modelled leaves", Float) = 0
         _Cutoff ("Cut-out (leaves)", Range(0,1)) = 0.45
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Cull", Float) = 2
     }
@@ -36,7 +38,7 @@ Shader "Aetherweave/StageLit"
         #pragma multi_compile_local _ _CUT
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5, _F0, _F1, _F2, _F3, _F4, _F5; float _Cull, _Cutoff;
+            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5, _F0, _F1, _F2, _F3, _F4, _F5, _FT; float _Cull, _Cutoff, _Wind;
         CBUFFER_END
         ENDHLSL
 
@@ -66,7 +68,7 @@ Shader "Aetherweave/StageLit"
             Varyings vert (Attributes v)
             {
                 Varyings o;
-                o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
+                o.positionWS = TransformObjectToWorld(v.positionOS.xyz); o.positionWS += AwWind(o.positionWS, v.uv.y, _Wind, _Time.y);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
@@ -95,7 +97,7 @@ Shader "Aetherweave/StageLit"
                 #endif
                 float sun = saturate(dot(n, L.direction)) * L.shadowAttenuation * AwCloud(w, _Time.y, _P2);
                 float3 light = max(SampleSH(n), 0.0) * _P3.rgb * baked * ao + L.color * sun * lerp(1.0, baked, hold);
-                light += AwFires(w, n, _Time.y, _F0, _F1, _F2, _F3, _F4, _F5) * lerp(1.0, baked, 0.6) * ao;
+                light += AwFires(w, n, _Time.y, _F0, _F1, _F2, _F3, _F4, _F5, _FT.rgb) * lerp(1.0, baked, 0.6) * ao;
                 float3 c = albedo * light;
                 if (wet > 0.001)
                 {
@@ -147,7 +149,7 @@ Shader "Aetherweave/StageLit"
             Varyings vert (Attributes v)
             {
                 Varyings o;
-                float3 w = TransformObjectToWorld(v.positionOS.xyz);
+                float3 w = TransformObjectToWorld(v.positionOS.xyz); w += AwWind(w, v.uv.y, _Wind, _Time.y);
                 o.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(w, TransformObjectToWorldNormal(v.normalOS), _LightDirection)));
                 o.uv = v.uv;
                 return o;
@@ -172,7 +174,7 @@ Shader "Aetherweave/StageLit"
             #pragma fragment frag
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
-            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.uv = v.uv; return o; }
+            Varyings vert (Attributes v) { Varyings o; float3 w = TransformObjectToWorld(v.positionOS.xyz); w += AwWind(w, v.uv.y, _Wind, _Time.y); o.positionCS = TransformWorldToHClip(w); o.uv = v.uv; return o; }
             half frag (Varyings i) : SV_Target
             {
                 #if defined(_CUT)
@@ -193,7 +195,7 @@ Shader "Aetherweave/StageLit"
             #pragma fragment frag
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float2 uv : TEXCOORD1; };
-            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.normalWS = TransformObjectToWorldNormal(v.normalOS); o.uv = v.uv; return o; }
+            Varyings vert (Attributes v) { Varyings o; float3 w = TransformObjectToWorld(v.positionOS.xyz); w += AwWind(w, v.uv.y, _Wind, _Time.y); o.positionCS = TransformWorldToHClip(w); o.normalWS = TransformObjectToWorldNormal(v.normalOS); o.uv = v.uv; return o; }
             half4 frag (Varyings i) : SV_Target
             {
                 #if defined(_CUT)

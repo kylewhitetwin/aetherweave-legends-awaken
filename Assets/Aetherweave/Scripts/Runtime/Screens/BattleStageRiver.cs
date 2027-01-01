@@ -36,10 +36,10 @@ namespace Aetherweave
             s.dice = new System.Random(880);
             s.Air(root, quality);
             s.TakeSavedLight(look);
-            var k = new Near();
+            var k = new Near(); if (StageShaders) s.Renew(k, quality);
             s.Water(root);
             if (s.Road) { s.Below(root); s.PetalFloor(k, root); } else { s.OtherSide(root); s.Landing(k); }
-            s.Scenery(k, root);
+            s.Scenery(k, root); if (s.refit) s.Dress(k);
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "RiverNear", root);
             s.Painted(root);
@@ -181,8 +181,9 @@ namespace Aetherweave
         void Landing(Near k)
         {
             // long flat slabs, laid close, worn smooth
-            var slab = Lit(CityTex.Load("plaster_wall") != null ? CityTex.Load("plaster_wall") : ProtoTextures.Rock(), new Color(0.40f, 0.40f, 0.52f), 0.35f);
-            var gap = Lit(null, new Color(0.05f, 0.045f, 0.06f), 0.2f); k.flat.Add(slab); k.flat.Add(gap);
+            var slab = Plainly(CityTex.Load("plaster_wall") != null ? CityTex.Load("plaster_wall") : ProtoTextures.Rock(), new Color(0.40f, 0.40f, 0.52f), 0.35f);
+            var gap = Plainly(null, new Color(0.05f, 0.045f, 0.06f), 0.2f); k.flat.Add(slab); k.flat.Add(gap);
+            if (refit) { Slabs(k, slab, gap); return; }
             StageDraw.Floor(k[gap], -40f, 46f, -14f, Edge, -0.05f, 4f);
             StageDraw.Block(k[gap], 3f, -1.6f, Edge - 0.2f, 86f, 1.54f, 0.4f, 2f);
             for (int r = 0; r < 9; r++)
@@ -197,7 +198,7 @@ namespace Aetherweave
 
         void PetalFloor(Near k, Transform root)
         {
-            var earth = Lit(ProtoTextures.Dirt(), new Color(0.30f, 0.22f, 0.24f), 0.05f); k.flat.Add(earth);
+            var earth = Plainly(ProtoTextures.Dirt(), new Color(0.30f, 0.22f, 0.24f), 0.05f); k.flat.Add(earth);
             StageDraw.Floor(k[earth], -60f, 70f, -14f, Edge, 0f, 3.4f);
             // petals over it: thick down the middle of the road, thin toward the banks. A grid, so each corner has its own share
             var b = new StageMesh.Builder(); const int Nx = 26, Nz = 12;
@@ -325,7 +326,7 @@ namespace Aetherweave
 
         void Scenery(Near k, Transform root)
         {
-            Material stone = Lit(ProtoTextures.Rock(), new Color(0.27f, 0.25f, 0.34f), 0.22f), clay = null, gold = null, reeds = null, shade = null, straw = null, fret = null, volcanic = null;
+            Material stone = Plainly(ProtoTextures.Rock(), new Color(0.27f, 0.25f, 0.34f), 0.22f), clay = null, gold = null, reeds = null, shade = null, straw = null, fret = null, volcanic = null;
             k.flat.Add(stone); var beds = new StageMesh.Builder();
             if (Road)      // down the hillside, thick along the road, before the nearer ones
                 for (int r = 8; r >= 0; r--)
@@ -342,6 +343,7 @@ namespace Aetherweave
                 {
                     case Kind.Reeds: case Kind.FrontReeds:
                     {
+                        if (refit) { bool front = i.kind == Kind.FrontReeds; Reeds(k[sprung], at, i.h, front ? 0.55f : 0.62f, detail == 0 ? 8 : 13, i.seed, front ? new Color(0.08f, 0.10f, 0.13f) : new Color(0.20f, 0.22f, 0.20f), front ? new Color(0.24f, 0.24f, 0.28f) : new Color(0.66f, 0.60f, 0.40f)); break; }
                         if (reeds == null)
                         {
                             var t = Resources.Load<Texture2D>("Farm/grow_tule_3"); var pic = t != null ? t : CityTex.Frond();
@@ -376,7 +378,7 @@ namespace Aetherweave
                         break;
                     case Kind.Wall: case Kind.WallEnd:
                     {
-                        if (fret == null) { volcanic = Lit(ProtoTextures.Rock(), new Color(0.40f, 0.34f, 0.40f), 0.08f); fret = Mat("fret_trim", new Color(0.46f, 0.36f, 0.32f), new Color(1.6f, 1.25f, 1.2f), 0.1f, 0f, 1f); k.flat.Add(volcanic); k.flat.Add(fret); }
+                        if (fret == null) { volcanic = Plainly(ProtoTextures.Rock(), new Color(0.40f, 0.34f, 0.40f), 0.08f); fret = Mat("fret_trim", new Color(0.46f, 0.36f, 0.32f), new Color(1.6f, 1.25f, 1.2f), 0.1f, 0f, 1f); k.flat.Add(volcanic); k.flat.Add(fret); }
                         if (i.kind == Kind.Wall)
                         {
                             StageDraw.Block(k[volcanic], i.side, -0.6f, i.depth, i.r * 2f, 0.6f + i.h * 0.32f, 0.72f, 1.4f); StageDraw.Block(k[fret], i.side, i.h * 0.32f, i.depth, i.r * 2f, 0.42f, 0.58f, 0.84f, true); StageDraw.Block(k[volcanic], i.side, i.h * 0.32f + 0.42f, i.depth, i.r * 2f, i.h * 0.68f - 0.42f, 0.76f, 1.4f);
@@ -386,11 +388,57 @@ namespace Aetherweave
                         StageDraw.Block(k[fret], i.side, 0.10f, i.depth - 0.03f, i.r * 1.7f, 0.36f, 0.95f, 0.72f, true);
                         break;
                     }
-                    case Kind.Flowers: Bed(beds, at, i.r * 2.1f, i.h, new Color(0.98f, 0.92f, 0.88f, 1f), i.seed); break;
-                    case Kind.FrontFlowers: Bed(beds, at, i.r * 2f, i.h, new Color(0.52f, 0.45f, 0.46f, 1f), i.seed); break;
+                    case Kind.Flowers: if (refit) { FlowerClump(k[sprung], at + StageDraw.Right * (i.depth > 5.9f ? 0f : i.side > 0f ? 0.5f : -0.3f), i.h * 1.05f, i.r * 0.85f, detail == 0 ? 6 : 11, i.seed, Gold(i.seed), new Color(0.90f, 0.34f, 0.06f), RestCamera); break; } Bed(beds, at, i.r * 2.1f, i.h, new Color(0.98f, 0.92f, 0.88f, 1f), i.seed); break;
+                    case Kind.FrontFlowers: if (refit) { FlowerClump(k[sprung], at, i.h, i.r * 0.8f, detail == 0 ? 6 : 10, i.seed, Gold(i.seed) * 0.6f, new Color(0.50f, 0.20f, 0.05f), RestCamera); break; } Bed(beds, at, i.r * 2f, i.h, new Color(0.52f, 0.45f, 0.46f, 1f), i.seed); break;
                 }
             }
             if (beds.Count > 0) Piece("Flowers", beds.ToMesh("Flowers"), Unlit(NetherArt.Flowers(), new Color(1.1f, 1.02f, 0.96f, 1f), 2460), root, false);
+        }
+
+        // ================================================================ rebuilt, 31 Dec
+
+        static Color Gold(int seed) { return Color.Lerp(new Color(1.15f, 0.46f, 0.06f), new Color(1.25f, 0.78f, 0.16f), Hash(seed * 1.7f)); }
+
+        /// <summary>The flowers' glow falls on the stones now, and there is more on the landing to catch it.</summary>
+        void Renew(Near k, int quality)
+        {
+            hearthTint = new Color(1f, 0.46f, 0.14f); hearths = new Vector4[6]; for (int i = 0; i < 6; i++) { var p = Road ? At(i % 2 == 0 ? -12f : 14f, 1.1f, -3f + 4f * (i / 2)) : At(-12f + i * 5.2f, 1.1f, 7.6f); hearths[i] = new Vector4(p.x, p.y, p.z, Road ? 1.9f : 1.7f); }
+            Sun.intensity *= 1.5f; Grade.exposure += 0.30f; Grade.contrast = 12f; airMist = new Vector4(-2f, 0.2f, 30f, 0.2f); mistTint = new Color(0.30f, 0.20f, 0.34f); distance = 0.2f; BlurFrom = 90f; BlurTo = 300f;
+            Refit(k, quality, 0f, new Color(1f, 0.62f, 0.28f, 0.55f), new Color(0.97f, 0.91f, 0.97f), 0.5f);
+        }
+
+        /// <summary>The landing's long slabs, each its own shade, worn and a little tilted, with the glow of the far bank lying on them.</summary>
+        void Slabs(Near k, Material slab, Material gap)
+        {
+            foreach (var i in Layout(false, detail)) if (i.kind == Kind.Post || i.kind == Kind.Reeds) Darken(i.side, i.depth, i.r * 1.5f, i.r, 0.35f);
+            StageDraw.Floor(k[gap], -40f, 46f, -14f, Edge, -0.10f, 4f); StageDraw.Block(k[gap], 3f, -1.6f, Edge - 0.2f, 86f, 1.5f, 0.4f, 2f); var b = k[slab];
+            for (int r = 0; r < 10; r++) for (float s = -30f + (r % 2) * 1.9f; s < 34f; s += 3.9f) { float d = -11.3f + r * 1.9f, e = r * 13f + s, w = 3.80f, deep = 1.80f; if (d + deep * 0.5f > Edge + 0.1f) continue; int z = b.Count; b.Box(At(s, -0.055f - 0.022f * Hash(e), d), new Vector3(w, 0.1f, deep), Quaternion.Euler(0.5f * (Hash(e + 5f) - 0.5f), 30f + 0.8f * (Hash(e + 2f) - 0.5f), 0.4f * (Hash(e + 8f) - 0.5f)), 3.4f); var c = Color.Lerp(new Color(0.84f, 0.82f, 1f), new Color(1.12f, 1.02f, 1.10f), Hash(e * 1.9f)); for (; z < b.Count; z++) { var v = b.v[z]; float vs = v.x * 0.8660254f - (v.z - 0.7f) * 0.5f, vd = v.x * 0.5f + (v.z - 0.7f) * 0.8660254f; b.col[z] = Paint(c, LightAt(vs, vd) * Mathf.Lerp(0.5f, 1f, Mathf.Clamp01((vd + 9f) / 8f)) * Mathf.Lerp(1f, 0.66f, Mathf.Clamp01((Mathf.Abs(vs - 1f) - 8f) / 10f))); } }
+            // gold set between some of them, an eye and lotus in the middle
+            var gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), Color.white, 0.5f, 0.4f, 0.4f); k.flat.Add(gold); var g = k[gold]; for (int i = 0; i < 2; i++) { int z = g.Count; StageDraw.Lie(g, 1f, 0.006f, i == 0 ? 5.75f : -5.65f, 34f, 0.10f, Color.white); for (; z < g.Count; z++) g.n[z] = Vector3.up; }
+            System.Func<float, float, Vector3> on = (rr, t) => At(1f + Mathf.Sin(t) * rr, 0.007f, 0.3f + Mathf.Cos(t) * rr * 0.8f); for (int j = 0; j < 2; j++) for (int i = 0; i < 48; i++) { float t0 = i * 6.2831853f / 48f, t1 = (i + 1f) * 6.2831853f / 48f, r0 = j == 0 ? 2.3f : 4.2f; int z = g.Count; g.Quad(on(r0, t0), on(r0 + 0.09f, t0), on(r0 + 0.09f, t1), on(r0, t1), Vector2.zero, Vector2.up, Vector2.one, Vector2.right); for (; z < g.Count; z++) g.n[z] = Vector3.up; }
+            for (int i = 0; i < 12; i++) { float t = i * Mathf.PI / 6f; var dir = (on(1f, t) - on(0f, t)).normalized; Blade(g, on(2.45f, t), dir, Vector3.zero, 1.6f, 0.30f, LeafShape, 4, Vector3.up, 0f, q => Color.white, true); Blade(g, on(0.3f, t), dir, Vector3.zero, 1.5f, 0.16f, LeafShape, 3, Vector3.up, 0f, q => Color.white, true); }
+        }
+
+        void Dress(Near k)
+        {
+            var s = k[solid]; var g = k[sprung]; int fl = detail == 0 ? 5 : 8;
+            if (Road)
+            {
+                // candles and offerings among the flowers, feather arches over the gap in the walls
+                for (int i = 0; i < 16; i++) { float x = i % 2 == 0 ? -10.9f - 1.2f * Hash(i) : 12.9f + 1.2f * Hash(i), d = -4.5f + 0.7f * i; if (d > 6f) { x = -9f + (i - 14) * 20f; d = 6.1f; } Candle(k, At(x, 0f, d), 0.26f + 0.3f * Hash(i * 2f), i % 4 == 0); } Jar(s, At(-10.9f, 0f, 5.2f), 1.1f, 10, Clay * 0.8f, new Color(0.9f, 0.6f, 0.2f)); Jar(s, At(13.3f, 0f, 4.9f), 1.2f, 10, Clay * 0.8f, new Color(0.9f, 0.6f, 0.2f)); Basket(s, At(-11.5f, 0f, 2.2f), 0.5f, 10, 2, new Color(1f, 0.56f, 0.12f)); Basket(s, At(13.5f, 0f, 1.6f), 0.5f, 10, 6, new Color(1f, 0.56f, 0.12f));
+                Vector3 a0 = At(-3.3f, 1.4f, 7f), a1 = At(5.3f, 1.4f, 7f); int n = detail == 0 ? 18 : 30; for (int i = 0; i <= n; i++) { float t = i / (float)n, a = Mathf.PI * t; var p = Vector3.Lerp(a0, a1, 0.5f - 0.5f * Mathf.Cos(a)) + Vector3.up * (3.3f * Mathf.Sin(a)); Bloom(g, p, -StageDraw.Away + Vector3.up * 0.3f, 0.34f, Gold(i), new Color(0.9f, 0.36f, 0.08f), 6, 1); if (i < n) { float t2 = (i + 1f) / n, a2 = Mathf.PI * t2; Beam(s, p + StageDraw.Away * 0.1f, Vector3.Lerp(a0, a1, 0.5f - 0.5f * Mathf.Cos(a2)) + Vector3.up * (3.3f * Mathf.Sin(a2)) + StageDraw.Away * 0.1f, 0.06f, 0.06f, 5, new Color(0.34f, 0.24f, 0.20f, 0.8f), new Color(0.34f, 0.24f, 0.20f, 0.8f)); } } return;
+            }
+            // Kemmet's side: jars with stoppers, lotus bowls, lamps in rows, a pair of seated stone jackals
+            foreach (float e in new[] { -1f, 1f }) { float x = e < 0f ? -6.0f : 10.4f; Jackal(k, At(x, 0f, 6.5f), 1.9f, e); for (int i = 0; i < 3; i++) Jar(s, At(x + e * (1.5f + 0.8f * i), 0f, 6.6f + 0.3f * (i % 2)), 1.0f + 0.35f * Hash(i + e), 10, new Color(0.40f, 0.36f, 0.50f), new Color(0.90f, 0.66f, 0.26f)); }
+            for (int i = 0; i < 11; i++) { float x = -8.8f + i * 2f; Candle(k, At(x, 0f, 7.05f), 0.20f + 0.16f * Hash(i * 2f), i % 3 == 0); } float[,] low = { { -12.2f, 3.0f }, { 14.2f, 2.6f }, { -12.6f, 0.2f }, { 14.0f, -0.6f } }; for (int i = 0; i < 4; i++) { Jar(s, At(low[i, 0], 0f, low[i, 1]), 1.5f - 0.3f * (i / 2), 11, new Color(0.38f, 0.34f, 0.48f), new Color(0.90f, 0.66f, 0.26f)); Candle(k, At(low[i, 0] + 0.8f, 0f, low[i, 1] - 0.4f), 0.3f, i < 2); }
+            for (int i = 0; i < 5; i++) { float x = new[] { -4.6f, -1.2f, 5.2f, 8.4f, 12f }[i]; for (int j = 0; j < 7; j++) { float a = j * 0.8976f + i; Blade(g, At(x, Level + 0.03f, 8.7f + 0.5f * (i % 2)), new Vector3(Mathf.Sin(a), 0.6f, Mathf.Cos(a)), Vector3.up * 0.2f, 0.42f, 0.13f, LeafShape, 2, Vector3.up - StageDraw.Away, 0.4f, t => Lit01(Color.Lerp(new Color(0.60f, 0.36f, 0.74f), new Color(1f, 0.86f, 0.96f), t), 1f)); } }
+        }
+        void Candle(Near k, Vector3 foot, float h, bool flame) { var s = k[solid]; int i = s.Count; s.Frustum(foot, 0.085f, 0.075f, h, 7, 1f, true, Quaternion.identity); for (; i < s.Count; i++) s.col[i] = new Color(1f, 0.90f, 0.72f, s.v[i].y > foot.y + h * 0.5f ? 1f : 0.6f); if (flame) Blaze(foot + Vector3.up * (h - 0.04f), 0.20f, foot.x * 3f); else Blade(k[sprung], foot + Vector3.up * h, Vector3.up, Vector3.zero, 0.15f, 0.035f, LeafShape, 2, -StageDraw.Away, 0f, t => new Color(1.9f, 1.1f, 0.35f, 1f)); }
+        /// <summary>A jackal of black stone lying on its plinth, collared in gold.</summary>
+        void Jackal(Near k, Vector3 foot, float h, float way)
+        {
+            var s = k[solid]; var c = new Color(0.17f, 0.15f, 0.22f); var gold = new Color(0.98f, 0.72f, 0.28f); var r = StageDraw.Right * -way; var u = Vector3.up; int i = s.Count; s.Box(foot + u * (h * 0.16f), new Vector3(h * 1.25f, h * 0.32f, h * 0.55f), StageDraw.Facing, 1f); for (; i < s.Count; i++) s.col[i] = Paint(c * 1.9f, s.v[i].y > foot.y + h * 0.2f ? 1f : 0.6f); i = s.Count; s.Box(foot + u * (h * 0.33f), new Vector3(h * 1.3f, h * 0.03f, h * 0.6f), StageDraw.Facing, 1f); for (; i < s.Count; i++) s.col[i] = Paint(gold, 1f);
+            System.Func<float, float, Vector3> at = (x, y) => foot + r * (x * h) + u * (y * h); var c0 = Paint(c * 1.3f, 0.7f); var c1 = Paint(c * 1.7f, 1f); Limb(s, new[] { at(-0.50f, 0.42f), at(-0.34f, 0.50f), at(0f, 0.47f), at(0.26f, 0.53f), at(0.36f, 0.72f), at(0.40f, 0.92f) }, t => h * (t < 0.3f ? 0.06f + 0.30f * t : t < 0.6f ? 0.15f : 0.15f - 0.19f * (t - 0.6f)), (a, t) => 1f, (a, t) => Color.Lerp(c0, c1, 0.5f + 0.5f * t), 9, 1f); Beam(s, at(0.20f, 0.40f), at(0.60f, 0.38f), h * 0.055f, h * 0.045f, 7, c0, c1); Beam(s, at(0.36f, 0.96f), at(0.66f, 0.90f), h * 0.085f, h * 0.030f, 8, c1, c1); Ball(s, at(0.38f, 0.96f), h * 0.095f, 9, c * 1.7f); for (int e = -1; e <= 1; e += 2) Blade(s, at(0.33f, 1.02f) + StageDraw.Away * (e * h * 0.05f), u + r * -0.12f, Vector3.zero, h * 0.26f, h * 0.05f, LeafShape, 2, -StageDraw.Away, 0.2f, t => c1); Ball(s, at(0.44f, 0.985f) - StageDraw.Away * (h * 0.075f), h * 0.018f, 5, new Color(1.6f, 1.1f, 0.4f)); Beam(s, at(0.325f, 0.68f), at(0.345f, 0.76f), h * 0.125f, h * 0.115f, 10, Paint(gold, 1f), Paint(gold, 1f));
         }
 
         // ---------------------------------------------------------------- painted on the ground

@@ -48,3 +48,7 @@ open(p,'w').write(s)
 p='stubs/Unity3D.cs';s=open(p).read()
 s=s.replace('public int[] GetTriangles(int s){return null;}','public int[] GetTriangles(int s){return triangles;}')
 open(p,'w').write(s)
+
+_p='stubs/UnityEngine.cs'; _s=open(_p).read()
+_s=_s.replace('public void SetParent(Transform p){}','public void SetParent(Transform p){parent=p;}').replace('public void SetParent(Transform p,bool w){}','public void SetParent(Transform p,bool w){parent=p;}')
+open(_p,'w').write(_s)
