@@ -49885,7 +49885,7 @@
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
-   "background": "dawn",
+   "background": "steps_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -49906,7 +49906,7 @@
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
-   "background": "steps",
+   "background": "steps_siege",
    "lines": [
     {
      "kind": "Narrate",
@@ -51298,7 +51298,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "steps",
+     "bg": "steps_siege",
      "choices": []
     },
     {
@@ -52075,7 +52075,7 @@
    "owner": "",
    "episode": -1,
    "title": "Durgan",
-   "background": "steps",
+   "background": "hill_road",
    "lines": [
     {
      "kind": "Narrate",
@@ -52313,7 +52313,7 @@
    "owner": "",
    "episode": -1,
    "title": "Captain Carrasco",
-   "background": "steps",
+   "background": "steps_siege",
    "lines": [
     {
      "kind": "Narrate",

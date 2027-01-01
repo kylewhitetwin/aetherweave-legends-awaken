@@ -912,7 +912,7 @@ stage("11-23", "Durgan", 54, 0.16, [["boss_durgan_returned"]],
       ]), boss=True, attack=0.075, soloHero='bram')
 
 second("11-23", 0.16, [["boss_durgan_returned"]],
-       ("Durgan", "steps", [
+       ("Durgan", "hill_road", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nobody's holding back now. Durgan hits him so hard that he goes backward through a wall. Bram climbs out of the hole with half a roof on his shoulders, laughing.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He gets both arms round the boar, plants his feet, and lifts him right off the ground, armour and all, over his head. Nobody has ever done that to Durgan before.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "durgan", "text": "HA! AGAIN!", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -1059,11 +1059,11 @@ stage("11-25", "The Last Night", 54, 1.0, [],
 # ---------------------------------------------------------------- the last morning
 
 stage("11-26", "Captain Carrasco", 54, 0.26, [["ironshod_shieldman", "ironshod_standard", "ironshod_crossbow"], ["ironshod_soldier", "ironshod_surgeon", "ironshod_hound"]],
-      ("Captain Carrasco", "dawn", [
+      ("Captain Carrasco", "steps_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn. The smoke is so thick that the sun comes up red. In the night Aldent's men have laid boats side by side across the canal. The people have gone up into the temple courts, and the steps are empty, except for the crew. Tezca has folded his father's cloak, and left it on the top one.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They come up the steps: soldiers, hounds, everything Aldent has left, wave after wave. The crew holds every step for as long as a step can be held. Then they hold the one above it.", "choices": []}),
       ]),
-      ("Captain Carrasco", "steps", [
+      ("Captain Carrasco", "steps_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Halfway up, the soldiers stop. They move aside, quickly, and they don't look round. Somebody is coming up between them through the smoke, in great ugly hops. A red coat, black with soot. One wing strapped against his side.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Carrasco looks along the line until he finds Mateo. He says something in their own tongue.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says he cut your water. He says he burned the river. He says he has come for the rest.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
@@ -1084,7 +1084,7 @@ stage("11-26", "Captain Carrasco", 54, 0.26, [["ironshod_shieldman", "ironshod_s
       ]), boss=True, attack=0.536)
 
 second("11-26", 0.32, [["ironshod_standard", "ironshod_shieldman"], ["boss_carrasco_steps"]],
-       ("Captain Carrasco", "steps", [
+       ("Captain Carrasco", "steps_siege", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Carrasco is down on one knee, with his sword three steps below him. He looks up at Mateo, and spreads his empty claws, and smiles. He's always been very polite. He asks him something.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "What does he say?", "choices": [], "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says we ate at the same table for ten years. He asks what he ever did to me.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
@@ -1353,7 +1353,7 @@ stage("11-30", "The Exile", 56, 1.0, [],
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi can't think of anything to say to that. He puts his hand on top of the small helmet.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "Shall I go and wake Tezca?", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Not yet. Let him sleep a bit longer.", "choices": [], "emotion": "sad", "enter": "fade", "at": "centerright"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "steps", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "steps_siege", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Dawn. Ash falling like snow. The people gather at the palace steps, the ones who are left. Yaotl stands at the top, holding half of the Sunstone. He's wearing the Great Chief's cloak. Itzel stands beside him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "People of Tonatitlan. Your Great Chief is dead. He died at the stone his son woke. The prince woke it, and the enemy came ashore. The prince carried our stones to the enemy. And last night, while you fought his fire, the prince ran.", "choices": [], "name": "Yaotl", "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "A sound goes through the crowd.", "choices": []}),
