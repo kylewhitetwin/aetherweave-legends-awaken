@@ -32,9 +32,10 @@ namespace Aetherweave
             var s = new FreshStage { look = look, dice = new System.Random(41 + (int)look.kind * 7), k = new Near(), lod = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
             s.nobody = s.Has(StageDress.Empty); s.andes = s.look.kind == StageKind.RopeBridge || (s.look.kind == StageKind.Mountains && !s.Dusk && !s.Has(StageDress.Aqueduct));
             if (s.Has(StageDress.School)) s.School(root, quality); else if (s.Has(StageDress.Quarry)) s.QuarryGate(root, quality); else if (s.Has(StageDress.Village)) s.BurningVillage(root, quality);
+            else if (s.Bare && look.kind != StageKind.Tomb) s.BareRoom(root, quality);
             else switch (look.kind)
             {
-                case StageKind.Shore: s.Shore(root, quality); break;
+                case StageKind.Shore: s.Shore(root, quality); if (s.Has(StageDress.Burned)) s.BurnedOut(root); break;
                 case StageKind.Causeway: s.CausewayPlace(root, quality); break;
                 case StageKind.Fields: s.Fields(root, quality); break;
                 case StageKind.Mountains: s.MountainRoad(root, quality); break;

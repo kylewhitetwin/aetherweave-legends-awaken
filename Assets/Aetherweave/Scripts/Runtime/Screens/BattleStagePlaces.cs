@@ -29,12 +29,14 @@ namespace Aetherweave
             "Jungle Day Clear 2-3",
             "Fields Dusk Clear+Empty 2-4",
             "Jungle Dusk Clear 2-5 5-3 8-2",
-            "Jungle Dusk Smoke+Village 2-6 2-7 9-3",       // Cuauhtla's granary; the village on the river
+            "Jungle Dusk Smoke+Village 2-6 2-7",       // Cuauhtla's granary
             "Mountains Dusk Clear+Empty 2-10 10-13",
 
-            "Halls Night Clear+Empty 3-4 4-5 7-6",
+            "Halls Night Clear+Empty 4-5",
+            "Halls Night Clear+Empty+Bare 3-4",            // the heralds' passage: blank stone, one torch
+            "Halls Night Clear+Empty+Moss+Bare 7-6",       // the sealed jade door
             "Courtyard Night Clear 3-5",
-            "Throne Night Clear+Empty+BlackSun 3-6",
+            "Throne Night Clear+Empty+BlackSun+Bare 3-6",
             "Causeway Dawn Clear+Empty 3-7",
             "Shore Dawn Clear+Reeds 3-8",
             "Fields Night Clear+Empty 3-9",
@@ -50,12 +52,12 @@ namespace Aetherweave
 
             "Shore Day Clear+Jungle 5-4 7-2 9-2 9-5",      // rivers through the trees: Lakamtun, the mangroves, Paranatuba
             "Causeway Day Clear+Docks 5-5",
-            "Tomb Night Clear 5-8",
+            "Tomb Night Clear+Bare 5-8",
             "Courtyard Night Clear+Stars 5-9",
 
             "Shore Day Clear 6-2",                         // the fish sheds
             "Storeroom Night Clear+Flooded 6-4",           // under Chalchapan's palace, half under water
-            "Halls Dusk Clear+Empty 6-6",
+            "Halls Dusk Clear+Empty+Bare 6-6",
             "Shore Night Clear+Reef 6-7",
             "Shore Dawn Clear+Reef 6-8",
             "Causeway Dawn Clear 6-9",                     // the whole waterfront rises
@@ -63,37 +65,39 @@ namespace Aetherweave
 
             "Ruins Day Clear 7-3",
             "Ruins Dusk Clear 7-4",                        // the carvings glow: the guardians wake
-            "Halls Day Clear+Empty 7-7",                   // open to the sky through a shaft
+            "Halls Day Clear+Empty+Bare 7-7",                   // open to the sky through a shaft
             "Shore Dusk Clear+Sea 7-8",
 
             "Mountains Night Clear+Empty 8-4",
             "Mountains Day Clear+Empty 8-5",
             "RopeBridge Day Clear+Empty 8-6",
             "Mountains Day Clear+Empty+CloudGate 8-7",
-            "Throne Dusk Clear 8-8",
+            "Throne Day Clear+Bare 8-8",
             "RopeBridge Dawn Clear+Held 8-11",             // an army at each end
 
             "Jungle Day Mist 9-1",
+            "Shore Day Clear+Jungle+Burned 9-3",           // the village on the river, the morning after the fire
             "Shore Dawn Mist+Jungle 9-7",
             "Shore Dawn Clear+Jungle 9-8",                 // the white tree
             "Shore Day Clear+Sea 9-10",
 
             "Shore Night Clear+Reeds 10-4",
             "City Night Smoke+Held+Upset 10-6",            // plundered: nothing left to burn
-            "Courtyard Dusk Smoke+Empty 10-7",             // the sandals
-            "Temple Day Smoke+Empty 10-8",                 // up the pyramid's stair...
+            "Courtyard Night Smoke+Empty 10-7",             // the sandals
+            "Temple Night Smoke+Empty 10-8",                 // up the pyramid's stair...
             "Temple Day Smoke+Summit+Empty 10-9 10-10",    // ...to the temple of the wind
             "HighPass Dusk Clear 10-12",
 
             // the siege (Chapter XI, 29 Dec); "b" is a mission's second fight
             "Shore Night Smoke+Boats+Low 11-3",
             "Causeway Day Clear+Held+Low 11-6 11-13 11-14",
-            "Causeway Dusk Clear+Held+Low 11-9",
+            "Causeway Night Clear+Held+Low 11-9",
             "Shore Dawn Mist+Reeds+Boats+Low 11-11",
             "Shore Day Clear+Reeds+Boats+Low 11-12",           // Aldent's lead boat, stuck on the old beds
             "Mountains Night Clear+Empty+Aqueduct 11-16 11-16b",
             "Shore Night Clear+Held+Reeds+Low 11-19",          // under the enemy's fires
-            "City Dusk War+Held+Upset 11-20 11-21 11-22",
+            "City Dawn Smoke+Held+Upset 11-20",               // grey light, the street already full
+            "City Dusk War+Held+Upset 11-21 11-22",
             "Courtyard Dusk War 11-23 11-23b",
             "Causeway Night War+Low 11-24",                    // the last bridge
             "Courtyard Dawn War+Empty 11-26",              // the steps are empty, except for the crew

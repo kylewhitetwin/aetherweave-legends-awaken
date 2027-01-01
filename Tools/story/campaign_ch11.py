@@ -428,7 +428,7 @@ stage("11-10", "The Split", 51, 1.0, [],
       None, boss=False)
 
 stage("11-11", "War Canoes", 51, 0.43, [["ahuizotl", "stormdrake"], ["stormdrake", "ironshod_crossbow", "ahuizotl"]],
-      ("War Canoes", "reeds", [
+      ("War Canoes", "reeds_low", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Mist on the lake. A hundred canoes are waiting in the reeds, and nobody is making a sound. In the first one are Ari and Kanek, Tezca and the Weaver, Pizo and Xico. Xico hasn't been rude to anybody since they left the water stairs.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "Are you ill?", "choices": [], "emotion": "confused", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "No.", "choices": [], "enter": "fade", "at": "right"}),
@@ -447,7 +447,7 @@ stage("11-11", "War Canoes", 51, 0.43, [["ahuizotl", "stormdrake"], ["stormdrake
           ("L", {"kind": "Say", "speaker": "marrek", "text": "Wait. Let them see us. ...Now run away. Run away BEAUTIFULLY.", "choices": [], "emotion": "determined", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Ari roars the rowing song, and a hundred canoes turn on the spot. Kanek stands in the bow with his chart, calling the turns.", "choices": []}),
       ]),
-      ("War Canoes", "reeds", [
+      ("War Canoes", "reeds_low", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The canoes float over the old beds like leaves. The boats behind them don't. The first keel hits the mud with a crunch, and then the second one, and then there's a great deal of shouting in a language that nobody needs Mateo for.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "Like ducks on a mudbank. I said ducks.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The biggest boat has stopped dead, right in front of them. Somebody is standing on the bow, very straight, with the light on his crown.", "choices": []}),
@@ -455,7 +455,7 @@ stage("11-11", "War Canoes", 51, 0.43, [["ahuizotl", "stormdrake"], ["stormdrake
       ]), boss=False, attack=0.798)
 
 stage("11-12", "Aurelian", 52, 0.35, [["ironshod_crossbow", "ironshod_soldier"], ["boss_aurelian_returned"]],
-      ("Aurelian", "reeds", [
+      ("Aurelian", "reeds_low", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The lead boat is stuck fast on the shallows. On its bow stands a young lion with a gold crown in his mane and a slim sword in his hand. His eyes are empty.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The lion bows, beautifully, the way a prince bows. Xico bows back. This time he isn't grinning.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "Last time I called you a flower, and you took my spear. I'd like another go.", "choices": [], "emotion": "determined", "enter": "fade", "at": "left"}),
@@ -466,7 +466,7 @@ stage("11-12", "Aurelian", 52, 0.35, [["ironshod_crossbow", "ironshod_soldier"],
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Then don't take mine!", "choices": [], "emotion": "yelling"}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Board the boat!", "reply": "Board her! Before she floats off the mud!"}, {"text": "Ari, ram her!", "reply": "Ari! Ram her!"}]}),
       ]),
-      ("Aurelian", "reeds", [
+      ("Aurelian", "reeds_low", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the lion goes down on the deck, and the chain drags him toward the side. He sees the water. For one moment his eyes are his own, green and terrified. Then he's gone over, and away across the lake. The boat stays where it is, on the mud.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Xico looks down. His spear is still in his hands.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "xico", "text": "...He could have taken it. He let me keep it.", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
