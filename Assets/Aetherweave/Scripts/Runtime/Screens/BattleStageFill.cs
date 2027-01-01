@@ -39,8 +39,10 @@ namespace Aetherweave
         protected void Put(Near k, PlantArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "garden_plants", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.55f, light); }
         protected void PutLeaves(Near k, int cell, float s, float y, float d, float h, bool flip, float light, float wide = 1f) { Cut(k, "jungle_leaves", 2, 2, cell, At(s, y, d), h * wide, h, flip, Color.white, light * 0.45f, light); }
 
+        /// <summary>The story says there is no one here: no townsfolk are drawn.</summary>
+        protected bool nobody;
         /// <summary>A townsperson. Children are drawn smaller. h is a grown person's height; the heroes stand about 2.3.</summary>
-        protected void Stander(Near k, Who who, float s, float y, float d, float h = 2.05f, bool flip = false, float light = 0.96f) { if ((int)who < 10) h *= 0.72f; Darken(s + 0.1f, d, 0.5f, 0.3f, 0.35f); Cut(k, "all_folk", 8, 4, (int)who, At(s, y, d), h * 0.667f, h, flip, Color.white, light * 0.82f, light); }
+        protected void Stander(Near k, Who who, float s, float y, float d, float h = 2.05f, bool flip = false, float light = 0.96f) { if (nobody) return; if ((int)who < 10) h *= 0.72f; Darken(s + 0.1f, d, 0.5f, 0.3f, 0.35f); Cut(k, "all_folk", 8, 4, (int)who, At(s, y, d), h * 0.667f, h, flip, Color.white, light * 0.82f, light); }
 
         /// <summary>A bank of plants rows deep: the back rows tall and dark, the front ones low and bright. pick gives each plant.</summary>
         protected void Banked(float s0, float s1, float d0, float d1, int rows, float step, System.Action<float, float, float, int, float> plant)

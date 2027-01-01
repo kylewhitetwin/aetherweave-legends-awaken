@@ -114,3 +114,11 @@ Kyle on the 31 Dec rebuild: "a good start but do not feel complete like the othe
 - Painted sheets in `Textures/Lodge3D`: `tex_all_folk` and `tex_own_crops` (Kyle's own townsfolk and crops, packed by `Tools/art/stage3d/people.py`), `tex_yard_things` and `tex_high_things` (`yard.py`), `tex_range_green`, `tex_range_snow` (`ranges.py`), `tex_trodden_earth` with its normal map (`earth.py`).
 - Limits: at most 35 draws in every place a fight uses, under 56k triangles. In storms nobody stands outside, which also pays for the rain.
 - Checked in the preview tool only (71 places, high and low). Not yet seen in Unity or on a phone.
+
+## 1 Jan 2027, later: every battle place matches its own scene
+Kyle asked for the places to be checked against the story, events and towers too. `BattleStagePlaces.Table` now follows the scene before each fight.
+- New dress words (`StageDress`, always add at the end): `Empty` (the story says nobody is there: no townsfolk, quiet props), `Reeds`, `Jungle` (river under mangroves), `Sea`, `Reef`, `Boats` (enemy shipyard, or with Reeds a war boat stuck in the reeds), `Quarry` (1-10), `Village` (2-6, 2-7, 9-3), `CloudGate` (8-7), `Aqueduct` (11-16), `Nest` (the Plume King's, Dawnfeather b07 b08 t1), `BlackSun` (3-6), `Moss` (4-10, 4-12), `Docks` (Lakamtun, 5-5), `Feast` (4-11). `Held` on a causeway or rope bridge = warriors, stakes and arms.
+- Built in `BattleStageStory.cs`; the nest is `PlumeNest` in `BattleStageWilds.cs`, Lakamtun is `LakamtunBank` in `BattleStageFreshWater.cs`. `nobody` in `BattleStageFill.cs` stops every `Stander`.
+- 10-8 is now the temple stair and 10-9, 10-10 its summit, without festival dress. The Weighing has no guards or our idols; tower tops have no bystanders; the Dawnfeather storm fights have no feather fans.
+- Swept all places the game uses on High and Low: no errors, at most 35 draws and 53.6k triangles. ContentVersion 391 (three event places).
+- NOT yet seen in Unity or on a phone.

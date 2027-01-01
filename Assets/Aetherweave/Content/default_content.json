@@ -53920,7 +53920,7 @@
      "intro": "",
      "goal": "catch:3",
      "goalReward": 20,
-     "place": "Jungle Night Mist"
+     "place": "Jungle Night Mist+Nest"
     },
     {
      "id": "b08",
@@ -53951,7 +53951,7 @@
      "intro": "",
      "goal": "without:Healer",
      "goalReward": 20,
-     "place": "Jungle Dawn Mist"
+     "place": "Jungle Dawn Mist+Nest"
     },
     {
      "id": "s3",
@@ -54119,7 +54119,7 @@
      "intro": "",
      "goal": "catch:all",
      "goalReward": 20,
-     "place": "Jungle Night Clear",
+     "place": "Jungle Night Clear+Nest",
      "tickets": 3
     },
     {

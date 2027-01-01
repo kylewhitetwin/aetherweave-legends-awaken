@@ -17,80 +17,88 @@ namespace Aetherweave
         /// <summary>Each line: place, hour, air, then the fights.</summary>
         [NoAutoStaticsCleanup] static readonly string[] Table =
         {
-            "Courtyard Day Clear+School 1-7 1-8",
-            "Courtyard Day Clear+Palace 6-10",
-            "Courtyard Night Clear 3-5",
-            "Courtyard Night Clear+Stars 5-9",
-            "Courtyard Dusk Smoke 10-7",
-            "Courtyard Day Smoke 10-8 10-9 10-10",
-
-            // the siege (Chapter XI, 29 Dec); "b" is a mission's second fight
-            "Shore Night Smoke 11-3",
-            "Causeway Day Clear 11-6 11-13 11-14",
-            "Causeway Dusk Clear 11-9",
-            "Shore Dawn Mist 11-11",
-            "Shore Day Clear 11-12",
-            "Mountains Night Clear 11-16 11-16b",         // the aqueduct, on the western hill
-            "Shore Night Clear 11-19",
-            "City Dusk War+Held+Upset 11-20 11-21 11-22",
-            "Courtyard Dusk War 11-23 11-23b",
-            "Causeway Night War 11-24",                   // the last bridge
-            "Courtyard Dawn War 11-26",
-            "Courtyard Day War 11-26b",
-            "Sunwheel Dusk War 11-27 11-27b 11-28 11-28b",   // the Sun Chamber, where Act 1 ends
-
-            "Jungle Day Clear 2-3 5-4 7-2",
-            "Jungle Day Mist 9-1",
-            "Jungle Dusk Clear 2-5 5-3 8-2",
-            "Jungle Dusk Smoke 2-6 2-7 9-3",
-
-            "Fields Day Clear 4-1 4-3",
-            "Fields Dusk Clear 2-4",
-            "Fields Night Clear 3-9",
-
-            // the water's edge: on a stone causeway or dock with water on both sides...
-            "Causeway Dawn Clear 3-7 6-9",
-            "Causeway Day Clear 5-5",
-            // ...or on a sand and mud shore: lake, river and sea; boats are met where they beach
-            "Shore Dawn Mist 2-2 9-7",
-            "Shore Dawn Clear 3-8 6-8 9-8",
-            "Shore Day Clear 6-2 9-2 9-5 9-10",
-            "Shore Dusk Clear 7-8",
-            "Shore Night Clear 6-7 10-4",
-
-            // the mountains: a stone road over a drop, terraced slopes across it...
-            "Mountains Day Clear 8-5 8-7",
-            "Mountains Dusk Clear 2-10 10-13",
-            "Mountains Night Clear 8-4",
-            // ...a rope bridge over a gorge, fought on the bridge itself...
-            "RopeBridge Dawn Clear 4-14 8-10 8-11",
-            "RopeBridge Day Clear 8-6",
-            // ...and the snow-dusted high pass (the towers' summit too)
-            "HighPass Dusk Clear 10-12",
-
-            // indoors and underground: a stone hall or passage...
-            "Halls Night Clear 3-4 4-5 7-6",
-            "Halls Dusk Clear 6-6",
-            "Halls Day Clear 7-7",                       // open to the sky through a shaft
-            // ...cellars and granaries, the painted tombs, the great halls with a seat of honour, the tunnels
-            "Storeroom Night Clear 4-10 4-12 4-13",
-            "Storeroom Night Clear+Flooded 6-4",      // under Chalchapan's palace, half under water
-            "Storeroom Dusk Clear 4-7",
-            "Tomb Night Clear 5-8",
-            "Throne Night Clear 3-6",
-            "Throne Dusk Clear 4-11 8-8",
-            "Roots Night Clear 4-8 4-9",
-
-            // the cities: a market street along a canal. After the air, "+" and what else shows (StageDress)
+            // each fight's place as its own scene tells it (read beside the story, 1 Jan). +Empty: the story says nobody is there.
             "City Day Clear+Upset 1-1",
             "City Day Clear 1-9",
-            "City Dusk Clear 1-10",
-            "City Night Smoke+Held+Upset 10-6",           // plundered: nothing left to burn
-            // ...and the garden plots on the water at the city's edge
+            "City Dusk Clear+Quarry 1-10",                 // the boar bursts the quarry gate
             "Gardens Day Clear 1-2 1-4 1-5 1-6",
+            "Courtyard Day Clear+School+Empty 1-7",        // no child has come for days
+            "Courtyard Day Clear+School 1-8",              // the children watch from the porch
 
-            "Ruins Dusk Clear 7-4",                       // the carvings glow: the guardians wake
+            "Shore Dawn Mist+Reeds 2-2",                   // mud flats and reeds on the far side
+            "Jungle Day Clear 2-3",
+            "Fields Dusk Clear+Empty 2-4",
+            "Jungle Dusk Clear 2-5 5-3 8-2",
+            "Jungle Dusk Smoke+Village 2-6 2-7 9-3",       // Cuauhtla's granary; the village on the river
+            "Mountains Dusk Clear+Empty 2-10 10-13",
+
+            "Halls Night Clear+Empty 3-4 4-5 7-6",
+            "Courtyard Night Clear 3-5",
+            "Throne Night Clear+Empty+BlackSun 3-6",
+            "Causeway Dawn Clear+Empty 3-7",
+            "Shore Dawn Clear+Reeds 3-8",
+            "Fields Night Clear+Empty 3-9",
+
+            "Fields Day Clear+Empty 4-1",
+            "Fields Day Clear 4-3",
+            "Storeroom Dusk Clear+Empty 4-7",
+            "Roots Night Clear 4-8 4-9",
+            "Storeroom Night Clear+Empty+Moss 4-10 4-12",  // every torch is out; Mazatl's moss
+            "Throne Dusk Clear+Feast 4-11",
+            "Storeroom Night Clear+Empty 4-13",
+            "RopeBridge Dawn Clear+Empty 4-14 8-10",
+
+            "Shore Day Clear+Jungle 5-4 7-2 9-2 9-5",      // rivers through the trees: Lakamtun, the mangroves, Paranatuba
+            "Causeway Day Clear+Docks 5-5",
+            "Tomb Night Clear 5-8",
+            "Courtyard Night Clear+Stars 5-9",
+
+            "Shore Day Clear 6-2",                         // the fish sheds
+            "Storeroom Night Clear+Flooded 6-4",           // under Chalchapan's palace, half under water
+            "Halls Dusk Clear+Empty 6-6",
+            "Shore Night Clear+Reef 6-7",
+            "Shore Dawn Clear+Reef 6-8",
+            "Causeway Dawn Clear 6-9",                     // the whole waterfront rises
+            "Courtyard Day Clear+Palace 6-10",
+
             "Ruins Day Clear 7-3",
+            "Ruins Dusk Clear 7-4",                        // the carvings glow: the guardians wake
+            "Halls Day Clear+Empty 7-7",                   // open to the sky through a shaft
+            "Shore Dusk Clear+Sea 7-8",
+
+            "Mountains Night Clear+Empty 8-4",
+            "Mountains Day Clear+Empty 8-5",
+            "RopeBridge Day Clear+Empty 8-6",
+            "Mountains Day Clear+Empty+CloudGate 8-7",
+            "Throne Dusk Clear 8-8",
+            "RopeBridge Dawn Clear+Held 8-11",             // an army at each end
+
+            "Jungle Day Mist 9-1",
+            "Shore Dawn Mist+Jungle 9-7",
+            "Shore Dawn Clear+Jungle 9-8",                 // the white tree
+            "Shore Day Clear+Sea 9-10",
+
+            "Shore Night Clear+Reeds 10-4",
+            "City Night Smoke+Held+Upset 10-6",            // plundered: nothing left to burn
+            "Courtyard Dusk Smoke+Empty 10-7",             // the sandals
+            "Temple Day Smoke+Empty 10-8",                 // up the pyramid's stair...
+            "Temple Day Smoke+Summit+Empty 10-9 10-10",    // ...to the temple of the wind
+            "HighPass Dusk Clear 10-12",
+
+            // the siege (Chapter XI, 29 Dec); "b" is a mission's second fight
+            "Shore Night Smoke+Boats 11-3",
+            "Causeway Day Clear+Held 11-6 11-13 11-14",
+            "Causeway Dusk Clear+Held 11-9",
+            "Shore Dawn Mist+Reeds+Boats 11-11",
+            "Shore Day Clear+Reeds+Boats 11-12",           // Aldent's lead boat, stuck on the old beds
+            "Mountains Night Clear+Empty+Aqueduct 11-16 11-16b",
+            "Shore Night Clear+Held+Reeds 11-19",          // under the enemy's fires
+            "City Dusk War+Held+Upset 11-20 11-21 11-22",
+            "Courtyard Dusk War 11-23 11-23b",
+            "Causeway Night War 11-24",                    // the last bridge
+            "Courtyard Dawn War+Empty 11-26",              // the steps are empty, except for the crew
+            "Courtyard Day War+Empty 11-26b",
+            "Sunwheel Dusk War 11-27 11-27b 11-28 11-28b", // the Sun Chamber, where Act 1 ends
         };
 
         /// <summary>A chapter's usual place, for a fight the table doesn't name.</summary>

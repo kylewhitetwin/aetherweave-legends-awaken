@@ -290,6 +290,36 @@ namespace Aetherweave
             var top = at + Vector3.up * (r * 1.2f); n = b.Count; int from = n; Stone(b, top, r, r * 0.8f, 3); for (; n < b.Count; n++) b.col[n] = cap; Round(b, from, top);
         }
 
+        /// <summary>The Plume King's nest: a hill of stolen feathers, hats and festival cloth (the Festival of Dawnfeather).</summary>
+        void PlumeNest(Near k, Transform root)
+        {
+            const float mid = 1.2f; var twig = new Color(0.62f, 0.50f, 0.34f, 1f); var plume = LeafMat(null, Color.white, canopy); k.flat.Add(plume); var f = k[plume];
+            var kinds = new[] { new Color(0.10f, 0.58f, 0.42f), new Color(0.90f, 0.24f, 0.20f), new Color(0.98f, 0.72f, 0.20f), new Color(0.12f, 0.52f, 0.72f), new Color(0.96f, 0.90f, 0.78f), new Color(0.94f, 0.46f, 0.22f), new Color(0.52f, 0.28f, 0.62f) };
+            // three heaps run together, every one of them shaggy with feathers
+            float[,] heap = { { mid, 9.6f, 3.0f, 3.3f }, { mid - 3.7f, 8.9f, 2.4f, 2.0f }, { mid + 3.9f, 8.9f, 2.5f, 2.2f }, { mid - 0.3f, 8.3f, 2.0f, 1.3f } };
+            for (int q = 0; q < 4; q++)
+            {
+                float s = heap[q, 0], d = heap[q, 1], r = heap[q, 2], h = heap[q, 3]; int n = k[barkMat].Count; Stone(k[barkMat], At(s, -0.2f, d), r * 0.60f, h * 0.84f, q + 3); for (; n < k[barkMat].Count; n++) k[barkMat].col[n] = twig; int rows = detail == 0 ? 6 : 9;
+                for (int j = 0; j < rows; j++)
+                {
+                    float u = (j + 0.7f) / rows, y = h * u, w = r * 0.86f * Mathf.Sqrt(1f - u * u * 0.94f); int per = Mathf.RoundToInt((detail == 0 ? 18f : 27f) * w / r);
+                    for (int i = 0; i < per; i++)
+                    {
+                        int seed = q * 977 + j * 53 + i; float a = (i + 0.6f * Hash(seed * 1.3f)) * 2f * Mathf.PI / per; var o = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)); if (Vector3.Dot(o, StageDraw.Away) > 0.35f) continue;
+                        var c = kinds[(int)(Hash(seed * 2.7f) * 6.99f)]; var c2 = kinds[(int)(Hash(seed * 4.9f) * 6.99f)]; float l = 0.75f + 0.55f * Hash(seed * 3.3f); bool eye = seed % 4 == 0;
+                        Blade(f, At(s, y, d) + o * (w * 0.92f), o * (0.75f + 0.5f * Hash(seed)) - Vector3.up * (0.55f - 0.5f * u + 0.5f * Hash(seed * 7.7f)), -Vector3.up * 0.25f, l, 0.17f, t => t < 0.15f ? 0.3f : 1.05f * (1f - 0.88f * t * t * t), detail == 0 ? 2 : 3, o + Vector3.up, 0.25f, t => { var v = (eye && t > 0.6f ? c2 : c) * Mathf.Lerp(0.42f, 1.12f, t); v.a = Mathf.Lerp(0.4f, 1f, t); return v; }, true);
+                    }
+                }
+            }
+            // a crown of long plumes, and what else was taken: cloth, beads, gold
+            for (int i = 0; i < 15; i++) { float a = (i - 7) * 0.16f; var c = kinds[i % 3 == 0 ? 2 : i % 3 == 1 ? 0 : 1]; Blade(f, At(mid, 2.8f, 9.2f), StageDraw.Right * Mathf.Sin(a) + Vector3.up * Mathf.Cos(a), StageDraw.Right * (0.25f * Mathf.Sin(a)), 1.9f - 0.3f * Mathf.Abs(a), 0.16f, t => 0.35f + 0.8f * Mathf.Sin(Mathf.PI * t * 0.95f), 4, -StageDraw.Away, 0.2f, t => { var v = (t > 0.72f ? kinds[i % 2 == 0 ? 3 : 4] : c) * Mathf.Lerp(0.6f, 1.15f, t); v.a = 1f; return v; }, true); }
+            Put(k, Goods.Blankets, mid - 5.9f, 0f, 6.5f, 1.3f); Put(k, HighArt.Gold, mid - 2.9f, 0f, 6.1f, 0.95f); Put(k, Goods.Strings, mid + 2.2f, 0f, 6.1f, 1.0f); Put(k, HighArt.Gold, mid + 5.2f, 0f, 6.2f, 1.0f, true); Put(k, HighArt.Blankets, mid + 6.9f, 0f, 6.7f, 1.5f); Put(k, Goods.Flowers, mid - 1.0f, 0f, 6.1f, 0.9f); Darken(mid, 6.9f, 6f, 1.2f, 0.5f);
+            // feathers fallen all over the clearing
+            var b = new StageMesh.Builder(); var tone = new[] { new Color(0.95f, 0.45f, 0.20f), new Color(0.15f, 0.65f, 0.60f), new Color(0.98f, 0.80f, 0.30f), new Color(0.96f, 0.92f, 0.82f), new Color(0.80f, 0.20f, 0.25f) };
+            for (int i = 0; i < (detail == 0 ? 30 : 60); i++) { float s = -12f + 26f * Hash(i * 1.7f + 2f), d = -4f + 10f * Hash(i * 2.9f + 5f), a = 6.28f * Hash(i * 4.1f), l = 0.20f + 0.16f * Hash(i * 5.3f); var o = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * l; var r = new Vector3(o.z, 0f, -o.x) * 0.24f; var c = At(s, 0.04f, d); b.color = tone[i % 5] * Bright; b.Quad(c - o, c - r, c + o, c + r, Vector2.one * 0.5f, Vector2.one * 0.5f, Vector2.one * 0.5f, Vector2.one * 0.5f); }
+            Piece("Feathers", b.ToMesh("Feathers"), Unlit(Texture2D.whiteTexture, Color.white, 2460), root, false);
+        }
+
         void FreshScenery(Transform root)
         {
             var k = new Near(); Material leaves; FreshSurfaces(k, out leaves); leafy = leaves; FreshGround(k);
@@ -344,6 +374,7 @@ namespace Aetherweave
                 Limb(k[barkMat], p, t => 0.06f, (a, t) => 1f, (a, t) => new Color(0.56f, 0.74f, 0.42f, 0.55f), 5, 1f);
             }
             AddSavedProps(k, root, look.kind, detail);
+            if ((look.dress & StageDress.Nest) != 0) PlumeNest(k, root);
             k.Emit(this, "JungleNear", root);
             for (int i = 0; i < swaying.Length; i++) if (swaying[i].Count > 0) sway.Add(Piece("SwayingLeaves", swaying[i].ToMesh("SwayingLeaves" + i), jungle != null ? jungle : leaves, root, false).transform);
         }

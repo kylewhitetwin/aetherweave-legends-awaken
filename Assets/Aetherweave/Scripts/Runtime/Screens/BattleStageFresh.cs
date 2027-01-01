@@ -12,7 +12,7 @@ namespace Aetherweave
     public partial class FreshStage : StagePlace
     {
         public static bool Mine(StageKind k) { return StageShaders && k != StageKind.Courtyard && k != StageKind.Jungle && k != StageKind.City && k != StageKind.Gardens && k != StageKind.Temple && k != StageKind.BlackRiver && k != StageKind.TwoTruths; }
-        public static bool Mine(StageChoice c) { return Mine(c.kind) || StageShaders && c.kind == StageKind.Courtyard && (c.dress & StageDress.School) != 0; }
+        public static bool Mine(StageChoice c) { return Mine(c.kind) || StageShaders && (c.dress & (StageDress.School | StageDress.Quarry | StageDress.Village)) != 0; }
 
         StageChoice look; System.Random dice; Near k;
         float Roll(float a, float b) { return a + (float)dice.NextDouble() * (b - a); }
@@ -30,7 +30,8 @@ namespace Aetherweave
         public static FreshStage Build(Transform root, int quality, StageChoice look)
         {
             var s = new FreshStage { look = look, dice = new System.Random(41 + (int)look.kind * 7), k = new Near(), lod = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
-            if (s.Has(StageDress.School)) s.School(root, quality);
+            s.nobody = s.Has(StageDress.Empty);
+            if (s.Has(StageDress.School)) s.School(root, quality); else if (s.Has(StageDress.Quarry)) s.QuarryGate(root, quality); else if (s.Has(StageDress.Village)) s.BurningVillage(root, quality);
             else switch (look.kind)
             {
                 case StageKind.Shore: s.Shore(root, quality); break;
