@@ -237,11 +237,11 @@ namespace Aetherweave
             return t;
         }
 
-        /// <summary>The stamina counter: the number, then a small line with Full or the time to the next point.</summary>
+        /// <summary>The stamina counter: the number, then a small line: the time to the next point, Full, or the overflow saved, in gold. Kept short: a wider strip covers the map's Events button.</summary>
         static string StaminaLabel()
         {
             int s = Account.SecondsToNext;
-            string sub = s <= 0 ? (Account.SecondsToOverflow > 0 ? "<color=#78dc8c>Full, +" + (Account.Stamina - Account.MaxStamina) + " extra</color>" : "<color=#78dc8c>Full</color>") : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
+            string sub = s <= 0 ? (Account.Stamina > Account.MaxStamina ? "<color=#ffc54a>+" + (Account.Stamina - Account.MaxStamina).ToString("N0") + "</color>" : "<color=#78dc8c>Full</color>") : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
             return Account.Stamina + "/" + Account.MaxStamina + "\n<size=" + (UI.Phone ? 20 : 14) + ">" + sub + "</size>";
         }
 
