@@ -252,6 +252,9 @@ namespace Aetherweave
         public List<StageTeam> stageTeams = new List<StageTeam>();   // Chapter XI's split teams (StageRules)
         public List<string> mapFinds = new List<string>();   // war room hidden finds already found (25 Dec): each once, never refilled
         public string repeatGemsDate = "", repeatFangsDate = "";
+        /// <summary>Repeat campaign wins today that paid hero EXP (Kyle, 31 Dec: ten a day).</summary>
+        public string repeatXpDate = "";
+        public int repeatXpToday;
         public int repeatGemsToday;
         public int selectors4, heartsEver, shopBuys, loginsEver;
 

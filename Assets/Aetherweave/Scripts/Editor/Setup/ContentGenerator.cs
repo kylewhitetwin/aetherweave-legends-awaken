@@ -56,7 +56,7 @@ namespace Aetherweave.EditorTools
         {
             var notes = new SortedDictionary<int, string>
             {
-                { 389, "Daily missions now pay beans too, so there is no need to repeat campaign battles: repeats give hero EXP, bond and seeds only. Stamina keeps refilling past full, at half speed, for up to 14 days. The shop sells Totems a few a day, the event stores stock twenty Sacks of Cacao Beans each, and the weekly chests and the Regatta pay more." },
+                { 389, "Daily missions now pay beans too, so there is no need to repeat campaign battles: repeats give bond, and hero EXP for the first ten a day. Event trials now drop seeds for the farm. Stamina keeps refilling past full, at half speed, for up to 14 days. The shop sells Totems a few a day, the event stores stock twenty Sacks of Cacao Beans each, and the weekly chests and the Regatta pay more." },
                 { 388, "The village burns behind the scenes after 2-6 and in 2-7." },
                 { 387, "All of Act 1: people leave when the story says so, feelings fit the moment, and better places behind them. No words changed." },
                 { 386, "Tlachi is alone with the girl at the well (10-1), and the city still burns before dawn in 11-30." },

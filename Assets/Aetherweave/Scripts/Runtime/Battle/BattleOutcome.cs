@@ -107,7 +107,7 @@ namespace Aetherweave
                 int starGems = Game.SetStars(main.id, 3) < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
                 int gold = first || cfg.repeatBeans ? cfg.goldBase + stage.level * cfg.goldPerLevel : 0;   // repeats pay none: the daily missions do (Kyle, 31 Dec)
-                int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+                int xp = first || Game.RepeatXp() ? cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel : 0;   // ten repeats a day (Kyle, 31 Dec)
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
                 Game.Save.gems += gems; Game.Save.gold += gold; Game.Save.fangCrystals += fangs;
                 var levelled = new List<string>();
@@ -143,7 +143,7 @@ namespace Aetherweave
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 if (!quiet)
                 {
-                    rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+                    if (xp > 0) rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                     rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
                 }
                 rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
@@ -151,7 +151,8 @@ namespace Aetherweave
                 int gemsLeft = Game.RepeatGemsLeft();
                 // owner, 20 Dec: "First clear!" is a tag on the stage plaque, Account EXP a reward; only what's left stays as a (bigger) note
                 if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
-                if (!first && !cfg.repeatBeans) notes.Add("Gems and beans are paid for a first clear only");
+                int xpLeft = Game.RepeatXpLeft();
+                if (!first && xpLeft >= 0) notes.Add(xp == 0 ? "No more EXP from practice today. Come back tomorrow" : xpLeft == 0 ? "That was today's last practice win with EXP" : "Practice wins with EXP left today: " + xpLeft);
                 var seedNote = Farm.StageSeeds(stage.isBoss, first);   // the Chinampa Fields' seeds
                 if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
                 if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");

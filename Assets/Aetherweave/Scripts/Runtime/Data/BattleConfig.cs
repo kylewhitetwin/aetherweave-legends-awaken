@@ -399,6 +399,8 @@ namespace Aetherweave
         public int repeatGems = 0;   // was 15
         [Tooltip("Fang Crystals for the day's last repeat clear that pays gems. 0 = none.")]
         public int repeatFangs = 0;   // was 1
+        [Tooltip("How many repeat campaign wins a day give hero EXP (about two levels, enough to help someone stuck). 0 = no limit.")]
+        public int repeatXpDailyCap = 10;
         [Tooltip("Whether winning a campaign battle again pays beans. Off: the daily missions pay them instead (Kyle, 31 Dec).")]
         public bool repeatBeans = false;
         [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]

@@ -1186,6 +1186,19 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
   Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
   hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }
+{ // repeats: EXP ten times a day, no seeds; event trials drop them (Kyle, 31 Dec)
+  string xd=Game.Save.repeatXpDate; int xt=Game.Save.repeatXpToday; Game.Save.repeatXpDate=""; int paidXp=0;
+  for(int k=0;k<25;k++) if(Game.RepeatXp()) paidXp++;
+  Check(paidXp==10&&Game.RepeatXpLeft()==0,"repeats: the first ten a day give hero EXP ("+paidXp+")");
+  Game.Save.repeatXpDate="2000-01-01"; Check(Game.RepeatXpLeft()==10&&Game.RepeatXp(),"repeats: the EXP count starts again the next day");
+  Game.Save.repeatXpDate=xd; Game.Save.repeatXpToday=xt;
+  Func<int> seedN=()=>{ int n=0; foreach(var id in new[]{"cacao","maguey","metz","amaranth","marigold"}) n+=Farm.Count(Farm.SeedId(id)); return n; };
+  int sd0=seedN(); for(int k=0;k<200;k++) Farm.StageSeeds(true,false); Check(seedN()==sd0,"seeds: a repeated campaign boss gives none");
+  Farm.StageSeeds(true,true); Check(seedN()>=sd0+2,"seeds: a campaign boss's first clear still gives two rare ones");
+  float rv=UnityEngine.Random.value; var got3=new List<int>();   // the stub's dice are set by hand
+  foreach(var v in new[]{0.1f,0.32f,0.5f}) { UnityEngine.Random.value=v; sd0=seedN(); Farm.EventBossSeeds(3); got3.Add(seedN()-sd0); } UnityEngine.Random.value=rv;
+  Check(got3[0]==6&&got3[1]==3&&got3[2]==0,"seeds: three event trials roll 30% for a rare seed and 35% for a common one, each ("+got3[0]+", "+got3[1]+", "+got3[2]+")");
+  Check(EventSys.DropsSeeds(new EventMission{kind=EventMissionKind.Trial})&&!EventSys.DropsSeeds(new EventMission{kind=EventMissionKind.Battle}),"seeds: event trials drop them, event battles don't"); }
 { // a tower floor pays beans and EXP once (Kyle, 31 Dec)
   var tw=new TowerData(); tw.id="ttest"; for(int k=0;k<4;k++) tw.floors.Add(new TowerFloor()); var ts=TowerSys.Save(tw); ts.cleared=2;
   Check(TowerSys.Pays(tw,2)&&!TowerSys.Pays(tw,1)&&!TowerSys.Pays(tw,0),"towers: the next floor pays beans and EXP, a cleared one doesn't");
