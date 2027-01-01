@@ -157,6 +157,13 @@ namespace Aetherweave
                 GameRoot.ModalTitle(m, "Test the map");
                 Action<string, Action> add = (label, go) => UI.Size(UI.Button(m, label, () => { GameRoot.I.CloseModal(); go(); }, BtnStyle.Dark, 28), 640, 100);
                 add("Unroll again", UnrollAgain);
+                if (city != null)   // Chapter XI's looks, whatever the progress
+                    for (int l = -1; l <= 3; l++)
+                    {
+                        if (l == 0) continue;
+                        int look = l;
+                        add(new[] { "City: as the story has it", "", "City: under siege", "City: the wall is down", "City: burning" }[l + 1], () => { lookTest = look; ChangeLook(); });
+                    }
                 if (city == null && actShown == 0)
                 {
                     add("Ink in the newest chapter", InkAgain);

@@ -124,6 +124,17 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
     if(hit>1) through+=mA.Key+">"+mB.Key+" "; } }
   Check(lost==""&&through==""&&wetStone=="","the capital's streets: "+trips+" trips between missions, none through a building, a wall or a canal "+lost+through+wetStone);
   Check(close=="","the capital's missions: no two of one chapter on top of each other "+close); }
+{ // Chapter XI's three looks of the capital (1 Jan): the same, over mud, wrecks, low water and the line of boats
+  Check(CampaignMapScreen.SiegeLook(1)==1&&CampaignMapScreen.SiegeLook(19)==1&&CampaignMapScreen.SiegeLook(20)==2&&CampaignMapScreen.SiegeLook(24)==2&&CampaignMapScreen.SiegeLook(25)==3&&CampaignMapScreen.SiegeLook(31)==3,"the siege: each look at its missions");
+  CampaignMapScreen.StreetsFile=lk=>System.IO.File.ReadAllBytes("Assets/Aetherweave/Resources/MapArt/city_streets_"+lk+".bytes");
+  for(int lk=1;lk<=3;lk++){ CampaignMapScreen.TestLook(lk); var sp=new List<KeyValuePair<string,Vector2>>(); sp.Add(new KeyValuePair<string,Vector2>("gate",new Vector2(-250f,36f))); foreach(var q in CampaignMapScreen.CitySpots()) if(q.Key.StartsWith("11-")) sp.Add(q);
+   int trips=0, boat=0; string lost="",through="",shut="";
+   foreach(var mA in sp){ if(CampaignMapScreen.CityShut(mA.Value)) shut+=mA.Key+" "; foreach(var mB in sp){ if(mA.Key==mB.Key) continue; trips++;
+    var wy=CampaignMapScreen.CityRoute(mA.Value,mB.Value); if(wy==null||wy.Count==0){ lost+=mA.Key+">"+mB.Key+" "; continue; }
+    int hit=0; foreach(var lg in wy){ if(lg.wet) boat++; for(int pi=1;pi<lg.pts.Count;pi++){ float len=(lg.pts[pi]-lg.pts[pi-1]).magnitude; for(float d=0;d<len;d+=1f){ var q=Vector2.Lerp(lg.pts[pi-1],lg.pts[pi],d/len); if((q-mA.Value).magnitude>16f&&(q-mB.Value).magnitude>16f&&CampaignMapScreen.CityShut(q)) hit++; } } }
+    if(hit>1) through+=mA.Key+">"+mB.Key+" "; } }
+   Check(lost==""&&through=="","the siege, look "+lk+": "+trips+" trips, "+boat+" legs by dugout, none through a ruin or a wall "+lost+through+" (stones off the grid: "+shut+")"); }
+  CampaignMapScreen.TestLook(0); CampaignMapScreen.StreetsFile=null; }
 { // birthday letters (29 Dec): one of each from every hero, on the right day, once a year
   string none="", off=""; string[] mon={"January","February","March","April","May","June","July","August","September","October","November","December"};
   foreach(var cc in db.characters) if(cc!=null&&cc.FormGroup==cc.id&&!cc.unreleased){ var o=BirthdayLetters.Get(cc.id); if(o==null){ none+=cc.id+" "; continue; }

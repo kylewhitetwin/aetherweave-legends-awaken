@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
-using System.IO.Compression;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -17,7 +15,7 @@ namespace Aetherweave
     public partial class CampaignMapScreen
     {
         const float CityPitch = 50f, CityTurn = 6f, CityTip = 2.5f;   // degrees: the city map is seen a little lower than the world map, and how far it leans
-        [AutoStaticsCleanup] static Mesh[] cityChunks; [AutoStaticsCleanup] static Texture2DArray cityStuff; [AutoStaticsCleanup] static string cityModelId;
+        [AutoStaticsCleanup] static Mesh[] cityChunks; [AutoStaticsCleanup] static Texture2DArray cityStuff; [AutoStaticsCleanup] static string cityModelId; [AutoStaticsCleanup] static Mesh[] cityWhole;   // the whole city's are kept beside a look of Chapter XI
         Material cityModelMat, cityGroundMat; Transform cityModel;
         float leanTurn, leanTip;
 
@@ -32,19 +30,22 @@ namespace Aetherweave
         bool BuildCityModel()
         {
             if (!HasModel(quality)) return false;
-            try { if (cityChunks == null || cityChunks.Length == 0 || cityChunks[0] == null || cityModelId != city.id) LoadCityModel(); }
-            catch (System.Exception e) { Debug.LogWarning("The city's model didn't load: " + e.Message); cityChunks = null; return false; }
+            try { if (cityChunks == null || cityChunks.Length == 0 || cityChunks[0] == null || cityModelId != city.id + cityLook) LoadCityModel(); }
+            catch (System.Exception e) { Debug.LogWarning("The city's model didn't load: " + e.Message); cityChunks = null; cityModelId = null; return false; }
             cityModelMat = new Material(Resources.Load<Shader>("Shaders/CityMap"));
             cityModelMat.SetTexture("_Stuff", cityStuff);
             cityGroundMat = new Material(Resources.Load<Shader>("Shaders/CityGround"));
             cityGroundMat.mainTexture = CityTexture(quality);
             cityPlane.GetComponent<MeshRenderer>().sharedMaterial = cityGroundMat;
+            if (cityLook == 3) { cityModelMat.SetColor("_Tint", new Color(0.90f, 0.77f, 0.71f)); cityGroundMat.SetColor("_Tint", new Color(0.92f, 0.79f, 0.73f)); }   // a red dusk under the smoke
             var t = cityModel = new GameObject("CityModel").transform; t.SetParent(worldRoot, false);
             foreach (var m in cityChunks)
             {
+                if (m.name.EndsWith(cityDry ? "before" : "after")) continue;   // the aqueduct and the basin, whole or broken
                 var r = Piece(m.name, m, cityModelMat, t).GetComponent<MeshRenderer>();
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
+            BuildCityFires(t);
             cityGateMat = null; cityGateAt = CityPoint(city.gate); cityGateAt.y = 0.05f;
             UpdateCityModel();
             return true;
@@ -55,13 +56,18 @@ namespace Aetherweave
         {
             if (cityModelMat == null) return;
             cityModel.localPosition = new Vector3(0f, 0.008f / Mathf.Max(0.05f, viewS), 0f);   // on the ground, which floats just over the paper (UpdateCityPlane)
-            cityModelMat.SetVector("_View", new Vector4(viewC.x, viewC.y, viewS, riseR));
-            cityModelMat.SetVector("_Win", new Vector4(HalfX, HalfZ, Mathf.Min(HalfX, contactR - 0.15f), 0.6f));
+            var view = new Vector4(viewC.x, viewC.y, viewS, Mathf.Min(riseR, lookRise));
+            var win = new Vector4(HalfX, HalfZ, Mathf.Min(HalfX, contactR - 0.15f), 0.6f);
+            cityModelMat.SetVector("_View", view); cityModelMat.SetVector("_Win", win);
+            if (cityFireMat == null) return;
+            cityFireMat.SetVector("_View", view); cityFireMat.SetVector("_Win", win);
+            cityFireMat.SetFloat("_Smoke", Mathf.Lerp(0.95f, 0.5f, Mathf.Clamp01((viewS - 0.5f) / 0.9f)));   // thinner close to, so the streets and stones show
         }
 
         /// <summary>The lean: turned towards the side of town in view, and tipped lower towards the north. Upright when zoomed right out.</summary>
         void LeanCity(float dt)
         {
+            StepLook(dt);
             float turn = 0f, tip = 0f;
             if (cityModelMat != null && !unrolling)
             {
@@ -77,17 +83,22 @@ namespace Aetherweave
         {
             if (cityModelMat != null) Object.Destroy(cityModelMat);
             if (cityGroundMat != null) Object.Destroy(cityGroundMat);
+            FreeCityFires();
             cityModelMat = null; cityGroundMat = null;   // the meshes are kept for the session
         }
 
+        // a look of Chapter XI (city_model_1..3.bytes, by siege_export.py) has its chunks three times over (always there; before the aqueduct
+        // breaks; after), then its flames and its smoke: a count, then x, y, z, size in metres of the plan
         // city_model.bytes (gzip; written by Tools/art/city3d/export.py): "CITY1", chunks, then for each its corners as columns of
         // shorts (x, y, z in 1/130 m from the plan's middle; u, v in 1/512; the foot's x, y), bytes (which stuff, r, g, b) and triangles
         static void LoadCityModel()
         {
-            var file = Resources.Load<TextAsset>("MapArt/city_model");
-            byte[] d;
-            using (var from = new GZipStream(new MemoryStream(file.bytes), CompressionMode.Decompress))
-            using (var to = new MemoryStream()) { from.CopyTo(to); d = to.ToArray(); }
+            // one look is kept at a time, and the whole city beside it
+            if (cityChunks != null && cityChunks != cityWhole) foreach (var old in cityChunks) if (old != null) Object.Destroy(old);
+            cityChunks = null; cityModelId = null; cityFlames = cityPlumes = null;
+            if (cityLook == 0 && cityWhole != null && cityWhole.Length > 0 && cityWhole[0] != null) { cityChunks = cityWhole; cityModelId = city.id + cityLook; return; }
+            var file = Resources.Load<TextAsset>(cityLook > 0 ? "MapArt/city_model_" + cityLook : "MapArt/city_model");
+            byte[] d = Unpacked(file.bytes);
             Resources.UnloadAsset(file);
             if (d.Length < 9 || d[0] != 'C' || d[4] != '1') throw new System.Exception("not a city");
             int at = 5, chunks = System.BitConverter.ToInt32(d, at); at += 4;
@@ -109,7 +120,7 @@ namespace Aetherweave
                 at = b + n * 4;
                 var tri = new int[ni];
                 System.Buffer.BlockCopy(d, at, tri, 0, ni * 4); at += ni * 4;
-                var m = new Mesh { name = "City " + c };
+                var m = new Mesh { name = "City " + c + (c < 30 ? "" : c < 60 ? " before" : " after") };
                 m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
                 m.SetVertices(v); m.SetUVs(0, uv); m.SetUVs(1, foot); m.SetColors(col);
                 m.triangles = tri;
@@ -117,13 +128,26 @@ namespace Aetherweave
                 m.UploadMeshData(true);
                 made.Add(m);
             }
+            if (cityLook > 0)
+                for (int set = 0; set < 2; set++)
+                {
+                    var l = new Vector4[System.BitConverter.ToInt32(d, at)]; at += 4;
+                    for (int i = 0; i < l.Length; i++, at += 16)
+                    {
+                        var p = CityPoint(new Vector2(System.BitConverter.ToSingle(d, at), System.BitConverter.ToSingle(d, at + 4)));
+                        l[i] = new Vector4(p.x, System.BitConverter.ToSingle(d, at + 8) * CityM, p.z, System.BitConverter.ToSingle(d, at + 12) * CityM);
+                    }
+                    if (set == 0) cityFlames = l; else cityPlumes = l;
+                }
+            cityChunks = made.ToArray(); cityModelId = city.id + cityLook;
+            if (cityLook == 0) cityWhole = cityChunks;
+            if (cityStuff != null) return;   // the same stuff in every look
             // the stuff things are made of: one sheet, eight tiles to a row from the top left, each its own layer so it can repeat
             var sheetFile = Resources.Load<TextAsset>("MapArt/city_model_tex");
             var sheet = new Texture2D(2, 2, TextureFormat.RGB24, false);
             sheet.LoadImage(sheetFile.bytes); Resources.UnloadAsset(sheetFile);
             var px = sheet.GetPixels32(); int w = sheet.width, tile = w / 8, rows = sheet.height / tile;
             Object.Destroy(sheet);
-            if (cityStuff != null) Object.Destroy(cityStuff);
             cityStuff = new Texture2DArray(tile, tile, 8 * rows, TextureFormat.RGBA32, true);
             var one = new Color32[tile * tile];
             for (int s = 0; s < 8 * rows; s++)
@@ -134,7 +158,6 @@ namespace Aetherweave
             }
             cityStuff.wrapMode = TextureWrapMode.Repeat; cityStuff.filterMode = FilterMode.Trilinear; cityStuff.anisoLevel = 4;
             cityStuff.Apply(true, true);
-            cityChunks = made.ToArray(); cityModelId = city.id;
         }
 
         static short Short(byte[] d, int at) { return (short)(d[at] | (d[at + 1] << 8)); }

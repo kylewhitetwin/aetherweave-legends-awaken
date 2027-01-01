@@ -242,6 +242,7 @@ namespace Aetherweave
             var stones = new GameObject("CityStones").transform; stones.SetParent(worldRoot, false);
             groups.Add(new Group { t = stones, anchor = Vector3.zero, chapter = city.chapter });
 
+            PickLook(ChapterToShow());   // whole, or one of Chapter XI's looks (CampaignCitySiege)
             cityMesh = new Mesh { name = "CityPlan" };
             cityMesh.MarkDynamic();
             cityPlane = new GameObject("CityPlan");
@@ -565,9 +566,10 @@ namespace Aetherweave
 
         static Texture2D CityTexture(int quality)
         {
-            if (cityTex != null && cityTexQuality == quality && cityTexId == city.id) return cityTex;
+            if (cityTex != null && cityTexQuality == quality && cityTexId == city.id + cityLook) return cityTex;
             // Muse's painting of the city (29 Dec; Tools/art/map_city.py) on the same edges as the plan; without it the plan inks itself as before
             var painted = HasModel(quality) ? Resources.Load<TextAsset>("MapArt/city_ground") : null;   // the same painting with the 3D buildings' shadows on it
+            if (cityLook > 0) painted = Resources.Load<TextAsset>("MapArt/city_ground_" + cityLook);   // Chapter XI: the lake run low, the streets burned
             if (painted == null) painted = Resources.Load<TextAsset>("MapArt/city_" + city.id);
             if (painted != null)
             {
@@ -578,7 +580,7 @@ namespace Aetherweave
                 {
                     if (cityTex != null) Object.Destroy(cityTex);
                     cityTex = t; cityTex.wrapMode = TextureWrapMode.Clamp; cityTex.anisoLevel = quality >= 1 ? 4 : 1;
-                    cityTexQuality = quality; cityTexId = city.id;
+                    cityTexQuality = quality; cityTexId = city.id + cityLook;
                     return cityTex;
                 }
                 Object.Destroy(t);
@@ -592,7 +594,7 @@ namespace Aetherweave
             cityTex.Apply(true, true);
             cityTex.wrapMode = TextureWrapMode.Clamp;
             cityTex.anisoLevel = quality >= 1 ? 4 : 1;
-            cityTexQuality = quality; cityTexId = city.id;
+            cityTexQuality = quality; cityTexId = city.id + cityLook;
             return cityTex;
         }
 

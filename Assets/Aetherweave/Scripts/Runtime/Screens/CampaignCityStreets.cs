@@ -65,13 +65,14 @@ namespace Aetherweave
 
         static void BuildStreets(CityPlan c)
         {
-            if (streetCost != null && streetId == c.id) return;
-            streetId = c.id;
+            if (streetCost != null && streetId == c.id + cityLook) return;
+            streetId = c.id + cityLook;
             streetW = Mathf.CeilToInt((c.x1 - c.x0) / StreetCell); streetH = Mathf.CeilToInt((c.z1 - c.z0) / StreetCell);
             streetCost = new byte[streetW * streetH]; streetWet = new bool[streetW * streetH];
             var solid = new List<Rect>(CitySolid);
             foreach (var b in CityBlocks()) solid.Add(Rect.MinMaxRect(b.xMin + 1.5f, b.yMin + 1.5f, b.xMax - 1.5f, b.yMax - 1.5f));
             solid.AddRange(CityAwnings());
+            Vector3[] fallen; var siege = SiegeGround(cityLook, out fallen);   // Chapter XI: mud, low water, bridges down, fallen stone
             for (int j = 0; j < streetH; j++)
             {
                 float z = c.z0 + (j + 0.5f) * StreetCell, shore = CityShore(z);
@@ -82,12 +83,18 @@ namespace Aetherweave
                     bool ground = CityGround(x, z, shore), bridge = false, canal = false;
                     foreach (var b in CityBridges) if (In(b, x, z)) { bridge = true; break; }
                     if (!bridge) foreach (var w in CityCanals) if (In(w, x, z)) { canal = true; break; }
+                    if (siege != null)
+                    {
+                        bool wet; int step = SiegeStep(cityLook, siege[k], x, z, ground, bridge, canal, out wet);
+                        if (step >= 0) { streetCost[k] = (byte)step; streetWet[k] = wet; continue; }
+                    }
                     if (bridge) { streetCost[k] = 8; continue; }
                     if (canal) continue;                                       // over the bridges, not through the canals
                     bool fields = x >= 152f && x <= 200f && z >= -94f && z <= 82f;
                     if (!ground) { streetWet[k] = true; streetCost[k] = (byte)(fields ? 10 : 26); continue; }   // among the chinampas you go by canoe
                     bool shut = false;
                     foreach (var s in solid) if (In(s, x, z)) { shut = true; break; }
+                    foreach (var f in fallen) if ((f.x - x) * (f.x - x) + (f.y - z) * (f.y - z) < f.z * f.z * 0.8f) { shut = true; break; }
                     if (shut) continue;
                     streetCost[k] = (byte)(fields ? 34 : x < -216f ? 13 : 10);
                 }
@@ -270,6 +277,7 @@ namespace Aetherweave
 
         /// <summary>For the tests: every mission's spot in Tonatitlan, and whether a point of the plan is somewhere he can't be.</summary>
         public static IEnumerable<KeyValuePair<string, Vector2>> CitySpots() { return TonatitlanSpots; }
+        public static void TestLook(int look) { cityLook = look; }
         public static bool CityShut(Vector2 m)
         {
             var c = TonatitlanPlan; BuildStreets(c);
@@ -424,6 +432,7 @@ namespace Aetherweave
                 mark.transform.localPosition = Vector3.zero;
                 h.mark = mark;
             }
+            ChangeLook();   // as it was picked when the map was built; only the odd case differs
             BuildChapterPicker();
             ApplyFocus();
         }
@@ -447,7 +456,7 @@ namespace Aetherweave
         void Focus(int chapter, bool look)
         {
             if (!cityChapters.Contains(chapter)) return;
-            cityFocus = chapter; ApplyFocus();
+            cityFocus = chapter; ApplyFocus(); ChangeLook();
             AudioManager.I.Sfx("page");
             if (!look) return;
             // over to that chapter's first mission still to do, or the middle of its stones
