@@ -519,6 +519,8 @@ namespace Aetherweave
             else SetPortrait(portrait, face, faceCutout);
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
             nameText.text = PlateName(speaker.ToUpperInvariant());
+            bool twoLines = nameText.text.IndexOf('\n') >= 0;   // best fit only watches the width, so two lines get smaller letters to stay on the plate
+            nameText.resizeTextMaxSize = twoLines ? 26 : 40; nameText.lineSpacing = twoLines ? 0.8f : 1f;
             // the speaker's element on both ends of the nameplate (named people without one get the plain nameplate, no mounts)
             bool hasEl = !narration && (line.speaker != null || line.enemySpeaker != null);
             var el = line.speaker != null ? line.speaker.element : line.enemySpeaker != null ? line.enemySpeaker.element : Element.Ember;
