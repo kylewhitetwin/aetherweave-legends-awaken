@@ -49,9 +49,9 @@ namespace Aetherweave
         }
 
         /// <summary>A line of round-headed trees, closed enough to hide what is behind.</summary>
-        protected void TreeLine(Near k, float s0, float s1, float depth, float h, float step, int seed, float light = 0.9f)
+        protected void TreeLine(Near k, float s0, float s1, float depth, float h, float step, int seed, float light = 0.9f, float y = 0f)
         {
-            int n = Mathf.Max(2, Mathf.RoundToInt((s1 - s0) / step)); for (int q = 1; q >= 0; q--) for (int i = 0; i < n; i++) { float e = seed + i * 3.3f + q * 17f, s = Mathf.Lerp(s0, s1, (i + 0.5f * q + 0.5f * Hash(e)) / n), z = h * (0.8f + 0.4f * Hash(e * 1.7f)); Put(k, i % 3 == 0 || q == 1 ? Yard.Crown : Yard.Tree, s, q == 1 ? h * 0.12f : -0.1f, depth + q * 2.2f, z, Hash(e * 2.3f) < 0.5f, light * (q == 1 ? 0.74f : 1f), 1.05f); } for (int i = 0; i < n; i++) Put(k, Yard.Bush, Mathf.Lerp(s0, s1, (i + 0.5f) / n), -0.1f, depth - 0.7f, h * 0.42f, i % 2 == 0, light, 1.5f);
+            int n = Mathf.Max(2, Mathf.RoundToInt((s1 - s0) / step)); for (int q = 1; q >= 0; q--) for (int i = 0; i < n; i++) { float e = seed + i * 3.3f + q * 17f, s = Mathf.Lerp(s0, s1, (i + 0.5f * q + 0.5f * Hash(e)) / n), z = h * (0.8f + 0.4f * Hash(e * 1.7f)); Put(k, i % 3 == 0 || q == 1 ? Yard.Crown : Yard.Tree, s, y + (q == 1 ? h * 0.12f : -0.1f), depth + q * 2.2f, z, Hash(e * 2.3f) < 0.5f, light * (q == 1 ? 0.74f : 1f), 1.05f); } for (int i = 0; i < n; i++) Put(k, Yard.Bush, Mathf.Lerp(s0, s1, (i + 0.5f) / n), y - 0.1f, depth - 0.7f, h * 0.42f, i % 2 == 0, light, 1.5f);
         }
 
         /// <summary>A row of plastered houses with flat roofs: windows, doors, painted bands, pots and washing on top.</summary>
@@ -91,5 +91,35 @@ namespace Aetherweave
             for (int i = 0; i < 3; i++) { float e = i - 1f; Beam(b, foot + StageDraw.Right * (lean * 0.7f) + Vector3.up * (h * (0.46f + 0.04f * i)), foot + StageDraw.Right * (lean + e * spread * 0.36f) + Vector3.up * (h * 0.74f), h * 0.02f, h * 0.008f, 5, Shaded(wood, 0.9f, 0.8f * light), Shaded(wood, 0.7f, 0.5f * light)); }
             int n = lod == 0 ? 7 : 11; for (int i = 0; i < n; i++) { float u = i / (n - 1f), e = (Hash(i * 3.1f + seed) - 0.5f) * spread * (1.15f - 0.3f * u), y = h * (0.50f + 0.26f * Hash(i * 1.9f + seed)) - 0.06f * h * Mathf.Abs(e) / spread * 4f, z = spread * (0.50f + 0.18f * Hash(i * 2.7f + seed)); Put(k, Yard.Crown, s + lean + e, y, d + Mathf.Lerp(spread * 0.34f, -spread * 0.34f, u), z, Hash(i * 5f + seed) < 0.5f, light * Mathf.Lerp(0.62f, 1f, u), 1.12f); }
         }
+
+        /// <summary>A house of woven cane under a deep thatch, square to the camera: door, window, things hung under the eaves. On stilts when y is well above the ground.</summary>
+        protected void CaneHouse(Near k, Material cane, Material thatch, float s, float y, float d, float w, float h, int seed, float stilts = 0f, float light = 1f)
+        {
+            var b = k[solid]; var t0 = Shaded(Timber, 0.7f, 0.6f * light); var t1 = Shaded(Timber, 1.15f, light); float deep = w * 0.7f;
+            if (stilts > 0f) { Ashlar(b, s, y - 0.14f, d + deep * 0.5f - 0.6f, w + 1.1f, 0.14f, deep + 1.3f, 1f, Shaded(Timber, 1.1f, light)); for (int i = 0; i < 4; i++) for (int e = 0; e < 2; e++) Beam(b, At(s + (i / 3f - 0.5f) * (w + 0.7f), y - stilts, d - 0.9f + e * deep), At(s + (i / 3f - 0.5f) * (w + 0.7f), y + (e == 0 ? 0.62f : 0f), d - 0.9f + e * deep), 0.09f, 0.08f, 6, t0, t1); Beam(b, At(s - (w + 0.7f) * 0.5f, y + 0.6f, d - 0.9f), At(s + (w + 0.7f) * 0.5f, y + 0.6f, d - 0.9f), 0.05f, 0.05f, 5, t1, t1); }
+            Ashlar(k[cane], s, y, d + deep * 0.5f, w, h, deep, 1.5f, new Color(0.84f, 0.74f, 0.60f, 0.60f * light), new Color(1.02f, 0.94f, 0.80f, 0.92f * light)); for (int i = 0; i < 4; i++) { float x = s + (i / 3f - 0.5f) * w; Beam(b, At(x, y, d - 0.05f), At(x, y + h, d - 0.05f), 0.07f, 0.06f, 5, t0, t1); }
+            bool left = seed % 2 == 0; float dx = s + (left ? -0.22f : 0.22f) * w, wx = s + (left ? 0.24f : -0.24f) * w; var dark = glowing > 0f && Hash(seed * 3.3f) < glowing ? new Color(1.5f, 0.86f, 0.36f, 1f) : new Color(0.17f, 0.11f, 0.08f, 0.8f * light); Ashlar(b, dx, y, d - 0.04f, w * 0.26f, h * 0.80f, 0.08f, 1f, dark); Ashlar(b, wx, y + h * 0.42f, d - 0.04f, w * 0.24f, h * 0.32f, 0.08f, 1f, dark); Ashlar(b, wx, y + h * 0.36f, d - 0.1f, w * 0.30f, 0.08f, 0.2f, 1f, Shaded(Timber, 1.1f, light));
+            int n = lod == 0 ? 3 : 4; float rise = w * 0.42f; for (int i = 0; i < n; i++) { float u = i / (n - 1f), half = Mathf.Lerp(deep * 0.5f + 0.75f, deep * 0.16f, u); Ashlar(k[thatch], s, y + h - 0.12f + u * rise * 0.84f, d + deep * 0.5f - half * 0.5f, Mathf.Lerp(w + 1.5f, w * 0.72f, u), 0.34f, half, 1.9f, new Color(0.86f, 0.80f, 0.66f, 0.62f * light), new Color(1.22f + 0.05f * (i % 2), 1.14f, 0.98f, (0.82f + 0.16f * u) * light), 0f, -32f); } Ashlar(k[thatch], s, y + h + rise * 0.80f, d + deep * 0.5f, w * 0.66f, 0.30f, 0.6f, 1.9f, new Color(1.25f, 1.16f, 1.0f, light));
+            int m = lod == 0 ? 9 : 16; for (int i = 0; i < m; i++) Blade(k[sprung], At(s + (w + 1.5f) * ((i + Hash(i + seed)) / m - 0.5f), y + h - 0.02f, d - 1.0f), new Vector3(Hash(i * 2f) - 0.5f, -1f, -0.2f), Vector3.zero, 0.34f + 0.2f * Hash(i * 3f + seed), 0.15f, SwordShape, 1, -StageDraw.Away, 0f, q => Lit01(new Color(0.76f, 0.58f, 0.32f), 0.9f * light));
+        }
+        /// <summary>A bed of reeds along a line of water, several deep.</summary>
+        protected void ReedBed(Near k, float s0, float s1, System.Func<float, float> line, float y, float h, int rows, int seed, float light = 0.96f) { for (int q = rows - 1; q >= 0; q--) { int n = Mathf.Max(1, Mathf.RoundToInt((s1 - s0) / 1.15f)); for (int i = 0; i < n; i++) { float s = Mathf.Lerp(s0, s1, (i + Hash(i * 2.1f + q + seed)) / n), z = h * (0.75f + 0.45f * Hash(i * 3.7f + q * 5f + seed)); int w = (i * 3 + q + seed) % 5; if (w < 2) Put(k, OwnCrop.Reeds, s, y, line(s) + 0.3f + q * 0.8f, z, i % 2 == 0, light * (1f - 0.12f * q)); else if (w < 4) Put(k, Goods.Reeds, s, y, line(s) + 0.4f + q * 0.8f, z, i % 2 == 1, light * (1f - 0.12f * q)); else Put(k, OwnCrop.Tule, s, y, line(s) + 0.2f + q * 0.8f, z * 0.8f, i % 2 == 1, light * (1f - 0.12f * q)); } } }
+
+        /// <summary>Shadows of leaves lying on the ground, as if a tree hung over it: side, depth, size, (unused), turn.</summary>
+        protected void LeafShadows(Transform root, float[,] at, float strength)
+        {
+            var t = CityTex.Load("yard_things"); if (t == null) return; t.wrapMode = TextureWrapMode.Clamp; var b = new StageMesh.Builder(); var c = AmbientGround * 0.18f; c.a = strength;
+            for (int i = 0; i < at.GetLength(0); i++) { float s = at[i, 0], d = at[i, 1], z = at[i, 2] * 0.5f, a = at[i, 4]; Vector2 x = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * z, y = new Vector2(-x.y, x.x) * 0.8f; System.Func<float, float, Vector3> f = (u, v) => At(s + x.x * u + y.x * v, 0.02f + i * 0.0006f, d + x.y * u + y.y * v); const float w = 0.242f; float u0 = ((int)Yard.Crown % 4) * 0.25f + 0.004f, v0 = ((int)Yard.Crown / 4) * 0.25f + 0.004f; b.ColoredQuad(f(-1f, -1f), f(-1f, 1f), f(1f, 1f), f(1f, -1f), c, c, c, c, new Vector2(0.5f, 0.5f)); int k = b.Count - 4; b.uv[k] = new Vector2(u0, v0); b.uv[k + 1] = new Vector2(u0, v0 + w); b.uv[k + 2] = new Vector2(u0 + w, v0 + w); b.uv[k + 3] = new Vector2(u0 + w, v0); }
+            Piece("LeafShadows", b.ToMesh("LeafShadows"), Unlit(t, Color.white, 2460), root, false);
+        }
+        /// <summary>Soft marks on the ground: trodden lines, damp patches, scorches. Each: side, depth, length, width, turn; dark is the colour and how strong.</summary>
+        protected void Marks(Transform root, float[,] at, Color dark)
+        {
+            var b = new StageMesh.Builder(); for (int i = 0; i < at.GetLength(0); i++) { float s = at[i, 0], d = at[i, 1], a = at[i, 4]; Vector2 x = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (at[i, 2] * 0.5f), y = new Vector2(-Mathf.Sin(a), Mathf.Cos(a)) * (at[i, 3] * 0.5f); System.Func<float, float, Vector3> f = (u, v) => At(s + x.x * u + y.x * v, 0.016f + i * 0.0003f, d + x.y * u + y.y * v); b.ColoredQuad(f(-1f, -1f), f(-1f, 1f), f(1f, 1f), f(1f, -1f), dark, dark, dark, dark, new Vector2(0.5f, 0.5f)); int k = b.Count - 4; b.uv[k] = Vector2.zero; b.uv[k + 1] = Vector2.up; b.uv[k + 2] = Vector2.one; b.uv[k + 3] = Vector2.right; }
+            Piece("Marks", b.ToMesh("Marks"), Unlit(SoftDotTexture(), Color.white, 2455), root, false);
+        }
+        /// <summary>A walker's footprints from one place to another, added to a list for Marks.</summary>
+        protected static void Steps(List<float[]> to, float s0, float d0, float s1, float d1) { var a = new Vector2(s0, d0); var e = new Vector2(s1, d1); float len = (e - a).magnitude, turn = Mathf.Atan2(e.y - a.y, e.x - a.x); var side = new Vector2(-(e - a).y, (e - a).x) / len * 0.14f; for (int i = 0; i * 0.42f < len; i++) { var p = Vector2.Lerp(a, e, i * 0.42f / len) + side * (i % 2 == 0 ? 1f : -1f); to.Add(new[] { p.x, p.y, 0.36f, 0.22f, turn }); } }
+        protected static float[,] Table(List<float[]> rows) { var o = new float[rows.Count, 5]; for (int i = 0; i < rows.Count; i++) for (int j = 0; j < 5; j++) o[i, j] = rows[i][j]; return o; }
     }
 }
