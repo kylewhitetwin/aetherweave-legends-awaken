@@ -204,7 +204,7 @@ namespace Aetherweave
 
         static StagePlace BuildPlace(StageChoice c, Transform root, int quality)
         {
-            if (FreshStage.Mine(c.kind)) return FreshStage.Build(root, quality, c);      // rebuilt 31 Dec; what follows is the old look, for devices without the stage shaders
+            if (FreshStage.Mine(c)) return FreshStage.Build(root, quality, c);      // rebuilt 31 Dec; what follows is the old look, for devices without the stage shaders
             if (c.kind == StageKind.Jungle || c.kind == StageKind.Fields) return JungleStage.Build(root, quality, c);
             if (c.kind == StageKind.Causeway || c.kind == StageKind.Shore) return WaterStage.Build(root, quality, c);
             if (HallStage.Mine(c.kind)) return HallStage.Build(root, quality, c);

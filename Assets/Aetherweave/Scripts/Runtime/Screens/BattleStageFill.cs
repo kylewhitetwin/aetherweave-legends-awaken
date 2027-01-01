@@ -1,0 +1,95 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// What makes a battle place feel lived in (1 Jan, Kyle: the night's maps "do not feel complete like the other new battle maps"): the game's own
+    /// townsfolk standing about, its farm's own crops, banks of plants several rows deep, lines of trees, rows of houses. All cut from painted
+    /// sheets, so a crowd or a hedge is one draw. tex_all_folk and tex_own_crops are packed by Tools/art/stage3d/people.py from the owner's art;
+    /// tex_yard_things and tex_high_things are painted by yard.py.
+    /// </summary>
+    public abstract partial class StagePlace
+    {
+        protected enum Who { OpossumBoy, OpossumGirl, SquirrelBoy, SquirrelGirl, FawnBoy, FawnGirl, RabbitBoy, RabbitGirl, XoloBoy, XoloGirl, CoatiMan, CoatiWoman, KinkajouMan, KinkajouWoman, PeccaryMan, PeccaryWoman, Farmer, Cormorant, Otter, Armadillo, Nobleman, Noblewoman, DeerMan, DeerWoman, RabbitMan, RabbitWoman, XoloMan, XoloWoman, Coyote, Ocelot, Puma }
+        protected enum OwnCrop { Amaranth, Beans, Cacao, Chilli, Maguey, Maize, Marigold, Moonflower, Squash, Tule, Egret, Reeds, Pot, Tamales, SeedBag, Torch }
+        protected enum Yard { Numbers, History, Codices, Toys, Satchels, Music, Hoop, Bench, Net, FishRack, Catch, Gear, Shells, Crown, Tree, Bush }
+        protected enum HighArt { Pine, SnowPine, Cliff, SnowRock, Tussock, Packs, Blankets, Shrine, Idols, Arms, Gold, Candles, Jaguar, Eagle, Roots, Glowcaps }
+        protected enum Goods { Maize, Chilli, Squash, Cacao, Flowers, Pots, Feathers, Blankets, Crates, Fruit, Rug, Strings, Reeds, Shards, Frieze, Sacks }
+        protected enum PlantArt { Marigold, Cosmos, Amaranth, Sunflower, Maize, Beans, Squash, Herbs, Lilies, Sedge, Nopal, Agave, Willow, Grass, Dahlia, Heron }
+
+        readonly Dictionary<string, Material> sheets = new Dictionary<string, Material>();
+        /// <summary>How bright the cut-outs are against the rest, for the hour.</summary>
+        protected Color sheetTint = Color.white;
+        protected Material Sheet(Near k, string name)
+        {
+            Material m; if (sheets.TryGetValue(name, out m)) return m; var t = CityTex.Load(name); if (t != null) { t.wrapMode = TextureWrapMode.Clamp; m = LeafMat(t, sheetTint, overhead); k.flat.Add(m); } sheets[name] = m; return m;
+        }
+
+        /// <summary>One picture from a sheet of cols by rows on an upright card that faces the camera at rest. h its height, w its width.</summary>
+        protected void Cut(Near k, string sheet, int cols, int rows, int cell, Vector3 foot, float w, float h, bool flip, Color tint, float low, float high)
+        {
+            var m = Sheet(k, sheet); if (m == null) return; var b = k[m]; int i = b.Count; Foliage(b, foot, w, h, StageMesh.YawRight(foot, RestCamera), flip, tint, low, high); float pad = 0.004f;
+            for (int j = 0; j < 4; j++) { var u = b.uv[i + j]; b.uv[i + j] = new Vector2((cell % cols + pad * cols + u.x * (1f - 2f * pad * cols)) / cols, (cell / cols + 0.002f + u.y * 0.994f) / rows); }
+        }
+        protected void Put(Near k, Yard what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "yard_things", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
+        protected void Put(Near k, HighArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "high_things", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
+        protected void Put(Near k, OwnCrop what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "own_crops", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.62f, light); }
+        protected void Put(Near k, Goods what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "market_goods", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
+        protected void Put(Near k, PlantArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "garden_plants", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.55f, light); }
+        protected void PutLeaves(Near k, int cell, float s, float y, float d, float h, bool flip, float light, float wide = 1f) { Cut(k, "jungle_leaves", 2, 2, cell, At(s, y, d), h * wide, h, flip, Color.white, light * 0.45f, light); }
+
+        /// <summary>A townsperson. Children are drawn smaller. h is a grown person's height; the heroes stand about 2.3.</summary>
+        protected void Stander(Near k, Who who, float s, float y, float d, float h = 2.05f, bool flip = false, float light = 0.96f) { if ((int)who < 10) h *= 0.72f; Darken(s + 0.1f, d, 0.5f, 0.3f, 0.35f); Cut(k, "all_folk", 8, 4, (int)who, At(s, y, d), h * 0.667f, h, flip, Color.white, light * 0.82f, light); }
+
+        /// <summary>A bank of plants rows deep: the back rows tall and dark, the front ones low and bright. pick gives each plant.</summary>
+        protected void Banked(float s0, float s1, float d0, float d1, int rows, float step, System.Action<float, float, float, int, float> plant)
+        {
+            for (int r = rows - 1; r >= 0; r--) { float u = rows == 1 ? 0f : r / (rows - 1f), d = Mathf.Lerp(d0, d1, u); int n = Mathf.Max(1, Mathf.RoundToInt((s1 - s0) / step)); for (int i = 0; i < n; i++) { int seed = r * 31 + i * 7; float s = Mathf.Lerp(s0, s1, (i + 0.5f + 0.6f * (Hash(seed * 1.3f) - 0.5f)) / n); plant(s, d + 0.35f * (Hash(seed * 2.1f) - 0.5f), 0.86f + 0.3f * Hash(seed * 3.7f), seed, Mathf.Lerp(1f, 0.66f, u)); } }
+        }
+
+        /// <summary>A line of round-headed trees, closed enough to hide what is behind.</summary>
+        protected void TreeLine(Near k, float s0, float s1, float depth, float h, float step, int seed, float light = 0.9f)
+        {
+            int n = Mathf.Max(2, Mathf.RoundToInt((s1 - s0) / step)); for (int q = 1; q >= 0; q--) for (int i = 0; i < n; i++) { float e = seed + i * 3.3f + q * 17f, s = Mathf.Lerp(s0, s1, (i + 0.5f * q + 0.5f * Hash(e)) / n), z = h * (0.8f + 0.4f * Hash(e * 1.7f)); Put(k, i % 3 == 0 || q == 1 ? Yard.Crown : Yard.Tree, s, q == 1 ? h * 0.12f : -0.1f, depth + q * 2.2f, z, Hash(e * 2.3f) < 0.5f, light * (q == 1 ? 0.74f : 1f), 1.05f); } for (int i = 0; i < n; i++) Put(k, Yard.Bush, Mathf.Lerp(s0, s1, (i + 0.5f) / n), -0.1f, depth - 0.7f, h * 0.42f, i % 2 == 0, light, 1.5f);
+        }
+
+        /// <summary>A row of plastered houses with flat roofs: windows, doors, painted bands, pots and washing on top.</summary>
+        protected void TownRow(Near k, Material wall, Material trim, float s0, float s1, float depth, float y, float low, float high, int seed, float light = 1f)
+        {
+            float s = s0; int i = seed; while (s < s1)
+            {
+                i++; float w = 2.9f + 2.4f * Hash(i * 1.9f), h = Mathf.Lerp(low, high, Hash(i * 2.7f)), d = depth + 1.1f * Hash(i * 3.1f), m = s + w * 0.5f; var c = i % 4 == 0 ? new Color(1.02f, 0.82f, 0.66f) : i % 4 == 1 ? new Color(0.80f, 0.92f, 0.96f) : i % 4 == 2 ? new Color(1f, 0.93f, 0.80f) : new Color(1f, 0.99f, 0.95f); c.a = light;
+                Ashlar(k[wall], m, y, d + 1.5f, w, h, 3f, 3f, Shaded(c, 0.92f, light * 0.72f), c); Ashlar(k[trim], m, y + h - 0.42f, d + 1.5f, w + 0.12f, 0.2f, 3.12f, 2f, new Color(1f, 1f, 1f, light)); Ashlar(k[trim], m, y, d + 1.5f, w + 0.06f, 0.42f, 3.06f, 2f, new Color(0.9f, 0.9f, 0.9f, light * 0.8f)); Ashlar(k[wall], m, y + h, d + 0.15f, w, 0.24f, 0.3f, 3f, c);
+                int n = Mathf.Max(1, Mathf.FloorToInt(w / 1.35f)), floors = h > 3.4f ? 2 : 1; for (int f = 0; f < floors; f++) for (int j = 0; j < n; j++) { float x = m + ((j + 0.5f) / n - 0.5f) * w * 0.9f, wy = y + 1.15f + f * 1.75f; bool door = f == 0 && j == i % n; var lit = glowing > 0f && Hash(i * 5f + j + f * 3f) < glowing; var dark = lit ? new Color(1.5f, 0.86f, 0.36f, 1f) : new Color(0.20f, 0.13f, 0.11f, 0.85f); float ww = door ? 0.78f : 0.56f, wh = door ? 1.5f : 0.66f; Ashlar(k[solid], x, door ? y : wy - 0.08f, d - 0.02f, ww + 0.2f, wh + 0.16f, 0.08f, 1f, Shaded(Timber, 1.15f, light)); Ashlar(k[solid], x, door ? y : wy, d - 0.07f, ww, wh, 0.06f, 1f, dark); if (!door && i % 3 != 0) { var bl = i % 2 == 0 ? new Color(0.16f, 0.50f, 0.52f, light) : new Color(0.72f, 0.26f, 0.18f, light); foreach (float e in new[] { -1f, 1f }) Ashlar(k[solid], x + e * (ww * 0.5f + 0.17f), wy, d - 0.06f, 0.24f, wh, 0.05f, 1f, bl); } }
+                for (int j = 0; j < 2; j++) { int q = (i * 3 + j) % 6; float x = m + (j == 0 ? -0.28f : 0.28f) * w, r = y + h + 0.22f; if (q == 0) Put(k, Goods.Flowers, x, r, d + 0.3f, 0.8f, false, light); else if (q == 1) Put(k, Goods.Pots, x, r, d + 0.3f, 0.75f, true, light); else if (q == 2) Put(k, PlantArt.Cosmos, x, r, d + 0.3f, 0.7f, false, light, 1.3f); else if (q == 3) Put(k, HighArt.Blankets, x, r - 0.1f, d + 0.5f, 1.1f, false, light, 1.2f); else if (q == 4) Put(k, Yard.Bush, x, r, d + 0.3f, 0.8f, true, light, 1.2f); }
+                if (i % 3 == 1) { var a = i % 2 == 0 ? new Color(0.94f, 0.66f, 0.20f, light) : new Color(0.16f, 0.52f, 0.56f, light); Ashlar(k[solid], m, y + 1.75f, d - 0.65f, w * 0.7f, 0.06f, 1.3f, 1f, a, a, 0f, 16f); }
+                s += w + (Hash(i * 7f) < 0.25f ? 0.7f : 0.02f);
+            }
+        }
+        /// <summary>How many of the town's windows have a light in them (0 to 1).</summary>
+        protected float glowing;
+
+        protected static readonly Color[] Gay = { new Color(0.86f, 0.28f, 0.19f), new Color(0.16f, 0.56f, 0.56f), new Color(0.96f, 0.70f, 0.22f), new Color(0.96f, 0.92f, 0.84f), new Color(0.24f, 0.42f, 0.70f), new Color(0.66f, 0.30f, 0.52f) };
+        /// <summary>A line of little cloths hung between two points.</summary>
+        protected void Bunting(Near k, Vector3 a, Vector3 c, float sag, int n, float size, int seed, float light = 1f)
+        {
+            Rope(k[solid], a, c, sag, 0.018f, Mathf.Max(5, n / 2), Shaded(Straw, 1f, light)); for (int i = 0; i < n; i++) { float t = (i + 0.5f) / n; var q = Vector3.Lerp(a, c, t) - Vector3.up * (sag * 4f * t * (1f - t)); var col = Gay[(i + seed) % 6]; Blade(k[sprung], q, -Vector3.up, Vector3.back * 0.05f, size * (0.9f + 0.2f * Hash(i + seed)), size * 0.42f, u => 1f - 0.2f * u, 2, Vector3.back, 0.1f, u => Lit01(col * (0.86f + 0.2f * u), light)); }
+        }
+        /// <summary>Fallen leaves, petals, chips of straw on the ground.</summary>
+        protected void Litter(Near k, float s0, float s1, float d0, float d1, int n, int seed, params Color[] colours)
+        {
+            for (int i = 0; i < n; i++) { float a = Hash(i * 2.3f + seed) * 6.28f; var c = colours[i % colours.Length] * (0.8f + 0.35f * Hash(i * 5.1f)); float z = 0.10f + 0.12f * Hash(i * 1.7f + seed); Blade(k[sprung], At(Mathf.Lerp(s0, s1, Hash(i * 3.1f + seed)), 0.02f, Mathf.Lerp(d0, d1, Hash(i * 4.7f + seed))), new Vector3(Mathf.Sin(a), 0.06f, Mathf.Cos(a)), Vector3.zero, z, z * 0.42f, LeafShape, 1, Vector3.up, 0f, u => Lit01(c, 0.85f)); }
+        }
+        /// <summary>Patches of sun through leaves, for a floor's paint: about 0.55 in shade to 1.25 in the sun. k how much of the place the trees cover there.</summary>
+        protected static float Dappled(float s, float d, float cover) { float a = Mathf.PerlinNoise(s * 0.95f + 4f, d * 0.95f + 9f), b = Mathf.PerlinNoise(s * 2.1f + 31f, d * 2.1f + 3f), l = Mathf.Clamp01((a * 0.65f + b * 0.35f - 0.47f) * 7f); return Mathf.Lerp(1f, Mathf.Lerp(0.56f, 1.22f, l), cover); }
+
+        /// <summary>A shade tree: a modelled trunk and limbs under a crown of painted leaves several layers deep.</summary>
+        protected void ShadeTree(Near k, float s, float d, float h, float spread, int seed, float light = 0.95f)
+        {
+            var b = k[solid]; var wood = new Color(0.54f, 0.41f, 0.29f); var foot = At(s, 0f, d); float lean = (Hash(seed) - 0.5f) * 0.14f * h; Limb(b, new[] { foot - Vector3.up * 0.2f, foot + Vector3.up * (h * 0.16f), foot + StageDraw.Right * (lean * 0.4f) + Vector3.up * (h * 0.36f), foot + StageDraw.Right * lean + Vector3.up * (h * 0.66f) }, t => h * 0.045f * (1.7f - 1.3f * Mathf.Pow(t, 0.5f)), (a, t) => 1f + 0.2f * (1f - t) * Mathf.Sin(a * 5f + seed), (a, t) => Shaded(wood, 0.72f + 0.14f * Mathf.Sin(a * 7f + seed) + 0.2f * t, (0.55f + 0.4f * t) * light), lod == 0 ? 8 : 12, 1.4f);
+            for (int i = 0; i < 3; i++) { float e = i - 1f; Beam(b, foot + StageDraw.Right * (lean * 0.7f) + Vector3.up * (h * (0.46f + 0.04f * i)), foot + StageDraw.Right * (lean + e * spread * 0.36f) + Vector3.up * (h * 0.74f), h * 0.02f, h * 0.008f, 5, Shaded(wood, 0.9f, 0.8f * light), Shaded(wood, 0.7f, 0.5f * light)); }
+            int n = lod == 0 ? 7 : 11; for (int i = 0; i < n; i++) { float u = i / (n - 1f), e = (Hash(i * 3.1f + seed) - 0.5f) * spread * (1.15f - 0.3f * u), y = h * (0.50f + 0.26f * Hash(i * 1.9f + seed)) - 0.06f * h * Mathf.Abs(e) / spread * 4f, z = spread * (0.50f + 0.18f * Hash(i * 2.7f + seed)); Put(k, Yard.Crown, s + lean + e, y, d + Mathf.Lerp(spread * 0.34f, -spread * 0.34f, u), z, Hash(i * 5f + seed) < 0.5f, light * Mathf.Lerp(0.62f, 1f, u), 1.12f); }
+        }
+    }
+}
