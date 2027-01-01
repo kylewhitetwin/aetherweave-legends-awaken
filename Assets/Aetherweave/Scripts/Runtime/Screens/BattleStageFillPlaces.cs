@@ -68,7 +68,7 @@ namespace Aetherweave
             if (Summit)
             {
                 if (!Storm) Banked(-16f, 20f, 6.6f, 7.0f, 1, 1.5f, (s, d, z, i, l) => { if (i % 5 != 3) Put(k, flowers[i % 4], s, 0f, d, 0.95f * z, i % 2 == 0, l, 1.1f); }); Put(k, HighArt.Idols, -8.3f, 0f, 6.6f, 2.0f); Put(k, HighArt.Idols, 9.8f, 0f, 6.6f, 2.0f, true); Put(k, HighArt.Candles, -1.6f, 0f, 6.1f, 0.9f); Put(k, HighArt.Candles, 2.3f, 0f, 6.1f, 0.9f, true); if (!Storm) { Put(k, Goods.Feathers, -4.9f, 0f, 6.5f, 1.8f); Put(k, Goods.Feathers, 6.5f, 0f, 6.5f, 1.8f, true); Put(k, Yard.Music, -11.4f, 0f, 6.1f, 1.8f); Put(k, Goods.Maize, 11.8f, 0f, 6.1f, 1.1f); } Put(k, HighArt.Jaguar, 13.6f, 0f, 5.9f, 2.4f); Put(k, HighArt.Eagle, -14.0f, 0f, 5.6f, 2.6f); Put(k, HighArt.Gold, 0.3f, 0f, 6.0f, 1.1f);
-                if (!Storm) { Stander(k, Who.Noblewoman, -2.9f, 0f, 6.2f, 2.5f); Stander(k, Who.DeerMan, 4.4f, 0f, 6.3f, 2.4f, true); Stander(k, Who.XoloWoman, 8.3f, 0f, 6.3f, 2.35f, true); Stander(k, Who.CoatiMan, -10.0f, 0f, 6.2f, 2.35f); Stander(k, Who.RabbitGirl, -6.6f, 0f, 6.3f, 2.25f); }
+                if (!Storm) { Stander(k, Who.Noblewoman, -2.9f, 0f, 6.2f, 2.5f); Stander(k, Who.DeerMan, 4.4f, 0f, 6.3f, 2.4f, true); Stander(k, Who.XoloMan, 8.3f, 0f, 6.3f, 2.35f, true); Stander(k, Who.CoatiMan, -10.0f, 0f, 6.2f, 2.35f); Stander(k, Who.RabbitGirl, -6.6f, 0f, 6.3f, 2.25f); }
             }
             else
             {

@@ -81,7 +81,7 @@ namespace Aetherweave
             {
                 wallA = worn("plaster_wall", wallTint, 0.9f, old), trim = worn(sea || hill ? "plaster_wall" : "roof_red", sea ? new Color(0.20f, 0.48f, 0.98f) : hill ? new Color(0.14f, 0.50f, 0.42f) : new Color(0.92f, 0.92f, 0.92f), 0.6f, new Vector4(0.8f, 0.55f, 0.9f, 0.16f)),
                 wood = worn("wood_planks", new Color(0.86f, 0.74f, 0.62f), 0.9f, new Vector4(0.6f, 0.5f, 0.6f, 0.1f)),
-                window = worn("window", new Color(0.86f, 0.82f, 0.78f), 0f, new Vector4(0.1f, 0f, 0.3f, 0f)), door = worn("door_wood_carved", new Color(1.05f, 0.90f, 0.76f), 0.5f, new Vector4(0.7f, 0.5f, 0.5f, 0.08f)),
+                window = worn("window", new Color(0.86f, 0.82f, 0.78f), 0f, new Vector4(0.1f, 0f, 0.3f, 0f)), door = worn("door_cloth", new Color(1f, 0.96f, 0.92f), 0f, new Vector4(0.1f, 0f, 0.3f, 0.06f)),
                 lit = lit, night = glow, reach = 90f
             }; if (glow != null) k.flat.Add(glow);
             town.wallB = town.wallA;
@@ -548,8 +548,8 @@ namespace Aetherweave
             b.ColoredQuad(At(-200f, 3f, 128f), At(-200f, 15f, 128f), At(200f, 15f, 128f), At(200f, 3f, 128f), h0, h1, h1, h0, solid);
         }
 
-        StageMesh.QuadBatch washB, birdB;
-        const int Wash = 7, Birds = 6;
+        StageMesh.QuadBatch washB;
+        const int Wash = 7;
 
         void FreshEffects(Transform root)
         {
@@ -557,7 +557,6 @@ namespace Aetherweave
             Crowd(root); if (!Night && !Ashes) SunGlow(root, -24f, 6f, 40f, 22f, 0.40f);
             if (!Night && !Ashes) Sunbeams(root, new[,] { { -8.2f, 9.5f, 2.6f }, { 1.4f, 16f, 2.6f }, { 9.4f, 10f, 2.6f } }, 0.11f);
             washB = Batch("Washing", Wash, Unlit(ProtoTextures.Sand(), Color.white, 2700), root);
-            if (detail > 0) birdB = Batch("Birds", Birds * 2, Unlit(null, new Color(0.20f, 0.18f, 0.22f, 0.85f), 2992), root);
         }
 
         /// <summary>The washing line over the street up to the temple.</summary>
@@ -574,16 +573,6 @@ namespace Aetherweave
                     washB.SetLean(i, top, 0.48f, -hang, StageDraw.Right, StageDraw.Right * sway - StageDraw.Away * (0.1f + sway), Standing(c));
                 }
                 washB.Apply();
-            }
-            if (birdB != null)
-            {
-                for (int i = 0; i < Birds; i++)
-                {
-                    float go = Mathf.Repeat(time * 0.9f + i * 1.35f + (i % 2) * 0.5f, 60f) - 26f, flap = Mathf.Sin(time * 9f + i * 1.7f) * 0.55f;
-                    var at = At(go, 4.0f + 0.35f * Mathf.Sin(time * 0.5f + i) + i * 0.07f, 19f + (i % 3) * 0.8f);
-                    for (int s = 0; s < 2; s++) birdB.SetLean(i * 2 + s, at, 0.15f, 0f, StageDraw.Right, StageDraw.Away * (s == 0 ? 0.42f : -0.42f) + Vector3.up * (0.1f + flap * 0.4f) - StageDraw.Right * 0.1f, Color.white);
-                }
-                birdB.Apply();
             }
         }
     }

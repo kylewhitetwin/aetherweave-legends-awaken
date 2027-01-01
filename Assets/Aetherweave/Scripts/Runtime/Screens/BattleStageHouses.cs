@@ -24,7 +24,7 @@ namespace Aetherweave
                 wallA = Mat("plaster_wall", a, a, 0.06f, 0f, 0.6f), wallB = Mat("plaster_wall", b, b, 0.06f, 0f, 0.6f),
                 // the red comes from its own painting; any other colour is painted over plaster
                 trim = Mat(plainTrim ? "plaster_wall" : "roof_red", plainTrim ? trim : new Color(0.66f, 0.20f, 0.14f), trim, 0.1f, 0f, 0.5f), wood = Mat("wood_planks", new Color(0.42f, 0.29f, 0.19f), new Color(0.72f, 0.62f, 0.54f), 0.06f, 0f, 0.8f),
-                window = Mat("window", new Color(0.16f, 0.14f, 0.15f), new Color(0.80f, 0.78f, 0.76f), 0.2f, 0f, 0f), door = Mat("door_wood_carved", new Color(0.36f, 0.22f, 0.14f), new Color(0.82f, 0.74f, 0.66f), 0.08f, 0f, 0f), lit = lit,
+                window = Mat("window", new Color(0.16f, 0.14f, 0.15f), new Color(0.80f, 0.78f, 0.76f), 0.2f, 0f, 0f), door = Mat("door_cloth", new Color(0.50f, 0.18f, 0.13f), new Color(0.90f, 0.86f, 0.82f), 0.08f, 0f, 0f), lit = lit,
                 reach = FogStart + (FogEnd - FogStart) * 0.6f
             };
             var t = CityTex.Load("window_night");
