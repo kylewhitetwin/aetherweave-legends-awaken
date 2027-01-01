@@ -21,7 +21,7 @@ vec3 amb(vec3 n){return max(vec3(0),eq+(sky-eq)*(max(n.y,0)*1.0)+(gr-eq)*max(-n.
 void main(){
  if(mode==0){vec4 k=texture(tex,t)*col*c;if(k.a<.004)discard;o=k;return;}
  vec4 a=texture(tex,t)*col;if(clipA>0&&a.a<clipA)discard;
- vec3 n=normalize(N);if(!gl_FrontFacing&&clipA>0)n=-n;
+ vec3 n=normalize(N);if(!gl_FrontFacing&&clipA>0&&mode==1)n=-n;
  vec3 dpx=dFdx(w),dpy=dFdy(w);vec2 du=dFdx(t),dv=dFdy(t);
  if(hasBump>0){vec3 T=dpx*dv.y-dpy*du.y,B=dpy*du.x-dpx*dv.x;float m=max(length(T),length(B));if(m>1e-9){vec3 b=texture(bump,t).rgb*2-1;b.xy*=bs;n=normalize(mat3(T/m,B/m,n)*b);}}
  if(mode==2){o=stage(a,n);return;}
@@ -111,7 +111,7 @@ def render(d,out,cam=(19,30,30,19.5,(0,1.4,.8)),W=1600,H=720,heroes=True,dof=Tru
             b=q['t'].get('_BumpMap',-1); (tx[b] if b>=0 else white).use(1); b2=q['t'].get('_Tex2',-1); (tx[b2] if b2>=0 else white).use(2); sm.use(3)
             if spr: ctx.enable(moderngl.BLEND); ctx.blend_func=moderngl.SRC_ALPHA,moderngl.ONE_MINUS_SRC_ALPHA; fb.depth_mask=False
             else: ctx.disable(moderngl.BLEND); fb.depth_mask=True
-            if stg: ctx.enable(moderngl.CULL_FACE); ctx.front_face='cw'
+            if stg and not F.get('_Cutoff'): ctx.enable(moderngl.CULL_FACE); ctx.front_face='cw'
             else: ctx.disable(moderngl.CULL_FACE)
             U(pr,ground=1 if 'Ground' in q['kind'] else 0,VP=VP,SP=SP,st=(*q['scale'],*q['off']),tex=0,bump=1,tex2=2,sh=3,mode=0 if spr else 2 if stg else 1,col=tuple(q['color']),emit=tuple(C.get('_EmissionColor',(0,0,0,0))),hasBump=1. if b>=0 else 0.,bs=F.get('_BumpScale',1.),clipA=F.get('_Cutoff',0.),smo=F.get('_Smoothness',0.),shStr=S['shadow'],L=tuple(L),sun=tuple(np.array(S['sun'][:3])*S['power']),sky=tuple(S['sky'][:3]),eq=tuple(S['eq'][:3]),gr=tuple(S['gr'][:3]),fog=tuple(S['fog'][:3]),eye=tuple(eye),fr=(S['fs'],S['fe']),time=time,**{f'P{i}':tuple(C.get(f'_P{i}',(0,0,0,0))) for i in range(5)})
             vao(pr,q).render()

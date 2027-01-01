@@ -159,6 +159,14 @@ namespace Aetherweave
             return m;
         }
 
+        /// <summary>The same for leaves: cut out, seen from both sides, no grime.</summary>
+        protected Material LeafMat(Texture tex, Color tint, Vector4 clouds)
+        {
+            var m = WornMat(tex, null, tint, 0f, new Vector4(0.1f, 0f, 0.55f, 0f), Color.white, clouds);
+            m.EnableKeyword("_CUT"); m.SetFloat("_Cutoff", 0.45f); m.SetFloat("_Cull", 0f); m.SetOverrideTag("RenderType", "TransparentCutout"); m.renderQueue = 2450;
+            return m;
+        }
+
         /// <summary>A painted ground (StageGround.shader): paving, with loose earth over it where the mesh colours say so.</summary>
         protected Material GroundMat(Texture tex, Texture normal, Texture loose, Color tint, float bump, Color earth, Vector4 mood, Vector4 clouds)
         {
@@ -393,6 +401,8 @@ namespace Aetherweave
         readonly Dictionary<Color, Material> modelFlat = new Dictionary<Color, Material>();
         /// <summary>Tints the textured nature models to suit the place.</summary>
         protected Color modelTint = Color.white;
+        /// <summary>In the rebuilt places: the nature models get their surfaces too, with this drifting shade.</summary>
+        protected bool modelsWorn; protected Vector4 modelClouds;
         readonly HashSet<Material> casts = new HashSet<Material>();
 
         List<ModelPart> Model(string name)
@@ -437,9 +447,11 @@ namespace Aetherweave
             }
             else if (!modelMats.TryGetValue(tex, out m))
             {
-                modelMats[tex] = m = Lit(tex, modelTint);
                 string n = (src.name + " " + tex.name).ToLowerInvariant();
-                if (n.Contains("leaf") || n.Contains("leaves") || n.Contains("flower") || n.Contains("grass") || n.Contains("fern") || n.Contains("plant")) AlphaCut(m, 0.45f);
+                bool leafy = n.Contains("leaf") || n.Contains("leaves") || n.Contains("flower") || n.Contains("grass") || n.Contains("fern") || n.Contains("plant");
+                if (modelsWorn) m = leafy ? LeafMat(tex, modelTint, modelClouds) : WornMat(tex, null, modelTint, 0f, new Vector4(1.2f, 0.5f, 0.9f, 0.12f), new Color(0.55f, 0.62f, 0.40f), modelClouds);
+                else { m = Lit(tex, modelTint); if (leafy) AlphaCut(m, 0.45f); }
+                modelMats[tex] = m;
             }
             // one material is one mesh: it casts as soon as one of its plants should
             if (shadows) { casts.Add(m); k.flat.Remove(m); } else if (!casts.Contains(m)) k.flat.Add(m);

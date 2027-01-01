@@ -90,7 +90,9 @@ Shader "Aetherweave/StageGround"
                 {
                     float3 V = normalize(GetCameraPositionWS() - w), H = normalize(V + L.direction);
                     float face = 1.0 - saturate(dot(flatN, V));
-                    c = lerp(c, unity_FogColor.rgb * baked, wet * (0.30 + 0.60 * face * face * face));
+                    // what stands beyond is mirrored: light between dark, running toward us
+                    float between = AwNoise(float2(w.x * 1.9 - w.z * 1.1, (w.z * 1.9 + w.x * 1.1) * 0.35)) * 0.7 + AwNoise(w.xz * 2.7 + _Time.y * 0.25) * 0.3;
+                    c = lerp(c, unity_FogColor.rgb * baked * lerp(0.42, 1.12, between), wet * (0.30 + 0.60 * face * face * face));
                     c += L.color * sun * wet * pow(saturate(dot(flatN, H)), 180.0) * 0.7;
                 }
                 return c;

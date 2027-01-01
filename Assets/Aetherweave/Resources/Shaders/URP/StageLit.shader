@@ -13,6 +13,7 @@ Shader "Aetherweave/StageLit"
         _P1 ("Grime colour", Vector) = (1,1,1,1)
         _P2 ("Clouds: amount, size, drift x, drift z", Vector) = (0,20,0,0)
         _P3 ("Shade tint (rgb)", Vector) = (1,1,1,1)
+        _Cutoff ("Cut-out (leaves)", Range(0,1)) = 0.45
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Cull", Float) = 2
     }
     SubShader
@@ -24,8 +25,10 @@ Shader "Aetherweave/StageLit"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "StageCore.hlsl"
+        #pragma multi_compile_local _ _CUT
+        TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3; float _Cull;
+            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3; float _Cull, _Cutoff;
         CBUFFER_END
         ENDHLSL
 
@@ -42,7 +45,6 @@ Shader "Aetherweave/StageLit"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             TEXTURE2D(_Tex2); SAMPLER(sampler_Tex2);
 
@@ -90,7 +92,9 @@ Shader "Aetherweave/StageLit"
                 {
                     float3 V = normalize(GetCameraPositionWS() - w), H = normalize(V + L.direction);
                     float face = 1.0 - saturate(dot(flatN, V));
-                    c = lerp(c, unity_FogColor.rgb * baked, wet * (0.30 + 0.60 * face * face * face));
+                    // what stands beyond is mirrored: light between dark, running toward us
+                    float between = AwNoise(float2(w.x * 1.9 - w.z * 1.1, (w.z * 1.9 + w.x * 1.1) * 0.35)) * 0.7 + AwNoise(w.xz * 2.7 + _Time.y * 0.25) * 0.3;
+                    c = lerp(c, unity_FogColor.rgb * baked * lerp(0.42, 1.12, between), wet * (0.30 + 0.60 * face * face * face));
                     c += L.color * sun * wet * pow(saturate(dot(flatN, H)), 180.0) * 0.7;
                 }
                 return c;
@@ -99,7 +103,12 @@ Shader "Aetherweave/StageLit"
             half4 frag (Varyings i, bool front : SV_IsFrontFace) : SV_Target
             {
                 float3 flatN = SafeNormalize(i.normalWS) * (front ? 1.0 : -1.0);
-                float3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb * i.color.rgb;
+                float4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
+                #if defined(_CUT)
+                clip(tex.a - _Cutoff);
+                flatN = SafeNormalize(i.normalWS);      // a leaf is lit the same on both sides
+                #endif
+                float3 albedo = tex.rgb * _BaseColor.rgb * i.color.rgb;
                 albedo = AwWeather(albedo, i.positionWS, flatN, _P0, _P1.rgb);
                 float3 n = Bumped(flatN, i.positionWS, i.uv, _BumpScale);
                 float3 c = Shine(albedo, n, flatN, i.positionWS, i.color.a * AwFoot(i.positionWS, flatN), 0.45, i.positionCS, 0.0);
@@ -118,16 +127,23 @@ Shader "Aetherweave/StageLit"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
             float3 _LightDirection;
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
             Varyings vert (Attributes v)
             {
                 Varyings o;
                 float3 w = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(w, TransformObjectToWorldNormal(v.normalOS), _LightDirection)));
+                o.uv = v.uv;
                 return o;
             }
-            half4 frag (Varyings i) : SV_Target { return 0; }
+            half4 frag (Varyings i) : SV_Target
+            {
+                #if defined(_CUT)
+                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a - _Cutoff);
+                #endif
+                return 0;
+            }
             ENDHLSL
         }
 
@@ -139,10 +155,16 @@ Shader "Aetherweave/StageLit"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
-            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }
-            half frag (Varyings i) : SV_Target { return i.positionCS.z; }
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.uv = v.uv; return o; }
+            half frag (Varyings i) : SV_Target
+            {
+                #if defined(_CUT)
+                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a - _Cutoff);
+                #endif
+                return i.positionCS.z;
+            }
             ENDHLSL
         }
 
@@ -154,10 +176,16 @@ Shader "Aetherweave/StageLit"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; };
-            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.normalWS = TransformObjectToWorldNormal(v.normalOS); return o; }
-            half4 frag (Varyings i) : SV_Target { return half4(SafeNormalize(i.normalWS), 0); }
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float2 uv : TEXCOORD1; };
+            Varyings vert (Attributes v) { Varyings o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.normalWS = TransformObjectToWorldNormal(v.normalOS); o.uv = v.uv; return o; }
+            half4 frag (Varyings i) : SV_Target
+            {
+                #if defined(_CUT)
+                clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a - _Cutoff);
+                #endif
+                return half4(SafeNormalize(i.normalWS), 0);
+            }
             ENDHLSL
         }
     }

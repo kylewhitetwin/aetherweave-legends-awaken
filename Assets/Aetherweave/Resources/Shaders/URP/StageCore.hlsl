@@ -38,7 +38,7 @@ float3 AwGround(float3 stoneA, float3 stoneB, float3 sand, float3 w, float3 pain
     float3 c = lerp(stone, earth, sandy * 0.94);
     // a thin dust over what's left
     c = lerp(c, sandTint * 0.78, 0.16 * saturate(paint.y * 1.4));
-    wet = smoothstep(0.50, 0.62, paint.z * 0.85 + (mid - 0.5) * 0.9 + (0.5 - h) * 0.25);
+    wet = smoothstep(0.47, 0.70, paint.z * 0.85 + (mid - 0.5) * 0.9 + (0.5 - h) * 0.25);
     float damp = smoothstep(0.24, 0.56, paint.z * 0.85 + (mid - 0.5) * 0.9);
     c *= lerp(1.0, 0.62, damp);
     return c;

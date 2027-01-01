@@ -40,3 +40,11 @@ s=s.replace('public static Shader Find(string n){return null;}','public static S
 open(p,'w').write(s)
 
 p='stubs/Unity3D.cs';s=open(p).read().replace('public bool isSupported;','public bool isSupported=true;');open(p,'w').write(s)
+
+p='stubs/UnityEngine.cs';s=open(p).read()
+s=s.replace('public static List<GameObject> All=','public List<MeshFilter> kids=new List<MeshFilter>(); public static List<GameObject> All=')
+a=s.index('public class GameObject:Object{');s=s[:a]+s[a:].replace('public T[] GetComponentsInChildren<T>(bool b){return null;}','public T[] GetComponentsInChildren<T>(bool b){return kids.ToArray() as T[];}',1)
+open(p,'w').write(s)
+p='stubs/Unity3D.cs';s=open(p).read()
+s=s.replace('public int[] GetTriangles(int s){return null;}','public int[] GetTriangles(int s){return triangles;}')
+open(p,'w').write(s)

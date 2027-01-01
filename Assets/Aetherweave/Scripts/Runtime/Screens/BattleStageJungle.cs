@@ -11,9 +11,9 @@ namespace Aetherweave
     /// models and cards merged into one mesh per material. Low graphics and Battery Saver get fewer plants, no light shafts
     /// and fewer drifting things.
     /// </summary>
-    public class JungleStage : StagePlace
+    public partial class JungleStage : StagePlace
     {
-        enum Kind { Trunk, Palm, Tree, Bush, BigPlant, Fern, Leaves, Dark, Vine, Bough, Rock, Log, Maize, YoungMaize, Hut, Fence, Basket, Stump }
+        enum Kind { Trunk, Palm, Tree, Bush, BigPlant, Fern, Leaves, Dark, Vine, Bough, Rock, Log, Maize, YoungMaize, Hut, Fence, Basket, Stump, Carved }
 
         /// <summary>One thing in the layout: r is its half width, h its height, y where it starts (vines and boughs hang).</summary>
         struct Item { public Kind kind; public float side, depth, r, h, y, turn; public int seed; }
@@ -28,11 +28,12 @@ namespace Aetherweave
         {
             var s = new JungleStage { look = look, detail = Settings.BatterySaver ? 0 : Mathf.Clamp(quality, 0, 2) };
             s.dice = new System.Random(look.kind == StageKind.Fields ? 71 : 41);
+            s.fresh = Rebuilt(look) && StageShaders;
             s.Air(root, quality);
             s.TakeSavedLight(look);
             s.modelTint = new Color(0.74f, 0.78f, 0.66f);
-            s.Ground(root);
-            s.Scenery(root);
+            if (s.fresh) { s.FreshScenery(root); s.FreshLitter(root); }
+            else { s.Ground(root); s.Scenery(root); }
             s.Haze(root);
             s.Effects(root);
             return s;
@@ -83,6 +84,7 @@ namespace Aetherweave
             }
             // measured from the camera: the fighters stand 16 to 24 m off, the jungle's last leaves about 50 m
             FogStart = Fields ? 34f : 26f; FogEnd = Fields ? 95f : 66f;
+            if (fresh) FreshAir(ref sun, ref power, ref tilt, ref turn);
             if (look.mood == StageMood.Mist)
             {
                 FogColor = Color.Lerp(FogColor, new Color(0.78f, 0.84f, 0.82f), 0.65f); FogStart = 21f; FogEnd = 48f;
@@ -91,10 +93,12 @@ namespace Aetherweave
             else if (look.mood == StageMood.Smoke || look.mood == StageMood.War)
             {
                 FogColor = Color.Lerp(FogColor, new Color(0.56f, 0.36f, 0.26f), 0.6f); FogStart = 22f; FogEnd = 54f;
+                if (fresh) FogColor = Color.Lerp(FogColor, new Color(0.86f, 0.44f, 0.20f), 0.42f);      // the fire behind the trees lights the smoke
                 power *= 0.9f; Grade.contrast += 3f; moteTint = new Color(1f, 0.50f, 0.20f);
             }
             ClearColor = FogColor;
-            MakeSun(root, quality, sun, power, tilt, turn, 0.6f);
+            MakeSun(root, quality, sun, power, tilt, turn, fresh ? 0.78f : 0.6f);
+            if (fresh) LightFighters();
         }
 
         // ================================================================ the ground
@@ -308,6 +312,7 @@ namespace Aetherweave
             }
             float[] boughs = { -14f, -10.5f, -6.6f, 5.6f, 9.4f, 13.6f, 17f };
             for (int i = 0; i < boughs.Length; i++) put(Kind.Bough, boughs[i], roll(7.6f, 9.4f), 1.7f, 2.4f, 4.7f + roll(0f, 0.7f));
+            put(Kind.Carved, 5.5f, 8.3f, 0.9f, 1.95f, 0f);
             return l;
         }
 
@@ -508,6 +513,7 @@ namespace Aetherweave
             }
             if (look.mood == StageMood.Smoke) { puffs = Scatter(detail == 0 ? 6 : 14, 0f, 1f, 0f, 1f, 24f, 33f, 0.05f, 0.09f, 4f, 7f); puffB = Batch("Smoke", puffs.Length, Unlit(soft, Color.white, 2991), root); }
             FireEffects(root, detail);   // only when a brazier was placed by hand
+            if (fresh) FreshEffects(root);
             Tick(0f, 0f, null);
         }
 
@@ -517,6 +523,7 @@ namespace Aetherweave
         {
             var eye = cam != null ? cam.transform.position : RestCamera;
             TickShared(time, dt, eye);
+            if (fresh) FreshTick(time);
             for (int i = 0; i < sway.Count; i++)   // the leaves lean about the ground line, a few centimetres at the tips
                 sway[i].localRotation = Quaternion.Euler(0f, 30f, 0f) * Quaternion.Euler(0f, 0f, Mathf.Sin(time * (0.7f + i * 0.13f) + i * 2.1f) * 0.18f * Gust) * Quaternion.Euler(0f, -30f, 0f);
             if (fallB != null)
@@ -560,6 +567,6 @@ namespace Aetherweave
             }
         }
 
-        protected override void Disposed() { fallB = flyB = bankB = puffB = null; sway.Clear(); }
+        protected override void Disposed() { fallB = flyB = bankB = puffB = wingB = null; sway.Clear(); }
     }
 }

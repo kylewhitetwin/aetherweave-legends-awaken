@@ -11,10 +11,10 @@ G='''
 uniform int ground;
 '''+core+'''
 vec3 shine(vec3 al,vec3 n,vec3 fn,float baked,float wet){float q=max(dot(n,-L),0.)*shadow(normalize(N))*AwCloud(w,time,P2);vec3 li=amb(n)*baked+sun*q*mix(1.,baked,ground==1?.85:.45);vec3 c=al*li;
- if(wet>.001){vec3 V=normalize(eye-w),H=normalize(V-L);float f=1.-saturate(dot(fn,V));c=mix(c,fog*baked,wet*(.16+.55*f*f*f));c+=sun*q*wet*pow(saturate(dot(fn,H)),180.)*.7;}return c;}
+ if(wet>.001){vec3 V=normalize(eye-w),H=normalize(V-L);float f=1.-saturate(dot(fn,V));float bt=AwNoise(vec2(w.x*1.9-w.z*1.1,(w.z*1.9+w.x*1.1)*.35))*.7+AwNoise(w.xz*2.7+time*.25)*.3;c=mix(c,fog*baked*mix(.42,1.12,bt),wet*(.16+.55*f*f*f));c+=sun*q*wet*pow(saturate(dot(fn,H)),180.)*.7;}return c;}
 vec4 stage(vec4 a,vec3 n){vec3 fn=normalize(N);vec3 C;
  if(ground==1){vec2 u2=vec2(t.y*.71+.37,-t.x*.71+.11);vec3 b=texture(tex,u2).rgb*col.rgb,s2=texture(tex2,w.xz*.31).rgb;float sandy,wet;vec3 al=AwGround(a.rgb,b,s2,w,c.rgb,P1.rgb,P0,sandy,wet);n=normalize(mix(n,fn,max(sandy*.8,wet)));C=shine(al,n,fn,c.r,wet);}
- else{vec3 al=AwWeather(a.rgb*c.rgb,w,fn,P0,P1.rgb);C=shine(al,n,fn,c.a*AwFoot(w,fn),0.);}
+ else{if(clipA>0.)fn=n=normalize(N);vec3 al=AwWeather(a.rgb*c.rgb,w,fn,P0,P1.rgb);C=shine(al,n,fn,c.a*AwFoot(w,fn),0.);}
  float f=clamp((fr.y-length(eye-w))/(fr.y-fr.x),0.,1.);return vec4(mix(fog,C,f),1);}'''
 HERO='''float h=clamp(t.y,0.,1.);vec3 q=k.rgb*key.rgb;float side=clamp((t.x-.5)*1.5+(.42-t.y)*1.1,0.,1.);q*=mix(vec3(1),foot.rgb,foot.a*side);float r=(1.-texture(tex,t+vec2(-.011,.010)).a)*smoothstep(.5,1.,k.a);q+=rim.rgb*rim.a*r*(0.35+dot(k.rgb,vec3(.33)));o=vec4(q,k.a);'''
 draw.HKEY=(1,.965,.90,1);draw.HRIM=(1,.86,.58,.55);draw.HFOOT=(.66,.64,.76,.42)

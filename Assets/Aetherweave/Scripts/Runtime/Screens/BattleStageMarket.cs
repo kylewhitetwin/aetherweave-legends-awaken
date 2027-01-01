@@ -76,24 +76,6 @@ namespace Aetherweave
 
         // ================================================================ the ground, painted
 
-        static float Bell(float x) { return Mathf.Exp(-x * x); }
-
-        /// <summary>Soft round shade under a thing: side, depth, half width, half depth, how dark.</summary>
-        readonly List<float[]> shade = new List<float[]>();
-
-        void Shade(float side, float depth, float w, float d, float dark) { shade.Add(new[] { side, depth, w, d, dark }); }
-
-        float Under(float s, float d)
-        {
-            float l = 1f;
-            for (int i = 0; i < shade.Count; i++)
-            {
-                var q = shade[i]; float x = (s - q[0]) / q[2], z = (d - q[1]) / q[3], r = x * x + z * z;
-                if (r < 5f) l *= 1f - q[4] * Mathf.Exp(-r * r * 0.55f);
-            }
-            return l;
-        }
-
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         static readonly float[,] Pools = { { -11.8f, -3.9f, 2.3f, 0.75f }, { 9.4f, 4.7f, 2.0f, 0.55f }, { -2.2f, 6.9f, 1.7f, 0.5f }, { 3.6f, -5.9f, 2.5f, 0.6f }, { -15.5f, 4.6f, 1.8f, 0.6f }, { 15.5f, -2.2f, 1.9f, 0.6f } };
 
@@ -106,7 +88,7 @@ namespace Aetherweave
             float sand = 0.20f + 0.46f * along + 0.42f * across + wob * 0.3f - 0.18f * Mathf.SmoothStep(0f, 1f, (d - 7.3f) / 0.9f);
             float wet = 0f;
             for (int i = 0; i < Pools.GetLength(0); i++) wet = Mathf.Max(wet, Bell((s - Pools[i, 0]) / Pools[i, 2]) * Bell((d - Pools[i, 1]) / Pools[i, 3]));
-            float light = Under(s, d);
+            float light = LightAt(s, d);
             light *= Mathf.Lerp(0.46f, 1f, Mathf.SmoothStep(0f, 1f, (d + 9.5f) / 7f));       // darker close to us
             light *= Mathf.Lerp(1f, 0.58f, Mathf.SmoothStep(0f, 1f, (Mathf.Abs(s - 1f) - 7f) / 9f));       // and out to the sides
             return new Color(light, Mathf.Clamp01(sand - wet * 0.3f), Mathf.Clamp01(wet), 1f);
@@ -116,25 +98,7 @@ namespace Aetherweave
         {
             float wob = Mathf.PerlinNoise(s * 0.23f + 30f, d * 0.23f) - 0.5f, street = Bell((s - BridgeAt) / 2.4f);
             float foot = d < 14f ? Mathf.Lerp(0.72f, 1f, Mathf.Clamp01((13.7f - d) / 0.9f)) : 1f;       // the houses' feet
-            return new Color(Under(s, d) * foot, Mathf.Clamp01(0.40f + street * 0.35f + wob * 0.5f), 0f, 1f);
-        }
-
-        /// <summary>A floor in small squares, each corner painted.</summary>
-        static void PaintedFloor(StageMesh.Builder b, float s0, float s1, float d0, float d1, float step, float tile, System.Func<float, float, Color> paint)
-        {
-            int nx = Mathf.Max(1, Mathf.CeilToInt((s1 - s0) / step)), nz = Mathf.Max(1, Mathf.CeilToInt((d1 - d0) / step)), at = b.Count;
-            for (int j = 0; j <= nz; j++)
-                for (int i = 0; i <= nx; i++)
-                {
-                    float s = s0 + (s1 - s0) * i / nx, d = d0 + (d1 - d0) * j / nz;
-                    b.v.Add(At(s, 0f, d)); b.n.Add(Vector3.up); b.uv.Add(new Vector2(s / tile, d / tile)); b.col.Add(paint(s, d));
-                }
-            for (int j = 0; j < nz; j++)
-                for (int i = 0; i < nx; i++)
-                {
-                    int a = at + j * (nx + 1) + i, c = a + nx + 1;
-                    b.t.Add(a); b.t.Add(c); b.t.Add(c + 1); b.t.Add(a); b.t.Add(c + 1); b.t.Add(a + 1);
-                }
+            return new Color(LightAt(s, d) * foot, Mathf.Clamp01(0.40f + street * 0.35f + wob * 0.5f), 0f, 1f);
         }
 
         void FreshGround(Near k)
@@ -142,10 +106,10 @@ namespace Aetherweave
             foreach (var i in Layout(look.kind, look.dress, false, detail))
                 switch (i.kind)
                 {
-                    case Kind.Stall: Shade(i.side + 0.3f, i.depth + 0.1f, 1.9f, 1.25f, 0.52f); break;
-                    case Kind.Fallen: Shade(i.side + 0.2f, i.depth - 0.1f, 1.9f, 1.2f, 0.45f); break;
-                    case Kind.Basket: case Kind.Jar: case Kind.Sack: case Kind.Plant: Shade(i.side + 0.1f, i.depth, i.r * 1.7f, i.r * 1.3f, 0.5f); break;
-                    case Kind.House: if (i.depth < 11f) Shade(i.side, i.depth, i.r + 1.1f, 2.9f, 0.5f); break;
+                    case Kind.Stall: Darken(i.side + 0.3f, i.depth + 0.1f, 1.9f, 1.25f, 0.52f); break;
+                    case Kind.Fallen: Darken(i.side + 0.2f, i.depth - 0.1f, 1.9f, 1.2f, 0.45f); break;
+                    case Kind.Basket: case Kind.Jar: case Kind.Sack: case Kind.Plant: Darken(i.side + 0.1f, i.depth, i.r * 1.7f, i.r * 1.3f, 0.5f); break;
+                    case Kind.House: if (i.depth < 11f) Darken(i.side, i.depth, i.r + 1.1f, 2.9f, 0.5f); break;
                 }
             float step = detail == 0 ? 0.9f : detail == 1 ? 0.6f : 0.42f;
             PaintedFloor(k[ground], -36f, 40f, -14f, Quay, step, 2.35f, OurSide);
@@ -168,8 +132,6 @@ namespace Aetherweave
         {
             new Color(0.93f, 0.66f, 0.24f), new Color(0.22f, 0.55f, 0.56f), new Color(0.78f, 0.24f, 0.18f), new Color(0.92f, 0.86f, 0.72f), new Color(0.38f, 0.30f, 0.56f), new Color(0.86f, 0.46f, 0.22f)
         };
-
-        static Color Paint(Color c, float light) { c.a = light; return c; }
 
         /// <summary>Walls without a floor, darker under the roof's edge; the plaster starts somewhere else on every house, so no two crack alike.</summary>
         static void Walls(StageMesh.Builder b, Vector3 foot, Quaternion q, float w, float h, float d, Color c, int seed, float from = 0f)
@@ -291,12 +253,6 @@ namespace Aetherweave
             Walls(wall, u, q, uw, uh, ud, c2, seed + 50, h);
             int i1 = trim.Count; trim.Box(u + up * uh, new Vector3(uw + 0.22f, 0.2f, ud + 0.22f), q, 2f); for (; i1 < trim.Count; i1++) trim.col[i1] = band;
             k[town.window].Card(u + up * (uh * 0.32f) + q * new Vector3(0f, 0f, -ud * 0.5f - 0.04f), 0.74f, 0.74f, right, Vector2.zero, Vector2.one);
-        }
-
-        /// <summary>Takes the edges off what was just added from i on: a heap of meal or a full sack is round, not cut like a gem.</summary>
-        static void Round(StageMesh.Builder b, int i, Vector3 middle)
-        {
-            for (; i < b.Count; i++) { var d = b.v[i] - middle; d.y = d.y * 1.5f + 0.05f; b.n[i] = d.sqrMagnitude > 1e-8f ? d.normalized : Vector3.up; }
         }
 
         // ================================================================ the stalls
