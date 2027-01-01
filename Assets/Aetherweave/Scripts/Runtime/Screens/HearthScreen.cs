@@ -434,7 +434,7 @@ namespace Aetherweave
             UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 30), -1, 104);
             UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 30), -1, 104);
             bool pinned = HearthDay.Pinned(c);
-            UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
+            UI.Size(UI.Button(m, HearthCity.On ? (pinned ? "Let somebody else greet me" : "Always greet me") : pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
