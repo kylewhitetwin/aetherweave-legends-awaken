@@ -20945,7 +20945,7 @@
    "owner": "",
    "episode": -1,
    "title": "Smoke on the Jungle Road",
-   "background": "dusk",
+   "background": "village_burning",
    "lines": [
     {
      "kind": "Narrate",
@@ -20978,7 +20978,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Village Burns",
-   "background": "dusk",
+   "background": "village_burning",
    "lines": [
     {
      "kind": "Narrate",
@@ -21085,7 +21085,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Village Burns",
-   "background": "dusk",
+   "background": "village_burning",
    "lines": [
     {
      "kind": "Narrate",

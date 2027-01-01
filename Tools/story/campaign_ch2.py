@@ -176,14 +176,14 @@ stage("2-6", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], 
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi is already drawing his tepoztopilli.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Already on it.", "choices": [], "emotion": "serious"}),
       ]),
-      ("Smoke on the Jungle Road", "dusk", [
+      ("Smoke on the Jungle Road", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the raiders scatter into the trees, dragging what sacks they can. One of the hounds stops at the edge of the square, looks back at Tezca's orange feather, and is gone.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "They're not running far. They're regrouping.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Then we have until they do. The granary's on fire!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
       ]))
 
 stage("2-7", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
-      ("The Village Burns", "dusk", [
+      ("The Village Burns", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Flames climb the granary walls. Villagers pass jars of water from hand to hand, but it isn't enough.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "My children hid in there when the raiders came! All three of them!", "choices": [], "name": "Village Woman", "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Above the doorway, the main roof beam cracks. If it falls, nobody gets out.", "choices": []}),
@@ -198,7 +198,7 @@ stage("2-7", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn runs in under the badger's arm. Behind the crew, the raiders' beasts come back for the last of the maize.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Keep them away from that door!", "choices": [], "emotion": "yelling"}),
       ]),
-      ("The Village Burns", "dusk", [
+      ("The Village Burns", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The beasts are gone. Reyn comes out of the smoke with a child under each arm and a third on his back.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "One, two, three. That's everyone. You can let go!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The badger steps back. The roof comes down with a roar, and nobody is under it.", "choices": []}),
