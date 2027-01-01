@@ -132,7 +132,7 @@ namespace Aetherweave
 
         void Tomb(Transform root, int quality)
         {
-            var fires = new[] { At(-8.4f, 2.1f, 8.4f), At(-3.0f, 2.1f, 8.7f), At(5.4f, 2.1f, 8.7f), At(10.8f, 2.1f, 8.4f), At(1.2f, 1.9f, 8.0f) }; Indoors(root, quality, new Color(0.55f, 0.80f, 0.98f), 0.52f, new Color(0.055f, 0.075f, 0.085f), new Color(0.20f, 0.24f, 0.27f), 1.9f, fires);
+            var fires = new[] { At(-8.4f, 2.1f, 8.4f), At(-3.0f, 2.1f, 8.7f), At(5.4f, 2.1f, 8.7f), At(10.8f, 2.1f, 8.4f), At(1.2f, 1.9f, 8.0f) }; Indoors(root, quality, new Color(0.55f, 0.80f, 0.98f), Bare ? 0.38f : 0.52f, Bare ? new Color(0.03f, 0.04f, 0.05f) : new Color(0.055f, 0.075f, 0.085f), Bare ? new Color(0.125f, 0.15f, 0.18f) : new Color(0.20f, 0.24f, 0.27f), Bare ? 1.15f : 1.9f, fires);
             var wall = Aged("stone_block_wall", new Color(0.72f, 0.78f, 0.78f), 1f, 1.8f, 0.30f); var red = Aged("roof_red", new Color(0.74f, 0.72f, 0.72f), 0.6f, 1f, 0.24f); bowlStone = wall; goldMat = Aged("gold_leaf", new Color(1.2f, 1.1f, 0.9f), 0.5f, 0.1f, 0f); CarveMat(new Color(0.94f, 0.96f, 0.92f)); var floor = GroundMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), ProtoTextures.Dirt(), new Color(1.35f, 2.0f, 4.1f), 1f, new Color(0.50f, 0.46f, 0.38f), new Vector4(0.36f, 0f, 1f, 0f), overhead); Darken(1.2f, 8.3f, 3.2f, 1.2f, 0.5f); Room(floor, wall, red, Worn0(0.95f));
             { var laid = WornMat(CityTex.Load("plaza_stone"), null, new Color(1.35f, 2.0f, 4.1f), 0f, new Vector4(0f, 0f, 1.5f, 0f), Color.white, overhead); k.flat.Add(laid); Inset(laid, 1.0f, 0.4f, new Color(0.24f, 0.58f, 0.56f), new Color(0.80f, 0.60f, 0.28f), new Color(0.92f, 0.94f, 0.86f)); }
             // the murals between the pillars, as tall as the wall
