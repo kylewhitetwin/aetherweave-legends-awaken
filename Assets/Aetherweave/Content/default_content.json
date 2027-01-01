@@ -39628,6 +39628,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "By the west gate there's a well. A girl is filling two big jars. Tlachi has been standing twenty steps away for some time, holding a stick. Behind the well, something with an orange feather is trying to look like a bush.",
@@ -51229,7 +51236,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "steps_siege_night",
      "choices": []
     },
     {
