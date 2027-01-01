@@ -103,6 +103,12 @@ namespace Aetherweave
             put(Kind.Canoe, -15.6f, 9.5f, 2.4f, 0.75f, Level - 0.1f, 0f); put(Kind.Canoe, -2.9f, 9.7f, 2.3f, 0.75f, Level - 0.1f, 0f); put(Kind.Canoe, 11.6f, 9.9f, 2.4f, 0.75f, Level - 0.1f, 0f);
             put(Kind.Shelter, -18.2f, 14.1f, 1.5f, 2.5f, 0.1f, 0f); put(Kind.Shelter, 12.2f, 14.6f, 1.5f, 2.6f, 0.1f, 0f); put(Kind.Shelter, -7.2f, 20.4f, 1.6f, 2.6f, 0.1f, 0f);
             put(Kind.Plot, -6.9f, 9.1f, 0.5f, 1.25f, Level, 15f); put(Kind.Plot, 10.6f, 10.4f, 0.5f, 1.15f, Level, 15f);
+            // the city goes on behind, with no way left to see out past it (Kyle, 31 Dec: "a blank opening that needs to be filled"): trees along the far bank, then roof over roof
+            for (float s = -46f; s <= 52f; s += detail == 0 ? 2.3f : 1.6f) put(Kind.Plot, s + roll(-0.5f, 0.5f), 30.6f + roll(0f, 1.2f), 1.6f, roll(3.0f, 4.6f), -0.2f, 12f);
+            for (float s = -40f; s <= 46f; s += 2.2f) put(Kind.Plot, s + roll(-0.5f, 0.5f), 29.9f, 1.1f, roll(1.5f, 2.1f), -0.3f, 4f);
+            float[,] back = { { 47f, 3.4f, 5.2f }, { 55f, 4.6f, 6.6f }, { 64f, 6f, 8.4f } };
+            for (int r = 0; r < (detail == 0 ? 2 : 3); r++)
+                for (float s = -46f - r * 9f; s < 52f + r * 9f;) { float w = roll(4.2f, 7.4f); put(Kind.House, s + w * 0.5f, back[r, 0] + roll(-0.8f, 0.8f), w * 0.5f, roll(back[r, 1], back[r, 2]), -0.2f, 0f); s += w + 0.1f; }
             // the harvest, waiting by the landing
             float[,] picked = { { -1.3f, 6.5f, 0.75f, 0f }, { 4.1f, 6.4f, 0.8f, 9f }, { 4.9f, 6.9f, 0.95f, 8f }, { -2.2f, 6.9f, 0.85f, 4f }, { -12.6f, 3.2f, 1.1f, 8f }, { 14.2f, 3.0f, 1.0f, 2f } };
             for (int i = 0; i < picked.GetLength(0); i++) put(Kind.Goods, picked[i, 0], picked[i, 1], picked[i, 2] * 0.52f, picked[i, 2], 0f, picked[i, 3]);
@@ -175,6 +181,7 @@ namespace Aetherweave
         void GardenBackdrop(Near k, Transform root)
         {
             Sky(root, new Color(1f, 0.95f, 0.86f));
+            SmallTemple(k, stone, town, At(BridgeAt + 0.6f, -0.2f, 52f), 0f, 15f, 6, 1.75f);      // at the end of the street we look up
             SmallTemple(k, stone, town, At(-27f, 0f, 58f), 6f, 17f, 6, 1.9f); SmallTemple(k, stone, town, At(38f, 0f, 62f), -5f, 15f, 5, 2f); SmallTemple(k, stone, town, At(-58f, 0f, 62f), 4f, 15f, 5, 2f);
             float[,] at = { { -4.9f, 12.3f, 1f }, { -2.2f, 12.25f, 5f }, { 8.2f, 12.9f, 8f }, { 11.6f, 12.8f, 1f }, { -14.3f, 12.7f, 9f }, { 5.0f, 18.4f, 4f }, { -10.8f, 18.6f, 2f } };
             for (int i = 0; i < (detail == 0 ? 4 : 7); i++) Stand(At(at[i, 0], 0.08f, at[i, 1]), 1.5f, (int)at[i, 2], i % 2 == 0, 1f);
