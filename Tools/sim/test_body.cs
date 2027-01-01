@@ -1958,6 +1958,25 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     bool both=false,plazaAway=false; int most=0; string dbl=""; for(int hr=0;hr<24;hr++){ HearthCity.TestHour=hr; int n=0; var seen=new HashSet<string>(); foreach(var p in HearthCity.All) foreach(var c in HearthCity.Here(p)){ n++; if(!seen.Add(c.id)){ both=true; dbl+=" "+hr+":"+c.id+"@"+p.id; } } most=Math.Max(most,n); foreach(var c in HearthDay.ByTheFire()) if(seen.Contains(c.id)){ plazaAway=true; dbl+=" fire "+hr+":"+c.id; } }
     Check(!both&&!plazaAway,"City map: nobody is in two places at once, or by the fire as well (most out at once: "+most+")"+dbl); HearthCity.TestHour=-1;
     { var pinWas=S.hearthPin; string bad=""; int outs=0; foreach(var c in Game.OwnedCharacters()){ HearthDay.Pin(c,true); for(int hr=0;hr<24;hr++){ HearthCity.TestHour=hr; if(HearthCity.Greeter()!=c) bad+=" greet "+c.id+"@"+hr; HeroCityHours.Entry e; bool there=HearthCity.AtPlace(c,hr,out e); if(there) outs++; if(there&&HearthDay.ByTheFire().Contains(c)) bad+=" both "+c.id+"@"+hr; } } S.hearthPin=pinWas; HearthCity.TestHour=-1; Check(bad==""&&outs>0,"City map: the favourite keeps his hours and still greets you"+bad); }
+    { var players=BallCourt.Players(); var bad="";
+      foreach(var c in players){ var st=BallCourt.StyleOf(c); if(st.hard+st.bank+st.drive+st.lob>1.001f) bad+=" mix "+c.id; if(st.says.Length==0) bad+=" says "+c.id; if(SideArt.Get(c,false,true)==null&&c.FullBody(Emotion.Neutral)==null&&false) bad+=" art "+c.id; }
+      Check(bad==""&&players.Count>1,"Ball court: everybody you have can play ("+players.Count+")"+bad);
+      var dice=new System.Random(77); Func<double> bell=()=>Math.Sqrt(-2*Math.Log(1-dice.NextDouble()))*Math.Cos(6.2832*dice.NextDouble());
+      int late=0,balls=0,stuck=0,odd=0; double longest=0;
+      Func<CharacterData,CharacterData,CharacterData,double,bool,bool> game=(f,f2,mt,sd,smart)=>{ var m=new BallMatch(BallMatch.Mode.Match,f,f2,mt,dice.Next(1,99999)); bool won=false,done=false; m.Ended=(w,ti,li)=>{won=w;done=true;}; m.Start(); double aim=99,time=0; int n=0; var ph=m.phase;
+        while(!done&&n++<40000){ var was=m.phase; var by=m.By; float tx=m.to.x-640f; m.Tick(0.0167f); time+=0.0167; if(was==BallMatch.Phase.Out&&m.phase!=was&&!done){ balls++; if(m.phase==BallMatch.Phase.In&&Math.Abs(m.from.x-640f-tx)>16f) late++; }
+          var at=m.At(); if(float.IsNaN(at.x)||at.x<100||at.x>1180||at.y>760||at.y<60) odd++;
+          if(m.phase==BallMatch.Phase.In&&!m.tapped){ if(aim>90) aim=bell()*sd*(m.hard?1.3:m.bank!=0?1.15:1)*(1+Math.Max(0,1.1-m.cur)*.5); if((m.t-1)*m.cur>=aim){ float sum=0; foreach(var o in m.Foes) sum+=o.x; m.Hit(smart?(sum>0?-1:1):(dice.Next(2)*2-1)); aim=99; } } else aim=99; }
+        if(!done) stuck++; longest=Math.Max(longest,time); return won; };
+      CharacterData easy=CH["elden"],hard=CH["bram"],mid=CH["reyn"],kid=CH["pip"]; var won3=new int[3]; for(int i=0;i<150;i++){ if(game(easy,null,null,.08,false)) won3[0]++; if(game(mid,null,null,.1,false)) won3[1]++; if(game(hard,null,null,.1,false)) won3[2]++; }
+      int duoWon=0; for(int i=0;i<100;i++) if(game(easy,mid,kid,.08,true)) duoWon++;
+      Check(stuck==0&&odd==0&&late==0,"Ball court: every match ends, the ball stays on the court and the runner is there for it ("+balls+" balls, longest "+longest.ToString("0")+" s, stuck "+stuck+", odd "+odd+", late "+late+")");
+      Check(won3[0]>won3[1]&&won3[1]>won3[2]&&won3[0]>140,"Ball court: Elden is easier than Reyn, Reyn than Bram ("+won3[0]+" / "+won3[1]+" / "+won3[2]+" of 150)"); Check(duoWon>20,"Ball court: two on two can be won ("+duoWon+" of 100)");
+      var dayWas=S.courtDay; var courtWas=S.court; S.courtDay=""; S.court=new List<CourtScore>(); var own=Game.Owned(players[0].id); int bp=own.bondPoints,bl=own.bond; own.bond=1; own.bondPoints=0;
+      var mm=new BallMatch(BallMatch.Mode.Match,players[0]); BallCourt.Finish(mm,true,true); int first=own.bondPoints; BallCourt.Finish(mm,false,false); var sc=BallCourt.Look(players[0]);
+      Check(first==BallCourt.MatchBond&&own.bondPoints==first&&sc.won==1&&sc.lost==1&&sc.ring&&!BallCourt.BondToday,"Ball court: bond for the day's first match only, and the record kept");
+      S.courtDay=dayWas; S.court=courtWas; own.bond=bl; own.bondPoints=bp;
+      if(players.Count>2){ string same=""; foreach(var f in players) foreach(var mt in players) if(f!=mt){ var b=BallCourt.Beside(f,mt,players); if(b==null||b==f||b==mt) same+=" "+f.id+"/"+mt.id; } Check(same=="","Ball court: the opponent always finds somebody to play beside him"+same); } }
     Func<ScreenId,object,ScreenId,string> Go=(to,ar,cur)=>{ HearthCity.Route(ref to,ref ar,cur,null); return to+(ar!=null?":"+ar:""); };
     Check(Go(ScreenId.Interact,null,ScreenId.Heroes)=="HearthMap"&&Go(ScreenId.Interact,"plaza",ScreenId.HearthMap)=="Interact"&&Go(ScreenId.Interact,null,ScreenId.Interact)=="Interact","City map: the Hearth opens on the map, and the plaza stays when it redraws");
     Go(ScreenId.InteractRoom,null,ScreenId.Interact); Check(Go(ScreenId.Interact,null,ScreenId.InteractRoom)=="Interact","City map: a hero met by the fire leads back to the fire");

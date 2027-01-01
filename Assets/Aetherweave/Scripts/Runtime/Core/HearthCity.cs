@@ -33,7 +33,7 @@ namespace Aetherweave
 
         // ---------- the places ----------
 
-        public enum Go { None, Farm, Kitchen, Shop }
+        public enum Go { None, Farm, Kitchen, Shop, Court }
 
         public class Place
         {
@@ -62,7 +62,7 @@ namespace Aetherweave
             P("tavern", "The Tavern", "The Tavern", -38f, 10f, true, Go.None, "The Tavern"),
             P("market", "The Market", "The East Ring Market", 33f, -6f, true, Go.Shop, "The Market", "The East Ring Market", "The Market Gate", "The Market Rooftops"),
             P("steps", "The Temple Steps", "The Temple Steps", 0f, -126f, true, Go.None, "The Temple Plaza", "The Festival Steps", "The Temple Steps"),
-            P("court", "The Ball Court", "The Great Ball Court", 41f, -84f, true, Go.None, "The Great Ball Court"),
+            P("court", "The Ball Court", "The Great Ball Court", 41f, -84f, true, Go.Court, "The Great Ball Court"),
             P("gate", "The West Gate", "The West Gate", -134f, -12f, true, Go.None, "The West Gate", "Causeway"),
             P("dock", "The Fishers' Dock", "The Fishers' Dock", 98f, 128f, true, Go.None, "The Fishers' Dock"),
             P("baths", "The Bathhouse", "The Great Bathhouse", 36f, -140f, true, Go.None, "The Great Bathhouse"),
@@ -392,7 +392,7 @@ namespace Aetherweave
         public static void Route(ref ScreenId id, ref object arg, ScreenId current, GameScreen screen)
         {
             if (id == ScreenId.HearthMap && !On) { id = ScreenId.Interact; arg = null; return; }   // Act 2, or switched off meanwhile
-            if (id == ScreenId.CityPlace && !On) { id = ScreenId.Interact; arg = null; return; }
+            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt) && !On) { id = ScreenId.Interact; arg = null; return; }
             if (!On) return;
             if (id == ScreenId.InteractRoom)
             {

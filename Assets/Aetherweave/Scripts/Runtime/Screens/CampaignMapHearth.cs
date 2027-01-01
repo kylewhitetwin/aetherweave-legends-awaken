@@ -339,6 +339,7 @@ namespace Aetherweave
         {
             bool someone = HearthCity.Here(p).Count > 0 || HearthCity.Asking(p).Count > 0;
             if (p.Plaza) { GameRoot.I.Navigate(ScreenId.Interact, "plaza"); return; }
+            if (!someone && p.go == HearthCity.Go.Court) { CityPlaceScreen.Open(p.go); return; }   // with nobody to meet there, straight to the game
             if (someone || (p.open && (p.go == HearthCity.Go.None || p.go == HearthCity.Go.Shop))) { GameRoot.I.Navigate(ScreenId.CityPlace, p.id); return; }
             ShowNote(p);
         }

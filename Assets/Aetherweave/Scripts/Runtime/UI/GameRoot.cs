@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame, HearthMap, CityPlace }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame, HearthMap, CityPlace, BallCourt }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -419,7 +419,7 @@ namespace Aetherweave
         {
             switch (id)
             {
-                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.HearthMap: case ScreenId.CityPlace: return ScreenId.Heroes;
+                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.HearthMap: case ScreenId.CityPlace: case ScreenId.BallCourt: return ScreenId.Heroes;
                 case ScreenId.Events: case ScreenId.Event: case ScreenId.EventGame: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: case ScreenId.CampaignMap3D: return ScreenId.Campaign;   // Events live under Story now
                 default: return id;
             }
@@ -496,6 +496,7 @@ namespace Aetherweave
                 case ScreenId.Interact: current = new HearthScreen(); break;
                 case ScreenId.HearthMap: current = new CampaignMapScreen(true); break;
                 case ScreenId.CityPlace: current = new CityPlaceScreen(arg as string); break;
+                case ScreenId.BallCourt: current = new BallCourtScreen(arg as CharacterData); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
@@ -1160,6 +1161,7 @@ namespace Aetherweave
                 case ScreenId.Interact: Navigate(HearthCity.On ? ScreenId.HearthMap : ScreenId.Heroes); return true;
                 case ScreenId.HearthMap: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.CityPlace: Navigate(ScreenId.HearthMap); return true;
+                case ScreenId.BallCourt: { var court = current as BallCourtScreen; if (court == null || !court.StopPlaying()) Navigate(ScreenId.HearthMap); return true; }
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; var sc = current as ScalesScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : sc != null ? sc.Event : null); return true; }
                 case ScreenId.Event: EventsScreen.OpenEvents(); return true;

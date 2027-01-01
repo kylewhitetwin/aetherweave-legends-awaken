@@ -125,6 +125,13 @@ namespace Aetherweave
         public bool next4Hero;
     }
 
+    /// <summary>Your matches at the Great Ball Court (BallCourt): against this hero (card id), and side by side with him.</summary>
+    [Serializable]
+    public class CourtScore
+    {
+        public string id; public int won, lost, withWon, withLost; public bool ring;
+    }
+
     [Serializable]
     public class SaveData
     {
@@ -301,6 +308,9 @@ namespace Aetherweave
         /// <summary>The heroes found at their own places today on the Hearth's city map (HearthCity; card ids), and the day.</summary>
         public List<string> cityFound = new List<string>();
         public string cityFoundDay = "";
+        /// <summary>The ball court's record, and the day its first match last gave bond (BallCourt).</summary>
+        public List<CourtScore> court = new List<CourtScore>();
+        public string courtDay = "";
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>
         public List<string> keepsakesTold = new List<string>();
