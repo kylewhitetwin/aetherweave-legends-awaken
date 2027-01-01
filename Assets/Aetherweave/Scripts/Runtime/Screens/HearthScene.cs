@@ -289,7 +289,7 @@ namespace Aetherweave
         internal static Texture Backdrop(string place, string outing, HearthPlaces.Time time, out Color tint, out Rect uv)
         {
             uv = new Rect(0, 0, 1, 1); tint = Color.white;
-            var now = time != HearthPlaces.Time.Any ? time : HearthPlaces.At(DateTime.Now.Hour);
+            var now = time != HearthPlaces.Time.Any ? time : HearthCity.Time;
             foreach (var n in HearthPlaces.Art(place, outing, now))
             {
                 var own = Resources.Load<Texture2D>("Hearth/bg_" + n);

@@ -140,7 +140,8 @@ namespace Aetherweave
 
         // ---------- the pins ----------
 
-        class Pin { public HearthCity.Place p; public Vector3 at; public RectTransform rt; public CanvasGroup all, label; public bool quiet, busy; public Image ring; }
+        class Pin { public HearthCity.Place p; public Vector3 at; public RectTransform rt; public CanvasGroup all, label; public bool quiet, busy; public Image ring;
+            public float foot, half, wide; public RectTransform plate, tag; public Vector2 spot, push; public bool set, above; public float a, seen; }
         readonly List<Pin> pins = new List<Pin>();
         RectTransform pinLayer, notePanel, findPanel;
         string lit; float litUntil;
@@ -158,6 +159,7 @@ namespace Aetherweave
             foreach (var p in order) here[p] = p.Plaza ? fire.FindAll(c => c != Greeter()) : HearthCity.Here(p);   // the one who greets you is with you
             order.Sort((a, b) => { int d = Mathf.Min(1, here[a].Count) - Mathf.Min(1, here[b].Count); return d != 0 ? d : b.at.y.CompareTo(a.at.y); });
             foreach (var p in order) pins.Add(MakePin(p, here[p]));
+            byWeight = new List<Pin>(pins); byWeight.Sort((a, b) => a.busy != b.busy ? (a.busy ? -1 : 1) : a.quiet != b.quiet ? (a.quiet ? 1 : -1) : string.CompareOrdinal(a.p.id, b.p.id));
             PlacePins();
         }
 
@@ -165,6 +167,11 @@ namespace Aetherweave
         {
             var pin = new Pin { p = p, at = CityPoint(p.at) + Vector3.up * 0.25f };
             var asks = HearthCity.Asking(p);
+            foreach (var f in asks)   // a hero who asks a favour there is there
+            {
+                var c = string.IsNullOrEmpty(f.hero) ? null : Game.DB.Character(f.hero);
+                if (c != null && who.Count < 3 && !who.Contains(c)) who.Add(c);
+            }
             pin.quiet = !p.open && who.Count == 0 && asks.Count == 0;
             pin.busy = who.Count > 0 || asks.Count > 0;
             pin.rt = UI.Node("Pin_" + p.id, pinLayer);
@@ -180,7 +187,7 @@ namespace Aetherweave
                     var ring = Face(pin.rt, who[i], new Vector2((i - (who.Count - 1) * 0.5f) * step, 0f), size, false);
                     UI.Click(ring, tap); if (pin.ring == null) pin.ring = ring;
                 }
-                foot = size * 0.5f;
+                foot = size * 0.5f; pin.half = foot + (who.Count - 1) * 0.5f * step;
             }
             else if (pin.quiet)
             {
@@ -203,18 +210,20 @@ namespace Aetherweave
                 UI.Click(ring, tap); pin.ring = ring; foot = 37f;
             }
             // its name
-            var plate = UI.Image(pin.rt, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Pill, "Name"); plate.raycastTarget = false;
+            var plate = UI.Image(pin.rt, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Pill, "Name"); UI.Click(plate, tap);   // the name opens it too
             var name = UI.Text(plate.transform, p.name, 24, pin.quiet ? UI.Mute : UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); name.raycastTarget = false;
             UI.Fill(name.rectTransform, 12, 0, 12, 2);
             name.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Place(plate.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -foot - 4f), new Vector2(name.preferredWidth + 34f, 38));
             pin.label = plate.gameObject.AddComponent<CanvasGroup>();
+            pin.foot = foot; pin.plate = plate.rectTransform; pin.wide = name.preferredWidth + 34f; if (pin.half <= 0f) pin.half = foot;
             // what waits there
             string tag = asks.Count > 0 ? "Favour" : who.Exists(c => HearthDay.For(c) == HearthDay.News.Scene || HearthDay.For(c) == HearthDay.News.Final) ? "New scene" : null;
             if (tag != null)
             {
                 var t = UI.Image(pin.rt, UI.BannerRed, UI.Pill, "New"); t.raycastTarget = false; UI.Trim(t, UI.GoldBright);
                 UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(foot * 0.4f, foot), new Vector2(tag.Length > 6 ? 138 : 100, 36));
+                pin.tag = t.rectTransform;
                 var tt = UI.Text(t.transform, tag, 22, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); tt.raycastTarget = false; UI.Fill(tt.rectTransform, 6, 0, 6, 2);
             }
             return pin;
@@ -248,17 +257,82 @@ namespace Aetherweave
                 float a = Mathf.Clamp01(Inside(OnPaper(pin.at.x, pin.at.z)) / 0.35f) * (pin.quiet ? near : 1f);
                 if (lit == pin.p.id) a = Mathf.Max(a, Inside(OnPaper(pin.at.x, pin.at.z)) > 0f ? 1f : 0f);
                 pin.all.alpha = a; pin.all.blocksRaycasts = pin.all.interactable = a > 0.5f;
-                if (a <= 0f) continue;
+                pin.a = a;
+                if (a <= 0f) { pin.set = false; continue; }
                 pin.label.alpha = pin.p.open ? names : pin.quiet ? near : Mathf.Max(near, lit == pin.p.id ? 1f : 0f);
                 var sp = cam.WorldToScreenPoint(worldRoot.TransformPoint(pin.at));
                 Vector2 lp;
-                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(pinLayer, new Vector2(sp.x, sp.y), null, out lp)) pin.rt.anchoredPosition = lp;
+                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(pinLayer, new Vector2(sp.x, sp.y), null, out lp)) pin.spot = lp;
                 bool found = lit == pin.p.id && Time.unscaledTime < litUntil;
                 float beat = found ? 1.12f + 0.08f * Mathf.Sin(Time.unscaledTime * 6f) : 1f;
                 pin.rt.localScale = new Vector3(size * beat, size * beat, 1f);
                 if (lit == pin.p.id && pin.ring != null) pin.ring.color = found ? UI.JadeBright : pin.quiet ? UI.SandstoneDark : pin.p.open && !pin.busy ? UI.Sandstone : UI.GoldBright;
             }
+            Spread(size);
             if (lit != null && Time.unscaledTime >= litUntil) lit = null;
+        }
+
+        List<Pin> byWeight = new List<Pin>();
+        readonly List<Rect> taken = new List<Rect>();
+
+        /// <summary>Close to each other (the palace, the market), the pins make room: the dim ones give way to the heroes, and a name that
+        /// would lie over a picture or another name goes above its pin, or waits until you come closer.</summary>
+        void Spread(float size)
+        {
+            const float most = 52f;   // no pin goes further than this from its place
+            var to = new Vector2[byWeight.Count];
+            for (int turn = 0; turn < 6; turn++)
+                for (int i = 0; i < byWeight.Count; i++)
+                    for (int j = i + 1; j < byWeight.Count; j++)
+                    {
+                        var a = byWeight[i]; var b = byWeight[j];   // a is never the lesser of the two
+                        if (a.a <= 0.05f || b.a <= 0.05f) continue;
+                        var d = b.spot + to[j] - a.spot - to[i];
+                        float x = (a.half + b.half + 6f) * size - Mathf.Abs(d.x), y = (a.foot + b.foot + 6f) * size - Mathf.Abs(d.y);
+                        if (x <= 0f || y <= 0f) continue;
+                        var by = x < y ? new Vector2(d.x < 0f ? -x : x, 0f) : new Vector2(0f, d.y < 0f ? -y : y);
+                        float give = a.quiet == b.quiet ? 0.5f : 0f;   // the share a takes
+                        to[i] -= by * give; to[j] += by * (1f - give);
+                        to[i] = new Vector2(Mathf.Clamp(to[i].x, -most, most), Mathf.Clamp(to[i].y, -most, most));
+                        to[j] = new Vector2(Mathf.Clamp(to[j].x, -most, most), Mathf.Clamp(to[j].y, -most, most));
+                    }
+            float ease = 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime);
+            taken.Clear();
+            for (int i = 0; i < byWeight.Count; i++)
+            {
+                var p = byWeight[i];
+                if (p.a <= 0f) continue;
+                p.push = p.set ? p.push + (to[i] - p.push) * ease : to[i];
+                p.rt.anchoredPosition = p.spot + p.push;
+                if (p.quiet && p.a < 0.4f) continue;
+                taken.Add(Around(p, 0f, 0f, p.half * 2f - 8f, p.foot * 2f - 8f, size));
+                if (p.tag != null) taken.Add(Around(p, p.foot * 0.4f + p.tag.sizeDelta.x * 0.5f, p.foot, p.tag.sizeDelta.x, p.tag.sizeDelta.y, size));
+            }
+            foreach (var p in byWeight)
+            {
+                if (p.a <= 0f) continue;
+                bool was = p.above, ok = false;
+                for (int k = 0; k < 2 && !ok; k++)
+                {
+                    bool up = k == 0 ? was : !was;
+                    if (up && p.tag != null) continue;   // what waits there is written above
+                    var r = Around(p, 0f, (up ? 1f : -1f) * (p.foot + 24f), p.wide - 6f, 32f, size);
+                    if (taken.Exists(o => o.Overlaps(r))) continue;
+                    ok = true; p.above = up;
+                    if (p.label.alpha > 0.05f) taken.Add(r);
+                }
+                p.plate.anchoredPosition = new Vector2(0f, p.above ? p.foot + 42f : -p.foot - 4f);
+                float want = ok || lit == p.p.id ? 1f : 0f;
+                p.seen = p.set ? Mathf.MoveTowards(p.seen, want, Time.unscaledDeltaTime * 6f) : want;
+                p.label.alpha *= p.seen; p.label.blocksRaycasts = p.label.alpha > 0.5f;
+                p.set = true;
+            }
+        }
+
+        static Rect Around(Pin p, float x, float y, float w, float h, float size)
+        {
+            var at = p.spot + p.push;
+            return new Rect(at.x + (x - w * 0.5f) * size, at.y + (y - h * 0.5f) * size, w * size, h * size);
         }
 
         void TapPin(HearthCity.Place p)

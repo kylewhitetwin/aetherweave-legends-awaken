@@ -252,7 +252,7 @@ namespace Aetherweave
         void Backdrop(RectTransform view, HearthPlaces.View v)
         {
             bool act2 = Hearth.Act2;
-            var now = HearthPlaces.At(DateTime.Now.Hour);
+            var now = HearthCity.Time;
             var catcher = UI.Image(view, new Color(0, 0, 0, 0), UI.White, "Swipe"); catcher.raycastTarget = true; UI.Fill(catcher.rectTransform);
             Texture2D art = null; Color light; tone = Color.white;
             foreach (var n in HearthPlaces.ViewArt(act2, v, now, out light)) { art = Resources.Load<Texture2D>("Hearth/bg_" + n); if (art != null) break; }

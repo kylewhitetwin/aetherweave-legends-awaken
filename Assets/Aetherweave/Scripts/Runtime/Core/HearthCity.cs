@@ -8,7 +8,7 @@ namespace Aetherweave
     /// <summary>
     /// The Hearth on the city map, a beta (Kyle, 1 Jan 2027): the story's 3D Tonatitlan is the way in, each place opens its painting,
     /// and heroes are at their own places in their hours (HeroCityHours, from the retired 3D lodge). Off unless switched on in
-    /// Settings > Beta; off, the Hearth is as it was. Act 1 only: in Act 2 the Hearth is the camp, painted, with no map.
+    /// Settings > Testing; off, the Hearth is as it was. Act 1 only: in Act 2 the Hearth is the camp, painted, with no map.
     ///
     /// Kyle's rules: the map says everything at a glance, so nobody has to tap every place every day. A hero's picture stands on his
     /// place while he is there; the place is dim while he is out, and a tap only says when he is usually in. A place belonging to a
@@ -19,7 +19,7 @@ namespace Aetherweave
     {
         const string Key = "aw.beta.hearthCity", FrontKey = "aw.beta.hearthCity.front";
 
-        /// <summary>The beta's switch (Settings > Beta).</summary>
+        /// <summary>The beta's switch (Settings > Testing).</summary>
         public static bool Switch { get { return PlayerPrefs.GetInt(Key, 0) == 1; } set { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } }
         /// <summary>The Hearth opens on the city map now.</summary>
         public static bool On { get { return Switch && !Hearth.Act2; } }
@@ -28,7 +28,7 @@ namespace Aetherweave
 
         /// <summary>The map's test button: another hour than the clock's (-1: the clock's).</summary>
         [AutoStaticsCleanup] public static int TestHour = -1;
-        public static int Hour { get { return TestHour >= 0 ? TestHour : DateTime.Now.Hour; } }
+        public static int Hour { get { return TestHour >= 0 && Switch ? TestHour : DateTime.Now.Hour; } }
         public static HearthPlaces.Time Time { get { return HearthPlaces.At(Hour); } }
 
         // ---------- the places ----------
@@ -190,13 +190,20 @@ namespace Aetherweave
         public static bool AtPlace(CharacterData c, int hour, out HeroCityHours.Entry e)
         {
             e = default(HeroCityHours.Entry);
-            if (c == null || HearthDay.Pinned(c) || Favours.AskedBy(c)) return false;
-            foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { e = x; return true; }
+            if (c == null || HearthDay.Pinned(c)) return false;
+            foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { if (Asks(c)) return false; e = x; return true; }
             return false;
         }
 
+        /// <summary>He waits somewhere on the map with a favour to ask. (Favours.AskedBy says no in Test mode, where the map still shows them.)</summary>
+        static bool Asks(CharacterData c)
+        {
+            var card = Game.Card(c.id);
+            return Favours.Here().Exists(f => f.hero == card && !Favours.Done(f));
+        }
+
         /// <summary>He isn't by the fire now: he is at his own place. Never while the beta is off.</summary>
-        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && AtPlace(c, Hour, out e); }
+        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && (AtPlace(c, Hour, out e) || (!HearthDay.Pinned(c) && Asks(c))); }
 
         /// <summary>Your heroes at their own places there now.</summary>
         public static List<CharacterData> Here(Place p)
