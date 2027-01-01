@@ -63,6 +63,8 @@ namespace Aetherweave
             public bool shader;
             public Vector2[] px, uv;
             public Vector3[] verts;
+            public int[] tris;
+            public EnemyPuppet puppet;   // one picture with joints (an enemy with no set)
             // a flat sprite (enemies, and heroes without a chibi set)
             public bool flat;
             public bool mirror;   // a borrowed set drawn facing right, flipped to face the heroes
@@ -86,7 +88,7 @@ namespace Aetherweave
         }
 
         readonly List<Fig> figs = new List<Fig>();
-        [AutoStaticsCleanup] static int[] chibiTris;
+        [AutoStaticsCleanup] static int[] chibiTris, puppetTris;
 
         GameObject world, stageRoot;   // stageRoot: the place's own scenery, under world
         Camera cam;
@@ -540,6 +542,7 @@ namespace Aetherweave
                 set = ChibiSet.ForEnemy(u.enemy, out f.mirror, out f.tint);   // enemy sets face left; a borrowed one is mirrored and tinted
                 if (set == null) set = Borrowed(u.enemy, out f.mirror, out f.tint);
             }
+            if (set == null && !u.isHero && Settings.ChibiBattle) set = Puppet(f);
             if (set != null) MakeChibi(f, set);
             else MakeFlat(f);
             figs.Add(f);
@@ -585,15 +588,24 @@ namespace Aetherweave
             return s;
         }
 
+        /// <summary>An enemy with one picture and no set: the picture gets joints and acts (EnemyPuppet), at the size it stood before.</summary>
+        static ChibiSet Puppet(Fig f)
+        {
+            var art = f.u.Art; var t = art != null ? art.texture : null;
+            if (t == null || t.width != t.height || Mathf.Abs(art.rect.width - t.width) > 2f) return null;   // a picture on a shared sheet keeps its card
+            f.puppet = EnemyPuppet.For(art.name); f.tint = f.u.Tint;
+            return ChibiSet.OnePicture(art.name, t, t.width * ChibiH / EnemyH, t.width * f.puppet.feet / 10f);
+        }
+
         void MakeChibi(Fig f, ChibiSet set)
         {
-            if (chibiTris == null) chibiTris = ChibiMesh.Triangles();
-            int n = (ChibiMesh.Grid + 1) * (ChibiMesh.Grid + 1);
+            if (chibiTris == null) { chibiTris = ChibiMesh.Triangles(); puppetTris = EnemyPuppet.Triangles(); }
+            int grid = f.puppet != null ? EnemyPuppet.Grid : ChibiMesh.Grid, n = (grid + 1) * (grid + 1); f.tris = f.puppet != null ? puppetTris : chibiTris;
             f.actor = new ChibiActor(set);
             if (f.mirror) f.actor.mirrorMotion = true;   // he lunges and recoils toward the heroes
             f.px = new Vector2[n]; f.uv = new Vector2[n]; f.verts = new Vector3[n];
             f.mesh = new Mesh(); f.mesh.MarkDynamic();
-            f.mesh.vertices = f.verts; f.mesh.uv = f.uv; f.mesh.triangles = chibiTris;
+            f.mesh.vertices = f.verts; f.mesh.uv = f.uv; f.mesh.triangles = f.tris;
             f.t.gameObject.AddComponent<MeshFilter>().sharedMesh = f.mesh;
             var sh = Shader.Find("Aetherweave/ChibiSprite");
             f.shader = sh != null;
@@ -652,11 +664,11 @@ namespace Aetherweave
                 var c = a.Step(dt);
                 var set = a.set;
                 if (f.mat.mainTexture != set.tex[c.pose]) f.mat.mainTexture = set.tex[c.pose];
-                ChibiMesh.Build(set, c.pose, c, a.HeadLag, f.px, f.uv);
+                if (f.puppet != null) f.puppet.Build(a, c, set.Canvas, f.px, f.uv); else ChibiMesh.Build(set, c.pose, c, a.HeadLag, f.px, f.uv);
                 float k = ChibiH * f.scale / set.HeightPx;   // world units per canvas pixel
                 float u = ChibiH * f.scale / 300f;           // world units per stage px (the actor's offsets)
                 // the stage moves him to his target, so the actor's own sideways dash in the attack is dropped
-                float ox = a.Action == "attack" ? 0f : c.x * u, oy = c.y * u;
+                float ox = a.Action == "attack" ? 0f : c.x * u, oy = f.puppet != null ? 0f : c.y * u;
                 float mx = f.mirror ? -1f : 1f;
                 for (int i = 0; i < f.px.Length; i++) f.verts[i] = new Vector3(mx * (f.px[i].x * k + ox), -f.px[i].y * k + oy, 0f);
                 f.mesh.vertices = f.verts; f.mesh.uv = f.uv;
@@ -724,7 +736,7 @@ namespace Aetherweave
             f.castMat.renderQueue = 2002;
             f.castVerts = new Vector3[f.verts.Length];
             f.castMesh = new Mesh(); f.castMesh.MarkDynamic();
-            f.castMesh.vertices = f.castVerts; f.castMesh.uv = f.uv; f.castMesh.triangles = chibiTris;
+            f.castMesh.vertices = f.castVerts; f.castMesh.uv = f.uv; f.castMesh.triangles = f.tris;
             f.cast = new GameObject("CastShadow");
             f.cast.transform.SetParent(world.transform, false);
             f.cast.AddComponent<MeshFilter>().sharedMesh = f.castMesh;

@@ -55,6 +55,16 @@ namespace Aetherweave
             return s;
         }
 
+        /// <summary>An enemy drawn as one picture (EnemyPuppet): a set with that one picture for every pose, facing left. heightPx: how many
+        /// of its pixels make a chibi's height; feet: where he stands (pixels from the top).</summary>
+        public static ChibiSet OnePicture(string id, Texture2D t, float heightPx, float feet)
+        {
+            if (t == null) return null;
+            float n = t.width; var p = new SpritePoseJson { id = "idle", anchor = new[] { n * 0.5f, feet }, bbox = new[] { n * 0.02f, 0f, n * 0.98f, feet }, neck = new float[0], claws = new float[0] };
+            var s = new ChibiSet(id, new SpriteSetJson { name = id, hero = id, canvas = t.width, heightPx = heightPx, facing = "left", poses = new[] { p } });
+            s.poses["idle"] = p; s.tex["idle"] = t; return s;
+        }
+
         /// <summary>The hero's chibi set, or null when he has none or the battle style is Cards.</summary>
         public static ChibiSet ForHero(CharacterData h)
         {
@@ -128,6 +138,9 @@ namespace Aetherweave
         public float HeadLag { get { return springA; } }
         /// <summary>The action now playing ("" when idling).</summary>
         public string Action { get { return action; } }
+        /// <summary>Seconds into that action, and seconds of idling (both for EnemyPuppet).</summary>
+        public float Seconds { get { return t; } }
+        public float Life { get { return idleT; } }
 
         public ChibiActor(ChibiSet s) { set = s; ranged = s.data.ranged; idleT = Random.Range(0f, 3f); mirrorMotion = s.FacesLeft; }
         /// <summary>Left-facing art (an enemy): the offsets and leans come out mirrored, so "toward the enemy" is leftward.</summary>
