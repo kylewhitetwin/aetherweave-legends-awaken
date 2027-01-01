@@ -48,7 +48,7 @@ namespace Aetherweave
                     get = "The daily " + LoginUI.Title.ToLowerInvariant() + " (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
                 case ShopItemKind.Gold:
                     does = "The money of Tonatitlan, \"beans\" for short: real cacao beans, counted out in every market. Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
-                    get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
+                    get = "Daily missions, first wins in the campaign, events, towers, the Chinampa Fields, salvaging relics, and trading Aether Gems in the Shop."; break;
                 case ShopItemKind.SummonTicket:
                     does = "Pays for one summon on any hero banner instead of " + pull + " Aether Gems.";
                     get = "The Shop, events and their mini-games, towers, redeem codes, the Moonglint rebate exchange and the forge rebate on the weapon banner."; break;

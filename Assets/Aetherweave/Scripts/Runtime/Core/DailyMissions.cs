@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>
-    /// Three daily missions on the Events hub (log in, win battles, spend stamina), each worth Aether Gems.
+    /// Three daily missions on the Events hub (log in, win battles, spend stamina), each worth Aether Gems and cacao beans.
     /// They reset at midnight. Progress is read from the save's running totals (battles won, stamina spent),
     /// measured from where they stood when the day began, so no other code has to report to this.
     /// </summary>
@@ -48,15 +48,16 @@ namespace Aetherweave
         }
 
         public static int Reward { get { return Cfg.missionGems; } }
+        public static int Beans { get { return Cfg.missionBeans; } }
         public static int Progress(Mission m) { return Mathf.Clamp(m.count(), 0, m.goal); }
         public static bool Done(Mission m) { return Progress(m) >= m.goal; }
         public static bool Claimed(Mission m) { return S.missionClaimed.Contains(m.id); }
 
-        /// <summary>Pays a finished mission's gems once.</summary>
+        /// <summary>Pays a finished mission's gems and beans once.</summary>
         public static bool Claim(Mission m)
         {
             if (!Done(m) || Claimed(m)) return false;
-            S.gems += Reward;
+            S.gems += Reward; S.gold += Beans;
             S.missionClaimed.Add(m.id);
             WeeklyQuests.Count("dailyclaims");   // each daily claimed adds Weekly Points
             bool all = true; foreach (var x in All) if (!S.missionClaimed.Contains(x.id)) all = false;

@@ -70,7 +70,7 @@ The whole interface is restyled to the approved **Style 1: Sun Temple Relic** de
 - **Trial battles:** try a banner's featured heroes in a free fight before summoning. The first win pays 100 gems.
 - **Companion tips and recap:** your Home companion suggests what to do next (tap the bubble to go there), and after a few days away you get a "Previously in Aetherweave" recap.
 - **Music:** a battle theme for each chapter, a boss theme, and new impact and skill-ready sounds.
-- **Repeat clears:** the first 10 campaign repeats each day pay 25 gems; after that they pay gold and EXP only.
+- **Repeat clears:** winning a campaign battle again pays hero EXP, bond and sometimes seeds, but no gems, beans or Fang Crystals. The three daily missions pay 1,000 beans each instead (31 Dec).
 - **Five chapters, 30 stages:** Skyreach Isles gains two stages, then Duskwood, the Wyrmroot Hollows and the Loom of Night, with elite monsters, six more bound heroes and the Moth Weaver. A stage's first clear gives double hero EXP.
 - **Auto party** on Build Team and in battle prep (the five strongest heroes).
 - **Hero page:** a full-screen art viewer (zoom, pan, outfits, backdrops, voice line, **photo mode** that saves to the gallery), ‹ › arrows and swipes to flip between heroes, gently moving art, favourite and lock toggles (Auto team keeps locked heroes), a level-up preview, and stat-change previews with best-fit badges in the equipment dropdowns. Weapons and relics are equipped from dropdowns on the Stats tab. Class weapons fit the whole class, and a signature weapon fits its own hero only.

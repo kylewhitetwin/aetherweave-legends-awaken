@@ -106,7 +106,7 @@ namespace Aetherweave
                 bool quiet = eng.Yielded;   // the story took over (11-27): nothing to cheer
                 int starGems = Game.SetStars(main.id, 3) < 3 ? cfg.threeStarGems : 0;
                 gems += starGems;
-                int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
+                int gold = first || cfg.repeatBeans ? cfg.goldBase + stage.level * cfg.goldPerLevel : 0;   // repeats pay none: the daily missions do (Kyle, 31 Dec)
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
                 Game.Save.gems += gems; Game.Save.gold += gold; Game.Save.fangCrystals += fangs;
@@ -139,7 +139,7 @@ namespace Aetherweave
                     rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
                 }
                 if (fangs > 0) rewards.Add(new ResultsUI.Reward(Game.DB.fangIcon != null ? Game.DB.fangIcon : UI.Diamond, Color.white, "×" + fangs, "Fang Crystals"));
-                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
+                if (gold > 0) rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 if (!quiet)
                 {
@@ -151,6 +151,7 @@ namespace Aetherweave
                 int gemsLeft = Game.RepeatGemsLeft();
                 // owner, 20 Dec: "First clear!" is a tag on the stage plaque, Account EXP a reward; only what's left stays as a (bigger) note
                 if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
+                if (!first && !cfg.repeatBeans) notes.Add("Gems and beans are paid for a first clear only");
                 var seedNote = Farm.StageSeeds(stage.isBoss, first);   // the Chinampa Fields' seeds
                 if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
                 if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");

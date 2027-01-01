@@ -957,7 +957,7 @@ namespace Aetherweave
             if (Save.repeatGemsDate != Today) { Save.repeatGemsDate = Today; Save.repeatGemsToday = 0; }
             if (cfg.repeatGemsDailyCap > 0 && Save.repeatGemsToday >= cfg.repeatGemsDailyCap) return 0;
             Save.repeatGemsToday++;
-            return cfg.repeatGems;
+            return cfg.repeatGems;   // 0 since 31 Dec: repeats pay no gems
         }
 
         /// <summary>Fang Crystals for the repeat clear just counted by RepeatGems: only the last one of the day that pays (Kyle, 30 Dec).</summary>
@@ -973,7 +973,7 @@ namespace Aetherweave
         public static int RepeatGemsLeft()
         {
             var cfg = DB.battle;
-            if (cfg.repeatGemsDailyCap <= 0) return -1;
+            if (cfg.repeatGemsDailyCap <= 0 || cfg.repeatGems <= 0) return -1;
             return Save.repeatGemsDate != Today ? cfg.repeatGemsDailyCap : Mathf.Max(0, cfg.repeatGemsDailyCap - Save.repeatGemsToday);
         }
 

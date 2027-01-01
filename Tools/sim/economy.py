@@ -25,8 +25,8 @@ def _p(i, k, none=0): return _shop[i].get(k, none) if i in _shop else none
 CFG = dict(
     # gems and the like
     startingGems=3000, dailyGems=200, loginDay7Gems=200, loginFangs=[3, 3, 4, 3, 3, 4, 6],
-    missionGems=40, missions=3,
-    stages=147, fights=91, firstClearGems=100, firstClearFangs=1, threeStarGems=20, repeatGems=15, repeatFangs=1, repeatGemsDailyCap=10,
+    missionGems=40, missionBeans=1000, missions=3,
+    stages=147, fights=91, firstClearGems=100, firstClearFangs=1, threeStarGems=20, repeatGems=0, repeatFangs=0, repeatBeans=0, repeatGemsDailyCap=10,   # repeats pay nothing since 31 Dec; repeatBeans=1 puts the beans back
     goldBase=30, goldPerLevel=14, storyGems=30, stories=154 + 6,
     mailGems=1000, mailFangs=10, codeGems=200, codeTickets=1, codeFangs=5,
     pathGems=1850, pathTickets=5, pathFangs=6,
@@ -110,7 +110,8 @@ def run(p, days, rng, goal=None):
         rg = reps if not C["repeatGemsDailyCap"] else min(reps, int(C["repeatGemsDailyCap"]))
         gems += rg * C["repeatGems"]
         if C["repeatGemsDailyCap"] and rg >= C["repeatGemsDailyCap"]: fangs += C["repeatFangs"]
-        gold += reps * (C["goldBase"] + lvl * C["goldPerLevel"])
+        gold += C["missions"] * C["missionBeans"]
+        gold += C["repeatBeans"] * reps * (C["goldBase"] + lvl * C["goldPerLevel"])
         r = min(4 if p["battles"] < 10 else 8, C["stories"] - read); read += r; gems += r * C["storyGems"]
         if day <= p["towerDays"]:
             gems += C["towerGems"] / p["towerDays"]; tickets += C["towerTickets"] / p["towerDays"]; fangs += C["towerFangs"] / p["towerDays"]

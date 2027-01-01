@@ -395,9 +395,12 @@ namespace Aetherweave
         public int firstClearGems = 100;   // a quarter of the gem rewards became Fang Crystals (Kyle, 30 Dec)
         [Tooltip("Fang Crystals for a campaign mission's first clear.")]
         public int firstClearFangs = 1;
-        public int repeatGems = 15;
-        [Tooltip("Fang Crystals for the day's last repeat clear that pays (the tenth).")]
-        public int repeatFangs = 1;
+        [Tooltip("Aether Gems for winning a campaign battle again. 0 = none: nobody should need to grind or leave the game running (Kyle, 31 Dec).")]
+        public int repeatGems = 0;   // was 15
+        [Tooltip("Fang Crystals for the day's last repeat clear that pays gems. 0 = none.")]
+        public int repeatFangs = 0;   // was 1
+        [Tooltip("Whether winning a campaign battle again pays beans. Off: the daily missions pay them instead (Kyle, 31 Dec).")]
+        public bool repeatBeans = false;
         [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]
         public int repeatGemsDailyCap = 10;
         public int goldBase = 30;   // ÷10 with cacao beans
@@ -460,6 +463,8 @@ namespace Aetherweave
         [Header("Daily missions")]
         [Tooltip("Aether Gems for each daily mission.")]
         public int missionGems = 40;   // was 20 (Kyle, 31 Dec)
+        [Tooltip("Cacao beans for each daily mission, in place of what repeating campaign battles used to pay.")]
+        public int missionBeans = 1000;
         [Tooltip("Battles to win for the daily mission.")]
         public int missionWins = 3;
         [Tooltip("Stamina to spend for the daily mission.")]

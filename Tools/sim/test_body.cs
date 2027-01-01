@@ -360,13 +360,18 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   db.bonusStories.Clear(); SetSave.Invoke(null,new object[]{keep}); }
 // repeat clears pay gems only for the first few each day
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  int kg=db.battle.repeatGems, kf=db.battle.repeatFangs;
+  Check(kg==0&&kf==0&&!db.battle.repeatBeans,"a repeated campaign battle pays no gems, Fangs or beans"); SetSave.Invoke(null,new object[]{Game.NewSave()});
+  Check(Game.RepeatGems()==0&&Game.RepeatFangs()==0&&Game.RepeatGemsLeft()==-1,"and says nothing of a daily count");
+  { var dm=DailyMissions.All[0]; int g0=Game.Save.gems, b0=Game.Save.gold; bool c1=DailyMissions.Claim(dm), c2=DailyMissions.Claim(dm); Check(c1&&!c2&&Game.Save.gems==g0+40&&Game.Save.gold==b0+1000,"a daily mission pays 40 gems and 1,000 beans, once"); }
+  db.battle.repeatGems=15; db.battle.repeatFangs=1;   // the daily count still works if repeats ever pay again
   SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;
   int fg=0, fgAt=0; for(int i=0;i<15;i++){ paid+=Game.RepeatGems(); int q=Game.RepeatFangs(); fg+=q; if(q>0) fgAt=i+1; }
   Check(fg==db.battle.repeatFangs && fgAt==db.battle.repeatGemsDailyCap,"the day's tenth repeat clear, and only that one, gives a Fang Crystal ("+fg+" at "+fgAt+")");
   { int g1=Game.Save.gems, f1=Game.Save.fangCrystals; string said=Shop.Grant(new ShopItem{kind=ShopItemKind.Gems,amount=400,fangs=2},null); Check(Game.Save.gems==g1+400&&Game.Save.fangCrystals==f1+2&&said.Contains("2 Fang Crystals"),"the Aether Chest gives 400 gems and 2 Fang Crystals ("+said+")"); }
   Check(paid==db.battle.repeatGems*db.battle.repeatGemsDailyCap && Game.RepeatGemsLeft()==0,"repeat gems stop after "+db.battle.repeatGemsDailyCap+" clears a day ("+paid+")");
   Game.Save.repeatGemsDate="2000-01-01"; Check(Game.RepeatGemsLeft()==db.battle.repeatGemsDailyCap && Game.RepeatGems()==db.battle.repeatGems,"the count resets the next day");
-  SetSave.Invoke(null,new object[]{keep}); }
+  db.battle.repeatGems=kg; db.battle.repeatFangs=kf; SetSave.Invoke(null,new object[]{keep}); }
 // Weaver's Path: days open one by one, claims pay once, 24 claims give the 4-Star Selector
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
   var ws=Game.NewSave(); ws.allUnlocked=true; SetSave.Invoke(null,new object[]{ws});
