@@ -64,6 +64,7 @@ stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
           ("L", {"kind": "Choice", "speaker": "ollin", "text": "", "choices": [{"text": "I'll keep him safe.", "reply": ""}, {"text": "I'll try. No promises on sensible.", "reply": ""}]}),
           ("L", {"kind": "Say", "speaker": "ollin", "text": "That's all I ask.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "High on the temple steps, a figure in red and gold stands watching them go. He doesn't wave. He doesn't leave, either.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The crew go down the long stairs to the water. Ollin waves from the gate the whole way, and keeps waving after that.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "...Is he still waving?", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Yes.", "choices": [], "enter": "fade", "at": "center"}),
@@ -99,8 +100,8 @@ stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
           ("L", {"kind": "Say", "speaker": "rowan", "text": "The red berries are fine!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "Then eat them and tell me how you feel.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "When the lake runs low I fish the whole coast. If you need a good nose down there, follow the smell of grilled fish.", "choices": []}),
-          ("L", {"kind": "Narrate", "speaker": "", "text": "He poles away, already watching the water for fish.", "choices": []}),
           ("L", {"kind": "Stage", "speaker": "pizo", "text": "", "exit": "walk", "choices": []}),
+          ("L", {"kind": "Narrate", "speaker": "", "text": "He poles away, already watching the water for fish.", "choices": []}),
       ]))
 
 stage("2-3", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
@@ -175,14 +176,14 @@ stage("2-6", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], 
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tlachi is already drawing his tepoztopilli.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Already on it.", "choices": [], "emotion": "serious"}),
       ]),
-      ("Smoke on the Jungle Road", "dusk", [
+      ("Smoke on the Jungle Road", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Afterwards, the raiders scatter into the trees, dragging what sacks they can. One of the hounds stops at the edge of the square, looks back at Tezca's orange feather, and is gone.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "They're not running far. They're regrouping.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Then we have until they do. The granary's on fire!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "right"}),
       ]))
 
 stage("2-7", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
-      ("The Village Burns", "dusk", [
+      ("The Village Burns", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Flames climb the granary walls. Villagers pass jars of water from hand to hand, but it isn't enough.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "My children hid in there when the raiders came! All three of them!", "choices": [], "name": "Village Woman", "emotion": "sad", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Above the doorway, the main roof beam cracks. If it falls, nobody gets out.", "choices": []}),
@@ -197,7 +198,7 @@ stage("2-7", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
           ("L", {"kind": "Narrate", "speaker": "", "text": "Reyn runs in under the badger's arm. Behind the crew, the raiders' beasts come back for the last of the maize.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Keep them away from that door!", "choices": [], "emotion": "yelling"}),
       ]),
-      ("The Village Burns", "dusk", [
+      ("The Village Burns", "village_burning", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The beasts are gone. Reyn comes out of the smoke with a child under each arm and a third on his back.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "One, two, three. That's everyone. You can let go!", "choices": [], "emotion": "surprised", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The badger steps back. The roof comes down with a roar, and nobody is under it.", "choices": []}),

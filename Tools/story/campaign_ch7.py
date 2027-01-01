@@ -58,9 +58,10 @@ stage("7-1", "Atlaco's Legend", 50, 1.0, [], "",
       ]))
 
 stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
-      ("Into the Mangroves", "jungle_river", [
+      ("Into the Mangroves", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Two days later. The shore has dissolved into grey roots like fingers, and water the colour of cacao. Somewhere in the middle of it, if Atlaco's grandmother was right, is a sunken city.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "marrek", "text": "This is as far as she goes. I'll wait at the river mouth. From here, you wade.", "choices": [], "enter": "fade", "at": "left"}),
+          ("L", {"kind": "Stage", "speaker": "marrek", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It's waist-deep for most of them. It's chest-deep for Pizo, who says nothing at all, very loudly.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "Pizo? Are you all right?", "choices": [], "enter": "fade", "at": "right"}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "I'm counting.", "choices": [], "emotion": "frightened", "enter": "fade", "at": "centerleft"}),
@@ -73,7 +74,7 @@ stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Stay close together. Nobody splash.", "choices": [], "emotion": "serious", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then, on both sides, the roots begin to move.", "choices": []}),
       ]),
-      ("Into the Mangroves", "jungle_river", [
+      ("Into the Mangroves", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The beasts are gone. But they didn't run from the crew. Something pulled the last one under, and it never came up.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "The fin goes round them in a circle. Once. Twice. Closer. Pizo climbs up onto Xico's shoulders, shaking, and Xico lets him.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "It stops. The water goes flat. Then a shark rises out of it, an arm's length from Tezca: grey, scarred, and full of teeth.", "choices": []}),
@@ -91,7 +92,7 @@ stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
       ]))
 
 stage("7-3", "The Stone Heads", 52, 1.2, [[RJ, DM], [RW, DM, RJ]], "",
-      ("The Stone Heads", "jungle_river", [
+      ("The Stone Heads", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Xook swims in front, and the crew wades behind. By noon there's cut stone under their feet, just below the water. Somebody built a road here, a very long time ago.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then the trees open. In a clearing of black water stand giant heads of dark stone, taller than houses, sunk to the chin in the mud. Their blank eyes stare over the water.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tzayul", "text": "Who were they?", "choices": [], "emotion": "awe", "enter": "fade", "at": "left"}),
@@ -102,7 +103,7 @@ stage("7-3", "The Stone Heads", 52, 1.2, [[RJ, DM], [RW, DM, RJ]], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "My family has never been here. Nobody's been here.", "choices": [], "emotion": "confused"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Behind them, the water stirs. Something with too many legs climbs onto a stone chin.", "choices": []}),
       ]),
-      ("The Stone Heads", "jungle_river", [
+      ("The Stone Heads", "flooded_forest", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "The last beast goes under, and takes Pizo with it. There isn't even time to shout. A grey fin goes past like a thrown spear.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Then Xook comes up with Pizo under one arm, like a parcel, and sets him down on a stone chin, very gently.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "...You've got a lot of teeth.", "choices": [], "emotion": "frightened", "enter": "fade", "at": "left"}),
@@ -234,6 +235,7 @@ stage("7-8", "What He Read", 57, 1.3, [[KA]], "",
           ("L", {"kind": "Say", "speaker": "kael", "text": "He will ask if I fought you. I did.", "choices": [], "emotion": "serious", "enter": "fade", "at": "right"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He stands, and sheathes his sword.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "He won't ask what I read.", "choices": []}),
+          ("L", {"kind": "Stage", "speaker": "kael", "text": "", "exit": "walk", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He walks away along the beach without turning round.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "pizo", "text": "He knows a lot more words than one.", "choices": [], "emotion": "surprised", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "He's starting to use them.", "choices": [], "enter": "fade", "at": "centerright"}),
@@ -300,7 +302,7 @@ stage("7-10", "By the Door", 58, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "That's where we go next.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Huemac looks at the five shards, and his pride turns, slowly, into something closer to fear.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Go to bed, Tezca.", "choices": [], "name": "Huemac", "emotion": "sad"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "palace", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "palace_hall_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "That night. In the dark corridor outside Tezca's room, Huemac lowers himself to the floor in his armour, the jade sword across his knees, the way he did when Tezca was small and sick.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "On the other side of the curtain, Tezca is awake. He knows those footsteps.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "For a long time there is only breathing, on both sides of the cloth.", "choices": []}),

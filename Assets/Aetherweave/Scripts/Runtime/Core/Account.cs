@@ -38,12 +38,12 @@ namespace Aetherweave
 
         static long RegenTicks { get { return (long)(Mathf.Max(0.05f, DB.staminaRegenMinutes) * TimeSpan.TicksPerMinute); } }
 
-        /// <summary>Where natural refill stops: the maximum and its overflow (Kyle, 31 Dec). Drinks and level-ups can still go past it.</summary>
-        public static int StaminaTop { get { return MaxStamina + Mathf.RoundToInt(MaxStamina * Mathf.Max(0f, DB.staminaOverflow)); } }
+        /// <summary>Where natural refill stops: the maximum, and then the overflow, 14 days of it (Kyle, 31 Dec). Drinks and level-ups can still go past it.</summary>
+        public static int StaminaTop { get { return MaxStamina + (int)(Mathf.Max(0f, DB.staminaOverflowDays) * TimeSpan.TicksPerDay / OverTicks); } }
 
         static long OverTicks { get { return (long)(RegenTicks * (double)Mathf.Max(1f, DB.staminaOverflowSlow)); } }
 
-        /// <summary>Applies regeneration since the last check: full speed up to the maximum, then slower up to StaminaTop, so a day away isn't wasted.</summary>
+        /// <summary>Applies regeneration since the last check: full speed up to the maximum, then slower up to StaminaTop, so time away isn't wasted.</summary>
         public static void Tick()
         {
             if (S == null || DB == null) return;

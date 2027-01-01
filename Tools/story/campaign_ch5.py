@@ -41,7 +41,7 @@ def card(name, bg, text):
 
 
 stage("5-1", "Elden's Desk", 32, 1.0, [], "home",
-      ("Elden's Desk", "school", [
+      ("Elden's Desk", "archive_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, and a long desk buried in notes. Elden asked them to come. His cacao has gone cold, and his chair is empty.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Elden? He asked for us. He's never late for anything.", "choices": [], "emotion": "confused", "enter": "fade", "at": "left"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Something yellow drops from the ceiling beams and lands on the desk: a gecko, with a paintbrush in his tail.", "choices": []}),
@@ -50,6 +50,7 @@ stage("5-1", "Elden's Desk", 32, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "nilo", "text": "I don't know. He was reading out loud, arguing with the book, the way he does. Then the whole room went white. When I could see again, his chair was empty.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Tezca looks at the Weaver. They both know that light. It's the light that brought the Weaver here.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "tezca_prince", "text": "", "choices": [{"text": "Someone summoned him.", "reply": "That's what I'm afraid of."}, {"text": "Was it our Sunstone?", "reply": "It can't be. It's under guard, day and night."}]}),
+          ("L", {"kind": "Stage", "speaker": "rowan", "text": "", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Running feet. A small mouse in a runner's sash skids round the shelves, can't stop, and slides under the desk.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "tavi", "text": "Prince Tezca! Message from Itzel! The Sunstone hummed all night. She says it was answering another shard, far away to the south. Somebody used it.", "choices": [], "emotion": "surprised", "enter": "run", "at": "centerright"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Nilo holds up a page from the desk. The ink is still fresh.", "choices": []}),
@@ -78,6 +79,7 @@ stage("5-2", "Ari at the Oar", 32, 1.0, [], "home",
           ("L", {"kind": "Narrate", "speaker": "", "text": "A long pause. Tlachi takes off his pack. He puts a hand on Tezca's shoulder.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "hector", "text": "Bring the owl back. Bring yourself back.", "choices": []}),
           ("L", {"kind": "Choice", "speaker": "ari", "text": "", "choices": [{"text": "How fast is she?", "reply": "Faster than gossip!"}, {"text": "Can she really carry all of us?", "reply": "I once carried a tapir, his canoe, and his opinion of my singing. You're nothing."}]}),
+          ("L", {"kind": "Stage", "speaker": "hector", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They push off. Tlachi stands on the landing until he is very small. Out on the water, Ari's grin fades.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "One more thing. Those foreign ships, with sails like white wings? They stopped at Ek'chan before they ever came near your city. I heard it in three harbours.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "What did they want there?", "choices": [], "emotion": "confused"}),
@@ -106,6 +108,7 @@ stage("5-3", "Jungle Cliffs", 33, 1.1, [[RW, C], [RW, C, C]], "sea",
           ("L", {"kind": "Say", "speaker": "ari", "text": "By singing! The sea likes a good song.", "choices": [], "emotion": "happy", "enter": "fade", "at": "center"}),
           ("L", {"kind": "Say", "speaker": "tavi", "text": "That's not how steering works.", "choices": [], "emotion": "confused"}),
           ("L", {"kind": "Say", "speaker": "ari", "text": "It's how my steering works. Eat your fish.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Stage", "speaker": "", "text": "", "exit": "fade", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Later, when the others are asleep, Tavi is still on watch. So is the Weaver. Down by the canoe, Ari is singing very quietly. It isn't a rowing song. It's a list of names. Twenty of them.", "choices": []}),
       ]))
 
@@ -159,6 +162,7 @@ stage("5-6", "King K'inich", 36, 1.0, [], "",
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "Now you know. Please let him go.", "choices": [], "emotion": "serious"}),
           ("L", {"kind": "Say", "speaker": "", "text": "No.", "choices": [], "name": "K'inich"}),
           ("L", {"kind": "Say", "speaker": "rowan", "text": "He teaches children to read!", "choices": [], "emotion": "yelling", "enter": "fade", "at": "centerleft"}),
+          ("L", {"kind": "Stage", "speaker": "rowan", "text": "", "emotion": "serious", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "And now he lets my city sleep at night. A moon ago the white ships came back. They sat off my coast for two days, watching us. When they come again, they will see something on my roof that frightens them.", "choices": [], "name": "K'inich"}),
           ("L", {"kind": "Choice", "speaker": "", "text": "", "choices": [{"text": "Chaining someone isn't protection.", "reply": "Easy words, from a prince with an army behind him."}, {"text": "We can help you against the ships.", "reply": "Tonatitlan's help has always come with a tribute basket."}], "name": "K'inich"}),
           ("L", {"kind": "Say", "speaker": "tezca_prince", "text": "We've met the one who speaks for those ships. A mockingbird called Neli. She...", "choices": [], "emotion": "serious"}),
@@ -304,7 +308,7 @@ stage("5-10", "Friendship Between Nations", 39, 1.0, [], "",
       ]))
 
 stage("5-11", "Home Again", 40, 1.0, [], "home",
-      ("Home Again", "school", [
+      ("Home Again", "archive_night", [
           ("L", {"kind": "Narrate", "speaker": "", "text": "Five days later, the palace archive. The crew comes in sunburnt, salty and very tired, and stops.", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Elden is at his desk, with a fresh cup of cacao at his elbow. He looks up.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "elden", "text": "There you are! Five days! I've been worried sick.", "choices": [], "emotion": "happy", "enter": "fade", "at": "left"}),
@@ -337,7 +341,7 @@ stage("5-11", "Home Again", 40, 1.0, [], "home",
           ("L", {"kind": "Say", "speaker": "xico", "text": "Durgan.", "choices": [], "emotion": "happy"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "They grin at each other. Then they remember to glare.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "", "text": "Rest. One night. Then we talk about Chalchapan.", "choices": [], "name": "Huemac", "emotion": "serious"}),
-          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "school", "choices": []}),
+          ("L", {"kind": "Background", "speaker": "", "text": "", "bg": "archive_night", "choices": []}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "That evening, Tavi takes the long way round the archive, as always. Then he stops, turns round, and takes the short way. Elden has left the curtain open, and there are two cups of cacao on the desk.", "choices": []}),
       ]))
 

@@ -155,7 +155,7 @@ namespace Aetherweave
                 case "Fang Crystals": body = Describe(ShopItemKind.FangCrystal); break;
                 case "Moonglints": body = Describe(ShopItemKind.Moonglint); break;
                 case "Stamina":
-                    body = "<color=#e3b341><b>What it does</b></color>\nEvent battles cost stamina. It refills by itself over time: " + Account.NextText + ". Once full it keeps filling at half speed, up to " + Account.StaminaTop + ".\n\n<color=#e3b341><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
+                    body = "<color=#e3b341><b>What it does</b></color>\nEvent battles cost stamina. It refills by itself over time: " + Account.NextText + ". Once full it keeps filling at half speed for " + Game.DB.staminaOverflowDays.ToString("0.#") + " days, up to " + Account.StaminaTop.ToString("N0") + ".\n\n<color=#e3b341><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
                     break;
                 case "Forge rebate":
                     var g = Game.DB.gacha;

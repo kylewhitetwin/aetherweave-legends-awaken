@@ -205,8 +205,8 @@ namespace Aetherweave
         public int staminaPerLevel = 2;
         [Tooltip("Minutes to regain one stamina.")]
         public float staminaRegenMinutes = 4f;
-        [Tooltip("Overflow: how far stamina keeps refilling past the maximum, as a share of it (1 = a second full bar). 0 = it stops at full.")]
-        public float staminaOverflow = 1f;
+        [Tooltip("Overflow: how many days stamina keeps refilling past the maximum. 0 = it stops at full.")]
+        public float staminaOverflowDays = 14f;
         [Tooltip("Overflow refills this many times slower than the normal bar.")]
         public float staminaOverflowSlow = 2f;
         [Tooltip("Gem price of a full stamina refill.")]
