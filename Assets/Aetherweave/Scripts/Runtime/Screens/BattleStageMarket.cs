@@ -15,7 +15,7 @@ namespace Aetherweave
         /// <summary>Whether this is a place with the new look. A test copy: Tonatitlan's market on a clear day.</summary>
         public static bool Rebuilt(StageChoice c)
         {
-            return c.kind == StageKind.City && c.hour == StageHour.Day && c.mood == StageMood.Clear
+            return (c.kind == StageKind.City || c.kind == StageKind.Gardens) && c.hour == StageHour.Day && c.mood == StageMood.Clear
                 && (c.dress & (StageDress.Harbour | StageDress.Drums | StageDress.Held | StageDress.Festival)) == 0;
         }
 
@@ -30,7 +30,7 @@ namespace Aetherweave
             sun = new Color(1f, 0.90f, 0.72f); power = 1.52f; tilt = 37f; turn = 84f;
             AmbientSky = new Color(0.42f, 0.52f, 0.72f); AmbientEquator = new Color(0.46f, 0.49f, 0.58f); AmbientGround = new Color(0.46f, 0.38f, 0.30f);
             FogColor = new Color(0.80f, 0.86f, 0.88f); moteTint = new Color(1f, 0.92f, 0.70f);
-            FogStart = 27f; FogEnd = 112f;
+            FogStart = 27f; FogEnd = 112f; airMist = new Vector4(0.9f, 0.16f, 26f, 0.16f); mistTint = new Color(0.90f, 0.90f, 0.86f); distance = 0.6f; BlurFrom = 30f; BlurTo = 85f;
             Grade.exposure = 0.24f; Grade.contrast = 13f; Grade.saturation = 8f; Grade.temperature = 1f; Grade.bloom = 0.7f; Grade.vignette = 0.22f;
         }
 
@@ -69,6 +69,7 @@ namespace Aetherweave
             sack = WornMat(ProtoTextures.Sand(), null, new Color(1f, 0.98f, 0.94f), 0f, new Vector4(0.25f, 0.4f, 0.4f, 0.04f), grime, Clouds);      // plain cloth and goods: the paint is in the mesh
             ground = GroundMat(CityTex.Load("stone_paving"), CityTex.LoadNormal("stone_paving"), ProtoTextures.Dirt(), new Color(0.99f, 0.95f, 1.02f), 1f, new Color(0.84f, 0.70f, 0.58f), new Vector4(0.26f, 0f, 1f, 0f), Clouds);
             var sheet = CityTex.Load("market_goods"); if (sheet != null) { sheet.wrapMode = TextureWrapMode.Clamp; goods = LeafMat(sheet, new Color(1f, 0.98f, 0.95f), Clouds); k.flat.Add(goods); }
+            if (Gardens) GardenSurfaces(k);
             k.flat.Add(ground); k.flat.Add(town.window); k.flat.Add(town.door); k.flat.Add(leaves);
             k[sack].color = new Color(0.86f, 0.70f, 0.46f);       // goods nobody painted are maize and meal
             leaves.color = new Color(0.86f, 0.92f, 0.66f);
@@ -444,14 +445,17 @@ namespace Aetherweave
 
         // ================================================================ sky, townsfolk, and what moves
 
+        void Sky(Transform root, Color tint)
+        {
+            var t = CityTex.Load("sky_pano_day"); if (t == null) return;
+            var b = new StageMesh.Builder(); StageDraw.Panel(b, 0f, -6f, 135f, 420f, 84f, new Vector2(0f, 0.02f), new Vector2(1.25f, 0.98f), Color.white);
+            t.wrapMode = TextureWrapMode.Repeat; Piece("Sky", b.ToMesh("Sky"), Unlit(t, tint, 1500), root, false);
+        }
+
         void FreshBackdrop(Near k, Transform root)
         {
-            var t = CityTex.Load("sky_pano_day");
-            if (t != null)
-            {
-                var b = new StageMesh.Builder(); StageDraw.Panel(b, 0f, -6f, 135f, 420f, 84f, new Vector2(0f, 0.02f), new Vector2(1.25f, 0.98f), Color.white);
-                t.wrapMode = TextureWrapMode.Repeat; Piece("Sky", b.ToMesh("Sky"), Unlit(t, new Color(1f, 0.97f, 0.90f), 1500), root, false);
-            }
+            if (Gardens) { GardenBackdrop(k, root); return; }
+            Sky(root, new Color(1f, 0.97f, 0.90f));
             // the city's other temples, far off in the haze
             SmallTemple(k, stone, town, At(-31f, 0f, 66f), 6f, 19f, 6, 2.1f); SmallTemple(k, stone, town, At(36f, 0f, 74f), -5f, 23f, 6, 2.5f); SmallTemple(k, stone, town, At(-66f, 0f, 70f), 4f, 16f, 5, 2f);
             // people who ran over the bridge, packed on the other bank; more look out of doors and down from the roofs (FreshHouse)
@@ -482,6 +486,7 @@ namespace Aetherweave
 
         void FreshPaint(StageMesh.Builder b)
         {
+            if (!Gardens)
             // trodden straw in heaps on the stones
             for (int i = 0; i < (detail == 0 ? 5 : 11); i++)
             {
@@ -498,6 +503,7 @@ namespace Aetherweave
                 int i = b.Count; var g = f.at + new Vector3(0f, 0.012f, 0f) + StageDraw.Right * 0.2f; Vector3 u = StageDraw.Right * 0.85f, v = StageDraw.Away * 0.26f; b.Quad(g - u - v, g - u + v, g + u + v, g + u - v, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
                 for (int j = 0; j < 4; j++) b.col[i + j] = new Color(0.08f, 0.06f, 0.10f, 0.6f);
             }
+            if (Gardens) { GardenLitter(b); Horizon(b); return; }
             // petals, husks and straw on the ground
             var bits = new[] { new Color(0.93f, 0.55f, 0.12f), new Color(0.90f, 0.76f, 0.42f), new Color(0.78f, 0.24f, 0.14f), new Color(0.55f, 0.58f, 0.24f), new Color(0.86f, 0.74f, 0.46f) };
             for (int i = 0; i < (detail == 0 ? 60 : 170); i++)
@@ -505,7 +511,12 @@ namespace Aetherweave
                 float near = i % 3 == 0 ? Roll(-5.5f, 6.5f) : Roll(4.6f, 7f), s = i % 2 == 0 ? Roll(-15f, -3f) : Roll(3f, 17f), w = Roll(0.10f, 0.24f);
                 var c = bits[i % bits.Length]; c.a = 0.95f; StageDraw.Lie(b, s, 0.013f, near, w * (i % 4 == 1 ? 2.2f : 1f), w * 0.8f, c);
             }
-            // haze along the horizon, so the city melts into the sky
+            Horizon(b);
+        }
+
+        /// <summary>Haze along the horizon, so the city melts into the sky.</summary>
+        void Horizon(StageMesh.Builder b)
+        {
             var solid = new Vector2(0.5f, 0.5f); var h0 = FogColor; var h1 = FogColor; h1.a = 0f;
             b.ColoredQuad(At(-200f, -6f, 128f), At(-200f, 3f, 128f), At(200f, 3f, 128f), At(200f, -6f, 128f), h0, h0, h0, h0, solid);
             b.ColoredQuad(At(-200f, 3f, 128f), At(-200f, 15f, 128f), At(200f, 15f, 128f), At(200f, 3f, 128f), h0, h1, h1, h0, solid);
@@ -516,7 +527,9 @@ namespace Aetherweave
 
         void FreshEffects(Transform root)
         {
-            Crowd(root);
+            if (Gardens) { GardenEffects(root); return; }
+            Crowd(root); SunGlow(root, -24f, 6f, 40f, 22f, 0.40f);
+            Sunbeams(root, new[,] { { -8.2f, 9.5f, 2.6f }, { 1.4f, 16f, 2.6f }, { 9.4f, 10f, 2.6f } }, 0.11f);
             washB = Batch("Washing", Wash, Unlit(ProtoTextures.Sand(), Color.white, 2700), root);
             if (detail > 0) birdB = Batch("Birds", Birds * 2, Unlit(null, new Color(0.20f, 0.18f, 0.22f, 0.85f), 2992), root);
         }

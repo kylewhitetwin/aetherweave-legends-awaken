@@ -63,4 +63,39 @@ float3 AwWeather(float3 c, float3 w, float3 n, float4 age, float3 grime)
 
 // shade gathers where a wall meets the street
 float AwFoot(float3 w, float3 n) { return lerp(1.0, lerp(0.58, 1.0, smoothstep(-0.05, 0.85, w.y)), 1.0 - abs(n.y)); }
+
+// Air between us and a thing: far away it loses contrast and colour, and mist lies low. mist = top (m), strength, where it starts (m from
+// the camera), unused; tint = its colour, w = how strongly distance tells
+float3 AwAir(float3 c, float3 w, float3 eye, float t, float4 mist, float4 tint)
+{
+    float d = length(eye - w);
+    float away = saturate((d - 27.0) / 34.0) * tint.w;
+    float g = dot(c, float3(0.33, 0.45, 0.22));
+    c = lerp(c, lerp(float3(g, g, g), c, 0.45) * 0.55 + tint.rgb * 0.38, away * 0.72);
+    float low = saturate((mist.x - w.y) / max(mist.x + 0.5, 0.1)) * saturate((d - mist.z) / 14.0);
+    float drift = AwNoise3((w.xz + float2(t * 0.42, t * 0.16)) / 5.5);
+    return lerp(c, tint.rgb, saturate(mist.y * low * (0.25 + 1.3 * drift)));
+}
+// how much softer a far thing's picture is (mip levels)
+float AwSoft(float3 w, float3 eye, float far_) { return saturate((length(eye - w) - 27.0) / 34.0) * 2.4 * far_; }
+
+// Still water that moves a little: the sky in it, the dark bank close to the edge, sparkles where the sun catches. paint: light, near a bank.
+float3 AwWater(float3 w, float t, float3 V, float3 L, float3 sun, float3 deep, float3 zenith, float3 horizon, float3 bank, float4 paint)
+{
+    float2 p = w.xz * 1.15; float e = 0.12; float2 a = float2(t * 0.22, t * 0.13), b = float2(-t * 0.17, t * 0.24);
+    float h0 = AwNoise(p * float2(0.9, 1.7) + a) + 0.55 * AwNoise(p * 2.7 + b);
+    float hx = AwNoise((p + float2(e, 0)) * float2(0.9, 1.7) + a) + 0.55 * AwNoise((p + float2(e, 0)) * 2.7 + b);
+    float hz = AwNoise((p + float2(0, e)) * float2(0.9, 1.7) + a) + 0.55 * AwNoise((p + float2(0, e)) * 2.7 + b);
+    float3 n = normalize(float3((h0 - hx) * 0.55, 1.0, (h0 - hz) * 0.55));
+    float3 R = reflect(-V, n);
+    float3 sky = lerp(horizon, zenith, saturate(R.y * 2.3 - 0.05 + (h0 - 0.75) * 0.6));
+    float near_ = smoothstep(0.15, 0.95, paint.g + (h0 - 0.75) * 0.5);
+    sky = lerp(sky, bank * (0.75 + 0.5 * h0), near_ * 0.85);
+    float face = 1.0 - saturate(dot(n, V));
+    float3 c = lerp(deep * (0.8 + 0.4 * h0), sky, 0.30 + 0.58 * face * face * face);
+    c *= paint.r;
+    float spark = smoothstep(0.80, 0.93, AwNoise(w.xz * 5.2 + a * 3.0)) * smoothstep(0.52, 0.80, AwNoise(w.xz * 1.3 - b * 2.0));
+    float3 H = normalize(V + L);
+    return c + sun * (spark * 0.55 * (1.0 - near_) + pow(saturate(dot(n, H)), 90.0) * 0.8);
+}
 #endif

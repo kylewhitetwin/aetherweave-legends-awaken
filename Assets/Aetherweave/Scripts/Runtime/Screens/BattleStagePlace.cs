@@ -136,8 +136,22 @@ namespace Aetherweave
             {
                 if (!RenderKit.Ready) return false;
                 var a = Shader.Find("Aetherweave/StageLit"); var b = Shader.Find("Aetherweave/StageGround");
-                return a != null && b != null && a.isSupported && b.isSupported;
+                return a != null && b != null && a.isSupported && b.isSupported && Shader.Find("Aetherweave/StageWater") != null;
             }
+        }
+
+        /// <summary>The air of a rebuilt place, set before its surfaces are made: low mist (top in metres, strength, how far from the camera it starts, light through
+        /// leaves), its colour, and how strongly distance softens and pales things.</summary>
+        protected Vector4 airMist; protected Color mistTint = Color.white; protected float distance;
+        /// <summary>Where Medium graphics' blur begins and is full, in metres from the camera (the fighters stand 16 to 24 m off).</summary>
+        public float BlurFrom = 55f, BlurTo = 180f;
+
+        /// <summary>Moving water (StageWater.shader). Mesh colours: red baked light, green how near a bank.</summary>
+        protected Material WaterMat(Color deep, Color zenith, Color bank, Vector4 clouds)
+        {
+            var m = Stage("Aetherweave/StageWater", null, null, Color.white, 0f, clouds);
+            m.SetVector("_P0", new Vector4(deep.r, deep.g, deep.b, 1f)); m.SetVector("_P1", new Vector4(zenith.r, zenith.g, zenith.b, 1f)); m.SetVector("_P3", new Vector4(bank.r, bank.g, bank.b, 1f));
+            return m;
         }
 
         Material Stage(string shader, Texture tex, Texture normal, Color tint, float bump, Vector4 clouds)
@@ -148,6 +162,7 @@ namespace Aetherweave
             if (normal != null) { m.SetTexture("_BumpMap", normal); normal.wrapMode = TextureWrapMode.Repeat; }
             m.SetFloat("_BumpScale", normal != null ? bump : 0f);
             m.SetVector("_P2", clouds);
+            m.SetVector("_P4", airMist); m.SetVector("_P5", new Vector4(mistTint.r, mistTint.g, mistTint.b, distance));
             return m;
         }
 

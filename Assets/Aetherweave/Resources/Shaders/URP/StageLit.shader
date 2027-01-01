@@ -13,6 +13,8 @@ Shader "Aetherweave/StageLit"
         _P1 ("Grime colour", Vector) = (1,1,1,1)
         _P2 ("Clouds: amount, size, drift x, drift z", Vector) = (0,20,0,0)
         _P3 ("Shade tint (rgb)", Vector) = (1,1,1,1)
+        _P4 ("Mist: top, strength, start, light through leaves", Vector) = (0,0,0,0)
+        _P5 ("Mist colour, distance", Vector) = (1,1,1,0)
         _Cutoff ("Cut-out (leaves)", Range(0,1)) = 0.45
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Cull", Float) = 2
     }
@@ -28,7 +30,7 @@ Shader "Aetherweave/StageLit"
         #pragma multi_compile_local _ _CUT
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3; float _Cull, _Cutoff;
+            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5; float _Cull, _Cutoff;
         CBUFFER_END
         ENDHLSL
 
@@ -103,7 +105,7 @@ Shader "Aetherweave/StageLit"
             half4 frag (Varyings i, bool front : SV_IsFrontFace) : SV_Target
             {
                 float3 flatN = SafeNormalize(i.normalWS) * (front ? 1.0 : -1.0);
-                float4 tex = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv);
+                float4 tex = SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, i.uv, AwSoft(i.positionWS, GetCameraPositionWS(), _P5.w));
                 #if defined(_CUT)
                 clip(tex.a - _Cutoff);
                 flatN = SafeNormalize(i.normalWS);      // a leaf is lit the same on both sides
@@ -112,6 +114,12 @@ Shader "Aetherweave/StageLit"
                 albedo = AwWeather(albedo, i.positionWS, flatN, _P0, _P1.rgb);
                 float3 n = Bumped(flatN, i.positionWS, i.uv, _BumpScale);
                 float3 c = Shine(albedo, n, flatN, i.positionWS, i.color.a * AwFoot(i.positionWS, flatN), 0.45, i.positionCS, 0.0);
+                #if defined(_CUT)
+                // the sun shines through leaves from behind
+                Light S = GetMainLight();
+                c += albedo * S.color * (_P4.w * i.color.a * AwCloud(i.positionWS, _Time.y, _P2) * (0.35 + 0.65 * saturate(-dot(flatN, S.direction))));
+                #endif
+                c = AwAir(c, i.positionWS, GetCameraPositionWS(), _Time.y, _P4, _P5);
                 return half4(MixFog(c, i.fogFactor), 1);
             }
             ENDHLSL

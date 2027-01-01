@@ -25,14 +25,14 @@ namespace Aetherweave
         }
 
         /// <summary>A floor in small squares, each corner painted.</summary>
-        protected static void PaintedFloor(StageMesh.Builder b, float s0, float s1, float d0, float d1, float step, float tile, System.Func<float, float, Color> paint)
+        protected static void PaintedFloor(StageMesh.Builder b, float s0, float s1, float d0, float d1, float step, float tile, System.Func<float, float, Color> paint, float y = 0f)
         {
             int nx = Mathf.Max(1, Mathf.CeilToInt((s1 - s0) / step)), nz = Mathf.Max(1, Mathf.CeilToInt((d1 - d0) / step)), at = b.Count;
             for (int j = 0; j <= nz; j++)
                 for (int i = 0; i <= nx; i++)
                 {
                     float s = s0 + (s1 - s0) * i / nx, d = d0 + (d1 - d0) * j / nz;
-                    b.v.Add(At(s, 0f, d)); b.n.Add(Vector3.up); b.uv.Add(new Vector2(s / tile, d / tile)); b.col.Add(paint(s, d));
+                    b.v.Add(At(s, y, d)); b.n.Add(Vector3.up); b.uv.Add(new Vector2(s / tile, d / tile)); b.col.Add(paint(s, d));
                 }
             for (int j = 0; j < nz; j++)
                 for (int i = 0; i < nx; i++)
@@ -56,6 +56,52 @@ namespace Aetherweave
             LightsFighters = true; FighterTint = tint;
             var s = Sun.color; FighterRim = new Color(s.r, s.g * 0.96f, s.b * 0.86f, edge);
             FighterShade = new Color(0.66f, 0.66f, 0.76f, side); ShadowTint = new Color(0.08f, 0.08f, 0.13f, shadow);
+        }
+
+        /// <summary>Beams of sun slanting in from the upper left: side, depth and width of each. Soft cards; they fade at the ground.</summary>
+        protected void Sunbeams(Transform root, float[,] beams, float strength)
+        {
+            var s = new StageMesh.Builder(); var c = Sun.color; c.a = strength;
+            for (int i = 0; i < beams.GetLength(0); i++)
+            {
+                float side = beams[i, 0], d = beams[i, 1], w = beams[i, 2]; s.color = c;
+                Vector3 l = At(side - w * 0.5f, -1.4f, d), r = At(side + w * 0.5f, -1.4f, d), up = At(side - 4.6f, 10.5f, d) - At(side, 0f, d);
+                s.Quad(l, l + up, r + up, r, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
+            }
+            Piece("Sunbeams", s.ToMesh("Sunbeams"), Unlit(SoftDotTexture(), Color.white, 2990), root, false);
+        }
+
+        /// <summary>The sun's own glow in the haze: wide and faint, a smaller one brighter.</summary>
+        protected void SunGlow(Transform root, float side, float y, float depth, float size, float strength)
+        {
+            var b = new StageMesh.Builder(); var c = Color.Lerp(Sun.color, Color.white, 0.25f); var right = StageDraw.Right;
+            for (int i = 0; i < 2; i++) { float s = size * (i == 0 ? 1f : 0.42f); b.color = new Color(c.r, c.g, c.b, strength * (i == 0 ? 0.6f : 1f)); b.Card(At(side, y - s * 0.3f, depth - i * 0.2f), s * 1.8f, s * 0.9f, right, Vector2.zero, Vector2.one); }
+            Piece("SunGlow", b.ToMesh("SunGlow"), Unlit(SoftDotTexture(), Color.white, 2850), root, false);
+        }
+
+        /// <summary>Banks of low mist sliding past at a few depths.</summary>
+        protected void LowMist(Transform root, int count, float d0, float d1, float high, System.Random dice)
+        {
+            var t = Resources.Load<Texture2D>("LodgeWeather/mist_bank"); mistBanks = new Drift[count];
+            for (int i = 0; i < count; i++) mistBanks[i] = new Drift { p = new Vector3(-20f + 44f * (float)dice.NextDouble(), high - 0.35f * (float)dice.NextDouble(), Mathf.Lerp(d1, d0, (i + (float)dice.NextDouble()) / count)), speed = 0.15f + 0.25f * (float)dice.NextDouble(), phase = 6.28f * (float)dice.NextDouble(), size = 9f + 6f * (float)dice.NextDouble() };
+            mistB = Batch("LowMist", count, Unlit(t != null ? t : SoftDotTexture(), Color.white, 2989), root);
+        }
+        Drift[] mistBanks; StageMesh.QuadBatch mistB;
+        protected void TickMist(float time, Vector3 eye, float strength) { if (mistB != null) MistBanks(mistB, mistBanks, time, eye, strength); }
+
+        /// <summary>Small bright wings over the plants: butterflies, dragonflies. tints: one each.</summary>
+        protected class Flutter { public StageMesh.QuadBatch b; public Color[] tints; public float[,] home; public float high, size; }
+        protected Flutter MakeWings(Transform root, float[,] home, float high, float size, Color[] tints) { return new Flutter { b = Batch("Wings", home.GetLength(0) * 2, Unlit(SoftDotTexture(), Color.white, 2994), root), tints = tints, home = home, high = high, size = size }; }
+        protected static void Fly(Flutter f, float time)
+        {
+            int n = f.home.GetLength(0);
+            for (int i = 0; i < n; i++)
+            {
+                float a = time * 0.28f + i * 2.4f; var at = At(f.home[i, 0] + 2f * Mathf.Sin(a) + 0.5f * Mathf.Sin(a * 3.1f), f.high + 0.45f * Mathf.Sin(a * 2.3f + i) + 0.1f * Mathf.Sin(time * 5f + i), f.home[i, 1] + 0.7f * Mathf.Cos(a * 1.3f));
+                float open = 0.35f + 0.65f * Mathf.Abs(Mathf.Sin(time * 7f + i * 1.9f));
+                for (int s = 0; s < 2; s++) { var side = StageDraw.Right * (s == 0 ? 1f : -1f); f.b.SetLean(i * 2 + s, at + side * (f.size * 0.45f * open), f.size * open, f.size, StageDraw.Right, side * (f.size * 0.2f), f.tints[i % f.tints.Length]); }
+            }
+            f.b.Apply();
         }
 
         /// <summary>A tube through points with its own thickness and paint at each, smooth all round: trunks, roots, lianas. swell(angle, t) widens it.</summary>

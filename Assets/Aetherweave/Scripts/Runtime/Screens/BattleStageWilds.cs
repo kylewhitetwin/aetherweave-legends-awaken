@@ -36,12 +36,13 @@ namespace Aetherweave
             else if (DuskTime) { power = 1.7f; tilt = 30f; AmbientSky = new Color(0.48f, 0.47f, 0.62f); AmbientEquator = new Color(0.50f, 0.43f, 0.46f); Grade.exposure = 0.55f; Grade.vignette = 0.24f; }
             else if (look.hour == StageHour.Dawn) { power = 1.4f; tilt = 30f; Grade.exposure = 0.15f; }
             else { power = 1.3f; Grade.exposure = 0.55f; Grade.vignette = 0.28f; AmbientSky = new Color(0.34f, 0.46f, 0.64f); AmbientEquator = new Color(0.31f, 0.42f, 0.54f); }
-            FogStart = 22f; FogEnd = 62f;
+            FogStart = 22f; FogEnd = 62f; airMist = new Vector4(1.3f, NightTime ? 0.34f : 0.30f, 22f, NightTime ? 0.06f : 0.20f); distance = 0.55f; BlurFrom = 28f; BlurTo = 62f;
             canopy = new Vector4(NightTime ? 0.60f : look.mood == StageMood.Mist ? 0.30f : Smoky ? 0.45f : 0.74f, 2.7f, 0.10f, 0.05f);
         }
 
         void LightFighters()
         {
+            mistTint = Color.Lerp(FogColor, Color.white, NightTime ? 0.05f : Smoky ? 0f : 0.25f);
             var tint = NightTime ? new Color(0.84f, 0.91f, 1f) : DuskTime ? new Color(1f, 0.91f, 0.82f) : look.hour == StageHour.Dawn ? new Color(1f, 0.96f, 0.90f) : new Color(0.98f, 0.99f, 0.91f);
             if (Smoky) tint = new Color(1f, 0.89f, 0.80f); else if (look.mood == StageMood.Mist) tint = new Color(0.95f, 0.98f, 0.97f);
             bool soft = look.mood == StageMood.Mist;

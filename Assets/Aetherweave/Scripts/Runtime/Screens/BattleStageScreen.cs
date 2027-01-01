@@ -293,8 +293,8 @@ namespace Aetherweave
             else
             {
                 d.mode.Override(UnityEngine.Rendering.Universal.DepthOfFieldMode.Gaussian);
-                d.gaussianStart.Override(55f);
-                d.gaussianEnd.Override(180f);
+                d.gaussianStart.Override(stage != null ? stage.BlurFrom : 55f);
+                d.gaussianEnd.Override(stage != null ? stage.BlurTo : 180f);
                 d.gaussianMaxRadius.Override(0.8f);
             }
 #endif

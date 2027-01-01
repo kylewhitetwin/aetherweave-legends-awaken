@@ -13,7 +13,7 @@ namespace Aetherweave
     /// </summary>
     public partial class CityStage : StagePlace
     {
-        enum Kind { House, Temple, Stall, Fallen, Basket, Jar, Sack, Canoe, Mast, Fire, Drum, Pole, Plant, Bed, Crop, Fence, Tree, Front, Plank, Goods, Booth, Rug, Reeds, Across }
+        enum Kind { House, Temple, Stall, Fallen, Basket, Jar, Sack, Canoe, Mast, Fire, Drum, Pole, Plant, Bed, Crop, Fence, Tree, Front, Plank, Goods, Booth, Rug, Reeds, Across, Plot, Willow, Pads, Shelter }
 
         /// <summary>One thing in the layout: r is its half width, h its height, y where it starts, d its size from front to back.</summary>
         struct Item { public Kind kind; public float side, depth, r, h, y, turn, d; public int seed; }
@@ -100,7 +100,7 @@ namespace Aetherweave
                 FogColor = Color.Lerp(FogColor, Burning ? new Color(0.60f, 0.31f, 0.20f) : new Color(0.40f, 0.36f, 0.34f), Night ? 0.45f : 0.65f); FogStart = 27f; FogEnd = 78f;
                 power *= 0.88f; Grade.contrast += 3f; moteFall = true; moteTint = Burning ? new Color(1f, 0.52f, 0.24f) : new Color(0.62f, 0.58f, 0.55f);
             }
-            if (fresh) { FreshAir(ref sun, ref power, ref tilt, ref turn); LightFighters(); }
+            if (fresh) { if (Gardens) GardenAir(ref sun, ref power, ref tilt, ref turn); else FreshAir(ref sun, ref power, ref tilt, ref turn); LightFighters(); }
             ClearColor = FogColor;
             MakeSun(root, quality, sun, power, tilt, turn, fresh ? 0.82f : 0.6f);
         }
@@ -152,6 +152,7 @@ namespace Aetherweave
 
         void Ground(Near k, Transform root)
         {
+            if (fresh && Gardens) { GardenGround(k, root); return; }
             if (Gardens)
             {
                 StageDraw.Floor(k[Path()], -70f, 80f, -14f, 6.1f, 0f, 3.2f); StageDraw.Floor(k[turf], -70f, 80f, 6.1f, Quay, 0f, 1.8f);
@@ -177,6 +178,7 @@ namespace Aetherweave
                 for (int s = -1; s <= 1; s += 2) for (int e = 0; e < 2; e++) StageDraw.Block(k[stone], BridgeAt + s * 1.45f, 0f, e == 0 ? Quay - 0.1f : Bank + 0.1f, 0.5f, 0.95f, 0.5f, 1.1f);
             }
             var t2 = CityTex.Load("water_lake");
+            if (fresh) { var c = new StageMesh.Builder(); PaintedFloor(c, -60f, 70f, Quay - 0.3f, Bank + 0.3f, 1.2f, 5f, (s, d) => { float near = Mathf.Max(1f - (d - Quay) / 1.1f, 1f - (Bank - d) / 2.4f); near = Mathf.Max(near, 1f - Mathf.Abs(s - BridgeAt) / 2.3f); return new Color(Mathf.Lerp(1f, 0.7f, Mathf.Clamp01(near)), Mathf.Clamp01(near), 0f, 1f); }, Level); Piece("Canal", c.ToMesh("Canal"), WaterMat(new Color(0.14f, 0.32f, 0.36f), new Color(0.46f, 0.68f, 0.84f), new Color(0.34f, 0.27f, 0.20f), Clouds), root, false); return; }
             water = Lit(t2 != null ? t2 : ProtoTextures.Rock(), t2 != null ? new Color(0.40f, 0.45f, 0.42f) : new Color(0.24f, 0.42f, 0.44f), 0.8f, 0f);
             var w = new StageMesh.Builder();
             StageDraw.Floor(w, -90f, 100f, Quay - 0.4f, Gardens ? 32f : Bank + 0.4f, Level, 5f);
@@ -231,6 +233,7 @@ namespace Aetherweave
                 put(Kind.Canoe, 3.2f, 10.2f, 2.5f, 0.75f, Level - 0.1f, 0f); put(Kind.Canoe, -9.2f, 10.4f, 2.5f, 0.75f, Level - 0.1f, 0f);
                 Rows(put, roll, new[,] { { 33f, 2.4f, 3.6f, 1f }, { 41f, 2.6f, 4.2f, 0f } });
                 put(Kind.Temple, 14f, 52f, 8f, 5.4f, -0.2f, 4f);
+                Overgrown(put, roll, detail);
                 return l;
             }
 
@@ -308,6 +311,7 @@ namespace Aetherweave
             {
                 var at = At(i.side, i.y, i.depth); var right = StageMesh.YawRight(at, RestCamera); bool flip = i.seed % 2 == 0;
                 Vector2 u0 = new Vector2(flip ? 1f : 0f, 0f), u1 = new Vector2(flip ? 0f : 1f, 1f);
+                if (fresh && Gardens && Garden(k, i, at, right)) continue;
                 switch (i.kind)
                 {
                     case Kind.House:
@@ -455,7 +459,7 @@ namespace Aetherweave
             b.ColoredQuad(At(-90f, y, Quay), At(-90f, y, far), At(100f, y, far), At(100f, y, Quay), c0, c1, c1, c0, solid);
             var shade = new Color(0.03f, 0.04f, 0.06f, 0.42f); var none = shade; none.a = 0f;
             b.ColoredQuad(At(-90f, y + 0.01f, Quay), At(-90f, y + 0.01f, Quay + 1.6f), At(100f, y + 0.01f, Quay + 1.6f), At(100f, y + 0.01f, Quay), shade, none, none, shade, solid);
-            if (Gardens)
+            if (Gardens && !fresh)
             {
                 // grass creeping over the trodden path from both sides, and tufts in it
                 var green = Lying(new Color(0.24f, 0.31f, 0.13f)); var earth = Lying(new Color(0.42f, 0.34f, 0.24f));
@@ -547,7 +551,7 @@ namespace Aetherweave
         {
             var eye = cam != null ? cam.transform.position : RestCamera;
             TickShared(time, dt, eye);
-            if (fresh) FreshTick(time);
+            if (fresh) { FreshTick(time); if (Gardens) GardenTick(time, eye); }
             if (water != null) water.mainTextureOffset = new Vector2(Mathf.Repeat(-time * 0.012f, 1f), Mathf.Repeat(0.01f * Mathf.Sin(time * 0.4f), 1f));
             if (ringB != null)
             {

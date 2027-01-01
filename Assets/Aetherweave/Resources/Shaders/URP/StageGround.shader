@@ -13,6 +13,8 @@ Shader "Aetherweave/StageGround"
         _P1 ("Sand colour", Vector) = (1,1,1,1)
         _P2 ("Clouds: amount, size, drift x, drift z", Vector) = (0,20,0,0)
         _P3 ("Shade tint (rgb)", Vector) = (1,1,1,1)
+        _P4 ("Mist: top, strength, start, light through leaves", Vector) = (0,0,0,0)
+        _P5 ("Mist colour, distance", Vector) = (1,1,1,0)
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Cull", Float) = 2
     }
     SubShader
@@ -25,7 +27,7 @@ Shader "Aetherweave/StageGround"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "StageCore.hlsl"
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3; float _Cull;
+            float4 _BaseMap_ST; float4 _BaseColor; float _BumpScale; float4 _P0, _P1, _P2, _P3, _P4, _P5; float _Cull;
         CBUFFER_END
         ENDHLSL
 
@@ -102,13 +104,15 @@ Shader "Aetherweave/StageGround"
             {
                 float3 flatN = SafeNormalize(i.normalWS);
                 float2 uv2 = float2(i.uv.y * 0.71 + 0.37, -i.uv.x * 0.71 + 0.11);
-                float3 a = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
-                float3 b = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv2).rgb * _BaseColor.rgb;
+                float soft = AwSoft(i.positionWS, GetCameraPositionWS(), _P5.w);
+                float3 a = SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, i.uv, soft).rgb * _BaseColor.rgb;
+                float3 b = SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, uv2, soft).rgb * _BaseColor.rgb;
                 float3 s = SAMPLE_TEXTURE2D(_Tex2, sampler_Tex2, i.positionWS.xz * 0.31).rgb;
                 float sandy, wet;
                 float3 albedo = AwGround(a, b, s, i.positionWS, i.color.rgb, _P1.rgb, _P0, sandy, wet);
                 float3 n = Bumped(flatN, i.positionWS, i.uv, _BumpScale * (1.0 - sandy * 0.8) * (1.0 - wet));
                 float3 c = Shine(albedo, n, flatN, i.positionWS, i.color.r, 0.85, i.positionCS, wet);
+                c = AwAir(c, i.positionWS, GetCameraPositionWS(), _Time.y, _P4, _P5);
                 return half4(MixFog(c, i.fogFactor), 1);
             }
             ENDHLSL
