@@ -17242,18 +17242,18 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "And he is gone in a sweep of red and gold, warriors falling in behind him.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "",
      "text": "",
      "exit": "stride",
      "choices": [],
      "name": "Huemac"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And he is gone in a sweep of red and gold, warriors falling in behind him.",
+     "choices": []
     },
     {
      "kind": "Background",
@@ -17476,7 +17476,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Fangforge",
-   "background": "camp",
+   "background": "garrick_forge",
    "lines": [
     {
      "kind": "Say",
@@ -17515,7 +17515,7 @@
    "owner": "",
    "episode": -1,
    "title": "Sharper Moves",
-   "background": "camp",
+   "background": "palace_court",
    "lines": [
     {
      "kind": "Say",
@@ -17626,7 +17626,7 @@
    "owner": "",
    "episode": -1,
    "title": "Ascension",
-   "background": "camp",
+   "background": "sanctum",
    "lines": [
     {
      "kind": "Say",
@@ -18290,16 +18290,16 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He bustles off.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "ollin",
      "text": "",
      "exit": "walk",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bustles off.",
      "choices": []
     },
     {
@@ -18544,18 +18544,18 @@
      "emotion": "serious"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "She sweeps out. Tezca lets out a long breath.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "",
      "text": "",
      "exit": "stride",
      "choices": [],
      "name": "Itzel"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She sweeps out. Tezca lets out a long breath.",
+     "choices": []
     },
     {
      "kind": "Background",
@@ -18595,16 +18595,16 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He drops out of sight. Tezca looks at the Weaver, then at the curtain over the doorway.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "reyn",
      "text": "",
      "exit": "drop",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops out of sight. Tezca looks at the Weaver, then at the curtain over the doorway.",
      "choices": []
     },
     {
@@ -19099,6 +19099,13 @@
      "text": "Yes, Father.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -20228,6 +20235,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The crew go down the long stairs to the water. Ollin waves from the gate the whole way, and keeps waving after that.",
@@ -20456,16 +20470,16 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He poles away, already watching the water for fish.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "pizo",
      "text": "",
      "exit": "walk",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He poles away, already watching the water for fish.",
      "choices": []
     }
    ]
@@ -22000,7 +22014,7 @@
      "speaker": "tezca_prince",
      "text": "Weaver, that's him. The white warrior Mili saw.",
      "choices": [],
-     "emotion": "frightened",
+     "emotion": "serious",
      "enter": "fade",
      "at": "left"
     },
@@ -22759,6 +22773,13 @@
        "reply": ""
       }
      ]
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "emotion": "awe",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -23838,16 +23859,16 @@
      "emotion": "happy"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He grips Tezca's arm, nods to the Weaver, and is gone up the stairs.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "reyn",
      "text": "",
      "exit": "walk",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He grips Tezca's arm, nods to the Weaver, and is gone up the stairs.",
      "choices": []
     },
     {
@@ -24073,6 +24094,12 @@
      "emotion": "embarrassed"
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "We had a house on a hill. You could see the smoke from everybody's cooking.",
@@ -24294,7 +24321,14 @@
      "speaker": "hector",
      "text": "She broke my thumb once. She laughed so hard she fell in the canal.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tzayul",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -24412,8 +24446,7 @@
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "See? Like that. ...I never had friends. I had guards.",
-     "choices": [],
-     "emotion": "happy"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -24463,6 +24496,13 @@
      "choices": [],
      "enter": "fade",
      "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -24829,9 +24869,23 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "determined",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The game is fast and brutal. The rubber ball cracks off hips and walls. Tezca falls more often than he stands, and gets up every time. Slowly, the crowd starts to cheer for the one who keeps getting up.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "xico",
+     "text": "",
+     "emotion": "serious",
      "choices": []
     },
     {
@@ -25166,6 +25220,13 @@
      "at": "centerleft"
     },
     {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "xico",
      "text": "I took him water. He didn't drink it. He didn't see me.",
@@ -25254,7 +25315,7 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
-   "background": "tavern_night",
+   "background": "storehouse",
    "lines": [
     {
      "kind": "Narrate",
@@ -25326,7 +25387,7 @@
    "owner": "",
    "episode": -1,
    "title": "Shadow in the Granary",
-   "background": "tavern_night",
+   "background": "storehouse",
    "lines": [
     {
      "kind": "Narrate",
@@ -25597,7 +25658,7 @@
      "speaker": "hector",
      "text": "Well done. ...And stop calling me lord.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
@@ -26028,12 +26089,6 @@
      "at": "centerright"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "She is already gone, out into the night with Durgan and the tiger. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "",
      "text": "",
@@ -26046,6 +26101,12 @@
      "speaker": "durgan",
      "text": "",
      "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She is already gone, out into the night with Durgan and the tiger. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
      "choices": []
     },
     {
@@ -26237,16 +26298,16 @@
      "choices": []
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He is gone like a shadow at noon. Tochin waves at the empty air, just in case.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "vesper",
      "text": "",
      "exit": "dark",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He is gone like a shadow at noon. Tochin waves at the empty air, just in case.",
      "choices": []
     }
    ]
@@ -26256,7 +26317,7 @@
    "owner": "",
    "episode": -1,
    "title": "Xico",
-   "background": "tavern_night",
+   "background": "storehouse",
    "lines": [
     {
      "kind": "Narrate",
@@ -26336,7 +26397,7 @@
    "owner": "",
    "episode": -1,
    "title": "Xico",
-   "background": "tavern_night",
+   "background": "storehouse",
    "lines": [
     {
      "kind": "Narrate",
@@ -26417,7 +26478,7 @@
    "owner": "",
    "episode": -1,
    "title": "Mateo on the Bridge",
-   "background": "dawn",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -26500,7 +26561,7 @@
    "owner": "",
    "episode": -1,
    "title": "Mateo",
-   "background": "dawn",
+   "background": "great_bridge",
    "lines": [
     {
      "kind": "Narrate",
@@ -26873,7 +26934,7 @@
    "owner": "",
    "episode": -1,
    "title": "Elden's Desk",
-   "background": "school",
+   "background": "archive_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -26941,6 +27002,12 @@
        "reply": "It can't be. It's under guard, day and night."
       }
      ]
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -27128,6 +27195,13 @@
      ]
     },
     {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "They push off. Tlachi stands on the landing until he is very small. Out on the water, Ari's grin fades.",
@@ -27308,6 +27382,13 @@
      "text": "It's how my steering works. Eat your fish.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -27650,6 +27731,13 @@
      "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
     },
     {
      "kind": "Say",
@@ -28610,7 +28698,7 @@
    "owner": "",
    "episode": -1,
    "title": "Home Again",
-   "background": "school",
+   "background": "archive_night",
    "lines": [
     {
      "kind": "Narrate",
@@ -28858,7 +28946,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "school",
+     "bg": "archive_night",
      "choices": []
     },
     {
@@ -29035,7 +29123,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Fish Sheds",
-   "background": "jungle_river",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Narrate",
@@ -29140,7 +29228,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Fish Sheds",
-   "background": "jungle_river",
+   "background": "fishers_dock",
    "lines": [
     {
      "kind": "Say",
@@ -29275,6 +29363,27 @@
      "kind": "Say",
      "speaker": "marrek",
      "text": "Under the nets. All of you. Alligator first.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "xico",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pizo",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
@@ -29571,6 +29680,13 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "marrek",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -30023,6 +30139,20 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "xico",
+     "text": "",
+     "emotion": "surprised",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "bram",
+     "text": "",
+     "emotion": "surprised",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Nobody sees him move. Xico is looking at his own empty hands, and his spear is at the far end of the corridor. Bram swings, and hits the wall. Tezca's blow cuts nothing but air. The slim sword stops a finger's width from Mazātl's throat, and shakes there.",
@@ -30071,6 +30201,13 @@
        "reply": "Got him!"
       }
      ]
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "fishers_dock_night",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -30258,6 +30395,13 @@
      "text": "Then I'll count more than ten.",
      "choices": [],
      "emotion": "determined"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pizo",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -30830,6 +30974,20 @@
      "emotion": "yelling"
     },
     {
+     "kind": "Stage",
+     "speaker": "durgan",
+     "text": "",
+     "exit": "walk",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "bram",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The ship begins to turn. Tezca runs to the edge of the harbour wall.",
@@ -30856,6 +31014,13 @@
      "text": "You can come HOME! Ix Kanul kept your brushes!",
      "choices": [],
      "emotion": "yelling"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -31220,7 +31385,7 @@
    "owner": "",
    "episode": -1,
    "title": "Into the Mangroves",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -31235,6 +31400,13 @@
      "choices": [],
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "marrek",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -31324,7 +31496,7 @@
    "owner": "",
    "episode": -1,
    "title": "Into the Mangroves",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -31443,7 +31615,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Stone Heads",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -31518,7 +31690,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Stone Heads",
-   "background": "jungle_river",
+   "background": "flooded_forest",
    "lines": [
     {
      "kind": "Narrate",
@@ -31747,7 +31919,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Mural Hall",
-   "background": "sanctum",
+   "background": "herald_passage",
    "lines": [
     {
      "kind": "Narrate",
@@ -32382,6 +32554,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "kael",
+     "text": "",
+     "exit": "walk",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He walks away along the beach without turning round.",
@@ -32844,7 +33023,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "palace",
+     "bg": "palace_hall_night",
      "choices": []
     },
     {
@@ -33193,6 +33372,13 @@
      "at": "left"
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Mazātl opens his mouth, and closes it.",
@@ -33267,6 +33453,13 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "marrek",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -33549,6 +33742,13 @@
      "emotion": "yelling"
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "angry",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "",
      "text": "Everything is mine eventually. I am only early. Now sit down. You are a prince, so I will explain it to you once.",
@@ -33711,6 +33911,14 @@
      "name": "Aldent"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Aldent"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He walks out. Neli follows him. At the edge of the tent she stops, for half a breath, with her back to them.",
@@ -33723,6 +33931,14 @@
      "choices": [],
      "name": "Neli",
      "emotion": "sad"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Neli"
     },
     {
      "kind": "Narrate",
@@ -33874,6 +34090,13 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -34094,6 +34317,12 @@
      "text": "YOU CAN'T HAVE MY CITY!",
      "choices": [],
      "emotion": "yelling"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -34355,6 +34584,12 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -36544,6 +36779,13 @@
      "at": "left"
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "kusi",
      "text": "Mateo. Show me your hands.",
@@ -38714,6 +38956,12 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Mateo has been sitting a little way off, pretending not to listen.",
@@ -38765,6 +39013,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "It goes quiet. It isn't Kusi's fault. He was in the tower too, but he isn't the one who's been lying awake.",
@@ -38813,6 +39068,13 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "Yes.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
@@ -39011,6 +39273,12 @@
      "text": "I read it a lot of times.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -39926,6 +40194,12 @@
      "name": "Court Keeper"
     },
     {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "text": "",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "We're in the final! Mateo, we're in the FINAL!",
@@ -40218,6 +40492,13 @@
      "text": "...Everybody. That's everybody.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -42070,6 +42351,19 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "It's true. They could. Nobody moves.",
@@ -42306,6 +42600,20 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "bram",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The great sword hits the stones. Durgan looks at his hands. Then he looks down, over the edge, at the long rows of sandals.",
@@ -42360,6 +42668,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "emotion": "sad",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He laughs. It sounds as if it hurts. Light has started to rise round him, like heat over a fire.",
@@ -42389,16 +42704,16 @@
      "emotion": "happy"
     },
     {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Bram has got hold of his arm, as if you could hold on to light. Then he's holding nothing.",
-     "choices": []
-    },
-    {
      "kind": "Stage",
      "speaker": "durgan",
      "text": "",
      "exit": "light",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram has got hold of his arm, as if you could hold on to light. Then he's holding nothing.",
      "choices": []
     },
     {
@@ -42593,6 +42908,13 @@
      "at": "right"
     },
     {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The bull is laughing. It's quiet, and it's quite friendly. He gets up, and dusts off his knee.",
@@ -42779,6 +43101,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "teary",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Then he turns to the Weaver, and says something very softly. Neli waits before she translates it.",
@@ -42820,6 +43149,14 @@
      "text": "My lord says: go home, little prince. Tell your father that he's coming. He'd like him to wait for it.",
      "choices": [],
      "name": "Neli"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "stride",
+     "choices": [],
+     "name": "Aldent"
     },
     {
      "kind": "Narrate",
@@ -43110,7 +43447,7 @@
    "owner": "",
    "episode": -1,
    "title": "The Long Road Home",
-   "background": "high_road",
+   "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
@@ -43491,6 +43828,20 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Half an hour later, a tiger in red and gold comes walking up the road, with one hand inside his jacket, and a trader talking at his side. Soldiers jump out of his way. An officer runs up, and asks him something. Mateo looks at him until he goes away again.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "kael",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hildergrant",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
@@ -44786,6 +45137,13 @@
      "at": "centerleft"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The canoes pull out across the dark lake, with half Aldent's boats burning behind them. Carrasco chases them down the sand in great ugly hops, as far as the water, and no further. He stands in the shallows and screams until they can't hear him any more.",
@@ -45347,6 +45705,13 @@
      "at": "right"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Later, on the wall, Tlachi finds Tochin still holding the plume. Mazātl is strapping Tlachi's arm again, tighter than before.",
@@ -45651,7 +46016,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "clinic_street",
      "choices": []
     },
     {
@@ -45691,6 +46056,13 @@
      "text": "Count anyway. Twenty-three yesterday. Twenty-four today. One more every day is still one more.",
      "choices": [],
      "emotion": "serious"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "city_wall_night",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -45783,6 +46155,13 @@
      "emotion": "happy",
      "enter": "fade",
      "at": "right"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -46991,6 +47370,13 @@
      "at": "left"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "At sunset, both teams come back to the palace. Every one of them.",
@@ -47692,6 +48078,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The canal boys have found three old wells. Two were dry. The third is by the west gate, and the families who live there are standing round it in a ring, with their arms folded.",
@@ -47775,6 +48168,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "By evening the well is mud. In the temple plaza, Itzel stands on the steps and speaks to a thirsty crowd. Yaotl stands beside her.",
@@ -47820,6 +48220,13 @@
      "emotion": "serious",
      "enter": "fade",
      "at": "center"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council_eve",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -48395,6 +48802,13 @@
      "choices": []
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "clinic_street",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "There's a bundle of feverleaf on the clinic step, neatly cut. It's Lanu's whole patch. He only ever gives three.",
@@ -48738,6 +49152,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "elden",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The smoke closes. Tavi stands in the middle of the street. Now his paws are shaking. He finds the place with his finger, and reads it again, all the way through.",
@@ -49074,6 +49495,13 @@
     },
     {
      "kind": "Picture"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "xico",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -49907,6 +50335,14 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "walk",
+     "choices": [],
+     "name": "Huemac"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He goes up into the dark, toward the Sunstone.",
@@ -50587,6 +51023,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "light",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Then they're gone.",
@@ -50757,6 +51200,13 @@
      "text": "Stay there. I'll come straight back. I promise. Stay there.",
      "choices": [],
      "emotion": "determined"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "exit": "run",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -51531,9 +51981,23 @@
      "emotion": "frightened"
     },
     {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He turns and runs. Down to the canals, shouting a name. Behind him the others follow: Tochin with a white plume in his fist, Bram, Xico, Kusi, Mazātl.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "sun_chamber_broken",
      "choices": []
     },
     {
@@ -51635,6 +52099,13 @@
      "choices": []
     },
     {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "clinic_street",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "That morning, in the clinic, Mazātl takes down his two cups, and fills them. Then he puts out a third. He looks at the shelf for a while. Then he puts out a fourth.",
@@ -51672,13 +52143,6 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "High on top of a pillar, a weasel with a dark mask holds his breath. Nobody ever looks up.",
-     "choices": []
-    },
-    {
-     "kind": "Background",
-     "speaker": "",
-     "text": "",
-     "bg": "dawn",
      "choices": []
     },
     {
@@ -51972,6 +52436,19 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "kael",
+     "text": "",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Reyn is sitting in the wet mud, looking at his hands. The water is going into the ground again.",
@@ -52029,7 +52506,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "market",
+     "bg": "great_plaza_basin",
      "choices": []
     },
     {
@@ -52278,6 +52755,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "bram",
+     "text": "",
+     "emotion": "serious",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Bram's fist goes straight through. There's nothing there but light.",
@@ -52295,6 +52779,13 @@
      "text": "Good fight... alligator.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "durgan",
+     "text": "",
+     "exit": "light",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -52507,6 +52998,13 @@
      "text": "The Sunstone. Father!",
      "choices": [],
      "emotion": "frightened"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "text": "",
+     "exit": "run",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -52785,6 +53283,14 @@
      "name": "Aldent",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
+     "choices": [],
+     "name": "Aldent"
     },
     {
      "kind": "Narrate",
