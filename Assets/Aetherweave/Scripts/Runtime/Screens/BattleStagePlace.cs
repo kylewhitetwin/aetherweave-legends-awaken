@@ -10,8 +10,8 @@ namespace Aetherweave
     /// <summary>What else a city place shows: who holds it and what has happened there. More than one may apply. (Flooded is the storeroom's, Summit the
     /// temple's, Marigold the black river's, Below the Hall of Two Truths'; School, Stars and Palace the courtyard's.)</summary>
     [System.Flags] public enum StageDress { None = 0, Festival = 1, Harbour = 2, Drums = 4, Held = 8, Upset = 16, Flooded = 32, Summit = 64, Marigold = 128, Below = 256, School = 512, Stars = 1024, Palace = 2048,
-        // what the story says of a fight (1 Jan): nobody about; the lake's wild shore, a jungle river, the open sea, black reef, the invaders' boat yard; the quarry gate; a burning village; the gate of the city in the clouds; the broken aqueduct; the Plume King's nest; the black sanctuary; a store lit by moss; the stone docks of Lakamtun; a feast
-        Empty = 4096, Reeds = 8192, Jungle = 16384, Sea = 32768, Reef = 65536, Boats = 131072, Quarry = 262144, Village = 524288, CloudGate = 1048576, Aqueduct = 2097152, Nest = 4194304, BlackSun = 8388608, Moss = 16777216, Docks = 33554432, Feast = 67108864 }   // saved looks keep the number: add new ones at the end
+        // what the story says of a fight (1 Jan): nobody about; the lake's wild shore, a jungle river, the open sea, black reef, the invaders' boat yard; the quarry gate; a burning village; the gate of the city in the clouds; the broken aqueduct; the Plume King's nest; the black sanctuary; a store lit by moss; the stone docks of Lakamtun; a feast; the lake run low (Chapter XI)
+        Empty = 4096, Reeds = 8192, Jungle = 16384, Sea = 32768, Reef = 65536, Boats = 131072, Quarry = 262144, Village = 524288, CloudGate = 1048576, Aqueduct = 2097152, Nest = 4194304, BlackSun = 8388608, Moss = 16777216, Docks = 33554432, Feast = 67108864, Low = 134217728 }   // saved looks keep the number: add new ones at the end
     public enum StageHour { Dawn, Day, Dusk, Night }
     /// <summary>What hangs in the air: nothing, mist, the smoke of a burned place, the siege (smoke and ash), or a storm
     /// (rain, gusts, far lightning: BattleStageStorm).</summary>

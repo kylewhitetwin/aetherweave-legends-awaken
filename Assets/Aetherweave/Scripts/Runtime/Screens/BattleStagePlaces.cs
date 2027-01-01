@@ -86,16 +86,16 @@ namespace Aetherweave
             "HighPass Dusk Clear 10-12",
 
             // the siege (Chapter XI, 29 Dec); "b" is a mission's second fight
-            "Shore Night Smoke+Boats 11-3",
-            "Causeway Day Clear+Held 11-6 11-13 11-14",
-            "Causeway Dusk Clear+Held 11-9",
-            "Shore Dawn Mist+Reeds+Boats 11-11",
-            "Shore Day Clear+Reeds+Boats 11-12",           // Aldent's lead boat, stuck on the old beds
+            "Shore Night Smoke+Boats+Low 11-3",
+            "Causeway Day Clear+Held+Low 11-6 11-13 11-14",
+            "Causeway Dusk Clear+Held+Low 11-9",
+            "Shore Dawn Mist+Reeds+Boats+Low 11-11",
+            "Shore Day Clear+Reeds+Boats+Low 11-12",           // Aldent's lead boat, stuck on the old beds
             "Mountains Night Clear+Empty+Aqueduct 11-16 11-16b",
-            "Shore Night Clear+Held+Reeds 11-19",          // under the enemy's fires
+            "Shore Night Clear+Held+Reeds+Low 11-19",          // under the enemy's fires
             "City Dusk War+Held+Upset 11-20 11-21 11-22",
             "Courtyard Dusk War 11-23 11-23b",
-            "Causeway Night War 11-24",                    // the last bridge
+            "Causeway Night War+Low 11-24",                    // the last bridge
             "Courtyard Dawn War+Empty 11-26",              // the steps are empty, except for the crew
             "Courtyard Day War+Empty 11-26b",
             "Sunwheel Dusk War 11-27 11-27b 11-28 11-28b", // the Sun Chamber, where Act 1 ends

@@ -32,12 +32,16 @@ namespace Aetherweave
             var m = Sheet(k, sheet); if (m == null) return; var b = k[m]; int i = b.Count; Foliage(b, foot, w, h, StageMesh.YawRight(foot, RestCamera), flip, tint, low, high); float pad = 0.004f;
             for (int j = 0; j < 4; j++) { var u = b.uv[i + j]; b.uv[i + j] = new Vector2((cell % cols + pad * cols + u.x * (1f - 2f * pad * cols)) / cols, (cell / cols + 0.002f + u.y * 0.994f) / rows); }
         }
-        protected void Put(Near k, Yard what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "yard_things", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
+        protected void Put(Near k, Yard what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "yard_things", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, what == Yard.Crown || what == Yard.Bush ? parched : Color.white, light * 0.72f, light); }
         protected void Put(Near k, HighArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "high_things", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
-        protected void Put(Near k, OwnCrop what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "own_crops", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.62f, light); }
-        protected void Put(Near k, Goods what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "market_goods", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.72f, light); }
-        protected void Put(Near k, PlantArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "garden_plants", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, Color.white, light * 0.55f, light); }
+        protected void Put(Near k, OwnCrop what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "own_crops", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, parched, light * 0.62f, light); }
+        protected void Put(Near k, Goods what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "market_goods", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, what == Goods.Reeds ? parched : Color.white, light * 0.72f, light); }
+        protected void Put(Near k, PlantArt what, float s, float y, float d, float h, bool flip = false, float light = 1f, float wide = 1f) { Cut(k, "garden_plants", 4, 4, (int)what, At(s, y, d), h * wide, h, flip, what == PlantArt.Heron ? Color.white : parched, light * 0.55f, light); }
         protected void PutLeaves(Near k, int cell, float s, float y, float d, float h, bool flip, float light, float wide = 1f) { Cut(k, "jungle_leaves", 2, 2, cell, At(s, y, d), h * wide, h, flip, Color.white, light * 0.45f, light); }
+
+        /// <summary>What a drought does to green things: crops, reeds and leaves take this colour while it is set (white: none).</summary>
+        protected Color parched = Color.white;
+        protected static readonly Color Dried = new Color(0.98f, 0.66f, 0.46f), Wilting = new Color(1.22f, 0.98f, 0.70f);
 
         /// <summary>The story says there is no one here: no townsfolk are drawn.</summary>
         protected bool nobody;
