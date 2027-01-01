@@ -1931,4 +1931,40 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     if(r.x<-0.5f||r.y<-0.5f||r.x*2+r.width>z.x+0.5f||r.y*2+r.height>z.y+0.5f||Mathf.Abs(r.width/r.height-20f/9f)>0.01f||(r.width<z.x-1&&r.height<z.y-1)) ok=false; }
   Check(ok,"Mobile layout on a computer: a 20:9 screen fits"+at);
 }
+{ // the Hearth on the city map, a beta (Kyle, 1 Jan 2027): every hour and every Act 1 favour has a place on the map, with a painting
+  Check(!HearthCity.On,"City map: off unless switched on");
+  string lost="",art="",off="",near=""; var ids=new HashSet<string>(); bool twice=false;
+  var hrs=new List<HeroCityHours.Entry>(HeroCityHours.All); hrs.AddRange(HearthCity.More); foreach(var e in hrs) if(HearthCity.Named(e.place)==null) lost+=" "+e.id+":"+e.place;
+  foreach(var f in Favours.All) if(HearthCity.Named(f.place)==null) lost+=" favour "+f.id+":"+f.place;
+  foreach(var p in HearthCity.All){ twice|=!ids.Add(p.id); var hp=HearthPlaces.Get(p.art); if(hp==null||hp.camp) art+=" "+p.id; if(p.at.x<-262||p.at.x>198||p.at.y<-178||p.at.y>182) off+=" "+p.id;
+    foreach(var q in HearthCity.All) if(string.CompareOrdinal(p.id,q.id)<0 && (p.at-q.at).magnitude<13.5f) near+=" "+p.id+"/"+q.id;
+    if(!p.Plaza) foreach(var n in p.names) foreach(var q in HearthCity.All) if(q!=p && Array.IndexOf(q.names,n)>=0) twice=true; }
+  Check(lost=="","City map: every hour and favour has its place"+lost); Check(art==""&&!twice,"City map: every place has an Act 1 painting, and each name one place"+art); Check(off=="","City map: every place is on the plan"+off); Check(near=="","City map: no two places on top of each other"+near);
+  foreach(var p in HearthCity.All) if(!p.open && !hrs.Exists(e=>HearthCity.Named(e.place)==p)) lost+=" "+p.id;
+  Check(lost=="","City map: every hero's own place has somebody's hours"+lost);
+  { var late=new HashSet<string>{"durgan","bartholomew"}; string never="",full="",dbl2="",bath=""; var cnt=new int[24]; var all1=new HashSet<string>(); foreach(var e in HeroCityHours.All) if(!late.Contains(e.id)) all1.Add(e.id);
+    foreach(var id in all1){ bool seen=false; for(int hr=12;hr<22;hr++) seen|=HearthCity.Times(id).Exists(e=>HeroCityHours.InHours(e,hr)); if(!seen) never+=" "+id; }
+    for(int hr=0;hr<24;hr++){ var at=new Dictionary<string,int>(); foreach(var id in all1){ var on=HearthCity.Times(id).FindAll(e=>HeroCityHours.InHours(e,hr)); if(on.Count>1) dbl2+=" "+id+"@"+hr; if(on.Count>0){ cnt[hr]++; var k=HearthCity.Named(on[0].place).id; int q; at.TryGetValue(k,out q); at[k]=q+1; if(q+1>3) full+=" "+k+"@"+hr; } } }
+    foreach(var e in HearthCity.More) if(e.place=="The Great Bathhouse"&&HeroAge.IsMinor(e.id)) bath+=" "+e.id;
+    int least=99; for(int hr=10;hr<23;hr++) least=Math.Min(least,cnt[hr]);
+    Check(never==""&&least>=6,"City map: everybody is out between noon and 10 PM"+never+"; heroes out each hour: "+string.Join(" ",Array.ConvertAll(cnt,x=>x.ToString())));
+    Check(full==""&&dbl2==""&&bath=="","City map: at most three at a place, one time at once, and no minor at the bathhouse"+full+dbl2+bath); }
+  string mute=""; foreach(var e in hrs){ var c=db.Character(e.id); if(c==null) continue; for(int n=0;n<4;n++) if(string.IsNullOrEmpty(HearthCity.Line(c,HearthCity.Named(e.place),n))&&c.tapLines!=null&&c.tapLines.Count>0) { mute+=" "+e.id; break; } }
+  Check(mute=="","City map: everybody has a line at his place"+mute);
+  Check(HearthCity.Hours(new HeroCityHours.Entry("a",20,23,"",null))=="8 to 11 PM" && HearthCity.Hours(new HeroCityHours.Entry("a",21,5,"",null))=="9 PM to 5 AM" && HearthCity.Hours(new HeroCityHours.Entry("a",21,0,"",null))=="9 PM to 12 AM" && HearthCity.Hours(new HeroCityHours.Entry("a",11,13,"",null))=="11 AM to 1 PM","City map: hours read plainly");
+  // switched on: who is where, and the way about
+  bool tm=TestMode.On; HearthCity.Switch=true;
+  if(HearthCity.On){
+    bool both=false,plazaAway=false; int most=0; string dbl=""; for(int hr=0;hr<24;hr++){ HearthCity.TestHour=hr; int n=0; var seen=new HashSet<string>(); foreach(var p in HearthCity.All) foreach(var c in HearthCity.Here(p)){ n++; if(!seen.Add(c.id)){ both=true; dbl+=" "+hr+":"+c.id+"@"+p.id; } } most=Math.Max(most,n); foreach(var c in HearthDay.ByTheFire()) if(seen.Contains(c.id)){ plazaAway=true; dbl+=" fire "+hr+":"+c.id; } }
+    Check(!both&&!plazaAway,"City map: nobody is in two places at once, or by the fire as well (most out at once: "+most+")"+dbl); HearthCity.TestHour=-1;
+    Func<ScreenId,object,ScreenId,string> Go=(to,ar,cur)=>{ HearthCity.Route(ref to,ref ar,cur,null); return to+(ar!=null?":"+ar:""); };
+    Check(Go(ScreenId.Interact,null,ScreenId.Heroes)=="HearthMap"&&Go(ScreenId.Interact,"plaza",ScreenId.HearthMap)=="Interact"&&Go(ScreenId.Interact,null,ScreenId.Interact)=="Interact","City map: the Hearth opens on the map, and the plaza stays when it redraws");
+    Go(ScreenId.InteractRoom,null,ScreenId.Interact); Check(Go(ScreenId.Interact,null,ScreenId.InteractRoom)=="Interact","City map: a hero met by the fire leads back to the fire");
+    Go(ScreenId.InteractRoom,null,ScreenId.Heroes); Check(Go(ScreenId.Interact,null,ScreenId.InteractRoom)=="HearthMap","City map: any other room leads back to the map");
+    { var who=Game.OwnedCharacters(); var was=new List<string>(S.cityFound); var dayWas=S.cityFoundDay; S.cityFound.Clear(); S.cityFoundDay=Game.Today; int given=0; for(int i=0;i<who.Count;i++) for(int k=0;k<2;k++) if(HearthCity.Find(who[i])>0) given++; Check(given==Math.Min(HearthCity.FindsADay,who.Count),"City map: only the first two heroes found each day give bond ("+given+")"); S.cityFound=was; S.cityFoundDay=dayWas; }
+  } else Console.WriteLine("NOTE City map: the tests are in Act 2 here, where it stays off");
+  HearthCity.Switch=false; HearthCity.TestHour=-1;
+  Func<bool> OffRoute=()=>{ var to=ScreenId.HearthMap; object ar=null; HearthCity.Route(ref to,ref ar,ScreenId.Home,null); var t2=ScreenId.Interact; HearthCity.Route(ref t2,ref ar,ScreenId.Home,null); return to==ScreenId.Interact&&t2==ScreenId.Interact; };
+  Check(!HearthCity.On && OffRoute(),"City map: switched off, the Hearth is as it was");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

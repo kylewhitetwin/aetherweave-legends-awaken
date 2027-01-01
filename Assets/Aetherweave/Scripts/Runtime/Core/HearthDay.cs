@@ -114,6 +114,7 @@ namespace Aetherweave
             var l = Game.OwnedCharacters();
             foreach (var c in l) news[c.id] = For(c);
             l.RemoveAll(c => Favours.AskedBy(c) && !Pinned(c));   // he's waiting with the others who need a favour
+            l.RemoveAll(HearthCity.Away);   // the city map (beta): he's at his own place
             l.Sort((a, b) =>
             {
                 bool pa = Pinned(a), pb = Pinned(b);
@@ -131,7 +132,7 @@ namespace Aetherweave
         /// from the day's draw. Never somebody by the fire or asking a favour. Null when fewer than two are left.</summary>
         public static List<CharacterData> PairHere(List<CharacterData> fire)
         {
-            var free = Game.OwnedCharacters().FindAll(c => !fire.Contains(c) && !Favours.AskedBy(c));
+            var free = Game.OwnedCharacters().FindAll(c => !fire.Contains(c) && !Favours.AskedBy(c) && !HearthCity.Away(c));
             List<CharacterData> best = null; int score = -1;
             foreach (var w in LodgeCityScreen.WrittenPairs())
             {

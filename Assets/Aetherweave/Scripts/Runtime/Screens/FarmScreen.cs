@@ -186,7 +186,7 @@ namespace Aetherweave
             }
             PlaceTaps();
 
-            var back = UI.Button(over, fromLodge ? "‹ Hearth" : "‹ Home", Leave, BtnStyle.Dark, 30);
+            var back = UI.Button(over, fromLodge ? (HearthCity.On ? "‹ City" : "‹ Hearth") : "‹ Home", Leave, BtnStyle.Dark, 30);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(28, -24), new Vector2(240, 104));
             var head = UI.Image(over, new Color(0.08f, 0.055f, 0.04f, 0.92f), UI.RoundedSmall, "Title"); head.raycastTarget = false;
             UI.Place(head.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(660, 112));

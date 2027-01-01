@@ -25,6 +25,7 @@ namespace Aetherweave
         public static bool For(ScreenId id, object arg = null)
         {
             if (id == ScreenId.Battle) return Settings.StageBattle;
+            if (id == ScreenId.HearthMap) return !CampaignMapScreen.CityLoaded;   // the city stays in memory: only the first visit waits
             return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D || id == ScreenId.BattleStage || id == ScreenId.Tactics;
         }
 
@@ -58,6 +59,8 @@ namespace Aetherweave
             {
                 case ScreenId.Lodge3D:
                     return new Look { art = db.Background("market"), hero = (arg as CharacterData) ?? Game.Companion(), title = "Tonatitlan", sub = "Entering the 3D Lodge" };
+                case ScreenId.HearthMap:
+                    return new Look { art = db.Background("market"), hero = Game.Companion(), title = "Tonatitlan", sub = "The Hearth" };
                 case ScreenId.CampaignMap3D:
                     return new Look { art = db.Background("council"), hero = lead, title = "The War Room", sub = "Story" };
                 case ScreenId.Tactics:

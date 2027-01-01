@@ -1203,6 +1203,12 @@ namespace Aetherweave
 
             // where he goes in the city, and his invitation (owner's request, 20 Dec): from Bond 3. The 3D city's routines,
             // so only while it is on (Hearth.Lodge3DEnabled; owner 26 Dec: routines are dropped in the Hearth)
+            if (HearthCity.On && !Hearth.Lodge3DEnabled)   // the Hearth's city map (beta): his hours, from Bond 3
+            {
+                var spots = ProfileCard(p, "In the city");
+                if (bond < 3) ProfileLock(spots, "Bond 3");
+                else foreach (var e in HearthCity.Times(c.id)) ProfileLines2(spots, "Hours", HearthCity.Hours(e), "Place", e.place);
+            }
             if (Hearth.Lodge3DEnabled)
             {
                 var city = ProfileCard(p, "In the city");

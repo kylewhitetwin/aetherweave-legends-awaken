@@ -46,7 +46,7 @@ namespace Aetherweave
             views.Clear(); heard.Clear();
             if (pair != null) views.Add(HearthPlaces.View.Pair);
             views.Add(HearthPlaces.View.Middle);
-            if (Favours.Here().Count > 0) views.Add(HearthPlaces.View.Favours);
+            if (Favours.Here().Count > 0 && !HearthCity.On) views.Add(HearthPlaces.View.Favours);
             at = views.IndexOf(back.HasValue && views.Contains(back.Value) ? back.Value : HearthPlaces.View.Middle); back = null; slide = 1f;
             // the views side by side on one strip that slides
             strip = UI.Node("Views", root);
@@ -333,7 +333,12 @@ namespace Aetherweave
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
             UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 16), new Vector2(230, 104));
             // the favour board (step 5): how many are left today on a red badge
-            if (Favours.Today().Count > 0)
+            if (HearthCity.On)   // the city map (beta): favours are asked round the city, so the map's button stands here
+            {
+                var map = UI.Button(root, "‹ City", () => { if (player == null || !player.Playing) GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Gold, 28);
+                UI.Place((RectTransform)map.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 16), new Vector2(230, 104));
+            }
+            else if (Favours.Today().Count > 0)
             {
                 var fav = UI.Button(root, "Favours", () => { int f = views.IndexOf(HearthPlaces.View.Favours); if (f >= 0 && at != f) Look(f); else if (player == null || !player.Playing) FavoursUI.Board(Send); }, BtnStyle.Dark, 28);
                 UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 16), new Vector2(230, 104));
