@@ -37,7 +37,7 @@ namespace Aetherweave
             cityGroundMat = new Material(Resources.Load<Shader>("Shaders/CityGround"));
             cityGroundMat.mainTexture = CityTexture(quality);
             cityPlane.GetComponent<MeshRenderer>().sharedMaterial = cityGroundMat;
-            if (cityLook == 3) { cityModelMat.SetColor("_Tint", new Color(0.90f, 0.77f, 0.71f)); cityGroundMat.SetColor("_Tint", new Color(0.92f, 0.79f, 0.73f)); }   // a red dusk under the smoke
+            if (cityLook == 3) { cityModelMat.SetColor("_Tint", new Color(1f, 0.89f, 0.83f)); cityGroundMat.SetColor("_Tint", new Color(1f, 0.90f, 0.84f)); }   // a red dusk under the smoke
             var t = cityModel = new GameObject("CityModel").transform; t.SetParent(worldRoot, false);
             foreach (var m in cityChunks)
             {
@@ -61,7 +61,7 @@ namespace Aetherweave
             cityModelMat.SetVector("_View", view); cityModelMat.SetVector("_Win", win);
             if (cityFireMat == null) return;
             cityFireMat.SetVector("_View", view); cityFireMat.SetVector("_Win", win);
-            cityFireMat.SetFloat("_Smoke", Mathf.Lerp(0.95f, 0.5f, Mathf.Clamp01((viewS - 0.5f) / 0.9f)));   // thinner close to, so the streets and stones show
+            cityFireMat.SetFloat("_Smoke", Mathf.Lerp(1f, 0.85f, Mathf.Clamp01((viewS - 0.5f) / 0.9f)));   // thinner close to, so the streets and stones show
         }
 
         /// <summary>The lean: turned towards the side of town in view, and tipped lower towards the north. Upright when zoomed right out.</summary>
