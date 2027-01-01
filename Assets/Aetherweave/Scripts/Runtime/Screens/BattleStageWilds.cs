@@ -36,7 +36,7 @@ namespace Aetherweave
             else if (DuskTime) { power = 1.7f; tilt = 30f; AmbientSky = new Color(0.48f, 0.47f, 0.62f); AmbientEquator = new Color(0.50f, 0.43f, 0.46f); Grade.exposure = 0.55f; Grade.vignette = 0.24f; }
             else if (look.hour == StageHour.Dawn) { power = 1.4f; tilt = 30f; Grade.exposure = 0.15f; }
             else { power = 1.3f; Grade.exposure = 0.55f; Grade.vignette = 0.28f; AmbientSky = new Color(0.34f, 0.46f, 0.64f); AmbientEquator = new Color(0.31f, 0.42f, 0.54f); }
-            FogStart = 22f; FogEnd = 62f; airMist = new Vector4(1.3f, NightTime ? 0.34f : 0.30f, 22f, NightTime ? 0.06f : 0.20f); distance = 0.55f; BlurFrom = 28f; BlurTo = 62f;
+            FogStart = 22f; FogEnd = 62f; bool plain = look.hour == StageHour.Day && look.mood == StageMood.Clear; if (plain) { FogStart = 27f; FogEnd = 84f; } airMist = new Vector4(1.3f, NightTime ? 0.34f : plain ? 0.14f : 0.30f, 22f, NightTime ? 0.06f : 0.20f); distance = plain ? 0.38f : 0.55f; BlurFrom = 28f; BlurTo = 62f;
             canopy = new Vector4(NightTime ? 0.60f : look.mood == StageMood.Mist ? 0.30f : Smoky ? 0.45f : 0.74f, 2.7f, 0.10f, 0.05f);
         }
 

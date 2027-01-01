@@ -17,9 +17,9 @@ namespace Aetherweave
         {
             sun = new Color(1f, 0.86f, 0.60f); power = 1.62f; tilt = 32f; turn = 86f;
             AmbientSky = new Color(0.44f, 0.55f, 0.72f); AmbientEquator = new Color(0.50f, 0.52f, 0.56f); AmbientGround = new Color(0.42f, 0.38f, 0.26f);
-            FogColor = new Color(0.84f, 0.86f, 0.82f); moteTint = new Color(1f, 0.92f, 0.66f); FogStart = 30f; FogEnd = 104f;
+            FogColor = new Color(0.72f, 0.82f, 0.90f); moteTint = new Color(1f, 0.92f, 0.66f); FogStart = 38f; FogEnd = 165f;
             Grade.exposure = 0.22f; Grade.contrast = 11f; Grade.saturation = 6f; Grade.temperature = 3f; Grade.bloom = 0.85f; Grade.vignette = 0.22f;
-            airMist = new Vector4(0.9f, 0.40f, 29f, 0.17f); mistTint = new Color(0.92f, 0.91f, 0.84f); distance = 0.62f; BlurFrom = 29f; BlurTo = 80f;
+            airMist = new Vector4(-0.15f, 0.26f, 29f, 0.17f); mistTint = new Color(0.80f, 0.88f, 0.94f); distance = 0.34f; BlurFrom = 29f; BlurTo = 80f;
         }
 
         static readonly Vector4 GardenClouds = new Vector4(0.36f, 10f, 0.5f, 0.25f);
@@ -202,6 +202,6 @@ namespace Aetherweave
             if (detail > 0) { wings = MakeWings(root, new[,] { { -9f, 6.3f }, { -4.6f, 6.8f }, { 4.9f, 6.5f }, { 9.6f, 6.9f }, { 13f, 6.2f }, { -12f, 7.4f } }, 1.15f, 0.26f, new[] { new Color(1f, 0.62f, 0.16f), new Color(1f, 0.90f, 0.40f), new Color(0.36f, 0.66f, 1f) }); birdB = Batch("Birds", Birds * 2, Unlit(null, new Color(0.98f, 0.96f, 0.92f, 0.95f), 2992), root); }
         }
 
-        void GardenTick(float time, Vector3 eye) { TickMist(time, eye, 0.20f); if (wings != null) Fly(wings, time); }
+        void GardenTick(float time, Vector3 eye) { TickMist(time, eye, 0.13f); if (wings != null) Fly(wings, time); }
     }
 }
