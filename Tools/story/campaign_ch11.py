@@ -1075,7 +1075,7 @@ stage("11-26", "Captain Carrasco", 54, 0.26, [["ironshod_shieldman", "ironshod_s
           ("L", {"kind": "Say", "speaker": "kael", "text": "He says she kept my supper for a year. Then she gave it to the dog.", "choices": [], "emotion": "sad"}),
           ("L", {"kind": "Say", "speaker": "pip", "text": "That's a LIE! She's still keeping it!", "choices": [], "emotion": "angry", "enter": "fade", "at": "centerleft"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "Mateo looks round at him. Something in his face lets go.", "choices": []}),
-          ("L", {"kind": "Say", "speaker": "kael", "text": "...Yes. She would.", "choices": [], "emotion": "happy"}),
+          ("L", {"kind": "Say", "speaker": "kael", "text": "...Yes. She would.", "choices": [], "emotion": "determined"}),
           ("L", {"kind": "Narrate", "speaker": "", "text": "He takes his sword in his left hand. Reyn comes and stands next to him.", "choices": []}),
           ("L", {"kind": "Say", "speaker": "reyn", "text": "That wing's mine. Stay on his bad side.", "choices": [], "emotion": "determined", "enter": "fade", "at": "centerright"}),
           ("L", {"kind": "Say", "speaker": "kael", "text": "This is my bad side, too.", "choices": []}),
