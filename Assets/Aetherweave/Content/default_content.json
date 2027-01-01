@@ -44608,6 +44608,13 @@
      "at": "right"
     },
     {
+     "kind": "Stage",
+     "speaker": "hector",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "An hour later, two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Mateo, Reyn, Xico and Xook.",
@@ -44662,8 +44669,14 @@
      "kind": "Say",
      "speaker": "xico",
      "text": "Try not to smile at them.",
-     "choices": [],
-     "emotion": "happy"
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "finn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -49230,6 +49243,13 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "renzo",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Then come the twelve from Elden's schoolroom, stamping and clapping. A coyote in red feathers is dancing backward in front of them, so that they watch his feet, and not the smoke.",
@@ -49264,6 +49284,13 @@
      "text": "Cuauhtla sent back your fifty pairs of hands, Great Chief. I came with them.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "thane",
+     "text": "",
+     "exit": "fade",
+     "choices": []
     },
     {
      "kind": "Narrate",
@@ -49350,6 +49377,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "text": "",
+     "exit": "fade",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "She goes on knocking until he comes: Tlachi, black with soot, with one of the wounded over his shoulder and eleven more behind him, each one holding on to the next. His father is at the back, with a torch in his left hand.",
@@ -49369,7 +49403,6 @@
      "speaker": "hector",
      "text": "I know. I heard you.",
      "choices": [],
-     "emotion": "happy",
      "enter": "fade",
      "at": "centerright"
     },
@@ -49468,7 +49501,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "night",
+     "bg": "steps_siege_night",
      "choices": []
     },
     {
@@ -51506,7 +51539,7 @@
      "kind": "Background",
      "speaker": "",
      "text": "",
-     "bg": "fishers_dock",
+     "bg": "steps_siege",
      "choices": []
     },
     {
@@ -51585,6 +51618,13 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "It goes out across the water, and it doesn't come back.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "text": "",
+     "exit": "fade",
      "choices": []
     },
     {
