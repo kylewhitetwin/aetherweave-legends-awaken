@@ -218,7 +218,7 @@ namespace Aetherweave
 
         class Player { public CharacterData c; public RectTransform rt, bubble; public Image right, left, mood; public float moodLeft, h; }
         readonly List<Player> cast = new List<Player>(); Player partner;
-        RectTransform ball, ballGlow, closing, hitRing, shade, mark, goodBar, perfectBar; Image glowImage, closingImage, hitImage, sayPlate; Text sayText, tally;
+        Image litImage; RectTransform ball, ballGlow, closing, hitRing, shade, mark, goodBar, perfectBar; Image glowImage, closingImage, hitImage, sayPlate; Text sayText, tally;
 
         void Play(BallMatch.Mode mode)
         {
@@ -278,7 +278,7 @@ namespace Aetherweave
         }
 
         RectTransform field;
-        static readonly Color Rubber = new Color32(84, 51, 32, 255);
+        [NoAutoStaticsCleanup] static readonly Color Rubber = new Color32(84, 51, 32, 255);
 
         void DrawCourt(BallMatch m)
         {
@@ -287,9 +287,9 @@ namespace Aetherweave
             shade = At(Dot(new Color(0f, 0f, 0f, 0.42f), UI.Circle).rectTransform, 640, 505, 80, 20);
             foreach (var f in m.Foes) cast.Add(Stand(f.c, 290f * Size(f.c)));
             if (m.Mate != null) { partner = Stand(m.Mate, 400f * Size(m.Mate)); partner.left.enabled = false; cast.Add(partner); }
-            glowImage = Dot(Color.clear, UI.Soft); ballGlow = At(glowImage.rectTransform, 0, 0, 210, 210);
+            glowImage = Dot(Color.clear, UI.Soft); ballGlow = At(glowImage.rectTransform, 0, 0, 300, 300);
             var b = Dot(new Color32(38, 22, 13, 255), UI.Circle); ball = At(b.rectTransform, 0, 0, 84, 84);
-            var lit = UI.Image(ball, Rubber, UI.Circle, "Lit"); lit.raycastTarget = false; UI.Place(lit.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-5, 6), new Vector2(66, 66));
+            var lit = litImage = UI.Image(ball, Rubber, UI.Circle, "Lit"); lit.raycastTarget = false; UI.Place(lit.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-5, 6), new Vector2(66, 66));
             var shine = UI.Image(ball, new Color32(176, 124, 84, 200), UI.Soft, "Shine"); shine.raycastTarget = false; UI.Place(shine.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-13, 15), new Vector2(44, 44));
             hitImage = Dot(Color.clear, UI.Ring); hitRing = At(hitImage.rectTransform, 0, 0, 104, 104);
             closingImage = Dot(Color.white, UI.Ring); closing = At(closingImage.rectTransform, 0, 0, 104, 104);
@@ -314,7 +314,7 @@ namespace Aetherweave
                 var knob = UI.Image(hud, UI.Gold, UI.Circle, "Knob"); knob.raycastTarget = false;
                 UI.Place(knob.rectTransform, new Vector2(i, 0), new Vector2(0.5f, 0.5f), new Vector2(side < 0 ? 156 : -156, 156), new Vector2(208, 208));
                 var edge = UI.Image(knob.transform, UI.GoldBright, UI.Ring, "Edge"); edge.raycastTarget = false; UI.Fill(edge.rectTransform);
-                var arrow = UI.Text(knob.transform, side < 0 ? "‹" : "›", 84, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); arrow.raycastTarget = false; UI.Fill(arrow.rectTransform, 0, 14, 0, 76);
+                var arrow = UI.Text(knob.transform, side < 0 ? "‹" : "›", 130, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); arrow.raycastTarget = false; arrow.verticalOverflow = VerticalWrapMode.Overflow; UI.Fill(arrow.rectTransform, 0, 0, 0, 84);
                 var word = UI.Text(knob.transform, side < 0 ? "Left" : "Right", 34, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); word.raycastTarget = false; UI.Fill(word.rectTransform, 0, 104, 0, 44);
             }
             var stop = UI.Button(hud, "Stop", () => StopPlaying(), BtnStyle.Dark, 30);
@@ -406,6 +406,7 @@ namespace Aetherweave
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             crowdWant = 0f; match = null; stage.anchoredPosition = Vector2.zero;
             if (hud != null) Object.Destroy(hud.gameObject); hud = null; sayText = null; mark = null;
+            foreach (var r in new[] { ball, ballGlow, closing, hitRing, shade }) if (r != null) r.gameObject.SetActive(false);
             endPanel = UI.Fill(UI.Node("End", root));
             var dark = UI.Image(endPanel, new Color(0.05f, 0.035f, 0.025f, 0.55f), UI.White, "Dark"); dark.raycastTarget = true; UI.Fill(dark.rectTransform);
             int ups = bond.Split('\n').Length - 1;
@@ -472,6 +473,7 @@ namespace Aetherweave
             ball.localScale = ballGlow.localScale = Vector3.one * size; ball.localEulerAngles = Vector3.zero;
             bool gold = m.glow || m.phase == BallMatch.Phase.Ring;
             glowImage.color = gold ? new Color(1f, 0.8f, 0.3f, 0.95f) : m.hard && m.phase == BallMatch.Phase.In ? new Color(1f, 0.38f, 0.16f, 0.9f) : Color.clear;
+            litImage.color = gold ? (Color)new Color32(236, 178, 58, 255) : Rubber;
             float deep = m.phase == BallMatch.Phase.In ? k : m.phase == BallMatch.Phase.Out ? 1f - k : 0f;
             shade.gameObject.SetActive(m.phase != BallMatch.Phase.Ring); shade.anchoredPosition = new Vector2(at.x, -(505f + 135f * deep)); shade.localScale = Vector3.one * size;
             hitImage.color = new Color(1f, 0.91f, 0.66f, m.burst * 0.8f); hitRing.anchoredPosition = new Vector2(m.spot.x, -m.spot.y); hitRing.localScale = Vector3.one * (2.5f - 1.5f * m.burst);

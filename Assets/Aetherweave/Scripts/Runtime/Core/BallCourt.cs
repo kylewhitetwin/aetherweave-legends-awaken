@@ -186,8 +186,8 @@ namespace Aetherweave
             public float home, x, to, pace = 260f, lean, step, hop; public bool left;
         }
 
-        public static readonly Vector2[] Rings = { new Vector2(290f, 222f), new Vector2(991f, 222f) };   // where the painting has them
-        public static readonly Vector2 Beside = new Vector2(390f, 520f);
+        [NoAutoStaticsCleanup] public static readonly Vector2[] Rings = { new Vector2(290f, 222f), new Vector2(991f, 222f) };   // where the painting has them
+        [NoAutoStaticsCleanup] public static readonly Vector2 Beside = new Vector2(390f, 520f);
         const float FarY = 372f, NearY = 560f, Mid = 640f;
 
         public readonly Mode mode; public readonly List<Foe> Foes = new List<Foe>(); public readonly CharacterData Mate;

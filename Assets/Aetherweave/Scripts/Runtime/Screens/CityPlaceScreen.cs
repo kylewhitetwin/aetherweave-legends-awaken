@@ -157,7 +157,7 @@ namespace Aetherweave
                 list.Add(new KeyValuePair<string, Action>("Spend time" + (news ? "  (new)" : ""), () => SpendTime(s.hero)));
                 list.Add(new KeyValuePair<string, Action>("Talk", () => GameRoot.I.Navigate(ScreenId.InteractRoom, s.hero)));
             }
-            if (Place.go != HearthCity.Go.None) list.Add(new KeyValuePair<string, Action>(Place.go == HearthCity.Go.Farm ? "Open the farm" : Place.go == HearthCity.Go.Kitchen ? "Open the kitchen" : Place.go == HearthCity.Go.Court ? "Play ball" : "Open the shop", () => Open(Place.go)));
+            if (Place.go != HearthCity.Go.None) list.Add(new KeyValuePair<string, Action>(Place.go == HearthCity.Go.Farm ? "Open the farm" : Place.go == HearthCity.Go.Kitchen ? "Open the kitchen" : Place.go == HearthCity.Go.Court ? "Play ball" : "Open the shop", () => { if (Place.go == HearthCity.Go.Court && s != null && s.hero != null && Game.Owned(s.hero.id) != null) GameRoot.I.Navigate(ScreenId.BallCourt, s.hero); else Open(Place.go); }));   // whoever is at the court is who you play
             float w = 320f, gap = 16f;
             buttons = UI.Node("Buttons", root);
             UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(Mathf.Max(1, list.Count) * (w + gap), 104));
