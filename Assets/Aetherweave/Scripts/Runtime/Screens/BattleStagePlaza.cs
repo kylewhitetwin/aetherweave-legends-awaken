@@ -56,7 +56,8 @@ namespace Aetherweave
         // ================================================================ surfaces
 
         Vector4 drift;
-        Material slabs, inlay, stucco, redPaint, rough, woodM, goldM, bedM, carvings, leavesM, growM, waresM;
+        Material slabs, inlay, stucco, redPaint, rough, woodM, goldM, bedM, carvings, leavesM, growM, waresM, plants;
+        static readonly Color LeafLow = new Color(0.13f, 0.27f, 0.12f), LeafHigh = new Color(0.47f, 0.64f, 0.26f);
 
         void Surfaces(Near k)
         {
@@ -69,6 +70,7 @@ namespace Aetherweave
             System.Func<string, Color, Material> cut = (t, c) => { var x = CityTex.Load(t); if (x == null) return null; x.wrapMode = TextureWrapMode.Clamp; var m = LeafMat(x, c, drift); k.flat.Add(m); return m; };
             carvings = cut("court_carvings", new Color(1f, 0.98f, 0.95f)); leavesM = cut("jungle_leaves", new Color(1f, 0.98f, 0.90f)); growM = cut("garden_plants", new Color(1f, 0.97f, 0.90f)); waresM = cut("market_goods", new Color(1f, 0.98f, 0.95f));
             inlay = WornMat(CityTex.Load("plaza_stone"), CityTex.LoadNormal("plaza_stone"), new Color(1.95f, 2.72f, 5.5f), 1f, new Vector4(0f, 0f, 1.6f, 0f), grime, drift); k.flat.Add(inlay);
+            plants = LeafMat(null, Color.white, drift); k.flat.Add(plants);
             k.flat.Add(slabs); k.flat.Add(bedM); k.flat.Add(goldM); if (detail < 2) { k.flat.Add(redPaint); k.flat.Add(woodM); }
         }
 
@@ -77,6 +79,11 @@ namespace Aetherweave
         /// <summary>A carving on a wall that faces us (-z), or on one that faces left (-x).</summary>
         void Carve(Near k, Carving c, Vector3 foot, float w, float h, float light, bool left = false, Color? paint = null)
         {
+            if (c == Carving.Vines || c == Carving.Ivy)
+            {
+                bool climbs = c == Carving.Ivy; var right = left ? Vector3.back : Vector3.right;
+                Creeper(k[plants], foot - right * (w * 0.5f) + (climbs ? Vector3.zero : Vector3.up * h), right, left ? Vector3.left : Vector3.back, w, h, Mathf.RoundToInt(w * (detail == 0 ? 2.0f : 2.9f)), Mathf.RoundToInt(foot.x * 7f + foot.y * 3f), climbs, LeafLow, LeafHigh); return;
+            }
             if (carvings == null) return; bool strip = c == Carving.Suns || c == Carving.Serpents || c == Carving.Skulls;
             Picture(k[carvings], 4, (int)c, foot, w, h, left ? Vector3.back : Vector3.right, false, paint ?? Color.white, light, light, true, strip ? 0.655f : 1f);
         }
@@ -185,11 +192,11 @@ namespace Aetherweave
             if (NightTime || Siege) for (int e = -1; e <= 1; e += 2) { Brazier(k, root, new Vector3(c.x + e * 6.4f, T + High, front0 + 1.0f), 0.62f, rough, goldM, bedM, 1f, false, e + 3f); Brazier(k, root, new Vector3(c.x + e * 9.6f, T, front0 - 1.2f), 0.7f, rough, goldM, bedM, 1f, false, e + 5f); }
             Wall(k); Hall(k); Altar(k, root);
             // tall trees between the wall and the pyramid, and past the hall, so no bare sky shows there
-            if (leavesM != null) for (int i = 0; i < 9; i++)
+            for (int i = 0; i < 9; i++)
             {
                 float x = i < 6 ? -14.5f + i * 1.5f : 24f + (i - 6) * 4f, z = (i < 6 ? 19.6f : 21f) + Hash(i * 1.9f) * 2f, h = 6f + 1.6f * Hash(i * 3.7f); var foot = new Vector3(x, -0.5f, z);
-                if (i % 2 == 0) k[woodM].Frustum(foot, 0.34f, 0.2f, h, 7, 1f, false, Quaternion.identity); var right = StageMesh.YawRight(foot, RestCam);
-                for (int j = 0; j < 3; j++) Picture(k[leavesM], 2, j == 1 ? 1 : 2, foot + Vector3.up * (h * 0.35f + j * 2.1f) + right * (Hash(i + j * 5.3f) - 0.5f) * 1.6f, 5.4f - j * 0.7f, 4.6f, right, (i + j) % 2 == 0, Color.Lerp(new Color(0.62f, 0.78f, 0.58f), new Color(0.90f, 0.92f, 0.62f), j * 0.5f), 0.45f, 1f);
+                if (i % 2 == 0) k[woodM].Frustum(foot, 0.34f, 0.2f, h, 7, 1f, false, Quaternion.identity);
+                for (int j = 0; j < 2; j++) Crown(k[plants], foot + new Vector3((Hash(i + j * 5.3f) - 0.5f) * 1.8f, h * 0.62f + j * 3f, 0f), new Vector3(2.5f - j * 0.4f, 2.2f, 2f), detail == 0 ? 18 : 32, i * 3 + j, LeafLow, Color.Lerp(LeafHigh, new Color(0.62f, 0.72f, 0.28f), j * 0.6f), RestCam);
             }
         }
 
@@ -217,8 +224,8 @@ namespace Aetherweave
                 if (!Siege && n % 2 == 1) Carve(k, Carving.Vines, new Vector3(x - 1.2f, T + H - 2.15f, face - 0.42f), 2.5f, 2.4f, 1f); if (n % 3 == 1) Carve(k, Carving.Ivy, new Vector3(x + 0.7f, T - 0.02f, face - 0.46f), 2.5f, 2.3f, 0.95f);
             }
             for (int p = 0; p < 9; p += 1 + (detail == 0 ? 1 : 0)) Painted(wall, new Vector3(X1 - 1.4f - p * 3f, T + H + 0.86f, Z), new Vector3(0.8f, 0.72f, 0.8f), 2f, cream, cream);      // merlons
-            if (leavesM == null) return;
-            for (int i = 0; i < (detail == 0 ? 10 : 18); i++) { var at = new Vector3(-9f - i * (detail == 0 ? 2.8f : 1.6f), T + 1.6f + 1.2f * Hash(i * 1.3f), Z + 1.4f + Hash(i * 2.9f) * 1.4f); var right = StageMesh.YawRight(at, RestCam); Picture(k[leavesM], 2, i % 3 == 0 ? 1 : 2, at, 4.4f, 3.9f, right, i % 2 == 0, Color.Lerp(new Color(0.78f, 0.90f, 0.70f), new Color(1f, 0.95f, 0.66f), Hash(i * 4.1f)), 0.5f, 1f); }
+            int trees = detail == 0 ? 7 : 11;
+            for (int i = 0; i < trees; i++) Crown(k[plants], new Vector3(-9.6f - i * (30f / trees), T + 3.9f + 1.3f * Hash(i * 1.3f), Z + 2.3f + Hash(i * 2.9f) * 1.4f), new Vector3(2.5f, 1.9f + 0.5f * Hash(i * 3.3f), 1.9f), detail == 0 ? 22 : 36, i * 5 + 1, LeafLow, Color.Lerp(LeafHigh, new Color(0.66f, 0.70f, 0.24f), Hash(i * 4.1f)), RestCam);
         }
 
         /// <summary>The pillared hall on the right, where the floor used to run out into nothing.</summary>
@@ -235,7 +242,7 @@ namespace Aetherweave
                 if (n < 8) { Carve(k, n % 2 == 0 ? Carving.Glyphs : Carving.Mask, new Vector3(x + 1.55f, T + 1.0f, Z1 - 0.24f), 1.9f, 1.9f, 0.50f); if (n % 2 == 0) Carve(k, Siege ? Carving.Rubble : Carving.Offering, new Vector3(x + 1.5f, T, Z0 + 0.8f), 1.5f, 1.35f, 0.75f); }
                 if (n % 3 == 1 && !Siege) Carve(k, Carving.Vines, new Vector3(x + 1.2f, T + H - 1.5f, Z0 - 0.72f), 2.4f, 1.9f, 0.95f);
             }
-            if (leavesM != null) for (int i = 0; i < 9; i++) { var at = new Vector3(X0 + 1f + i * 3.4f, T + H - 0.6f, Z1 + 1.6f); Picture(k[leavesM], 2, 2, at, 5f, 4f, StageMesh.YawRight(at, RestCam), i % 2 == 0, new Color(0.88f, 0.94f, 0.72f), 0.55f, 1f); }
+for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f + i * 4f, T + H + 1.3f, Z1 + 2.4f), new Vector3(2.7f, 1.9f, 1.8f), detail == 0 ? 16 : 26, i * 7 + 3, LeafLow, LeafHigh, RestCam);
         }
 
         // ================================================================ loose things, as the camera sees them
@@ -264,10 +271,10 @@ namespace Aetherweave
                 if (ashen && (q == 1 || q == 4 || q == 5)) t = At2(0, q == 4 ? Carving.Spoils : Carving.Rubble, x, 10.6f, 1.2f, 0f, 1.1f); l.Add(t);
             }
             // on the terrace: fans beside the stair, great censers, planters, more offerings before the serpents
-            float[,] up = { { 0.9f, 12.9f, 8f, 3.4f }, { 13.9f, 12.9f, 8f, 3.4f }, { -6.9f, 12.9f, 8f, 3.3f }, { 17.6f, 12.9f, 8f, 3.3f }, { -4.9f, 13.3f, 13f, 1.9f }, { -1.6f, 13.3f, 10f, 1.8f }, { 14.6f, 13.3f, 10f, 1.8f }, { 16.2f, 13.4f, 13f, 1.9f }, { 19.3f, 13.2f, 13f, 1.9f }, { 5.1f, 11.9f, 9f, 1.1f }, { 9.9f, 11.9f, 9f, 1.1f } };
+            float[,] up = { { 0.9f, 12.9f, 8f, 3.4f }, { 13.9f, 12.9f, 8f, 3.4f }, { -6.9f, 12.9f, 8f, 3.3f }, { 17.6f, 12.9f, 13f, 2.1f }, { -4.9f, 13.3f, 13f, 1.9f }, { -1.6f, 13.3f, 10f, 1.8f }, { 14.6f, 13.3f, 10f, 1.8f }, { 16.2f, 13.4f, 13f, 1.9f }, { 19.3f, 13.2f, 13f, 1.9f }, { 5.1f, 11.9f, 9f, 1.1f }, { 9.9f, 11.9f, 9f, 1.1f } };
             for (int i = 0; i < up.GetLength(0); i++) { if (ashen && i % 3 == 1) l.Add(At2(0, Carving.Rubble, up[i, 0], up[i, 1], 1.5f, T, 1.1f)); else l.Add(At2(0, (Carving)(int)up[i, 2], up[i, 0], up[i, 1], up[i, 3])); }
             // round the altar on the right
-            l.Add(At2(0, Carving.Planter, 20.2f, 7.4f, 1.6f, 0f)); l.Add(At2(0, ashen ? Carving.Rubble : Carving.Offering, 20.2f, 4.6f, 1.2f, 0f)); l.Add(At2(0, Carving.Burner, 20.6f, 1.6f, 1.4f, 0f)); l.Add(At2(0, Carving.Fan, 26.9f, 7.6f, 3.2f, 0f)); l.Add(At2(0, ashen ? Carving.Spoils : Carving.Planter, 24f, 0.9f, 1.5f, 0f)); l.Add(At2(0, Carving.Planter, 29.5f, 5.5f, 1.8f, 0f));
+            l.Add(At2(0, Carving.Planter, 20.2f, 7.4f, 1.6f, 0f)); l.Add(At2(0, ashen ? Carving.Rubble : Carving.Offering, 20.2f, 4.6f, 1.2f, 0f)); l.Add(At2(0, Carving.Burner, 20.6f, 1.6f, 1.4f, 0f)); l.Add(At2(0, Carving.Planter, 26.9f, 7.6f, 2.1f, 0f)); l.Add(At2(0, ashen ? Carving.Spoils : Carving.Planter, 24f, 0.9f, 1.5f, 0f)); l.Add(At2(0, Carving.Planter, 29.5f, 5.5f, 1.8f, 0f));
             // grass where nobody walks
             float[,] tufts = { { -11.4f, -3.0f }, { -12.6f, -4.3f }, { 13.0f, -2.6f }, { 14.2f, -3.8f }, { 12.9f, 3.0f }, { 16.5f, 1.0f }, { 17.8f, 4.0f }, { 19.5f, 2.0f }, { -14f, 1f } };
             for (int i = 0; i < tufts.GetLength(0); i++) l.Add(new Thing { sheet = 1, cell = 13, side = tufts[i, 0], depth = tufts[i, 1], h = tufts[i, 1] < -3.3f ? 0.35f : 0.6f, wide = 1.5f });
@@ -279,12 +286,27 @@ namespace Aetherweave
             return l;
         }
 
+        /// <summary>Plants and fans are modelled, not pictures; false for everything else.</summary>
+        bool Grown(Near k, Thing t, int n)
+        {
+            var foot = At(t.side, t.y, t.depth); var b = k[plants]; int at = b.Count; bool few = detail == 0; var eye = RestCamera; var c = (Carving)t.cell;
+            if (t.sheet == 0 && c == Carving.Fan) FeatherFan(b, foot, t.h, eye - foot + Vector3.back * 12f, few ? 13 : 17, n);
+            else if (t.sheet == 0 && c == Carving.Planter) Planter(b, foot, t.h, detail, n, n % 2 == 0 ? new Color(0.96f, 0.56f, 0.14f) : new Color(0.90f, 0.28f, 0.36f));
+            else if (t.sheet == 0 && c == Carving.Ivy || t.sheet == 3) Broadleaf(b, foot, t.h, few ? 13 : 20, n, LeafLow, LeafHigh);
+            else if (t.sheet == 1 && t.cell == 13) Tuft(b, foot, t.h, t.h * t.wide * 0.38f, few ? 16 : 28, n, new Color(0.24f, 0.33f, 0.13f), new Color(0.66f, 0.70f, 0.32f));
+            else if (t.sheet == 1 && t.cell == 11) Rosette(b, foot, t.h, few ? 13 : 20, n, new Color(0.14f, 0.32f, 0.24f), new Color(0.50f, 0.70f, 0.48f));
+            else if (t.sheet == 1) FlowerClump(b, foot, t.h * 0.8f, t.h * 0.55f, few ? 5 : 8, n, t.cell == 0 ? new Color(0.99f, 0.64f, 0.12f) : new Color(0.88f, 0.22f, 0.34f), t.cell == 0 ? new Color(0.86f, 0.36f, 0.08f) : new Color(1f, 0.80f, 0.30f), eye);
+            else return false;
+            if (t.depth < -4f) { var dim = NightTime ? new Color(0.62f, 0.66f, 0.72f, 0.8f) : new Color(0.68f, 0.70f, 0.66f, 0.8f); for (; at < b.Count; at++) b.col[at] = b.col[at] * dim; }
+            return true;
+        }
+
         void Loose(Near k)
         {
             var sheets = new[] { carvings, growM, waresM, leavesM }; int n = 0;
             foreach (var t in Things(detail, Ashen))
             {
-                n++; var m = sheets[t.sheet]; if (m == null) continue;
+                n++; if (Grown(k, t, n)) continue; var m = sheets[t.sheet]; if (m == null) continue;
                 var at = At(t.side, t.y, t.depth); var tint = Color.white; float high = 1f, low = 0.55f; if (t.sheet == 3) low = 0.3f;
                 if (t.depth < -4f) { tint = NightTime ? new Color(0.62f, 0.66f, 0.70f) : new Color(0.60f, 0.62f, 0.60f); high = 0.72f; } else if (t.depth < 5.5f) { tint = new Color(0.78f, 0.78f, 0.76f); high = 0.82f; } else if (t.y < 0.1f) high = 0.92f;
                 Picture(k[m], t.sheet == 3 ? 2 : 4, t.cell, at - new Vector3(0f, 0.03f, 0f), t.h * t.wide, t.h, StageMesh.YawRight(at, RestCamera), n % 2 == 0, tint, low, high);
