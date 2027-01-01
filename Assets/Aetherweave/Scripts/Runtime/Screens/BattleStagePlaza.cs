@@ -357,7 +357,7 @@ if (!Ashen) for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f +
             if (Tower) { far.Shrink(new Vector3(8f, 0f, 60f), 0.72f); far.Shift(new Vector3(0f, -5.2f, 24f)); }
             far.flat.Add(rough); far.flat.Add(grass); if (growM != null) far.flat.Add(growM);
             if (Siege) { Blaze(new Vector3(-22f, 3.4f, 30f), 4.2f, 0.3f); Blaze(new Vector3(-33f, 3f, 34f), 3.4f, 1.9f); Blaze(new Vector3(33f, 3.6f, 34f), 4.4f, 2.7f); Blaze(new Vector3(-16f, T + 3.9f, 14.4f), 2.1f, 4.1f); Blaze(new Vector3(27f, T + 5.2f, 15f), 2.4f, 5.3f); Blaze(new Vector3(15.6f, T + 2.1f, 16.6f), 1.8f, 0.9f); }
-            k.Emit(this, "Plaza", root); far.Emit(this, "IsleTown", root);
+            k.Emit(this, "Plaza", root); if (!Palace) far.Emit(this, "IsleTown", root);   // the palace front hides the city
             Backdrop(root); if (NightTime) Stars(root); if (Tower) CityLights(root); Effects(root, quality);
             if (!Ashen && look.hour != StageHour.Night && look.mood != StageMood.Storm) { SunGlow(root, -20f, 5.4f, 34f, 22f, 0.42f); Sunbeams(root, new[,] { { -7.6f, 8.6f, 2.4f }, { 0.4f, 11.4f, 3f }, { 8.8f, 13f, 3f } }, 0.13f); if (detail > 0) wingsB = MakeWings(root, new[,] { { -3.4f, 8.2f }, { 3.4f, 9.6f }, { 9f, 12f }, { 12.6f, 10.4f } }, 1.3f, 0.24f, new[] { new Color(1f, 0.62f, 0.16f), new Color(0.40f, 0.70f, 1f) }); }
             if (Ashen)

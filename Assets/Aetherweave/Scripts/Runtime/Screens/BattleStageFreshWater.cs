@@ -69,8 +69,8 @@ namespace Aetherweave
             SkyPanel(root, Color.white); if (look.mood == StageMood.Mist || look.hour == StageHour.Dawn) LowMist(root, Few ? 5 : 9, 10f, 30f, 0.5f, dice); if (!Night && !Ashen) { SunGlow(root, -22f, 5f, 44f, 22f, 0.36f); Sunbeams(root, new[,] { { -8f, 9f, 2.6f }, { 9f, 11f, 2.8f } }, 0.09f); }
         }
 
-        /// <summary>Dark leaves low in the near corners, so the picture is framed.</summary>
-        void Near8() { float[,] c = { { -12.4f, -5.4f, 2f }, { -10.6f, -6.0f, 0f }, { -8.9f, -6.6f, 1f }, { -7.3f, -7.2f, 2f }, { 6.0f, -7.2f, 2f }, { 7.7f, -6.7f, 1f }, { 9.5f, -6.1f, 0f }, { 11.4f, -5.5f, 2f } }; for (int i = 0; i < 8; i++) { float h = FrontHeight(c[i, 1]); PutLeaves(k, (int)c[i, 2], c[i, 0], -0.05f, c[i, 1], Mathf.Max(0.45f, h * (c[i, 2] > 1.5f ? 0.95f : 1.05f)), i % 2 == 0, 0.5f, 1.35f); } }
+        /// <summary>Leaves low in the near right corner, so the picture is framed. None on the left: once the camera has moved only their black tips were in the picture (seen in Unity, 1 Jan).</summary>
+        void Near8() { float[,] c = { { 6.0f, -7.2f, 2f }, { 7.7f, -6.7f, 1f }, { 9.5f, -6.1f, 0f }, { 11.4f, -5.5f, 2f } }; for (int i = 0; i < 4; i++) { float h = FrontHeight(c[i, 1]); PutLeaves(k, (int)c[i, 2], c[i, 0], -0.05f, c[i, 1], Mathf.Max(0.45f, h * (c[i, 2] > 1.5f ? 0.95f : 1.05f)), i % 2 == 0, 0.5f, 1.35f); } }
 
         /// <summary>The foam where the water ends, and a fainter line behind it.</summary>
         void Foam(Transform root, System.Func<float, float> line, float y)

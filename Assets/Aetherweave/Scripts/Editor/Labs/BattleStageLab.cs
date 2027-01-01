@@ -477,13 +477,29 @@ namespace Aetherweave.EditorTools
                 foreach (StageHour h in System.Enum.GetValues(typeof(StageHour))) foreach (StageMood m in System.Enum.GetValues(typeof(StageMood))) { var c = new StageChoice(Shown.kind, h, m); c.dress = look.dress; shots.Add(c); }
                 shot = 0; shotStep = 0; shotFrame = 0; shotFolder = PictureFolder();
             }
+            if (GUILayout.Button("Save every place the campaign fights in, and what each costs", GUILayout.Height(28))) ShootCampaign();
+        }
+
+        /// <summary>Every different place, hour, air and extra that the campaign's fights use, once each.</summary>
+        void ShootCampaign()
+        {
+            shots = new List<StageChoice>();
+            foreach (var f in Game.DB.stages)
+            {
+                if (f == null || !f.InCampaign || f.waves.Count == 0) continue;
+                var c = BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign, f);
+                if (!shots.Contains(c)) shots.Add(c);
+            }
+            shot = 0; shotStep = 0; shotFrame = 0; shotFolder = PictureFolder();
+            File.WriteAllText(Path.Combine(shotFolder, "costs.txt"), "");
         }
 
         /// <summary>One small step a call: build, wait for it to be drawn, take the picture, wait for the file.</summary>
         void StepShots(BattleStageScreen s)
         {
             if (Time.frameCount < shotFrame) return;
-            if (shotStep == 0) { Show(s, shots[shot]); s.LabGuides(guides); s.LabSee(fighters, false); shotStep = 1; shotFrame = Time.frameCount + 8; }
+            if (shotStep == 0) { Show(s, shots[shot]); s.LabGuides(guides); s.LabSee(fighters, false); shotStep = 1;
+                File.AppendAllText(Path.Combine(shotFolder, "costs.txt"), NameOf(shots[shot]) + "\t" + draws + "\t" + triangles + "\n"); shotFrame = Time.frameCount + 8; }
             else if (shotStep == 1) { ScreenCapture.CaptureScreenshot(Path.Combine(shotFolder, NameOf(shots[shot]) + ".png")); shotStep = 2; shotFrame = Time.frameCount + 3; }
             else if (++shot >= shots.Count) { StopShots("Saved " + shots.Count + " pictures in " + shotFolder); EditorUtility.RevealInFinder(shotFolder); }
             else shotStep = 0;
