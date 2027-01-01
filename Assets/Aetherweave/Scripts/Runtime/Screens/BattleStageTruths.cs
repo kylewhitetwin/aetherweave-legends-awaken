@@ -13,7 +13,7 @@ namespace Aetherweave
     /// The balance's pans hang low enough to be seen under the turn order and the boss bar.
     /// Layout decides where everything stands (tests check it), then Build puts it up, like the other places.
     /// </summary>
-    public class TruthsStage : StagePlace
+    public partial class TruthsStage : StagePlace
     {
         enum Kind { Column, Lamp, Scale, Pan, Pier, Rubble, Heap, Stray }
 
@@ -38,7 +38,7 @@ namespace Aetherweave
             var k = new Near(); if (StageShaders) s.Renew(k, quality);
             s.Surfaces(k);
             if (s.Under) s.Cellar(k);
-            s.Scenery(k, root); if (s.refit) s.Dress(k);
+            s.Scenery(k, root); if (s.refit) { s.Dress(k); s.Peopled(k, root); }
             s.AddSavedProps(k, root, look.kind, quality);
             if (!s.Under) k.Reflect(0f);
             k.Emit(s, "TruthsNear", root);

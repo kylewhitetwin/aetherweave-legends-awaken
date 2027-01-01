@@ -46,7 +46,7 @@ namespace Aetherweave
             s.Surfaces(k);
             s.Ground(k, root);
             if (s.fresh) s.FreshBackdrop(k, root);
-            s.Scenery(k, root, quality);
+            s.Scenery(k, root, quality); if (s.fresh) s.Defended(k);
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "CityNear", root);
             s.Painted(root);

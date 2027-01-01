@@ -13,7 +13,7 @@ namespace Aetherweave
     /// shore, Mesoamerican ones only on the marigold side. Other hours only lift or warm the dark a little.
     /// Layout decides where everything stands (tests check it), then Build puts it up, like the other places.
     /// </summary>
-    public class RiverStage : StagePlace
+    public partial class RiverStage : StagePlace
     {
         enum Kind { Reeds, FrontReeds, Boat, Post, Lamp, Wall, WallEnd, Flowers, FrontFlowers }
 
@@ -39,7 +39,7 @@ namespace Aetherweave
             var k = new Near(); if (StageShaders) s.Renew(k, quality);
             s.Water(root);
             if (s.Road) { s.Below(root); s.PetalFloor(k, root); } else { s.OtherSide(root); s.Landing(k); }
-            s.Scenery(k, root); if (s.refit) s.Dress(k);
+            s.Scenery(k, root); if (s.refit) { s.Dress(k); s.Peopled(k, root); }
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "RiverNear", root);
             s.Painted(root);
@@ -402,7 +402,7 @@ namespace Aetherweave
         /// <summary>The flowers' glow falls on the stones now, and there is more on the landing to catch it.</summary>
         void Renew(Near k, int quality)
         {
-            hearthTint = new Color(1f, 0.46f, 0.14f); hearths = new Vector4[6]; for (int i = 0; i < 6; i++) { var p = Road ? At(i % 2 == 0 ? -12f : 14f, 1.1f, -3f + 4f * (i / 2)) : At(-12f + i * 5.2f, 1.1f, 7.6f); hearths[i] = new Vector4(p.x, p.y, p.z, Road ? 1.9f : 1.7f); }
+            hearthTint = new Color(1f, 0.46f, 0.14f); hearths = new Vector4[6]; for (int i = 0; i < 6; i++) { var p = Road ? At(i % 2 == 0 ? -12f : 14f, 1.1f, -3f + 4f * (i / 2)) : At(-12f + i * 5.2f, 1.1f, 7.6f); hearths[i] = new Vector4(p.x, p.y, p.z, Road ? 1.0f : 1.7f); }
             Sun.intensity *= 1.5f; Grade.exposure += 0.30f; Grade.contrast = 12f; airMist = new Vector4(-2f, 0.2f, 30f, 0.2f); mistTint = new Color(0.30f, 0.20f, 0.34f); distance = 0.2f; BlurFrom = 90f; BlurTo = 300f;
             Refit(k, quality, 0f, new Color(1f, 0.62f, 0.28f, 0.55f), new Color(0.97f, 0.91f, 0.97f), 0.5f);
         }

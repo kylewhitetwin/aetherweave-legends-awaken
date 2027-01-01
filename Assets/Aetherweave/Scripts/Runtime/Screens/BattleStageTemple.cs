@@ -12,7 +12,7 @@ namespace Aetherweave
     /// third of the way down the picture. Sun, moon, stars, ridges and a smoking mountain are painted on it (one unlit mesh).
     /// Layout decides where everything stands (tests check it), then Build puts it up, like the other places.
     /// </summary>
-    public class TempleStage : StagePlace
+    public partial class TempleStage : StagePlace
     {
         enum Kind { Serpent, Wall, Fire, Banner, Altar, Lamp, Merlon, Jar, Flowers }
 
@@ -44,7 +44,7 @@ namespace Aetherweave
             s.Below(root);
             if (s.Summit) s.Top(k, root); else s.Stair(k);
             s.Scenery(k, root, quality);
-            if (s.refit) s.Dress(k, root);
+            if (s.refit) { s.Dress(k, root); s.Peopled(k, root); }
             s.AddSavedProps(k, root, look.kind, quality);
             k.Emit(s, "TempleNear", root);
             s.Painted(root);

@@ -123,9 +123,9 @@ namespace Aetherweave
         protected static float[,] Table(List<float[]> rows) { var o = new float[rows.Count, 5]; for (int i = 0; i < rows.Count; i++) for (int j = 0; j < 5; j++) o[i, j] = rows[i][j]; return o; }
 
         /// <summary>A painted landscape standing far off (ranges.py): its foot, height, depth, and how wide the picture is; it repeats mirrored past its ends.</summary>
-        protected void Vista(Transform root, string name, float foot, float h, float depth, float w, Color tint, float slide = 0f)
+        protected void Vista(Transform root, string name, float foot, float h, float depth, float w, Color tint, float slide = 0f, int queue = 1600)
         {
-            var t = CityTex.Load(name); if (t == null) return; t.wrapMode = TextureWrapMode.Clamp; var b = new StageMesh.Builder(); for (int q = -1; q <= 1; q++) { bool turned = q != 0; StageDraw.Panel(b, (q - slide) * w * 0.998f, foot, depth, w, h, new Vector2(turned ? 0.998f : 0.002f, 0.004f), new Vector2(turned ? 0.002f : 0.998f, 0.996f), Color.white); } Piece("Vista", b.ToMesh("Vista"), Unlit(t, tint, 1600), root, false);
+            var t = CityTex.Load(name); if (t == null) return; t.wrapMode = TextureWrapMode.Clamp; var b = new StageMesh.Builder(); for (int q = -1; q <= 1; q++) { bool turned = q != 0; StageDraw.Panel(b, (q - slide) * w * 0.998f, foot, depth, w, h, new Vector2(turned ? 0.998f : 0.002f, 0.004f), new Vector2(turned ? 0.002f : 0.998f, 0.996f), Color.white); } Piece("Vista", b.ToMesh("Vista"), Unlit(t, tint, queue), root, false);
         }
         /// <summary>A crag: painted rock several layers deep with pines standing on it; snowed over if snow.</summary>
         protected void Crag(Near k, float s, float y, float d, float w, float h, int seed, bool snow, float light = 0.95f)

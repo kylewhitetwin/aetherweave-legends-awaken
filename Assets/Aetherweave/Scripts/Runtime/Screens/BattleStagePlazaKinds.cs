@@ -30,66 +30,6 @@ namespace Aetherweave
             Stroke(b, width, c, y, p);
         }
 
-        // ================================================================ the schoolyard
-
-        /// <summary>A long thatched schoolhouse with its lessons painted on the walls, mats and slates and drums in front of it, shade trees, and the children's chalk all over the yard.</summary>
-        void SchoolHouse(Near k, Transform root)
-        {
-            var wall = k[stucco]; var red = k[redPaint]; var wood = k[woodM]; var s = k[solid]; var g = k[sprung]; var cream = new Color(0.98f, 0.93f, 0.82f, 1f); var low = new Color(0.90f, 0.82f, 0.70f, 0.66f); const float X0 = -7.6f, X1 = 19.5f, Z = 16.2f, H = 3.5f; float mid = (X0 + X1) * 0.5f, len = X1 - X0;
-            Painted(wall, new Vector3(mid, T + H * 0.5f, Z + 1.5f), new Vector3(len, H, 3f), 3f, low, cream); Painted(red, new Vector3(mid, T + 0.35f, Z + 1.5f), new Vector3(len + 0.08f, 0.7f, 3.08f), 2f, new Color(0.9f, 0.9f, 0.9f, 0.7f), Color.white);
-            Frieze(k, Carving.Suns, new Vector3(X0, T + H - 0.95f, Z - 0.04f), len, 0.85f, 0.72f);
-            // doorways and the lessons between them
-            for (int i = 0; i < 4; i++)
-            {
-                float x = X0 + 2.2f + i * 7.4f; Painted(wood, new Vector3(x, T + 1.25f, Z), new Vector3(1.9f, 2.5f, 0.24f), 1.5f, new Color(0.7f, 0.7f, 0.7f, 0.6f), Color.white); Painted(s, new Vector3(x, T + 1.15f, Z - 0.05f), new Vector3(1.45f, 2.3f, 0.2f), 1f, new Color(0.13f, 0.08f, 0.06f, 0.6f), new Color(0.20f, 0.13f, 0.09f, 0.7f));
-                if (i == 3) break; Carve(k, i == 1 ? Carving.Mask : Carving.Glyphs, new Vector3(x + 2.75f, T + 0.78f, Z - 0.05f), 1.85f, 1.85f, 0.85f); Carve(k, i == 1 ? Carving.Glyphs : Carving.Mask, new Vector3(x + 4.75f, T + 0.78f, Z - 0.05f), 1.85f, 1.85f, 0.85f);
-            }
-            // the thatched porch on its posts
-            for (float x = X0 - 0.2f; x <= X1 + 0.3f; x += 3.4f) { Beam(s, new Vector3(x, T, Z - 2.6f), new Vector3(x, T + 3.05f, Z - 2.6f), 0.15f, 0.12f, 7, new Color(0.34f, 0.22f, 0.13f, 0.6f), new Color(0.62f, 0.42f, 0.26f, 0.9f)); Beam(s, new Vector3(x, T + 2.3f, Z - 2.6f), new Vector3(x + 0.7f, T + 3.0f, Z - 2.6f), 0.07f, 0.07f, 5, new Color(0.5f, 0.34f, 0.2f, 0.7f), new Color(0.5f, 0.34f, 0.2f, 0.7f)); }
-            Painted(wood, new Vector3(mid, T + 3.12f, Z - 2.6f), new Vector3(len + 1.4f, 0.2f, 0.22f), 1.5f, Color.white, Color.white);
-            var roof = k[thatch]; for (int i = 0; i < 3; i++) { int q = roof.Count; roof.Box(new Vector3(mid, T + 3.38f + i * 0.72f, Z - 2.35f + i * 1.55f), new Vector3(len + 2.2f - i * 0.3f, 0.34f, 2.1f), Quaternion.Euler(-25f, 0f, 0f), 2.2f); for (; q < roof.Count; q++) roof.col[q] = Shaded(Color.white, 0.86f + 0.07f * i, roof.n[q].z < -0.5f ? 0.55f : 1f); }
-            for (int i = 0; i < 42; i++) { float x = X0 - 1f + (len + 2f) * (i + Hash(i)) / 42f; Blade(g, new Vector3(x, T + 3.02f, Z - 3.32f), new Vector3(Hash(i * 2f) - 0.5f, -1f, -0.25f), Vector3.zero, 0.34f + 0.2f * Hash(i * 3f), 0.13f, SwordShape, 1, Vector3.back, 0f, t => Lit01(new Color(0.80f, 0.64f, 0.34f), 0.9f)); }
-            // class things on the porch and along its steps: mats, slates, jars of brushes, drums, baskets, a ball
-            var mats = new[] { new Color(0.84f, 0.30f, 0.20f), new Color(0.16f, 0.54f, 0.52f), new Color(0.95f, 0.66f, 0.20f), new Color(0.56f, 0.30f, 0.52f) };
-            for (int i = 0; i < 7; i++) { float x = -5.2f + i * 3.5f; for (int j = 0; j < 5; j++) Painted(s, new Vector3(x - 0.8f + j * 0.4f, T + 0.03f, 13.1f), new Vector3(0.38f, 0.06f, 1.1f), 1f, mats[(i + j % 2 * 2) % 4], Paint(mats[(i + j % 2 * 2) % 4], 1f)); }
-            for (int i = 0; i < 8; i++)
-            {
-                float x = -4.6f + i * 3.35f; var q = Quaternion.Euler(-16f, 20f * Hash(i) - 10f, 0f); int c = s.Count; s.Box(new Vector3(x, 0.62f, 10.65f), new Vector3(0.95f, 0.72f, 0.07f), q, 1f); Tone(s, c, new Color(0.15f, 0.20f, 0.19f, 0.8f), new Color(0.22f, 0.28f, 0.26f, 1f), 0.2f, 1f);
-                c = s.Count; for (int e = -1; e <= 1; e += 2) { s.Box(new Vector3(x, 0.62f, 10.65f) + q * new Vector3(0f, e * 0.36f, 0f), new Vector3(1.05f, 0.08f, 0.10f), q, 1f); s.Box(new Vector3(x, 0.62f, 10.65f) + q * new Vector3(e * 0.49f, 0f, 0f), new Vector3(0.08f, 0.8f, 0.10f), q, 1f); } Tone(s, c, Shaded(Timber, 1f, 0.8f), Shaded(Timber, 1.25f, 1f), 0.2f, 1f);
-                c = s.Count; for (int l = 0; l < 3; l++) s.Box(new Vector3(x, 0.62f, 10.65f) + q * new Vector3((Hash(i * 3f + l) - 0.5f) * 0.3f, 0.18f - l * 0.17f, -0.045f), new Vector3(0.34f + 0.2f * Hash(i + l * 2f), 0.045f, 0.01f), q, 1f); for (; c < s.Count; c++) s.col[c] = new Color(0.95f, 0.93f, 0.86f, 1f);
-                if (i % 2 == 0) { Jar(s, new Vector3(x + 1.0f, 0f, 10.5f), 0.55f, 8, Clay, mats[i / 2 % 4]); for (int j = 0; j < 4; j++) Beam(s, new Vector3(x + 1.0f, 0.45f, 10.5f), new Vector3(x + 1.0f + (Hash(i + j) - 0.5f) * 0.4f, 0.95f, 10.5f + (Hash(j * 3f) - 0.5f) * 0.3f), 0.016f, 0.03f, 4, Shaded(Straw, 1f, 1f), Shaded(mats[j], 0.9f, 1f)); }
-                else Basket(s, new Vector3(x + 1.05f, 0f, 10.5f), 0.42f, 9, i, i % 4 == 1 ? new Color(0.96f, 0.56f, 0.16f) : new Color(0.84f, 0.24f, 0.18f));
-            }
-            Drum(s, new Vector3(-2.2f, T, 12.5f), 1.25f, 12, new Color(0.62f, 0.34f, 0.19f), mats[1]); Drum(s, new Vector3(-1.1f, T, 12.2f), 0.95f, 12, new Color(0.54f, 0.28f, 0.16f), mats[2]); Drum(s, new Vector3(20.9f, 0f, 9.4f), 1.5f, 12, new Color(0.62f, 0.34f, 0.19f), mats[0]); Drum(s, new Vector3(22.2f, 0f, 8.8f), 1.1f, 12, new Color(0.54f, 0.28f, 0.16f), mats[1]); Ball(s, new Vector3(19.4f, 0.34f, 8.4f), 0.34f, 9, new Color(0.36f, 0.22f, 0.17f));
-            for (int i = 0; i < 4; i++) { Jar(s, new Vector3(21.5f + i * 1.3f, T, 13.4f + 0.3f * (i % 2)), 1.2f + 0.3f * (i % 2), 10, Clay, mats[i]); }
-            // washing line of little cloths between posts on the right
-            Beam(s, new Vector3(21.5f, 0f, 11f), new Vector3(21.5f, 3.1f, 11f), 0.10f, 0.08f, 6, Shaded(Timber, 0.7f, 0.6f), Shaded(Timber, 1.1f, 1f)); Beam(s, new Vector3(31f, 0f, 9f), new Vector3(31f, 3.1f, 9f), 0.10f, 0.08f, 6, Shaded(Timber, 0.7f, 0.6f), Shaded(Timber, 1.1f, 1f)); Rope(s, new Vector3(21.5f, 3f, 11f), new Vector3(31f, 3f, 9f), 0.35f, 0.025f, 8, Shaded(Straw, 1f, 1f));
-            for (int i = 0; i < 7; i++) { float u = (i + 1f) / 8f; var at = Vector3.Lerp(new Vector3(21.5f, 3f, 11f), new Vector3(31f, 3f, 9f), u) - Vector3.up * (1.4f * u * (1f - u)); Blade(g, at, -Vector3.up, Vector3.back * 0.06f, 0.95f, 0.42f, t => 1f, 2, Vector3.back, 0.1f, t => Lit01(mats[i % 4] * (0.9f + 0.15f * t), 0.95f)); }
-            // shade trees at both ends, and a green line of them behind the roof
-            var hi = new Color(0.56f, 0.70f, 0.26f); Tree(k[woodM], g, new Vector3(-13.4f, 0f, 13.2f), 7.8f, 5.2f, 3, lod, LeafLow, hi, Color.white, RestCam); Tree(k[woodM], g, new Vector3(27.5f, 0f, 14f), 8f, 6f, 8, lod, LeafLow, hi, Color.white, RestCam); Tree(k[woodM], g, new Vector3(33f, 0f, 6.5f), 7f, 5f, 11, lod, LeafLow, hi, Color.white, RestCam);
-            for (int i = 0; i < (lod == 0 ? 9 : 13); i++) Crown(g, new Vector3(-17f + i * (lod == 0 ? 6f : 4.2f), 4.8f + Hash(i), 22.5f + 2f * Hash(i * 3f)), new Vector3(3.4f, 2.7f, 2.2f), lod == 0 ? 18 : 30, i * 3, LeafLow, Color.Lerp(LeafHigh, hi, Hash(i * 2f)), RestCam);
-            Wall(k);
-            // flower beds under the porch's edge
-            for (int i = 0; i < 9; i++) FlowerClump(g, new Vector3(-3.2f + i * 2.9f, T, 12.35f), 0.62f, 0.42f, lod == 0 ? 4 : 6, i, mats[(i * 3) % 4] * 1.1f, new Color(1f, 0.84f, 0.34f), RestCam);
-        }
-
-        /// <summary>What the children drew: a sun with a face, a serpent, hopping squares, a house, a bird.</summary>
-        void Chalk(Near k)
-        {
-            var b = k[inlay]; var white = new Color(1.18f, 1.14f, 1.04f, 1f); var rose = new Color(1.16f, 0.60f, 0.48f, 1f); var sky = new Color(0.55f, 0.88f, 0.98f, 1f); var gold = new Color(1.25f, 0.94f, 0.42f, 1f); const float Y = 0.011f;
-            Ring(b, 0.2f, 0.6f, 2.1f, 0.13f, gold, Y); for (int i = 0; i < 14; i++) { float a = i * Mathf.PI / 7f, r = i % 2 == 0 ? 3.5f : 3.0f; Stroke(b, 0.12f, i % 2 == 0 ? gold : rose, Y, 0.2f + Mathf.Sin(a) * 2.4f, 0.6f + Mathf.Cos(a) * 2.4f, 0.2f + Mathf.Sin(a) * r, 0.6f + Mathf.Cos(a) * r); }
-            // the face looks at the camera
-            var mid = new Vector3(0.2f, 0f, 0.6f); System.Func<float, float, Vector3> f = (s, d) => mid + StageDraw.Right * s + StageDraw.Away * d; for (int e = -1; e <= 1; e += 2) { var p = f(e * 0.75f, 0.5f); Ring(b, p.x, p.z, 0.20f, 0.16f, sky, Y, 12); }
-            var mouth = new float[18]; for (int i = 0; i < 9; i++) { float a = Mathf.PI * (0.15f + 0.7f * i / 8f); var p = f(-Mathf.Cos(a) * 1.05f, -0.15f - Mathf.Sin(a) * 0.75f); mouth[i * 2] = p.x; mouth[i * 2 + 1] = p.z; } Stroke(b, 0.12f, rose, Y, mouth);
-            // a serpent along the front
-            var snake = new float[44]; for (int i = 0; i < 22; i++) { var p = At(-7.4f + i * 0.34f, 0f, -3.4f + 0.42f * Mathf.Sin(i * 0.95f)); snake[i * 2] = p.x; snake[i * 2 + 1] = p.z; } Stroke(b, 0.14f, sky, Y, snake); var head = At(-7.7f, 0f, -3.4f); Ring(b, head.x, head.z, 0.28f, 0.12f, sky, Y, 12);
-            // hopping squares to the right
-            for (int i = 0; i < 6; i++) { float s = 7.4f + i * 0.92f; for (int j = 0; j < (i % 3 == 2 ? 2 : 1); j++) { float d = -2.2f - 0.25f * i + (i % 3 == 2 ? (j - 0.5f) * 0.95f : 0f); Vector3 p0 = At(s - 0.42f, 0f, d - 0.42f), p1 = At(s - 0.42f, 0f, d + 0.42f), p2 = At(s + 0.42f, 0f, d + 0.42f), p3 = At(s + 0.42f, 0f, d - 0.42f); Stroke(b, 0.08f, i % 2 == 0 ? white : rose, Y, p0.x, p0.z, p1.x, p1.z, p2.x, p2.z, p3.x, p3.z, p0.x, p0.z); } }
-            // a stepped house and a bird at the back
-            System.Action<float, float, Color, float[]> draw = (s0, d0, c, pts) => { var o = new float[pts.Length]; for (int i = 0; i < pts.Length; i += 2) { var p = At(s0 + pts[i], 0f, d0 + pts[i + 1]); o[i] = p.x; o[i + 1] = p.z; } Stroke(b, 0.10f, c, Y, o); };
-            draw(7.6f, 2.2f, rose, new[] { -1.5f, 0f, -1.5f, 0.5f, -1f, 0.5f, -1f, 1f, -0.5f, 1f, -0.5f, 1.5f, 0.5f, 1.5f, 0.5f, 1f, 1f, 1f, 1f, 0.5f, 1.5f, 0.5f, 1.5f, 0f, -1.5f, 0f }); draw(-7.2f, 1.6f, sky, new[] { -0.9f, 0.5f, -0.3f, 0.1f, 0f, 0.5f, 0.3f, 0.1f, 0.9f, 0.5f }); draw(-5.6f, 2.5f, white, new[] { -0.7f, 0.4f, -0.2f, 0.05f, 0f, 0.4f, 0.2f, 0.05f, 0.7f, 0.4f });
-        }
-
         // ================================================================ the star tower
 
         /// <summary>The tower's round top: a star chart set in dark stone, a low wall with nothing beyond it, the domed chamber, sighting posts and the gold rings they measure the sky with; the lake city's lights far below.</summary>

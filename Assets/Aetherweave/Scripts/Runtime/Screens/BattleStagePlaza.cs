@@ -137,7 +137,6 @@ namespace Aetherweave
             // two steps up to the terrace, their edges painted red, and its lip over the lake
             var st = k[rough]; Painted(st, new Vector3(5f, 0.15f, 11.4f), new Vector3(170f, 0.3f, 0.9f), 2f, new Color(0.9f, 0.88f, 0.84f, 0.7f), Color.white); Painted(st, new Vector3(5f, 0.3f, 12.0f), new Vector3(170f, 0.6f, 0.9f), 2f, new Color(0.9f, 0.88f, 0.84f, 0.7f), Color.white); Painted(st, new Vector3(5f, -0.4f, 18.1f), new Vector3(170f, 1.99f, 0.4f), 2f, Color.white, Color.white);
             Painted(k[redPaint], new Vector3(5f, 0.262f, 10.955f), new Vector3(170f, 0.075f, 0.03f), 2f, Color.white, Color.white); Painted(k[redPaint], new Vector3(5f, 0.562f, 11.555f), new Vector3(170f, 0.075f, 0.03f), 2f, Color.white, Color.white);
-            if (School) { Chalk(k); return; }
             Inlay(k);
             var sun = CityTex.Load("plaza_medallion"); if (sun == null) return;
             var m = LeafMat(sun, NightTime ? new Color(2.5f, 2.5f, 2.3f) : new Color(3.0f, 2.9f, 2.5f), drift); var b = new StageMesh.Builder(); const float R = 3.5f; var mid = new Vector3(0f, 0.014f, 0.6f);
@@ -345,7 +344,7 @@ if (!Ashen) for (int i = 0; i < 7; i++) Crown(k[plants], new Vector3(X0 + 1.5f +
 
         void Plaza(Transform root, int quality)
         {
-            var k = new Near(); Surfaces(k); PlazaFloor(k, root); if (School) SchoolHouse(k, root); else if (Tower) StarTower(k, root); else if (Palace) PalaceSteps(k, root); else { Build(k, root, quality); if (Ashen) Wrecked(k); } Loose(k); if (!Own1) Banners(k, root); AddSavedProps(k, root, StageKind.Courtyard, quality);
+            var k = new Near(); Surfaces(k); PlazaFloor(k, root); if (Tower) StarTower(k, root); else if (Palace) PalaceSteps(k, root); else { Build(k, root, quality); if (Ashen) Wrecked(k); } Loose(k); if (!Own1) Banners(k, root); Peopled(k, root); AddSavedProps(k, root, StageKind.Courtyard, quality);
             // the lake, and the city on its isles with real houses
             var lake = new StageMesh.Builder(); Pave(lake, -260f, 300f, 17f, 230f, 24f, (x, z) => new Color(1f, 0f, 0f, 1f), Tower ? -5.6f : -0.6f);
             Piece("Lake", lake.ToMesh("Lake"), WaterMat(NightTime ? new Color(0.03f, 0.08f, 0.16f) : new Color(0.08f, 0.28f, 0.36f), NightTime ? new Color(0.10f, 0.17f, 0.32f) : Ashen ? FogColor * 0.8f : new Color(0.42f, 0.66f, 0.84f), new Color(0.2f, 0.26f, 0.16f), drift), root, false);
