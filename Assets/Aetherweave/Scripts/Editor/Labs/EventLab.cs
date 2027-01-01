@@ -474,7 +474,7 @@ namespace Aetherweave.EditorTools
             EditorGUILayout.HelpBox("Stamina is spent on event missions only; campaign story stages are free. Spending stamina also gives account EXP 1:1, and campaign wins give 20 + 2 per stage level.", MessageType.None);
             var dso = new SerializedObject(db);
             dso.Update();
-            foreach (var n in new[] { "staminaBase", "staminaPerLevel", "staminaRegenMinutes", "staminaRefillGems", "staminaRefillsPerDay", "accountXpBase", "accountXpStep", "maxAccountLevel", "redeemCodes" })
+            foreach (var n in new[] { "staminaBase", "staminaPerLevel", "staminaRegenMinutes", "staminaOverflow", "staminaOverflowSlow", "staminaRefillGems", "staminaRefillsPerDay", "accountXpBase", "accountXpStep", "maxAccountLevel", "redeemCodes" })
                 EditorGUILayout.PropertyField(dso.FindProperty(n), true);
             if (dso.ApplyModifiedProperties()) LabUtil.Dirty(db);
             LabUtil.Header("Level curve");

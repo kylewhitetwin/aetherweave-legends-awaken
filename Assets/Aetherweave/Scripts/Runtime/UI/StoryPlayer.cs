@@ -518,7 +518,7 @@ namespace Aetherweave
             if (portraitR != null) ShowPortraits(line, face, faceCutout, narration);
             else SetPortrait(portrait, face, faceCutout);
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
-            nameText.text = speaker.ToUpperInvariant();
+            nameText.text = PlateName(speaker.ToUpperInvariant());
             // the speaker's element on both ends of the nameplate (named people without one get the plain nameplate, no mounts)
             bool hasEl = !narration && (line.speaker != null || line.enemySpeaker != null);
             var el = line.speaker != null ? line.speaker.element : line.enemySpeaker != null ? line.enemySpeaker.element : Element.Ember;
@@ -526,6 +526,7 @@ namespace Aetherweave
             if (es == null && hasEl && Game.DB != null) es = Game.DB.ElementIcon(el);
             emblemL.sprite = es; emblemR.sprite = es;
             emblemL.enabled = emblemR.enabled = es != null;
+            nameText.rectTransform.sizeDelta = new Vector2((es != null ? 186 : 300) * K, 56 * K);   // no emblems: the name has the whole plate
             // someone without an element: the plain nameplate, without the two black diamond mounts
             if (plateFull != null && platePlain != null) plateImage.sprite = es != null ? plateFull : platePlain;
             UI.SetFontStyle(bodyText, false, narration ? FontStyle.Italic : FontStyle.Normal);
@@ -569,6 +570,19 @@ namespace Aetherweave
         }
 
         /// <summary>The face in the text box: busts show head and shoulders (the top of the picture), square art whole.</summary>
+        /// <summary>A name for the nameplate: on one line, or split in two near the middle when it's long ("The Girl from / the West Gate").
+        /// The no-break spaces make best fit shrink the letters instead of wrapping the name out of the plate.</summary>
+        internal static string PlateName(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return "";
+            int cut = -1;
+            if (name.Length > 16)
+                for (int i = 1; i < name.Length - 1; i++)
+                    if (name[i] == ' ' && (cut < 0 || Mathf.Abs(2 * i - name.Length) < Mathf.Abs(2 * cut - name.Length))) cut = i;
+            if (cut > 0) name = name.Substring(0, cut) + "\n" + name.Substring(cut + 1);
+            return name.Replace(' ', '\u00A0');
+        }
+
         static void SetPortrait(RawImage portrait, Sprite s, bool cutout)
         {
             portrait.enabled = s != null;

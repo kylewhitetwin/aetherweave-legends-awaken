@@ -1201,7 +1201,16 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   SP.latestSeen=DateTime.Now.AddDays(40).Ticks;
   Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
   SP.latestSeen=ls0;
-  Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
+  Check(SP.staminaUtc,"stamina: the save counts stamina in UTC");
+  { int st0=SP.stamina; long sp0=SP.staminaStamp; int xp0=SP.accountXp, sp1=SP.staminaSpent; int mx=Account.MaxStamina, tp=Account.StaminaTop; long mn=TimeSpan.TicksPerMinute, u=DateTime.UtcNow.Ticks;
+    Check(tp==mx*2,"stamina: overflow holds a second bar ("+mx+", "+tp+")");
+    SP.stamina=mx-10; SP.staminaStamp=u-39*mn; Check(Account.Stamina==mx-1,"stamina: below full it refills as before, one every 4 minutes");
+    SP.stamina=mx-10; SP.staminaStamp=u-(40+80)*mn; Check(Account.Stamina==mx+10 && Account.SecondsToNext==0 && Account.SecondsToOverflow>0,"stamina: past full it goes on at half speed");
+    SP.stamina=0; SP.staminaStamp=u-60*24*30*mn; Check(Account.Stamina==tp && Account.SecondsToOverflow==0,"stamina: a month away stops at the overflow's top");
+    SP.stamina=tp+50; SP.staminaStamp=u-600*mn; Check(Account.Stamina==tp+50,"stamina: drinks past the top are kept, and don't grow");
+    SP.accountXp=0; int m1=Account.MaxStamina; SP.stamina=m1+5; SP.staminaStamp=u-7*mn; Account.Spend(10); Check(Account.Stamina==m1-5,"stamina: spending out of the overflow gives no free points");
+    SP.stamina=m1+40; SP.staminaStamp=u-7*mn; Account.Spend(10); Check(SP.stamina==m1+30 && Account.SecondsToOverflow<=61,"stamina: spending inside it keeps the wait already done");
+    SP.stamina=st0; SP.staminaStamp=sp0; SP.accountXp=xp0; SP.staminaSpent=sp1; } }
 { var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && c.id!="lin" && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
   Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish (Lin waits for his; "+string.Join(",",noTrait.ToArray())+")"); }
 // Chapter XI (26 Dec): a duel (soloHero) fights one hero alone, a loan if not owned; a split team (excludeTeamOf) rests who fought its pair

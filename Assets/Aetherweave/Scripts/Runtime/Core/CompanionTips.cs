@@ -44,8 +44,8 @@ namespace Aetherweave
             if (Unlocks.Has(Feature.Depths) && DungeonSys.CanStart)
                 add("depths", "Today's descent into the Serpent Roots is still waiting. There's a relic at the bottom.", () => GameRoot.I.Navigate(ScreenId.Dungeon));
 
-            if (Unlocks.Has(Feature.Events) && Game.DB.ActiveEvent != null && Account.Stamina >= Account.MaxStamina)
-                add("stamina", "Your stamina is full. Spend it on " + Game.DB.ActiveEvent.displayName + " before it goes to waste.", () => GameRoot.I.Navigate(ScreenId.Event, Game.DB.ActiveEvent));
+            if (Unlocks.Has(Feature.Events) && Game.DB.ActiveEvent != null && Account.Stamina >= Account.MaxStamina + (Account.StaminaTop - Account.MaxStamina) * 3 / 4)
+                add("stamina", "Your stamina is nearly overflowing. Spend it on " + Game.DB.ActiveEvent.displayName + " before it goes to waste.", () => GameRoot.I.Navigate(ScreenId.Event, Game.DB.ActiveEvent));
 
             foreach (var b in Game.DB.gacha.OpenBanners())
                 if (b != null && Unlocks.Has(Feature.Summon) && Trials.Has(b) && !Trials.Done(b))
