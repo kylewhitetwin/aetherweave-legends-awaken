@@ -80,12 +80,12 @@ namespace Aetherweave
         static void Overgrown(System.Action<Kind, float, float, float, float, float, float> put, System.Func<float, float, float> roll, int detail)
         {
             int[] low = { 0, 7, 1, 6, 0, 14, 7, 1 }, tall = { 2, 3, 5, 2, 4, 3, 14, 5 }; int n = 0;
-            for (float s = -20f; s <= 22f; s += detail == 0 ? 1.35f : 0.95f, n++)
+            for (float s = -20f; s <= 22f; s += detail == 0 ? 1.05f : 0.95f, n++)
             {
                 if (s > -2.0f && s < 4.6f) continue;       // the landing
                 float h = roll(0.62f, 0.90f); put(Kind.Plot, s + roll(-0.15f, 0.15f), 6.0f + roll(0f, 0.3f), h * 0.6f, h, 0f, low[(n * 3 + 1) % low.Length]);
             }
-            for (float s = -20f; s <= 22f; s += detail == 0 ? 1.7f : 1.2f, n++)
+            for (float s = -20f; s <= 22f; s += detail == 0 ? 1.3f : 1.2f, n++)
             {
                 if (s > -3.0f && s < 5.6f) { if (s < -2.0f || s > 4.7f) put(Kind.Plot, s, 7.4f, 0.6f, 0.80f, 0f, 9); continue; }
                 float out_ = Mathf.Clamp01((Mathf.Abs(s - 1.3f) - 3.5f) / 6f), h = roll(1.0f, 1.3f) + 0.75f * out_; put(Kind.Plot, s + roll(-0.2f, 0.2f), 7.3f + roll(0f, 0.5f), h * 0.52f, h, 0f, tall[(n * 5 + 2) % tall.Length]);
@@ -147,9 +147,9 @@ namespace Aetherweave
                 case Kind.Tree: return true;      // the willows are Overgrown's
                 case Kind.Willow:
                 {
-                    var p = new Vector3[5]; float lean = (Hash(i.seed * 3.1f) - 0.5f) * 0.7f; for (int j = 0; j < 5; j++) { float t = j / 4f; p[j] = at + Vector3.up * (i.h * 0.5f * t) + StageDraw.Right * (lean * t * t); }
-                    Limb(k[town.wood], p, t => 0.15f - 0.06f * t, (a, t) => 1f, (a, t) => new Color(0.86f, 0.80f, 0.66f, 0.9f), 6, 1.4f);
-                    for (int j = 0; j < 2; j++) Grow(k, Plant.Willow, p[1] + StageDraw.Right * (0.25f * (j * 2 - 1)) - StageDraw.Away * (0.1f * j) + Vector3.up * (j * 0.25f * i.h * 0.3f), i.h * (0.52f - 0.08f * j), i.h * (0.80f - 0.1f * j), right, j == 0 == flip, tint * (j == 0 ? 0.82f : 1f) + new Color(0f, 0f, 0f, 1f), 0.45f, 1f);
+                    var p = new Vector3[5]; float lean = (Hash(i.seed * 3.1f) - 0.5f) * 0.7f; for (int j = 0; j < 5; j++) { float t = j / 4f; p[j] = at + Vector3.up * (i.h * 0.42f * t) + StageDraw.Right * (lean * t * t); }
+                    Limb(k[town.wood], p, t => 0.15f - 0.06f * t, (a, t) => 1f, (a, t) => new Color(0.62f, 0.70f, 0.58f, 0.8f), 6, 1.4f);
+                    for (int j = 0; j < 2; j++) Grow(k, Plant.Willow, p[1] + StageDraw.Right * (0.25f * (j * 2 - 1)) - StageDraw.Away * (0.24f + 0.1f * j) + Vector3.up * (j * 0.25f * i.h * 0.3f), i.h * (0.52f - 0.08f * j), i.h * (0.80f - 0.1f * j), right, j == 0 == flip, tint * (j == 0 ? 0.82f : 1f) + new Color(0f, 0f, 0f, 1f), 0.45f, 1f);
                     return true;
                 }
                 case Kind.Pads:
