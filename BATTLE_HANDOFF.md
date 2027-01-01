@@ -106,3 +106,11 @@ Kyle has said yes to helpers. Give each one its own files, and let one chat make
 - Cost, every fight on High and Low: at most 34 meshes and 56k triangles (limits 35 and 60k). Closest: Temple Dusk Storm 34, Courtyard Night Storm 34/55.7k, City Dusk 32.
 - Preview: `Dump.cs` now builds any place and prints IN THE WAY for corners inside the fighters' space; it honours parents.
 
+
+## 1 Jan 2027: every battle place finished to the market's standard
+Kyle on the 31 Dec rebuild: "a good start but do not feel complete like the other new battle maps". What was missing was life and fill, so:
+- `BattleStageFill.cs`: shared tools on `StagePlace`. Pictures cut from sheets (`Put`, `Cut`), people (`Stander`), banks of plants (`Banked`), `TreeLine`, `ShadeTree`, `TownRow`, `CaneHouse`, `ReedBed`, `Crag`, `Bunting`, `Litter`, painted tree shadows (`LeafShadows`), footprints and damp (`Steps`, `Marks`), far painted mountains (`Vista`). One sheet is one draw.
+- `BattleStageSchool.cs`: the schoolyard, now a FreshStage place. `BattleStageFillPlaces.cs`: the last layer over the plaza versions, temple, black river, Two Truths and the burning market.
+- Painted sheets in `Textures/Lodge3D`: `tex_all_folk` and `tex_own_crops` (Kyle's own townsfolk and crops, packed by `Tools/art/stage3d/people.py`), `tex_yard_things` and `tex_high_things` (`yard.py`), `tex_range_green`, `tex_range_snow` (`ranges.py`), `tex_trodden_earth` with its normal map (`earth.py`).
+- Limits: at most 35 draws in every place a fight uses, under 56k triangles. In storms nobody stands outside, which also pays for the rain.
+- Checked in the preview tool only (71 places, high and low). Not yet seen in Unity or on a phone.
