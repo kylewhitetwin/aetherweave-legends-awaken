@@ -71,7 +71,7 @@ namespace Aetherweave
             barHolder.anchorMin = new Vector2(0, 1); barHolder.anchorMax = Vector2.one; barHolder.pivot = new Vector2(0.5f, 1);
             barHolder.offsetMin = new Vector2(32, -82); barHolder.offsetMax = new Vector2(-32, -62);
             UI.Fill(Widgets.Bar(barHolder, top ? 1 : into / (float)Mathf.Max(1, need), UI.Gold, 20).transform.parent.GetComponent<RectTransform>());
-            var how = UI.Text(lp.transform, "Earned by spending stamina and winning battles. Each level: +" + Game.DB.staminaPerLevel + " max stamina, and it fills up.", 22, UI.Parchment, TextAnchor.MiddleLeft);
+            var how = UI.Text(lp.transform, "Earned by spending stamina and by first wins in the campaign. Each level: +" + Game.DB.staminaPerLevel + " max stamina, and it fills up.", 22, UI.Parchment, TextAnchor.MiddleLeft);
             UI.Fill(how.rectTransform, 32, 86, 32, 20);
             how.resizeTextForBestFit = true; how.resizeTextMinSize = 16; how.resizeTextMaxSize = 22; how.verticalOverflow = VerticalWrapMode.Truncate;
 

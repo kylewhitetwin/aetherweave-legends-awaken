@@ -93,8 +93,9 @@ namespace Aetherweave
                 var cfg = Cfg;
                 var main = stage.Mission;   // a second fight clears, and pays for, the mission it ends
                 Game.Save.battlesWon++;
-                int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(main.id);
+                int accXp = first ? 20 + stage.level * 2 : 0;   // first wins only: each account level fills the stamina bar, so repeats would farm stamina (Kyle, 31 Dec)
+                int levelsUp = Account.AddXp(accXp);
                 if (first) Game.Save.cleared.Add(main.id);
                 int threads = first ? BeyondShop.OnStageCleared(main) : 0;   // Bound from Beyond: a chapter's last stage pays once
                 StageRules.RecordWin(main, StageRules.Fought(eng.heroes));   // a split team's pair remembers who fought
@@ -146,7 +147,7 @@ namespace Aetherweave
                     if (xp > 0) rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                     rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
                 }
-                rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
+                if (accXp > 0) rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + accXp, "Account EXP"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
                 // owner, 20 Dec: "First clear!" is a tag on the stage plaque, Account EXP a reward; only what's left stays as a (bigger) note
