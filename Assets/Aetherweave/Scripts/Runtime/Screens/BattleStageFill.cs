@@ -121,5 +121,16 @@ namespace Aetherweave
         /// <summary>A walker's footprints from one place to another, added to a list for Marks.</summary>
         protected static void Steps(List<float[]> to, float s0, float d0, float s1, float d1) { var a = new Vector2(s0, d0); var e = new Vector2(s1, d1); float len = (e - a).magnitude, turn = Mathf.Atan2(e.y - a.y, e.x - a.x); var side = new Vector2(-(e - a).y, (e - a).x) / len * 0.14f; for (int i = 0; i * 0.42f < len; i++) { var p = Vector2.Lerp(a, e, i * 0.42f / len) + side * (i % 2 == 0 ? 1f : -1f); to.Add(new[] { p.x, p.y, 0.36f, 0.22f, turn }); } }
         protected static float[,] Table(List<float[]> rows) { var o = new float[rows.Count, 5]; for (int i = 0; i < rows.Count; i++) for (int j = 0; j < 5; j++) o[i, j] = rows[i][j]; return o; }
+
+        /// <summary>A painted landscape standing far off (ranges.py): its foot, height, depth, and how wide the picture is; it repeats mirrored past its ends.</summary>
+        protected void Vista(Transform root, string name, float foot, float h, float depth, float w, Color tint, float slide = 0f)
+        {
+            var t = CityTex.Load(name); if (t == null) return; t.wrapMode = TextureWrapMode.Clamp; var b = new StageMesh.Builder(); for (int q = -1; q <= 1; q++) { bool turned = q != 0; StageDraw.Panel(b, (q - slide) * w * 0.998f, foot, depth, w, h, new Vector2(turned ? 0.998f : 0.002f, 0.004f), new Vector2(turned ? 0.002f : 0.998f, 0.996f), Color.white); } Piece("Vista", b.ToMesh("Vista"), Unlit(t, tint, 1600), root, false);
+        }
+        /// <summary>A crag: painted rock several layers deep with pines standing on it; snowed over if snow.</summary>
+        protected void Crag(Near k, float s, float y, float d, float w, float h, int seed, bool snow, float light = 0.95f)
+        {
+            int n = Mathf.Max(3, Mathf.RoundToInt(w / 1.5f)); for (int q = 2; q >= 0; q--) for (int i = 0; i < n; i++) { float e = (i + 0.5f * (q % 2) + 0.4f * Hash(i * 3f + q + seed)) / n - 0.5f, z = h * (0.62f + 0.3f * Hash(i * 2f + q * 7f + seed)) * (1f - 0.9f * e * e) * (q == 2 ? 1f : q == 1 ? 0.76f : 0.48f); float x = s + e * w, dd = d + q * 0.9f, l = light * (q == 2 ? 0.74f : q == 1 ? 0.88f : 1f); if (q > 0 && Hash(i * 5f + q * 3f + seed) < 0.62f) Put(k, snow ? HighArt.SnowPine : HighArt.Pine, x + 0.5f, y + z * (snow ? 0.50f : 0.66f), dd + 0.3f, h * (0.5f + 0.3f * Hash(i + seed * 2f)), i % 2 == 0, l, 0.9f); Put(k, snow ? HighArt.SnowRock : HighArt.Cliff, x, y - 0.1f, dd, z, Hash(i + q + seed) < 0.5f, l, 1.15f); }
+        }
     }
 }
