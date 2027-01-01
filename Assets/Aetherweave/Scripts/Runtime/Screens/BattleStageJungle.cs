@@ -13,7 +13,7 @@ namespace Aetherweave
     /// </summary>
     public partial class JungleStage : StagePlace
     {
-        enum Kind { Trunk, Palm, Tree, Bush, BigPlant, Fern, Leaves, Dark, Vine, Bough, Rock, Log, Maize, YoungMaize, Hut, Fence, Basket, Stump, Carved }
+        enum Kind { Trunk, Palm, Tree, Bush, BigPlant, Fern, Leaves, Dark, Vine, Bough, Rock, Log, Maize, YoungMaize, Hut, Fence, Basket, Stump, Carved, Bank, Ears, Banana, Roof, Sapling }
 
         /// <summary>One thing in the layout: r is its half width, h its height, y where it starts (vines and boughs hang).</summary>
         struct Item { public Kind kind; public float side, depth, r, h, y, turn; public int seed; }
@@ -313,6 +313,7 @@ namespace Aetherweave
             float[] boughs = { -14f, -10.5f, -6.6f, 5.6f, 9.4f, 13.6f, 17f };
             for (int i = 0; i < boughs.Length; i++) put(Kind.Bough, boughs[i], roll(7.6f, 9.4f), 1.7f, 2.4f, 4.7f + roll(0f, 0.7f));
             put(Kind.Carved, 5.5f, 8.3f, 0.9f, 1.95f, 0f);
+            Thicket(put, roll, detail);
             return l;
         }
 
@@ -473,13 +474,13 @@ namespace Aetherweave
             Piece("Haze", b.ToMesh("Haze"), Unlit(soft, Color.white, 1800), root, false);
 
             // shafts of light through the leaves
-            if (Fields || detail == 0 || look.hour == StageHour.Night || look.mood != StageMood.Clear) return;
+            if (Fields || (detail == 0 && !fresh) || look.hour == StageHour.Night || look.mood != StageMood.Clear) return;
             var s = new StageMesh.Builder();
             float[,] shaft = { { -8.5f, 8f, 2.0f }, { -3.2f, 10.5f, 2.6f }, { 1.4f, 13f, 3f }, { 8.6f, 9f, 2.2f }, { 14f, 11f, 2.6f } };
             for (int i = 0; i < shaft.GetLength(0); i++)
             {
                 float side = shaft[i, 0], d = shaft[i, 1], w = shaft[i, 2];
-                s.color = new Color(Sun.color.r, Sun.color.g, Sun.color.b, 0.13f);
+                s.color = new Color(Sun.color.r, Sun.color.g, Sun.color.b, fresh ? 0.20f : 0.13f);
                 Vector3 l = At(side - w * 0.5f, -1.5f, d), r = At(side + w * 0.5f, -1.5f, d), up = At(side - 3.4f, 10f, d) - At(side, 0f, d);
                 s.Quad(l, l + up, r + up, r, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
             }

@@ -50,7 +50,8 @@ namespace Aetherweave
 
         // ================================================================ the ground
 
-        static float TrackAt(float depth) { return 0.2f + 1.5f * Mathf.Sin((depth - 4f) * 0.14f) * Mathf.Clamp01((depth - 3f) / 6f); }
+        /// <summary>The middle of the trail at a depth: it bends left and is gone behind a trunk.</summary>
+        static float TrackAt(float depth) { float t = Mathf.Clamp01((depth - 6f) / 15f); return 0.3f - 6.4f * t * t; }
 
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         static readonly float[,] Pools = { { -5.6f, 2.6f, 1.9f, 0.5f }, { 7.9f, -2.9f, 2.1f, 0.6f }, { 0.9f, 7.6f, 1.2f, 0.8f }, { -3.2f, -3.6f, 1.9f, 0.5f }, { 11.0f, 1.6f, 1.6f, 0.5f } };
@@ -59,9 +60,9 @@ namespace Aetherweave
         {
             float wob = Mathf.PerlinNoise(s * 0.33f + 5f, d * 0.33f + 9f) - 0.5f, wob2 = Mathf.PerlinNoise(s * 0.9f + 20f, d * 0.9f) - 0.5f;
             // where feet have worn the green away: the clearing, and the trail off between the trees
-            float x = (s - 1f) / 13.6f, z = (d + 0.5f) / 5.2f, r = Mathf.Sqrt(x * x + z * z) + wob * 0.7f + wob2 * 0.22f;
+            float x = (s - 1f) / 13.6f, z = (d - 0.3f) / 5.9f, r = Mathf.Sqrt(x * x + z * z) + wob * 0.7f + wob2 * 0.22f;
             float worn = 1f - Mathf.SmoothStep(0f, 1f, (r - 0.50f) / 0.62f);
-            float trail = Bell((s - TrackAt(d) + wob * 1.2f) / (1.5f + wob2)) * Mathf.Clamp01((d - 1f) / 3f);
+            float trail = Bell((s - TrackAt(d) + wob * 1.2f) / (Mathf.Lerp(1.5f, 0.85f, (d - 5f) / 8f) + wob2)) * Mathf.Clamp01((d - 1f) / 3f);
             float earth = Mathf.Max(worn * 0.86f, trail * 0.92f) + 0.06f;
             float wet = 0f;
             for (int i = 0; i < Pools.GetLength(0); i++) wet = Mathf.Max(wet, Bell((s - Pools[i, 0]) / Pools[i, 2]) * Bell((d - Pools[i, 1]) / Pools[i, 3]));
@@ -69,7 +70,7 @@ namespace Aetherweave
             float light = LightAt(s, d);
             light *= Mathf.Lerp(look.hour == StageHour.Day ? 0.46f : 0.66f, 1f, Mathf.SmoothStep(0f, 1f, (d + 9.3f) / 6.5f));
             light *= Mathf.Lerp(1f, 0.55f, Mathf.SmoothStep(0f, 1f, (Mathf.Abs(s - 1f) - 7f) / 9f));
-            light *= Mathf.Lerp(1f, 0.62f, Mathf.Clamp01((d - 5.5f) / 3f) * (1f - trail * 0.8f));       // under the trees
+            light *= Mathf.Lerp(1f, 0.40f, Mathf.Clamp01((d - 4.6f) / 2.2f) * (1f - trail * 0.8f));       // under the trees
             return new Color(light, Mathf.Clamp01(earth), Mathf.Clamp01(wet), 1f);
         }
 
@@ -78,7 +79,7 @@ namespace Aetherweave
         void FreshGround(Near k)
         {
             var earth = DuskTime || Smoky ? new Color(0.62f, 0.46f, 0.34f) : new Color(0.62f, 0.49f, 0.35f);
-            floor = GroundMat(CityTex.Load("grass_chinampa"), CityTex.LoadNormal("grass_chinampa"), ProtoTextures.Dirt(), new Color(0.66f, 0.58f, 0.60f), 0.8f, earth, new Vector4(0f, 0f, 1f, 0f), canopy);
+            floor = GroundMat(CityTex.Load("grass_chinampa"), CityTex.LoadNormal("grass_chinampa"), ProtoTextures.Dirt(), new Color(0.60f, 0.52f, 0.54f), 0.8f, earth, new Vector4(0f, 0f, 1f, 0f), canopy);
             k.flat.Add(floor);
             foreach (var i in Layout(false, detail))
                 switch (i.kind)
@@ -87,15 +88,15 @@ namespace Aetherweave
                     case Kind.Bush: case Kind.BigPlant: case Kind.Fern: Darken(i.side + 0.15f, i.depth, i.r * 1.5f, i.r * 0.9f, 0.45f); break;
                     case Kind.Rock: case Kind.Log: case Kind.Carved: Darken(i.side + 0.2f, i.depth, i.r * 1.5f, 0.9f, 0.5f); break;
                 }
-            PaintedFloor(k[floor], -32f, 36f, -14f, 12f, detail == 0 ? 0.9f : detail == 1 ? 0.6f : 0.45f, 1.5f, Floor);
-            PaintedFloor(k[floor], -52f, 62f, 12f, 48f, 2f, 1.5f, Floor);
+            PaintedFloor(k[floor], -32f, 36f, -14f, 12f, detail == 0 ? 0.9f : 0.62f, 1.5f, Floor);
+            PaintedFloor(k[floor], -52f, 62f, 12f, 48f, 3f, 1.5f, Floor);
         }
 
         void FreshLitter(Transform root)
         {
             var b = new StageMesh.Builder(); var solid = new Vector2(0.5f, 0.5f); float lit = Bright;
             // fallen leaves: many where the trees are, few where people walk
-            int n = detail == 0 ? 90 : detail == 1 ? 210 : 330;
+            int n = detail == 0 ? 130 : detail == 1 ? 300 : 480;
             for (int i = 0; i < n; i++)
             {
                 float side = Roll(-15f, 18f), depth = Roll(-6.5f, 9f), len = Roll(0.07f, 0.19f), a = Roll(0f, 6.28f), worn = Floor(side, depth).g, pick = Roll(0f, 1f);
@@ -113,7 +114,7 @@ namespace Aetherweave
 
         // ================================================================ what stands in it
 
-        Material barkMat, mossy, carved, petals, creeper;
+        Material barkMat, mossy, carved, petals, creeper, jungle;
 
         void FreshSurfaces(Near k, out Material leaves)
         {
@@ -122,6 +123,7 @@ namespace Aetherweave
             mossy = WornMat(ProtoTextures.Rock(), null, new Color(0.58f, 0.62f, 0.50f), 0f, new Vector4(0.9f, 0.9f, 1f, 0.30f), green, canopy);
             carved = WornMat(CityTex.Load("temple_stone_dark"), CityTex.LoadNormal("temple_stone_dark"), new Color(1.75f, 1.95f, 1.75f), 1f, new Vector4(1.3f, 0.9f, 1f, 0.34f), green, canopy);
             var t = CityTex.Load("foliage_frond"); leaves = LeafMat(t != null ? t : CityTex.Frond(), new Color(1.0f, 0.97f, 0.84f), canopy);
+            var j = CityTex.Load("jungle_leaves"); jungle = j != null ? LeafMat(j, new Color(1.0f, 0.98f, 0.90f), canopy) : null; if (j != null) { j.wrapMode = TextureWrapMode.Clamp; k.flat.Add(jungle); }
             creeper = LeafMat(CityTex.Vine(), new Color(0.78f, 0.90f, 0.58f), canopy); CityTex.Vine().wrapMode = TextureWrapMode.Clamp;
             var f = Resources.Load<Texture2D>("Models/Nature/Textures/Flowers"); petals = f != null ? LeafMat(f, new Color(1f, 0.96f, 0.92f), canopy) : null;
             modelsWorn = true; modelClouds = canopy; modelTint = new Color(0.80f, 0.84f, 0.66f);
@@ -210,6 +212,83 @@ namespace Aetherweave
             box(new Vector3(0f, 0.80f, -0.38f), new Vector3(0.66f, 0.22f, 0.08f), 0.9f); box(new Vector3(0f, 0.80f, -0.43f), new Vector3(0.48f, 0.08f, 0.02f), 0.15f);
         }
 
+        // ================================================================ how thick it grows (Kyle, 31 Dec: "the jungle needs more density")
+
+        /// <summary>What fills the jungle in: a wall of undergrowth from where the fighting ground ends, rising away from us and leaning over the
+        /// trail; thin crooked trees between the great ones; a roof of leaves; big leaves at both sides. Cards, so it costs few triangles.</summary>
+        static void Thicket(System.Action<Kind, float, float, float, float, float> put, System.Func<float, float, float> roll, int detail)
+        {
+            // rows: depth, height least and most, half width, gap between, room left for the trail
+            float[,] rows = { { 6.7f, 0.85f, 1.25f, 1.15f, 1.75f, 1.9f }, { 8.3f, 1.5f, 2.2f, 1.5f, 2.1f, 1.7f }, { 10.4f, 2.2f, 3.1f, 1.9f, 2.5f, 1.5f }, { 13.2f, 3.0f, 4.0f, 2.4f, 3.0f, 1.3f }, { 17.5f, 3.8f, 5.0f, 3.0f, 3.6f, 0f }, { 23f, 4.6f, 5.8f, 3.6f, 4.4f, 0f } };
+            for (int r = 0; r < rows.GetLength(0); r++)
+            {
+                float half = 13f + rows[r, 0] * 0.95f, step = rows[r, 4] * (detail == 0 ? 1.3f : 1f); int n = 0;
+                for (float s = -half; s <= half + 2f; s += step, n++)
+                {
+                    float d = rows[r, 0] + roll(-0.35f, 0.5f) * (1f + r * 0.4f), at = s + roll(-0.4f, 0.4f), w = rows[r, 3] * roll(0.85f, 1.15f), h = roll(rows[r, 1], rows[r, 2]);
+                    float off = at - TrackAt(d); if (rows[r, 5] > 0f && Mathf.Abs(off) < rows[r, 5] + w * 0.55f) { if (Mathf.Abs(off) < rows[r, 5] * 0.6f) continue; at = TrackAt(d) + (off < 0f ? -1f : 1f) * (rows[r, 5] + w * 0.55f); }
+                    var kind = (n + r) % 4 == 1 ? Kind.Ears : (n + r) % 4 == 3 && r > 0 ? Kind.Banana : Kind.Bank;
+                    if (kind != Kind.Bank) { h *= 1.25f; w = h * 0.5f; }
+                    d = Mathf.Max(d, 5.55f + w * 0.5f); put(kind, at, d, w, h, 0f);
+                }
+            }
+            int thin = detail == 0 ? 5 : detail == 1 ? 10 : 15;
+            for (int i = 0; i < thin; i++)
+            {
+                float s = Mathf.Lerp(-17f, 20f, (i + roll(0.1f, 0.9f)) / thin), d = roll(8f, 17f); if (Mathf.Abs(s - TrackAt(d)) < 1.6f) s += s < TrackAt(d) ? -1.8f : 1.8f;
+                put(Kind.Sapling, s, d, roll(0.11f, 0.22f), 7f, 0f);
+            }
+            // the roof, three layers of it, a few holes for the sun
+            float[,] roof = { { 7.8f, 4.0f, 2.3f, 2.9f }, { 11.5f, 3.6f, 2.7f, 3.2f }, { 17f, 3.3f, 3.3f, 4.2f } };
+            for (int r = 0; r < 3; r++)
+            {
+                int n = 0; float half = 13f + roof[r, 0] * 0.9f;
+                for (float s = -half; s <= half + 2f; s += roof[r, 3], n++) { if (n % 5 == 3 - r && r < 2) continue; put(Kind.Roof, s + roll(-0.5f, 0.5f), roof[r, 0] + roll(-0.5f, 0.5f), roof[r, 2] * roll(0.9f, 1.15f), 4.4f, roof[r, 1] + roll(-0.35f, 0.35f)); }
+            }
+            // at the sides and in the near corners, as if we were looking in from behind them
+            float[,] sides = { { -12.6f, 1.5f, 3.0f }, { -13.2f, 3.9f, 3.3f }, { -12.0f, -1.6f, 2.4f }, { 14.4f, 1.9f, 3.0f }, { 14.9f, 4.2f, 3.3f }, { 13.9f, -1.2f, 2.4f } };
+            for (int i = 0; i < sides.GetLength(0); i++) put(i % 2 == 0 ? Kind.Ears : Kind.Banana, sides[i, 0], sides[i, 1], sides[i, 2] * 0.5f, sides[i, 2], 0f);
+            float[,] low = { { -9.0f, -6.4f }, { -7.2f, -6.9f }, { -10.2f, -5.7f }, { 5.6f, -6.9f }, { 7.1f, -6.7f }, { 8.7f, -6.3f }, { 10.0f, -5.7f } };
+            for (int i = 0; i < low.GetLength(0); i++) put(i % 2 == 0 ? Kind.Ears : Kind.Banana, low[i, 0], low[i, 1], 0.95f, FrontHeight(low[i, 1]), 0f);
+        }
+
+        /// <summary>One clump from the painted sheet: 0 elephant ears, 1 banana, 2 the bank of undergrowth, 3 leaves hanging down.</summary>
+        static void Clump(StageMesh.Builder b, int cell, Vector3 foot, float w, float h, Vector3 right, bool flip, Color tint, float low, float high)
+        {
+            int i = b.Count; Foliage(b, foot, w, h, right, flip, tint, low, high);
+            float u0 = cell % 2 * 0.5f, v0 = cell / 2 * 0.5f; for (int k = 0; k < 4; k++) b.uv[i + k] = new Vector2(u0 + 0.004f + b.uv[i + k].x * 0.492f, v0 + 0.002f + b.uv[i + k].y * 0.494f);
+        }
+
+        /// <summary>How lit a clump is: dark and quiet right behind the fighters, sun further in, haze beyond.</summary>
+        void Thick(StageMesh.Builder b, Item i, Vector3 at, Vector3 right)
+        {
+            float a = Hash(i.seed * 2.9f); bool flip = i.seed % 2 == 0; int cell = i.kind == Kind.Ears ? 0 : i.kind == Kind.Banana ? 1 : i.kind == Kind.Bank ? 2 : 3;
+            var c = Color.Lerp(new Color(0.66f, 0.84f, 0.66f), new Color(1f, 0.96f, 0.62f), a * Mathf.Clamp01((i.depth - 7.5f) / 5f)); c = Color.Lerp(c, new Color(0.80f, 0.92f, 0.86f), Mathf.Clamp01((i.depth - 14f) / 10f));
+            float sun = Mathf.Lerp(0.52f, 1f, Mathf.Clamp01((i.depth - 6f) / 4f)) * (0.85f + 0.3f * a), foot = 0.14f;
+            if (i.kind != Kind.Bank && i.seed % 7 == 3 && i.depth > 7f) c = i.seed % 2 == 0 ? new Color(1f, 0.56f, 0.50f) : new Color(1f, 0.86f, 0.40f);      // a few red and yellow ones
+            if (i.depth < -4f) { c = new Color(0.44f, 0.56f, 0.44f); sun = look.hour == StageHour.Day ? 0.62f : 0.8f; }
+            else if (i.depth < 5.5f) { c = new Color(0.50f, 0.62f, 0.50f); sun = 0.7f; }
+            if (i.kind == Kind.Roof) { c = new Color(0.62f, 0.74f, 0.54f); foot = i.depth > 14f ? 0.95f : 0.66f; sun = 0.22f; c *= i.depth > 14f ? 1f : 0.9f; }      // lit from below the crown, dark above
+            else c *= Mathf.Lerp(0.72f, 1f, Mathf.Clamp01((i.depth - 6f) / 3f));
+            Clump(b, cell, at - new Vector3(0f, cell == 3 ? 0f : 0.06f, 0f), i.r * 2f, i.h, right, flip, c, foot, sun);
+        }
+
+        /// <summary>A thin tree reaching for the light, crooked.</summary>
+        void Sapling(Near k, Item i)
+        {
+            const int N = 7; var p = new Vector3[N]; float lean = (Hash(i.seed * 3.7f) - 0.5f) * 4.6f, bow = (Hash(i.seed * 5.9f) - 0.5f) * 1.7f;
+            for (int j = 0; j < N; j++) { float t = j / (N - 1f); p[j] = At(i.side, 0f, i.depth) + new Vector3(0f, i.h * t - 0.05f, 0f) + StageDraw.Right * (lean * t * t + bow * Mathf.Sin(t * 4.4f)); }
+            var tone = i.seed % 3 == 0 ? new Color(0.62f, 0.76f, 0.52f) : new Color(0.80f, 0.78f, 0.68f);
+            Limb(k[barkMat], p, t => i.r * (1f - 0.35f * t + 0.5f * Mathf.Exp(-t * 14f)), (a, t) => 1f, (a, t) => Paint(tone, Mathf.Lerp(0.85f, 0.34f, t)), 6, 1.4f);
+            if (i.seed % 2 == 0 && jungle != null) { var at = p[2]; Clump(k[jungle], i.seed % 4 == 0 ? 0 : 1, at - Vector3.up * 0.2f, 1.1f, 1.1f, StageMesh.YawRight(at, RestCamera), i.seed % 4 == 0, new Color(0.74f, 0.86f, 0.60f), 0.4f, 0.9f); }
+        }
+
+        void Mushroom(Near k, Vector3 at, float r, Color cap)
+        {
+            var b = k[mossy]; int n = b.Count; b.Frustum(at, r * 0.28f, r * 0.20f, r * 1.3f, 5, 1f, false, Quaternion.identity); for (; n < b.Count; n++) b.col[n] = new Color(1f, 0.94f, 0.80f, 0.8f);
+            var top = at + Vector3.up * (r * 1.2f); n = b.Count; int from = n; Stone(b, top, r, r * 0.8f, 3); for (; n < b.Count; n++) b.col[n] = cap; Round(b, from, top);
+        }
+
         void FreshScenery(Transform root)
         {
             var k = new Near(); Material leaves; FreshSurfaces(k, out leaves); leafy = leaves; FreshGround(k);
@@ -226,10 +305,18 @@ namespace Aetherweave
                     case Kind.BigPlant: if (!Nature(k, "Plant_1_Big", at, i.turn, i.h, i.r * 2f, false)) Foliage(k[leaves], at, i.r * 2f, i.h, right, flip, green, 0.5f, 1f); break;
                     case Kind.Fern: if (!Nature(k, "Fern_1", at, i.turn, i.h, i.r * 2f, false)) Foliage(k[leaves], at, i.r * 2f, i.h, right, flip, green, 0.5f, 1f); break;
                     case Kind.Leaves:
-                        Foliage(i.depth < 14f ? swaying[i.seed % 3] : k[leaves], at, i.r * 2f, i.h, right, flip, green, 0.30f, 1f);
+                        Foliage(k[leaves], at, i.r * 2f, i.h, right, flip, green, 0.30f, 1f);
                         if (petals != null && i.depth < 14f && i.seed % 3 == 0)
                             for (int j = 0; j < 3; j++) Blossom(k, At(i.side + (Hash(i.seed + j * 3.1f) - 0.5f) * i.r * 1.3f, i.h * (0.35f + 0.4f * Hash(i.seed * 2f + j)), i.depth - 0.12f), 0.20f + 0.10f * Hash(i.seed + j), right, i.seed / 3 + (j == 2 ? 1 : 0));
                         break;
+                    case Kind.Bank: case Kind.Ears: case Kind.Banana:
+                        if (jungle == null) Foliage(k[leaves], at, i.r * 2f, i.h, right, flip, green, 0.30f, 1f);
+                        else Thick(i.depth > 5.5f && i.depth < 9.4f && i.kind != Kind.Bank ? swaying[i.seed % 3] : k[jungle], i, at, right);
+                        if (petals != null && i.kind == Kind.Bank && i.depth > 7f && i.depth < 12f && i.seed % 4 == 0)
+                            for (int j = 0; j < 3; j++) Blossom(k, At(i.side + (Hash(i.seed + j * 3.1f) - 0.5f) * i.r * 1.2f, i.h * (0.45f + 0.3f * Hash(i.seed * 2f + j)), i.depth - 0.15f), 0.18f + 0.10f * Hash(i.seed + j), right, i.seed / 4);
+                        break;
+                    case Kind.Roof: if (jungle != null) Thick(k[jungle], i, at, right); break;
+                    case Kind.Sapling: Sapling(k, i); break;
                     case Kind.Dark: Foliage(k[leaves], at - new Vector3(0f, 0.05f, 0f), i.r * 2.2f, i.h, right, flip, look.hour == StageHour.Day ? new Color(0.36f, 0.46f, 0.36f) : new Color(0.50f, 0.56f, 0.46f), 0.45f, 0.75f); break;
                     case Kind.Vine: Foliage(k[creeper], at, i.r * 2f, i.h, right, flip, new Color(0.66f, 0.80f, 0.50f), 0.9f, 0.4f); break;
                     case Kind.Bough: Foliage(k[leaves], at, i.r * 2.3f, i.h, right, flip, new Color(0.46f, 0.58f, 0.36f), 0.85f, 0.35f, true); break;
@@ -239,6 +326,7 @@ namespace Aetherweave
                     {
                         var p = new Vector3[7]; for (int j = 0; j < 7; j++) { float t = j / 6f; p[j] = At(i.side - i.r + 2f * i.r * t, i.h * (0.46f - 0.08f * t), i.depth + 0.25f * Mathf.Sin(t * 3f)); }
                         Limb(k[barkMat], p, t => i.h * Mathf.Lerp(0.52f, 0.40f, t), (a, t) => 1f + 0.06f * Mathf.Sin(a * 3f + t * 9f), (a, t) => new Color(0.74f, 0.86f, 0.56f, 0.9f), 12, 1.6f);
+                        for (int j = 0; j < 6; j++) { float t = 0.12f + 0.14f * j; var top = Vector3.Lerp(p[0], p[6], t) + Vector3.up * (i.h * 0.40f) - StageDraw.Away * (0.12f * (j % 2)); Mushroom(k, top, 0.09f + 0.06f * Hash(j * 3.3f), j % 3 == 1 ? new Color(0.98f, 0.86f, 0.62f, 1f) : new Color(0.95f, 0.40f, 0.20f, 1f)); }
                         // its broken end
                         int c = k[barkMat].Count; var e = p[0]; var ax = (p[0] - p[1]).normalized; var u = Vector3.Cross(ax, Vector3.up).normalized; var v = Vector3.Cross(ax, u); k[barkMat].v.Add(e - ax * 0.08f); k[barkMat].n.Add(ax); k[barkMat].uv.Add(Vector2.zero); k[barkMat].col.Add(new Color(0.9f, 0.7f, 0.46f, 0.45f));
                         for (int j = 0; j <= 12; j++) { float a = j * 2f * Mathf.PI / 12f; k[barkMat].v.Add(e + (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * i.h * 0.52f); k[barkMat].n.Add(ax); k[barkMat].uv.Add(new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 0.2f); k[barkMat].col.Add(new Color(1f, 0.82f, 0.58f, 0.95f)); }
@@ -256,7 +344,7 @@ namespace Aetherweave
             }
             AddSavedProps(k, root, look.kind, detail);
             k.Emit(this, "JungleNear", root);
-            for (int i = 0; i < swaying.Length; i++) if (swaying[i].Count > 0) sway.Add(Piece("SwayingLeaves", swaying[i].ToMesh("SwayingLeaves" + i), leaves, root, false).transform);
+            for (int i = 0; i < swaying.Length; i++) if (swaying[i].Count > 0) sway.Add(Piece("SwayingLeaves", swaying[i].ToMesh("SwayingLeaves" + i), jungle != null ? jungle : leaves, root, false).transform);
         }
 
         // ================================================================ butterflies

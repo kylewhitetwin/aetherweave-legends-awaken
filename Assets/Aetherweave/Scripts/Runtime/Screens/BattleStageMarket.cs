@@ -68,6 +68,7 @@ namespace Aetherweave
             clay = WornMat(ProtoTextures.Dirt(), null, new Color(1.0f, 0.60f, 0.40f), 0f, new Vector4(0.35f, 0.5f, 0.8f, 0.10f), grime, Clouds);
             sack = WornMat(ProtoTextures.Sand(), null, new Color(1f, 0.98f, 0.94f), 0f, new Vector4(0.25f, 0.4f, 0.4f, 0.04f), grime, Clouds);      // plain cloth and goods: the paint is in the mesh
             ground = GroundMat(CityTex.Load("stone_paving"), CityTex.LoadNormal("stone_paving"), ProtoTextures.Dirt(), new Color(0.99f, 0.95f, 1.02f), 1f, new Color(0.84f, 0.70f, 0.58f), new Vector4(0.26f, 0f, 1f, 0f), Clouds);
+            var sheet = CityTex.Load("market_goods"); if (sheet != null) { sheet.wrapMode = TextureWrapMode.Clamp; goods = LeafMat(sheet, new Color(1f, 0.98f, 0.95f), Clouds); k.flat.Add(goods); }
             k.flat.Add(ground); k.flat.Add(town.window); k.flat.Add(town.door); k.flat.Add(leaves);
             k[sack].color = new Color(0.86f, 0.70f, 0.46f);       // goods nobody painted are maize and meal
             leaves.color = new Color(0.86f, 0.92f, 0.66f);
@@ -108,12 +109,23 @@ namespace Aetherweave
                 {
                     case Kind.Stall: Darken(i.side + 0.3f, i.depth + 0.1f, 1.9f, 1.25f, 0.52f); break;
                     case Kind.Fallen: Darken(i.side + 0.2f, i.depth - 0.1f, 1.9f, 1.2f, 0.45f); break;
-                    case Kind.Basket: case Kind.Jar: case Kind.Sack: case Kind.Plant: Darken(i.side + 0.1f, i.depth, i.r * 1.7f, i.r * 1.3f, 0.5f); break;
+                    case Kind.Goods: case Kind.Booth: case Kind.Basket: case Kind.Jar: case Kind.Sack: case Kind.Plant: if (i.y > 0.1f) break; Darken(i.side + 0.1f, i.depth, i.r * 1.7f, i.r * 1.3f, 0.5f); break;
                     case Kind.House: if (i.depth < 11f) Darken(i.side, i.depth, i.r + 1.1f, 2.9f, 0.5f); break;
                 }
-            float step = detail == 0 ? 0.9f : detail == 1 ? 0.6f : 0.42f;
+            // rugs still lying where they were laid out to sell
+            if (goods != null)
+            {
+                float[,] laid = { { -10.9f, 2.6f, 1.9f, 1.5f, 12f }, { 12.3f, -3.7f, 2.1f, 1.6f, -9f }, { 3.4f, 4.9f, 1.7f, 1.2f, 6f }, { -11.6f, -3.6f, 1.9f, 1.4f, -14f }, { 13.0f, 2.4f, 1.7f, 1.3f, 10f } };
+                for (int i = 0; i < laid.GetLength(0); i++)
+                {
+                    var g = At(laid[i, 0], 0.018f, laid[i, 1]); var turn = Quaternion.Euler(0f, laid[i, 4], 0f); Vector3 u = turn * StageDraw.Right * (laid[i, 2] * 0.5f), v = turn * StageDraw.Away * (laid[i, 3] * 0.5f); var b = k[goods]; int n = b.Count;
+                    b.Quad(g - u - v, g - u + v, g + u + v, g + u - v, new Vector2(0.505f, 0.505f), new Vector2(0.505f, 0.745f), new Vector2(0.745f, 0.745f), new Vector2(0.745f, 0.505f));
+                    for (int j = 0; j < 4; j++) b.col[n + j] = Paint(i % 2 == 0 ? new Color(0.90f, 0.84f, 0.80f) : new Color(0.62f, 0.80f, 0.92f), 0.85f);
+                }
+            }
+            float step = detail == 0 ? 0.9f : 0.65f;
             PaintedFloor(k[ground], -36f, 40f, -14f, Quay, step, 2.35f, OurSide);
-            PaintedFloor(k[ground], -46f, 56f, Bank, 48f, detail == 0 ? 2.2f : 1.2f, 2.2f, FarSide);
+            PaintedFloor(k[ground], -46f, 56f, Bank, 48f, 2.2f, 2.2f, FarSide);
             System.Func<float, float, Color> plain = (s, d) => new Color(0.74f, 0.4f, 0f, 1f);
             PaintedFloor(k[ground], -90f, -36f, -14f, Quay, 30f, 2.35f, plain); PaintedFloor(k[ground], 40f, 90f, -14f, Quay, 30f, 2.35f, plain);
             PaintedFloor(k[ground], -110f, -46f, Bank, 120f, 40f, 2.2f, plain); PaintedFloor(k[ground], 56f, 120f, Bank, 120f, 40f, 2.2f, plain); PaintedFloor(k[ground], -46f, 56f, 48f, 120f, 40f, 2.2f, plain);
@@ -130,7 +142,7 @@ namespace Aetherweave
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
         static readonly Color[] Cloths =
         {
-            new Color(0.93f, 0.66f, 0.24f), new Color(0.22f, 0.55f, 0.56f), new Color(0.78f, 0.24f, 0.18f), new Color(0.92f, 0.86f, 0.72f), new Color(0.38f, 0.30f, 0.56f), new Color(0.86f, 0.46f, 0.22f)
+            new Color(0.93f, 0.66f, 0.24f), new Color(0.20f, 0.50f, 0.66f), new Color(0.78f, 0.24f, 0.18f), new Color(0.92f, 0.86f, 0.72f), new Color(0.38f, 0.30f, 0.56f), new Color(0.86f, 0.46f, 0.22f)
         };
 
         /// <summary>Walls without a floor, darker under the roof's edge; the plaster starts somewhere else on every house, so no two crack alike.</summary>
@@ -228,6 +240,28 @@ namespace Aetherweave
                 var tint = Cloths[(seed * 3 + 1) % Cloths.Length];
                 Sail(plain, at + q * new Vector3(doorAt - 0.95f, 2.16f, front - 1.0f), at + q * new Vector3(doorAt - 0.95f, 2.52f, front), at + q * new Vector3(doorAt + 0.95f, 2.52f, front), at + q * new Vector3(doorAt + 0.95f, 2.16f, front - 1.0f), 0.10f, 5, 3, new Vector2(2f, 1f), tint, seed * 2f);
             }
+            bool close = at.z * 0.866f + at.x * 0.5f < 19f;      // the front row, which we see best
+            if (near > 0 && goods != null)
+            {
+                // a painted band under the roof on some; strings of chillies and maize by the door; cloths over the edge
+                if (Hash(seed * 8.3f) < 0.5f) { int parts = Mathf.Max(1, Mathf.RoundToInt(w / 1.7f)); for (int i = 0; i < parts; i++) Ware(k, Good.Frieze, at + q * new Vector3(((i + 0.5f) / parts - 0.5f) * w, h - 1.02f, front - 0.02f), w / parts, 0.42f, right, false, 0.9f); }
+                if (close && Hash(seed * 7.9f) < 0.7f) Ware(k, Good.Strings, at + q * new Vector3(doorAt + (doorAt > 0f ? -1.15f : 1.15f), 1.05f, front - 0.1f), 0.8f, 1.1f, right, seed % 2 == 0, 0.95f);
+                if (Hash(seed * 3.3f) < 0.5f) Ware(k, Good.Rug, at + q * new Vector3((Hash(seed * 4.7f) - 0.5f) * (w - 1.4f), h - 0.55f, -d * 0.5f - 0.16f), 0.85f, 1.05f, right, false, 1f, seed % 3 == 0 ? new Color(0.72f, 0.92f, 1f) : Color.white);
+                if (close && detail > 0 && Hash(seed * 9.3f) < 0.36f)      // a ladder up to the roof
+                {
+                    float lx = doorAt > 0f ? -w * 0.5f + 0.55f : w * 0.5f - 0.55f; var tilt = q * Quaternion.Euler(13f, 0f, 0f); var foot = at + q * new Vector3(lx, 0f, front - 0.85f);
+                    for (int s = -1; s <= 1; s += 2) wood.Box(foot + tilt * new Vector3(s * 0.22f, (h + 0.5f) * 0.5f, 0f), new Vector3(0.06f, h + 0.5f, 0.06f), tilt, 1f);
+                    for (int j = 1; j < 9; j++) wood.Box(foot + tilt * new Vector3(0f, j * (h + 0.3f) / 9f, 0f), new Vector3(0.44f, 0.05f, 0.05f), tilt, 1f);
+                }
+                if (close && floors == 2 && Hash(seed * 2.7f) < 0.6f)      // a balcony
+                {
+                    float bx = doorAt > 0f ? -w * 0.22f : w * 0.22f, by = h * 0.55f; box(wood, new Vector3(bx, by, front - 0.45f), new Vector3(1.9f, 0.1f, 0.9f), Color.white, 1f); box(wood, new Vector3(bx, by + 0.5f, front - 0.86f), new Vector3(1.9f, 0.07f, 0.07f), Color.white, 1f);
+                    for (int j = 0; j < 6; j++) box(wood, new Vector3(bx - 0.9f + j * 0.36f, by + 0.26f, front - 0.86f), new Vector3(0.05f, 0.5f, 0.05f), Color.white, 1f);
+                    Ware(k, Good.Flowers, at + q * new Vector3(bx - 0.5f, by + 0.05f, front - 0.6f), 0.7f, 0.7f, right, false, 1f); Stand(at + q * new Vector3(bx + 0.35f, by + 0.05f, front - 0.4f), 1.35f, (seed * 7) % 12, seed % 2 == 0, 0.95f);
+                }
+                else if (close && Hash(seed * 6.1f) < 0.55f) Stand(at + q * new Vector3(doorAt, 0.14f, front - 0.16f), 1.5f, (seed * 7 + 1) % 12, seed % 2 == 0, 0.66f);      // in the doorway
+                if (h < 3.9f && (close || detail > 0) && Hash(seed * 1.6f) < 0.42f) for (int j = 0; j < 1 + seed % 2; j++) Stand(at + q * new Vector3((Hash(seed * 5.1f + j) - 0.5f) * (w - 1.2f), h + 0.05f, -d * 0.5f + 0.4f), 1.45f, (seed * 3 + j * 5) % 12, j == 0, 0.95f);
+            }
             // on the roof: pots, a reed shelter, a rolled mat
             if (near > 0)
             {
@@ -302,6 +336,112 @@ namespace Aetherweave
             }
         }
 
+        // ================================================================ crammed (Kyle, 31 Dec: as dense as the jungle)
+
+        Material goods;
+        enum Good { Maize, Chilli, Squash, Cacao, Flowers, Pots, Feathers, Blankets, Crates, Fruit, Rug, Strings, Reeds, Shards, Frieze, Sacks }
+
+        /// <summary>One picture from the goods sheet on a card. low is how dark its foot is; where it hangs (rugs, strings) the top is the dark end.</summary>
+        void Ware(Near k, Good g, Vector3 foot, float w, float h, Vector3 right, bool flip, float light, Color? paint = null)
+        {
+            if (goods == null) return;
+            var b = k[goods]; int i = b.Count, c = (int)g; bool hangs = g == Good.Rug || g == Good.Strings; var tint = paint ?? Color.white;
+            Foliage(b, foot, w, h, right, flip, tint, light * (hangs ? 1f : 0.62f), light * (hangs ? 0.72f : 1f));
+            for (int j = 0; j < 4; j++) { var u = b.uv[i + j]; if (g == Good.Frieze) u.y = 0.04f + u.y * 0.59f; b.uv[i + j] = new Vector2((c % 4 + 0.006f + u.x * 0.988f) * 0.25f, (c / 4 + 0.004f + u.y * 0.988f) * 0.25f); }
+        }
+
+        [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+        static readonly Color[] Sails = { new Color(0.92f, 0.62f, 0.18f), new Color(0.16f, 0.48f, 0.66f), new Color(0.82f, 0.22f, 0.15f), new Color(0.94f, 0.72f, 0.28f), new Color(0.20f, 0.58f, 0.60f), new Color(0.90f, 0.40f, 0.16f) };
+
+        /// <summary>What fills the market: wares on the ground along the whole row and in every gap, small booths between the stalls, rugs on lines,
+        /// loaded canoes and reeds, cloths slung over the street behind, things at our side of the picture. d is which picture, or a booth's depth.</summary>
+        static void Crammed(System.Action<Kind, float, float, float, float, float, float> put, System.Func<float, float, float> roll, int detail)
+        {
+            int[] wares = { 0, 5, 1, 9, 7, 2, 4, 3, 8, 15, 6, 9, 0, 5, 7, 1 };
+            // spread out in front of the stalls, low
+            int n = 0; float step = detail == 0 ? 1.55f : 1.12f;
+            for (float s = -21f; s <= 23.5f; s += step, n++)
+            {
+                if (Mathf.Abs(s - BridgeAt) < 2.5f) continue;
+                int w = wares[(n * 5 + 3) % wares.Length]; float h = w == 6 || w == 4 ? roll(0.85f, 1.05f) : w == 8 ? roll(0.8f, 0.95f) : roll(0.62f, 0.82f);
+                put(Kind.Goods, s + roll(-0.15f, 0.15f), 6.05f + roll(0f, 0.35f), h * 0.52f, h, 0f, w);
+            }
+            // piled up in the gaps between the stalls, a booth's cloth over them
+            float[] gaps = { -20.6f, -16.65f, -12.75f, -8.9f, -5.2f, 6.1f, 10.3f, 14.1f, 17.9f, 21.8f };
+            for (int i = 0; i < gaps.Length; i++)
+            {
+                put(Kind.Goods, gaps[i] - 0.35f, 7.3f, 0.62f, 1.2f, 0f, i % 3 == 0 ? 8 : i % 3 == 1 ? 7 : 5); put(Kind.Goods, gaps[i] + 0.5f, 7.0f, 0.5f, 0.95f, 0f, i % 2 == 0 ? 15 : 4);
+                put(Kind.Booth, gaps[i], 7.5f, 1.25f, 2.75f + 0.45f * (i % 3), 0f, 1.5f);
+                if (detail > 0 && i % 2 == 1) put(Kind.Rug, gaps[i] + 0.1f, 8.0f, 0.7f, 1.45f, 0.95f, 0f);
+            }
+            // the other bank: wares before the houses, and reeds and loaded boats on the water
+            for (float s = -24f; s <= 27f; s += detail == 0 ? 3.1f : 2.0f) if (Mathf.Abs(s - BridgeAt) > 2.4f) put(Kind.Goods, s + roll(-0.5f, 0.5f), 13.05f, 0.5f, roll(0.75f, 1.05f), 0f, wares[(int)(s * 3f + 90f) % wares.Length]);
+            put(Kind.Canoe, -12.4f, 9.8f, 2.4f, 0.75f, Level - 0.1f, 0f); put(Kind.Canoe, -1.9f, 11.5f, 2.2f, 0.7f, Level - 0.1f, 0f); put(Kind.Canoe, 12.4f, 11.3f, 2.4f, 0.75f, Level - 0.1f, 0f);
+            float[] reeds = { -19f, -14.2f, -9.9f, -3.1f, 4.4f, 9.4f, 14.9f, 20f }; for (int i = 0; i < reeds.Length; i++) put(Kind.Reeds, reeds[i], i % 2 == 0 ? 12.25f : 8.75f, 0.8f, roll(1.0f, 1.45f), Level - 0.1f, 0f);
+            // cloths over the street up to the temple, as on the map
+            float[] deep = { 17.6f, 20.4f, 23.6f, 27f, 31f }; for (int i = 0; i < (detail == 0 ? 3 : deep.Length); i++) put(Kind.Across, BridgeAt, deep[i], 1.8f, 0.5f, 3.0f + 0.18f * i, 2.1f);
+            // our side: closing the picture at both ends, and low in the near corners
+            float[,] ends = { { -12.4f, 3.6f, 8f, 1.5f }, { -13.3f, 1.4f, 5f, 1.3f }, { -12.2f, -1.2f, 0f, 1.0f }, { -14.4f, 4.6f, 6f, 1.7f }, { 14.2f, 3.9f, 7f, 1.5f }, { 14.9f, 1.6f, 8f, 1.4f }, { 14.0f, -1.0f, 9f, 1.0f }, { 16.2f, 4.7f, 4f, 1.6f } };
+            for (int i = 0; i < ends.GetLength(0); i++) put(Kind.Goods, ends[i, 0], ends[i, 1], ends[i, 3] * 0.52f, ends[i, 3], 0f, ends[i, 2]);
+            float[,] low = { { -7.0f, -6.7f, 13f, 0.9f }, { -8.2f, -6.5f, 8f, 1.4f }, { 5.7f, -6.6f, 13f, 0.9f }, { 7.4f, -6.9f, 0f, 1.5f }, { 9.0f, -6.5f, 8f, 1.45f } };
+            for (int i = 0; i < low.GetLength(0); i++) put(Kind.Goods, low[i, 0], low[i, 1], low[i, 3] * 0.52f, low[i, 3], 0f, low[i, 2]);
+            // broken things where the stalls came down
+            float[,] broke = { { -13.9f, 5.9f }, { -6.2f, 5.85f }, { 11.4f, 5.9f }, { 19f, 5.95f } }; for (int i = 0; i < 4; i++) put(Kind.Goods, broke[i, 0], broke[i, 1], 0.6f, 1.15f, 0f, 13f);
+        }
+
+        void Cram(Near k, Item i, Vector3 at, Vector3 right)
+        {
+            bool flip = i.seed % 2 == 0;
+            switch (i.kind)
+            {
+                case Kind.Goods:
+                {
+                    // quieter right behind the fighters, darker close to us
+                    float light = i.depth < -4f ? 0.62f : i.depth < 5.5f ? 0.72f : i.depth < 6.7f ? 0.86f : 1f; var tint = i.depth < -4f ? new Color(0.66f, 0.62f, 0.62f) : i.depth < 6.7f ? new Color(0.90f, 0.87f, 0.87f) : Color.white;
+                    Ware(k, (Good)(int)i.d, at - new Vector3(0f, 0.03f, 0f), i.h * 1.04f, i.h, right, flip && (int)i.d != 14, light, tint); break;
+                }
+                case Kind.Rug:
+                    Ware(k, Good.Rug, at, i.r * 2f, i.h, right, flip, 1f, i.seed % 3 == 0 ? new Color(1f, 0.92f, 0.62f) : Color.white);
+                    StageDraw.Block(k[town.wood], i.side, i.y + i.h - 0.04f, i.depth + 0.05f, i.r * 2f + 0.3f, 0.07f, 0.07f, 1f);
+                    for (int s = -1; s <= 1; s += 2) StageDraw.Block(k[town.wood], i.side + s * (i.r + 0.12f), 0f, i.depth + 0.05f, 0.08f, i.y + i.h + 0.1f, 0.08f, 1f);
+                    break;
+                case Kind.Reeds: Ware(k, Good.Reeds, at, i.r * 2f, i.h, right, flip, 1f); break;
+                case Kind.Booth:
+                {
+                    // four thin poles and a cloth that hangs forward, no two alike
+                    float w = i.r, near = i.depth - i.d * 0.62f, far = i.depth + i.d * 0.42f, tip = (Hash(i.seed * 1.9f) - 0.5f) * 0.5f, front = i.h - 0.55f; var tint = Sails[i.seed % Sails.Length];
+                    for (int s = -1; s <= 1; s += 2) { StageDraw.Block(k[town.wood], i.side + s * w * 0.92f, 0f, near + 0.12f, 0.08f, front + s * tip * 0.5f, 0.08f, 1f); StageDraw.Block(k[town.wood], i.side + s * w * 0.92f, 0f, far, 0.08f, i.h + s * tip * 0.5f, 0.08f, 1f); }
+                    Sail(k[i.seed % 4 == 0 ? awning : sack], At(i.side - w, front - tip * 0.5f, near), At(i.side - w, i.h - tip * 0.5f, far), At(i.side + w, i.h + tip * 0.5f, far), At(i.side + w, front + tip * 0.5f, near), 0.15f, 5, 3, new Vector2(1.2f, 1f), i.seed % 4 == 0 ? Color.white : tint, i.seed);
+                    if (i.seed % 3 != 1) Ware(k, Good.Strings, At(i.side, front - 0.95f, near + 0.1f), w * 1.5f, 0.95f, right, flip, 0.95f);
+                    break;
+                }
+                case Kind.Across:
+                {
+                    var tint = Sails[(i.seed * 5 + 1) % Sails.Length]; float w = i.r, tip = (i.seed % 3 - 1) * 0.3f;
+                    Sail(k[sack], At(i.side - w, i.y + 0.25f - tip, i.depth - i.d * 0.5f), At(i.side - w, i.y + 0.45f - tip, i.depth + i.d * 0.5f), At(i.side + w, i.y + 0.45f + tip, i.depth + i.d * 0.5f), At(i.side + w, i.y + 0.25f + tip, i.depth - i.d * 0.5f), 0.34f, 6, 3, Vector2.one, tint, i.seed); break;
+                }
+            }
+        }
+
+        /// <summary>What a canoe carries.</summary>
+        void Cargo(Near k, Item i, Vector3 at, Vector3 right)
+        {
+            Good[] load = { Good.Flowers, Good.Maize, Good.Pots, Good.Squash, Good.Sacks };
+            for (int j = 0; j < 3; j++) { float h = 0.62f + 0.16f * Hash(i.seed * 2f + j); Ware(k, load[(i.seed + j * 2) % load.Length], at + StageDraw.Right * ((j - 1) * i.r * 0.52f) + new Vector3(0f, i.h * 0.42f, 0f), h * 1.05f, h, right, j % 2 == 0, 0.95f); }
+        }
+
+        /// <summary>A stall's table, full.</summary>
+        void OnTable(Near k, Item i, Vector3 at, Quaternion q, float w, float d)
+        {
+            Good[] row = { Good.Maize, Good.Chilli, Good.Fruit, Good.Cacao, Good.Squash, Good.Pots, Good.Blankets, Good.Flowers }; var right = StageMesh.YawRight(at, RestCamera);
+            for (int back = 1; back >= 0; back--)
+                for (int j = 0; j < 4; j++)
+                {
+                    float h = 0.58f + 0.12f * Hash(i.seed * 3f + j + back * 9f);
+                    Ware(k, row[(i.seed + j * 3 + back * 2) % row.Length], at + q * new Vector3((j - 1.5f) * w * 0.225f + back * 0.12f, 0.82f + back * 0.22f, (back - 0.6f) * d * 0.28f), h * 1.05f, h, right, (j + back) % 2 == 0, back == 1 ? 0.7f : 0.95f);
+                }
+        }
+
         // ================================================================ sky, townsfolk, and what moves
 
         void FreshBackdrop(Near k, Transform root)
@@ -314,26 +454,53 @@ namespace Aetherweave
             }
             // the city's other temples, far off in the haze
             SmallTemple(k, stone, town, At(-31f, 0f, 66f), 6f, 19f, 6, 2.1f); SmallTemple(k, stone, town, At(36f, 0f, 74f), -5f, 23f, 6, 2.5f); SmallTemple(k, stone, town, At(-66f, 0f, 70f), 4f, 16f, 5, 2f);
-            // people who ran over the bridge, watching from the other bank
-            string[] who = { "adult_coati_woman", "servant_rabbit_man", "merchant_armadillo", "adult_peccary_man", "adult_kinkajou_woman" };
-            float[,] spot = { { -12.1f, 13.0f, 1.72f }, { -11.1f, 13.25f, 1.66f }, { 6.2f, 13.05f, 1.62f }, { 13.9f, 13.2f, 1.74f }, { -3.2f, 13.1f, 1.68f } };
-            for (int i = 0; i < (detail == 0 ? 2 : detail == 1 ? 3 : who.Length); i++)
-            {
-                var a = Resources.Load<Texture2D>("Citizens/Full/" + who[i]); if (a == null) continue;
-                var b = new StageMesh.Builder(); var at = At(spot[i, 0], 0f, spot[i, 1]); float h = spot[i, 2], w = h * a.width / Mathf.Max(1f, a.height);
-                b.Card(at, w, h, StageMesh.YawRight(at, RestCamera), Vector2.zero, Vector2.one);
-                Piece("Folk", b.ToMesh("Folk"), Unlit(a, new Color(0.98f, 0.95f, 0.92f), 2600), root, false);
-                folk.Add(new Vector3(spot[i, 0], spot[i, 1], w));
-            }
+            // people who ran over the bridge, packed on the other bank; more look out of doors and down from the roofs (FreshHouse)
+            float[] on = { -19.5f, -17.2f, -13.3f, -12.4f, -11.6f, -5.6f, -4.9f, 5.4f, 6.1f, 9.2f, 13.6f, 14.5f, 18.3f, 20.6f, -2.7f, -2.0f, -1.2f, 3.3f, 4.0f, 4.7f };
+            for (int i = 0; i < on.Length; i++) if (detail > 0 || i % 2 == 0) Stand(At(on[i], 0f, 12.95f + 0.28f * (i % 3)), 1.55f + 0.2f * Hash(i * 1.7f), (i * 5 + 2) % 12, i % 2 == 0, 1f);
+            // and up the street, looking back
+            float[,] away = { { 0.1f, 15.2f }, { 2.0f, 16.0f }, { 1.5f, 17.4f }, { 0.3f, 18.9f }, { 1.9f, 20.6f }, { 0.8f, 22.5f } };
+            for (int i = 0; i < (detail == 0 ? 3 : 6); i++) Stand(At(away[i, 0], 0f, away[i, 1]), 1.6f, (i * 7 + 3) % 12, i % 2 == 1, 0.94f);
         }
-        readonly List<Vector3> folk = new List<Vector3>();
+
+        /// <summary>One of the crowd: where his feet are, how tall, which one he is, which way he looks, how much light he has.</summary>
+        void Stand(Vector3 at, float h, int who, bool flip, float light) { crowd.Add(new Person { at = at, h = who == 6 || who == 10 ? h * 0.74f : h, who = who, flip = flip, light = light }); }
+        struct Person { public Vector3 at; public float h, light; public int who; public bool flip; }
+        readonly List<Person> crowd = new List<Person>();
+
+        /// <summary>Everyone in one mesh, the farthest first.</summary>
+        void Crowd(Transform root)
+        {
+            var t = CityTex.Load("market_folk"); if (t == null || crowd.Count == 0) return;
+            t.wrapMode = TextureWrapMode.Clamp; crowd.Sort((x, y) => (y.at - RestCamera).sqrMagnitude.CompareTo((x.at - RestCamera).sqrMagnitude)); var b = new StageMesh.Builder();
+            foreach (var p in crowd)
+            {
+                int i = b.Count; float u0 = (p.who % 6) * 340f / 2048f, u1 = u0 + 340f / 2048f, v0 = p.who / 6 * 0.5f; b.Card(p.at, p.h * 340f / 512f, p.h, StageMesh.YawRight(p.at, RestCamera), new Vector2(p.flip ? u1 : u0, v0 + 0.002f), new Vector2(p.flip ? u0 : u1, v0 + 0.498f));
+                for (int j = 0; j < 4; j++) b.col[i + j] = new Color(0.98f * p.light, 0.95f * p.light, 0.92f * p.light, 1f);
+            }
+            Piece("Folk", b.ToMesh("Folk"), Unlit(t, Color.white, 2600), root, false);
+        }
 
         void FreshPaint(StageMesh.Builder b)
         {
-            foreach (var f in folk) StageDraw.Lie(b, f.x + 0.25f, 0.012f, f.y + 0.05f, f.z * 1.7f, 0.5f, new Color(0.08f, 0.06f, 0.10f, 0.6f));
+            // trodden straw in heaps on the stones
+            for (int i = 0; i < (detail == 0 ? 5 : 11); i++)
+            {
+                float cs = i % 2 == 0 ? Roll(-14f, -2f) : Roll(3f, 17f), cd = i % 3 == 0 ? Roll(-6f, -4.2f) : Roll(3.6f, 6f);
+                for (int j = 0; j < (detail == 0 ? 14 : 26); j++)
+                {
+                    float a = Roll(0f, 6.28f), r = Roll(0f, 1f) * Roll(0.3f, 1.2f), len = Roll(0.10f, 0.24f), t = Roll(0f, 3.14f); var g = At(cs + Mathf.Sin(a) * r * 1.7f, 0.014f, cd + Mathf.Cos(a) * r * 0.8f);
+                    var u = (StageDraw.Right * Mathf.Cos(t) + StageDraw.Away * Mathf.Sin(t)) * len; var v = (StageDraw.Right * -Mathf.Sin(t) + StageDraw.Away * Mathf.Cos(t)) * 0.018f; var c = Color.Lerp(new Color(0.86f, 0.70f, 0.36f), new Color(0.62f, 0.47f, 0.22f), Roll(0f, 1f)); b.ColoredQuad(g - u - v, g - u + v, g + u + v, g + u - v, c, c, c, c, new Vector2(0.5f, 0.5f));
+                }
+            }
+            foreach (var f in crowd)
+            {
+                if (f.at.y > 0.3f) continue;
+                int i = b.Count; var g = f.at + new Vector3(0f, 0.012f, 0f) + StageDraw.Right * 0.2f; Vector3 u = StageDraw.Right * 0.85f, v = StageDraw.Away * 0.26f; b.Quad(g - u - v, g - u + v, g + u + v, g + u - v, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f));
+                for (int j = 0; j < 4; j++) b.col[i + j] = new Color(0.08f, 0.06f, 0.10f, 0.6f);
+            }
             // petals, husks and straw on the ground
             var bits = new[] { new Color(0.93f, 0.55f, 0.12f), new Color(0.90f, 0.76f, 0.42f), new Color(0.78f, 0.24f, 0.14f), new Color(0.55f, 0.58f, 0.24f), new Color(0.86f, 0.74f, 0.46f) };
-            for (int i = 0; i < (detail == 0 ? 20 : 74); i++)
+            for (int i = 0; i < (detail == 0 ? 60 : 170); i++)
             {
                 float near = i % 3 == 0 ? Roll(-5.5f, 6.5f) : Roll(4.6f, 7f), s = i % 2 == 0 ? Roll(-15f, -3f) : Roll(3f, 17f), w = Roll(0.10f, 0.24f);
                 var c = bits[i % bits.Length]; c.a = 0.95f; StageDraw.Lie(b, s, 0.013f, near, w * (i % 4 == 1 ? 2.2f : 1f), w * 0.8f, c);
@@ -349,6 +516,7 @@ namespace Aetherweave
 
         void FreshEffects(Transform root)
         {
+            Crowd(root);
             washB = Batch("Washing", Wash, Unlit(ProtoTextures.Sand(), Color.white, 2700), root);
             if (detail > 0) birdB = Batch("Birds", Birds * 2, Unlit(null, new Color(0.20f, 0.18f, 0.22f, 0.85f), 2992), root);
         }

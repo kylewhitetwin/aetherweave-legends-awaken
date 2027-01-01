@@ -13,7 +13,7 @@ namespace Aetherweave
     /// </summary>
     public partial class CityStage : StagePlace
     {
-        enum Kind { House, Temple, Stall, Fallen, Basket, Jar, Sack, Canoe, Mast, Fire, Drum, Pole, Plant, Bed, Crop, Fence, Tree, Front, Plank }
+        enum Kind { House, Temple, Stall, Fallen, Basket, Jar, Sack, Canoe, Mast, Fire, Drum, Pole, Plant, Bed, Crop, Fence, Tree, Front, Plank, Goods, Booth, Rug, Reeds, Across }
 
         /// <summary>One thing in the layout: r is its half width, h its height, y where it starts, d its size from front to back.</summary>
         struct Item { public Kind kind; public float side, depth, r, h, y, turn, d; public int seed; }
@@ -268,6 +268,7 @@ namespace Aetherweave
                 }
             put(Kind.Jar, 8.0f, -6.2f, 0.42f, 1.2f, 0f, 0f); put(Kind.Basket, 6.9f, -6.5f, 0.46f, 0.55f, 0f, 0f); put(Kind.Sack, 9.3f, -5.9f, 0.6f, 0.75f, 0f, 0f);
             put(Kind.Front, 8.8f, -6.6f, 0.8f, 1.4f, 0f, 0f); put(Kind.Front, -8.9f, -6.2f, 0.8f, 1.25f, 0f, 0f); put(Kind.Front, -7.9f, -6.6f, 0.7f, 1.3f, 0f, 0f); put(Kind.Jar, -9.6f, -5.7f, 0.4f, 1.0f, 0f, 0f);
+            Crammed(put, roll, detail);
             return l;
         }
 
@@ -332,6 +333,7 @@ namespace Aetherweave
                         break;
                     }
                     case Kind.Temple: SmallTemple(k, stone, town, at, 0f, i.r * 2f, 5, i.h / 5f * 0.8f); break;
+                    case Kind.Goods: case Kind.Booth: case Kind.Rug: case Kind.Reeds: case Kind.Across: if (fresh) Cram(k, i, at, right); break;
                     case Kind.Stall: Stall(k, i, 0f); break;
                     case Kind.Fallen: if (fresh) Wreck(k, i); else Stall(k, i, 1f); break;
                     case Kind.Basket:
@@ -340,7 +342,7 @@ namespace Aetherweave
                         break;
                     case Kind.Jar: Jar(k, at, i.r, i.h); break;
                     case Kind.Sack: Heap(k[sack], at, i.r, i.h, i.seed); break;
-                    case Kind.Canoe: WaterStage.Canoe(k[town.wood], at, 30f + (i.seed * 37 % 24 - 12), i.r, i.h, 0f); break;
+                    case Kind.Canoe: WaterStage.Canoe(k[town.wood], at, 30f + (i.seed * 37 % 24 - 12), i.r, i.h, 0f); if (fresh) Cargo(k, i, at, right); break;
                     case Kind.Mast:
                         k[town.wood].Frustum(at, 0.12f, 0.07f, i.h, 7, 1.2f, true, Quaternion.Euler(0f, 0f, i.seed % 5 - 2f));
                         k[town.wood].Frustum(At(i.side - 1.5f, i.y + i.h * 0.80f, i.depth), 0.06f, 0.05f, 3f, 6, 1.2f, true, Quaternion.Euler(0f, 120f, 0f) * Quaternion.Euler(90f, 0f, 0f));
@@ -433,6 +435,7 @@ namespace Aetherweave
                 return;
             }
             if (!fresh || (i.seed % 4 != 1 && i.seed % 4 != 2)) hems.Add(new Vector3(i.side, 2.04f, i.depth - d * (fresh ? 0.66f : 0.62f)));
+            if (fresh && goods != null) { OnTable(k, i, at, q, w, d); return; }
             for (int j = 0; j < 3; j++)
             {
                 var g = at + q * new Vector3((j - 1) * w * 0.29f, 0.83f, -0.05f); int what = (i.seed + j) % 3;
