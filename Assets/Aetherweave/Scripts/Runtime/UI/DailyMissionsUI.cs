@@ -10,7 +10,7 @@ namespace Aetherweave
         /// <summary>Claim reopens the window through reopen.</summary>
         public static void Body(Transform parent, Action reopen)
         {
-            UI.Size(UI.Text(parent, "Resets in " + DailyMissions.ResetsIn, 24, UI.Mute, TextAnchor.MiddleRight), -1, 44);
+            UI.Size(UI.Text(parent, (DailyMissions.Beans < Game.DB.battle.missionBeans ? "Beans grow with each chapter you reach  ·  " : "") + "Resets in " + DailyMissions.ResetsIn, 24, UI.Mute, TextAnchor.MiddleRight), -1, 44);
             foreach (var m in DailyMissions.All)
             {
                 var mm = m;
@@ -45,9 +45,10 @@ namespace Aetherweave
                 if (DailyMissions.Claimed(m)) { b = UI.Button(row.transform, "Done", null, BtnStyle.Dark, 30); b.interactable = false; if (UI.CtlCheck != null) UI.IconLabel(b, UI.CtlCheck, 46); }
                 else if (DailyMissions.Done(m)) b = UI.Button(row.transform, "Claim", () =>
                 {
+                    int beans = DailyMissions.Beans;
                     if (!DailyMissions.Claim(mm)) return;
                     AudioManager.I.Sfx("coin");
-                    GameRoot.I.Toast("+" + DailyMissions.Reward + " Aether Gems  ·  +" + DailyMissions.Beans.ToString("N0") + " beans");
+                    GameRoot.I.Toast("+" + DailyMissions.Reward + " Aether Gems  ·  +" + beans.ToString("N0") + " beans");
                     GameRoot.I.RefreshTopBar();
                     GameRoot.I.CloseModal();
                     if (reopen != null) reopen();   // reopen with the mission marked Done

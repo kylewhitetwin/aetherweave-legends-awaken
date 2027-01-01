@@ -467,6 +467,8 @@ namespace Aetherweave
         public int missionGems = 40;   // was 20 (Kyle, 31 Dec)
         [Tooltip("Cacao beans for each daily mission, in place of what repeating campaign battles used to pay.")]
         public int missionBeans = 1000;
+        [Tooltip("What each pays in Chapter I. It grows evenly to missionBeans in Chapter XI, so early heroes don't outlevel the story (Kyle, 31 Dec).")]
+        public int missionBeansStart = 250;
         [Tooltip("Battles to win for the daily mission.")]
         public int missionWins = 3;
         [Tooltip("Stamina to spend for the daily mission.")]

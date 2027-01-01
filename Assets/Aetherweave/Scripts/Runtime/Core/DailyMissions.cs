@@ -48,7 +48,22 @@ namespace Aetherweave
         }
 
         public static int Reward { get { return Cfg.missionGems; } }
-        public static int Beans { get { return Cfg.missionBeans; } }
+        /// <summary>Beans for each mission today: they grow with the chapter the story has reached.</summary>
+        public static int Beans
+        {
+            get
+            {
+                foreach (var st in Game.DB.stages) if (st != null && st.InCampaign && !S.cleared.Contains(st.id)) return BeansIn(st.chapter);
+                return Cfg.missionBeans;
+            }
+        }
+
+        /// <summary>Beans for a mission with the story in this chapter (0 = Chapter I): missionBeansStart, rising evenly to missionBeans in Act 1's last.</summary>
+        public static int BeansIn(int chapter)
+        {
+            return Mathf.RoundToInt(Mathf.Lerp(Cfg.missionBeansStart, Cfg.missionBeans, chapter / (float)(BeyondShop.Chapters - 1)));
+        }
+
         public static int Progress(Mission m) { return Mathf.Clamp(m.count(), 0, m.goal); }
         public static bool Done(Mission m) { return Progress(m) >= m.goal; }
         public static bool Claimed(Mission m) { return S.missionClaimed.Contains(m.id); }
