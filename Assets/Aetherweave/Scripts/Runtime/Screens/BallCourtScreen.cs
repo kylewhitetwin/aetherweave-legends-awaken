@@ -58,13 +58,14 @@ namespace Aetherweave
                 raw.texture = art; raw.uvRect = uv; raw.color = light; raw.raycastTarget = false;
                 UI.Fill(raw.rectTransform, -16, -10, -16, -10);   // a little larger, for the shake
             }
-            tone = Color.Lerp(Color.white, light, 0.35f);
+            tone = Color.Lerp(Color.white, light, 0.35f); dust = air = null;
+            life = art != null && art.name == "bg_ballcourt" ? new CourtLife(stage, light) : null;   // they stand where this painting has its ledges
             crowd = root.gameObject.GetComponent<AudioSource>();
             if (crowd == null) crowd = root.gameObject.AddComponent<AudioSource>();
             crowd.loop = true; crowd.playOnAwake = false; crowd.volume = 0f; crowdWant = 0f;
             Lobby();
         }
-        Color tone = Color.white;
+        Color tone = Color.white; CourtLife life; Fx dust, air; readonly RectTransform[] knobs = new RectTransform[2]; readonly float[] pushed = new float[2];
 
         public override void OnClose() { match = null; if (crowd != null) { crowd.Stop(); Object.Destroy(crowd); } crowd = null; }
 
@@ -216,9 +217,9 @@ namespace Aetherweave
 
         // ---------- the match ----------
 
-        class Player { public CharacterData c; public RectTransform rt, bubble; public Image right, left, mood; public float moodLeft, h; }
+        class Player { public CharacterData c; public RectTransform rt, bubble; public Image right, left, mood; public float moodLeft, h, step; public RectTransform under; public bool ran; }
         readonly List<Player> cast = new List<Player>(); Player partner;
-        Image litImage; RectTransform ball, ballGlow, closing, hitRing, shade, mark, goodBar, perfectBar; Image glowImage, closingImage, hitImage, sayPlate; Text sayText, tally;
+        RawImage ballArt; Texture2D rubber, golden; float roll, trail; RectTransform ball, ballGlow, closing, hitRing, shade, mark, goodBar, perfectBar; Image glowImage, closingImage, hitImage, sayPlate; Text sayText, tally;
 
         void Play(BallMatch.Mode mode)
         {
@@ -235,13 +236,15 @@ namespace Aetherweave
                 AudioManager.I.PlayClip(CourtSounds.Thud, power, Random.Range(0.94f, 1.06f));
                 if (perfect) AudioManager.I.PlayClip(CourtSounds.Chime, 0.35f);
                 if (power > 0.5f) Haptics.Hit(power > 0.8f);
-                crowdWant = Mathf.Min(0.34f, 0.06f + m.Rally * 0.028f);
+                crowdWant = Mathf.Min(0.34f, 0.06f + m.Rally * 0.028f); Knock(m, power, perfect);
             };
             m.Felt = Feel;
             m.Point = (yours, ring) =>
             {
                 if (ring) { AudioManager.I.PlayClip(CourtSounds.Ring, 0.6f); Haptics.Big(); }
                 AudioManager.I.PlayClip(yours ? CourtSounds.Cheer : CourtSounds.Groan, yours ? 0.55f : 0.4f);
+                if (life != null) { if (yours) life.Cheer(ring ? 2f : 1f); else life.Groan(); }
+                if (ring) Through(m); else if (!yours) for (int i = 0; i < 7; i++) dust.Puff(new Vector2(m.At().x + Random.Range(-30f, 30f), 70f), 46f, Random.Range(-1.5f, 1.5f));
                 crowdWant = 0.06f; if (tally != null) tally.text = m.You + " – " + m.Him;
             };
             m.Marked = e => { if (mark == null) return; mark.gameObject.SetActive(true); mark.anchoredPosition = new Vector2(Mathf.Clamp(e / 0.35f, -0.98f, 0.98f) * BarW * 0.5f, 0); };
@@ -256,6 +259,7 @@ namespace Aetherweave
         Player Stand(CharacterData c, float h)
         {
             var p = new Player { c = c, h = h };
+            var under = Dot(new Color(0f, 0f, 0f, 0.5f), UI.Soft); p.under = At(under.rectTransform, 0, 0, h * 0.62f, h * 0.13f);   // his shadow stays on the stones when he jumps
             p.rt = UI.Node("Player_" + c.id, field); UI.Place(p.rt, new Vector2(0, 1), new Vector2(0.5f, 0), Vector2.zero, new Vector2(10, 10));
             p.right = Side(p, true); p.left = Side(p, false);
             // how he takes it: a round picture by his head
@@ -278,24 +282,41 @@ namespace Aetherweave
         }
 
         RectTransform field;
-        [NoAutoStaticsCleanup] static readonly Color Rubber = new Color32(84, 51, 32, 255);
 
         void DrawCourt(BallMatch m)
         {
             if (field != null) Object.Destroy(field.gameObject);
             field = UI.Fill(UI.Node("Match", stage)); cast.Clear(); partner = null;
             shade = At(Dot(new Color(0f, 0f, 0f, 0.42f), UI.Circle).rectTransform, 640, 505, 80, 20);
+            dust = new Fx(UI.Fill(UI.Node("Dust", field)), tone, 70);
             foreach (var f in m.Foes) cast.Add(Stand(f.c, 290f * Size(f.c)));
             if (m.Mate != null) { partner = Stand(m.Mate, 400f * Size(m.Mate)); partner.left.enabled = false; cast.Add(partner); }
             glowImage = Dot(Color.clear, UI.Soft); ballGlow = At(glowImage.rectTransform, 0, 0, 300, 300);
-            var b = Dot(new Color32(38, 22, 13, 255), UI.Circle); ball = At(b.rectTransform, 0, 0, 84, 84);
-            var lit = litImage = UI.Image(ball, Rubber, UI.Circle, "Lit"); lit.raycastTarget = false; UI.Place(lit.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-5, 6), new Vector2(66, 66));
-            var shine = UI.Image(ball, new Color32(176, 124, 84, 200), UI.Soft, "Shine"); shine.raycastTarget = false; UI.Place(shine.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-13, 15), new Vector2(44, 44));
+            ballArt = UI.Node("Ball", field).gameObject.AddComponent<RawImage>(); ballArt.raycastTarget = false; ball = At(ballArt.rectTransform, 0, 0, 92, 92);
+            rubber = Resources.Load<Texture2D>("Hearth/Court/ball"); golden = Resources.Load<Texture2D>("Hearth/Court/ball_gold"); ballArt.texture = rubber; roll = trail = 0f;
             hitImage = Dot(Color.clear, UI.Ring); hitRing = At(hitImage.rectTransform, 0, 0, 104, 104);
             closingImage = Dot(Color.white, UI.Ring); closing = At(closingImage.rectTransform, 0, 0, 104, 104);
+            air = new Fx(UI.Fill(UI.Node("Air", field)), Color.white, 120);
         }
 
         Image Dot(Color c, Sprite s) { var i = UI.Image(field, c, s, "Dot"); i.raycastTarget = false; return i; }
+
+        /// <summary>A hit: dust for an ordinary one, sparks for a perfect one, embers off a hard one, chips off the wall.</summary>
+        void Knock(BallMatch m, float power, bool perfect)
+        {
+            if (air == null) return; var p = m.At(); var at = new Vector2(p.x, 720f - p.y); bool near = p.y > 440f; float big = near ? 1f : 0.45f;
+            if (perfect) { air.Burst("spark", at, 20, 420f, 0.8f, new Vector2(20, 20), Fx.Gold, Color.white, new Color(1f, 0.66f, 0.25f)); air.Ring(at, 120f, 1f, Fx.Gold, 0.45f); }
+            else if (power > 0.9f) { air.Burst("spark", at, 12, 260f, 0.7f, new Vector2(13, 13), new Color(1f, 0.5f, 0.2f), new Color(1f, 0.78f, 0.35f)); }
+            else if (power < 0.35f) { air.Burst("drop", at, 9, 210f, 0.7f, new Vector2(7, 9), new Color(0.86f, 0.66f, 0.42f), new Color(0.62f, 0.42f, 0.28f)); }
+            for (int i = 0; i < (near ? 5 : 3); i++) air.Add("puff", at + new Vector2(Random.Range(-14f, 14f), Random.Range(-10f, 10f)) * big, new Vector2(Random.Range(-70f, 70f), Random.Range(-10f, 60f)) * big, Random.Range(0.4f, 0.7f), Vector2.one * 46f * big, new Color(1f, 0.9f, 0.74f, 0.5f), 0f, 2f, 40f, 0.9f, 0f, Random.Range(0f, 360f));
+        }
+
+        /// <summary>Through the stone ring.</summary>
+        void Through(BallMatch m)
+        {
+            var g = BallMatch.Rings[m.to.x < 640f ? 0 : 1]; var at = new Vector2(g.x, 720f - g.y); air.Ring(at, 90f, 1f, Fx.Gold, 0.7f); air.Ring(at, 130f, 1f, Color.white, 0.5f);
+            for (int i = 0; i < 34; i++) { float a = i / 34f * Mathf.PI * 2f; var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a)); air.Add("spark", at + d * 30f, d * Random.Range(90f, 260f), Random.Range(0.7f, 1.3f), Vector2.one * Random.Range(12f, 22f), i % 3 == 0 ? Color.white : Fx.Gold, 180f, 1.6f, 0f, -0.4f); }
+        }
 
         const float BarW = 760f;
 
@@ -311,11 +332,9 @@ namespace Aetherweave
                 pad.rectTransform.anchorMin = new Vector2(i * 0.5f, 0); pad.rectTransform.anchorMax = new Vector2(0.5f + i * 0.5f, 1); pad.rectTransform.offsetMin = pad.rectTransform.offsetMax = Vector2.zero;
                 pad.gameObject.AddComponent<CourtPad>().onTap = () => Tap(side);
                 if (m.mode == BallMatch.Mode.Watch) continue;
-                var knob = UI.Image(hud, UI.Gold, UI.Circle, "Knob"); knob.raycastTarget = false;
-                UI.Place(knob.rectTransform, new Vector2(i, 0), new Vector2(0.5f, 0.5f), new Vector2(side < 0 ? 156 : -156, 156), new Vector2(208, 208));
-                var edge = UI.Image(knob.transform, UI.GoldBright, UI.Ring, "Edge"); edge.raycastTarget = false; UI.Fill(edge.rectTransform);
-                var arrow = UI.Text(knob.transform, side < 0 ? "‹" : "›", 130, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); arrow.raycastTarget = false; arrow.verticalOverflow = VerticalWrapMode.Overflow; UI.Fill(arrow.rectTransform, 0, 0, 0, 84);
-                var word = UI.Text(knob.transform, side < 0 ? "Left" : "Right", 34, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); word.raycastTarget = false; UI.Fill(word.rectTransform, 0, 104, 0, 44);
+                var knob = UI.Node("Knob", hud).gameObject.AddComponent<RawImage>(); knob.raycastTarget = false; knob.texture = Resources.Load<Texture2D>(side < 0 ? "Hearth/Court/knob_l" : "Hearth/Court/knob_r");
+                knobs[i] = UI.Place(knob.rectTransform, new Vector2(i, 0), new Vector2(0.5f, 0.5f), new Vector2(side < 0 ? 156 : -156, 156), new Vector2(228, 228)); pushed[i] = 0f;
+                var word = UI.Text(knob.transform, side < 0 ? "Left" : "Right", 34, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); word.raycastTarget = false; UI.Fill(word.rectTransform, 0, 118, 0, 50);
             }
             var stop = UI.Button(hud, "Stop", () => StopPlaying(), BtnStyle.Dark, 30);
             UI.Place((RectTransform)stop.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(190, 100));
@@ -345,6 +364,7 @@ namespace Aetherweave
             var track = UI.Image(box.transform, new Color32(109, 26, 30, 255), UI.White, "Track"); track.raycastTarget = false;
             UI.Place(track.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(BarW, 44));
             goodBar = Zone(track.transform, new Color32(47, 143, 91, 255)); perfectBar = Zone(track.transform, UI.GoldBright);
+            var shine = UI.Node("Gloss", track.transform).gameObject.AddComponent<RawImage>(); shine.texture = Resources.Load<Texture2D>("Hearth/Court/gloss"); shine.raycastTarget = false; UI.Fill(shine.rectTransform); UI.Outline(track, UI.SandstoneDark, 2);
             mark = Zone(track.transform, Color.white); mark.sizeDelta = new Vector2(12, 44); mark.gameObject.SetActive(false); UI.Outline(mark.GetComponent<Image>(), UI.Obsidian, 2);
             string[] words = { "Too early", "Perfect", "Too late" };
             for (int i = 0; i < 3; i++) { var t = UI.Text(box.transform, words[i], 24, i == 1 ? UI.GoldBright : UI.Ink, i == 0 ? TextAnchor.MiddleLeft : i == 1 ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Fill(t.rectTransform, 30, 64, 30, 8); }
@@ -383,7 +403,7 @@ namespace Aetherweave
         void Tap(int side)
         {
             if (match == null || match.mode == BallMatch.Mode.Watch || GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen) return;
-            match.Hit(side);
+            pushed[side < 0 ? 0 : 1] = 1f; match.Hit(side);
         }
 
         /// <summary>Ends a match or a lesson early (nothing is written). False when nobody was playing.</summary>
@@ -437,6 +457,9 @@ namespace Aetherweave
         {
             float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
             if (crowd != null && crowd.isPlaying) crowd.volume = Mathf.MoveTowards(crowd.volume, AudioManager.I.SoundOn ? crowdWant * AudioManager.I.SfxVolume : 0f, dt * 0.25f);
+            if (life != null) life.Tick(dt, match != null ? Mathf.Clamp01(match.Rally / 8f) : 0f);
+            for (int i = 0; i < 2; i++) if (knobs[i] != null) { pushed[i] = Mathf.Max(0f, pushed[i] - dt * 6f); knobs[i].localScale = Vector3.one * (1f - 0.1f * pushed[i]); }
+            if (field != null && dust != null) { dust.Tick(dt); air.Tick(dt); }
             if (match == null || GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen) return;
             if (Pressed(KeyCode.LeftArrow)) Tap(-1); else if (Pressed(KeyCode.RightArrow)) Tap(1);
             if (match == null) return;
@@ -447,7 +470,23 @@ namespace Aetherweave
                 p.moodLeft -= dt; if (p.moodLeft <= 0f) { p.bubble.gameObject.SetActive(false); continue; }
                 float pop = UI.EaseOutBack(Mathf.Clamp01((1.7f - p.moodLeft) * 5f)) * Mathf.Clamp01(p.moodLeft * 6f); p.bubble.localScale = Vector3.one * pop;
             }
-            if (match != null) Draw();
+            if (match == null) return;
+            Roll(match, match.mode == BallMatch.Mode.Watch ? dt * 0.5f : dt); Draw();
+        }
+
+        /// <summary>The ball turns as it flies and leaves light behind it when it is hot or golden; whoever runs kicks up dust.</summary>
+        void Roll(BallMatch m, float dt)
+        {
+            bool gold = m.glow || m.phase == BallMatch.Phase.Ring, flies = m.phase == BallMatch.Phase.In || m.phase == BallMatch.Phase.Out || m.phase == BallMatch.Phase.Ring;
+            if (flies) roll += dt * (m.phase == BallMatch.Phase.In ? 24f : -24f) * (m.hard ? 1.7f : 1.1f); trail -= dt;
+            if (flies && trail <= 0f && (gold || m.hard && m.phase == BallMatch.Phase.In)) { trail = 0.028f; var p = m.At(); float s = ball.localScale.y; air.Add("spark", new Vector2(p.x, 720f - p.y) + new Vector2(Random.Range(-26f, 26f), Random.Range(-26f, 26f)) * s, new Vector2(Random.Range(-14f, 14f), Random.Range(-26f, 14f)), Random.Range(0.35f, 0.7f), Vector2.one * Random.Range(12f, 24f) * s, gold ? Fx.Gold : new Color(1f, 0.52f, 0.22f), 40f, 0f, 0f, -0.5f); }
+            for (int i = 0; i < m.Foes.Count && i < cast.Count; i++)
+            {
+                var f = m.Foes[i]; var c = cast[i]; float gap = f.to - f.x; bool runs = Mathf.Abs(gap) > 2f; float way = gap < 0f ? 1f : -1f; c.step -= dt; var foot = new Vector2(640f + f.x, 212f);
+                if (runs && c.step <= 0f) { c.step = 0.11f; dust.Puff(foot + new Vector2(way * 14f, 0f), 30f, way); }
+                if (!runs && c.ran) for (int k = 0; k < 4; k++) dust.Puff(foot + new Vector2(Random.Range(-16f, 16f), 0f), 36f, f.left ? -1.4f : 1.4f);   // he stops short
+                c.ran = runs;
+            }
         }
 
         void Draw()
@@ -457,6 +496,7 @@ namespace Aetherweave
             {
                 var f = m.Foes[i]; var p = cast[i];
                 p.rt.anchoredPosition = new Vector2(640f + f.x, -510f + f.step); p.rt.localEulerAngles = new Vector3(0, 0, -f.lean);
+                p.under.anchoredPosition = new Vector2(640f + f.x, -508f); p.under.localScale = Vector3.one * (1f - f.step * 0.008f);
                 p.left.enabled = f.left; p.right.enabled = !f.left;
                 p.bubble.localEulerAngles = new Vector3(0, 0, f.lean);
             }
@@ -464,16 +504,17 @@ namespace Aetherweave
             {
                 float hop = Mathf.Sin(m.mateHop * Mathf.PI);
                 partner.rt.anchoredPosition = new Vector2(330f, -640f + hop * 26f); partner.rt.localEulerAngles = new Vector3(0, 0, -hop * 9f);
+                partner.under.anchoredPosition = new Vector2(330f, -638f); partner.under.localScale = Vector3.one * (1f - hop * 0.2f);
             }
             stage.anchoredPosition = m.shake > 0.3f && !Settings.ReduceMotion ? new Vector2(Random.Range(-m.shake, m.shake), Random.Range(-m.shake, m.shake) * 0.6f) * stage.localScale.x : Vector2.zero;
             var at = m.At(); float k = Mathf.Clamp01(m.t), near = m.pass ? 0.95f : 1.2f;
             float size = m.phase == BallMatch.Phase.In ? 0.36f + (near - 0.36f) * k * k : m.phase == BallMatch.Phase.Out ? 1.2f - 0.84f * k : m.phase == BallMatch.Phase.Ring ? 1.2f - 0.72f * k : 0.36f;
             var here = new Vector2(at.x, -at.y);
             ball.anchoredPosition = ballGlow.anchoredPosition = closing.anchoredPosition = here;
-            ball.localScale = ballGlow.localScale = Vector3.one * size; ball.localEulerAngles = Vector3.zero;
+            ballGlow.localScale = Vector3.one * size; float give = m.burst * m.burst * 0.16f; ball.localScale = new Vector3(size * (1f + give), size * (1f - give), 1f);   // it gives when it is struck
             bool gold = m.glow || m.phase == BallMatch.Phase.Ring;
             glowImage.color = gold ? new Color(1f, 0.8f, 0.3f, 0.95f) : m.hard && m.phase == BallMatch.Phase.In ? new Color(1f, 0.38f, 0.16f, 0.9f) : Color.clear;
-            litImage.color = gold ? (Color)new Color32(236, 178, 58, 255) : Rubber;
+            ballArt.texture = gold ? golden : rubber; int pic = Mathf.FloorToInt(Mathf.Repeat(roll, 24f)) % 24; ballArt.uvRect = new Rect(pic % 6 / 6f, 1f - (pic / 6 + 1) / 4f, 1f / 6f, 0.25f);
             float deep = m.phase == BallMatch.Phase.In ? k : m.phase == BallMatch.Phase.Out ? 1f - k : 0f;
             shade.gameObject.SetActive(m.phase != BallMatch.Phase.Ring); shade.anchoredPosition = new Vector2(at.x, -(505f + 135f * deep)); shade.localScale = Vector3.one * size;
             hitImage.color = new Color(1f, 0.91f, 0.66f, m.burst * 0.8f); hitRing.anchoredPosition = new Vector2(m.spot.x, -m.spot.y); hitRing.localScale = Vector3.one * (2.5f - 1.5f * m.burst);
