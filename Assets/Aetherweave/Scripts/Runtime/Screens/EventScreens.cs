@@ -228,7 +228,7 @@ namespace Aetherweave
         /// <summary>The words at the foot of a tower's card: name, one line, how far, and its button.</summary>
         static void AlwaysCard(Image card, string name, string line, string status, float share, Color accent, string button, Action go, TowerData elements = null)
         {
-            Foot(card, 440, 1f);
+            Foot(card, 470, 1f); Foot(card, 400, 0.9f);   // twice: the paintings are busy behind the words
             var t = UI.Text(card.transform, name, 46, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3); Fits(t, 28);
             Low(t, 40, 276, 40, 60);

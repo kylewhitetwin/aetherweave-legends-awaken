@@ -71,8 +71,8 @@ def B_reveal(s):
 def C_victory():
     m = Mix(4.0); [m.put(string(hz(n), 2.0, 1, .35), .07 * i, .7, -.5 + .14 * i) for i, n in enumerate(('D3', 'A3', 'D4', 'F#4', 'A4', 'D5'))]; m.put(big(56, 1.3), .42, 1.); [m.put(voices(hz(n), 2.5, 1, .30, .9), .42, .55, p) for n, p in (('D3', -.3), ('A3', .3), ('D4', 0), ('F#4', .15))]
     [m.put(string(hz(n), 1.8, 1, .25), 1.25 + .085 * i, .5, .5 - .14 * i) for i, n in enumerate(('A4', 'D5', 'F#5', 'A5'))]; m.put(big(56, 1.2), 1.59, .7); m.put(rattle(.8), .0, .05); return m.out(1.7)
-def C_defeat():
-    m = Mix(4.4); [m.put(string(hz(n), 2.6, 1, .8), at, .6, p) for n, at, p in (('D3', 0, -.3), ('A2', .03, .3), ('D3', 1.5, -.1))]; [m.put(voices(hz(n), 3.4, 1, .9, 1.4, .35), .25, .5, p) for n, p in (('D3', -.3), ('A2', .3), ('F3', 0))]; m.put(big(48, 1.5), 0, .55); return m.out(2.0, .22)
+def C_defeat():   # one pluck only: a second one at 1.5 s made it sound as if it played twice (Kyle, 2 Jan)
+    m = Mix(3.8); [m.put(string(hz(n), 3.0, 1, .8), at, .6, p) for n, at, p in (('D3', 0, -.3), ('A2', .03, .3))]; [m.put(voices(hz(n), 3.1, 1, .55, 1.9, .35), .12, .5, p) for n, p in (('D3', -.3), ('A2', .3), ('F3', 0))]; m.put(big(48, 1.5), 0, .55); return m.out(1.8, .22)
 def C_reveal(s):
     m = Mix((1.4, 2.1, 3.3)[s - 3]); seq = {3: ('A4', 'D5'), 4: ('D4', 'A4', 'D5', 'F#5'), 5: ('D3', 'A3', 'D4', 'F#4', 'A4', 'D5', 'F#5', 'A5')}[s]; st = (.08, .07, .05)[s - 3]
     [m.put(string(hz(n), 1.6, 1, .3), i * st, .65, -.5 + i / len(seq)) for i, n in enumerate(seq)]; at = (len(seq) - 1) * st

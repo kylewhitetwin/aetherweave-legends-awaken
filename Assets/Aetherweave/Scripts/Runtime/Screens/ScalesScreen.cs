@@ -390,7 +390,7 @@ namespace Aetherweave
                     break;
                 case ScalesGame.What.FeatherCame: Note("The feather! Be level when it lands.", 2f); AudioManager.I.Sfx("reveal"); break;
                 case ScalesGame.What.FeatherLanded:
-                    if (ev.points > 0) { Pop("+" + ev.points, UI.GoldBright, 0f, 80); AudioManager.I.Sfx("victory"); } else { Pop("So close!", UI.Parchment, 0f, 40); AudioManager.I.Sfx("click", 0.8f); }
+                    if (ev.points > 0) { Pop("+" + ev.points, UI.GoldBright, 0f, 80); AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/UI/small_win"), 0.9f); } else { Pop("So close!", UI.Parchment, 0f, 40); AudioManager.I.Sfx("click", 0.8f); }
                     break;
                 case ScalesGame.What.Point: AudioManager.I.Sfx("coin", game.Lamps ? 1.35f : 1f); break;
             }
