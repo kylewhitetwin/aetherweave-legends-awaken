@@ -14,7 +14,7 @@ namespace Aetherweave
             new Group("Sunweaver: Threads of Dawn",
                 new Entry("Created by Kyle", "")),
             new Group("Music",
-                new Entry("Title theme", "Created by Kyle with Suno, from a theme made for this game."),
+                new Entry("Title and ball court themes", "Created by Kyle with Suno, from themes made for this game."),
                 new Entry("Shop, campaign, lodge, city and festival themes", "Built on the motif of the home theme by Kyle."),
                 new Entry("Summon theme", ""),
                 new Entry("Summon choir and lodge humming", "Voices from the FluidR3 GM soundfont by Frank Wen, packaged by Benjamin Gleitzman (midi-js-soundfonts). CC BY 3.0. Shaped into a choir for this game."),
