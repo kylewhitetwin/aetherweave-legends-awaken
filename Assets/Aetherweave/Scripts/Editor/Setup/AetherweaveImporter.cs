@@ -188,7 +188,7 @@ namespace Aetherweave.EditorTools
                 ct.anisoLevel = 4;
                 // the ruins' stone heads are cut-outs, not repeating stone: their own shape, no dark rim
                 if (assetPath.Contains("_ruins_head_")) { ct.npotScale = TextureImporterNPOTScale.None; ct.alphaIsTransparency = true; }
-                ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
+                ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : assetPath.Contains("tex_fx_") ? 2048 : 1024;   // the mountain panoramas wrap the whole horizon; the effect sheets hold many pictures
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 AndroidAstc(ct, AndroidBlock(assetPath));
                 return;
