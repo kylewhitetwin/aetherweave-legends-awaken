@@ -608,7 +608,7 @@ namespace Aetherweave
                     x.rectTransform.anchorMin = Vector2.zero; x.rectTransform.anchorMax = new Vector2(1, 0); x.rectTransform.pivot = new Vector2(0.5f, 0);
                     x.rectTransform.offsetMin = new Vector2(11, plateH + 4f); x.rectTransform.offsetMax = new Vector2(-11, plateH + 34f);
                     var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(xt.rectTransform);
+                    UI.Fill(xt.rectTransform); xt.horizontalOverflow = HorizontalWrapMode.Overflow;
                 }
                 if (added)
                 {

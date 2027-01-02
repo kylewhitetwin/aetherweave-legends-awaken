@@ -269,7 +269,7 @@ namespace Aetherweave
             bossShield = BarIn(bIn, ShieldBlue, "Shield"); var over = UI.Node("Over", bBack.transform); UI.Fill(over, 2f, 0f, 2f, 0f);
             bossMark = UI.Image(over, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
-            bossEnergy = EnergyLine(bossBar, 6f); UI.Place(bossEnergy.transform.parent as RectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(BossBarW - 36, 6));
+            bossEnergy = EnergyLine(bossBar, 6f); UI.Place(bossEnergy.transform.parent.parent as RectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(BossBarW - 36, 6));
             bossDots = UI.Node("Effects", bossBar);
             UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 42));
             BuildFlames();
@@ -356,7 +356,8 @@ namespace Aetherweave
             return b;
         }
 
-        /// <summary>A Threadbound's thin energy line, and how it fills: violet on the way, gold and pulsing when his Ultimate is next.</summary>
+        /// <summary>A Threadbound's thin energy line, and how it fills: violet on the way, gold and pulsing when his Ultimate is next.
+        /// It is colour > Inside > EnergyBack: the one to place or hide is the back, two up.</summary>
         static Image EnergyLine(RectTransform parent, float h)
         {
             var back = UI.Image(parent, HpBack, UI.White, "EnergyBack"); back.raycastTarget = false;
@@ -759,7 +760,7 @@ namespace Aetherweave
             bossScale = 3f;
             bossDotKey = "";
             if (bossUnit != null) bossName.text = bossUnit.name;
-            bool kit = bossUnit != null && bossUnit.Kit; bossEnergy.transform.parent.gameObject.SetActive(kit); if (flames != null) foreach (var f in flames) f.gameObject.SetActive(!kit);   // a Threadbound leader charges an Ultimate instead
+            bool kit = bossUnit != null && bossUnit.Kit; bossEnergy.transform.parent.parent.gameObject.SetActive(kit); if (flames != null) foreach (var f in flames) f.gameObject.SetActive(!kit);   // a Threadbound leader charges an Ultimate instead
         }
 
         EnemyBar MakeEnemyBar(BattleUnit u)
@@ -776,7 +777,7 @@ namespace Aetherweave
             b.ghost = BarIn(inside, Color.white, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;   // behind the red
             b.fill = BarIn(inside, EnemyRed, "Hp");
             b.shield = BarIn(inside, ShieldBlue, "Shield");
-            if (u.Kit) { b.energy = EnergyLine(b.rt, 5f); UI.Place(b.energy.transform.parent as RectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -EnemyBarH - 1), new Vector2(w - 14, 6)); }
+            if (u.Kit) { b.energy = EnergyLine(b.rt, 5f); UI.Place(b.energy.transform.parent.parent as RectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -EnemyBarH - 1), new Vector2(w - 14, 6)); }
             var el = UI.ElementIcon(b.rt, u.element, 22);
             el.raycastTarget = false;
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(-4, -EnemyBarH / 2), new Vector2(22, 22));

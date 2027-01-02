@@ -220,7 +220,7 @@ namespace Aetherweave
                 var rim = Pic(frame, UI.Circle, X - r - 3, y(i) - r - 3, r * 2 + 6, r * 2 + 6, "Rim"); rim.color = new Color(0.07f, 0.045f, 0.04f, 1f);
                 beads[i] = Pic(frame, UI.Circle, X - r, y(i) - r, r * 2, r * 2, "Bead"); beads[i].color = done ? UI.Gold : i == cleared ? UI.GoldBright : Boss(i) ? (Color)new Color32(226, 70, 52, 255) : (Color)new Color32(122, 118, 136, 255);
                 if (Boss(i) && (!many || i % 10 == 9)) Line(frame, (i + 1).ToString(), many ? 22 : 20, done ? UI.GoldLight : (Color)new Color32(226, 180, 168, 255), X + 14, y(i) - 15, 42, 30, true, TextAnchor.MiddleLeft);
-                var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); float tall = many ? (Boss(i) ? 40f : 30f) : (Bottom - Top) / n; At(tap.rectTransform, 4, y(i) - tall * 0.5f, 84, tall); UI.Click(tap, () => { Pick(idx); glide = true; goal = Offset(idx); }, true);
+                var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); float tall = many ? (Boss(i) ? 40f : 30f) : (Bottom - Top) / n; At(tap.rectTransform, 4, y(i) - tall * 0.5f, 84, tall); UI.Click(tap, () => { Pick(idx); glide = true; held = 0.25f; goal = Offset(idx); }, true);
             }
         }
 
@@ -245,7 +245,7 @@ namespace Aetherweave
             int waves = st != null ? st.waves.Count : 0; string what = shadows ? st.waves[0].enemies.Count + " Threadbound" : waves + (waves == 1 ? " wave" : " waves");
             Line(panel, (st != null ? "Enemy level " + st.level + "   ·   " + (Day && shadows ? ElementInfo.Name(f.requiredElement) + " heroes only" : what) : "") + (Day && !shadows ? "   ·   " + t.RuleText(f) : ""), 27, UI.Parchment, X, string.IsNullOrEmpty(f.title) ? 96 : 140, Wide - 290, 40, false, TextAnchor.MiddleLeft);
             Rule(190);
-            var drop = UI.Button(panel, boosts ? "Close" : shadows ? "Stats and boosts" : "Stats", () => { boosts = !boosts; DrawPanel(); }, boosts ? BtnStyle.Gold : BtnStyle.Dark, 25); At((RectTransform)drop.transform, X + Wide - 270, 96, 270, 84);
+            var drop = UI.Button(panel, boosts ? "Close" : shadows ? "Stats and boosts" : "Stats", () => { boosts = !boosts; DrawPanel(); }, boosts ? BtnStyle.Gold : BtnStyle.Dark, 21); At((RectTransform)drop.transform, X + Wide - 270, 96, 270, 84);
             if (boosts) { Boosts(f, st, shadows); Go(i, f, st, done, open, X, Wide); return; }
 
             // who waits
@@ -330,7 +330,7 @@ namespace Aetherweave
                     {
                         var book = MilestoneBook.Of(u.hero.id);
                         if (u.milestones == 0 || book == null) y = Say(list, "No Ascension boosts on this floor.", UI.Mute, y, 1);
-                        else for (int k = 0; k < 3 && k < u.milestones; k++) y = Say(list, "<color=#c9a4ff><b>" + (k == 0 ? "Skill" : k == 1 ? book.passive : "Ultimate") + ":</b></color> " + book.text[k], UI.Parchment, y, book.text[k].Length + (k == 1 ? book.passive.Length : 8) > 64 ? 2 : 1);
+                        else for (int k = 0; k < 3 && k < u.milestones; k++) y = Say(list, "<color=#c9a4ff><b>" + (k == 0 ? "Skill" : k == 1 ? book.passive : "Ultimate") + ":</b></color> " + book.text[k], UI.Parchment, y, book.text[k].Length + (k == 1 ? book.passive.Length : 8) > 74 ? 2 : 1);
                     }
                     else if (e.trait != MonsterTrait.None) y = Say(list, "<color=#e3b341><b>Trait:</b></color> " + EnemyData.TraitText(e.trait, e.traitChance, e.traitPower), UI.Parchment, y, 2);
                     y += 8f;
@@ -346,7 +346,7 @@ namespace Aetherweave
 
         // ------------------------------------------------------------------ moving
 
-        bool glide; float goal;
+        bool glide; float goal, held;   // held: the tap that started the slide must not stop it
         /// <summary>How far the stones are pulled up when this floor sits a little under the middle.</summary>
         float Offset(int i) { var r = tiers[i]; return Mathf.Clamp(r.top + r.high * 0.5f - ViewH * 0.60f, 0f, Mathf.Max(0f, content.sizeDelta.y - ViewH)); }
         void ScrollTo(int i) { glide = false; content.anchoredPosition = new Vector2(0, Offset(i)); StepFloors(); }
@@ -359,7 +359,7 @@ namespace Aetherweave
             float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime), time = Time.unscaledTime;
             if (glide)
             {
-                if (Input.GetMouseButtonDown(0) && climb < 0f) glide = false;   // he takes hold of it himself
+                held -= dt; if (held <= 0f && Input.GetMouseButtonDown(0) && climb < 0f) glide = false;   // he takes hold of it himself
                 else { var p = content.anchoredPosition; p.y = Mathf.Lerp(p.y, goal, 1f - Mathf.Exp(-dt * 7f)); content.anchoredPosition = p; scroll.velocity = Vector2.zero; if (Mathf.Abs(p.y - goal) < 1f) glide = false; }
             }
             StepFloors();
@@ -379,7 +379,7 @@ namespace Aetherweave
             if (!burned && climb > 0.35f) { burned = true; AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/Elements/ember_hit"), 0.7f); if (a.folk != null) UI.Clear(a.folk); litTo = climbTo; }
             if (a.rt != null) SetLit(a, Ease((climb - 0.35f) / 0.5f));
             var p0 = Stand(at); const float T0 = 1.0f;
-            if (top) { if (climb > T0) climb = -1f; return; }
+            if (top) { if (climb > T0) { Done(at); climb = -1f; } return; }
             var p3 = Stand(climbTo); float s = a.side, t1 = T0 + 0.35f, t2 = t1 + 0.95f, t3 = t2 + 0.45f; Vector2 p; bool walks = climb > T0 && climb < t3;
             if (a.boss) { float k = Ease((climb - T0) / (t3 - T0)); p = Vector2.Lerp(p0, p3, k); p.y += Mathf.Sin(k * Mathf.PI) * 40f; }   // no steps on a boss floor: one great leap
             else
@@ -390,7 +390,10 @@ namespace Aetherweave
             if (walks) p.y += Mathf.Abs(Mathf.Sin(climb * 15f)) * 12f;
             hero.anchoredPosition = p; bool left = walks && (a.boss ? p3.x < p0.x : climb < t2 ? s < 0 : p3.x < Mid + s * 348f); hero.localScale = new Vector3(left ? -1f : 1f, 1f, 1f);
             if (climb > T0 && !glide) { glide = true; goal = Offset(climbTo); }
-            if (climb >= t3) { hero.anchoredPosition = p3; hero.localScale = Vector3.one; climb = -1f; AudioManager.I.Sfx("open"); }
+            if (climb >= t3) { hero.anchoredPosition = p3; hero.localScale = Vector3.one; climb = -1f; AudioManager.I.Sfx("open"); Done(at); }
         }
+
+        /// <summary>The floor just cleared, built again with its check mark and gold number, in the same place among the others.</summary>
+        void Done(int i) { var r = tiers[i]; if (r.rt == null) return; int k = r.rt.GetSiblingIndex(); r.rt.gameObject.SetActive(false); Object.Destroy(r.rt.gameObject); r.rt = null; Raise(i); r.rt.SetSiblingIndex(k); }
     }
 }
