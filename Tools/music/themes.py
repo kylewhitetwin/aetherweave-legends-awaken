@@ -147,8 +147,9 @@ def title(low_voice='cello'):
     return p.mix.master(3.4, low=.35)
 
 
-def shop(lead='flute', bars=None):
-    """Kyle's motif as a jig (6/8, about 133 dotted beats a minute, the speed of the placeholder he liked), stomp-and-clap drums under it."""
+def shop(lead='duo', bars=None):
+    """Kyle's motif as a jig (6/8, about 133 dotted beats a minute, the speed of the placeholder he liked), stomp-and-clap drums under it.
+    lead 'duo' (Kyle): marimba and thumb piano start the tune, the wooden flute joins. A little European is right here: Hildergrant keeps the shop."""
     N = bars or 92
     p = Piece(60 / 133 / 3, 6, N, .5)
     lilt = (0, .10, .05)   # the small lean that makes a jig skip
@@ -179,6 +180,9 @@ def shop(lead='flute', bars=None):
                 for j, k in enumerate((1, 2, 3)): p.play('strum', b, st + j * .09 + .001, t[k], 2, v * a, .30)
     def sing(bar, text, v=.75, g=1., who=None, sh=0):
         who = who or lead
+        if who == 'duo':
+            if bar != 8: sing(bar, text, v, .95, 'flute')          # the first time through, the mallets have it to themselves
+            sing(bar, text, v, 1. if bar == 8 else .6, 'mallets'); return
         if who == 'mallets': p.line('mar', bar, text, v, .95 * g, sh, art=1); p.line('kal', bar, text, v, .34 * g, sh, art=1) if sh == 0 else None
         else: p.line({'flute': 'sop', 'ocarina': 'ocs', 'fiddle': 'fid'}.get(who, who), bar, text, v, {'flute': .62, 'ocarina': .55, 'fiddle': .8}.get(who, .6) * g, sh, art=.86, **({'bright': 2600} if who == 'fiddle' else {}))
 

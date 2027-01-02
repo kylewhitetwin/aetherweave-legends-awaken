@@ -108,7 +108,7 @@ namespace Aetherweave
         public AudioClip homeMusic;
         [Tooltip("Volume of the home (main menu) music, as a share of the music volume. The menu plays a little quieter.")]
         [Range(0f, 1f)] public float homeMusicVolume = 0.75f;
-        [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop, else the home music.")]
+        [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop_theme, else the home music.")]
         public AudioClip shopMusic;
         [Tooltip("Battle music. Resources/Music/battle (the owner's track, kept out of git) plays instead when it's there.")]
         public AudioClip battleMusic;
