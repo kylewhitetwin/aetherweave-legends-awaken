@@ -787,10 +787,10 @@ namespace Aetherweave
                         case "Enraged": case "Fury": raging = true; fx.Enrage(feet, h); fx.Hear("boss_rage", f.u.isBoss ? 0.95f : 0.6f); scam.Shake(f.u.isBoss ? 0.45f : 0.2f); break;
                         case "Counter stance": fx.Poised(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield", 1.2f); break;
                         case "Fire-kissed": fx.Kissed(feet, h); fx.Hear("ember_hit", 0.5f); break;
-                        case "Marked": fx.Marked(feet, h); break;
+                        case "Marked": fx.Marked(feet, h); fx.Hear("marked", 0.9f); break;
                         case "Thorns": fx.Thorned(feet, h); fx.Hear("verdant_hit", 0.5f); break;
                         case "Poisoned": fx.Poisoned(feet, h); fx.Hear("poisoned", 0.9f); break;
-                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); break;
+                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); fx.Hear("stunned", 0.9f); break;
                         case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
                         case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
                         case "Regrowth": fx.Healed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal"); break;

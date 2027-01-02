@@ -1,4 +1,4 @@
-"""Stun and Mark for Kyle to choose (1 Jan: never the chime that slides down). Nothing here falls like a chime.
+"""Stun and Mark (Kyle, 1 Jan: he chose C for both; never the chime that slides down). Nothing here falls like a chime.
 Stun: A a hollow gourd knock, then a shaky rattle   B a dull thud and a skull-ring that wobbles and dies   C crackling sparks, tight and dry
 Mark: A two quick taps on a hide drum, like a hunter's signal   B a chalk slash across stone, then a tap   C one low heartbeat with a breath in
 An outdir: all six, to compare. 'stun X' or 'mark X': writes that one into the game."""
