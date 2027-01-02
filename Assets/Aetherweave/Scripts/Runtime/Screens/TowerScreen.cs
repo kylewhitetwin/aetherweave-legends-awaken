@@ -243,7 +243,7 @@ namespace Aetherweave
             Line(panel, done ? "Cleared" : "No stamina needed", 27, new Color32(176, 226, 158, 255), X + Wide - 260, 40, 260, 42, false, TextAnchor.MiddleRight);
             if (!string.IsNullOrEmpty(f.title)) Line(panel, f.title, 38, UI.GoldLight, X, 92, Wide - 290, 50, true, TextAnchor.MiddleLeft);
             int waves = st != null ? st.waves.Count : 0; string what = shadows ? st.waves[0].enemies.Count + " Threadbound" : waves + (waves == 1 ? " wave" : " waves");
-            Line(panel, (st != null ? "Enemy level " + st.level + "   ·   " + what : "") + (Day ? "   ·   " + t.RuleText(f) : ""), 27, UI.Parchment, X, string.IsNullOrEmpty(f.title) ? 96 : 140, Wide - 290, 40, false, TextAnchor.MiddleLeft);
+            Line(panel, (st != null ? "Enemy level " + st.level + "   ·   " + (Day && shadows ? ElementInfo.Name(f.requiredElement) + " heroes only" : what) : "") + (Day && !shadows ? "   ·   " + t.RuleText(f) : ""), 27, UI.Parchment, X, string.IsNullOrEmpty(f.title) ? 96 : 140, Wide - 290, 40, false, TextAnchor.MiddleLeft);
             Rule(190);
             var drop = UI.Button(panel, boosts ? "Close" : shadows ? "Stats and boosts" : "Stats", () => { boosts = !boosts; DrawPanel(); }, boosts ? BtnStyle.Gold : BtnStyle.Dark, 25); At((RectTransform)drop.transform, X + Wide - 270, 96, 270, 84);
             if (boosts) { Boosts(f, st, shadows); Go(i, f, st, done, open, X, Wide); return; }

@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'))
 src = open('Tools/art/tower/mockup.py').read().split("# ---------------- the tower: painted")[0]; exec(src.replace("/home/claude/aetherweave-legends-awaken/", ''))
-D = json.load(open(R + 'Content/default_content.json')); EN = {e['id']: e for e in D['enemies']}; CH = {c['id']: c for c in D['characters']}; TEAM = json.load(open('Tools/art/tower/tm.json'))
+D = json.load(open(R + 'Content/default_content.json')); EN = {e['id']: e for e in D['enemies']}; CH = {c['id']: c for c in D['characters']}; TEAM = json.load(open('Tools/art/tower/tm.json')) if 'prism' not in sys.argv else ['lucien', 'tavi', 'toma', 'renzo', 'kesh']
 def put(b, im, x, y):
     X, Y = int(x), int(y); x1, y1 = min(im.width, b.width - X), min(im.height, b.height - Y); x0, y0 = max(0, -X), max(0, -Y)
     if x1 > x0 and y1 > y0: b.alpha_composite(im.crop((x0, y0, x1, y1)), (max(0, X), max(0, Y)))
@@ -89,7 +89,7 @@ class Page:
         hx, hy = hero or s.stand(min(cl, s.n - 1)); hy -= oy; soft(v, hx - 149, hy - 218, 300, 260, (255, 189, 92), .6); soft(v, hx - 57, hy - 12, 114, 25, (0, 0, 0), .5); put(v, figure(TEAM[0], 178, flip, None, 1), hx - 89, hy - 178 * .955)
         put(im, v, VX, 0); g = np.zeros((186, 1920, 4), 'uint8'); g[..., :3] = (8, 6, 13); g[..., 3] = np.concatenate([np.full(126, 245), np.linspace(245, 0, 60)])[:, None]; put(im, Image.fromarray(g), 0, 0)
         put(im, nine(op('Rail/rail_tab.png'), 232, 104, 64, .62), 30, 22); text(im, '‹ Towers', 146, 73, 30, (255, 232, 180), 'mm'); text(im, s.t['name'], 288, 52, 54, GOLD, 'lm')
-        text(im, ('One element per floor' if s.day else '3-star and 4-star heroes only') + '   ·   %d of %d floors cleared' % (cl, s.n), 290, 104, 26, PAR, 'lm', 'AlegreyaSans-Regular', 2)
+        text(im, ('A team for every element' if s.day else '3-star and 4-star heroes only') + '   ·   %d of %d floors cleared' % (cl, s.n), 290, 104, 26, PAR, 'lm', 'AlegreyaSans-Regular', 2)
         d = ImageDraw.Draw(im); T, B = 176, 1040; yb = lambda i: B - (B - T) * (i + .5) / s.n; d.rectangle((43, T, 49, B), fill=(20, 14, 12)); cl and d.rectangle((44, yb(min(cl, s.n - 1)), 48, B), fill=GOLD)
         many = s.n > 30
         for i in range(s.n):
@@ -102,7 +102,7 @@ class Page:
         b = Image.new('RGBA', (870 + 20, 1050 + 20)); o = 20; f = s.fl[i]; done = i < cl; sh = Image.new('RGBA', b.size); ImageDraw.Draw(sh).rounded_rectangle((o, o, o + 850, o + 1020), 24, fill=(18, 13, 9, 245)); b.alpha_composite(sh); ImageDraw.Draw(b).rounded_rectangle((o + 3, o + 3, o + 847, o + 1017), 22, outline=(190, 140, 66, 255), width=4); X = 46; Wd = 758
         t_ = lambda q, x, y, sz, c, a, w, ti=False: fitline(b, q, x + o, y + o, sz, c, a, 'Cinzel-Black' if ti else 'AlegreyaSans-Regular', w); rule = lambda y: ImageDraw.Draw(b).rectangle((X + o, y + o, X + Wd + o, y + o + 1), fill=(190, 145, 75, 200)); head = lambda q, y: text(b, q, X + o, y + 18 + o, 27, GL, 'lm', 'Cinzel-Bold', 2)
         t_('Floor %d' % (i + 1) + ('  ·  Boss' if s.boss(i) else ''), X, 59, 54, (255, 170, 130) if s.boss(i) else GOLD, 'lm', 520, 1); t_('Cleared' if done else 'No stamina needed', X + Wd, 61, 27, (176, 226, 158), 'rm', 260); ti = f.get('title'); ti and t_(ti, X, 117, 38, GL, 'lm', Wd, 1)
-        w = f['waves']; tb = EN[w[0]['enemies'][0]].get('threadbound'); t_('Enemy level %d   ·   ' % f['level'] + ('%d Threadbound' % len(w[0]['enemies']) if tb else '%d wave%s' % (len(w), 's' * (len(w) > 1))) + ('   ·   %s heroes only' % f['element'].capitalize() if s.day else ''), X, 160 if ti else 116, 27, PAR, 'lm', Wd - 290); rule(190)
+        w = f['waves']; tb = EN[w[0]['enemies'][0]].get('threadbound'); t_('Enemy level %d   ·   ' % f['level'] + (f['element'].capitalize() + ' heroes only' if tb and s.day else '%d Threadbound' % len(w[0]['enemies']) if tb else '%d wave%s' % (len(w), 's' * (len(w) > 1))) + ('   ·   %s heroes only' % f['element'].capitalize() if s.day and not tb else ''), X, 160 if ti else 116, 27, PAR, 'lm', Wd - 290); rule(190)
         put(b, nine(op('Rail/rail_tab_on.png' if drop else 'Rail/rail_tab.png'), 270, 84, 64, .55), X + Wd - 270 + o, 96 + o); text(b, 'Close' if drop else 'Stats and boosts' if tb else 'Stats', X + Wd - 135 + o, 138 + o, 23, (255, 232, 180), 'mm')
         if drop: s.boosts(b, i, drop, o); return s.bottom(b, i, cl, o, t_)
         foes = []; [foes.append(e) for q in w for e in q['enemies'] if e not in foes]; foes.sort(key=lambda e: not EN[e]['boss']); foes = foes[:6]; n = len(foes); st = Wd / max(n, 5); z = min(118, st - 18); head('Waiting for you', 202)
@@ -127,7 +127,7 @@ class Page:
         put(b, g, X + 332 + o, 892 + o); q = 'Fight it again' if done else 'Climb to floor %d' % (i + 1) if i == cl else 'Fight floor %d' % (i + 1); text(b, q, X + 332 + (Wd - 332) / 2 + o, 945 + o, 36, (255, 240, 200), 'mm'); return b
 def boosts(s, b, i, scroll, o):
     """The drop-down, from the numbers of Tools/art/tower/stats.json (the game's own battle code)."""
-    X = 46; Wd = 758; f = s.fl[i]; st = json.load(open('/tmp/stats.json'))[str(i + 1)]; bk = json.load(open('/tmp/book.json')); l = Image.new('RGBA', (Wd, 3000)); A = f['formation'] == 'ArrowLine'; m = f['moves']; fo = 'AlegreyaSans-Regular'; y = 4
+    X = 46; Wd = 758; f = s.fl[i]; st = json.load(open('/tmp/stats.json'))[s.t['id']][str(i + 1)]; bk = json.load(open('/tmp/book.json')); l = Image.new('RGBA', (Wd, 3000)); A = f['formation'] == 'ArrowLine'; m = f['moves']; fo = 'AlegreyaSans-Regular'; y = 4
     def wrap(q, x, y, sz, c, w, mx):
         for z in range(sz, 17, -1):
             rows = [[]]
@@ -164,7 +164,7 @@ ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0), 1))
 OUT = '/mnt/user-data/outputs/'
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':
-        for n, tid, cl, sel, dr in (('Starlit', 'starlit', 6, 6, 0), ('Boosts_Low', 'starlit', 7, 7, 1), ('Boosts_High', 'starlit', 69, 69, 1)): P = Page(tid, cl); P.drop = dr; P.draw(sel).convert('RGB').save(OUT + 'Tower_Page_%s.jpg' % n, quality=92)
+        for n, tid, cl, sel, dr in (('Prism', 'prism', 7, 7, 0), ('Prism_Boosts', 'prism', 34, 34, 1)): P = Page(tid, cl); P.drop = dr; P.draw(sel).convert('RGB').save(OUT + 'Tower_Page_%s.jpg' % n, quality=92)
     else:
         P = Page('starlit', 7); fps = 30; tmp = '/tmp/pf'; os.makedirs(tmp, exist_ok=True); [os.remove(f) for f in glob.glob(tmp + '/*')]; fr = 1; a_ = 6; off = P.off(6); k = 0
         for q in range(int(fps * 8.2)):
