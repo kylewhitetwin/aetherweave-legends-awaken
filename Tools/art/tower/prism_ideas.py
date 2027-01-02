@@ -28,15 +28,28 @@ def summit():
         g = np.zeros((h, w, 4), 'uint8'); g[..., :3] = np.clip((np.array(DK[e]) * .35 + np.array(EC[e]) * .66) * np.clip(L, .6, 1.4) * fold[..., None], 0, 255); g[..., 3] = 255; f = Image.fromarray(g); m = Image.new('L', (w, h), 255); ImageDraw.Draw(m).polygon([(0, h), (w / 2, h - 54), (w, h)], fill=0); f.putalpha(m); d = ImageDraw.Draw(f); d.line([(3, 0), (3, h)], fill=(232, 176, 80, 255), width=5); d.line([(w - 4, 0), (w - 4, h)], fill=(232, 176, 80, 255), width=5); ic = fit(Image.open(R + 'Art/Icons/el_%s.png' % e).convert('RGBA'), w=86); f.alpha_composite(ic, (13, 130))
         sh = Image.new('RGBA', f.size); sh.putalpha(f.getchannel('A').point(lambda v: v // 2)); put(b, sh.filter(ImageFilter.GaussianBlur(6)), x - w / 2 + 10, y + 14); put(b, strip(w + 30, 22), x - w / 2 - 15, y - 14); put(b, f, x - w / 2, y)
     t = rim(body('tezca', 720), (255, 224, 140), a=1.); put(b, t, 360 - t.width / 2, 330); return b
+def mix(place='steps.png', lit=True):
+    """D: B and C together, no characters (Kyle, 2 Jan): the crystal on an altar at the summit, its five colours falling on five banners."""
+    who = globals()['body']; globals()['body'] = lambda *a, **k: Image.new('RGBA', (4, 4)); b = summit() if lit else None; globals()['body'] = who
+    x, y = 360, 560; y0 = 800; st = op(T_ + 'temple_stone_dark.png')
+    for k, (w, h) in enumerate(((330, 64), (470, 74), (640, 96), (860, 320))):   # the altar's steps
+        a = np.asarray(tile(st, w, h, 300), float).copy(); yy = np.arange(h)[:, None, None]; a[..., :3] = np.clip(a[..., :3] * np.array([2.5, 2.1, 1.7]) * (1.12 - .5 * yy / h) * (1 - .30 * np.abs(np.linspace(-1, 1, w))[None, :, None] ** 2), 0, 255); q = Image.fromarray(a.astype('uint8')); q.alpha_composite(strip(w, 20), (0, 0)); put(b, q, x - w / 2, y0); y0 += h
+    for i, e in enumerate(EL_C):   # each colour to its own banner's medallion
+        mx, my = [70, 205, 360, 515, 650][i], [150, 90, 40, 90, 150][i] + 173; dx, dy = mx - x, my - (y - 60); beam(b, x, y - 60, math.degrees(math.atan2(dy, dx)), math.hypot(dx, dy), 30, tuple(int(c + (255 - c) * .25) for c in EC[e]), .9); soft(b, mx - 95, my - 95, 190, 190, EC[e], 1.); ic = fit(Image.open(R + 'Art/Icons/el_%s.png' % e).convert('RGBA'), w=100); put(b, ic, mx - 50, my - 50)
+    soft(b, x - 260, y - 300, 520, 520, (255, 250, 232), .95); b.alpha_composite(Image.new('RGBA', b.size)); put(b, gem(500), x - 500 * .36 - 30 + 20, 800 - 500 - 6); return b
+EL_C = ('ember', 'tide', 'solar', 'verdant', 'arcane')
+def gem(h):
+    q = Image.open(R + 'Art/Relics/relic_3.png').convert('RGBA'); q = fit(q.crop(q.getbbox()), h=h).filter(ImageFilter.UnsharpMask(2, 70, 2)); a = np.asarray(q, float).copy(); hs = (a[..., 1] + a[..., 2]) / 2 - a[..., 0]; L = a[..., :3].max(2); g = np.clip(hs / 60, 0, 1)[..., None]; n, w = L.shape
+    hue = np.array([EC[e] for e in EL_C], float); t = np.linspace(0, 4, w); col = np.stack([np.interp(t, range(5), hue[:, c]) for c in range(3)], 1)[None]; white = np.dstack([L * 1.08 + 20, L * 1.1 + 20, L * 1.16 + 26]); a[..., :3] = a[..., :3] * (1 - g) + np.clip(white * (.66 + .34 * col / 200), 0, 255) * g; return rim(Image.fromarray(a.astype('uint8')), (255, 255, 255), a=1.)
 T_ = 'Textures/Lodge3D/tex_'
 def strip(w, h): s = fit(op('BattleHud/banner_gold.png'), h=h); o = Image.new('RGBA', (w, h)); [o.paste(s, (x, 0)) for x in range(0, w, s.width)]; return o
 def tile(t, w, h, s): q = t.resize((s, s), Image.LANCZOS); o = Image.new('RGBA', (w, h)); [o.paste(q, (x, y)) for x in range(0, w, s) for y in range(0, h, s)]; return o
 if 'bake' in __import__('os').environ:   # the pictures the game uses: C for Prism (Kyle, 2 Jan)
-    for n, f in (('starlit', starlit), ('prism', summit), ('roots', roots)): f().convert('RGB').resize((600, 1025), Image.LANCZOS).save(RS + 'BattleHud/towercard_%s.jpg' % n, quality=93)
+    for n, f in (('starlit', starlit), ('prism', mix), ('roots', roots)): f().convert('RGB').resize((600, 1025), Image.LANCZOS).save(RS + 'BattleHud/towercard_%s.jpg' % n, quality=93)
     sys.exit()
 im = Image.new('RGBA', (1920, 1000), (30, 24, 21, 255)); cw, ch = 450, 760
-for k, (nm, a) in enumerate((('Starlit, for comparison', starlit()), ('A  ·  Five bands', bands()), ('B  ·  The crystal', crystal()), ('C  ·  The summit', summit()))):
-    x = 24 + k * (cw + 24); y = 96; text(im, nm, x + cw / 2, 50, 34, MUTE if k == 0 else GOLD, 'mm'); q = cover(a, cw, ch, .5, 0); g = np.zeros((ch, cw, 4), 'uint8'); g[..., :3] = (9, 7, 6); g[..., 3] = (np.clip((np.arange(ch) - (ch - 320)) / 190, 0, 1) ** 1.1 * 243)[:, None]; q.alpha_composite(Image.fromarray(g)); q = tone(q, (.6, .6, .6)) if k == 0 else q; im.alpha_composite(q, (x, y)); text(im, 'Starlit Ascent' if k == 0 else 'Prism Spire', x + 28, y + ch - 170, 36, MUTE if k == 0 else GOLD, 'lm')
+for k, (nm, a) in enumerate((('Starlit', starlit()), ('B  ·  The crystal', crystal()), ('C  ·  The summit', summit()), ('D  ·  B and C mixed', mix()))):
+    x = 24 + k * (cw + 24); y = 96; text(im, nm, x + cw / 2, 50, 34, GOLD if k == 3 else MUTE, 'mm'); q = cover(a, cw, ch, .5, 0); g = np.zeros((ch, cw, 4), 'uint8'); g[..., :3] = (9, 7, 6); g[..., 3] = (np.clip((np.arange(ch) - (ch - 320)) / 190, 0, 1) ** 1.1 * 243)[:, None]; q.alpha_composite(Image.fromarray(g)); im.alpha_composite(q, (x, y)); text(im, 'Starlit Ascent' if k == 0 else 'Prism Spire', x + 28, y + ch - 170, 36, MUTE if k == 0 else GOLD, 'lm')
     if k: [(put(im, fit(Image.open(R + 'Art/Icons/el_%s.png' % e).convert('RGBA'), w=40), x + 44 + i * 80, y + ch - 140), text(im, '%d / 10' % [7, 7, 6, 6, 6][i], x + 64 + i * 80, y + ch - 82, 20, PAR, 'mm', 'AlegreyaSans-Bold', 2)) for i, e in enumerate(EL)]
     ImageDraw.Draw(im).rectangle((x, y, x + cw - 1, y + ch - 1), outline=(196, 142, 62), width=6)
-text(im, 'The words at the foot stay as in the last picture', 960, 930, 26, PAR, 'mm', 'AlegreyaSans-Regular'); im.convert('RGB').save(OUT + 'Prism_Box_Ideas.jpg', quality=92)
+text(im, 'The words at the foot stay as in the last picture', 960, 930, 26, PAR, 'mm', 'AlegreyaSans-Regular'); im.convert('RGB').save(OUT + 'Prism_Box_Mix.jpg', quality=92)
