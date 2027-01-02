@@ -43,12 +43,6 @@ Tools/voice/out/
 # Placeholder music the owner supplied (commercial tracks: never commit or ship)
 /Assets/Aetherweave/Resources/Music/shop.mp3
 /Assets/Aetherweave/Resources/Music/shop.mp3.meta
-/Assets/Aetherweave/Resources/Music/lodge.ogg
-/Assets/Aetherweave/Resources/Music/lodge.ogg.meta
-/Assets/Aetherweave/Resources/Music/summon.ogg
-/Assets/Aetherweave/Resources/Music/summon.ogg.meta
-/Assets/Aetherweave/Resources/Music/campaign.ogg
-/Assets/Aetherweave/Resources/Music/campaign.ogg.meta
 /Assets/Aetherweave/Resources/Music/campaign.mp3
 /Assets/Aetherweave/Resources/Music/campaign.mp3.meta
 /Assets/Aetherweave/Resources/Music/battle.mp3
@@ -57,8 +51,6 @@ Tools/voice/out/
 /Assets/Aetherweave/Resources/Music/battle.ogg.meta
 /Assets/Aetherweave/Resources/Music/boss.ogg
 /Assets/Aetherweave/Resources/Music/boss.ogg.meta
-/Assets/Aetherweave/Resources/Music/title.ogg
-/Assets/Aetherweave/Resources/Music/title.ogg.meta
 /Assets/Aetherweave/Resources/Music/title.mp3
 /Assets/Aetherweave/Resources/Music/title.mp3.meta
 /Assets/Aetherweave/Resources/Music/city_*

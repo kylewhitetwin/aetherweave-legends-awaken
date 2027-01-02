@@ -102,6 +102,7 @@ namespace Aetherweave
         void Update()
         {
             UpdatePlace(Time.unscaledDeltaTime);
+            UpdateChoir(Time.unscaledDeltaTime);
             if (voice == null) return;
             float now = Time.unscaledTime;
             bool speaking = voice.isPlaying && voiceDuckKind != VoiceDuck.None;
@@ -180,7 +181,7 @@ namespace Aetherweave
             }
         }
 
-        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck * trackScale * VoiceMusicGain; } }
+        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck * trackScale * VoiceMusicGain * ChoirDip; } }
         // the menu (home) music plays a little quieter than the rest; see GameDatabase.homeMusicVolume
         float trackScale = 1f;
         float ScaleFor(AudioClip clip)
@@ -267,7 +268,7 @@ namespace Aetherweave
             var from = musicA; var to = musicB;
             trackScale = ScaleFor(clip);
             to.clip = clip; to.volume = 0;
-            if (clip != null) to.Play();
+            if (clip != null) StartMusic(to, clip);
             float t = 0, start = from.volume;
             while (t < 0.6f)
             {

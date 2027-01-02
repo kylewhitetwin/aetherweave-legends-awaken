@@ -26,7 +26,14 @@ namespace Aetherweave
             return Dark ? "music_map_night" : "music_map_day";
         }
 
-        public static AudioClip Music(string place) { return Load(MusicName(place)) ?? Game.DB.LodgeMusic; }
+        /// <summary>At dusk and at night the city plays the lodge theme, the same one as a hero's room, so it goes on unbroken when you visit
+        /// somebody (Kyle, 2 Jan 2027, to try: "if it doesn't work we will do new songs"; music_map_night is the one it replaced).</summary>
+        public static AudioClip Music(string place)
+        {
+            string name = MusicName(place);
+            if (name == "music_map_night" && Game.DB.LodgeMusic != null) return Game.DB.LodgeMusic;
+            return Load(name) ?? Game.DB.LodgeMusic;
+        }
 
         static readonly string[] water = { "The Fishers' Dock", "The Racing Reach", "The Reed Shallows", "The West Gate", "Aurelian's Water Steps", "Chinampa Fields", "Kanek's Home", "The Canals", "The Seaside" };
         static readonly string[] fire = { "The Palace Kitchens", "Bartholomew's Workshop", "Suamo's Guest House", "Nsaku's Home", "Mapach's Home", "Acoatl's Home", "Reyn's Camp", "Huo's Clinic",

@@ -329,7 +329,8 @@ namespace Aetherweave
                 case FeatherGame.What.Caught:
                     Drop(ev.drop); heroScale = 1.12f;
                     Pop("+" + ev.points, ev.points >= 10 ? UI.GoldBright : ev.points > 1 ? (Color)new Color32(140, 240, 220, 255) : UI.Gold, ev.x, ev.points >= 10 ? 80 : 40);
-                    AudioManager.I.Sfx(ev.points >= 10 ? "victory" : ev.points > 1 ? "heart" : "coin", 1f + Mathf.Min(0.5f, game.streak * 0.02f));
+                    if (ev.points >= 10) AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/UI/small_win"), 0.9f);   // a point in play: the big fanfare is for the end
+                    else AudioManager.I.Sfx(ev.points > 1 ? "heart" : "coin", 1f + Mathf.Min(0.5f, game.streak * 0.02f));
                     if (ev.points >= 10 && chibi != null) chibi.actor.Play("cheer");
                     break;
                 case FeatherGame.What.Stung:

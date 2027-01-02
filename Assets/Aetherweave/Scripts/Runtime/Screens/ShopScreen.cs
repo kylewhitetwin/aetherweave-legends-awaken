@@ -10,13 +10,13 @@ namespace Aetherweave
     public partial class ShopScreen : GameScreen
     {
         [AutoStaticsCleanup] static AudioClip shopClip;
-        /// <summary>The shop's own music: the Game Database's Shop Music, else Resources/Music/shop (kept out of git), else the home music.</summary>
+        /// <summary>The shop's own music: the Game Database's Shop Music, else Resources/Music/shop_theme (our own, from Tools/music/themes.py), else the home music.</summary>
         public override AudioClip MusicClip
         {
             get
             {
                 if (Game.DB.shopMusic != null) return Game.DB.shopMusic;
-                if (shopClip == null) shopClip = Resources.Load<AudioClip>("Music/shop");
+                if (shopClip == null) shopClip = Resources.Load<AudioClip>("Music/shop_theme");
                 return shopClip;
             }
         }

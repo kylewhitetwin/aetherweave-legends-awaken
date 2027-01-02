@@ -17,6 +17,12 @@ namespace Aetherweave
         [Tooltip("Scales every enemy's ATK in this stage: how dangerous it is.")]
         public float enemyAttack = 1f;
         public bool isBoss;
+        [Header("The Threadbound (Starlit Ascent)")]
+        [Tooltip("Their move level, 1 to 10 (attack, Skill and Ultimate).")] public int threadMoves = 1;
+        [Tooltip("How many of a hero's three Ascension boosts they have: 1 Skill, 2 also the passive, 3 also the Ultimate.")] public int threadBoosts;
+        [Tooltip("The same for the leader of a boss floor, when he has more than his team.")] public int threadLeaderBoosts;
+        [Tooltip("They stand in an Arrow Line (two in front) instead of a Shield Wall (three in front), with its bonus.")] public bool threadArrowLine;
+        public Formation ThreadFormation { get { return threadArrowLine ? Formation.ArrowLine : Formation.ShieldWall; } }
         [Tooltip("An event fight's battle stage: place, hour, air and dressing, like City Dusk Clear+Festival (the Event Lab has menus for it). Empty: the temple courtyard by day. Campaign fights use the table in BattleStagePlaces.")]
         public string battlePlace = "";
         [Tooltip("Where the stage happens on the war room map (25 Dec): empty or \"city\" = its chapter's own city; \"road\" = on the road into its chapter; \"sea\" = on the voyage into its chapter; \"home\" = back in Tonatitlan.")]

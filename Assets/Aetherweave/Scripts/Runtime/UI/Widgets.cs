@@ -553,7 +553,7 @@ namespace Aetherweave
         /// stage (optional, the campaign): shows the team as it fights there, with the story's hero or the trial fighter in his place;
         /// when someone sits out for him, tapping another hero sits that one out instead.
         /// </summary>
-        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null, StageData stage = null, bool big = false)
+        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null, StageData stage = null, bool big = false, bool bare = false)   // bare: no buttons beside it
         {
             // Kyle, 28 Dec: names stand on a plate inside each picture (they ran into the gold frame); big: the story card's larger cards
             float cw = big ? 172f : 122f, ch = big ? 252f : 178f, step = cw + 10f;
@@ -608,7 +608,7 @@ namespace Aetherweave
                     x.rectTransform.anchorMin = Vector2.zero; x.rectTransform.anchorMax = new Vector2(1, 0); x.rectTransform.pivot = new Vector2(0.5f, 0);
                     x.rectTransform.offsetMin = new Vector2(11, plateH + 4f); x.rectTransform.offsetMax = new Vector2(-11, plateH + 34f);
                     var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(xt.rectTransform);
+                    UI.Fill(xt.rectTransform); xt.horizontalOverflow = HorizontalWrapMode.Overflow;
                 }
                 if (added)
                 {
@@ -632,6 +632,7 @@ namespace Aetherweave
                 lv.resizeTextForBestFit = true; lv.resizeTextMinSize = 13; lv.resizeTextMaxSize = big ? 26 : 22; lv.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
+            if (bare) return box.rectTransform;
             var right = UI.Node("Presets", box.transform);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(step * 5f + 14f, 0); right.offsetMax = new Vector2(0, 0);

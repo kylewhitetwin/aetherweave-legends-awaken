@@ -25,7 +25,7 @@ namespace Aetherweave
         public string titleSubtitle = "Threads of Dawn";
         public AudioClip titleMusic;
         AudioClip titleOverride; bool titleLooked;
-        /// <summary>The title screen's music: Resources/Music/title if present (the owner's track, kept out of git; overrides the slot), else the Title Music slot.</summary>
+        /// <summary>The title screen's music: Resources/Music/title if present (our own theme, from Tools/music/themes.py; overrides the slot), else the Title Music slot.</summary>
         public AudioClip TitleMusic
         {
             get
@@ -108,7 +108,7 @@ namespace Aetherweave
         public AudioClip homeMusic;
         [Tooltip("Volume of the home (main menu) music, as a share of the music volume. The menu plays a little quieter.")]
         [Range(0f, 1f)] public float homeMusicVolume = 0.75f;
-        [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop, else the home music.")]
+        [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop_theme, else the home music.")]
         public AudioClip shopMusic;
         [Tooltip("Battle music. Resources/Music/battle (the owner's track, kept out of git) plays instead when it's there.")]
         public AudioClip battleMusic;
@@ -171,11 +171,11 @@ namespace Aetherweave
                 return homeOverride != null ? homeOverride : homeMusic;
             }
         }
-        /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
+        /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
-        /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (kept out of git), else null (home music).</summary>
+        /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip SummonMusic { get { return ScreenMusic(summonMusic, ref summonFallback, "summon"); } }
-        /// <summary>The campaign screen's music: the slot above, else Resources/Music/campaign (kept out of git), else null (home music).</summary>
+        /// <summary>The campaign screen's music: the slot above, else Resources/Music/campaign (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip CampaignMusic { get { return ScreenMusic(campaignMusic, ref campaignFallback, "campaign"); } }
 
         static AudioClip ScreenMusic(AudioClip slot, ref AudioClip cache, string resource)

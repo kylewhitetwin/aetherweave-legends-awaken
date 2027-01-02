@@ -249,7 +249,7 @@ namespace Aetherweave
                 new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
                 new TitleInfo { name = "Kindred Soul", how = "Reach max bond with a hero.", unlocked = maxBond >= 1 },
                 new TitleInfo { name = "Veteran", how = "Win 100 battles.", unlocked = S.battlesWon >= 100 },
-                new TitleInfo { name = "Skybreaker", how = "Clear floor 25 of a battle tower.", unlocked = BestTowerFloor() >= 25 },
+                new TitleInfo { name = "Skybreaker", how = "Clear floor 50 of a battle tower.", unlocked = BestTowerFloor() >= 50 },
                 new TitleInfo { name = BeyondShop.Title, how = "Own Huo An, Sir Lucien and Lumen (the Bound from Beyond map).", unlocked = S.beyondTitle },
             };
             // owner, 21 Dec: Bond 10 with a hero gives a title of his own (one per card)

@@ -729,13 +729,13 @@ namespace Aetherweave
         /// Auto party: locked heroes already in the team keep their slots; the other slots get the strongest
         /// remaining owned heroes by power (ties go to higher rarity). Returns how many heroes are in the team.
         /// </summary>
-        public static int AutoTeam()
+        public static int AutoTeam(System.Predicate<CharacterData> may = null)   // may: only heroes a tower lets in
         {
-            var owned = OwnedCharacters();
+            var owned = OwnedCharacters(); if (may != null) owned.RemoveAll(c => !may(c));
             owned.Sort((a, b) => { int d = Power(b.id).CompareTo(Power(a.id)); return d != 0 ? d : b.rarity.CompareTo(a.rarity); });
             while (Save.team.Count < 5) Save.team.Add("");
             var keep = new bool[5];
-            for (int i = 0; i < 5; i++) keep[i] = !string.IsNullOrEmpty(Save.team[i]) && HeroExtras.IsLocked(Save.team[i]) && Owned(Save.team[i]) != null;
+            for (int i = 0; i < 5; i++) keep[i] = !string.IsNullOrEmpty(Save.team[i]) && HeroExtras.IsLocked(Save.team[i]) && Owned(Save.team[i]) != null && (may == null || may(DB.Character(Save.team[i])));
             for (int i = 0; i < 5; i++) if (!keep[i]) Save.team[i] = ""; // unlocked slots are refilled from scratch
             int next = 0, n = 0;
             for (int i = 0; i < 5; i++)

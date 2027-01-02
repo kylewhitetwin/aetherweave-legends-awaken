@@ -109,7 +109,7 @@ namespace Aetherweave
         }
 
         /// <summary>The frame every card here shares: a picture that fills it, darkened for the words.</summary>
-        static Image Card(RectTransform parent, string name, Sprite art, Color line, float shade)
+        static Image Card(RectTransform parent, string name, Sprite art, Color line, float shade, bool fromTop = false)   // fromTop: a picture too tall loses its foot, not its top
         {
             var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, name);
             UI.Fill(card.rectTransform);
@@ -121,6 +121,7 @@ namespace Aetherweave
                 UI.Fill(bg.rectTransform);
                 var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = art.rect.height > 0 ? art.rect.width / art.rect.height : 16f / 9f;
+                if (fromTop) bg.rectTransform.pivot = new Vector2(0.5f, 1f);
             }
             UI.Fill(UI.Image(card.transform, new Color(0.04f, 0.032f, 0.027f, shade), UI.White, "Shade").rectTransform);
             return card;
@@ -225,20 +226,24 @@ namespace Aetherweave
         }
 
         /// <summary>The words at the foot of a tower's card: name, one line, how far, and its button.</summary>
-        static void AlwaysCard(Image card, string name, string line, string status, float share, Color accent, string button, Action go)
+        static void AlwaysCard(Image card, string name, string line, string status, float share, Color accent, string button, Action go, TowerData elements = null)
         {
-            Foot(card, 440, 1f);
+            Foot(card, 470, 1f); Foot(card, 400, 0.9f);   // twice: the paintings are busy behind the words
             var t = UI.Text(card.transform, name, 46, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3); Fits(t, 28);
             Low(t, 40, 276, 40, 60);
             var l = UI.Text(card.transform, line, 26, UI.Parchment, TextAnchor.MiddleLeft);
             UI.Shadow(l, 2); Fits(l, 18);
             Low(l, 40, 236, 40, 38);
-            Low(UI.Text(card.transform, status, 26, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), 40, 194, 40, 38);
-            var holder = UI.Node("Bar", card.transform);
-            holder.anchorMin = Vector2.zero; holder.anchorMax = new Vector2(1, 0); holder.pivot = Vector2.zero;
-            holder.offsetMin = new Vector2(40, 164); holder.offsetMax = new Vector2(-40, 184);
-            UI.Fill(Widgets.Bar(holder, share, accent, 20).transform.parent.GetComponent<RectTransform>());
+            if (elements != null) ElementBars(card, elements);
+            else
+            {
+                Low(UI.Text(card.transform, status, 26, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold), 40, 194, 40, 38);
+                var holder = UI.Node("Bar", card.transform);
+                holder.anchorMin = Vector2.zero; holder.anchorMax = new Vector2(1, 0); holder.pivot = Vector2.zero;
+                holder.offsetMin = new Vector2(40, 164); holder.offsetMax = new Vector2(-40, 184);
+                UI.Fill(Widgets.Bar(holder, share, accent, 20).transform.parent.GetComponent<RectTransform>());
+            }
             var b = UI.Button(card.transform, button, () => go(), BtnStyle.Gold, 36);
             var rt = b.GetComponent<RectTransform>();
             rt.anchorMin = Vector2.zero; rt.anchorMax = new Vector2(1, 0); rt.pivot = Vector2.zero;
@@ -247,19 +252,39 @@ namespace Aetherweave
             UI.TrimToFront(card);
         }
 
+        /// <summary>A one-element tower's climb, element by element: "3 out of 10" (Kyle, 2 Jan 2027).</summary>
+        static void ElementBars(Image card, TowerData t)
+        {
+            int cleared = TowerSys.Cleared(t), k = 0;
+            var row = UI.Node("Elements", card.transform); row.anchorMin = Vector2.zero; row.anchorMax = new Vector2(1, 0); row.pivot = Vector2.zero; row.offsetMin = new Vector2(30, 148); row.offsetMax = new Vector2(-30, 234);
+            foreach (Element e in Enum.GetValues(typeof(Element)))
+            {
+                int all = 0, done = 0; for (int i = 0; i < t.floors.Count; i++) if (t.floors[i].requiredElement == e) { all++; if (i < cleared) done++; }
+                var cell = UI.Node("El_" + e, row); cell.anchorMin = new Vector2(k / 5f, 0); cell.anchorMax = new Vector2((k + 1) / 5f, 1); cell.offsetMin = new Vector2(4, 0); cell.offsetMax = new Vector2(-4, 0); k++;
+                var ic = UI.ElementIcon(cell, e, 42); ic.raycastTarget = false; UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(42, 42));
+                var holder = UI.Node("Bar", cell); holder.anchorMin = Vector2.zero; holder.anchorMax = new Vector2(1, 0); holder.pivot = Vector2.zero; holder.offsetMin = new Vector2(2, 27); holder.offsetMax = new Vector2(-2, 41);
+                UI.Fill(Widgets.Bar(holder, all > 0 ? done / (float)all : 0f, ElementInfo.Color(e), 14).transform.parent.GetComponent<RectTransform>());
+                var n = UI.Text(cell, done + " out of " + all, 21, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); n.raycastTarget = false; UI.Shadow(n, 2); Fits(n, 15);
+                n.rectTransform.anchorMin = Vector2.zero; n.rectTransform.anchorMax = new Vector2(1, 0); n.rectTransform.pivot = Vector2.zero; n.rectTransform.offsetMin = Vector2.zero; n.rectTransform.offsetMax = new Vector2(0, 26);
+            }
+        }
+
+        /// <summary>The box's own painting (Resources/BattleHud/towercard_*, from Tools/art/tower/prism_ideas.py), else the tower's background.</summary>
+        static Sprite Painting(string name, Sprite other) { var s = Resources.Load<Sprite>("BattleHud/towercard_" + name); return s != null ? s : other; }
+
         static void TowerCard(RectTransform slot, TowerData t)
         {
-            int cleared = TowerSys.Cleared(t), all = t.floors.Count;
-            var card = Card(slot, "Tower_" + t.id, t.background, Color.white, 0.08f);
-            AlwaysCard(card, t.displayName, t.subtitle, "Floor " + cleared + " / " + all, all > 0 ? cleared / (float)all : 0f, t.accent,
-                all > 0 && cleared >= all ? "Done" : "Climb", () => GameRoot.I.Navigate(ScreenId.Tower, t));
+            int cleared = TowerSys.Cleared(t), all = t.floors.Count; bool each = t.rule == TowerRule.SingleElement;
+            var card = Card(slot, "Tower_" + t.id, Painting(t.id, t.background), Color.white, 0f, true);
+            AlwaysCard(card, t.displayName, t.rule == TowerRule.MaxRarity && all > 0 ? t.RuleText(t.floors[0]) : t.subtitle, "Floor " + cleared + " out of " + all, all > 0 ? cleared / (float)all : 0f, t.accent,
+                all > 0 && cleared >= all ? "Done" : "Climb", () => GameRoot.I.Navigate(ScreenId.Tower, t), each ? t : null);
             Unlocks.Cover(card.rectTransform, t.id == "prism" ? Feature.Prism : Feature.Towers);
         }
 
         static void DungeonCard(RectTransform slot, DungeonData d)
         {
             var st = DungeonSys.State; int all = d.floors.Count;
-            var card = Card(slot, "Dungeon_" + d.id, d.background, Color.white, 0.08f);
+            var card = Card(slot, "Dungeon_" + d.id, Painting("roots", d.background), Color.white, 0f, true);
             AlwaysCard(card, d.displayName, d.subtitle, !st.started ? "Today's run is ready" : st.finished ? "Done today  ·  " + st.cleared + " / " + all : "Floor " + (st.cleared + 1) + " / " + all,
                 all > 0 ? st.cleared / (float)all : 0f, d.accent, st.finished ? "View" : st.started ? "Continue" : "Enter", () => GameRoot.I.Navigate(ScreenId.Dungeon));
             Unlocks.Cover(card.rectTransform, Feature.Depths);

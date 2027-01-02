@@ -7,6 +7,8 @@ namespace Aetherweave
     /// Ascension milestones in battle (owner-approved doc, 22 Dec 2026; the words are in Core/MilestoneBook.cs).
     /// A hero's open count is BattleUnit.milestones (0-3, from Ascension.Milestones): 1 = his Skill upgrade,
     /// 2 = his passive, 3 = his Ultimate upgrade. The hooks are small calls from BattleEngine.cs; the rules live here.
+    /// Since 1 Jan 2027 they work for both sides: the Threadbound (shadows of heroes, BattleShadows.cs) have them too, from the higher
+    /// floors of Starlit Ascent. Each rule reads "heroes" as the side of the one it belongs to (a local of that name).
     /// Batch 1: the nine 5-stars (Tezca, Hildergrant, Bartholomew, Elden, Durgan, Caelum, Aurelian, Vesper, Kemmet).
     /// Batch 2: written for the 4-stars (Mateo, Brannoc, Linden, Kanek, Lucien, Noct, Ishan, Nsaku, Thane, Lumen, Garrick).
     /// Batch 3: written for the 3-stars (Pip, Toma, Bram, Tlachi, Reyn, Xook, Jasper, Ozric, Corin, Kesh).
@@ -17,7 +19,9 @@ namespace Aetherweave
         /// <summary>Events from triggers outside an action (battle start); shown with the next action.</summary>
         readonly List<BattleEvent> pending = new List<BattleEvent>();
         /// <summary>Young Ollin's Counted Twice: the ally who last dropped below 30% HP (his next Mind the Step! goes to him).</summary>
-        BattleUnit ollinMark;
+        readonly BattleUnit[] ollinMarks = new BattleUnit[2];
+        /// <summary>The side a unit fights on, the fallen included.</summary>
+        List<BattleUnit> Side(BattleUnit u) { return u.isHero ? heroes : enemies; }
 
         /// <summary>Who young Ollin's Mind the Step! shields: the ally Counted Twice marked, else the one with the lowest HP.</summary>
         /// <summary>Suamo, The Golden Vow (milestone 1): the ally Gilded Vow shields also gets +10% DEF for 2 turns.</summary>
@@ -25,12 +29,12 @@ namespace Aetherweave
 
         BattleUnit OllinGuardTarget(BattleUnit u)
         {
-            if (M(u, "ollin", 2) && ollinMark != null && !ollinMark.dead) { var m = ollinMark; ollinMark = null; return m; }
+            if (M(u, "ollin", 2)) { int k = u.isHero ? 0 : 1; var m = ollinMarks[k]; if (m != null && !m.dead) { ollinMarks[k] = null; return m; } }
             return MostHurt(u) ?? u;
         }
 
         /// <summary>True when hero u is this hero and has milestone n (1-3) open.</summary>
-        static bool M(BattleUnit u, string id, int n) { return u != null && u.isHero && u.hero != null && u.milestones >= n && u.hero.id == id; }
+        static bool M(BattleUnit u, string id, int n) { return u != null && u.hero != null && u.milestones >= n && u.hero.id == id; }
 
         void Pop(BattleUnit u, string text, List<BattleEvent> ev) { ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = text }); }
 
@@ -51,6 +55,18 @@ namespace Aetherweave
             foreach (var x in late) { queue.Remove(x); queue.Add(x); x.delayNext = false; }
             PxRoundStart();
             if (round != 1) return;
+            bool shadows = enemies.Exists(x => x.Shadow);
+            if (shadows) MsSideStarts(enemies);
+            MsSideStarts(heroes);
+            // the round-1 speed passives (Nilo, Ishan, Tezca's row) count for round 1's order too, then Tezca goes first
+            queue.Sort((a, b) => b.Stat(StatKind.SPD).CompareTo(a.Stat(StatKind.SPD)));
+            if (shadows) MsLeapFirst(enemies);
+            MsLeapFirst(heroes);   // the player's own Tezca before a shadow of him
+        }
+
+        /// <summary>What a side's passives give it as the battle starts.</summary>
+        void MsSideStarts(List<BattleUnit> heroes)
+        {
             foreach (var t in heroes)
             {
                 if (t.dead) continue;
@@ -94,8 +110,10 @@ namespace Aetherweave
                 foreach (var a in heroes) if (!a.dead && a.backRow == t.backRow) AddBuff(a, StatKind.SPD, 0.1f, pending, 2);
                 break;
             }
-            // the round-1 speed passives (Nilo, Ishan, Tezca's row) count for round 1's order too, then Tezca goes first
-            queue.Sort((a, b) => b.Stat(StatKind.SPD).CompareTo(a.Stat(StatKind.SPD)));
+        }
+
+        void MsLeapFirst(List<BattleUnit> heroes)
+        {
             foreach (var t in heroes)
             {
                 if (t.dead || !M(t, "tezca", 2)) continue;
@@ -125,8 +143,9 @@ namespace Aetherweave
             u.healFocus = M(u, "elden", 2) ? MostHurt(u) : null;   // Second Reading: chosen before anyone is healed
             if (M(u, "renzo", 1)) renzoFocus = MostHurt(u);
             if (M(u, "kusi", 1)) kusiFocus = MostHurt(u);   // Kusi's Mending Knot: the ally it mends most, chosen before anyone is healed   // Renzo's Second Helping: the most hurt ally, chosen before anyone is healed
-            if (u.isHero)
+            if (u.Kit)
             {
+                var heroes = Side(u);
                 // Linden, The Flowers Talk Back: allies in his row heal 3% max HP each turn (was 4% as a 4-star)
                 var ln = heroes.Find(h => !h.dead && h.backRow == u.backRow && M(h, "rowan", 2));
                 if (ln != null) Heal(ln, u, u.maxHp * 0.03f, ev, null);
@@ -149,6 +168,7 @@ namespace Aetherweave
         /// <summary>After a hero's Skill: the Skill milestones.</summary>
         void MsAfterSkill(BattleUnit u, BattleUnit target, List<BattleEvent> ev)
         {
+            var heroes = Side(u);
             // Kusi, Every Knot a Message: Mending Knot sends the ally it mends most off at a run (+10% SPD for 2 turns)
             if (M(u, "kusi", 1) && kusiFocus != null && !kusiFocus.dead) AddBuff(kusiFocus, StatKind.SPD, 0.1f, ev, 2);
             // Renzo, Nobody Leaves Hungry: after Second Helping, every ally +10% DEF for 2 turns
@@ -158,13 +178,13 @@ namespace Aetherweave
             // Lanu, Playing Possum: Thorn-Rot also spreads to one more enemy (it poisons its target by itself since 30 Dec)
             if (M(u, "lanu", 1)) { var near = Foes(u).FindAll(f => !hitLog.Contains(f)); if (near.Count > 0) Poison(u, near.Find(f => f.poisonTurns <= 0) ?? near[0], ev); }   // the rot spreads anyway
             // Breno, Born in the Mask: the bolas wrap the legs of each enemy Tangle Toss hits (-15% SPD for 2 turns)
-            if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
+            if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && f.isHero != u.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
             // Ari, Captain's Rhythm: Riverdrum Cadence also heals each ally 5% of his max HP
             if (M(u, "ari", 1)) foreach (var a in heroes) if (!a.dead) Heal(u, a, a.maxHp * 0.05f, ev, null);
             // Xico, Never Kneel: Obsidian Answer also cuts its target's DEF by 10% for 2 turns
-            if (M(u, "xico", 1) && target != null && !target.dead && !target.isHero) AddBuff(target, StatKind.DEF, -0.1f, ev, 2);
+            if (M(u, "xico", 1) && target != null && !target.dead && target.isHero != u.isHero) AddBuff(target, StatKind.DEF, -0.1f, ev, 2);
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
-            if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
+            if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && f.isHero != u.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
             // Tavi, First to the Gate: Sound the Alarm gets the whole party moving
             if (M(u, "tavi", 1)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);
             if (M(u, "tezca", 1))
@@ -187,7 +207,7 @@ namespace Aetherweave
             }
             if (M(u, "vesper", 1)) { u.shade = true; Pop(u, "Shade Step", ev); }
             if (M(u, "kemmet", 1) && target != null && !target.dead && !queue.Contains(target)) target.delayNext = true;   // still to act this round: the Slow already sent it last
-            var hit0 = target != null && !target.dead && !target.isHero ? target : hitLog.Count > 0 ? hitLog[0] : null;
+            var hit0 = target != null && !target.dead && target.isHero != u.isHero ? target : hitLog.Count > 0 ? hitLog[0] : null;
             if (M(u, "rowan", 1)) foreach (var a in Allies(u)) if (a.backRow) GainEnergy(a, 6f);   // 3-star level (23 Dec; was 10)
             if (M(u, "marrek", 1) && hit0 != null && !hit0.dead)
             {
@@ -201,7 +221,7 @@ namespace Aetherweave
                 }
             }
             if (M(u, "lucien", 1)) foreach (var a in Allies(u)) if (a.backRow) AddBuff(a, StatKind.ATK, 0.15f, ev, 2);
-            if (M(u, "ishan", 1)) { var nx = queue.Find(x => x.isHero && !x.dead && x != u); if (nx != null) GainEnergy(nx, 20f); }
+            if (M(u, "ishan", 1)) { var nx = queue.Find(x => x.isHero == u.isHero && !x.dead && x != u); if (nx != null) GainEnergy(nx, 20f); }
             if (M(u, "griff", 1) && hit0 != null)
             {
                 // Chain Rush bounces to a second enemy for a third of the damage (3-star level, 23 Dec; was half)
@@ -225,7 +245,7 @@ namespace Aetherweave
             if (M(u, "tezca_prince", 1))
             {
                 // Sunrise Pounce: the next ally to act gets +10% SPD for 2 turns
-                var next = queue.Find(x => x.isHero && !x.dead && x != u);
+                var next = queue.Find(x => x.isHero == u.isHero && !x.dead && x != u);
                 if (next != null) AddBuff(next, StatKind.SPD, 0.1f, ev, 2);
             }
             PxAfterSkill(u, target, ev);
@@ -234,10 +254,11 @@ namespace Aetherweave
         /// <summary>After a hero's Ultimate: the Ultimate milestones that add to it.</summary>
         void MsAfterUltimate(BattleUnit u, List<BattleEvent> ev)
         {
+            var heroes = Side(u);
             if (M(u, "tezca", 3)) foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * 0.1f, ev, u.hero.ultimate.effect);
-            if (M(u, "lanu", 3)) foreach (var f in hitLog) if (!f.dead && !f.isHero) Poison(u, f, ev);   // Nightbloom Burst: the spores take root
+            if (M(u, "lanu", 3)) foreach (var f in hitLog) if (!f.dead && f.isHero != u.isHero) Poison(u, f, ev);   // Nightbloom Burst: the spores take root
             if (M(u, "pizo", 3)) AddBuff(u, StatKind.SPD, 0.2f, ev, 2);   // Turn Every Stone: off to the next one
-            if (M(u, "breno", 3) && hitLog.Exists(f => f.dead && !f.isHero)) { GainEnergy(u, 25f); Pop(u, "+25 energy", ev); }   // Heads or Tails: a win pays out
+            if (M(u, "breno", 3) && hitLog.Exists(f => f.dead && f.isHero != u.isHero)) { GainEnergy(u, 25f); Pop(u, "+25 energy", ev); }   // Heads or Tails: a win pays out
             if (M(u, "nilo", 3)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.ATK, 0.1f, ev, 2);   // The Noon Mural: everyone looks up
             if (M(u, "renzo", 3)) foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);
             if (M(u, "brannoc", 3)) CleanseWard(u, true, false, ev);   // Suamo, The Lake's Offering: the lake washes the team clean
@@ -273,7 +294,7 @@ namespace Aetherweave
             if (M(u, "ishan", 3)) foreach (var a in Allies(u)) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);
             if (M(u, "thane", 3)) foreach (var a in Allies(u)) { a.hotShare = 0.1f; a.hotTurns = 2; a.hotSource = u; }
             if (M(u, "lumen", 3)) foreach (var a in Allies(u)) if (a != u) GainEnergy(a, 10f);
-            foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
+            foreach (var l in heroes) if (l != u && !l.dead && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
             if (M(u, "hector", 3)) u.taunt += 1;                                   // Shield-bearer's Oath: 1 turn longer
             if (M(u, "ollin", 3))
                 foreach (var a in Allies(u))
@@ -310,7 +331,7 @@ namespace Aetherweave
         // Lin Yunshan (owner-approved 26 Dec): Canopy Strike +30% on an enemy above 70% HP (r1); +15% crit rate for 2 turns
         // after Thousand-Leaf Storm (r2, the passive); the Storm hits every enemy once more (r3)
         float MsPounceBonus(BattleUnit u, BattleUnit t) { return M(u, "lin", 1) && t != null && !t.dead && t.HpRatio > 0.7f ? 1.3f : 1f; }
-        float MsCritBonus(BattleUnit a) { return a != null && a.isHero && M(a, "lin", 2) && Get("linCrit", a) > 0 ? 0.15f : 0f; }
+        float MsCritBonus(BattleUnit a) { return M(a, "lin", 2) && Get("linCrit", a) > 0 ? 0.15f : 0f; }
         /// <summary>How many times a Storm ultimate hits each enemy: once, or UltimateData.hits (Lin 3), plus Lin's milestone 3.</summary>
         int StormHits(BattleUnit u, UltimateData ul) { int n = Mathf.Max(1, ul != null ? ul.hits : 0); if (M(u, "lin", 3)) n++; return n; }
 
@@ -372,7 +393,7 @@ namespace Aetherweave
         BattleUnit renzoFocus;   // the ally Renzo's Second Helping heals 15% more (milestone 1)
         /// <summary>Once-a-battle triggers: Lucien's first turn, Brannoc's Honey Bread.</summary>
         readonly HashSet<string> onceDone = new HashSet<string>();
-        bool Once(BattleUnit u, string tag) { return onceDone.Add(tag + "#" + heroes.IndexOf(u)); }
+        bool Once(BattleUnit u, string tag) { return onceDone.Add(tag + (u.isHero ? "#" : "#e") + Side(u).IndexOf(u)); }
 
         /// <summary>Thane's Roots Go Deep: no seals and no stat cuts.</summary>
         bool MsImmune(BattleUnit t, List<BattleEvent> ev)
@@ -385,22 +406,20 @@ namespace Aetherweave
         /// <summary>An enemy falls: Nsaku's Paid in Coin.</summary>
         void MsOnKill(BattleUnit a, BattleUnit t, List<BattleEvent> ev)
         {
-            if (t.isHero)
+            if (a != null && a.isHero == t.isHero) return;
+            var mates = Side(t);
+            if (mates.Exists(z => !z.dead && z != t && M(z, "tzayul", 2)) && onceDone.Add(t.isHero ? "tzayul_fall" : "tzayul_fall#e"))
             {
-                if (heroes.Exists(z => !z.dead && z != t && M(z, "tzayul", 2)) && onceDone.Add("tzayul_fall"))
-                {
-                    // Tzayul, The Herald's Voice: the first time an ally falls, every other ally gains 15 energy
-                    var tz = heroes.Find(z => !z.dead && z != t && M(z, "tzayul", 2));
-                    foreach (var o in heroes) if (!o.dead && o != t) GainEnergy(o, 15f);
-                    Pop(tz, MilestoneBook.Of("tzayul").passive, ev);
-                }
-                // Pip's Just in Case: when an ally falls, +20% ATK and 20 energy
-                foreach (var p in heroes) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
-                return;
+                // Tzayul, The Herald's Voice: the first time an ally falls, every other ally gains 15 energy
+                var tz = mates.Find(z => !z.dead && z != t && M(z, "tzayul", 2));
+                foreach (var o in mates) if (!o.dead && o != t) GainEnergy(o, 15f);
+                Pop(tz, MilestoneBook.Of("tzayul").passive, ev);
             }
-            if (a != null && a.isHero && !a.dead && M(a, "pizo", 1)) { GainEnergy(a, 15f); Pop(a, MilestoneBook.Of("pizo").passive, ev); }   // Nose First: a catch
-            if (a != null && a.isHero && !a.dead && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
-            foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 15f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
+            // Pip's Just in Case: when an ally falls, +20% ATK and 20 energy
+            foreach (var p in mates) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
+            if (a != null && !a.dead && M(a, "pizo", 1)) { GainEnergy(a, 15f); Pop(a, MilestoneBook.Of("pizo").passive, ev); }   // Nose First: a catch
+            if (a != null && !a.dead && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
+            foreach (var g in Against(t)) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 15f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
         }
         float MsJudgeBelow(BattleUnit u, float baseBelow) { return M(u, "kemmet", 3) ? Mathf.Max(baseBelow, 0.65f) : baseBelow; }
         float MsSkillPower(BattleUnit u, SkillData s) { return M(u, "durgan", 1) && s.type == SkillType.Blast && u.HpRatio < 0.5f ? 1.3f : 1f; }
@@ -417,15 +436,15 @@ namespace Aetherweave
             if (t.shade) m *= 0.5f;                                            // Vesper's Shade Step
             if (M(a, "pizo", 2) && t.HpRatio > 0.5f) m *= 1.15f;              // Pizo, Nose First: first to the fresh catch
             if (M(a, "kael", 2) && (t.isBoss || Foes(a).Count == 1)) m *= 1.2f;  // One Cut
-            if (!t.isHero && (t.sealLeft > 0 || t.paralyzed > 0) && heroes.Exists(k => !k.dead && M(k, "noct", 1))) m *= 1.15f;   // Noct's Dirge: sealed or paralyzed enemies
+            if ((t.sealLeft > 0 || t.paralyzed > 0) && Against(t).Exists(k => !k.dead && M(k, "noct", 1))) m *= 1.15f;   // Noct's Dirge: sealed or paralyzed enemies
             if (M(a, "noct", 2) && t.HpRatio < 0.3f) m *= 1.25f;               // Requiem in Advance
             if (M(a, "griff", 3) && ultCaster == a && t.paralyzed > 0) m *= 1.15f;   // Cackling Carnage on the paralyzed
-            if (t.isHero && t.HpRatio < 0.3f && heroes.Exists(k => !k.dead && M(k, "toma", 2))) m *= 0.85f;   // Lights the Way Home
-            if (t.isHero && t.backRow && heroes.Exists(k => !k.dead && k.taunt > 0 && M(k, "hector", 1))) m *= 0.85f;   // Tlachi holds the gate
+            if (t.Kit && t.HpRatio < 0.3f && Side(t).Exists(k => !k.dead && M(k, "toma", 2))) m *= 0.85f;   // Lights the Way Home
+            if (t.Kit && t.backRow && Side(t).Exists(k => !k.dead && k.taunt > 0 && M(k, "hector", 1))) m *= 0.85f;   // Tlachi holds the gate
             if (M(a, "reyn", 2) && t.Slowed) m *= 1.2f;                         // Tracker
             if (M(a, "kesh", 2) && t.backRow) m *= 1.2f;                        // Never as Far Away
-            if (t.isHero && Get("guard", t) > 0) m *= 0.85f;                    // Smoke and Mirrors
-            if (a.isHero) m *= 1f + 0.1f * Get("undefeated", a);                // Bram's Undefeated
+            if (t.Kit && Get("guard", t) > 0) m *= 0.85f;                    // Smoke and Mirrors
+            if (a.Kit) m *= 1f + 0.1f * Get("undefeated", a);                // Bram's Undefeated
             PxDamage(a, t, ref m);
             return m;
         }
@@ -464,29 +483,29 @@ namespace Aetherweave
         void MsAfterHit(BattleUnit a, BattleUnit t, float hpBefore, List<BattleEvent> ev)
         {
             // Tavi's Dawnconch Blast: every enemy it hits is pushed back in the turn order
-            if (a.isHero && !t.isHero && !t.dead && ultCaster == a && M(a, "tavi", 3)) PushBack(t);
-            if (t.isHero && !a.isHero && !a.dead && t.thornsTurns > 0 && M(t, "bartholomew", 1))
+            if (a.isHero != t.isHero && !t.dead && ultCaster == a && M(a, "tavi", 3)) PushBack(t);
+            if (t.isHero != a.isHero && !a.dead && t.thornsTurns > 0 && M(t, "bartholomew", 1))
             {
                 int back = Mathf.Max(1, Mathf.RoundToInt(t.Stat(StatKind.ATK) * 0.3f * DefK / (DefK + a.Stat(StatKind.DEF))));
-                a.hp = Mathf.Max(0, a.hp - back);
+                a.hp = Mathf.Max(a.isHero ? 1f : 0f, a.hp - back);   // a shadow's thorns never finish a hero off, like his poison
                 t.damageDealt += back;
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = t, target = a, amount = back, element = t.element });
                 if (!Yields(a) && a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); MsOnKill(t, a, ev); }
             }
             // young Ollin's Counted Twice: an ally dropping below 30% HP is the next one he shields
-            if (t.isHero && !t.dead && hpBefore >= t.maxHp * 0.3f && t.hp < t.maxHp * 0.3f && heroes.Exists(o => !o.dead && M(o, "ollin", 2))) ollinMark = t;
-            if (t.isHero && !a.isHero && M(t, "durgan", 2) && t.gritStacks < 6)
+            if (t.Kit && !t.dead && hpBefore >= t.maxHp * 0.3f && t.hp < t.maxHp * 0.3f && Side(t).Exists(o => !o.dead && M(o, "ollin", 2))) ollinMarks[t.isHero ? 0 : 1] = t;
+            if (t.isHero != a.isHero && M(t, "durgan", 2) && t.gritStacks < 6)
             {
                 t.gritStacks++;
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = MilestoneBook.Of("durgan").passive + " +" + (5 * t.gritStacks) + "%" });
             }
-            if (!t.isHero && !t.halfMarked && hpBefore >= t.maxHp * 0.5f && t.hp < t.maxHp * 0.5f)
+            if (!t.halfMarked && hpBefore >= t.maxHp * 0.5f && t.hp < t.maxHp * 0.5f)
             {
                 t.halfMarked = true;
-                foreach (var k in heroes)
+                foreach (var k in Against(t))
                     if (!k.dead && M(k, "kemmet", 2)) { GainEnergy(k, 15f); Pop(k, MilestoneBook.Of("kemmet").passive, ev); }
             }
-            if (t.isHero && !a.isHero && !a.dead && M(t, "hector", 2) && onceDone.Add("hector#" + heroes.IndexOf(t)))
+            if (t.isHero != a.isHero && !a.dead && M(t, "hector", 2) && Once(t, "hector"))
             {
                 // A Name and a Reason: the first enemy to hit him each battle is slowed for 2 turns
                 AddBuff(a, StatKind.SPD, -cfg.slowAmount, ev, 2);
@@ -494,7 +513,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = a, text = "Slowed" });
                 Pop(t, MilestoneBook.Of("hector").passive, ev);
             }
-            if (t.isHero && t.shield <= 0 && M(t, "garrick", 1)) t.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 900);   // the shield broke
+            if (t.shield <= 0 && M(t, "garrick", 1)) t.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 900);   // the shield broke
             PxAfterHit(a, t, hpBefore, ev);
         }
 
@@ -510,8 +529,8 @@ namespace Aetherweave
         {
             if (u.markTurns > 0 && u.markStamp != stamp) u.markTurns--;
             if (u.thornsTurns > 0 && u.thornsStamp != stamp) u.thornsTurns--;
-            if (u.isHero && Get("guard", u) > 0 && Get("guardAt", u) != stamp) Count("guard", u, -1);   // not on the turn it was given
-            if (u.isHero && Get("linCrit", u) > 0 && Get("linCritAt", u) != stamp) Count("linCrit", u, -1);   // Lin's crit lasts 2 of his turns after the Storm
+            if (u.Kit && Get("guard", u) > 0 && Get("guardAt", u) != stamp) Count("guard", u, -1);   // not on the turn it was given
+            if (u.Kit && Get("linCrit", u) > 0 && Get("linCritAt", u) != stamp) Count("linCrit", u, -1);   // Lin's crit lasts 2 of his turns after the Storm
             PxEndTurn(u);
         }
 

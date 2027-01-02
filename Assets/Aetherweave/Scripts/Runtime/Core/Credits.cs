@@ -13,6 +13,11 @@ namespace Aetherweave
         {
             new Group("Sunweaver: Threads of Dawn",
                 new Entry("Created by Kyle", "")),
+            new Group("Music",
+                new Entry("Title, shop, campaign, lodge, city and festival themes", "Built on the motif of the home theme by Kyle."),
+                new Entry("Summon theme", ""),
+                new Entry("Summon choir and lodge humming", "Voices from the FluidR3 GM soundfont by Frank Wen, packaged by Benjamin Gleitzman (midi-js-soundfonts). CC BY 3.0. Shaped into a choir for this game."),
+                new Entry("Instruments", "VSCO 2 Community Edition and the Versilian Community Sample Library, by Versilian Studios. Public domain (CC0).")),
             new Group("Fonts",
                 new Entry("Cinzel", "Copyright 2020 The Cinzel Project Authors. SIL Open Font License 1.1."),
                 new Entry("Alegreya", "Copyright 2011 The Alegreya Project Authors. SIL Open Font License 1.1."),

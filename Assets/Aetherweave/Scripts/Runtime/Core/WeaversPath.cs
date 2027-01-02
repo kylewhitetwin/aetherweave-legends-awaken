@@ -105,7 +105,7 @@ namespace Aetherweave
             Add(3, "forge1", "Forge a weapon in the Armory", 1, () => WeeklyQuests.Lifetime("forge"), ShopItemKind.FangCrystal, 2);
             Add(3, "daily3", "Claim 3 daily missions", 3, () => WeeklyQuests.Lifetime("dailyclaims"), ShopItemKind.SummonTicket, 1);
             Add(4, "clear24", "Clear stage 2-4", 1, () => Cleared("2-4"), ShopItemKind.Gems, 250);
-            Add(4, "tower5", "Reach floor 5 of the Starlit Ascent", 5, () => TowerFloor("starlit"), ShopItemKind.StaminaDrink, 2);
+            Add(4, "tower5", "Reach floor 10 of the Starlit Ascent", 10, () => TowerFloor("starlit"), ShopItemKind.StaminaDrink, 2);
             Add(4, "lv20", "Raise a hero to level 20", 20, MaxLevel, ShopItemKind.XpTonic, 4);
             Add(4, "dungeon1", "Clear a Dungeon floor", 1, () => WeeklyQuests.Lifetime("dungeon"), ShopItemKind.Gold, 500);
             Add(5, "clear26", "Clear stage 2-6", 1, () => Cleared("2-6"), ShopItemKind.Gems, 300);
@@ -118,7 +118,7 @@ namespace Aetherweave
             Add(6, "story3", "Read 3 hero stories", 3, () => S.readStories.Count, ShopItemKind.SkillScroll, 3);
             Add(7, "clear36", "Clear stage 3-6", 1, () => Cleared("3-6"), ShopItemKind.Gems, 400);
             Add(7, "asc3", "Ascend a hero to rank 3", 3, MaxAscension, ShopItemKind.Totem4, 5);
-            Add(7, "tower10", "Reach floor 10 of the Starlit Ascent", 10, () => TowerFloor("starlit"), ShopItemKind.SummonTicket, 1);
+            Add(7, "tower10", "Reach floor 25 of the Starlit Ascent", 25, () => TowerFloor("starlit"), ShopItemKind.SummonTicket, 1);
             Add(7, "power10k", "Reach 10,000 team power", 10000, Game.TeamPower, ShopItemKind.FangCrystal, 3);
             return all;
         }

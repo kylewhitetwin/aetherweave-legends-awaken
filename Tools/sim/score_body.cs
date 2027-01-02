@@ -59,10 +59,13 @@ if(mode=="heroes"){
 Func<int,float[]> PathAt=L=>{ int ch=Math.Max(1,(L+4)/5); if(ch<=PATH.Length) return PATH[ch-1]; var q=PATH[PATH.Length-1]; int x=ch-PATH.Length;
   return new[]{Math.Min(1f,q[0]+0.04f*x),q[1],Math.Min(5f,q[2]+x/4),x>=4?5f:q[3],Math.Min(10f,q[4]+x/2)}; };
 var TWEL=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","corin","garrick"}},{"verdant",new[]{"thane","rowan","pip","reyn","xico"}},{"tide",new[]{"marrek","ishan","hector","finn","pizo"}},{"solar",new[]{"lucien","toma","tavi","renzo","kesh"}},{"arcane",new[]{"noct","lumen","jasper","ozric","ollin"}}};
+// two more teams of each element: one with a 5-star, one of only what a newer player has
+var TWEL2=new Dictionary<string,string[]>{{"ember",new[]{"garrick","durgan","corin","cuica","griff"}},{"verdant",new[]{"lin","xico","elden","nilo","tzayul"}},{"tide",new[]{"brannoc","pizo","ari","aurelian","ishan"}},{"solar",new[]{"bartholomew","tavi","tezca","renzo","kesh"}},{"arcane",new[]{"caelum","ollin","kusi","vesper","lumen"}}};
+var TWEL3=new Dictionary<string,string[]>{{"ember",new[]{"bram","garrick","griff","cuica","corin"}},{"verdant",new[]{"thane","pip","breno","tzayul","rowan"}},{"tide",new[]{"hector","brannoc","finn","marrek","ishan"}},{"solar",new[]{"tezca_prince","lucien","toma","renzo","kesh"}},{"arcane",new[]{"ollin","noct","jasper","lanu","kusi"}}};
 // every floor: [name, kind, stage samples, teams]. A Depths floor is drawn fresh each day, so it is six days' draws.
 var TF=new List<object[]>();
 foreach(var tw in new[]{"starlit","prism"}){ var fl=tw=="starlit"?starlit:prism; var fe=tw=="starlit"?starlitE:prismE; for(int i=0;i<fl.Count;i++){
-  var tms=tw=="prism"&&TWEL.ContainsKey(fe[i])?new[]{TWEL[fe[i]]}:new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]};
+  var tms=tw=="prism"&&TWEL.ContainsKey(fe[i])?new[]{TWEL[fe[i]],TWEL2[fe[i]],TWEL3[fe[i]]}:new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]};
   TF.Add(new object[]{tw+" "+(i+1),(i+1)%5==0?"boss":"normal",new[]{fl[i]},tms}); } }
 for(int f=0;f<dfl.Count;f++){ var q=dfl[f]; var days=new List<StageData>(); for(int day=0;day<6;day++){ var rng=new System.Random(1000*f+day);
   var pool=new List<EnemyData>(); foreach(var e in dpool) if(!e.isBoss&&e.tier>=q[1]&&e.tier<=q[2]) pool.Add(e); if(pool.Count==0) foreach(var e in dpool) if(!e.isBoss) pool.Add(e);
@@ -70,6 +73,7 @@ for(int f=0;f<dfl.Count;f++){ var q=dfl[f]; var days=new List<StageData>(); for(
   for(int w=0;w<Math.Max(1,q[3]);w++){ var wave=new EnemyWave(); for(int k=0;k<Mathf.Clamp(q[4],1,4);k++) wave.enemies.Add(pool[rng.Next(pool.Count)]); st.waves.Add(wave); }
   if(dboss[f]!=null){ var last=st.waves[st.waves.Count-1].enemies; if(last.Count>=3) last[1]=dboss[f]; else last.Add(dboss[f]); } days.Add(st); }
   TF.Add(new object[]{"depths "+(f+1),dboss[f]!=null?"boss":"normal",days.ToArray(),new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]}}); }
+{ var to=Environment.GetEnvironmentVariable("TOWER"); if(!string.IsNullOrEmpty(to)) TF.RemoveAll(x=>!((string)x[0]).StartsWith(to+" ")); }   // env TOWER=starlit: only that one
 // [win %, rounds, heroes lost, lowest team's win %] over every sample and team, heroes at level L
 Func<StageData[],string[][],int,int,float[]> TAvg=(sts,tms,L,runs)=>{ var p=PathAt(L); float w=0,r=0,d=0,lo=100; int c=0; foreach(var st in sts) foreach(var ids in tms){ var q=Fight(st,()=>Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),runs,900); w+=q[0]; r+=q[1]; d+=q[2]; lo=Math.Min(lo,q[0]); c++; } return new[]{w/c,r/c,d/c,lo}; };
 if(mode=="towers"){
@@ -82,8 +86,11 @@ if(mode=="towers"){
 if(mode=="fittowers"){
  var gs=(Environment.GetEnvironmentVariable("GOAL")??"10,75,14,75").Split(','); float GR=float.Parse(gs[0],inv),GW=float.Parse(gs[1],inv),BR=float.Parse(gs[2],inv),BW=float.Parse(gs[3],inv);
  for(int i=0;i<TF.Count;i++){ if(i%parts!=part) continue; var f=TF[i]; var sts=(StageData[])f[2]; var tms=(string[][])f[3]; bool boss=(string)f[1]=="boss"; int L=Math.Min(cfg.maxLevel,sts[0].level+1);
-  float gw=boss?BW:GW, gr=boss?BR:GR; int k=sts.Length>1?8:24; Action<float,float> Set=(xp,xa)=>{ foreach(var st in sts){ st.enemyPower=xp; st.enemyAttack=xa; } };
+  float gw=boss?BW:GW, gr=boss?BR:GR; { var we=Environment.GetEnvironmentVariable("WINS"); int fn=int.Parse(((string)f[0]).Split(' ')[1]); if(!string.IsNullOrEmpty(we)) gw=float.Parse(we.Split(',')[fn-1],inv); }   /* env WINS: a goal for each floor */ int k=sts.Length>1?8:24; Action<float,float> Set=(xp,xa)=>{ foreach(var st in sts){ st.enemyPower=xp; st.enemyAttack=xa; } };
   float ph=1f,pa=1f; for(int it=0;it<12;it++){ float lo2=0.01f,hi2=30f; for(int b=0;b<10;b++){ float mm=Mathf.Sqrt(lo2*hi2); Set(ph,mm); if(TAvg(sts,tms,L,k*2)[0]>=gw) lo2=mm; else hi2=mm; } pa=lo2; Set(ph,pa); var q=TAvg(sts,tms,L,k*3); if(Math.Abs(q[1]-gr)<0.6f) break; ph*=Mathf.Clamp(Mathf.Pow(gr/Mathf.Max(1f,q[1]),1.15f),0.6f,1.7f); }
+  { var he=Environment.GetEnvironmentVariable("HPAT"); if(!string.IsNullOrEmpty(he)){ var q=Array.Find(he.Split(','),x=>((string)f[0]).EndsWith(" "+x.Split(':')[0])); if(q==null) continue; ph=float.Parse(q.Split(':')[1],inv); } }   // env HPAT="20:1.9": only these floors, with this HP; finds their ATK
+  float cap=99f; { var ce=Environment.GetEnvironmentVariable("CAP"); if(!string.IsNullOrEmpty(ce)) cap=float.Parse(ce,inv); }   // env CAP=6: nobody hits harder than this; the floor is easier instead
+  { float lo2=0.01f,hi2=30f; for(int b=0;b<11;b++){ float mm=Mathf.Sqrt(lo2*hi2); Set(ph,mm); if(TAvg(sts,tms,L,k*3)[0]>=gw) lo2=mm; else hi2=mm; } pa=Math.Min(cap,lo2); }
   Set(ph,pa); var r0=TAvg(sts,tms,L,k*6); var r5=TAvg(sts,tms,Math.Min(cfg.maxLevel,L+5),k*6);
   Console.WriteLine("F\t"+(string)f[0]+"\t"+(string)f[1]+"\t"+sts[0].level+"\t"+ph.ToString("0.000",inv)+"\t"+pa.ToString("0.000",inv)+"\t"+F(r0[0])+"\t"+F(r0[1])+"\t"+F(r0[2])+"\t"+F(r0[3])+"\t"+F(r5[0])); }
 }
@@ -139,3 +146,8 @@ if(mode=="recovery"){
 }
 // power: the everyday teams' power at each chapter, for StageData.RecommendedPower
 if(mode=="power"){ var seen=new HashSet<string>(); for(int i=0;i<CAMP.Count;i++){ int ch; if(!CAMPN[i].Contains("-")||!int.TryParse(CAMPN[i].Split('-')[0],out ch)||!seen.Add(ch+"|"+CAMP[i].level)) continue; var p=PATH[ch-1]; float s=0; for(int t=0;t<5;t++) foreach(var h in Squad(TEAMS[t],CAMP[i].level,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4])) s+=h.stats.Power; Console.WriteLine("P\t"+ch+"\t"+CAMP[i].level+"\t"+(s/5).ToString("0",inv)); } }
+// towerstats: what each Starlit floor's shadows walk in with (Tools/art/tower/page.py draws the drop-down from it)
+if(mode=="towerstats"&&part==0) foreach(var TW in new[]{starlit,prism}){ var all=new List<string>(); for(int i=0;i<TW.Count;i++){ var b=new BattleEngine(TW[i],new List<HeroEntry>(),cfg,1); b.NextWave(); all.Add("\""+(i+1)+"\":["+string.Join(",",b.enemies.ConvertAll(u=>"[\""+u.enemy.id+"\",\""+ClassInfo.Name(u.cls)+"\","+(u.backRow?1:0)+","+u.maxHp.ToString("0",inv)+","+u.atk.ToString("0",inv)+","+u.def.ToString("0",inv)+","+u.spd.ToString("0",inv)+"]").ToArray())+"]"); } Console.WriteLine("{"+string.Join(",",all.ToArray())+"}"); }
+// towerbest: Starlit's top floors with everything built (full Ascension, weapon, relics, moves 10): how hard the climb is to finish
+if(mode=="towerbest"){ for(int i=39;i<prism.Count;i++){ if(i%parts!=part) continue; var st=prism[i]; var line="P\t"+(i+1); foreach(var tm in new[]{TWEL[prismE[i]],TWEL2[prismE[i]],TWEL3[prismE[i]]}) line+="\t"+F(Fight(st,()=>Squad(tm,100,1f,1,5,5,10),40,900)[0]); Console.WriteLine(line); }
+ for(int i=79;i<starlit.Count;i++){ if(i%parts!=part) continue; var st=starlit[i]; var line="B\t"+(i+1); var all=new List<string[]>(TEAMS); all.RemoveAt(5); foreach(var tm in all){ var r=Fight(st,()=>Squad(tm,100,1f,1,5,5,10),40,900); line+="\t"+F(r[0]); } Console.WriteLine(line); } }

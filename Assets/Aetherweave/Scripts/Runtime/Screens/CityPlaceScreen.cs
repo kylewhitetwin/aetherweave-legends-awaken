@@ -164,9 +164,8 @@ namespace Aetherweave
             if (s != null && s.favour != null) list.Add(new KeyValuePair<string, Action>("Help", () => FavoursUI.Ask(s.favour, Send, false)));
             else if (s != null && s.hero != null)
             {
-                bool news = HearthDay.SceneNow(s.hero);
-                list.Add(new KeyValuePair<string, Action>("Spend time" + (news ? "  (new)" : ""), () => SpendTime(s.hero)));
-                list.Add(new KeyValuePair<string, Action>("Talk", () => GameRoot.I.Navigate(ScreenId.InteractRoom, s.hero)));
+                // his room has Spend time (Kyle, 2 Jan)
+                list.Add(new KeyValuePair<string, Action>("Talk" + (HearthDay.SceneNow(s.hero) ? "  (new)" : ""), () => GameRoot.I.Navigate(ScreenId.InteractRoom, s.hero)));
             }
             if (Place.go != HearthCity.Go.None) list.Add(new KeyValuePair<string, Action>(Place.go == HearthCity.Go.Farm ? "Open the farm" : Place.go == HearthCity.Go.Kitchen ? "Open the kitchen" : Place.go == HearthCity.Go.Court ? "Play ball" : "Open the shop", () => { if (Place.go == HearthCity.Go.Court && s != null && s.hero != null && Game.Owned(s.hero.id) != null) GameRoot.I.Navigate(ScreenId.BallCourt, s.hero); else Open(Place.go); }));   // whoever is at the court is who you play
             if (Fishing.From(Place)) list.Add(new KeyValuePair<string, Action>("Go fishing", () => GameRoot.I.Navigate(ScreenId.Fishing, Place.id)));
@@ -264,25 +263,9 @@ namespace Aetherweave
             if (Current(id) && text != null) text.text = line;   // it stays until somebody else is tapped
         }
 
-        // ---------- scenes and favours, as on the Hearth ----------
-
-        void SpendTime(CharacterData c)
-        {
-            HearthDay.Looked(c);
-            HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(PlayScene(c, o)), p => GameRoot.I.StartCoroutine(PlayScene(c, p)));
-        }
+        // ---------- favours, as on the Hearth ----------
 
         void Hush() { chat++; if (bubble != null) UnityEngine.Object.Destroy(bubble.gameObject); bubble = null; }
-
-        IEnumerator PlayScene(CharacterData c, LodgeCityScreen.InviteOption o)
-        {
-            if (player != null && player.Playing) yield break;
-            Hush();
-            var p = player = new HearthScene();
-            var pair = o as LodgeCityScreen.PairOption;
-            yield return pair != null ? p.PlayPair(c, pair) : p.Play(c, o);
-            if (p.Finished) Again();
-        }
 
         void Send(Favours.Favour f, List<CharacterData> who) { GameRoot.I.StartCoroutine(PlayFavour(f, who)); }
 
