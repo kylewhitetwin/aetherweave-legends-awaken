@@ -1984,6 +1984,30 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       Check(first==BallCourt.MatchBond&&own.bondPoints==first&&sc.won==1&&sc.lost==1&&sc.ring&&!BallCourt.BondToday,"Ball court: bond for the day's first match only, and the record kept");
       S.courtDay=dayWas; S.court=courtWas; own.bond=bl; own.bondPoints=bp;
       if(players.Count>2){ string same=""; foreach(var f in players) foreach(var mt in players) if(f!=mt){ var b=BallCourt.Beside(f,mt,players); if(b==null||b==f||b==mt) same+=" "+f.id+"/"+mt.id; } Check(same=="","Ball court: the opponent always finds somebody to play beside him"+same); } }
+    { // your room (Kyle, 1 Jan 2027)
+      var room=HearthCity.Get("room"); var heroes=Game.OwnedCharacters(); var lv=new Dictionary<string,int>(); foreach(var c in heroes) lv[c.id]=Game.Owned(c.id).bond;
+      Action clear=()=>{ S.roomShelf=new List<string>(); S.roomSeen=new List<string>(); S.roomReady=false; S.roomDay=S.roomVisitor=S.roomLast=""; S.roomCalled=new List<string>(); S.roomBonds=new List<string>(); };
+      clear(); foreach(var c in heroes) Game.Owned(c.id).bond=4;
+      YourRoom.Why why; var day=new DateTime(2027,1,1); int came=0; for(int r=0;r<50;r++) if(YourRoom.Choose(r,false,day,out why)!=null) came++;
+      Check(came==0,"Your room: nobody visits before bond 5"); foreach(var c in heroes) Game.Owned(c.id).bond=6;
+      string bad=""; var order=new List<YourRoom.Why>(); var whoAll=new HashSet<string>();
+      for(int i=0;i<400;i++){ var v=YourRoom.Choose(i*7+1,false,day,out why); if(v==null) break; if(order.Count==0||order[order.Count-1]!=why) order.Add(why); whoAll.Add(v.id); if(HeroAge.IsMinor(v.id)||v.child) bad+=" minor "+v.id;
+        if(Favours.Here().Exists(f=>f.hero==Game.Card(v.id))) bad+=" favour "+v.id; if(why==YourRoom.Why.Scene) S.roomCalled.Add(Game.Card(v.id)); else if(why==YourRoom.Why.Bond) S.roomBonds.Add(Game.Card(v.id)+":6"); else if(why==YourRoom.Why.Surprise) break; }
+      Check(bad==""&&order.Count>=2&&order.IndexOf(YourRoom.Why.Bond)>order.IndexOf(YourRoom.Why.Scene),"Your room: a scene first, then a new bond level, never a minor or somebody with a favour ("+string.Join(", ",order.ConvertAll(x=>x.ToString()).ToArray())+"; "+whoAll.Count+" heroes)"+bad);
+      int sur=0; for(int r=0;r<1000;r++) if(YourRoom.Choose(r,false,day,out why)!=null) sur++; Check(sur==200,"Your room: otherwise somebody about one day in five ("+sur+" of 1000)");
+      Check(YourRoom.Choose(0,true,day,out why)==null,"Your room: no two visitors in two days");
+      { string bd=""; int n=0; for(var d=new DateTime(2027,1,1);d.Year==2027;d=d.AddDays(1)){ var v=YourRoom.Choose(3,true,d,out why); if(v!=null){ n++; if(!Birthdays.IsHis(v.FormGroup,d)) bd+=" "+v.id; } } Check(bd==""&&n>0,"Your room: a birthday brings him even so ("+n+" days)"+bd); }
+      clear(); S.roomBonds.Clear(); var first=YourRoom.Visitor(); Check(S.roomDay==Game.Today&&YourRoom.Visitor()==first,"Your room: the day's visitor stays all day ("+(first!=null?first.id:"nobody")+")");
+      YourRoom.TestVisit=true; var g=YourRoom.Visitor(); bool one=g!=null&&HearthCity.Here(room).Count==1&&HearthCity.WhereIs(g)==room&&!HearthDay.ByTheFire().Contains(g); for(int hr=0;hr<24;hr++){ HearthCity.TestHour=hr; foreach(var p in HearthCity.All) if(p!=room&&HearthCity.Here(p).Contains(g)) one=false; } HearthCity.TestHour=-1; YourRoom.TestVisit=false;
+      Check(one,"Your room: the visitor is there and nowhere else ("+(g!=null?g.id:"nobody")+")");
+      // the eight places
+      var seenWas=new List<string>(S.seenScenes??new List<string>()); var readWas=new List<string>(S.readStories); int give=0;
+      foreach(var c in heroes){ var it=Keepsakes.Of(c); if(it==null||give>=12) continue; give++; if(it.after.StartsWith("ep")) S.readStories.Add(Game.EpisodeKey(c,it.after[2]-'1')); else LodgeCityScreen.MarkSceneSeen(c.id,it.after); }
+      var with=heroes.FindAll(c=>Keepsakes.Has(c)&&!Keepsakes.Returned(c)); var sh=YourRoom.Shelf(); int filled=sh.FindAll(c=>c!=null).Count; var dup=new HashSet<string>(); foreach(var c in sh) if(c!=null) dup.Add(c.id);
+      Check(sh.Count==YourRoom.Places&&filled==Math.Min(8,with.Count)&&dup.Count==filled,"Your room: keepsakes fill the eight places, each once ("+filled+" of "+with.Count+")");
+      if(filled>1){ var ra=sh[0]; var rb=sh[1]; YourRoom.Put(0,rb); var s2=YourRoom.Shelf(); Check(s2[0]==rb&&s2[1]==ra,"Your room: two that stand about change places"); var other=with.Find(c=>!s2.Contains(c)); if(other!=null){ YourRoom.Put(0,other); var s3=YourRoom.Shelf(); Check(s3[0]==other&&s3[1]==ra&&!s3.Contains(rb),"Your room: what you choose stays"); } }
+      if(with.Count>0){ bool newBefore=YourRoom.AnyNew; YourRoom.Enter(); bool quiet=!YourRoom.AnyNew; S.roomSeen.Remove(Game.Card(with[0].id)); bool fresh=YourRoom.IsNew(with[0]); YourRoom.Saw(with[0]); Check(!newBefore&&quiet&&fresh&&!YourRoom.AnyNew,"Your room: New only for a keepsake you haven't looked at"); }
+      S.seenScenes=seenWas; S.readStories=readWas; foreach(var c in heroes) Game.Owned(c.id).bond=lv[c.id]; clear(); }
     Func<ScreenId,object,ScreenId,string> Go=(to,ar,cur)=>{ HearthCity.Route(ref to,ref ar,cur,null); return to+(ar!=null?":"+ar:""); };
     Check(Go(ScreenId.Interact,null,ScreenId.Heroes)=="HearthMap"&&Go(ScreenId.Interact,"plaza",ScreenId.HearthMap)=="Interact"&&Go(ScreenId.Interact,null,ScreenId.Interact)=="Interact","City map: the Hearth opens on the map, and the plaza stays when it redraws");
     Go(ScreenId.InteractRoom,null,ScreenId.Interact); Check(Go(ScreenId.Interact,null,ScreenId.InteractRoom)=="Interact","City map: a hero met by the fire leads back to the fire");

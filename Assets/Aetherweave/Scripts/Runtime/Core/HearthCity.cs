@@ -33,7 +33,7 @@ namespace Aetherweave
 
         // ---------- the places ----------
 
-        public enum Go { None, Farm, Kitchen, Shop, Court }
+        public enum Go { None, Farm, Kitchen, Shop, Court, Room }
 
         public class Place
         {
@@ -68,6 +68,7 @@ namespace Aetherweave
             P("baths", "The Bathhouse", "The Great Bathhouse", 36f, -140f, true, Go.None, "The Great Bathhouse"),
             P("gardens", "The Royal Gardens", "Palace Garden", 4f, 96f, true, Go.None, "The Night Garden", "Palace Garden"),
             P("courtyard", "The Palace", "Palace Courtyard", 0f, 52f, true, Go.None, "Palace Courtyard"),
+            P("room", "Your Room", "Your Room", -4f, 78f, true, Go.Room, "Your Room"),
             P("kitchens", "The Kitchens", "The Palace Kitchens", -30f, 46f, true, Go.Kitchen, "The Palace Kitchens", "The Steward's Room"),
             P("fields", "Chinampa Fields", "Chinampa Fields", 160f, 18f, true, Go.Farm, "Chinampa Fields"),
             // heroes' own places
@@ -190,7 +191,7 @@ namespace Aetherweave
         public static bool AtPlace(CharacterData c, int hour, out HeroCityHours.Entry e)
         {
             e = default(HeroCityHours.Entry);
-            if (c == null) return false;
+            if (c == null || YourRoom.Visiting(c)) return false;   // today he is in your room
             foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { if (Asks(c)) return false; e = x; return true; }
             return false;
         }
@@ -212,12 +213,13 @@ namespace Aetherweave
         }
 
         /// <summary>He isn't by the fire now: he is at his own place. Never while the beta is off.</summary>
-        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && (AtPlace(c, Hour, out e) || Asks(c)); }
+        public static bool Away(CharacterData c) { HeroCityHours.Entry e; return On && (AtPlace(c, Hour, out e) || Asks(c) || YourRoom.Visiting(c)); }
 
         /// <summary>Your heroes at their own places there now.</summary>
         public static List<CharacterData> Here(Place p)
         {
             var l = new List<CharacterData>();
+            if (p.go == Go.Room) { var v = YourRoom.Visitor(); if (v != null) l.Add(v); return l; }
             foreach (var c in Game.OwnedCharacters()) { HeroCityHours.Entry e; if (AtPlace(c, Hour, out e) && Named(e.place) == p && !l.Contains(c)) l.Add(c); }
             return l;
         }
@@ -238,6 +240,7 @@ namespace Aetherweave
         public static Place WhereIs(CharacterData c)
         {
             if (c == null) return null;
+            if (YourRoom.Visiting(c)) return Get("room");
             foreach (var f in Favours.Here()) if (!Favours.Done(f) && !string.IsNullOrEmpty(f.hero) && f.hero == Game.Card(c.id)) return Named(f.place);
             HeroCityHours.Entry e;
             if (AtPlace(c, Hour, out e)) return Named(e.place);
@@ -392,7 +395,7 @@ namespace Aetherweave
         public static void Route(ref ScreenId id, ref object arg, ScreenId current, GameScreen screen)
         {
             if (id == ScreenId.HearthMap && !On) { id = ScreenId.Interact; arg = null; return; }   // Act 2, or switched off meanwhile
-            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt) && !On) { id = ScreenId.Interact; arg = null; return; }
+            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt || id == ScreenId.YourRoom) && !On) { id = ScreenId.Interact; arg = null; return; }
             if (!On) return;
             if (id == ScreenId.InteractRoom)
             {

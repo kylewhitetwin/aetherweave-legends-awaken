@@ -218,7 +218,7 @@ namespace Aetherweave
             pin.label = plate.gameObject.AddComponent<CanvasGroup>();
             pin.foot = foot; pin.plate = plate.rectTransform; pin.wide = name.preferredWidth + 34f; if (pin.half <= 0f) pin.half = foot;
             // what waits there
-            string tag = asks.Count > 0 ? "Favour" : who.Exists(c => HearthDay.For(c) == HearthDay.News.Scene || HearthDay.For(c) == HearthDay.News.Final) ? "New scene" : null;
+            string tag = p.go == HearthCity.Go.Room ? (who.Count > 0 ? "Visiting" : YourRoom.AnyNew ? "New" : null) : asks.Count > 0 ? "Favour" : who.Exists(c => HearthDay.For(c) == HearthDay.News.Scene || HearthDay.For(c) == HearthDay.News.Final) ? "New scene" : null;
             if (tag != null)
             {
                 var t = UI.Image(pin.rt, UI.BannerRed, UI.Pill, "New"); t.raycastTarget = false; UI.Trim(t, UI.GoldBright);
@@ -339,7 +339,7 @@ namespace Aetherweave
         {
             bool someone = HearthCity.Here(p).Count > 0 || HearthCity.Asking(p).Count > 0;
             if (p.Plaza) { GameRoot.I.Navigate(ScreenId.Interact, "plaza"); return; }
-            if (!someone && p.go == HearthCity.Go.Court) { CityPlaceScreen.Open(p.go); return; }   // with nobody to meet there, straight to the game
+            if (p.go == HearthCity.Go.Room || (!someone && p.go == HearthCity.Go.Court)) { CityPlaceScreen.Open(p.go); return; }   // with nobody to meet there, straight to the game
             if (someone || (p.open && (p.go == HearthCity.Go.None || p.go == HearthCity.Go.Shop))) { GameRoot.I.Navigate(ScreenId.CityPlace, p.id); return; }
             ShowNote(p);
         }
@@ -499,6 +499,7 @@ namespace Aetherweave
                 UI.Size(UI.Button(row, label, () => { GameRoot.I.CloseModal(); HearthCity.TestHour = h; }, BtnStyle.Dark, 28), 340, 100);
             };
             hour("Dawn, 6 AM", 6); hour("Day, 10 AM", 10); hour("Dusk, 6 PM", 18); hour("Night, 9 PM", 21); hour("The real hour", -1);
+            UI.Size(UI.Button(m, YourRoom.TestVisit ? "Your room: nobody visits" : "Your room: somebody visits", () => { GameRoot.I.CloseModal(); YourRoom.TestVisit = !YourRoom.TestVisit; BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
             UI.Size(UI.Button(m, HearthCity.FrontFaces ? "Pictures: turn them to the right" : "Pictures: show them from the front", () => { GameRoot.I.CloseModal(); HearthCity.FrontFaces = !HearthCity.FrontFaces; BuildPins(); }, BtnStyle.Dark, 28), 694, 100);
             UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }

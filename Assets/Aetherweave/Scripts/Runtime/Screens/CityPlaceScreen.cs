@@ -33,6 +33,7 @@ namespace Aetherweave
         {
             if (go == HearthCity.Go.Farm) GameRoot.I.Navigate(ScreenId.Farm, "lodge");
             else if (go == HearthCity.Go.Shop) GameRoot.I.Navigate(ScreenId.Shop);
+            else if (go == HearthCity.Go.Room) GameRoot.I.Navigate(ScreenId.YourRoom);
             else if (go == HearthCity.Go.Court) GameRoot.I.Navigate(ScreenId.BallCourt);
             else if (go == HearthCity.Go.Kitchen)
             {

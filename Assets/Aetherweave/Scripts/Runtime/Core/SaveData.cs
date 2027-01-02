@@ -311,6 +311,12 @@ namespace Aetherweave
         /// <summary>The ball court's record, and the day its first match last gave bond (BallCourt).</summary>
         public List<CourtScore> court = new List<CourtScore>();
         public string courtDay = "";
+        /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
+        public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
+        public bool roomReady;
+        /// <summary>The day's visitor there, the last day somebody came, whose room scene has brought him already, and the bond levels that are no news ("card:level").</summary>
+        public string roomDay = "", roomVisitor = "", roomLast = "";
+        public List<string> roomCalled = new List<string>(), roomBonds = new List<string>();
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>
         public List<string> keepsakesTold = new List<string>();
