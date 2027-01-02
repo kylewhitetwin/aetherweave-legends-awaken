@@ -900,11 +900,12 @@ namespace Aetherweave
                     Banner(eng.EndText(won), won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
                     if (won && !quiet)
                     {
-                        // the victory swing to the heroes, then a slow push-in
-                        var c = GroupCentre(true);
-                        scam.Hold(c, 0.75f, -14f, -4f, 0.92f, 1.2f);
+                        // the victory swing to the heroes, then a slow push-in. The battle's own angle, aimed a little to their
+                        // right: turned to the left it showed the empty end of the map (Kyle, 1 Jan)
+                        var c = GroupCentre(true) + Right * 1.2f;
+                        scam.Hold(c, 0.75f, 1f, -4f, 0.92f, 1.2f);
                         yield return Wait(1.3f);
-                        scam.Hold(c, 0.55f, -18f, -5f, 0.86f, 4f);
+                        scam.Hold(c, 0.55f, 3f, -5f, 0.86f, 4f);
                     }
                     if (hud != null) hud.HideCommands();
                     if (Real)

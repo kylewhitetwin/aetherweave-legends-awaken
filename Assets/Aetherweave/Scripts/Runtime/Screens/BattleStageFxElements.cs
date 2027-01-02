@@ -92,7 +92,7 @@ namespace Aetherweave
                     var sun = Cut(Shape.Sun, pos, 0.42f * k, 0.9f * k, 3.5f * k); sun.spin = 1.1f; sun.fadeOut = 0.35f; Add(sun);
                     var sun2 = Cut(Shape.Sun, pos, 0.30f * k, 0.5f * k, 2.1f * k); sun2.rot = 0.2f; sun2.spin = -1.6f; sun2.fadeOut = 0.4f; sun2.bias = 0.8f; Add(sun2);
                     var ring = Make(RingB, feet + Vector3.up * 0.1f, new Color(1f, 0.85f, 0.42f, 0.95f), 0.40f * k, 0.8f, 3.8f * k); ring.aspect = 0.32f; ring.fadeOut = 0.3f; ring.bias = 0.15f; Add(ring);
-                    for (int i = 0; i < (big ? 11 : 7); i++) { var m = Make(StarB, pos, new Color(1f, 0.93f, 0.62f, 1f), R(0.45f, 0.75f), R(0.35f, 0.6f) * k, 0.08f); m.vel = Round(0.8f, 0.5f) * R(2.2f, 4.2f) * k; m.drag = 2.4f; m.gravity = -0.8f; m.spin = R(-3f, 3f); m.fadeOut = 0.5f; m.bias = 0.85f; Add(m); }
+                    for (int i = 0; i < (big ? 11 : 7); i++) { var m = Cut(Shape.Sun, pos, R(0.45f, 0.75f), R(0.40f, 0.66f) * k, 0.10f); m.vel = Round(0.8f, 0.5f) * R(2.2f, 4.2f) * k; m.drag = 2.4f; m.gravity = -0.8f; m.spin = R(-3f, 3f); m.fadeOut = 0.5f; m.bias = 0.85f; Add(m); }
                     break;
                 }
                 default:
@@ -109,7 +109,7 @@ namespace Aetherweave
             }
             if (big)
             {
-                var star = Make(StarB, pos, Color.white, 0.16f, 0.6f, 2.4f); star.rot = R(0f, 6.28f); star.spin = 2f; star.fadeOut = 0.3f; star.bias = 0.95f; Add(star);
+                for (int i = 0; i < 2; i++) { var g = Make(GlowB, pos, Color.white, 0.16f, 0.34f, 0.10f); g.wide = i == 0 ? 4.2f : 2.6f; g.rot = (i == 0 ? 0.35f : 0.35f + Mathf.PI * 0.5f) * way; g.fadeOut = 0.3f; g.bias = 0.95f; Add(g); }   // a glint, not a cartoon star
                 var ring = Make(RingB, pos, Color.Lerp(new Color(col.r, col.g, col.b, 0.9f), Color.white, 0.35f), 0.38f, 0.4f, 4.4f); ring.fadeIn = 0.15f; ring.fadeOut = 0.35f; ring.bias = 0.55f; Add(ring);
             }
         }
@@ -154,7 +154,7 @@ namespace Aetherweave
                     case Element.Ember: { var f = Cut(Shape.FlameA, head + Round() * 0.12f, R(0.16f, 0.30f), R(0.8f, 1.15f), 0.3f); f.frames = 3; f.vel = Vector3.up * R(0.6f, 1.6f); f.rot = R(-0.5f, 0.5f); f.bias = 0.5f; Add(f); var s = Cut(Shape.Smoke, head, 0.45f, 0.35f, 0.8f, side ? 0.35f : 0f); s.vel = Vector3.up * 0.8f; s.rot = R(0f, 6f); s.delay = 0.08f; s.bias = 0.35f; Add(s); break; }
                     case Element.Tide: for (int i = 0; i < 2; i++) { var w = Cut(Shape.Drop, head, R(0.28f, 0.45f), R(0.25f, 0.42f), 0.15f); w.vel = dir * R(0f, 3f) + Round(0.8f, 0.4f) * R(1f, 2.4f); w.gravity = 11f; w.along = true; w.bias = 0.5f; Add(w); } break;
                     case Element.Verdant: { var l = Cut(side ? Shape.LeafA : Shape.LeafB, head + Round() * 0.2f, R(0.35f, 0.6f), 0.5f, 0.3f); l.vel = Round() * 0.9f; l.gravity = 1.5f; l.spin = R(-8f, 8f); l.rot = R(0f, 6f); l.bias = 0.45f; Add(l); break; }
-                    case Element.Solar: { var m = Make(StarB, head, new Color(1f, 0.90f, 0.55f, 0.95f), R(0.25f, 0.4f), 0.5f, 0.1f); m.vel = Round() * 0.7f; m.spin = 3f; m.bias = 0.5f; Add(m); break; }
+                    case Element.Solar: { var m = Cut(Shape.Sun, head, R(0.25f, 0.4f), 0.55f, 0.12f); m.vel = Round() * 0.7f; m.spin = 3f; m.bias = 0.5f; Add(m); break; }
                     default: { var m = Make(SoftB, head, new Color(0.56f, 0.24f, 1f, 0.55f), 0.26f, 0.6f, 0.2f); m.bias = 0.4f; Add(m); break; }
                 }
             }
