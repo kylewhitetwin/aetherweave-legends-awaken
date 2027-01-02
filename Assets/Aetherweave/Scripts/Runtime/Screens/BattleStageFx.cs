@@ -175,7 +175,7 @@ namespace Aetherweave
         {
             float s = Mathf.Max(0.2f, size) * (heavy ? 1.4f : 1f);
             int n = heavy ? 11 : 7;
-            var baseCol = heavy ? new Color(0.60f, 0.50f, 0.40f, 0.78f) : new Color(0.90f, 0.80f, 0.66f, 0.62f);
+            var baseCol = heavy ? new Color(0.60f, 0.50f, 0.40f, 0.50f) : new Color(0.90f, 0.80f, 0.66f, 0.62f);
             float life = heavy ? 0.95f : 0.6f;
             float a0 = R(0f, Mathf.PI * 2f);
             for (int i = 0; i < n; i++)

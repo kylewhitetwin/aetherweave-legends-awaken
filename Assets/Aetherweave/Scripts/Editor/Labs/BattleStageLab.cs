@@ -483,7 +483,7 @@ namespace Aetherweave.EditorTools
             }
             if (GUILayout.Button("Save every place the campaign fights in, and what each costs", GUILayout.Height(28))) ShootCampaign();
             EditorGUI.BeginDisabledGroup(filming);
-            if (GUILayout.Button(filming ? "Filming..." : "Film 14 seconds of fighting", GUILayout.Height(28))) { lineUp = OwnLineUp(); moving = true; ShowLineUp(); GameRoot.I.StartCoroutine(Film(14f)); }
+            if (GUILayout.Button(filming ? "Filming..." : "Film 26 seconds of fighting", GUILayout.Height(28))) { lineUp = OwnLineUp(); moving = true; ShowLineUp(); GameRoot.I.StartCoroutine(Film(26f)); }
             EditorGUI.EndDisabledGroup();
         }
 
@@ -503,7 +503,7 @@ namespace Aetherweave.EditorTools
                 var was = RenderTexture.active; RenderTexture.active = rt; sheet.ReadPixels(new Rect(0, 0, W, H), (at % N) * W, (N - 1 - at / N) * H); RenderTexture.active = was; at++;
                 if (at == N * N || i == total - 1) { sheet.Apply(); File.WriteAllBytes(Path.Combine(folder, "film_" + (i / (N * N)).ToString("00") + ".jpg"), sheet.EncodeToJPG(88)); at = 0; }
             }
-            Time.captureFramerate = 0; filming = false; DestroyImmediate(sheet); rt.Release(); DestroyImmediate(rt); status = "Filmed " + seconds + " seconds in " + folder; Repaint();
+            Time.captureFramerate = 0; filming = false; DestroyImmediate(sheet); RenderTexture.active = null; rt.Release(); DestroyImmediate(rt); status = "Filmed " + seconds + " seconds in " + folder; Repaint();
         }
 
         /// <summary>Every different place, hour, air and extra that the campaign's fights use, once each.</summary>
