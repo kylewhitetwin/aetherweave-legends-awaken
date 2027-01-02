@@ -650,6 +650,51 @@ def your_room():
     return p.mix.master(2.8, low=.7, air=.7)
 
 
+def temple():
+    """The Temple Steps: slow, huge, holy. 4/4 at 56, E minor opening to G. The great horns give the motif across a stone valley, a deep
+    drum far off answers, low strings hold the ground, and a still middle near the altar. Steps are eighths."""
+    p = Piece(60 / 56 / 2, 8, 22, 1.35)
+    gran = Hits(MEM + 'Bass Drum 2/bassdrum_hit_mf*.wav', MEM + 'Bass Drum 2/bassdrum_hit_mp*.wav'); big = Hits(ETH + 'mallet/*_mf_*.wav')
+    C = {'Em': 'E2 B2 E3 G3 B3 E4', 'C': 'C2 G2 E3 G3 C4 E4', 'G': 'G1 G2 D3 B3 D4 G4', 'Am': 'A1 A2 E3 A3 C4 E4', 'D': 'D2 A2 F#3 A3 D4 F#4', 'GB': 'B1 G2 D3 B3 D4 G4', 'Bm': 'B1 B2 F#3 B3 D4 F#4'}
+    T = {k: [n(x) for x in v.split()] for k, v in C.items()}
+
+    def ground(b, c, v=.4, g=.5, hi=False):
+        t = T[c]; k = dict(att=1., swell=.15)
+        p.play('cb', b, 0, t[0] if t[0] >= 28 else t[0] + 12, 9, v, g * 1.3, **k); p.play('vc', b, 0, t[1], 9, v, g, **k); p.play('vc', b, 0, t[2], 9, v, g * .7, **k)
+        p.play('vla', b, 0, t[3], 9, v, g * .7, **k)
+        if hi: p.play('vla', b, 0, t[4], 9, v, g * .8, **k); p.play('vln', b, 0, t[5] if t[5] >= 55 else t[5] + 12, 9, v, g * .6, **k)
+    def brass(b, c, v=.45, g=.4):   # the great horns behind the one that sings
+        t = T[c]; k = dict(att=.35, swell=.22)
+        p.play('tuba', b, 0, t[0] if t[0] >= 29 else t[0] + 12, 8.4, v, g, **k)
+        for m in (t[2], t[3]): p.play('tbn', b, 0, m, 8.4, v, g * .8, **k)
+        p.play('horn', b, 0, t[4], 8.4, v, g * .8, **k)
+    def heart(b, v=.6, g=1.):   # a drum as big as a house, a long way off
+        p.drum(gran, b, 0, v, 1.1 * g, 0, .8, -3, 3.); p.drum(big, b, 0, v, .5 * g, 0, .9, -3)
+        p.drum(gran, b, 5, v * .7, .7 * g, 0, .8, -3, 3.)
+
+    # dawn on the lowest step
+    for i, c in enumerate(('Em', 'Em', 'C', 'GB')): ground(i, c, .34, .5)
+    heart(0, .5); heart(2, .5)
+    p.line('horn', 0, '-:2 F#4:2 B3:4 | G4:12', .5, .8, art=1.02)
+    for b in (0, 4): p.play('horn', b, 4, n('B3'), 4, .8, 1.5 if b else 1.1, legato=True); p.play('cb', b, 4, n('B1'), 4, .4, .4, att=.3)   # the dip has to be heard
+    # the great horns
+    for i, c in enumerate(('Em', 'Em', 'C', 'GB', 'Am', 'C', 'D', 'G')): ground(4 + i, c, .42, .5); brass(4 + i, c, .42 + .02 * i); heart(4 + i, .6, .85)
+    p.line('horn', 4, '-:2 F#4:2 B3:4 | G4:8 | B3:2 F#4:2 E4:2 D4:2 | B3:8 | -:2 D4:2 A3:4 | E4:8 | B4:3 A4:1 G4:2 F#4:2 | G4:7 -:1', .62, 1.15, to=.75)
+    # stillness by the altar
+    for i, c in enumerate(('C', 'GB', 'Am', 'D')): ground(12 + i, c, .42, .8, True)
+    hum = Choir('voice_oohs')
+    for v, (notes, pan) in enumerate(((('E4', 'D4', 'E4', 'F#4'), -.4), (('G4', 'G4', 'A4', 'A4'), 0), (('B4', 'B4', 'C5', 'D5'), .4))):
+        for i, m in enumerate(notes): p.mix.put(p.t(12 + i), hum.note(n(m), 8.2 * p.u, .42, att=1.1, rel=1.6), 1.15, pan, .9, .1, 'hum')
+    p.line('oca', 12, '-:4 B4:4 | G5:7 -:1 | -:4 A4:4 | F#5:7 -:1', .6, .85)
+    # the sun clears the temple
+    heart(16, .8, 1.3)
+    for i, c in enumerate(('G', 'C', 'Em', 'D')): ground(16 + i, c, .56, .55, True); brass(16 + i, c, .58, .46); heart(16 + i, .7) if i else None
+    p.line('vln', 16, 'F#5:2 B4:2 G5:4 | G5:2 A5:2 B5:4 | B5:3 A5:1 G5:4 | F#5:8', .7, 1.2, art=1.02); p.line('horn', 16, 'F#4:2 B3:2 G4:4 | G4:2 A4:2 B4:4 | B4:3 A4:1 G4:4 | F#4:8', .72, 1.05, art=1.02)
+    for i, c in enumerate(('C', 'GB')): ground(20 + i, c, .4 - .05 * i, .5)
+    heart(20, .5, .8); p.line('horn', 20, 'E4:4 G4:4 | D4:7 -:1', .48, .7, art=1.02)
+    return p.mix.master(5.2, low=1.1, air=.6)
+
+
 def summon_layers(out='/tmp'):
     """Two files of exactly the same length, played together: the menu's music, and the choir that is faded in over it."""
     bed, g = summon('bed'); voices = summon('voices', gain=g * 1.08); assert len(bed) == len(voices)
@@ -658,5 +703,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'tavern': tavern, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
