@@ -96,6 +96,40 @@ BATTLE_CHORUS = ('A4:2 D5:2 C5:2 A4:2 | G4:3 C5:1 A4:2 F4:1 A4:1 | D4:2 F4:2 C4:
                  'A4:2 D5:2 C5:2 A4:2 | G4:3 C5:1 F4:1 E4:1 C5:2 | D4:3 F4:1 G4:2 E4:2 | D4:8')                    # Dm Bb F F | A A Dm C | Bb Bb C C | D
 
 
+# Three takes on that chorus (Kyle, 2 Jan 2027: less discordant, more memorable). One bar a chord, steps are beats, third-beats are .667/.333.
+CHORUS = {
+    'A': (('Dm', 'F', 'C', 'Dm', 'Bb', 'F', 'Gm', 'A', 'Dm', 'F', 'C', 'Dm', 'Bb', 'C', 'A', 'Dm'),            # his own line, tidied
+          'A4:2 D5:2 | C5:2 A4:2 | G4:3 C5:1 | A4:4 | D4:1 F4:1 A#4:2 | A4:2 F4:2 | G4:2 A#4:2 | A4:4 | '
+          'A4:2 D5:2 | C5:2 A4:2 | G4:3 C5:1 | A4:4 | A#4:2 D5:2 | C5:2 E5:2 | E5:3 C#5:1 | D5:4'),
+    'B': (('Dm', 'F', 'C', 'Gm', 'Bb', 'F', 'Gm', 'A', 'Dm', 'F', 'C', 'Gm', 'Bb', 'C', 'A', 'Dm'),            # the echo: the same four notes, each time a step lower
+          'A4:1 D5:2 C5:1 | A4:4 | G4:1 C5:2 A#4:1 | G4:4 | F4:1 A#4:2 A4:1 | F4:4 | G4:1 A#4:2 G4:1 | A4:4 | '
+          'A4:1 D5:2 C5:1 | A4:4 | G4:1 C5:2 A#4:1 | G4:4 | A#4:1 D5:2 D5:1 | E5:2 C5:2 | E5:1 E5:2 C#5:1 | D5:4'),
+    'C': (('Dm', 'F', 'C', 'C', 'Bb', 'F', 'Gm', 'A', 'Dm', 'F', 'C', 'C', 'Bb', 'F', 'C', 'Dm'),              # the chant: the echo with the gallop's own rhythm
+          'A4:.667 A4:.333 D5:1.667 C5:.333 A4:1 | F4:1 G4:1 A4:2 | G4:.667 G4:.333 C5:1.667 A#4:.333 G4:1 | E4:1 F4:1 G4:2 | '
+          'F4:.667 F4:.333 A#4:1.667 A4:.333 F4:1 | A4:1 G4:1 F4:2 | G4:.667 G4:.333 A#4:1 D5:2 | C#5:1 D5:1 E5:2 | '
+          'A4:.667 A4:.333 D5:1.667 C5:.333 A4:1 | F4:1 G4:1 A4:2 | G4:.667 G4:.333 C5:1.667 A#4:.333 G4:1 | E4:1 F4:1 G4:2 | '
+          'D5:.667 D5:.333 F5:1.667 E5:.333 D5:1 | C5:1 A4:1 C5:2 | E5:.667 E5:.333 E5:1 C5:1 E5:1 | D5:4'),
+}
+
+
+def chorus(k):
+    """One take with a small band: horn, then violins with it; low strings, plucked bass, light galloping drums."""
+    chords, tune = CHORUS[k]; p = Piece(60 / 138, 4, 18, .7)
+    C = {'Dm': 'D2 A2 F3 A3 D4', 'F': 'F2 C3 F3 A3 C4', 'C': 'C2 G2 E3 G3 C4', 'Bb': 'A#1 F2 D3 F3 A#3', 'Gm': 'G1 G2 D3 G3 A#3', 'A': 'A1 A2 E3 A3 C#4'}
+    deep = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); hand = Hits(ETH + 'hand/*_mp_*.wav'); big = Hits(ETH + 'mallet/*_ff_*.wav')
+    for b, c in enumerate(chords):
+        t = [n(x) for x in C[c].split()]; v = .42 if b < 8 else .5
+        for who, m, g in (('cb', t[0] if t[0] >= 28 else t[0] + 12, .7), ('vc', t[1], .5), ('vla', t[3], .5), ('vla', t[4], .45), ('vc', t[2], .4)): p.play(who, b, 0, m, 4.1, v, g, att=.12, swell=.1)
+        for q in range(4): p.play('cpz', b, q, t[0] + 12 if q % 2 == 0 else t[1], 1, .5, .5)
+        for q in range(4):
+            for o, a in ((0, 1. if q % 2 == 0 else .6), (.667, .45)) if q % 2 == 0 else ((0, .7), (.333, .35), (.667, .5)):
+                p.drum(deep if o == 0 and q % 2 == 0 else hand, b, q + o, .5 + .2 * a, (.85 if b < 8 else 1.05) * a, 0 if o == 0 else .2, .3)
+    p.drum(big, 8, 0, .8, .7, 0, .4); p.drum(big, 15, 0, .8, .7, 0, .4)
+    p.line('horn', 0, tune, .74, 1.15, art=.96)
+    half = ' | '.join(tune.split('|')[8:]); p.line('vln', 8, half, .7, 1.0, art=.96); p.line('vln', 8, half, .5, .35, 12, art=.96)
+    return p.mix.master(1.9, low=.8, air=.6)
+
+
 def title(low_voice='cello'):
     """Kyle's motif, with room around it. E minor to begin, G major at sunrise. 4 steps a bar.
     The title screen is often open only a few seconds, so the motif starts at once (the long dark opening of
@@ -707,5 +741,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, **{'chorus' + k: (lambda k=k: chorus(k)) for k in 'ABC'}, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
