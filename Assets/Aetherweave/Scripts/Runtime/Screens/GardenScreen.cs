@@ -11,7 +11,7 @@ namespace Aetherweave
     /// <summary>
     /// Thirsty Garden (Kyle, 1 Jan 2027): the ten gardens, the box of channels you slide, and the lily pond Mazātl crosses. The rules are in
     /// Core/GardenPuzzles, what is done in ThirstyGarden. The pictures (Resources/Hearth/Garden) are stand-ins from Tools/art/garden. Mazātl is
-    /// always his young self here.
+    /// his young self until Act 2 and grown up from then on (GameFigure).
     /// </summary>
     public class GardenScreen : GameScreen
     {
@@ -64,8 +64,9 @@ namespace Aetherweave
             }
         }
 
-        void Figure(float x, float y, float size) { mazatl = UI.Node("Mazatl", stage); UI.Place(mazatl, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, y), new Vector2(10, 10)); var s = UI.Image(mazatl, new Color(0, 0, 0, 0.45f), UI.Soft, "Shadow"); UI.Place(s.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 4), new Vector2(size * 0.6f, size * 0.16f)); art = Raw(mazatl, null, "Art"); UI.Place(art.rectTransform, new Vector2(0.5f, 0), new Vector2(0.47f, 0.045f), Vector2.zero, new Vector2(size, size)); Pose("idle", 0f); }
-        void Pose(string p, float time) { art.texture = Resources.Load<Texture2D>("BattleSprites/rowan_chibi/" + p); poseLeft = time; }
+        string who = "rowan";
+        void Figure(float x, float y, float size) { who = GameFigure.Of("rowan"); size *= GameFigure.Size(who, "rowan"); mazatl = UI.Node("Mazatl", stage); UI.Place(mazatl, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, y), new Vector2(10, 10)); var s = UI.Image(mazatl, new Color(0, 0, 0, 0.45f), UI.Soft, "Shadow"); UI.Place(s.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 4), new Vector2(size * 0.6f, size * 0.16f)); art = Raw(mazatl, null, "Art"); UI.Place(art.rectTransform, new Vector2(0.5f, 0), new Vector2(0.47f, 0.045f), Vector2.zero, new Vector2(size, size)); Pose("idle", 0f); }
+        void Pose(string p, float time) { art.texture = GameFigure.Pose(who, p); poseLeft = time; }
         void Bubble(float x, float y, float w, float h) { var b = UI.Image(stage, UI.Parchment, UI.ParchmentTablet, "Bubble"); UI.BubblePaper(b, h); UI.Trim(b, UI.Sandstone, true); bubble = b.rectTransform; UI.Place(bubble, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x, y), new Vector2(w, h)); says = Words(b.transform, "", 29, UI.DarkText, false, 20, 10, 20, 12); bubble.gameObject.SetActive(false); }
         void Speak(string s, float time) { if (bubble == null) return; bool on = !string.IsNullOrEmpty(s); bubble.gameObject.SetActive(on); if (on) { says.text = s; bubble.SetAsLastSibling(); } speakLeft = time; }
         IEnumerator Wait(float s, int id) { for (float t = 0f; t < s && id == run; t += Mathf.Min(0.05f, Time.unscaledDeltaTime)) yield return null; }

@@ -99,7 +99,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - New things come one at a time: grey stones that don't move and leaves that hold twice (4), a cactus that must stay dry and leaves that drift (7), a cool and a warm spring that mustn't mix (8), all of it on 5 by 5 (10). He can hop over one empty place.
 - No clock, no losing: undo, start over, and "Ask Mazatl" shows one move. If he is stranded he splashes in and the pond starts again; the channels stay done. +30 bond with him for the day's first finished garden.
 - The gardens are in `Resources/Hearth/Garden/gardens.txt`, made and solved by `Tools/garden/make.cs` (ten minutes); a test plays all ten.
-- PC: arrow keys slide and hop. Dials: Slide speed, Water speed, Hop speed. Lines are drafts for Kyle. He is always his young self here.
+- PC: arrow keys slide and hop. Dials: Slide speed, Water speed, Hop speed. Lines are drafts for Kyle. He is his young self until Act 2 and grown up from then on, like Tochin in Turkey Roundup (Kyle, 2 Jan; `Core/GameFigure.cs`). **But in Act 2 the city map is closed (`HearthCity.On`), so none of the city's games can be reached there yet, only from the lab: Kyle has been asked.**
 - Pictures are stand-ins from `Tools/art/garden/stand_ins.py`.
 - **Not on Kyle's PC yet** (it was offline, 1 Jan about midnight) and so never seen in Unity: copy the files of the two Thirsty Garden commits there first. Nobody has listened to the sounds.
 

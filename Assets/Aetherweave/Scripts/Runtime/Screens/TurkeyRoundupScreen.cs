@@ -9,7 +9,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// Turkey Roundup (Kyle, 1 Jan 2027): the Palace Courtyard's painting with its floor as the field. Your finger is what the turkeys run
-    /// from. The rules are RoundupGame's (Core/TurkeyRoundup), in metres; At() puts them on the floor. Tochin is his battle chibi. The birds,
+    /// from. The rules are RoundupGame's (Core/TurkeyRoundup), in metres; At() puts them on the floor. Tochin is his battle chibi, grown up in Act 2 (GameFigure). The birds,
     /// their legs, the feather and the fence post (Resources/Hearth/Turkeys) are stand-ins: pictures of the same names replace them.
     /// </summary>
     public class TurkeyRoundupScreen : GameScreen
@@ -29,7 +29,7 @@ namespace Aetherweave
         Actor mate; RawImage mateArt; RectTransform mateShadow, bubble, tag; Text bubbleText, clock, tally, title; float bubbleLeft, doorH; Image reach, reachSoft; string pose;
 
         static Texture2D Art(string n) { return Resources.Load<Texture2D>("Hearth/Turkeys/" + n); }
-        static Texture2D Pose(string n) { return Resources.Load<Texture2D>("BattleSprites/pip_chibi/" + n); }
+        string who = "pip"; Texture2D Pose(string n) { return GameFigure.Pose(who, n); }
 
         public override void OnClose() { game = null; }
 
@@ -121,7 +121,7 @@ namespace Aetherweave
             game = new RoundupGame(TurkeyRoundup.Birds(round), TurkeyRoundup.Limit(round), Random.Range(1, 1000000)); game.Happened = Happened; foreach (var b in game.birds) Bird(b);
             if (mate == null)
             {
-                mate = Add("Tochin", game.mate.y); mateArt = Raw(mate.rt, null, "Art"); UI.Place(mateArt.rectTransform, new Vector2(0.5f, 0), new Vector2(473f / 1024f, 46f / 1024f), Vector2.zero, new Vector2(250, 250)); mateArt.color = tone; mateShadow = Dot(shadows, UI.Soft, new Color(0f, 0f, 0.04f, 0.75f)).rectTransform;
+                who = GameFigure.Of("pip"); float tall = 250f * GameFigure.Size(who, "pip"); mate = Add("Tochin", game.mate.y); mateArt = Raw(mate.rt, null, "Art"); UI.Place(mateArt.rectTransform, new Vector2(0.5f, 0), new Vector2(473f / 1024f, 46f / 1024f), Vector2.zero, new Vector2(tall, tall)); mateArt.color = tone; mateShadow = Dot(shadows, UI.Soft, new Color(0f, 0f, 0.04f, 0.75f)).rectTransform;
             }
             float best = TurkeyRoundup.Best(round); title.text = "Round " + (round + 1) + (best > 0f ? "  ·  Best " + Secs(best) : ""); tag.gameObject.SetActive(true); bubble.gameObject.SetActive(false); Draw(0f);
         }
