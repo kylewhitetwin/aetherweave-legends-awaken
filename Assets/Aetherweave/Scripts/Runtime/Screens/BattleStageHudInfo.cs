@@ -135,10 +135,10 @@ namespace Aetherweave
             if (show) { var w = HeadOf != null ? HeadOf(aimShown) : null; show = w.HasValue && cam != null; if (show) { var sp = cam.WorldToScreenPoint(w.Value); show = sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(enemyLayer, new Vector2(sp.x, sp.y), null, out at); } }
             if (tag.gameObject.activeSelf != show) tag.gameObject.SetActive(show);
             if (!show) return;
-            int dmg = aim.damage[aimShown]; bool weak = aim.weak.Contains(aimShown), res = aim.resisted.Contains(aimShown); string top = weak ? "WEAK" : res ? "RESISTS" : "";
-            bool down = Falls(aimShown); string main = dmg.ToString("N0") + (aim.hits > 1 ? " x" + aim.hits : "") + (down ? "  DEFEATS" : "");
+            int dmg = aim.damage[aimShown]; bool weak = aim.weak.Contains(aimShown), res = aim.resisted.Contains(aimShown); string top = weak ? "WEAK" : res ? "RESISTS" : "HIT";   // never a bare number (Kyle, 1 Jan: "whats the numbers above the enemy?")
+            bool down = Falls(aimShown); if (down && !weak && !res) { top = "DEFEATS"; down = false; } string main = dmg.ToString("N0") + (aim.hits > 1 ? " x" + aim.hits : "") + (down ? "  DEFEATS" : "");
             if (tagTop.text != top) tagTop.text = top; if (tagMain.text != main) tagMain.text = main;
-            tagTop.color = weak ? WeakCol : ResistCol; float width = Mathf.Max(tagMain.preferredWidth, top != "" ? tagTop.preferredWidth : 0f) * 0.5f + 46f, height = top != "" ? 64f : 44f; tag.sizeDelta = new Vector2(width, height);
+            tagTop.color = weak ? WeakCol : res ? ResistCol : UI.GoldLight; float width = Mathf.Max(tagMain.preferredWidth, top != "" ? tagTop.preferredWidth : 0f) * 0.5f + 46f, height = top != "" ? 64f : 44f; tag.sizeDelta = new Vector2(width, height);
             UI.Place(tagTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -21), new Vector2(600, 50)); UI.Place(tagMain.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 22), new Vector2(900, 60));
             float s = Mathf.Min(BottomScale, 2f); tag.localScale = new Vector3(s, s, 1f);
             // under the top row, and clear of a boss's long bar: beside him when his head is up there

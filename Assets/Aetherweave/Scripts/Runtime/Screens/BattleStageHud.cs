@@ -258,7 +258,7 @@ namespace Aetherweave
             UI.Fill(bTab.rectTransform);
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
             bossName = UI.Text(bossBar, "", 27, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -5), new Vector2(BossBarW - 350, 38)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
+            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -8), new Vector2(BossBarW - 350, 38)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
             bossHpText = UI.Text(bossBar, "", 20, UI.Ink, TextAnchor.MiddleRight);
             UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-18, -8), new Vector2(150, 32));
             var bBack = UI.Image(bossBar, HpBack, UI.Pill, "Back");
@@ -1044,7 +1044,7 @@ namespace Aetherweave
                 var v = Of(u);
                 SetBar(b.fill, v.hp / max);
                 SetBar(b.shield, v.shield / max);
-                if (!hold || v.seen) UpdateMarks(u, b.dots, ref b.dotKey, 24f, 3);
+                if (!hold || v.seen) UpdateMarks(u, b.dots, ref b.dotKey, 32f, 3);
                 SetGhost(b.ghost, v.hp / max, Loses(u), time);
                 // your turn: an arrow on everyone who is weak to you or resists you, a name only on the one you aim at
                 bool yours = aimBy != null && !hold, picked = yours && u == aimShown; int edge = !yours ? 0 : ElementInfo.Beats(aimBy.element, u.element) ? 1 : ElementInfo.Resists(aimBy.element, u.element) ? -1 : 0;
