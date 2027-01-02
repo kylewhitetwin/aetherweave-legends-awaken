@@ -329,6 +329,8 @@ namespace Aetherweave
         /// <summary>Favours (Favours.cs): the day they count for, the ones done and the heroes (card ids) who helped that day, and how
         /// often each pair has done its own pair favours together ("kusi+tavi"; kept for good, it opens their pair scenes).</summary>
         public string favourDay = "";
+        /// <summary>The town story that waits (Favours.Now) and the day from which it does.</summary>
+        public string storyNow = "", storyFrom = "";
         public List<string> favoursDone = new List<string>();
         public List<string> favourHelpers = new List<string>();
         public List<PurchaseCount> favourPairs = new List<PurchaseCount>();

@@ -213,7 +213,7 @@ namespace Aetherweave
                 else { var t = Favours.Look(StoryPlayer.NpcKey(f.asker)); if (t != null) { s = Citizens.Full(t.key); tall = t.height; } }
                 Action ask = () => { if (!done && (player == null || !player.Playing)) FavoursUI.Ask(f, Send, false); };
                 if (s != null) Figure(view, s, x, Room * Mathf.Clamp(tall / 1.9f, 0.6f, 1f), done ? new Color(0.72f, 0.7f, 0.74f, 1f) : Color.white, ask);
-                AskerPlate(view, (done ? "<color=#ffd36a>✓</color>  " : "") + Favours.AskerName(f), x, done ? null : "Favour", ask);
+                AskerPlate(view, (done ? "<color=#ffd36a>✓</color>  " : "") + Favours.AskerName(f), x, done ? null : "Needs you", ask);
             }
         }
 

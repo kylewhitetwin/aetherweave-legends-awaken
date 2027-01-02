@@ -19,7 +19,7 @@ namespace Aetherweave
         public const int Spots = 3;
 
         /// <summary>The word on his card and nameplate.</summary>
-        public static string Label(News n) { return n == News.None ? "" : n == News.Final ? "Scene" : n.ToString(); }
+        public static string Label(News n) { return n == News.None ? "" : n == News.Final ? "Scene" : n == News.Favour ? "Needs you" : n.ToString(); }
 
         /// <summary>A steady number for today: the same all day, different tomorrow.</summary>
         public static int Roll(string what)

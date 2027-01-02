@@ -796,7 +796,7 @@ namespace Aetherweave
         public static List<string[]> ScenePairs() { return Pairs.FindAll(p => p.scenes.Length > 0).ConvertAll(p => new[] { p.a, p.b }); }
 
         /// <summary>The pair scenes this hero shares with heroes you own, told from his side: his lines are his, the other's a guest's.
-        /// why says what a shut one waits for: the story, favours together, or bond.</summary>
+        /// why says what a shut one waits for: the story, or bond.</summary>
         public static List<PairOption> PairOptions(string heroId, bool withLines = true)
         {
             var list = new List<PairOption>();
@@ -808,14 +808,13 @@ namespace Aetherweave
                 if (p.a != me && p.b != me) continue;
                 var other = OwnedCard(p.a == me ? p.b : p.a);
                 if (other == null) continue;
-                int bond = Mathf.Min(Game.Owned(c.id).bond, Game.Owned(other.id).bond), together = Favours.PairCount(p.a, p.b);
+                int bond = Mathf.Min(Game.Owned(c.id).bond, Game.Owned(other.id).bond);
                 for (int i = 0; i < p.scenes.Length; i++)
                 {
                     var s = p.scenes[i];
                     int n = i + 1;
                     var need = s.need ?? p.need;
-                    string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
-                        : together < n ? (n == 1 ? "(after a favour together)" : "(after " + n + " favours together)")
+                    string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"   // favours together opened them too, until 1 Jan 2027
                         : bond < PairBondNeed(n) ? "(both at bond " + PairBondNeed(n) + ")" : "";
                     if (TestMode.On) why = "";   // TEST MODE (remove before release): every pair scene is open
                     var o = new PairOption { partner = other.id, enterWho = s.enterWho, enterLine = s.enterLine, number = n, outing = PairKey(p, n), name = s.title, place = s.place, why = why, seen = PairSeen(p, n),

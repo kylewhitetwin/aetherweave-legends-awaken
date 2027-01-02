@@ -80,7 +80,7 @@ namespace Aetherweave
             return l;
         }
 
-        /// <summary>Today's guests. The list is made once a day; somebody with a favour to ask comes when you've helped him.</summary>
+        /// <summary>Today's guests. The list is made once a day.</summary>
         public static List<CharacterData> Guests()
         {
             var s = Game.Save; var owned = Game.OwnedCharacters();
@@ -95,7 +95,7 @@ namespace Aetherweave
             foreach (var id in s.partyGuests)
             {
                 var c = owned.Find(x => Game.Card(x.id) == id);
-                if (c != null && !Favours.Here().Exists(f => f.hero == id && !Favours.Done(f))) l.Add(c);
+                if (c != null) l.Add(c);
             }
             return l;
         }

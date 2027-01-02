@@ -226,7 +226,7 @@ namespace Aetherweave
             pin.label = plate.gameObject.AddComponent<CanvasGroup>();
             pin.foot = foot; pin.plate = plate.rectTransform; pin.wide = name.preferredWidth + 34f; if (pin.half <= 0f) pin.half = foot;
             // what waits there
-            string tag = p.go == HearthCity.Go.Room ? (who.Count > 0 ? "Visiting" : YourRoom.AnyNew ? "New" : null) : asks.Count > 0 ? "Favour" : who.Exists(HearthDay.SceneNow) ? "New scene"
+            string tag = p.go == HearthCity.Go.Room ? (who.Count > 0 ? "Visiting" : YourRoom.AnyNew ? "New" : null) : asks.Count > 0 ? "Needs you" : who.Exists(HearthDay.SceneNow) ? "New scene"
                 : p.go == HearthCity.Go.Court && Aetherweave.BallCourt.BondToday ? "Match today" : p.go == HearthCity.Go.Farm && Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0 ? "Ready" : null;
             if (tag != null)
             {
@@ -437,6 +437,8 @@ namespace Aetherweave
         {
             CloseNote();
             string text = p.go == HearthCity.Go.Farm ? "Plant, tend and harvest your plots." : p.go == HearthCity.Go.Kitchen ? "Cook dishes and feed your heroes." : HearthCity.Note(p);
+            var helped = Favours.Helped(p.names); string word = null;   // the farm and the kitchen open from here: somebody you've helped has a word
+            if (p.go != HearthCity.Go.None && helped.Count > 0) { int roll = HearthDay.Roll("city:" + p.id); var f = helped[roll % helped.Count]; var say = Favours.After(f.id); word = Favours.AskerName(f) + ": \u201C" + say[roll / 7 % say.Length] + "\u201D"; text += "\n" + word; }
             int lines = Mathf.Max(1, text.Split('\n').Length);
             var card = UI.Panel(root); card.raycastTarget = true;
             notePanel = card.rectTransform;
@@ -484,11 +486,11 @@ namespace Aetherweave
             clockText.rectTransform.anchorMin = Vector2.zero; clockText.rectTransform.anchorMax = new Vector2(1, 0.44f); clockText.rectTransform.offsetMin = clockText.rectTransform.offsetMax = Vector2.zero;
             var find = UI.Button(root, "Who's Where", FindPeople, BtnStyle.Gold, 30);
             UI.Place((RectTransform)find.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 16), new Vector2(270, 104));
-            var left = Favours.Here().FindAll(f => !Favours.Done(f));
+            var left = Favours.Here().FindAll(f => HearthCity.AskedAt(f) != null);
             if (left.Count > 0)
             {
-                var fav = UI.Button(root, "Favours · " + left.Count, () => ShowFavour(left), BtnStyle.Dark, 28);
-                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-322, 16), new Vector2(240, 104));
+                var fav = UI.Button(root, "Somebody needs you", () => ShowFavour(left), BtnStyle.Dark, 26);
+                UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-322, 16), new Vector2(330, 104));
             }
             // Test mode's own tools, for trying it out; without them everything is as the clock and the save say
             if (TestMode.On)
@@ -544,7 +546,9 @@ namespace Aetherweave
             hour("Dawn, 6 AM", 6); hour("Day, 10 AM", 10); hour("Dusk, 6 PM", 18); hour("Night, 9 PM", 21); hour("The real hour", -1);
             UI.Size(UI.Button(m, YourRoom.TestVisit ? "Your room: nobody visits" : "Your room: somebody visits", () => { GameRoot.I.CloseModal(); YourRoom.TestVisit = !YourRoom.TestVisit; BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
             UI.Size(UI.Button(m, RoomParty.Test ? "Your room: no party" : "Your room: a birthday party", () => { GameRoot.I.CloseModal(); RoomParty.TestParty(!RoomParty.Test); BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
-            UI.Size(UI.Button(m, HearthCity.FrontFaces ? "Pictures: turn them to the right" : "Pictures: show them from the front", () => { GameRoot.I.CloseModal(); HearthCity.FrontFaces = !HearthCity.FrontFaces; BuildPins(); }, BtnStyle.Dark, 28), 694, 100);
+            var tales = Widgets.Row(m, 100, 14);
+            UI.Size(UI.Button(tales, "Next story", () => { GameRoot.I.CloseModal(); Favours.TestDone = false; Favours.TestStep++; GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Dark, 28), 340, 100);
+            UI.Size(UI.Button(tales, Favours.TestDone ? "Stories wait" : "All helped", () => { GameRoot.I.CloseModal(); Favours.TestDone = !Favours.TestDone; GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Dark, 28), 340, 100);
             var foot = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(foot, "Guide", () => { GameRoot.I.CloseModal(); if (TutorialCoach.I != null) TutorialCoach.I.Replay("hearth"); }, BtnStyle.Dark, 28), 260, 100);
             UI.Size(UI.Button(foot, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
@@ -554,7 +558,7 @@ namespace Aetherweave
         /// <summary>Takes you to whoever asks a favour, one after the other.</summary>
         void ShowFavour(List<Favours.Favour> list)
         {
-            var p = HearthCity.Named(list[favourShown++ % list.Count].place);
+            var p = HearthCity.AskedAt(list[favourShown++ % list.Count]);
             if (p != null) GoTo(p);
         }
 
@@ -595,7 +599,7 @@ namespace Aetherweave
         /// <summary>What he has for you, for the list.</summary>
         static string NewsOf(CharacterData c)
         {
-            if (Favours.Here().Exists(f => f.hero == Game.Card(c.id) && !Favours.Done(f))) return "Favour";
+            if (Favours.Here().Exists(f => f.hero == Game.Card(c.id))) return "Needs you";
             return HearthDay.SceneNow(c) ? "New scene" : null;
         }
 

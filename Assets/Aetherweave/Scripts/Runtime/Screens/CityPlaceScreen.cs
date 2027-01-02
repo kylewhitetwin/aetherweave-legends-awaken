@@ -64,9 +64,18 @@ namespace Aetherweave
             foreach (var c in HearthCity.Here(Place)) if (people.Count < 3) people.Add(new Somebody { hero = c, name = c.ShortName, said = roll });
             foreach (var f in HearthCity.Asking(Place))
             {
-                if (people.Count >= 3) break;
+                if (people.Count >= 3 && string.IsNullOrEmpty(f.hero)) people.RemoveAt(2);   // whoever asks is never left out
                 var hero = string.IsNullOrEmpty(f.hero) ? null : Game.DB.Character(f.hero);
+                var there = hero != null ? people.Find(s => s.hero != null && Game.Card(s.hero.id) == Game.Card(hero.id)) : null;
+                if (there != null) { there.favour = f; there.line = f.ask; people.Remove(there); people.Insert(0, there); continue; }   // he's here in his own hours, and asks
                 people.Add(new Somebody { favour = f, hero = hero, folk = hero == null ? Favours.Look(StoryPlayer.NpcKey(f.asker)) : null, name = Favours.AskerName(f), line = f.ask });
+            }
+            // somebody you've helped is a regular here now (but the tavern keeper is Nsaku himself)
+            var helped = Favours.Helped(Place.names).FindAll(f => f.id != "supper" || !people.Exists(s => s.hero != null && Game.Card(s.hero.id) == "griff"));
+            if (people.Count < 2 && Place.open && helped.Count > 0)
+            {
+                var f = helped[roll % helped.Count]; var say = Favours.After(f.id);
+                people.Add(new Somebody { folk = Favours.Look(StoryPlayer.NpcKey(f.asker)), name = Favours.AskerName(f), line = say[roll / 7 % say.Length] });
             }
             if (people.Count > 0 || !Place.open) return;
             Citizens.Type who; string title, news;

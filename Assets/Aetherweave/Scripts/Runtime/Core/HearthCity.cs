@@ -274,7 +274,7 @@ namespace Aetherweave
         {
             e = default(HeroCityHours.Entry);
             if (c == null || YourRoom.Visiting(c)) return false;   // today he is in your room
-            foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { if (Asks(c)) return false; e = x; return true; }
+            foreach (var x in Times(c.id)) if (HeroCityHours.InHours(x, hour)) { e = x; return true; }
             return false;
         }
 
@@ -290,8 +290,8 @@ namespace Aetherweave
         /// <summary>He waits somewhere on the map with a favour to ask. (Favours.AskedBy says no in Test mode, where the map still shows them.)</summary>
         static bool Asks(CharacterData c)
         {
-            var card = Game.Card(c.id);
-            return Favours.Here().Exists(f => f.hero == card && !Favours.Done(f));
+            var card = Game.Card(c.id); HeroCityHours.Entry e;
+            return Favours.Here().Exists(f => f.hero == card) && !YourRoom.Visiting(c) && !AtPlace(c, Hour, out e);
         }
 
         /// <summary>He isn't by the fire now: he is at his own place. Never while the beta is off.</summary>
@@ -313,7 +313,17 @@ namespace Aetherweave
         }
 
         /// <summary>The day's favours asked there, not done yet.</summary>
-        public static List<Favours.Favour> Asking(Place p) { return Favours.Here().FindAll(f => !Favours.Done(f) && Named(f.place) == p); }
+        public static List<Favours.Favour> Asking(Place p) { return Favours.Here().FindAll(f => AskedAt(f) == p); }
+
+        /// <summary>Where it is asked: a story waits for days, so a hero goes about his hours and asks you wherever he is (not in your room);
+        /// with nowhere to be, he stands at the story's own place, and the townsfolk always do.</summary>
+        public static Place AskedAt(Favours.Favour f)
+        {
+            var c = string.IsNullOrEmpty(f.hero) ? null : Owned().Find(x => Game.Card(x.id) == f.hero);
+            if (c == null) return Named(f.place);
+            if (YourRoom.Visiting(c)) return null;
+            HeroCityHours.Entry e; return AtPlace(c, Hour, out e) ? Named(e.place) : Named(f.place);
+        }
 
         /// <summary>Whether the map shows it: a hero's own place only once you have him (or somebody asks a favour there).</summary>
         public static bool Shown(Place p) { return p.open || Regulars(p).Count > 0 || Asking(p).Count > 0; }
@@ -323,9 +333,9 @@ namespace Aetherweave
         {
             if (c == null) return null;
             if (YourRoom.Visiting(c)) return Get("room");
-            foreach (var f in Favours.Here()) if (!Favours.Done(f) && !string.IsNullOrEmpty(f.hero) && f.hero == Game.Card(c.id)) return Named(f.place);
             HeroCityHours.Entry e;
             if (AtPlace(c, Hour, out e)) return Named(e.place);
+            foreach (var f in Favours.Here()) if (!string.IsNullOrEmpty(f.hero) && f.hero == Game.Card(c.id)) return Named(f.place);
             var fire = HearthDay.ByTheFire();
             if (fire.Contains(c)) return Get("plaza");
             var pair = HearthDay.PairHere(fire);
@@ -436,6 +446,7 @@ namespace Aetherweave
                 var about = LodgeLines.For(hero, Time == HearthPlaces.Time.Night);
                 if (about != null) foreach (var l in about) said.Add(l.text);
                 if (c.tapLines != null) said.AddRange(c.tapLines);
+                said.InsertRange(0, Favours.Since(hero));   // you helped him once
             }
             for (int i = 0; i < said.Count; i++)
             {

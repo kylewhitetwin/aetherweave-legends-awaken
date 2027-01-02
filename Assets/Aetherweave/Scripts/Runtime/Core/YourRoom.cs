@@ -79,8 +79,7 @@ namespace Aetherweave
         static bool MayVisit(CharacterData c)
         {
             var o = Game.Owned(c.id);
-            return o != null && (o.bond >= VisitBond || TestVisit) && !HeroAge.IsMinor(c.id) && !c.child
-                && !Favours.Here().Exists(f => f.hero == Game.Card(c.id));   // somebody with a favour to ask today waits where he asks it
+            return o != null && (o.bond >= VisitBond || TestVisit) && !HeroAge.IsMinor(c.id) && !c.child;
         }
 
         /// <summary>His scene in your room, open and not seen yet, or null.</summary>

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 namespace Aetherweave
 {
     /// <summary>
+    /// Town stories since 1 Jan 2027 (Kyle found two errands a day a chore): one waits at a time, for as long as you like, each happens once, and
+    /// whoever asked remembers it (After). They were:
     /// Favours (owner, 26 Dec 2026: "The Hearth plan", step 5; the first twelve are in the review doc under "Favours", the last three are only here): two a day at the
     /// Hearth, one of them for a pair (Kyle, 28 Dec: was three, at 20 beans each). Somebody asks, you pick who helps, he gets his line (or the favour's "anyone else" line),
     /// and one small choice changes the reply. The right hero earns more bond, and the right pair counts toward their pair scene
@@ -31,7 +33,8 @@ namespace Aetherweave
             public int beansA;
         }
 
-        public const int Daily = 2, RightBond = 30, OtherBond = 15, AskerBond = 10, Beans = 30;
+        /// <summary>One story at a time and each only once, so they pay well (Kyle, 1 Jan 2027: no more daily errands; were 30, 15, 10 and 30). RestDays: until the next one.</summary>
+        public const int RestDays = 3, RightBond = 80, OtherBond = 50, AskerBond = 30, Beans = 300;
 
         static readonly List<Favour> all = Build();
         public static List<Favour> All { get { return all; } }
@@ -143,7 +146,7 @@ namespace Aetherweave
 
         // ---------- the day ----------
 
-        /// <summary>Clears yesterday's favours and helpers.</summary>
+        /// <summary>A new day: the helpers are free again. What's been done stays done.</summary>
         static void Fresh()
         {
             var s = Game.Save;
@@ -151,33 +154,84 @@ namespace Aetherweave
             if (s.favourHelpers == null) s.favourHelpers = new List<string>();
             if (s.favourPairs == null) s.favourPairs = new List<PurchaseCount>();
             if (s.favourDay == Game.Today) return;
-            s.favourDay = Game.Today; s.favoursDone.Clear(); s.favourHelpers.Clear();
+            s.favourDay = Game.Today; s.favourHelpers.Clear();
         }
 
-        /// <summary>A day's two: one for one hero and one for a pair, each going round the whole list before any comes back.</summary>
-        public static List<Favour> OnDay(int day) { return OnDay(day, all); }
+        /// <summary>The city's stories, or the camp's in Act 2 (none when the camp's words aren't in this build).</summary>
+        static List<Favour> Book { get { return !Hearth.Act2 ? all : Camp.Open ? Camp.AllFavours : none; } }
+        static readonly List<Favour> none = new List<Favour>();
 
-        /// <summary>The same from a list of its own (the camp's).</summary>
-        public static List<Favour> OnDay(int day, List<Favour> from)
+        /// <summary>The story that waits for you now, or null: one at a time, as long as you like; the next comes RestDays after you've helped.
+        /// First those you have the right hero for.</summary>
+        public static Favour Now()
         {
-            var pairs = from.FindAll(f => f.pair); var solos = from.FindAll(f => !f.pair);
-            int d = ((day % 10000) + 10000) % 10000;
-            return new List<Favour> { solos[d % solos.Count], pairs[d % pairs.Count] };
+            Fresh();
+            var s = Game.Save; var book = Book;
+            if (book.Count == 0) return null;
+            if (TestMode.On) return TestDone ? null : book[((TestStep % book.Count) + book.Count) % book.Count];
+            var f = book.Find(x => x.id == s.storyNow && !s.favoursDone.Contains(x.id));
+            if (f == null)
+            {
+                f = book.Find(x => !s.favoursDone.Contains(x.id) && Fits(x)) ?? book.Find(x => !s.favoursDone.Contains(x.id));
+                s.storyNow = f != null ? f.id : "";
+            }
+            return f != null && string.CompareOrdinal(Game.Today, s.storyFrom ?? "") >= 0 ? f : null;
         }
 
-        /// <summary>Today's favours: the city's, or the camp's in Act 2 (none when the camp's words aren't in this build). TEST MODE (remove before release): all of them.</summary>
-        public static List<Favour> Today()
+        /// <summary>You have somebody who is right for it (both, for a pair).</summary>
+        static bool Fits(Favour f)
         {
-            if (Hearth.Act2 && !Camp.Open) return new List<Favour>();
-            var from = Hearth.Act2 ? Camp.AllFavours : all;
-            return TestMode.On ? new List<Favour>(from) : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, from);
+            int n = 0; for (int i = 0; i < f.right.GetLength(0); i++) if (Game.OwnedCharacters().Exists(c => Game.Card(c.id) == f.right[i, 0])) n++;
+            return n >= (f.pair ? 2 : 1);
         }
 
-        /// <summary>The two who stand in the favours view (test mode lists every favour, but only two fit).</summary>
-        public static List<Favour> Here()
+        /// <summary>Test mode: which story waits, or all of them helped already (to hear what people say afterwards). Not saved.</summary>
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] public static int TestStep;
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] public static bool TestDone;
+
+        /// <summary>What waits now: one story or none.</summary>
+        public static List<Favour> Today() { var l = new List<Favour>(); var f = Now(); if (f != null) l.Add(f); return l; }
+        public static List<Favour> Here() { return Today(); }
+
+        // ---------- afterwards ----------
+
+        /// <summary>The townsfolk you've helped who are at a place (HearthPlaces' names), with something to say; the heroes who asked say theirs
+        /// among their own lines (After).</summary>
+        public static List<Favour> Helped(string[] places)
         {
-            var l = Today();
-            return l.Count <= Daily ? l : OnDay((int)(Game.Clock.Date - new DateTime(2026, 1, 1)).TotalDays, Hearth.Act2 ? Camp.AllFavours : all);
+            return all.FindAll(f => string.IsNullOrEmpty(f.hero) && After(f.id).Length > 0 && Done(f) && System.Array.IndexOf(places, f.place) >= 0);
+        }
+
+        /// <summary>What a hero who asked has to say since you helped him.</summary>
+        public static List<string> Since(string card)
+        {
+            var l = new List<string>();
+            foreach (var f in all) if (f.hero == card && Done(f)) l.AddRange(After(f.id));
+            return l;
+        }
+
+        /// <summary>What they say once you've helped (DRAFT for Kyle, 1 Jan 2027). True whoever you sent and whatever you answered.</summary>
+        public static string[] After(string id)
+        {
+            switch (id)
+            {
+                case "nets": return new[] { "Forty holes, and not one's come back. I check every morning.", "Something big goes round my nets now. Somebody must have had a word with it." };
+                case "baskets": return new[] { "The knee's better. Don't tell anyone, or they'll want me to carry things.", "You're always welcome to supper. It's beans. It's always beans." };
+                case "water": return new[] { "The squash came up. It floated for a bit, just like I said.", "Water's low today. I don't trust it." };
+                case "garlands": return new[] { "I made a small one this morning. He'd have liked it.", "My fingers are listening again. Only until noon, but I'll take it." };
+                case "supper": return new[] { "Cook's back on his feet. He says my stew's a crime. He's had three bowls.", "That porter came back to pay me. In squash. I've got so much squash." };
+                case "turkeys": return new[] { "The turkeys have all got names now. That one's Captain.", "Nobody's escaped today! I've counted. Twice!" };
+                case "traders": return new[] { "No more traders with good prices. I almost miss them.", "I've hung a scowling mask by the door. It's done wonders." };
+                case "blankets": return new[] { "The blankets are all where they should be. Even the one that isn't.", "Somebody left a flower on the back stair. No name. I've put it in water." };
+                case "atole": return new[] { "They've started telling me the truth in here. It's dreadful. Sit down.", "That pot's the honest one. Try it." };
+                case "gate": return new[] { "Forty through today, and every one with a name. One of them had two.", "I said \"one at a time\", and they did it! They actually did it!" };
+                case "moss": return new[] { "I pressed some of that moss in a book. It's still growing.", "Dawn came again this morning, I'm told. I slept through it, thank you." };
+                case "bigwords": return new[] { "The herald's got his voice back! He let me do a medium word!", "I say good night to the plaza every evening now. Quietly. I think it likes it." };
+                case "monster": return new[] { "They cross the bridge without me now. They wave at the water.", "Somebody's drawn the monster on my schoolroom wall. It's smiling." };
+                case "kiln": return new[] { "The kiln's behaving. I've apologised for the names.", "Sixty more tomorrow. I've slept! You can tell, can't you?" };
+                case "dance": return new[] { "Twenty dancers, one step. I cried. Don't tell them.", "The smallest one leads the line now. I follow her." };
+            }
+            return new string[0];
         }
 
         /// <summary>What the townsfolk who ask look like, by StoryPlayer.NpcKey (stand-ins from the city's citizens).</summary>
@@ -197,7 +251,8 @@ namespace Aetherweave
             return Citizens.Get(looks.TryGetValue(npcKey, out k) ? k : Camp.LookKey(npcKey));
         }
 
-        public static bool Done(Favour f) { Fresh(); return !TestMode.On && Game.Save.favoursDone.Contains(f.id); }
+        /// <summary>You've helped with it, for good.</summary>
+        public static bool Done(Favour f) { Fresh(); return TestMode.On ? TestDone : Game.Save.favoursDone.Contains(f.id); }
 
         /// <summary>How many of today's are still to do.</summary>
         public static int Left() { int n = 0; foreach (var f in Today()) if (!Done(f)) n++; return n; }
@@ -205,7 +260,7 @@ namespace Aetherweave
         /// <summary>He asks one of today's favours, and it isn't done yet.</summary>
         public static bool AskedBy(CharacterData c)
         {
-            if (c == null || TestMode.On) return false;   // test mode lists every favour, so every asker would have news
+            if (c == null) return false;
             var card = Game.Card(c.id);
             foreach (var f in Today()) if (f.hero == card && !Done(f)) return true;
             return false;
@@ -283,7 +338,8 @@ namespace Aetherweave
             bool right = Right(f, who);
             int bond = right ? RightBond : OtherBond;
             var s = Game.Save;
-            if (!TestMode.On) s.favoursDone.Add(f.id);
+            if (TestMode.On) TestStep++;
+            else { s.favoursDone.Add(f.id); s.storyNow = ""; s.storyFrom = Game.Clock.AddDays(RestDays).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); }
             var names = new List<string>();
             foreach (var c in who)
             {
