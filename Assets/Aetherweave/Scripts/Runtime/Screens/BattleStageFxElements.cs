@@ -43,9 +43,11 @@ namespace Aetherweave
             var q = p; q.col = new Color(1f, 1f, 1f, 1f); q.size0 *= 0.94f; q.size1 *= 0.94f; q.aspect = 0.8f; q.life *= 0.8f; q.bias = 0.95f; Add(q);   // its bright edge
         }
 
-        /// <summary>The hit, by element. feet: where the target stands (splashes and rings lie there). big: a crit or a weak spot.</summary>
-        public void Impact(Vector3 pos, Vector3 feet, Element element, bool big)
+        /// <summary>The hit, by element. feet: where the target stands (splashes and rings lie there). big: a crit or a weak spot.
+        /// toRight: which way the blow goes; the claws curve into the target (Kyle, 1 Jan: they were the wrong way round).</summary>
+        public void Impact(Vector3 pos, Vector3 feet, Element element, bool big, bool toRight)
         {
+            float way = toRight ? 1f : -1f;
             float k = big ? 1.4f : 1f; var col = ElementInfo.Color(element);
             switch (element)
             {
@@ -76,7 +78,7 @@ namespace Aetherweave
                 case Element.Verdant:
                 {
                     Flash(pos, new Color(0.45f, 1f, 0.35f), k * 0.85f);
-                    for (int i = 0; i < 3; i++) { var s = Cut(Shape.Claw, pos + new Vector3(-0.34f + 0.34f * i, 0.24f - 0.24f * i, 0f) * k, 0.26f * k, 1.9f * k, 3.0f * k); s.rot = 0.85f; s.fadeOut = 0.4f; s.delay = 0.035f * i; s.aspect = 1.1f; s.bias = 0.9f; Add(s); }
+                    for (int i = 0; i < 3; i++) { var s = Cut(Shape.Claw, pos + new Vector3((0.34f - 0.34f * i) * way, 0.24f - 0.24f * i, 0f) * k, 0.26f * k, 1.9f * k, 3.0f * k); s.rot = -0.85f * way; s.flip = toRight; s.fadeOut = 0.4f; s.delay = 0.035f * i; s.aspect = 1.1f; s.bias = 0.9f; Add(s); }
                     for (int i = 0; i < (big ? 14 : 9); i++) { var l = Cut(i % 2 == 0 ? Shape.LeafA : Shape.LeafB, pos, R(0.65f, 1.0f), R(0.45f, 0.72f) * k, R(0.38f, 0.5f)); l.vel = Round(0.8f, 0.45f) * R(3.0f, 5.6f) * k; l.drag = 2.6f; l.gravity = 2.2f; l.rot = R(0f, 6.28f); l.spin = R(-9f, 9f); l.fadeOut = 0.65f; l.delay = 0.03f; Add(l); }
                     Sparks(pos, new Color(0.80f, 1f, 0.45f, 1f), new Color(0.40f, 0.95f, 0.35f, 1f), big ? 9 : 5, 8f, 0.15f, 8f, k);
                     break;
