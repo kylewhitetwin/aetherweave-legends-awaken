@@ -1,0 +1,72 @@
+# Minigames: handoff (1 Jan 2027)
+
+For the agent who takes over the minigames of *Sunweaver: Threads of Dawn* (Unity 6000.7.0f1). Kyle owns the game. Read this first, then the Fishing, Minigame lab and Ball Court entries in `HANDOFF.md`.
+
+## Where things stand
+
+| | State |
+|---|---|
+| Ball Court | In `main`, played and liked |
+| Fishing | Built on branch **`hearth-fishing`**. Mockup liked ("good for a prototype, I'm digging it"). **Not yet seen in Unity** |
+| Minigame lab | Same branch. **Not yet seen in Unity** |
+| Event games (Feather Catch, Scales, Fast Water) | In `main`; in the lab they only have Play |
+
+Compile check and all sim tests pass on the branch. Kyle's PC already has the branch's files. Nothing has been tried on a phone, and nobody has judged the sounds.
+
+## Kyle's rules
+
+- He approves every new line of text and every big change. Changes he didn't ask for stay out. Suggest, then wait for his yes.
+- For a new game: ideas first, then a playable mockup, then Unity.
+- **Never a daily chore.** No minigame goes on the Today panel without his say. (Town stories replaced daily favours because those felt like chores.)
+- Real fish of Mexico and Central America; things must fit the period. No sharks to catch: Xook is one.
+- Never commit the `Private` folder, Huemac's battle art, commercial music or the sound bundle. The repo is public. Hero ids never change.
+- Never overwrite another session's unsaved work on his PC.
+- Plain, short replies. He is often on his phone.
+
+## Fishing
+
+- **Way in:** "Go fishing" at the Fishers' Dock, the Reed Shallows and the Racing Reach.
+- **Places (his order):** canals, then lake, then seaside. 70% rule, rounded up: 6 of 8 canal fish open the lake, 12 of the 16 freshwater fish open the seaside. "Ask Xook" shows progress.
+- **Play:** drag and let go to cast, tap when the float goes under, hold to reel, let go while it fights.
+- **Friends:** Xook (`finn`) scares off small fish, Ari dives once a visit, Pizo marks rare ones, Kanek (`marrek`) has a stronger line.
+- **28 fish**, all real but the Golden Charal. Legends: Grandfather Gar, Old Grouper.
+- **Code:** `Core/Fishing.cs` (fish, places, book, gifts; `FishingTrip` has the rules, no Unity objects, seeded), `Core/FishingSounds.cs`, `Screens/FishingScreen.cs`. Save: `fish`, `fishSpot`, `fishPal`, `fishDay`, `fishGave`, `fishGaveDay`.
+- **Chosen by Claude, Kyle was told and hasn't answered:** +20 bond for the day's first catch; kept fish are gifts for three heroes a day, one each (20 to 150 bond by rarity); strain builds over 0.35 s when a fish starts to fight (the mockup jumped).
+
+## The minigame lab
+
+Settings > Testing > "Minigame lab", Test mode only. `Core/GameLab.cs`, `Screens/GameLabScreen.cs`.
+
+- Dials: 50 is the game as it is, 100 twice, 0 half (Rare fish is squared). Kyle will paste numbers such as "Fishing: Fight 40, Time to tap 60". Multiply the constant by `GameLab.Times(number / 100)` to make it permanent; the dial then goes back to 50.
+- Nothing played from the lab is kept. **A new minigame must:** add an `Entry` in `GameLabScreen`, check `GameLab.On` wherever it saves or pays, and add its screen to `IsGame` in `GameLab`.
+
+## Next, in order
+
+1. See fishing and the lab in Unity. Look for overlaps, the size of the shadows, the pole and line, Xook's place on the pier, night, the fish book and the gift list.
+2. Ask how reeling feels and apply his numbers.
+3. Merge `hearth-fishing` to `main` **only when he says so**.
+4. Muse's fish and seaside (below).
+5. Return to the list of ideas, as he asked.
+
+**Waiting for his answer:** a short scene the first time Xook takes you to the sea (his lines need approval); a gift for your shelf for each full page of the fish book; a fish dish in the Kitchens.
+
+**Ideas offered, none chosen:** Liar's Beans (Tavern; Nsaku, Kanek, Mapach), Drum Circle (Festival Steps; Cuica or Lumen), Turkey Roundup (Palace; Tochin), Hildergrant's Cups (his parlour), Nilo's Mural (the Dawn Mural). Claude's favourite is Liar's Beans. The game already has canoe racing and patolli.
+
+## Art from Muse
+
+Brief: `Tools/art/fishing/muse-brief.md` (one seaside painting, seven sheets of four fish). Kyle gets credits on 2 Jan.
+
+- Cut each sheet into `Resources/Hearth/Fish/<id>.png`: cropped tight, head to the right, about 512 wide. Ids are in `Core/Fishing.cs`.
+- Painting: `Resources/Hearth/bg_seaside.jpg`, and `bg_seaside_dusk.jpg` if there is one. If there is no dusk painting, remove the stand-in, change its times to `AtDay` in `HearthPlaces`, and lower the painting count in the Hearth test.
+- Same names, no other code changes. Stand-ins came from `Tools/art/fishing/stand_ins.py`; the mockup is `mockup.html` beside it (online: https://claude.ai/artifact/4Fcr3h9G7UA3gFeXYUAkpe).
+
+## Working method
+
+- Repo `kylewhitetwin/aetherweave-legends-awaken`. Before every push: `bash Tools/compile_check.sh` ("OK: all scripts compile") and `bash Tools/sim/test.sh` ("ALL PASS"). Put tests in `Tools/sim/test_body.cs`; local names there must be unique in the whole method. Buttons are at least 100 units tall (the phone check).
+- His PC folder `C:\Users\Kylew\Desktop\Aetherweave` is not a git repo. To update it: stage the files you will change, compare each with the version you started from, then write with the modified time as a guard. Only `Assets` goes there. If a file differs, stop and ask.
+- Screen control needs his card each time, and another session may be using the PC. He declined it on 1 Jan; he was told he can ask for it.
+- Heroes' ids and names differ: `finn` Xook, `marrek` Kanek, `pip` Tochin, `griff` Nsaku.
+
+## Not part of this job
+
+The rest of the Hearth stays with its own chat: Town stories, Your Room, the birthday party, and Muse's party props and town gifts. Files shared with it: `HearthCity.cs`, `CityPlaceScreen.cs`, `SaveData.cs`, `GameRoot.cs`. Pull first and keep edits there small.
