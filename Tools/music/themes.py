@@ -3,7 +3,7 @@
 title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
 shop:  the motif as a jig, 6/8, with stomps and claps, a strummer and plucked bass.
 campaign: the motif on the road, 4/4 at 95, deep and wide, walking drums.
-summon: only the first half of the motif, in waves, never answered.
+summon: calm, no tune: harp, warm strings, a soft glow and a slow heartbeat.
 """
 import sys
 from orchestra import *
@@ -298,48 +298,33 @@ def campaign():
 
 
 def summon():
-    """Only the first half of Kyle's motif (dip, leap, hold), reaching higher with each wave and never answered: the hero is the answer.
-    Waves of 4 bars (about 13 seconds) that swell and fall almost silent, as the placeholder did. Steps are eighths. No falling chimes."""
-    p = Piece(.415, 8, 28, 1.15)
-    deep = Hits(ETH + 'mallet/*_pp_*.wav', ETH + 'mallet/*_mf_*.wav')
+    """Calm all the way, with no tune (Kyle: a background beat and emotional resonance, the feeling of 1:20 in the first draft, which is in git).
+    Harp over warm strings, a soft glow, a few hand chimes, and a slow heartbeat. Steps are eighths; waves of 4 bars. No falling chimes."""
+    p = Piece(.415, 8, 24, 1.15)
+    deep = Hits(ETH + 'mallet/*_mf_*.wav'); heart = Hits(ETH + 'hand/*_pp_*.wav', ETH + 'hand/*_p_*.wav'); frame = Hits(MEM + 'Frame Drum/HDrumL_Hand*.wav')
     C = {'Cl': ('C2', 'C3 G3 B3 E4 G4 B4 E5 G5'), 'Em': ('E2', 'E3 B3 D4 G4 B4 D5 G5 B5'), 'G': ('G1', 'G2 D3 B3 D4 A4 B4 D5 A5'), 'DF': ('F#2', 'F#3 A3 D4 F#4 A4 D5 F#5 A5'),
-         'Am': ('A1', 'A2 E3 B3 C4 E4 B4 C5 E5'), 'C': ('C2', 'C3 G3 C4 E4 G4 C5 E5 G5'), 'Ds': ('D2', 'D3 A3 D4 G4 A4 D5 G5 A5')}
-    def wave(b, chords, lv, strings=True, shimmer=0., harp=True, glow=True):
-        for i, (c, f) in enumerate(zip(chords, (.8, 1., .85, .5))):
-            bs, t = n(C[c][0]), [n(x) for x in C[c][1].split()]; v = lv * f
-            if harp:
-                for st, k in enumerate((0, 2, 1, 3, 4, 3, 5, 6)):
-                    if i == 3 and st > 4: break      # the wave runs out
-                    p.play('harp', b + i, st, t[k], 8, v * (1 if st in (0, 4) else .82), .8)
-            if shimmer and i < 3:
-                for st, k in enumerate((6, 4, 7, 5, 6, 5, 7, 6)): p.play('folk', b + i, st + .5, t[k], 5, shimmer * f * (1 if st % 2 else .8), .42)
-            if strings:
-                e = dict(att=1.1, swell=.3)
-                p.play('cb', b + i, 0, bs, 8.8, v * .8, .6, **e); p.play('vc', b + i, 0, t[0], 8.8, v * .85, .42, **e); p.play('vla', b + i, 0, t[2], 8.8, v * .85, .4, **e); p.play('vla', b + i, 0, t[3], 8.8, v * .85, .36, **e)
-            if glow: p.play('glow', b + i, 0, t[4], 8, v * .8, .30, att=.9)
-        p.drum(deep, b, 0, .45, .9 * lv, 0, .6, -2)
-    def call(who, b, a, d, h, v=.6, g=.6, sh=0, hold=12): p.line(who, b, '-:2 %s:2 %s:4 | %s:%d' % (a, d, h, hold), v, g, sh)
-
-    wave(0, ('Cl', 'Em', 'Cl', 'Ds'), .48, strings=False)
-    call('oca', 0, 'F#5', 'B4', 'G5', .62, .62)
-    wave(4, ('G', 'DF', 'Em', 'Em'), .52)
-    call('oca', 4, 'A5', 'D5', 'B5', .6, .55); p.play('chime', 6, 4, n('G5'), 10, .4, .26); p.play('chime', 7, 0, n('B5'), 10, .36, .22)
-    wave(8, ('Am', 'C', 'Cl', 'Ds'), .56, shimmer=.38)
-    call('vln', 8, 'B4', 'E4', 'C5', .58, 1.15); call('oca', 10, 'F#5', 'B4', 'G5', .45, .4, hold=8)   # a far echo
-    wave(12, ('Cl', 'Em', 'G', 'DF'), .6, shimmer=.45)
-    call('vln', 12, 'F#5', 'B4', 'G5', .66, 1.5); p.line('horn', 13, 'E3:8 | D4:8 | D4:4 F#4:4', .4, .4)
-    call('vln', 14, 'A5', 'D5', 'B5', .62, .95, hold=8)
-    # closest: it almost arrives
-    wave(16, ('Am', 'C', 'Em', 'Ds'), .74, shimmer=.55)
-    call('vln', 16, 'B5', 'E5', 'C6', .74, 1.1, hold=8); call('horn', 16, 'B4', 'E4', 'C5', .6, .6, hold=8)
-    p.line('vln', 18, '-:2 D6:2 G5:4 | E6:10', .8, 1.0); p.line('horn', 18, '-:2 D5:2 G4:4 | E5:8', .62, .55)
-    for who, m in (('trem', 'E5'), ('trem', 'A5')): p.play(who, 18, 0, n(m), 14, .5, .2, att=3.)
-    # and waits
-    wave(20, ('Cl', 'Em', 'Am', 'Ds'), .38)
-    for st, m in ((2, 'F#5'), (4, 'B4'), (8, 'G5')): p.play('chime', 20, st, n(m), 14, .65, .95)
-    wave(24, ('G', 'DF', 'Cl', 'Ds'), .42, strings=True, glow=True)
-    for st, m in ((2, 'A5'), (4, 'D5'), (8, 'B5')): p.play('chime', 24, st, n(m), 14, .6, .8)
-    return p.mix.master(4.2, low=1.2, air=1.1)
+         'Am': ('A1', 'A2 E3 B3 C4 E4 B4 C5 E5'), 'Ds': ('D2', 'D3 A3 D4 G4 A4 D5 G5 A5')}
+    def wave(b, chords, chimes):
+        for i, (c, f) in enumerate(zip(chords, (.88, 1., .95, .8))):
+            bs, t = n(C[c][0]), [n(x) for x in C[c][1].split()]; v = .44 * f
+            for st, k in enumerate((0, 2, 1, 3, 4, 3, 5, 6)):
+                if i == 3 and st > 4: break      # each wave breathes out
+                p.play('harp', b + i, st, t[k], 8, v * (1 if st in (0, 4) else .82), .8)
+            e = dict(att=1.1, swell=.25)
+            p.play('cb', b + i, 0, bs, 8.8, v * .85, .75, **e); p.play('vc', b + i, 0, t[0], 8.8, v * .88, .48, **e)
+            p.play('vla', b + i, 0, t[2], 8.8, v * .88, .46, **e); p.play('vla', b + i, 0, t[3], 8.8, v * .88, .42, **e)
+            p.play('glow', b + i, 0, t[4], 8, v * .8, .34, att=.9)
+            # the heartbeat: a soft double beat, then an even softer answer
+            p.drum(deep, b + i, 0, .42, 1.25, 0, .5, -2); p.drum(heart, b + i, 1, .4, .6, 0, .5, -3)
+            p.drum(frame, b + i, 4, .4, 1.25, .15, .5); p.drum(heart, b + i, 6, .35, .6, -.15, .5)
+        for bar, st, m in chimes: p.play('chime', b + bar, st, n(m), 14, .52, .5)
+    wave(0, ('G', 'DF', 'Cl', 'Ds'), ((0, 4, 'D5'), (2, 0, 'B5')))
+    wave(4, ('G', 'DF', 'Em', 'Cl'), ((1, 0, 'A5'), (3, 4, 'G5')))
+    wave(8, ('Cl', 'G', 'Am', 'Ds'), ((0, 4, 'E5'), (2, 0, 'B5')))
+    wave(12, ('G', 'DF', 'Cl', 'Ds'), ((1, 0, 'D5'), (2, 4, 'E5'), (3, 4, 'A5')))
+    wave(16, ('Em', 'Cl', 'G', 'DF'), ((0, 4, 'B5'), (2, 0, 'D5')))
+    wave(20, ('Am', 'Em', 'Cl', 'Ds'), ((0, 4, 'E5'), (2, 0, 'G5')))
+    return p.mix.master(4.2, low=1.6, air=1.0)
 
 
 if __name__ == '__main__':
