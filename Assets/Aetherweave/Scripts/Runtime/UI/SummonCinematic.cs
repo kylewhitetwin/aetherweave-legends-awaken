@@ -55,6 +55,10 @@ namespace Aetherweave
     {
         public const string Folder = "Cinematics/";
 
+        /// <summary>False: the summon videos carry their own music, so the game's music is silent under them. Kyle is replacing them
+        /// (2 Jan 2027): when the new ones have effects but no music, set this to true and the summon music and its choir play on through them.</summary>
+        public static readonly bool MusicPlaysOn = false;
+
         public VideoPlayer player;
         public AudioSource audio;
         public RenderTexture texture;

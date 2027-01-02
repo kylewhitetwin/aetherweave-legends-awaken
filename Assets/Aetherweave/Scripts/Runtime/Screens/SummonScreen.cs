@@ -919,6 +919,7 @@ namespace Aetherweave
             Color gc = UI.RarityColor(top);
             Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
+            AudioManager.I.SingWhile(o.gameObject);   // the choir rises out of the menu's music until this overlay is gone
 
             // the heroes who get their own summon intro (by the Summon intros setting), in pull order; duplicates
             // replay theirs only for 5-stars (owner, 20 Dec: no videos for 4- and 3-star dupes); the first one
@@ -938,7 +939,7 @@ namespace Aetherweave
             {
                 var dip = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Dip"));
                 dip.raycastTarget = true;
-                AudioManager.I.Duck(0f, 0.4f);
+                if (!SummonCinematic.MusicPlaysOn) AudioManager.I.Duck(0f, 0.4f);
                 float wait = 0;
                 while (wait < 0.25f || (!cine.Ready && !cine.Failed && wait < 2.5f))
                 {
@@ -1097,6 +1098,7 @@ namespace Aetherweave
             foreach (var r in results) if (r.weapon != null) top = Mathf.Max(top, r.weapon.rarity);
             Color gc = UI.RarityColor(top);
             var o = GameRoot.I.Overlay("Forge");
+            AudioManager.I.SingWhile(o.gameObject);
             var bg = UI.Image(o, new Color32(14, 6, 4, 255), UI.White, "Bg");
             UI.Fill(bg.rectTransform);
             bg.raycastTarget = true;
@@ -1158,7 +1160,7 @@ namespace Aetherweave
         /// </summary>
         static IEnumerator Cinematic(RectTransform o, SummonCinematic cine, int top, RectTransform[] whiteOut)
         {
-            AudioManager.I.Duck(0f, 0.4f);
+            if (!SummonCinematic.MusicPlaysOn) AudioManager.I.Duck(0f, 0.4f);
             Haptics.Tick();
             UI.Clear(o);
             var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
