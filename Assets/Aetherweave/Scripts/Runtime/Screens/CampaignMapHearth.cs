@@ -20,7 +20,7 @@ namespace Aetherweave
     {
         readonly bool hearth;
         public CampaignMapScreen() { }
-        public override AudioClip PlaceSound { get { return hearth ? HearthSounds.Place("") : null; } }
+        public override AudioClip PlaceSound { get { return null; } }   // no birds or crickets over the city map (Kyle, 2 Jan 2027): only its song
         public CampaignMapScreen(bool hearth) { this.hearth = hearth; }
 
         /// <summary>The whole city is in memory, so its map opens at once.</summary>
