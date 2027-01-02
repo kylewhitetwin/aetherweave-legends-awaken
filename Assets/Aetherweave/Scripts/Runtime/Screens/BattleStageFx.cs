@@ -437,7 +437,7 @@ namespace Aetherweave
             else if (p.batch == ElemB)
             {
                 int cell = p.cell + (p.frames > 1 ? Mathf.Min(p.frames - 1, (int)(t * p.frames)) : 0); const float pad = 0.004f;
-                float u0 = (cell % 4) * 0.25f + pad, u1 = u0 + 0.25f - 2f * pad, v0 = 0.875f - (cell / 4) * 0.125f + pad * 0.5f, v1 = v0 + 0.125f - pad; if (p.flip) { float q = u0; u0 = u1; u1 = q; }
+                float u0 = (cell % 4 + cell / 32 * 4) * 0.125f + pad * 0.5f, u1 = u0 + 0.125f - pad, v0 = 0.875f - (cell % 32 / 4) * 0.125f + pad * 0.5f, v1 = v0 + 0.125f - pad; if (p.flip) { float q = u0; u0 = u1; u1 = q; }
                 bt.uvs[v] = new Vector2(u0, v0); bt.uvs[v + 1] = new Vector2(u0, v1); bt.uvs[v + 2] = new Vector2(u1, v1); bt.uvs[v + 3] = new Vector2(u1, v0);
             }
             bt.used++;
