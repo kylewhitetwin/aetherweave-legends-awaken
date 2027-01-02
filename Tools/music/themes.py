@@ -539,6 +539,71 @@ def city_day(festival=False):
     return p.mix.master(1.5, target=-15.5, drive=1.25, low=.85, air=.9)
 
 
+def tavern():
+    """The song everybody knows: the motif with a swing, 4/4 at 112, G major. Friends take turns (clarinet, soft fiddle, flute), the room
+    stomps on one and three and claps on two and four. Steps are eighths, the off ones late."""
+    p = Piece(60 / 112 / 2, 8, 42, .42)
+    P0 = p.t; p.t = lambda bar, step=0: P0(bar, step + (.30 if float(step).is_integer() and int(step) % 2 else 0))
+    C = {'G': 'G2 D3 B3 D4 G4 B4', 'Em': 'E2 B2 G3 B3 E4 G4', 'C': 'C3 G3 C4 E4 G4 C5', 'D': 'D3 A3 C4 F#4 A4 D5', 'Am': 'A2 E3 A3 C4 E4 A4'}
+    T = {k: [n(x) for x in v.split()] for k, v in C.items()}
+    boot = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'hand/*_f_*.wav'); clap = Hits(SI + 'Claps/Clap_rr*.wav'); solo = Hits(SI + 'Claps/SoloClap_vl[34].wav'); tamb = Hits(SI + 'Tambourine 1/Tamb1_Hit*.wav')
+    pot = Hits(PERC + 'varWood/log_drum/slitdrum2_*f_*.wav'); pot2 = Hits(PERC + 'varWood/log_drum/slitdrum1_*f_*.wav'); wood = Hits(PERC + 'varWood/wood_click_mp.wav'); shk = Hits(SI + 'Shaker, Small/Mid_ShakerLowFaster*.wav')
+    bh = Hits(MEM + 'Bongos/BongoH_Hit1_v2*.wav'); bl = Hits(MEM + 'Bongos/BongoL_Hit1_v2*.wav')
+
+    def room(b, lv=1., claps=True):
+        for st, v in ((0, .85), (4, .75)):      # boots on the boards, never quite together
+            for j in range(3): p.drum(boot, b, st + rng.uniform(.001, .09), v, .55 * lv, (-.5, 0, .5)[j], .2, (0, -2, 2)[j])
+        if b % 4 == 3: p.drum(boot, b, 7, .6, .6 * lv, 0, .2)
+        if claps:
+            for st in (2, 6):
+                p.drum(clap, b, st + .001, .8, .55 * lv, -.3, .25); p.drum(solo, b, st + rng.uniform(.02, .08), .7, .3 * lv, .4, .25)
+            p.drum(tamb, b, 6, .5, .14 * lv, .5, .2)
+        for st, h in ((0, pot2), (3, pot), (5, pot), (6, pot2)) if b % 2 else ((1, pot), (3, pot), (4, pot2), (7, pot)): p.drum(h, b, st, .55, .2 * lv, -.45, .2)
+        for st in range(8): p.drum(shk, b, st, .6 if st % 2 else .4, .15 * lv, .5, .1)
+        p.drum(bl, b, 3, .5, .22 * lv, .3, .2); p.drum(bh, b, 7, .5, .22 * lv, .35, .2)
+    def band(b, c, v=.55, strum=True, mar=True):
+        t = T[c]; r = t[0]; f = t[1] if t[1] - r < 9 else t[1] - 12
+        for st, m, a in ((0, r, 1.1), (2, r + 4 if c in ('G', 'C', 'D') else r + 3, .7), (4, f, 1.), (6, f + 2 if b % 2 else r, .75)):   # a walking bass with a grin
+            p.play('bpz', b, st, m if m < 50 else m - 12, 2, v * a, .7); p.play('cpz', b, st, m, 2, v * a * .7, .34)
+        if strum:
+            for st, a in ((2, .95), (3, .55), (6, 1.), (7, .55)):
+                for j, k in enumerate((2, 3, 4)): p.play('strum', b, st + j * .05 + .001, t[k], 1.2, v * a, .34)
+        if mar:
+            for st, k in ((1, 3), (3, 4), (5, 3), (7, 5)): p.play('mar', b, st, t[k], 1.5, v * .8, .42)
+    def soft(b, c, v=.34, g=.3):
+        t = T[c]
+        for who, m in (('vc', t[1]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.2, v, g, att=.2, bright=1800)
+
+    A = 'F#5:1 B4:1 G5:2 G5:1 A5:1 B5:2 | A5:1 G5:1 E5:2 -:2 D5:1 E5:1 | B4:1 F#5:1 E5:1 D5:1 E5:2 G5:2 | F#5:1 E5:1 D5:4 -:2 | D5:1 A4:1 E5:2 E5:1 F#5:1 G5:2 | A5:1 G5:1 E5:2 C5:2 E5:2 | B5:1 A5:1 G5:1 F#5:1 E5:1 D5:1 A4:2 | B4:1 D5:1 G5:4 -:2'
+    HA = ['G', 'Em', 'C', 'D', 'Am', 'C', 'D', 'G']
+    CALL = 'G5:1 G5:1 A5:1 G5:1 E5:2 -:2 | -:8 | D5:1 D5:1 E5:1 D5:1 B4:2 -:2 | -:8 | A5:1 A5:1 B5:1 A5:1 G5:2 E5:2 | D5:2 G5:2 B5:4 | A5:1 G5:1 F#5:1 E5:1 D5:2 F#5:2 | G5:4 -:4'
+    BACK = '-:8 | E4:1 E4:1 F#4:1 E4:1 C4:2 -:2 | -:8 | B3:1 B3:1 D4:1 E4:1 G4:2 -:2 | -:8 | -:8 | -:8 | -:4 G4:1 G4:1 G4:2'
+    HB = ['C', 'C', 'G', 'Em', 'C', 'G', 'D', 'G']
+    # somebody starts stamping
+    for i in range(4): room(i, .75 + .08 * i, i > 0); band(i, ('G', 'G', 'C', 'D')[i], .5, i > 2, False) if i > 1 else None
+    # the first to play
+    for i, c in enumerate(HA): room(4 + i, .9); band(4 + i, c, .5)
+    p.line('cl', 4, A, .66, .85, -12, art=.86, bright=4200)
+    # the next one shows off
+    for i, c in enumerate(HA): room(12 + i, .95); band(12 + i, c, .55); soft(12 + i, c)
+    p.line('fid', 12, A, .72, .85, art=.88, bright=2400)
+    p.line('cl', 13, '-:4 G4:1 A4:1 B4:2 | -:16 | -:2 A4:1 B4:1 D5:2 -:2 | -:16 | -:4 D4:1 F#4:1 A4:2', .55, .4, art=.85, bright=3000)
+    # one calls, the table answers
+    for i, c in enumerate(HB): room(20 + i, 1.); band(20 + i, c, .58); soft(20 + i, c, .38, .36)
+    p.line('sop', 20, CALL, .8, .62, art=.84); p.line('fl', 20, CALL, .7, .3, art=.9)
+    for w, g in (('cl', .8), ('horn', .5), ('tbn', .36)): p.line(w, 20, BACK, .66, g, art=.84)
+    # only boots, claps and the marimba
+    for i, c in enumerate(('Em', 'C', 'Em', 'D')): room(28 + i, 1.15); band(28 + i, c, .5, False, False)
+    p.line('mar', 28, 'F#4:1 B3:1 G4:2 -:1 F#4:1 G4:1 B4:1 | G4:1 E4:1 C4:2 -:4 | F#4:1 B3:1 G4:2 -:1 B4:1 A4:1 G4:1 | F#4:1 A4:1 D5:1 F#5:1 A5:2 -:2', .75, 1.1, art=1); p.line('kal', 28, 'F#5:1 B4:1 G5:2 -:1 F#5:1 G5:1 B5:1 | G5:1 E5:1 C5:2 -:20', .7, .4, art=1)
+    for k in range(6): p.drum(boot, 31, 5 + k * .5, .5 + .07 * k, .6, 0, .2, k % 3)
+    # everybody knows this one
+    for i, c in enumerate(HA): room(32 + i, 1.15); band(32 + i, c, .64); soft(32 + i, c, .45, .42)
+    p.line('fid', 32, A, .75, .8, art=.88, bright=2400); p.line('sop', 32, A, .8, .5, art=.84); p.line('cl', 32, A, .7, .75, -12, art=.86, bright=4200); p.line('horn', 32, A, .6, .4, -12, art=.86)
+    for i, c in enumerate(('C', 'D')): room(40 + i, 1. - .1 * i); band(40 + i, c, .55)
+    p.line('cl', 40, 'E4:1 G4:1 C5:2 B4:1 A4:1 G4:2 | F#4:1 G4:1 A4:4 -:2', .55, .6, art=.86, bright=3000)
+    return p.mix.master(1.05, low=.7, air=.7)
+
+
 def summon_layers(out='/tmp'):
     """Two files of exactly the same length, played together: the menu's music, and the choir that is faded in over it."""
     bed, g = summon('bed'); voices = summon('voices', gain=g * 1.08); assert len(bed) == len(voices)
@@ -547,5 +612,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'tavern': tavern, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
