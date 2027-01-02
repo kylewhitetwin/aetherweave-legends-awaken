@@ -726,7 +726,7 @@ namespace Aetherweave
                 && !eng.CanTarget(actor, ActionKind.Attack, u) && !eng.CanTarget(actor, ActionKind.Skill, u) && !eng.CanTarget(actor, ActionKind.Ultimate, u))
             {
                 // a melee hero can't reach the back row while the enemy front row stands
-                AudioManager.I.Sfx("debuff");
+                AudioManager.I.Sfx("click", 0.8f);
                 GameRoot.I.Toast(actor.hero.ShortName + " fights up close: clear the front row first");
                 return;
             }
@@ -740,8 +740,8 @@ namespace Aetherweave
             if (!waiting) return;
             var u = eng.current;
             var k = (ActionKind)kind;
-            if (required >= 0 && kind != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; } // the lesson asks for one move
-            if (!eng.CanUse(u, k)) { AudioManager.I.Sfx("debuff"); return; }
+            if (required >= 0 && kind != required && Tutorial.Active) { AudioManager.I.Sfx("click", 0.8f); return; } // the lesson asks for one move
+            if (!eng.CanUse(u, k)) { AudioManager.I.Sfx("click", 0.8f); return; }
             if (BattleEngine.SingleTarget(u, k) && (selected == null || !eng.CanTarget(u, k, selected)))
             {
                 // the move can't reach the chosen enemy: it goes for the nearest one it can reach instead
@@ -933,7 +933,7 @@ namespace Aetherweave
                         break;
                     case BattleEventType.Trait:
                         if (tv != null) Popup(tv, e.text, new Color32(255, 170, 120, 255), 26);
-                        AudioManager.I.Sfx("debuff");
+                        AudioManager.I.Sfx("click", 0.8f);
                         yield return Wait(0.25f);
                         break;
                     case BattleEventType.Damage:
@@ -971,7 +971,7 @@ namespace Aetherweave
                         if (tv == null) break;
                         Popup(tv, e.text + (e.amount > 0 ? " ↑" : " ↓"), new Color32(255, 176, 224, 255), 22);
                         Rising(tv, e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 120, 110, 255), true, 4, e.amount < 0);
-                        AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); Refresh(tv);
+                        Refresh(tv);
                         if (e.amount > 0) Cheer(tv, e);
                         break;
                     case BattleEventType.Taunt:

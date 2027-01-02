@@ -376,7 +376,7 @@ namespace Aetherweave
         {
             switch (ev.what)
             {
-                case ScalesGame.What.Landed: AudioManager.I.Sfx(ev.load.scarab ? "debuff" : "heart", ev.load.scarab ? 1.3f : 1.2f - 0.15f * (int)ev.load.size); break;
+                case ScalesGame.What.Landed: AudioManager.I.Sfx(ev.load.scarab ? "hit" : "heart", ev.load.scarab ? 1.1f : 1.2f - 0.15f * (int)ev.load.size); break;
                 case ScalesGame.What.WentHome: Home(ev.load); break;
                 case ScalesGame.What.KeshLeans:
                     keshSays.text = "\"What? I'm helping.\""; AudioManager.I.Sfx("page");
@@ -390,7 +390,7 @@ namespace Aetherweave
                     break;
                 case ScalesGame.What.FeatherCame: Note("The feather! Be level when it lands.", 2f); AudioManager.I.Sfx("reveal"); break;
                 case ScalesGame.What.FeatherLanded:
-                    if (ev.points > 0) { Pop("+" + ev.points, UI.GoldBright, 0f, 80); AudioManager.I.Sfx("victory"); } else { Pop("So close!", UI.Parchment, 0f, 40); AudioManager.I.Sfx("debuff"); }
+                    if (ev.points > 0) { Pop("+" + ev.points, UI.GoldBright, 0f, 80); AudioManager.I.Sfx("victory"); } else { Pop("So close!", UI.Parchment, 0f, 40); AudioManager.I.Sfx("click", 0.8f); }
                     break;
                 case ScalesGame.What.Point: AudioManager.I.Sfx("coin", game.Lamps ? 1.35f : 1f); break;
             }

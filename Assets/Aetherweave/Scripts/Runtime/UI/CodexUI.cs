@@ -96,7 +96,7 @@ namespace Aetherweave
                 if (t == current) return;
                 if (locked)
                 {
-                    AudioManager.I.Sfx("debuff");
+                    AudioManager.I.Sfx("click", 0.8f);
                     var r = Unlocks.Of(Feature.Events);
                     GameRoot.I.Toast(r != null ? "Clear stage " + r.stage + " to unlock Daily Missions" : "Locked");
                     return;

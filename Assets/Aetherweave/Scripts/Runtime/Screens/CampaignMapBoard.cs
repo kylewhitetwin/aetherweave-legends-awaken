@@ -466,7 +466,7 @@ namespace Aetherweave
             {
                 var prev = best.index > 0 ? MapStages[best.index - 1] : null;
                 GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet");
-                AudioManager.I.Sfx("debuff");
+                AudioManager.I.Sfx("click", 0.8f);
                 return;
             }
             if (best.index == tokenAt && city == null && CityOf(best.s) != null) { EnterCity(CityOf(best.s)); return; }

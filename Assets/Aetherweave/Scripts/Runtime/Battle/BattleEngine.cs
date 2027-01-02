@@ -185,6 +185,7 @@ namespace Aetherweave
         /// <summary>True when the action helps allies (heal, shield, buff) instead of hitting foes.</summary>
         public bool allies;
         public int hits = 1;
+        public bool spreads;
         /// <summary>Frenzy: the hits land on random foes.</summary>
         public bool randomTargets;
     }
@@ -650,12 +651,15 @@ namespace Aetherweave
             return k;
         }
 
+        /// <summary>Auto leaves ready Ultimates alone (the player saves them).</summary>
+        public bool keepUlts;
+
         ActionKind AutoKind(BattleUnit u, out BattleUnit target)
         {
             target = DefaultTarget(u, ActionKind.Attack);
             // a Regrowth ultimate has no shield to give a healthy team: wait for someone to be hurt
             var ult = u.hero.ultimate;
-            if (CanUse(u, ActionKind.Ultimate) && (ult.regrow <= 0f || Allies(u).Exists(a => a.HpRatio < cfg.autoRegrowUltBelowHp))) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
+            if (!keepUlts && CanUse(u, ActionKind.Ultimate) && (ult.regrow <= 0f || Allies(u).Exists(a => a.HpRatio < cfg.autoRegrowUltBelowHp))) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
             bool healReady = CanUse(u, ActionKind.Skill) && u.hero.skill.type == SkillType.Heal;
             if (CanUse(u, ActionKind.Skill) && (u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder))
             {
@@ -1036,6 +1040,7 @@ namespace Aetherweave
         {
             var pv = new ActionPreview();
             if (u == null || !u.isHero || u.hero == null) return pv;
+            pv.spreads = !SingleTarget(u, kind) || RowOf(u, kind) == RowAttack.Sweep;   // as HeroAct
             if (target == null || target.dead || (SingleTarget(u, kind) && !CanTarget(u, kind, target))) target = DefaultTarget(u, kind);
             var c = u.hero;
             var row = RowOf(u, kind);
@@ -1149,6 +1154,9 @@ namespace Aetherweave
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
             float d = a.Stat(StatKind.ATK) * mult * DefK / (DefK + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f);
             d *= 1f - t.damageReduction;
+            if (!t.isHero && t.poisonTurns > 0) d *= 1f + cfg.poisonOpens;
+            if (t.feathers > 0 && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
+            bool was = spreading; spreading = pv.spreads; d *= WeighingDamage(a, t); spreading = was;
             if (t.defending) d *= 1f - cfg.defendDamageReduction;
             pv.targets.Add(t);
             pv.damage[t] = Mathf.Max(1, Mathf.RoundToInt(d));

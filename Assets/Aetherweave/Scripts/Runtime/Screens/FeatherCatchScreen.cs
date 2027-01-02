@@ -340,7 +340,7 @@ namespace Aetherweave
                 case FeatherGame.What.SnatcherStole: Drop(ev.drop); Pop("Hey!", UI.Parchment, ev.x, 34); break;
                 case FeatherGame.What.Drums: Note("The drums join in!", 1.2f); break;
                 case FeatherGame.What.EheCame: Note("Eh-eh!", 1.2f); AudioManager.I.Sfx("buff"); break;
-                case FeatherGame.What.SnatcherCame: Note("A Snatcher!", 1f); AudioManager.I.Sfx("debuff"); break;
+                case FeatherGame.What.SnatcherCame: Note("A Snatcher!", 1f); AudioManager.I.Sfx("click", 0.8f); break;
                 case FeatherGame.What.SnatcherCaught: Pop("+5", UI.Gold, ev.x, 60); AudioManager.I.Sfx("impact"); heroScale = 1.18f; break;
                 case FeatherGame.What.Golden: Note("The golden feather!", 1.6f); AudioManager.I.Sfx("reveal"); break;
             }

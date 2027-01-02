@@ -1,7 +1,7 @@
 """Paints Resources/Textures/Lodge3D/tex_fx_elements.png: the shapes the element hits are made of (8 x 8: cells 0-31 fill the left half, four across; 32 on the right half).
 0-2 flame, full to dying  3 smoke | 4 water crown  5 drop  6 water slash  7 foam | 8 claw of leaves' green  9-10 leaves  11 plain swing | 12 sun rays  13 lance of light  14 threads pulled tight  15 needle
 16 woven shield  17 its broken thread  18 carved arrow up, gold  19 carved arrow down, wine | 20 jade flower  21 petal  22 twinkle  23 poison bubble | 24 dizzy star  25 seal knot  26 binding thread  27 ward feather | 28 ring of leaves  29 ring of rays, gold  30 ring of rays, wine  31 crackle
-32 feathered shield (taunt)  33 crossed obsidian swords (counter)  34 hunter's mark  35 ring of thorns | 36 warning ring  37 dark flame  38 crack of light  39 rose flame"""
+32 feathered shield (taunt)  33 crossed obsidian swords (counter)  34 hunter's mark  35 ring of thorns | 36 warning ring  37 dark flame  38 crack of light  39 rose flame | 40 weak to you  41 resists you"""
 import numpy as np, sys
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G, map_coordinates
@@ -154,6 +154,10 @@ u = (X+1)/2; h = .02+.34*u**1.3; e = np.abs(Y)/h; a = (np.exp(-(e/.55)**2)*.8+np
 # 39 a rose flame, for fire that is a gift
 up = (Y+.9)/1.8; wob = (noise(1.6, 151, 4, 1, .8)-.5)*.35*1.5*up; body = .50*np.sqrt(np.clip(up*2.6, 0, 1))*np.clip(1-up, 0, 1)**.75*1.35; d = (body-np.abs(X+wob+.08*np.sin(up*5)))/.44; d = np.where((up > 0) & (up < 1), d, -1)*ss(0, .06, up)
 im = layers(np.clip(d, -1, 1), [(0, (.50, .04, .22)), (.12, (.96, .22, .44)), (.34, (1, .54, .44)), (.58, (1, .84, .50)), (.8, (1, .99, .88))]); im[..., 3] *= ss(-.90, -.40, Y); put(39, im)
+# 40, 41 the battle screen's arrows: weak to you, resists you
+for i, up_, rim_, face in ((40, 1, (.30, .78, .32), [(0, (.10, .40, .12)), (.3, (.42, .92, .40)), (.8, (.86, 1, .78))]), (41, -1, (.58, .52, .46), [(0, (.28, .24, .20)), (.3, (.66, .60, .53)), (.8, (.90, .86, .80))])):
+    y = Y*up_; head = np.minimum((.64-y)-np.abs(X)*1.12, y-.02); stem = np.minimum.reduce([.17-np.abs(X), .10-y, y+.58]); im = flat((.07, .045, .035), ss(.97, .94, R)*.97); im = over(im, layers((.075-np.abs(R-.88))/.05, [(0, tuple(c*.5 for c in rim_)), (.4, rim_)])); put(i, over(im, layers(np.maximum(head, stem)/.12, face)))
+
 
 im = out.copy(); m = G(im[..., 3:], (3, 3, 0)) if 0 else None
 rgb = im[..., :3]; a = im[..., 3:]; blur = G(rgb*a, (6, 6, 0))/np.maximum(G(a, (6, 6, 0)), 1e-3); rgb = np.where(a > .02, rgb, blur)   # colour under the clear parts, so edges don't go dark
