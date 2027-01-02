@@ -131,7 +131,7 @@ namespace Aetherweave
             if (IntroPlaying) { intro.Skip(); return; }   // the first tap finishes the opening
             if (leaving >= 0) { if (gate != null) gate.Leave(); return; }   // a second tap goes straight in
             leaving = Time.unscaledTime;
-            var e = Game.DB != null ? Game.DB.Sound("reveal5") : null; AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/UI/title_begin"), e != null ? e.volume : 1f);   // its own sound, not the summon's conch (Kyle, 2 Jan 2027)
+            AudioManager.I.Sfx("reveal5");
             if (gate != null) gate.Leave();
         }
 
