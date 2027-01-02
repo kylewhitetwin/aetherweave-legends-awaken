@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace Aetherweave
@@ -47,6 +48,7 @@ namespace Aetherweave
         /// toRight: which way the blow goes; the claws curve into the target (Kyle, 1 Jan: they were the wrong way round).</summary>
         public void Impact(Vector3 pos, Vector3 feet, Element element, bool big, bool toRight)
         {
+            Say(element, "_hit", big ? 1f : 0.8f);
             float way = toRight ? 1f : -1f;
             float k = big ? 1.4f : 1f; var col = ElementInfo.Color(element);
             switch (element)
@@ -78,7 +80,7 @@ namespace Aetherweave
                 case Element.Verdant:
                 {
                     Flash(pos, new Color(0.45f, 1f, 0.35f), k * 0.85f);
-                    for (int i = 0; i < 3; i++) { var s = Cut(Shape.Claw, pos + new Vector3((-0.86f + 0.34f * i) * way, -0.58f + 0.24f * i, 0f) * k, 0.26f * k, 1.9f * k, 3.0f * k); s.rot = -0.85f * way; s.flip = toRight; s.fadeOut = 0.4f; s.delay = 0.035f * i; s.aspect = 1.1f; s.bias = 0.9f; Add(s); }
+                    for (int i = 0; i < 3; i++) { var s = Cut(Shape.Claw, pos + new Vector3((-0.86f + 0.34f * i) * way, -0.34f + 0.24f * i, 0f) * k, 0.26f * k, 1.9f * k, 3.0f * k); s.rot = -0.85f * way; s.flip = toRight; s.fadeOut = 0.4f; s.delay = 0.035f * i; s.aspect = 1.1f; s.bias = 0.9f; Add(s); }
                     for (int i = 0; i < (big ? 14 : 9); i++) { var l = Cut(i % 2 == 0 ? Shape.LeafA : Shape.LeafB, pos, R(0.65f, 1.0f), R(0.45f, 0.72f) * k, R(0.38f, 0.5f)); l.vel = Round(0.8f, 0.45f) * R(3.0f, 5.6f) * k; l.drag = 2.6f; l.gravity = 2.2f; l.rot = R(0f, 6.28f); l.spin = R(-9f, 9f); l.fadeOut = 0.65f; l.delay = 0.03f; Add(l); }
                     Sparks(pos, new Color(0.80f, 1f, 0.45f, 1f), new Color(0.40f, 0.95f, 0.35f, 1f), big ? 9 : 5, 8f, 0.15f, 8f, k);
                     break;
@@ -112,10 +114,28 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>Burn or poison biting at the start of a turn: a small flare on him, nothing flies.</summary>
+        public void Bite(Vector3 pos, Element element)
+        {
+            var col = ElementInfo.Color(element); Flash(pos, col, 0.6f);
+            if (element == Element.Ember) for (int i = 0; i < 4; i++) { var p = Cut(i % 2 == 0 ? Shape.FlameA : Shape.FlameB, pos + new Vector3(R(-0.5f, 0.5f), R(-0.6f, 0.2f), 0f), R(0.3f, 0.5f), 0.35f, R(0.6f, 0.9f)); p.frames = 2; p.vel = Vector3.up * R(0.8f, 1.8f); p.delay = 0.05f * i; p.fadeOut = 0.5f; Add(p); }
+            else for (int i = 0; i < 6; i++) { var p = Make(SoftB, pos + new Vector3(R(-0.5f, 0.5f), R(-0.6f, 0.3f), 0f), new Color(col.r, col.g, col.b, 0.8f), R(0.4f, 0.7f), 0.28f, 0.12f); p.vel = Vector3.up * R(0.6f, 1.5f); p.delay = 0.04f * i; p.fadeIn = 0.2f; p.bias = 0.7f; Add(p); }
+        }
+
+        [AutoStaticsCleanup] static readonly System.Collections.Generic.Dictionary<string, AudioClip> sounds = new System.Collections.Generic.Dictionary<string, AudioClip>();
+        float lastSaid; string lastKey;
+        /// <summary>The element's own sound (Resources/Audio/Elements, made by Tools/art/stage3d/element_sounds.py), a little different each time.</summary>
+        void Say(Element element, string what, float volume)
+        {
+            string key = element.ToString().ToLowerInvariant() + what; float now = Time.unscaledTime; if (key == lastKey && now - lastSaid < 0.07f) return; lastKey = key; lastSaid = now;
+            AudioClip c; if (!sounds.TryGetValue(key, out c)) { c = Resources.Load<AudioClip>("Audio/Elements/" + key); sounds[key] = c; }
+            if (c != null && AudioManager.I != null) AudioManager.I.PlayClip(c, volume, R(0.95f, 1.06f));
+        }
+
         /// <summary>A ranged shot, by element, from one fighter to the other.</summary>
         public void Bolt(Vector3 from, Vector3 to, Element element, float seconds)
         {
-            var b = new Shot { from = from, to = to, col = ElementInfo.Color(element), seconds = Mathf.Max(0.02f, seconds), element = (int)element }; bolts.Add(b);
+            var b = new Shot { from = from, to = to, col = ElementInfo.Color(element), seconds = Mathf.Max(0.02f, seconds), element = (int)element }; bolts.Add(b); Say(element, "_shot", 0.7f);
             var puff = Make(SoftB, from, new Color(b.col.r, b.col.g, b.col.b, 0.7f), 0.2f, 0.6f, 1.8f); puff.bias = 0.6f; Add(puff);
         }
 
