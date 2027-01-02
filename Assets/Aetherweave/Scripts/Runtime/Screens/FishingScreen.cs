@@ -184,7 +184,7 @@ namespace Aetherweave
         void Hud()
         {
             UI.Clear(hud);
-            var back = UI.Button(hud, "‹ City", () => GameRoot.I.Navigate(ScreenId.HearthMap), BtnStyle.Dark, 30);
+            var back = UI.Button(hud, GameLab.On ? "‹ Lab" : "‹ City", () => GameRoot.I.Navigate(ScreenId.HearthMap), BtnStyle.Dark, 30);
             UI.Place((RectTransform)back.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(210, 100));
             var plate = UI.Image(hud, new Color(0.07f, 0.045f, 0.03f, 0.88f), UI.Pill, "Plate"); plate.raycastTarget = false;
             UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(262, -16), new Vector2(430, 100));
@@ -229,7 +229,7 @@ namespace Aetherweave
 
         void NextTime()
         {
-            HearthCity.TestHour = time == HearthPlaces.Time.Dawn ? 12 : time == HearthPlaces.Time.Day ? 18 : time == HearthPlaces.Time.Dusk ? 22 : 6;
+            HearthCity.TestHour = time == HearthPlaces.Time.Dawn ? 12 : time == HearthPlaces.Time.Day ? 18 : time == HearthPlaces.Time.Dusk ? 22 : 6; if (GameLab.On) GameLab.Hour = HearthCity.TestHour;
             GameRoot.I.Navigate(ScreenId.Fishing, from);
         }
 
@@ -349,7 +349,7 @@ namespace Aetherweave
                 if (c != null) BallCourtScreen.Face(row.transform, c, new Vector2(64, 0), 90);
                 var n = UI.Text(row.transform, c != null ? c.ShortName : "On your own", 32, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); n.raycastTarget = false; UI.Fill(n.rectTransform, 128, 8, 24, 56);
                 var d = UI.Text(row.transform, c != null ? Fishing.Helps(Game.Card(c.id)) : "Just you and the water.", 27, UI.Ink, TextAnchor.MiddleLeft); d.raycastTarget = false; UI.Fill(d.rectTransform, 128, 54, 24, 12);
-                UI.Click(row, () => { if (on) { Shut(); return; } Game.Save.fishPal = c != null ? Game.Card(c.id) : "alone"; Game.Commit(); GameRoot.I.Navigate(ScreenId.Fishing, from); });
+                UI.Click(row, () => { if (on) { Shut(); return; } Fishing.Bring(c != null ? Game.Card(c.id) : "alone"); GameRoot.I.Navigate(ScreenId.Fishing, from); });
             }
         }
 
@@ -360,7 +360,7 @@ namespace Aetherweave
             if (Landing) return;
             int got = 0; foreach (var k in Fishing.All) if (Fishing.Look(k.id).total > 0) got++;
             var box = Sheet("Fish book", 1560, H - 30f);
-            var n = UI.Text(box, got + " of " + Fishing.All.Count + " caught.  Fish you keep make good gifts: " + (Fishing.GiftsLeft > 0 ? Fishing.GiftsLeft + " more today." : "no more today."), 27, UI.Mute, TextAnchor.MiddleLeft); Row(n.rectTransform, 46, -106, 260, 40);
+            var n = UI.Text(box, got + " of " + Fishing.All.Count + " caught.  " + (GameLab.On ? "This is the lab\u2019s book. It isn\u2019t kept." : "Fish you keep make good gifts: " + (Fishing.GiftsLeft > 0 ? Fishing.GiftsLeft + " more today." : "no more today.")), 27, UI.Mute, TextAnchor.MiddleLeft); Row(n.rectTransform, 46, -106, 260, 40);
             var area = UI.Fill(UI.Node("List", box), 30, 156, 24, 26); var list = UI.Scroll(area, 14, 8); UI.AddScrollBar(list);
             float cw = (Mathf.Min(1560f, W - 60f) - 30f - 24f - 60f - 3f * 14f) / 4f;
             for (int s = 0; s < 3; s++)

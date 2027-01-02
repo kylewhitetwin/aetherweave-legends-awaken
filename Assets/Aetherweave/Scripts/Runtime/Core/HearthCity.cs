@@ -28,7 +28,7 @@ namespace Aetherweave
 
         /// <summary>The map's test button: another hour than the clock's (-1: the clock's).</summary>
         [AutoStaticsCleanup] public static int TestHour = -1;
-        public static int Hour { get { return TestHour >= 0 && Switch ? TestHour : DateTime.Now.Hour; } }
+        public static int Hour { get { return TestHour >= 0 && (Switch || GameLab.On) ? TestHour : DateTime.Now.Hour; } }
         public static HearthPlaces.Time Time { get { return HearthPlaces.At(Hour); } }
 
         // ---------- the places ----------
@@ -493,7 +493,7 @@ namespace Aetherweave
         public static void Route(ref ScreenId id, ref object arg, ScreenId current, GameScreen screen)
         {
             if (id == ScreenId.HearthMap && !On) { id = ScreenId.Interact; arg = null; return; }   // Act 2, or switched off meanwhile
-            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt || id == ScreenId.YourRoom || id == ScreenId.Fishing) && !On) { id = ScreenId.Interact; arg = null; return; }
+            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt || id == ScreenId.YourRoom || id == ScreenId.Fishing) && !On && !GameLab.On) { id = ScreenId.Interact; arg = null; return; }
             if (!On) return;
             if (id == ScreenId.InteractRoom)
             {

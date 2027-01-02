@@ -338,8 +338,8 @@ namespace Aetherweave
         void End()
         {
             finished = true;
-            bool home = game.Finished; int before = EventSys.LevelBest(e, Level); bool nextShut = Level < RapidsGame.Levels.Length - 1 && EventSys.Save(e).miniLevel <= Level;
-            var next = EventSys.WaitingStory(e);   // the scene that waits for this game
+            bool home = game.Finished; int before = EventSys.LevelBest(e, Level); bool nextShut = !GameLab.On && Level < RapidsGame.Levels.Length - 1 && EventSys.Save(e).miniLevel <= Level;
+            var next = GameLab.On ? null : EventSys.WaitingStory(e);   // the scene that waits for this game
             var lines = EventSys.SubmitRun(e, Level, game.Score, home, game.Clean);
             bool opens = next != null && EventSys.Unlocked(e, next) && !EventSys.Cleared(e, next);
             AudioManager.I.Sfx(home || lines.Count > 0 ? "victory" : "defeat");

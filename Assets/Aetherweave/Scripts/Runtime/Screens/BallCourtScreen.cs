@@ -88,11 +88,11 @@ namespace Aetherweave
         {
             if (lobby != null) Object.Destroy(lobby.gameObject);
             lobby = UI.Fill(UI.Node("Lobby", root));
-            var back = UI.Button(lobby, "‹ City", () => GameRoot.I.Navigate(ScreenId.HearthMap), BtnStyle.Dark, 30);
+            var back = UI.Button(lobby, GameLab.On ? "‹ Lab" : "‹ City", () => GameRoot.I.Navigate(ScreenId.HearthMap), BtnStyle.Dark, 30);
             UI.Place((RectTransform)back.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(210, 100));
             var plate = Plate(lobby, new Vector2(0, 1), new Vector2(262, -16), new Vector2(480, 100));
             var t = UI.Text(plate.transform, "The Ball Court", 36, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(t.rectTransform, 20, 6, 20, 42);
-            var sub = UI.Text(plate.transform, !BallCourt.BondToday ? "Today\u2019s bond is done. Play for fun." : two ? "+" + BallCourt.TeamBond + " bond each for today\u2019s first match" : "+" + BallCourt.MatchBond + " bond for today\u2019s first match", 23, UI.Mute, TextAnchor.MiddleCenter);
+            var sub = UI.Text(plate.transform, GameLab.On ? "The lab: nothing is kept" : !BallCourt.BondToday ? "Today\u2019s bond is done. Play for fun." : two ? "+" + BallCourt.TeamBond + " bond each for today\u2019s first match" : "+" + BallCourt.MatchBond + " bond for today\u2019s first match", 23, UI.Mute, TextAnchor.MiddleCenter);
             UI.Fill(sub.rectTransform, 16, 56, 16, 8);
             if (foe == null) return;
             if (players.Count > 2)

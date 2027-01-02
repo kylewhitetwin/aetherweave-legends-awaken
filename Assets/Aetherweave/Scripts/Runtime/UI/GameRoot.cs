@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame, HearthMap, CityPlace, BallCourt, YourRoom, Fishing }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame, HearthMap, CityPlace, BallCourt, YourRoom, Fishing, GameLab }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -457,6 +457,7 @@ namespace Aetherweave
                 if (hc != null && Game.Save != null && Game.Owned(hc.id) != null) { id = ScreenId.InteractRoom; arg = hc; }
                 else { id = ScreenId.Interact; arg = null; }
             }
+            GameLab.Route(ref id, ref arg, CurrentId);   // the minigame lab (Test mode)
             HearthCity.Route(ref id, ref arg, CurrentId, current);   // the Hearth on the city map (beta)
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
@@ -499,6 +500,7 @@ namespace Aetherweave
                 case ScreenId.HearthMap: current = new CampaignMapScreen(true); break;
                 case ScreenId.CityPlace: current = new CityPlaceScreen(arg as string); break;
                 case ScreenId.YourRoom: current = new YourRoomScreen(); break;
+                case ScreenId.GameLab: current = new GameLabScreen(); break;
                 case ScreenId.Fishing: current = new FishingScreen(arg as string); break;
                 case ScreenId.BallCourt: current = new BallCourtScreen(arg as CharacterData); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
@@ -888,6 +890,7 @@ namespace Aetherweave
                 pg = pages[5];
                 var see = UI.Button(SettingRow(pg, LoginUI.Title, "See the next hero's greeting. It gives nothing."), "Show", () => { close(); LoginUI.Show(Mathf.Max(1, Game.Save.loginDay), true); }, BtnStyle.Dark, 32);
                 UI.Place(see.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-26, 0), new Vector2(230, 112));
+                TestButton(pg, "Minigame lab", "Every minigame, with dials for how it feels. Nothing counts.", () => { close(); GameRoot.I.Navigate(ScreenId.GameLab); });
                 TestButton(pg, "Your birthday", "The bundle of letters, as if it were today. Its gift is real.", () => { close(); MailSys.Send(Birthdays.Bundle(Game.OwnedCharacters(), "")); MailUI.Show(); });
                 TestButton(pg, "A hero's birthday", "The next hero's letter. Its gift is real.", () => { close(); var who = Game.OwnedCharacters().FindAll(w => BirthdayLetters.Get(w.FormGroup) != null); MailSys.Send(Birthdays.His(who[testBorn++ % who.Count], "")); MailUI.Show(); });
                 TestButton(pg, "A letter comes", "Mapach runs in with it at Home. It gives nothing.", () => { close(); MailRunner.Try(); });
@@ -1166,6 +1169,7 @@ namespace Aetherweave
                 case ScreenId.Interact: Navigate(HearthCity.On ? ScreenId.HearthMap : ScreenId.Heroes); return true;
                 case ScreenId.HearthMap: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.CityPlace: case ScreenId.YourRoom: Navigate(ScreenId.HearthMap); return true;
+                case ScreenId.GameLab: Navigate(ScreenId.Home); return true;
                 case ScreenId.Fishing: { var fishing = current as FishingScreen; if (fishing == null || !fishing.CloseSheet()) Navigate(ScreenId.HearthMap); return true; }
                 case ScreenId.BallCourt: { var court = current as BallCourtScreen; if (court == null || !court.StopPlaying()) Navigate(ScreenId.HearthMap); return true; }
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;

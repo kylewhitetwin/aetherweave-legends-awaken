@@ -134,11 +134,12 @@ namespace Aetherweave
             return (Game.Save.court != null ? Game.Save.court.Find(x => x.id == id) : null) ?? new CourtScore { id = id };
         }
 
-        public static bool BondToday { get { return Game.Save.courtDay != Game.Today; } }
+        public static bool BondToday { get { return !GameLab.On && Game.Save.courtDay != Game.Today; } }
 
         /// <summary>A match is over: the record, and the bond if it was the day's first. Returns what to say about the bond.</summary>
         public static string Finish(BallMatch m, bool won, bool ring)
         {
+            if (GameLab.On) return "The lab: nothing is kept.";
             var s = Game.Save; var foe = m.Foes[0].c;
             if (m.Mate == null) { var r = Score(foe); if (won) r.won++; else r.lost++; if (ring) r.ring = true; }
             else { var r = Score(m.Mate); if (won) r.withWon++; else r.withLost++; }
@@ -227,20 +228,20 @@ namespace Aetherweave
             Serve(mode == Mode.Watch ? "Watch the ring close in. Don\u2019t tap yet." : mode == Mode.Try ? "Tap when the ring touches the ball." : "First to " + BallCourt.ToWin + ". Tap the side you want to hit it to.", Tone.Plain);
         }
 
-        readonly System.Random dice;
+        readonly System.Random dice; readonly float speed = GameLab.By("court.speed"), window = GameLab.By("court.window");   // the lab's dials, 1 in the game
         float Roll() { return (float)dice.NextDouble(); }
         float Between(float a, float b) { return a + (b - a) * Roll(); }
 
         bool Two { get { return Mate != null; } }
         /// <summary>How far off a tap may be, in seconds: stronger heroes leave you less. Perfect is two fifths of it.</summary>
-        public float Good { get { return 0.26f - 0.15f * By.style.skill; } }
+        public float Good { get { return (0.26f - 0.15f * By.style.skill) * window; } }
         public const float PerfectShare = 0.4f;
         static float Pace(BallCourt.Style s) { return 1.75f - 0.4f * s.skill; }
 
         void Serve(string say, Tone tone)
         {
             By = Foes[dice.Next(Foes.Count)];
-            phase = Phase.Pause; wait = 1.7f; t = 0f; flight = Pace(By.style); tapped = glow = hard = pass = false; bank = 0; Rally = 0;
+            phase = Phase.Pause; wait = 1.7f; t = 0f; flight = Pace(By.style) / speed; tapped = glow = hard = pass = false; bank = 0; Rally = 0;
             from = new Vector2(Mid + By.x, FarY); to = new Vector2(Mid, NearY);
             Said(say, tone);
         }
@@ -261,7 +262,7 @@ namespace Aetherweave
             }
             float side = !play ? 0f : Two ? Between(-10f, s.wide) : Between(-s.wide, s.wide);
             from = new Vector2(Mid + By.x, FarY); to = pass ? Beside : new Vector2(Mid + side, NearY);
-            phase = Phase.In; t = 0f; tapped = pass; bounced = told = false; cur = Mathf.Max(0.55f, flight * time);
+            phase = Phase.In; t = 0f; tapped = pass; bounced = told = false; cur = Mathf.Max(0.55f / speed, flight * time);
             By.lean = to.x - Mid > By.x ? 14f : -14f; By.hop = 1f; burst = 0f; shake = hard ? 9f : 0f;
             foreach (var f in Foes) { f.to = f.home + (f.x - f.home) * (Two ? 0.35f : 0.5f); f.pace = 260f; }
             Struck(hard ? 0.95f : 0.4f, false);

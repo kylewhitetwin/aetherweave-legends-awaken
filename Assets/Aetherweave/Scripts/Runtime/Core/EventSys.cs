@@ -217,6 +217,7 @@ namespace Aetherweave
         /// <summary>Records a score and claims any new milestone rewards. Returns the reward lines.</summary>
         public static List<string> SubmitScore(EventData e, int score, bool finished = false)
         {
+            if (GameLab.On) return new List<string>();   // the lab keeps nothing
             var s = Save(e);
             s.miniPlays++; if (finished) s.miniDone = true;
             if (score > s.bestScore) s.bestScore = score;
@@ -250,6 +251,7 @@ namespace Aetherweave
         /// <summary>Records a run on a level (0 to 2): its best score, the next level opened, and its prizes once each. Returns the prize lines.</summary>
         public static List<string> SubmitRun(EventData e, int level, int score, bool finished, bool clean)
         {
+            if (GameLab.On) return new List<string>();
             var s = Save(e);
             if (s.miniBest == null) s.miniBest = new List<int>();
             while (s.miniBest.Count <= level) s.miniBest.Add(0);

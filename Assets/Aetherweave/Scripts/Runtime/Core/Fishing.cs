@@ -102,13 +102,13 @@ namespace Aetherweave
 
         /// <summary>Test mode: every place is open.</summary>
         [AutoStaticsCleanup] public static bool TestOpen;
-        public static bool Open(Spot s) { return (TestOpen && TestMode.On) || Has(s) >= Needs(s); }
+        public static bool Open(Spot s) { return GameLab.On || (TestOpen && TestMode.On) || Has(s) >= Needs(s); }
 
         /// <summary>Where you fished last.</summary>
         public static Spot Last
         {
-            get { var s = (Spot)Mathf.Clamp(Game.Save.fishSpot, 0, 2); return Open(s) ? s : Spot.Canals; }
-            set { Game.Save.fishSpot = (int)value; }
+            get { var s = (Spot)Mathf.Clamp(GameLab.On ? GameLab.Spot : Game.Save.fishSpot, 0, 2); return Open(s) ? s : Spot.Canals; }
+            set { if (GameLab.On) GameLab.Spot = (int)value; else Game.Save.fishSpot = (int)value; }
         }
 
         // ---------- who sits with you ----------
@@ -137,18 +137,30 @@ namespace Aetherweave
         /// <summary>Whoever came last, or whoever is fishing now, or the first.</summary>
         public static CharacterData Pal()
         {
-            var l = Pals(); var s = Game.Save;
-            if (s.fishPal == "alone" || l.Count == 0) return null;
-            return l.Find(c => Game.Card(c.id) == s.fishPal) ?? l.Find(c => From(HearthCity.WhereIs(c))) ?? l[0];
+            var l = Pals(); string with = GameLab.On ? GameLab.Pal : Game.Save.fishPal;
+            if (with == "alone" || l.Count == 0) return null;
+            return l.Find(c => Game.Card(c.id) == with) ?? l.Find(c => From(HearthCity.WhereIs(c))) ?? l[0];
         }
 
+        /// <summary>Who comes from now on (a card id, or "alone").</summary>
+        public static void Bring(string card) { if (GameLab.On) { GameLab.Pal = card; return; } Game.Save.fishPal = card; Game.Commit(); }
+
         // ---------- the fish book ----------
+
+        /// <summary>The book being written in: yours, or the lab's, which is forgotten.</summary>
+        static List<FishLog> Log
+        {
+            get
+            {
+                if (GameLab.On) { if (GameLab.Fish == null) GameLab.Fish = new List<FishLog>(); return GameLab.Fish; }
+                if (Game.Save.fish == null) Game.Save.fish = new List<FishLog>(); return Game.Save.fish;
+            }
+        }
 
         /// <summary>What the book says of a fish (never null; only written to the save once one is caught).</summary>
         public static FishLog Look(string id)
         {
-            var s = Game.Save; if (s.fish == null) s.fish = new List<FishLog>();
-            foreach (var f in s.fish) if (f.id == id) return f;
+            foreach (var f in Log) if (f.id == id) return f;
             return new FishLog { id = id };
         }
 
@@ -159,12 +171,12 @@ namespace Aetherweave
         {
             var s = Game.Save; var c = new Catch { kind = k, cm = Mathf.Max(1, Mathf.RoundToInt(cm)) };
             bool lake = Open(Spot.Lake), sea = Open(Spot.Seaside);
-            var log = Look(k.id); if (!s.fish.Contains(log)) s.fish.Add(log);
+            var log = Look(k.id); if (!Log.Contains(log)) Log.Add(log);
             c.isNew = log.total == 0; c.biggest = !c.isNew && c.cm > log.best;
             log.total++; log.best = Mathf.Max(log.best, c.cm);
             if (!lake && Open(Spot.Lake)) c.opened = Spot.Lake; else if (!sea && Open(Spot.Seaside)) c.opened = Spot.Seaside;
             var own = pal != null ? Game.Owned(pal.id) : null;
-            if (own != null && s.fishDay != Game.Today && HearthCity.TestHour < 0)
+            if (own != null && !GameLab.On && s.fishDay != Game.Today && HearthCity.TestHour < 0)
             {
                 s.fishDay = Game.Today;
                 if (own.bond < Game.BondCap(own.id)) { bool up = Game.AddBond(pal.id, FirstBond); c.bond = "+" + FirstBond + " bond with " + pal.ShortName + (up ? ". It rose to " + own.bond + "!" : ""); }
@@ -173,13 +185,13 @@ namespace Aetherweave
             return c;
         }
 
-        public static void Keep(Kind k) { var log = Look(k.id); if (!Game.Save.fish.Contains(log)) return; log.have++; Game.Commit(); }
+        public static void Keep(Kind k) { var log = Look(k.id); if (!Log.Contains(log)) return; log.have++; Game.Commit(); }
 
         // ---------- fish as gifts ----------
 
         static void Fresh() { var s = Game.Save; if (s.fishGave == null) s.fishGave = new List<string>(); if (s.fishGaveDay == Game.Today) return; s.fishGaveDay = Game.Today; s.fishGave.Clear(); }
 
-        public static int GiftsLeft { get { Fresh(); return Mathf.Max(0, GiftsADay - Game.Save.fishGave.Count); } }
+        public static int GiftsLeft { get { if (GameLab.On) return 0; Fresh(); return Mathf.Max(0, GiftsADay - Game.Save.fishGave.Count); } }
 
         /// <summary>What a fish gives (twice on his birthday, as every gift).</summary>
         public static int GiftBond(Kind k, CharacterData c) { return gift[k.rarity] * (c != null && Birthdays.IsHis(Game.Card(c.id), Game.Clock) ? Birthdays.GiftBondTimes : 1); }
@@ -228,11 +240,13 @@ namespace Aetherweave
 
         public Action<string, string> Said; public Action<float, float, int> Splash; public Action<string> Sound; public Action<Shadow> Landed;
 
+        readonly float fight, tapTime, reelSpeed, rare;   // the lab's dials, 1 in the game
         readonly System.Random dice; Shadow pick; bool close; int nibbles; float wait, nextAt, slack, quietTill, foughtAt;
 
         public FishingTrip(Fishing.Spot spot, HearthPlaces.Time time, string pal, int seed, float seenLeft = 0f, float seenRight = 1f, float near = 0.8f)
         {
             this.spot = spot; this.time = time; this.pal = pal ?? ""; dice = new System.Random(seed);
+            fight = GameLab.By("fish.fight"); tapTime = GameLab.By("fish.tap"); reelSpeed = GameLab.By("fish.reel"); rare = GameLab.By("fish.rare");
             left = Mathf.Max(spot == Fishing.Spot.Canals ? 0.3f : spot == Fishing.Spot.Lake ? 0.24f : 0.16f, seenLeft);
             right = Mathf.Min(spot == Fishing.Spot.Canals ? 0.72f : spot == Fishing.Spot.Lake ? 0.78f : 0.82f, seenRight);
             this.near = Mathf.Clamp(near, 0.66f, 0.82f);
@@ -246,7 +260,7 @@ namespace Aetherweave
         void Play(string s) { if (Sound != null) Sound(s); }
 
         static readonly float[] odds = { 52f, 30f, 11f, 4f, 1.2f };
-        float Odds(Fishing.Kind k) { return odds[k.rarity] * (pal == "finn" && k.rarity == 0 ? 0.35f : 1f); }
+        float Odds(Fishing.Kind k) { return odds[k.rarity] * (k.rarity >= 2 ? rare * rare : 1f) * (pal == "finn" && k.rarity == 0 ? 0.35f : 1f); }
 
         /// <summary>A fish of this place at this hour, by how rare it is.</summary>
         public Fishing.Kind Roll()
@@ -332,7 +346,7 @@ namespace Aetherweave
             while (fish.Count < Shoal) Add(Roll(), true);
             if (state == State.Cast && T > Flight) Land();
             else if (state == State.Wait) Wait(dt);
-            else if (state == State.Bite) { on.beat += dt * 14f; if (T > patience[on.kind.rarity]) { Scare(on); Idle("It took the bait and left.", "Tap the moment the float goes under."); } }
+            else if (state == State.Bite) { on.beat += dt * 14f; if (T > patience[on.kind.rarity] * tapTime) { Scare(on); Idle("It took the bait and left.", "Tap the moment the float goes under."); } }
             else if (state == State.Reel) Reel(dt);
         }
 
@@ -376,7 +390,7 @@ namespace Aetherweave
             int r = on.kind.rarity; on.beat += dt * (fighting ? 22f : 9f);
             if (T > nextAt) { fighting = !fighting; nextAt = T + (fighting ? R(0.7f, 1.1f + r * 0.18f) : R(1.1f, 2.2f)); if (fighting) { foughtAt = T; Ring(hookX, hookY, 3); Play("fight"); } }   // the pull builds up, so there is time to let go
             if (T >= quietTill) { if (fighting) Say("It fights! Let go!", "Too much strain and the line snaps."); else Say("Hold to reel", "A slack line lets it slip off."); }
-            if (held) { strain += (fighting ? Mathf.Lerp(0.27f, 1.15f, (T - foughtAt) / 0.35f) : 0.27f) * Strain * dt; if (!fighting) away -= pull[r] * dt; }
+            if (held) { strain += (fighting ? Mathf.Lerp(0.27f, 1.15f * fight, (T - foughtAt) / 0.35f) : 0.27f) * Strain * dt; if (!fighting) away -= pull[r] * reelSpeed * dt; }
             else { strain -= (fighting ? 0.2f : 0.55f) * dt; away = Mathf.Min(1f, away + (fighting ? 0.07f : 0.015f) * dt); }
             strain = Mathf.Max(0f, strain); slack = strain <= 0f ? slack + dt : 0f;
             float e = 1f - away; hookX = Mathf.Lerp(fromX, 0.5f, e * 0.8f) + Mathf.Sin(T * (fighting ? 7f : 2f)) * (fighting ? 0.02f : 0.007f); hookY = Mathf.Lerp(fromY, near + 0.02f, e);
