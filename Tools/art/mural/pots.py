@@ -15,6 +15,8 @@ rng = np.random.default_rng(4); g = nd.gaussian_filter(rng.standard_normal((H, W
 clay = np.array([186, 98, 56.]); c = clay * light[..., None]
 band = (y > 104) & (y < 142); c[band] = np.array([240, 212, 160.]) * light[band][:, None] * .92
 t = (u * 7 + 20) % 1; step = band & (y > 111) & (y < 135) & (((t < .5) & (y > 123)) | ((t >= .5) & (y <= 123)) | (abs(y - 123) < 2.4)); c[step] = np.array([150, 44, 28.]) * light[step][:, None]
+# a pale patch for its number
+qx, qy = abs(x - cx), abs(y - 147); plate = np.hypot(np.maximum(qx - 48, 0), np.maximum(qy - 32, 0)); c[plate < 17] = [60, 28, 14]; n2 = plate < 14; c[n2] = np.array([243, 226, 188.]) * (.94 + .06 * light[n2])[:, None]
 lip = ((x - cx) / 104) ** 2 + ((y - 54) / 30) ** 2; r = (lip < 1); c[r] = (clay * 1.18)[None] * (.9 + .2 * (54 - y[r]) / 30)[:, None]
 well = ((x - cx) / 90) ** 2 + ((y - 56) / 23) ** 2 < 1; c[well] = [66, 32, 18]
 edge = body & ~nd.binary_erosion(body, iterations=int(2.6 * S)); c[edge] = [52, 24, 14]

@@ -143,11 +143,15 @@ namespace Aetherweave
             public bool Done { get { return sent >= order.Length; } }
         }
 
+        /// <summary>How much later the paint comes to a pixel than it would in a perfect circle; worked out once, since a patch has up to half a million.</summary>
+        [NoAutoStaticsCleanup] static readonly byte[] uneven = Uneven();
+        static byte[] Uneven() { var b = new byte[128 * 128]; const double t = Math.PI * 2 / 128; for (int i = 0; i < b.Length; i++) { int px = i & 127, py = i >> 7; b[i] = (byte)Math.Round(12 + 7 * Math.Sin(2 * t * px + 2 * Math.Sin(t * py)) + 5 * Math.Sin(3 * t * py + t * px)); } return b; }
+
         /// <summary>Starts at a place in or beside the patch. The edge of the paint is a little uneven.</summary>
         public Flow Pour(int patch, int x, int y)
         {
             int n = Size(patch), from = start[patch], most = 0; var far = new int[n];
-            for (int i = 0; i < n; i++) { int p = pixels[from + i], px = p % w, py = p / w; float dx = px - x, dy = py - y; int d = Mathf.Max(0, Mathf.RoundToInt(Mathf.Sqrt(dx * dx + dy * dy) + 7f * Mathf.Sin(px * 0.11f + 2f * Mathf.Sin(py * 0.07f)) + 5f * Mathf.Sin(py * 0.17f + px * 0.05f))); far[i] = d; if (d > most) most = d; }
+            for (int i = 0; i < n; i++) { int p = pixels[from + i], px = p % w, py = p / w; int dx = px - x, dy = py - y, d = (int)Math.Sqrt(dx * dx + dy * dy) + uneven[(py & 127) << 7 | (px & 127)]; far[i] = d; if (d > most) most = d; }
             var until = new int[most + 1]; foreach (var d in far) until[d]++; for (int i = 1; i <= most; i++) until[i] += until[i - 1];
             var order = new int[n]; var left = (int[])until.Clone(); for (int i = n - 1; i >= 0; i--) order[--left[far[i]]] = pixels[from + i];
             return new Flow { patch = patch, order = order, until = until };

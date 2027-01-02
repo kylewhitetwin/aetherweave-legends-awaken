@@ -93,6 +93,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - A finished picture leans on the wall under the window in Your Room (the walls already have hangings); tap it there to change it.
 - Dials: Paint speed, Your reach, Number size. (Patch size was promised as a dial, but the patches are part of the drawings.) Lines are drafts for Kyle.
 - Pictures are stand-ins from `Tools/art/mural/stand_ins.py`, pots and numbers from `pots.py`. Muse can paint over `<id>_art` as long as the outlines stay; `<id>_map` says which pixel belongs to which patch. They are `.bytes` files so the game can read their pixels.
+- Seen in Unity 1 Jan (lab, 16:9): the wall of six, the marigold from start to end, a wrong patch, the start of the sunrise with its 14 pots. Not yet seen: the other four being painted, the Dawn Mural button, the picture in Your Room, a phone. Nobody has listened to the sounds.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 

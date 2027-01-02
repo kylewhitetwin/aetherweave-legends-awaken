@@ -116,7 +116,7 @@ def save(p):
     put(p.id + '_small_map', rgb(m[2::4, 2::4]), format='PNG', optimize=True); put(p.id + '_small', small(sketch, (320, 200)), **jpg); put(p.id + '_small_art', small(art, (320, 200)), **jpg)
     txt = ['pot %s %s' % (c[0].replace(' ', '_'), c[1]) for c in p.pots]; least = 99
     for i in range(n):
-        q = np.pad(m == i + 1, 1); dist = nd.distance_transform_edt(q); y, x = np.unravel_index(dist.argmax(), dist.shape); txt.append('patch %d %d %d %d' % (pots[i] + 1, x - 1, y - 1, round(dist.max()))); least = min(least, dist.max())
+        q = np.pad(m == i + 1, 1); dist = nd.distance_transform_edt(q); ys, xs = np.nonzero(dist >= .86 * dist.max()); cy, cx = (v.mean() for v in np.nonzero(q)); j = ((ys - cy) ** 2 + (xs - cx) ** 2).argmin(); y, x = ys[j], xs[j]; txt.append('patch %d %d %d %d' % (pots[i] + 1, x - 1, y - 1, round(dist.max()))); least = min(least, dist.max())
     open(os.path.join(OUT, p.id + '.txt'), 'w').write('\n'.join(txt) + '\n'); print(p.id, n, 'patches,', len(p.pots), 'pots, the narrowest', round(float(least), 1)); unused = [c[0] for i, c in enumerate(p.pots) if i not in pots]; assert not unused, unused
     return small(art, (W, H)), small(sketch, (W, H))
 

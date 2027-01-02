@@ -97,7 +97,7 @@ namespace Aetherweave
             var t = Plate(new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(Mathf.Min(760f, W - 2f * 290f), 100)); title = Words(t.transform, p.title, 38, UI.Gold, true, 20, 6, 20, 44); sub = Words(t.transform, "", 26, UI.Ink, false, 16, 54, 16, 8);
             var c = Plate(Vector2.one, new Vector2(-36, -16), new Vector2(210, 100)); count = Words(c.transform, "", 34, UI.Ink, false, 14, 6, 14, 8);
             // Nilo, on the end of his scaffold
-            float size = wide ? 400f : 290f, nx = Mathf.Min(side * 0.5f, (W - Wide * scale) * 0.25f) + 4f; var plank = UI.Image(stage, new Color32(104, 64, 34, 255), UI.White, "Plank"); plank.raycastTarget = false; UI.Place(plank.rectTransform, Vector2.zero, new Vector2(0.5f, 1), new Vector2(nx, 252f), new Vector2(size * 0.8f, 24)); var under = UI.Image(plank.transform, new Color32(58, 32, 16, 255), UI.White, "Under"); under.raycastTarget = false; UI.Place(under.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size * 0.8f, 8));
+            float size = wide ? 350f : 260f, nx = Mathf.Min(side * 0.5f, (W - Wide * scale) * 0.25f) + 4f; var plank = UI.Image(stage, new Color32(104, 64, 34, 255), UI.White, "Plank"); plank.raycastTarget = false; UI.Place(plank.rectTransform, Vector2.zero, new Vector2(0.5f, 1), new Vector2(nx, 252f), new Vector2(size * 0.8f, 24)); var under = UI.Image(plank.transform, new Color32(58, 32, 16, 255), UI.White, "Under"); under.raycastTarget = false; UI.Place(under.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size * 0.8f, 8));
             nilo = UI.Node("Nilo", stage); UI.Place(nilo, Vector2.zero, new Vector2(0.5f, 0), new Vector2(nx, 248f), new Vector2(10, 10)); niloArt = UI.Node("Art", nilo).gameObject.AddComponent<RawImage>(); niloArt.raycastTarget = false; UI.Place(niloArt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.045f), Vector2.zero, new Vector2(size, size)); Pose("idle");
             var b = UI.Image(stage, UI.Parchment, UI.ParchmentTablet, "Bubble"); b.raycastTarget = false; UI.BubblePaper(b, 190); UI.Trim(b, UI.Sandstone, true); bubble = b.rectTransform; float bw = Mathf.Max(nx * 2f - 14f, 190f); UI.Place(bubble, Vector2.zero, new Vector2(0.5f, 0), new Vector2(Mathf.Max(nx, bw * 0.5f + 8f), 248f + size * 0.92f), new Vector2(bw, 190)); says = Words(b.transform, "", 29, UI.DarkText, false, 20, 12, 20, 14); bubble.gameObject.SetActive(false);
             if (done) { Finished("", false); return; }
@@ -124,27 +124,27 @@ namespace Aetherweave
             for (int i = 0; i < numbers.Length; i++)
             {
                 if (painted[i]) continue; var q = sheet.patches[i]; var n = numbers[i] = UI.Node("Number", board).gameObject.AddComponent<RawImage>(); n.texture = Art("maya_" + (q.pot + 1)); n.raycastTarget = false;
-                float s = Mathf.Clamp(q.room * 1.5f, 24f, 50f) * by * Mathf.Max(0.8f, scale); UI.Place(n.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2((q.x + 0.5f) * scale, -(q.y + 0.5f) * scale), new Vector2(s, s));
+                float s = Mathf.Clamp(q.room * 2.1f, 34f, 72f) * by * Mathf.Max(0.8f, scale); UI.Place(n.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2((q.x + 0.5f) * scale, -(q.y + 0.5f) * scale), new Vector2(s, s));
             }
             Ink();
         }
-        void Ink() { for (int i = 0; i < numbers.Length; i++) if (numbers[i] != null) { bool mine = sheet.patches[i].pot == chosen; numbers[i].color = i == wrong && wrongLeft > 0f ? UI.Red : new Color(0.2f, 0.09f, 0.05f, mine ? 1f : chosen < 0 ? 0.85f : 0.5f); } }
+        void Ink() { for (int i = 0; i < numbers.Length; i++) if (numbers[i] != null) { bool mine = sheet.patches[i].pot == chosen; numbers[i].color = i == wrong && wrongLeft > 0f ? UI.Red : new Color(0.2f, 0.09f, 0.05f, mine ? 1f : chosen < 0 ? 0.85f : 0.62f); } }
 
         void Pots()
         {
             potRow = UI.Node("Pots", stage); UI.Place(potRow, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(10, 150)); int n = sheet.pots.Count; float cell = Mathf.Min(168f, (W - 40f) / n), w = Mathf.Min(132f, cell - 4f);
             for (int i = 0; i < n; i++)
             {
-                int k = i; var hit = UI.Image(potRow, new Color(0, 0, 0, 0.001f), UI.White, "Pot_" + sheet.pots[i].name); var p = new Pot { rt = hit.rectTransform, all = hit.gameObject.AddComponent<CanvasGroup>() }; UI.Place(p.rt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2((i - (n - 1) * 0.5f) * cell, 0), new Vector2(cell, 148));
+                int k = i; var hit = UI.Image(potRow, new Color(0, 0, 0, 0.001f), UI.White, "Pot_" + sheet.pots[i].name); hit.raycastTarget = true; var p = new Pot { rt = hit.rectTransform, all = hit.gameObject.AddComponent<CanvasGroup>() }; UI.Place(p.rt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2((i - (n - 1) * 0.5f) * cell, 0), new Vector2(cell, 148));
                 p.glow = UI.Image(hit.transform, UI.GoldBright, UI.Soft, "Glow"); p.glow.raycastTarget = false; UI.Place(p.glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 66), new Vector2(w * 1.75f, 210));
                 foreach (var part in new[] { "pot", "paint" }) { var raw = UI.Node(part, hit.transform).gameObject.AddComponent<RawImage>(); raw.texture = Art(part); raw.raycastTarget = false; if (part == "paint") raw.color = sheet.pots[i].colour; UI.Place(raw.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(w, w * 0.875f)); }
-                var tab = UI.Image(hit.transform, UI.Parchment, UI.Pill, "Tab"); tab.raycastTarget = false; UI.Place(tab.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 6 + w * 0.3f), new Vector2(w * 0.5f, w * 0.38f)); p.number = UI.Node("Number", tab.transform).gameObject.AddComponent<RawImage>(); p.number.texture = Art("maya_" + (i + 1)); p.number.raycastTarget = false; p.number.color = UI.DarkText; UI.Place(p.number.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w * 0.35f, w * 0.35f));
+                p.number = UI.Node("Number", hit.transform).gameObject.AddComponent<RawImage>(); p.number.texture = Art("maya_" + (i + 1)); p.number.raycastTarget = false; p.number.color = UI.DarkText; UI.Place(p.number.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 6 + w * 0.3f), new Vector2(w * 0.4f, w * 0.4f));
                 p.tick = UI.Image(hit.transform, Color.white, UI.CtlCheck, "Done"); p.tick.raycastTarget = false; p.tick.preserveAspect = true; UI.Place(p.tick.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 6 + w * 0.3f), new Vector2(56, 56)); pots.Add(p); hit.gameObject.AddComponent<CourtPad>().onTap = () => Choose(k);
             }
             ShowPots();
         }
         bool Empty(int pot) { for (int i = 0; i < painted.Length; i++) if (!painted[i] && sheet.patches[i].pot == pot) return false; return true; }
-        void ShowPots() { for (int i = 0; i < pots.Count; i++) { bool over = Empty(i); pots[i].glow.gameObject.SetActive(i == chosen); pots[i].tick.gameObject.SetActive(over); pots[i].number.transform.parent.gameObject.SetActive(!over); pots[i].all.alpha = over ? 0.45f : 1f; } }
+        void ShowPots() { for (int i = 0; i < pots.Count; i++) { bool over = Empty(i); pots[i].glow.gameObject.SetActive(i == chosen); pots[i].tick.gameObject.SetActive(over); pots[i].number.gameObject.SetActive(!over); pots[i].all.alpha = over ? 0.45f : 1f; } }
 
         void Choose(int pot)
         {
