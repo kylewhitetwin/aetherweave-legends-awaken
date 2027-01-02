@@ -36,14 +36,15 @@ def I(k):
 
 
 class Piece:
-    def __init__(s, unit, per_bar, bars, dry=1.0):
-        s.u, s.pb, s.mix, s.dry = unit, per_bar, Mix(unit * per_bar * bars), dry
-    def t(s, bar, step=0): return (bar * s.pb + step) * s.u
+    def __init__(s, unit, per_bar, bars, dry=1.0, first=0):
+        s.u, s.pb, s.mix, s.dry, s.first, s.last = unit, per_bar, Mix(unit * per_bar * (bars - first)), dry, first, bars
+    def t(s, bar, step=0): return ((bar - s.first) * s.pb + step) * s.u
     def play(s, who, bar, step, m, length, vel, gain, legato=False, swell=0, jitter=.007, **k):
+        if not s.first <= bar + step / s.pb < s.last: return
         y = I(who).note(m, length * s.u, vel, legato=legato, **k)
         if swell and len(y) > SR * .6:
             e = 1 + swell * np.sin(np.linspace(0, np.pi, len(y))); y = y * e[:, None]
-        s.mix.put(max(0, s.t(bar, step) + rng.normal(0, jitter)) if bar or step else 0, y, gain, PAN[who], SEND.get(who, .35) * s.dry, LEAD.get(who, 0), who)
+        s.mix.put(max(0, s.t(bar, step) + rng.normal(0, jitter)) if s.t(bar, step) > 0 else 0, y, gain, PAN[who], SEND.get(who, .35) * s.dry, LEAD.get(who, 0), who)
     def line(s, who, bar, text, vel=.6, gain=1., shift=0, to=None, **k):
         """'D5:2 E5:1 A5:3 -:6' from this bar on; vel moves to `to` by the end."""
         ns = []; st = 0
@@ -60,6 +61,7 @@ class Piece:
             s.play(who, bar, a, m, d * (.98 if d < 3 else .97), v, gain, legato=prev is not None, swell=.18, **k); prev = m
         return st
     def drum(s, h, bar, step, vel, gain, pan=0., send=.35, tune=0., dur=None):
+        if not s.first <= bar + step / s.pb < s.last: return
         s.mix.put(max(0, s.t(bar, step) + rng.normal(0, .005)), h.hit(vel * rng.uniform(.92, 1.06), tune, dur), gain, pan, send * s.dry, who='drums')
 
 
@@ -79,9 +81,11 @@ MOTIF_A = '-:1 F#5:1 B4:2 | G5:3.5 G5:.5 G5:1 G5:.5 G5:.5 G5:2 | B4:1 F#5:1 E5:1
 MOTIF_B = '-:1 D5:1 A4:2 | E5:3 E5:.5 E5:4.5 | E5:1 B5:1 A5:1 G5:2 D5:1 D5:1.5 C5:.5 B4:6 -:6'
 
 
-def title():
-    """Kyle's motif, with room around it. E minor before dawn, G major at sunrise. 4 steps a bar, 60 bars."""
-    p = Piece(.47, 4, 60)
+def title(low_voice='cello'):
+    """Kyle's motif, with room around it. E minor before dawn, G major at sunrise. 4 steps a bar.
+    The title screen is often open only a few seconds, so the track starts at bar 12 (bars 0-11 and 56-59, the long
+    dark opening, are kept for a longer version: first=0, bars=60) and the end leads straight back to its start."""
+    p = Piece(.47, 4, 56, first=12)
     big = Hits(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); soft = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_pp_*.wav')
     cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav')
 
@@ -105,7 +109,9 @@ def title():
     # the strings sing it low and close
     hold(20, 2, low('E2', 'E3', 'B3'), .4); hold(22, 2, low('C2', 'C3', 'G3'), .4); hold(24, 4, low('G1', 'G2', 'D3'), .4)
     for b, h in ((20, 'E3 B3 E4 -'), (22, 'C3 G3 E4 -'), (24, 'G2 D3 B3 -'), (26, 'D4 - G4 -')): harp(b, h, .48)
-    p.line('vc', 20, '-:1 F#4:1 B3:2 | G4:8 | B3:1 F#4:1 E4:1 D4:2 B3:10', .6, 1.05)
+    low_line = '-:1 F#4:1 B3:2 | G4:8 | B3:1 F#4:1 E4:1 D4:2 B3:10'
+    if low_voice == 'cello': p.line('vc', 20, low_line, .47, 2.35, bright=1100)   # the soft recordings, bow noise taken off (Kyle: less sharp)
+    else: p.line('horn', 20, low_line, .47, 1.95)
     p.line('oca', 26, '-:1 F#5:1 B4:2 | G5:4', .42, .42)   # a far-off answer
     # light on the horizon
     hold(28, 2, low('A1', 'A2', 'E3', 'C4', 'E4'), .45); hold(30, 2, low('C2', 'C3', 'G3', 'C4', 'E4'), .5); hold(32, 2, low('G1', 'G2', 'D3', 'B3', 'D4'), .55)
@@ -134,6 +140,7 @@ def title():
     hold(49, 3, low('G1', 'G2', 'D3', 'B3', 'D4'), .45); hold(52, 4, low('G1', 'G2', 'D3'), .34); hold(56, 4, dark, .33, .6, bright=500)
     for b, h in ((49, 'G2 D3 B3 D4'), (50, 'G4 - - -'), (52, 'G2 D3 B3 -')): harp(b, h, .42)
     p.line('oca', 52, '-:1 F#5:1 B4:2 | G5:10', .52, .58)
+    harp(55, '- - B3 G3', .4)   # steps down to the A the song starts on
     p.play('chime', 56, 0, n('B4'), 12, .38, .28)
     return p.mix.master(3.4, low=.35)
 
@@ -183,5 +190,5 @@ def shop():
 
 
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'shop': shop}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
