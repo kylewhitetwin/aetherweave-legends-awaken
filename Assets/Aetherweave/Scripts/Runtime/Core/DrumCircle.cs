@@ -44,6 +44,19 @@ namespace Aetherweave
         public static List<Leader> Ladder() { var own = Game.OwnedCharacters(); return All.FindAll(d => own.Exists(c => Game.Card(c.id) == d.id)); }
         public static CharacterData Hero(Leader d) { return Game.OwnedCharacters().Find(c => Game.Card(c.id) == d.id); }
 
+        /// <summary>Who can join the circle: your other heroes. Until the story reaches Act 2 nobody dances as his grown-up form (Kyle, 1 Jan), not
+        /// even in test mode: his young self comes instead. Hearth.Act2 follows the story, and in test mode the Hearth's act button.</summary>
+        public static List<CharacterData> Dancers(Leader d)
+        {
+            var l = new List<CharacterData>();
+            foreach (var c in Game.OwnedCharacters())
+            {
+                string card = Game.Card(c.id); if (card == d.id) continue;
+                var who = !c.adult || Hearth.Act2 ? c : Game.OwnedForms(card).Find(f => !f.adult) ?? Game.FormsOf(card).Find(f => !f.adult); if (who != null) l.Add(who);
+            }
+            return l;
+        }
+
         static List<string> Songs
         {
             get

@@ -73,7 +73,7 @@ namespace Aetherweave
         {
             Clean(); leader = l; hero = DrumCircle.Hero(l); game = new DrumGame(l, Random.Range(1, 1000000)); second = game.Second; lightNow = 0f; Backdrop(0.55f);
             // who joins: other friends of yours, never the same crowd twice
-            var pool = Game.OwnedCharacters().FindAll(c => c.id != hero.id && Game.Card(c.id) != l.id && Pose(c.id, "victory") != null); for (int i = pool.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+            var pool = DrumCircle.Dancers(l).FindAll(c => Pose(c.id, "victory") != null); for (int i = pool.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
             for (int i = Mathf.Min(DrumGame.Goal, pool.Count) - 1; i >= 0; i--) { int side = i % 2 == 0 ? -1 : 1, far = i / 2; circle.Insert(0, Stand(pool[i].id, W * 0.5f + side * (262f + far * Mathf.Min(178f, (W * 0.5f - 350f) / 3f)), 322f + (far % 2) * 36f, 300f, side)); }
             lead = Stand(hero.id, W * 0.5f, 300f, 470f, 1); lead.shown = 1f;
             string[] names = { "low", "high", "rattle" }; Vector2[] at = { new Vector2(W * 0.17f, 186f), new Vector2(W * 0.83f, 166f), new Vector2(W * 0.5f, 136f) }, size = { new Vector2(360f, 399f), new Vector2(440f, 330f), new Vector2(202f, 270f) }; var tint = new[] { LowC, HighC, RattleC };
