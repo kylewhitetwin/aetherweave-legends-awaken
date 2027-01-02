@@ -210,7 +210,7 @@ namespace Aetherweave
             return l;
         }
 
-        /// <summary>What they say once you've helped (DRAFT for Kyle, 1 Jan 2027). True whoever you sent and whatever you answered.</summary>
+        /// <summary>What they say once you've helped (approved by Kyle, 1 Jan 2027). True whoever you sent and whatever you answered.</summary>
         public static string[] After(string id)
         {
             switch (id)
