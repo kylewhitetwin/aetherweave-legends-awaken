@@ -11,7 +11,7 @@ For the agent who takes over the minigames of *Sunweaver: Threads of Dawn* (Unit
 | Minigame lab | Same branch. **Not yet seen in Unity** |
 | Event games (Feather Catch, Scales, Fast Water) | In `main`; in the lab they only have Play |
 
-Compile check and all sim tests pass on the branch. Kyle's PC already has the branch's files. Nothing has been tried on a phone, and nobody has judged the sounds.
+Compile check and all sim tests pass on the branch, which includes `main` as of `cd9bd1c` (another session's battle screen work). Kyle's PC already has the fishing and lab files. Nothing has been tried on a phone, and nobody has judged the sounds.
 
 ## Kyle's rules
 
@@ -50,7 +50,19 @@ Settings > Testing > "Minigame lab", Test mode only. `Core/GameLab.cs`, `Screens
 
 **Waiting for his answer:** a short scene the first time Xook takes you to the sea (his lines need approval); a gift for your shelf for each full page of the fish book; a fish dish in the Kitchens.
 
-**Ideas offered, none chosen:** Liar's Beans (Tavern; Nsaku, Kanek, Mapach), Drum Circle (Festival Steps; Cuica or Lumen), Turkey Roundup (Palace; Tochin), Hildergrant's Cups (his parlour), Nilo's Mural (the Dawn Mural). Claude's favourite is Liar's Beans. The game already has canoe racing and patolli.
+## The other ideas (offered 1 Jan, none chosen or approved yet)
+
+Kyle asked for ideas, picked fishing, and said "return to the minigames list after". He may have more of his own: ask.
+
+| Idea | Where and who | How it plays | Feel |
+|---|---|---|---|
+| **Liar's Beans** (Claude's first choice) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
+| **Drum Circle** | Festival Steps: Cuica or Lumen | Beats roll in; tap the left or right drum. Play well and the crowd and dancers join, so the music builds as you go. | Lively, rhythm |
+| **Turkey Roundup** | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
+| **Hildergrant's Cups** | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
+| **Nilo's Mural** | The Dawn Mural | Fill in a picture a little at a time with matching colours. A finished picture could hang in Your Room. | Calm |
+
+Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
 ## Art from Muse
 
