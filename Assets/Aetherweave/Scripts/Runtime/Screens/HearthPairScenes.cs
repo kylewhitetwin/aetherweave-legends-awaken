@@ -677,6 +677,66 @@ namespace Aetherweave
                 new[] { "caelum", "Shall I lead?", "You may try." },
                 new[] { "cuica", "They're all staring at me.", "Naturally. I'm standing next to you." },
                 new[] { "caelum", "In Vienna we waltz in circles.", "Here we do it on hot coals." });
+            Talk(all, "toma", "nilo",
+                new[] { "toma", "I made you a yellow one.", "That's eleven yellows. I love it." },
+                new[] { "toma", "Mind the ladder!", "What ladder?" },
+                new[] { "nilo", "Hold the light higher.", "This is as high as I go." },
+                new[] { "toma", "Cacao? I made too much.", "Is it for drinking or painting?" },
+                new[] { "nilo", "I painted your lantern on the wall.", "It's so good I tried to light it." });
+            Talk(all, "reyn", "kemmet",
+                new[] { "kemmet", "You are very quiet.", "You're quieter." },
+                new[] { "reyn", "Third watch is mine.", "I shall keep it company." },
+                new[] { "kemmet", "Do you ever sleep?", "Do you?" },
+                new[] { "reyn", "You don't leave tracks.", "I was never in a hurry." },
+                new[] { "kemmet", "A lovely evening. Nothing has happened.", "Don't say that out loud." });
+            Talk(all, "ozric", "kesh",
+                new[] { "kesh", "Is that poison?", "It's lunch." },
+                new[] { "ozric", "Your darts need a better brew.", "Finally. Somebody with manners." },
+                new[] { "kesh", "Did you just curse me?", "Only slightly." },
+                new[] { "ozric", "Desert snakes. Good company?", "Terrible listeners." },
+                new[] { "kesh", "What's in the pot?", "Don't wake it." });
+            Talk(all, "breno", "pizo",
+                new[] { "pizo", "That's my fish.", "Was it? Funny." },
+                new[] { "breno", "Heads or tails?", "Where's my bean?" },
+                new[] { "pizo", "I buried something here.", "Not any more." },
+                new[] { "breno", "We'd make good partners.", "Hold on. I'm counting my spears." },
+                new[] { "pizo", "Five for you, five for me.", "There were twelve." });
+            Talk(all, "lin", "aurelian",
+                new[] { "aurelian", "Would you guard my crown?", "From you? You've dropped it twice." },
+                new[] { "lin", "Walk slower.", "I thought this was slower." },
+                new[] { "aurelian", "The sea says hello.", "Tell her the rain says hello back." },
+                new[] { "lin", "You don't have to thank me every time.", "Thank you for saying so." },
+                new[] { "aurelian", "Is that hat heavy?", "Lighter than yours." });
+            Talk(all, "tzayul", "lucien",
+                new[] { "tzayul", "Hear ye! Sir Lucien approaches!", "I have been here an hour." },
+                new[] { "lucien", "A splendid proclamation.", "I only said good evening." },
+                new[] { "tzayul", "How do you bow like that?", "Slowly. And mean it." },
+                new[] { "lucien", "After you, good herald.", "After YOU! ...We'll be here all night." },
+                new[] { "tzayul", "Do knights get announced?", "Seldom this loudly." });
+            Talk(all, "tezca", "ollin",
+                new[] { "ollin", "Where are your sandals?", "On the roof. It's a long story." },
+                new[] { "tezca", "I'm not hungry.", "I'll get the big bowl." },
+                new[] { "ollin", "Did you jump off something?", "Only something little." },
+                new[] { "tezca", "How do you always know when I'm fibbing?", "Your ears go flat." },
+                new[] { "ollin", "Your speech is in an hour.", "I've got the first word!" });
+            Talk(all, "elden", "pip",
+                new[] { "pip", "What's the biggest number?", "Yours, plus one." },
+                new[] { "elden", "Were you asleep in my lesson?", "I was guarding it with my eyes shut." },
+                new[] { "pip", "Can owls turn all the way round?", "Far enough to see who's whispering." },
+                new[] { "elden", "Who drew a beetle in this book?", "It walked in." },
+                new[] { "pip", "Are you a hundred?", "Only on school days." });
+            Talk(all, "garrick", "bram",
+                new[] { "bram", "My gauntlet's bent.", "Again? What did you hit?" },
+                new[] { "garrick", "I made it twice as thick.", "I'll hit it twice as hard!" },
+                new[] { "bram", "Can I swing the hammer?", "Once. Outside." },
+                new[] { "garrick", "That anvil's not for lifting.", "Nobody told the anvil." },
+                new[] { "bram", "Ever fight in the Pit?", "I make what you hide behind." });
+            Talk(all, "rowan", "renzo",
+                new[] { "renzo", "Chilli, maize, and a bit of that.", "That's a flower. ...Actually, yes." },
+                new[] { "rowan", "Is this for the pot or the clinic?", "Yes." },
+                new[] { "renzo", "Your beans came up lovely.", "I sang to them." },
+                new[] { "rowan", "Do you ever close the stall?", "When everybody's full." },
+                new[] { "renzo", "There's a leaf in your antler.", "It's growing there." });
             return all;
         }
 
