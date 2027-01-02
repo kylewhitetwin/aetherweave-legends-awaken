@@ -146,11 +146,12 @@ namespace Aetherweave
     /// its event is played and not when the turn was worked out.</summary>
     public struct Signs
     {
-        public bool shield, ward, seal, stun, poison, up, down, regrow; public int burn;
+        public bool shield, ward, seal, stun, poison, up, down, regrow, taunt, counter, kiss, mark, thorns, rage; public int burn;
         public static Signs Of(BattleUnit u)
         {
             var s = new Signs(); if (u == null || u.dead) return s;
             s.shield = u.shield >= 1f; s.ward = u.wardTurns > 0; s.seal = u.sealLeft > 0 || u.ultSealed > 0; s.stun = u.paralyzed > 0; s.poison = u.poisonTurns > 0; s.burn = u.Burning ? u.burnStacks : 0; s.regrow = u.regrowth.Count > 0;
+            s.taunt = u.taunt > 0; s.counter = u.counter; s.kiss = u.fireKissTurns > 0; s.mark = u.markTurns > 0; s.thorns = u.thornsTurns > 0; s.rage = u.enraged || u.furyStacks > 0;
             foreach (var b in u.buffs) { if (b.turns > 999) continue; if (b.value >= 0f) s.up = true; else s.down = true; }
             return s;
         }

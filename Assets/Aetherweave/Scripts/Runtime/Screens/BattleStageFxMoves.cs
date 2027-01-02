@@ -56,47 +56,16 @@ namespace Aetherweave
         }
 
         // ------------------------------------------------------------------ a boss
-        /// <summary>He makes his entrance: the ground answers.</summary>
+        /// <summary>A boss arrives (Kyle chose this of three): a wall of dark fire stands up and he is in it when it parts, ArriveAt seconds in.</summary>
+        public const float ArriveAt = 0.85f;
         public void Arrive(Vector3 feet, float h, Element element)
-        {
-            var col = ElementInfo.Color(element); var k = Ult(Cracks, Ground(feet), 1.6f, 1.2f * h, 3.4f * h); k.col = Color.Lerp(col, Color.white, 0.2f); k.aspect = 0.34f; k.pop = 0.16f; k.fadeOut = 0.5f; k.bias = 0.05f; k.delay = 0.28f; Add(k);
-            for (int i = 0; i < 2; i++) { var r = Make(RingB, Ground(feet), Color.Lerp(col, Color.white, 0.4f), 0.7f, 0.8f * h, (4.6f - 1.4f * i) * h); r.aspect = 0.34f; r.delay = 0.28f + 0.09f * i; r.fadeOut = 0.25f; r.bias = 0.05f; Add(r); }
-            for (int i = 0; i < 14; i++) { var p = Pic(DarkFlame, Ground(feet, 0.1f) + new Vector3(R(-0.6f, 0.6f) * h, 0f, 0f), R(0.5f, 0.9f), 0.18f * h, R(0.35f, 0.55f) * h); p.vel = Up(R(1.5f, 3.5f)); p.delay = 0.28f + R(0f, 0.3f); p.fadeIn = 0.15f; p.fadeOut = 0.45f; p.bias = 0.4f; Add(p); }
-        }
-
-        // ---- three entrances and three "Ultimate ready" looks to choose from (Kyle, 1 Jan)
-        /// <summary>A: he drops out of the sky (he touches down at .35 s).</summary>
-        public void ArriveA(Vector3 feet, float h, Element element)
-        {
-            const float T = 0.35f; var col = ElementInfo.Color(element); var w = Make(SoftB, Ground(feet), new Color(0f, 0f, 0f, 0.6f), T, 0.3f * h, 1.5f * h); w.aspect = 0.34f; w.fadeIn = 0.5f; w.fadeOut = 1f; w.bias = 0.04f; Add(w);
-            Boom(feet + Up(0.3f * h), new Color(1f, 0.72f, 0.40f), T, 0.30f * h); var k = Ult(Cracks, Ground(feet), 1.9f, 1.0f * h, 4.0f * h); k.col = Color.Lerp(col, Color.white, 0.15f); k.aspect = 0.34f; k.pop = 0.12f; k.fadeOut = 0.55f; k.bias = 0.05f; k.delay = T; Add(k);
-            for (int i = 0; i < 20; i++) { float x = R(-1f, 1f); var s = Make(SoftB, Ground(feet, 0.35f) + new Vector3(x * 0.4f * h, 0f, 0f), new Color(0.86f, 0.74f, 0.58f, 0.62f), R(0.7f, 1.2f), 0.35f * h, R(0.7f, 1.1f) * h); s.vel = new Vector3(x * R(5f, 11f), R(0.5f, 2.5f), 0f); s.drag = 3f; s.rot = R(0f, 6f); s.spin = R(-1f, 1f); s.delay = T; s.fadeOut = 0.3f; s.bias = i % 2 == 0 ? 0.6f : 0.05f; Add(s); }
-            for (int i = 0; i < 16; i++) { var p = Make(SoftB, Ground(feet, 0.2f) + new Vector3(R(-0.5f, 0.5f) * h, 0f, 0f), new Color(0.24f, 0.18f, 0.14f, 1f), R(0.7f, 1.1f), R(0.18f, 0.34f), 0.15f); p.vel = new Vector3(R(-6f, 6f), R(6f, 13f), 0f); p.gravity = 24f; p.delay = T; p.fadeOut = 0.8f; p.bias = 0.8f; Add(p); }
-        }
-        /// <summary>B: a wall of dark fire stands up and he is in it when it parts (at about .75 s).</summary>
-        public void ArriveB(Vector3 feet, float h, Element element)
         {
             for (int w = 0; w < 4; w++) for (int i = 0; i < 9; i++) { float x = (i - 4) / 4f; var p = Pic(DarkFlame, Ground(feet, -0.05f) + new Vector3((x * 0.62f + R(-0.05f, 0.05f)) * h, 0f, 0f), 0.55f, 0.3f * h, (1.75f - 0.75f * Mathf.Abs(x)) * h * R(0.85f, 1.1f)); p.foot = true; p.pop = 0.5f; p.delay = 0.05f + 0.20f * w + 0.02f * Mathf.Abs(i - 4); p.flip = (i + w) % 2 == 0; p.fadeIn = 0.2f; p.fadeOut = 0.5f; p.bias = 0.7f; Add(p); }
             var g = Make(SoftB, feet + Up(0.5f * h), new Color(1f, 0.12f, 0.08f, 0.55f), 1.3f, 1.2f * h, 2.8f * h); g.fadeIn = 0.3f; g.fadeOut = 0.6f; g.bias = 0.05f; Add(g); Boom(feet + Up(0.5f * h), Rage, 0.85f, 0.26f * h);
             for (int i = 0; i < 26; i++) { var p = Make(GlowB, feet + new Vector3(R(-0.6f, 0.6f) * h, R(0f, 0.8f) * h, 0f), Color.Lerp(Rage, new Color(1f, 0.75f, 0.35f), R(0f, 0.8f)), R(0.6f, 1.2f), 0.15f, 0.05f); p.vel = new Vector3(R(-2f, 2f), R(3f, 8f), 0f); p.stretch = 0.04f; p.delay = R(0.1f, 0.95f); p.bias = 0.9f; Add(p); }
         }
-        /// <summary>C: three war drums, a ring for each, and on the last his emblem opens behind him.</summary>
-        public void ArriveC(Vector3 feet, float h, Element element)
-        {
-            var col = ElementInfo.Color(element);
-            for (int i = 0; i < 3; i++) { float at = 0.10f + 0.34f * i; for (int q = 0; q < 2; q++) { var r = Make(RingB, Ground(feet), Color.Lerp(col, Color.white, 0.35f), 0.6f, 0.6f * h, (2.0f + 1.1f * i - 0.5f * q) * h); r.aspect = 0.34f; r.delay = at + 0.05f * q; r.fadeOut = 0.25f; r.bias = 0.05f; Add(r); } var d = Make(SoftB, Ground(feet, 0.2f), new Color(col.r, col.g, col.b, 0.6f), 0.35f, 1.0f * h, (1.4f + 0.4f * i) * h); d.aspect = 0.4f; d.delay = at; d.fadeOut = 0.2f; d.bias = 0.05f; Add(d); }
-            var e = Ult((int)EmblemOf("", element), feet + Up(0.66f * h), 1.35f, 0.2f * h, 1.9f * h, 1f, true); e.delay = 0.78f; e.pop = 0.26f; e.spin = 0.5f; e.fadeOut = 0.72f; Add(e); Boom(feet + Up(0.5f * h), col, 0.78f, 0.24f * h);
-        }
-        /// <summary>A: his emblem flashes small behind him.</summary>
-        public void ReadyA(Vector3 feet, float h, Element element) { var col = ElementInfo.Color(element); var e = Ult((int)EmblemOf("", element), feet + Up(0.60f * h), 0.85f, 0.2f * h, 1.15f * h, 0.95f, true); e.pop = 0.25f; e.spin = 0.8f; e.fadeOut = 0.55f; Add(e); Glow(feet + Up(0.5f * h), new Color(col.r, col.g, col.b, 0.4f), 0.5f, 0.6f * h, 1.3f * h); Twinkles(feet, h, Color.Lerp(col, Color.white, 0.7f), 5, 0.1f, 0.4f); }
-        /// <summary>B: light of his element climbs him from the feet up.</summary>
-        public void ReadyB(Vector3 feet, float h, Element element)
-        {
-            var col = ElementInfo.Color(element); Glow(feet + Up(0.5f * h), new Color(col.r, col.g, col.b, 0.5f), 0.7f, 0.9f * h, 1.4f * h); for (int i = 0; i < 9; i++) { var r = Make(RingB, feet + Up((0.06f - 0.012f * (i % 3)) * h), Color.Lerp(col, Color.white, 0.4f), 0.6f, 1.1f * h, 0.8f * h); r.aspect = 0.34f; r.vel = Up(1.75f * h); r.delay = 0.13f * (i / 3); r.fadeIn = 0.1f; r.fadeOut = 0.55f; r.bias = 0.6f; Add(r); }
-            for (int i = 0; i < 24; i++) { var p = Make(GlowB, Ground(feet, 0.1f) + new Vector3(R(-0.42f, 0.42f) * h, 0f, 0f), Color.Lerp(col, Color.white, 0.45f), R(0.4f, 0.7f), 0.16f, 0.06f); p.vel = Up(R(3.5f, 6f)); p.stretch = 0.12f; p.delay = R(0f, 0.35f); p.fadeIn = 0.2f; p.bias = 0.7f; Add(p); }
-        }
-        /// <summary>C: one bright star rings over his head.</summary>
-        public void ReadyC(Vector3 feet, float h, Element element) { var c = feet + Up(1.08f * h); var s = Pic(Star, c, 0.7f, 0.1f * h, 0.42f * h); s.pop = 0.25f; s.spin = 1.2f; s.fadeOut = 0.6f; s.bias = 0.95f; Add(s); var r = Make(RingB, c, new Color(1f, 0.88f, 0.5f, 0.9f), 0.45f, 0.1f * h, 0.9f * h); r.fadeOut = 0.3f; r.bias = 0.9f; Add(r); for (int i = 0; i < 6; i++) { var t = Pic(Twinkle, c + new Vector3(R(-0.3f, 0.3f) * h, R(-0.1f, 0.15f) * h, 0f), 0.45f, 0.16f * h, 0.04f * h); t.col = new Color(1f, 0.94f, 0.7f, 1f); t.vel = Up(-R(0.4f, 1.2f)); t.delay = R(0.1f, 0.35f); t.fadeIn = 0.25f; t.bias = 0.9f; Add(t); } }
+        /// <summary>A hero's Ultimate is ready (Kyle chose this of three): one bright star rings over his head.</summary>
+        public void Ready(Vector3 feet, float h) { var c = feet + Up(1.08f * h); var s = Pic(Star, c, 0.7f, 0.1f * h, 0.42f * h); s.pop = 0.25f; s.spin = 1.2f; s.fadeOut = 0.6f; s.bias = 0.95f; Add(s); var r = Make(RingB, c, new Color(1f, 0.88f, 0.5f, 0.9f), 0.45f, 0.1f * h, 0.9f * h); r.fadeOut = 0.3f; r.bias = 0.9f; Add(r); for (int i = 0; i < 6; i++) { var t = Pic(Twinkle, c + new Vector3(R(-0.3f, 0.3f) * h, R(-0.1f, 0.15f) * h, 0f), 0.45f, 0.16f * h, 0.04f * h); t.col = new Color(1f, 0.94f, 0.7f, 1f); t.vel = Up(-R(0.4f, 1.2f)); t.delay = R(0.1f, 0.35f); t.fadeIn = 0.25f; t.bias = 0.9f; Add(t); } }
 
         /// <summary>Before his big blow: red teeth close round everyone it will hit, and the dark gathers on him. Lasts seconds.</summary>
         public void Warn(Vector3 boss, float h, List<Vector3> targets, float seconds)
