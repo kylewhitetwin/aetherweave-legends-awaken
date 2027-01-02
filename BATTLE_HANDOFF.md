@@ -146,3 +146,22 @@ Kyle asked for the places to be checked against the story, events and towers too
 - Sounds: stat ups and downs are silent; the falling chime (`sfx_debuff`) is not played anywhere in the game, never bring it back. Poison B, Stun C, Mark C (`poison_sounds.py`, `stun_mark_sounds.py`).
 - Not yet seen: Tide and Solar skills, shield/heal/ward/taunt looks on heroes, a boss's rage and warned attack in motion, Low and High, the phone.
 - Caelum's Ultimate video has a human-looking dark enemy in it (no humans in this world): waiting on Kyle.
+
+## Six enemies with a trick of their own (1 January 2027; Kyle saw the film and said yes, 20:10)
+Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder, Twin Strike). Rules: `Battle/BattleTricks.cs`; looks: `Screens/BattleStageFxTricks.cs` (cells 42-45 of `tex_fx_elements`); sounds: `Tools/art/stage3d/trick_sounds.py` (`trick_*.wav`); numbers: `default_content.json` (content v394).
+- **Gloomwing Moth (Lure):** goes for the hero with the fullest Ultimate and eats 20% of it, once a hero a round.
+- **Reefjaw Crab (Shell):** shuts every third turn instead of attacking, hits do 75% less; poison and burn get in. Auto hits somebody else meanwhile.
+- **Thornback Boar (Quills):** pricks a melee hero who uses Attack or Skill on it, once a move, never to death.
+- **Sunforged Golem (Sunblast):** glows two turns (and still strikes), then burns the whole front row. Any Arcane hit puts it out.
+- **Ironshod War-Hound (Scent):** its bite marks a hero for 2 turns; every hound goes for him, 20% harder. Guard ends it. A taunt comes first.
+- **Ironshod Soldier (BigSwing):** raises his sword a turn early, then strikes for 220%. A stun or a seal stops it at once. A line of soldiers takes it in turns.
+- Balance (300 fights a team and stage): campaign 96.4% won before and after; towers 68 to 71%, events 90 to 89%; no hero moved more than 3 points. Moth, crab, boar and hound had small cuts to attack or health.
+- The tower and Depths variants (Gravewing Moth, Tidebreaker, Duskhorn, Hollow Golem...) keep their old traits.
+- Not seen in Unity yet.
+
+## Button sounds (Kyle, 1 January 2027: C, gourd and seeds)
+`Core/UiSound.cs`, sounds in `Resources/Audio/UI` (`Tools/art/stage3d/button_sounds.py`). Four kinds, chosen from the words on the button: tap, back (Close, Cancel, "‹ City"), big (Summon, Start, Buy, yes to a question), no (not allowed). One sound a press: a refusal replaces the tap. Empty taps and the fight's own moves stay silent. `Sfx("click")` goes here; with a low pitch it is "no". Not heard in Unity yet.
+
+## Ultimate videos off, and advice about the tricks (Kyle, 1 January 2027)
+- "Disable ultimate videos for now": `Settings.UltimateVideosReady = false` (`Core/Settings.cs`). Everybody gets the emblem, the sweep of his art and the finisher. Their setting and their page in the art gallery are hidden too; the clips are still in `Resources/Cinematics/Ultimates` (87 MB, so still in the APK). Set it to true to bring all of it back. The summon intros are untouched.
+- After a loss the first tip is the enemy trick that hurt most (`BattleEngine.WorstTrick`, `BattleOutcome.TrickTip`). Not seen in Unity yet.

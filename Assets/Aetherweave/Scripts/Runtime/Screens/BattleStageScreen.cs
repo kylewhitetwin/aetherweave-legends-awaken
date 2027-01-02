@@ -747,9 +747,10 @@ namespace Aetherweave
             a.shield = s.shield; a.ward = s.ward; a.seal = s.seal; a.stun = s.stun; a.poison = s.poison; a.up = s.up; a.down = s.down; a.regrow = s.regrow; a.burn = s.burn; a.taunt = s.taunt; a.counter = s.counter; a.kiss = s.kiss; a.mark = s.mark; a.thorns = s.thorns; a.rage = s.rage;
             if (f.actor != null)
             {
-                f.actor.Stunned = s.stun;
+                f.actor.Stunned = s.stun; f.actor.Shut = s.shelled; f.actor.Raised = s.raised && !s.stun;
                 if (s.stun) { var c = f.actor.set.Crown(f.actor.set.Has("stunned") ? "stunned" : f.actor.set.P("hurt")); float k = ChibiH * f.scale / f.actor.set.HeightPx; a.head = new Vector2(c.x * k * (f.mirror ? -1f : 1f), c.y * k); }
             }
+            a.shelled = s.shelled; a.raised = s.raised; a.scent = s.scent; a.glow = s.glow;
             fx.Wear(a, feet, Tall(f), f.u.isHero ? 1f : -1f, dt);
             if (f.u.isHero && (hud == null || !hud.Hold))
             {
@@ -759,6 +760,7 @@ namespace Aetherweave
             }
         }
 
+        BattleUnit swinging;   // his next blow is the big one
         bool raging;   // the stat that goes up with his anger needs no arrows of its own
 
         /// <summary>An event has landed: what it did to him shows on him, with its sound.</summary>
@@ -794,6 +796,14 @@ namespace Aetherweave
                         case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
                         case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
                         case "Regrowth": fx.Healed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal"); break;
+                        case "Shell shut": fx.ShellShut(feet, h); fx.Hear("trick_shell", 0.9f); break;
+                        case "Light eaten": { var m = FigOf(e.source); if (m != null) fx.LightEaten(Chest(f), Chest(m), h); fx.Hear("trick_moth", 0.85f); break; }
+                        case "Quills": { var b = FigOf(e.source); if (b != null) fx.Pricked(b.pos, feet, h); fx.Hear("trick_quills", 0.85f); break; }
+                        case "Glowing": fx.GlowUp(feet, h, 1); fx.Hear("trick_glow", 0.6f); break;
+                        case "Glowing bright": fx.GlowUp(feet, h, 2); fx.Hear("trick_glow", 0.95f); break;
+                        case "Light put out": fx.LightOut(feet, h); fx.Hear("trick_out", 0.85f); break;
+                        case "Scented": fx.Scented(feet, h); fx.Hear("trick_scent", 0.85f); break;
+                        case "Sword raised": fx.SwordUp(feet, h); fx.Hear("trick_sword", 0.9f); break;
                         case "Cleansed": case "Seal lifted": fx.Cleansed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal", 1.12f); break;
                     }
                     break;
@@ -1189,7 +1199,7 @@ namespace Aetherweave
         IEnumerator Play(List<BattleEvent> events)
         {
             var arrived = new HashSet<Fig>();   // who has struck from his current spot already (melee)
-            ultBy = ultLunge = skillBy = specialBy = null; raging = false;
+            ultBy = ultLunge = skillBy = specialBy = null; raging = false; swinging = null;
             for (int i = 0; i < events.Count && !ended; i++)
             {
                 var e = events[i];
@@ -1326,6 +1336,13 @@ namespace Aetherweave
                             yield return Wait(0.08f);
                         }
                         else if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), e.text, UI.GoldLight, false);
+                        if (tf != null && e.text == "Sunburst")
+                        {
+                            var row = FoesHit(events, i, e.source, false); Act(tf, "attack"); fx.Sunburst(tf.pos + Vector3.up * tf.hover, Tall(tf), row); fx.Hear("trick_burst", 0.95f);
+                            scam.Shake(0.4f); yield return Wait(0.34f);
+                        }
+                        else if (tf != null && e.text == "Big swing") swinging = e.source;
+                        else if (tf != null && (e.text == "Shell shut" || e.text == "Sword raised" || e.text == "Glowing bright")) yield return Wait(0.45f);   // time to read it
                         if (tf != null && e.text == "Gulp!")
                         {
                             // swallowed whole: he's gone until it spits him out
@@ -1345,7 +1362,7 @@ namespace Aetherweave
                     {
                         if (tf == null) break;
                         // burn and poison bite at the start of his turn: nobody hops over or shoots again for that
-                        bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison");
+                        bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison" || events[i - 1].text == "Quills");
                         // a melee hitter who's already struck someone else hops over to this target first
                         bool under = !bite && ultBy != null && e.source == ultBy && tf.u.isHero != ultBy.isHero, first = under && ultHit.Add(tf);   // under the finisher
                         if (under) { }
@@ -1376,6 +1393,7 @@ namespace Aetherweave
                         else if (first) { }   // the finisher is his hit; more blows on him show as their own
                         else if (e.source != null && e.source == skillBy && tf.u.isHero != skillBy.isHero && skillHit.Add(tf)) fx.SkillHit(Chest(tf), tf.pos, Tall(tf), el, big, sf == null || Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
                         else fx.Impact(Chest(tf), tf.pos, el, big, sf == null || sf == tf ? !tf.u.isHero : Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
+                        if (swinging != null && e.source == swinging) { swinging = null; fx.BigSwing(Chest(tf), tf.pos, Tall(tf)); fx.Hear("trick_swing", 0.95f); scam.Shake(0.45f); }
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
                         if (e.weak) { TeachWeak(e.source, e.target); fx.Hear("weak_hit", 0.85f); }

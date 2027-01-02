@@ -703,8 +703,8 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 260, 104);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 260, 104);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30, UiSound.Big), 260, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30, UiSound.Back), 260, 104);
         }
 
         public void Toast(string s)
@@ -836,7 +836,7 @@ namespace Aetherweave
             // Battle
             pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            if (Settings.UltimateVideosReady) ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             ToggleRow(pg, "Painted stage", "Heroes leap across the battlefield. Off is lighter for older phones.", Settings.StageBattle, v => Settings.StageBattle = v);
             ToggleRow(pg, "Chibi heroes", "Off shows them as cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
             ToggleRow(pg, "Reduce motion", "No flashes, shaking or hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);

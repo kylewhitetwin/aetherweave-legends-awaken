@@ -412,11 +412,33 @@ namespace Aetherweave
             return foe;
         }
 
+        /// <summary>The enemy's trick that hurt most in this fight, and how to beat it (Kyle, 1 Jan 2027). It comes first: it's about what he just saw.</summary>
+        void TrickTip(List<ResultsUI.Tip> tips, bool own)
+        {
+            var tr = eng.WorstTrick(); if (tr == MonsterTrait.None) return;
+            var tip = new ResultsUI.Tip { icon = StageHud.TrickPic(tr) };
+            switch (tr)
+            {
+                case MonsterTrait.Lure: tip.title = "Moths eat Ultimates"; tip.text = "They fly at the fullest one. Use it as soon as it's ready."; break;
+                case MonsterTrait.Shell: tip.title = "Leave a shut crab"; tip.text = "Hit somebody else until it opens. Poison and burn still get in."; break;
+                case MonsterTrait.Quills: tip.title = "Mind the quills"; tip.text = "The Thornback Boar pricks whoever strikes it up close. Use ranged heroes."; break;
+                case MonsterTrait.Sunblast:
+                    tip.title = "Put out the golem's light"; tip.text = "An Arcane hit stops the burst before it comes.";
+                    if (own && !eng.heroes.Exists(h => h != null && h.element == Element.Arcane) && Game.Save.heroes.Exists(h => { var c = Game.DB.Character(h.id); return c != null && c.element == Element.Arcane; }))
+                    { tip.action = "Change team"; tip.onClick = () => GameRoot.I.Navigate(ScreenId.Team); }
+                    break;
+                case MonsterTrait.Scent: tip.title = "Shake off the hounds"; tip.text = "They all go for the hero with the paw mark. Guard with him to lose them."; break;
+                default: tip.title = "Watch for the raised sword"; tip.text = "The big swing comes on his next turn. Guard, or stun him first."; break;
+            }
+            tips.Add(tip);
+        }
+
         /// <summary>Up to three things that would help most, read from the fight that was just lost (Kyle, 29 Dec).</summary>
         void Tips(List<ResultsUI.Tip> tips)
         {
             var solo = stage != null && !IsTrial && !IsTower && !IsDungeon ? StageRules.SoloHero(stage) : null;
             bool own = !IsTrial && !IsDungeon && solo == null;   // a team the player can change before trying again
+            TrickTip(tips, own);
             // the enemies' most common element, against what the team brought
             if (own && stage != null && !(IsTower && tower.rule == TowerRule.SingleElement))
             {
@@ -427,7 +449,7 @@ namespace Aetherweave
                 var beat = Counter(top);
                 int have = eng.heroes.FindAll(h => h != null && h.element == beat).Count;
                 bool more = Game.Save.heroes.Exists(h => { var c = Game.DB.Character(h.id); return c != null && c.element == beat && !Game.Save.team.Contains(h.id); });
-                if (most * 2 >= all && have < 2 && more)
+                if (most * 2 >= all && have < 2 && more && !tips.Exists(t => t.action == "Change team"))
                     tips.Add(new ResultsUI.Tip { element = beat, title = "Bring " + ElementInfo.Name(beat) + " heroes", text = (most == all ? "Every enemy is " : most + " of the " + all + " enemies are ") + ElementInfo.Name(top) + ".", action = "Change team", onClick = () => GameRoot.I.Navigate(ScreenId.Team) });
             }
             var mine = new List<HeroSave>();
@@ -454,8 +476,8 @@ namespace Aetherweave
                     tips.Add(new ResultsUI.Tip { icon = UI.HeartFilled, title = "Bring a healer", text = "Nobody on the team could heal.", action = tips.Exists(t => t.action == "Change team") ? null : "Change team", onClick = () => GameRoot.I.Navigate(ScreenId.Team) });
             }
             // advice for the next try, when the team itself can't be changed or needs nothing
-            if (tips.Count < 2) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/stat_def"), title = "Guard before a big hit", text = "A guarding hero takes much less damage until his next turn." });
-            if (tips.Count < 2) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/sun_medallion"), title = "Save an Ultimate", text = "Keep one ready for the last wave, where the strongest enemies stand." });
+            if (tips.Count < 2 && eng.WorstTrick() != MonsterTrait.BigSwing) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/stat_def"), title = "Guard before a big hit", text = "A guarding hero takes much less damage until his next turn." });
+            if (tips.Count < 2 && eng.WorstTrick() != MonsterTrait.Lure) tips.Add(new ResultsUI.Tip { icon = Resources.Load<Sprite>("UI/Relic/sun_medallion"), title = "Save an Ultimate", text = "Keep one ready for the last wave, where the strongest enemies stand." });
             if (tips.Count > 3) tips.RemoveRange(3, tips.Count - 3);
         }
     }

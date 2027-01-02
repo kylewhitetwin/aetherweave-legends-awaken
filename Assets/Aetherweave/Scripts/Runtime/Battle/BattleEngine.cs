@@ -97,6 +97,9 @@ namespace Aetherweave
         public bool oathUsed, firstStrikeDone, shade, halfMarked, delayNext, reviveUsed;
         /// <summary>Lanu playing dead (once a battle): enemies leave him alone until his next turn.</summary>
         public bool possum, possumUsed;
+        /// <summary>The everyday tricks (BattleTricks.cs): a crab shut in its shell; a soldier with his sword up; how brightly a golem glows (2: it blasts next);
+        /// the hounds' mark on a hero; the round a moth last ate his light.</summary>
+        public bool shelled, raised; public int sunGlow, scentTurns, scentStamp, sippedRound = -1;
         public bool Slowed { get { foreach (var b in buffs) if (b.stat == StatKind.SPD && b.value < 0) return true; return false; } }
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
@@ -146,12 +149,13 @@ namespace Aetherweave
     /// its event is played and not when the turn was worked out.</summary>
     public struct Signs
     {
-        public bool shield, ward, seal, stun, poison, up, down, regrow, taunt, counter, kiss, mark, thorns, rage; public int burn;
+        public bool shield, ward, seal, stun, poison, up, down, regrow, taunt, counter, kiss, mark, thorns, rage, shelled, raised, scent; public int burn, glow;
         public static Signs Of(BattleUnit u)
         {
             var s = new Signs(); if (u == null || u.dead) return s;
             s.shield = u.shield >= 1f; s.ward = u.wardTurns > 0; s.seal = u.sealLeft > 0 || u.ultSealed > 0; s.stun = u.paralyzed > 0; s.poison = u.poisonTurns > 0; s.burn = u.Burning ? u.burnStacks : 0; s.regrow = u.regrowth.Count > 0;
             s.taunt = u.taunt > 0; s.counter = u.counter; s.kiss = u.fireKissTurns > 0; s.mark = u.markTurns > 0; s.thorns = u.thornsTurns > 0; s.rage = u.enraged || u.furyStacks > 0;
+            s.shelled = u.shelled && u.sealLeft <= 0; s.raised = u.raised; s.glow = u.sunGlow; s.scent = u.scentTurns > 0;
             foreach (var b in u.buffs) { if (b.turns > 999) continue; if (b.value >= 0f) s.up = true; else s.down = true; }
             return s;
         }
@@ -526,7 +530,7 @@ namespace Aetherweave
         public List<BattleEvent> NextWave()
         {
             caughtBefore += CaughtHere(); freedBefore += FreedHere();
-            foreach (var h in heroes) { h.swallowed = false; h.heartTaken = null; }
+            foreach (var h in heroes) { h.swallowed = false; h.heartTaken = null; h.scentTurns = 0; }
             wave++;
             waveStartRound = round;
             enemies.Clear();
@@ -610,6 +614,7 @@ namespace Aetherweave
                 if (u.ultSealed > 0) u.ultSealed--;
             }
             if (u.wardTurns > 0 && u.wardStamp != stamp) u.wardTurns--;
+            if (u.scentTurns > 0 && u.scentStamp != stamp) u.scentTurns--;
             MsEndTurn(u);
         }
 
@@ -634,6 +639,7 @@ namespace Aetherweave
                 var back = BackRow(enemies);
                 if (back.Count > 0) f = back;
             }
+            if (f.Exists(e => e.shelled) && f.Exists(e => !e.shelled)) f = f.FindAll(e => !e.shelled);   // a shut crab can wait
             if (forHero != null)
             {
                 BattleUnit best = null;
@@ -693,7 +699,7 @@ namespace Aetherweave
             if (target == null || target.dead || (SingleTarget(u, kind) && !CanTarget(u, kind, target))) target = DefaultTarget(u, kind);
             var c = u.hero;
             MsTurnStart(u, ev);
-            acting = RowOf(u, kind);
+            acting = RowOf(u, kind); moving = kind; pricked = null;
             switch (kind)
             {
                 case ActionKind.Attack:
@@ -738,7 +744,7 @@ namespace Aetherweave
                     MsAfterUltimate(u, ev);
                     break;
                 case ActionKind.Defend:
-                    u.defending = true;
+                    u.defending = true; LoseScent(u, ev);
                     GainEnergy(u, cfg.energyOnDefend);
                     ev.Add(new BattleEvent { type = BattleEventType.Defend, source = u, target = u, amount = Mathf.RoundToInt(cfg.energyOnDefend), effect = cfg.defendEffect, element = u.element });
                     break;
@@ -752,7 +758,8 @@ namespace Aetherweave
                 foreach (var a in Allies(u)) if (!a.dead && a.hp < a.maxHp && (low == null || a.HpRatio < low.HpRatio)) low = a;
                 if (low != null) Heal(u, low, low.maxHp * cfg.subGraciousHeal, ev, null);
             }
-            acting = RowAttack.None;
+            acting = RowAttack.None; moving = ActionKind.Defend;
+            Prick(u, ev);
             return ev;
         }
 
@@ -1156,7 +1163,7 @@ namespace Aetherweave
             d *= 1f - t.damageReduction;
             if (!t.isHero && t.poisonTurns > 0) d *= 1f + cfg.poisonOpens;
             if (t.feathers > 0 && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
-            bool was = spreading; spreading = pv.spreads; d *= WeighingDamage(a, t); spreading = was;
+            bool was = spreading; spreading = pv.spreads; d *= WeighingDamage(a, t) * TrickDamage(a, t); spreading = was;
             if (t.defending) d *= 1f - cfg.defendDamageReduction;
             pv.targets.Add(t);
             pv.damage[t] = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -1169,6 +1176,7 @@ namespace Aetherweave
             spreading = false;
             var ev = new List<BattleEvent>();
             ev.AddRange(pending); pending.Clear();
+            u.shelled = false;
             BossFury(u, ev);
             if (u.Burning)
             {
@@ -1214,6 +1222,7 @@ namespace Aetherweave
                 if (rng.NextDouble() < (u.isBoss && (ps == null || !ps.shockBosses) ? cfg.bossParalyzeSkip : cfg.paralyzeSkip))
                 {
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Paralyzed!" });
+                    BreakTrick(u, ev);
                     if (ps != null && ps.lostTurnEnergy > 0f) foreach (var h in Alive(heroes)) GainEnergy(h, ps.lostTurnEnergy);   // Nsaku collects, then gives it all away
                     return ev;
                 }
@@ -1246,7 +1255,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
                 AddShield(u, u, u.maxHp * e.traitPower, ev, null);
             }
-            if (!quiet && (FestivalTurn(u, ev) || WeighingTurn(u, hs, ev))) return ev;
+            if (!quiet && (FestivalTurn(u, ev) || WeighingTurn(u, hs, ev) || TrickTurn(u, hs, ev))) return ev;
             if (e.trait == MonsterTrait.Swallow && u.swallowing != null) { Hit(u, PickTarget(hs), 0.6f, ev, e.effect); return ev; }   // hard to bite with a full mouth
             if (!quiet && u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
             {
@@ -1275,7 +1284,7 @@ namespace Aetherweave
                     return ev;
                 }
             }
-            BattleUnit t = PickTarget(hs, !quiet && e.trait == MonsterTrait.Marksman);
+            BattleUnit t = (quiet ? null : TrickTarget(u, hs)) ?? PickTarget(hs, !quiet && e.trait == MonsterTrait.Marksman);
             bool pull = false;
             if (!quiet && e.trait == MonsterTrait.Undertow && t != null && t.taunt <= 0 && rng.NextDouble() < e.traitChance)
             {
@@ -1351,6 +1360,7 @@ namespace Aetherweave
             if (u.dead || u.sealLeft > 0) return;   // killed by a counterattack, or a sealed enemy's trait is off
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
+            TrickAfterHit(u, t, dealt, ev);
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Snatch) Snatch(u, t, ev);
             if (e.trait == MonsterTrait.StealHeart && t.isHero) StealHeart(u, t, ev);
@@ -1524,6 +1534,7 @@ namespace Aetherweave
             t.sealLeft = Mathf.Max(t.sealLeft, turns);
             t.sealStamp = stamp;
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Sealed" });
+            BreakTrick(t, ev);
             return true;
         }
 
@@ -1545,7 +1556,7 @@ namespace Aetherweave
             d *= 1f - t.damageReduction;
             if (a.isHero && !t.isHero && t.poisonTurns > 0) d *= 1f + cfg.poisonOpens;   // team poison: everybody hits a poisoned enemy harder
             if (t.feathers > 0 && a.isHero && t.sealLeft <= 0) d *= Mathf.Max(0.2f, 1f - t.feathers * t.enemy.traitPower);
-            d *= WeighingDamage(a, t);
+            d *= WeighingDamage(a, t) * TrickDamage(a, t);
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -1574,6 +1585,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
             }
             WeighingAfterHit(t, ev);
+            TrickWhenHit(a, t, ev);
             if (!t.dead) MsAfterHit(a, t, hpBefore, ev);
             if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance * Pure(a) + a.statusChance) Poison(a, t, ev);
             if (!t.dead && Sub(a, Personality.Brooding) && t.poisonTurns <= 0 && rng.NextDouble() < cfg.subBroodingPoison + a.statusChance) Poison(a, t, ev);
@@ -1627,7 +1639,7 @@ namespace Aetherweave
         {
             if (t == null || t.dead || t.isHero) return;
             t.paralyzer = src; t.paralyzed = Mathf.Max(t.paralyzed, turns + (src.statusChance >= 0.15f ? 1 : 0));
-            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" });
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" }); if (t.raised) BreakTrick(t, ev);
         }
 
         void Slow(BattleUnit t, List<BattleEvent> ev)

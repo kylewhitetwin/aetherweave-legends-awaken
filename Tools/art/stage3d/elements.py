@@ -158,6 +158,20 @@ im = layers(np.clip(d, -1, 1), [(0, (.50, .04, .22)), (.12, (.96, .22, .44)), (.
 for i, up_, rim_, face in ((40, 1, (.30, .78, .32), [(0, (.10, .40, .12)), (.3, (.42, .92, .40)), (.8, (.86, 1, .78))]), (41, -1, (.58, .52, .46), [(0, (.28, .24, .20)), (.3, (.66, .60, .53)), (.8, (.90, .86, .80))])):
     y = Y*up_; head = np.minimum((.64-y)-np.abs(X)*1.12, y-.02); stem = np.minimum.reduce([.17-np.abs(X), .10-y, y+.58]); im = flat((.07, .045, .035), ss(.97, .94, R)*.97); im = over(im, layers((.075-np.abs(R-.88))/.05, [(0, tuple(c*.5 for c in rim_)), (.4, rim_)])); put(i, over(im, layers(np.maximum(head, stem)/.12, face)))
 
+# 42 a crab's shut shell: a low dome of ridges with spines, the lip closed tight   43 a quill   44 the scent: a paw print in a broken ring   45 a raised blade, its edge hot
+jade_ = [(0, (.02, .14, .14)), (.16, (.05, .42, .38)), (.5, (.12, .66, .56)), (.85, (.62, .95, .82))]; ice_ = [(0, (.16, .24, .40)), (.25, (.50, .68, .86)), (.7, (.90, .97, 1))]
+im = np.zeros((N, N, 4), 'f4'); im[..., :3] = (.1, .4, .36)
+for k in range(9): a = -1.25+k*.3125; x0, y0 = np.sin(a)*.66, -.42+np.cos(a)*.86; x1, y1 = np.sin(a)*.92, -.42+np.cos(a)*1.22; e, t = seg(x0, y0, x1, y1); im = over(im, layers((.095*(1-t)+.004-e)/.05, ice_))
+dome = 1-np.hypot(X/.90, np.where(Y > -.42, (Y+.42)/1.0, (Y+.42)/.34)); im = over(im, layers(dome/.62, [(0, (.02, .12, .12)), (.07, (.04, .36, .33)), (.4, (.08, .52, .45)), (.95, (.30, .80, .66))]))
+for k in (-3, -2, -1, 0, 1, 2, 3): r_ = np.abs(X-k*.25*np.sqrt(np.clip(1-((Y+.42)/1.0)**2, 0, 1))); g_ = np.exp(-(r_/.022)**2)*ss(.05, .2, dome)*(Y > -.36); im[..., :3] = im[..., :3]*(1-.62*g_[..., None])
+im = over(im, layers(np.where(np.abs(X) < .86, .075-np.abs(Y+.44+.045*np.sin(X*16)), -1)/.045, [(0, (.02, .08, .10)), (.3, (.30, .16, .52)), (.8, (.72, .48, .96))])); put(42, im)
+e, t = seg(-.88, 0, .88, 0); w_ = .085*np.sin(np.pi*np.clip(t*.92+.08, 0, 1))**.8*(1.15-t); im = layers((w_-e)/.05, [(0, (.12, .06, .03)), (.22, (.62, .40, .20)), (.6, (.98, .86, .62))]); im[..., :3] = np.where(t[..., None] > .72, im[..., :3]*.35+np.array((1, .96, .86))*.65, im[..., :3]); put(43, im)
+d = (.070-np.abs(R-.80))/.05; d = np.where(np.abs(np.abs(((A/(np.pi/1.5)+.25) % 1)-.5)) > .41, -1, d); im = layers(d, red_); pad = np.maximum.reduce([.30-np.hypot(X/1.18, (Y+.22)/.86), .17-np.hypot(X-.19, Y+.33), .17-np.hypot(X+.19, Y+.33)]); im = over(im, layers(pad/.11, red_))
+for x, y, w in ((-.40, .08, -.35), (-.15, .32, -.10), (.15, .32, .10), (.40, .08, .35)): u, v = (X-x)*np.cos(w)-(Y-y)*np.sin(w), (X-x)*np.sin(w)+(Y-y)*np.cos(w); im = over(im, layers((1-np.hypot(u/.115, v/.165))*.9, red_)); im = over(im, layers(np.where(v > .12, (.055*(1-(v-.12)/.20)-np.abs(u))/.03, -1), [(0, (.20, .04, .03)), (.4, (1, .90, .78))]))
+put(44, im)
+v_ = Y; half = np.where(v_ > .62, .135*np.clip(1-(v_-.62)/.34, 0, 1), .135); glow = np.exp(-(np.abs(X)/.34)**2)*ss(-.62, -.1, Y)*ss(1, .55, np.abs(Y)); im = flat((1, .36, .10), glow*.55); im = over(im, layers(np.where((v_ > -.46) & (v_ < .96), (half-np.abs(X))/.085, -1), [(0, (.22, .08, .05)), (.22, (.95, .42, .12)), (.5, (1, .82, .46)), (.85, (1, .99, .92))]))
+im = over(im, layers(np.minimum(.34-np.abs(X), .060-np.abs(Y+.49))/.035, gold_)); im = over(im, layers(np.minimum(.060-np.abs(X), np.minimum(Y+.84, -.52-Y))/.04, [(0, (.16, .07, .03)), (.4, (.52, .26, .12))])); put(45, over(im, layers((.095-np.hypot(X, Y+.88))/.05, gold_)))
+
 
 im = out.copy(); m = G(im[..., 3:], (3, 3, 0)) if 0 else None
 rgb = im[..., :3]; a = im[..., 3:]; blur = G(rgb*a, (6, 6, 0))/np.maximum(G(a, (6, 6, 0)), 1e-3); rgb = np.where(a > .02, rgb, blur)   # colour under the clear parts, so edges don't go dark
