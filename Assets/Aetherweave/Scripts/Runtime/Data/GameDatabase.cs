@@ -25,7 +25,7 @@ namespace Aetherweave
         public string titleSubtitle = "Threads of Dawn";
         public AudioClip titleMusic;
         AudioClip titleOverride; bool titleLooked;
-        /// <summary>The title screen's music: Resources/Music/title if present (our own theme, from Tools/music/themes.py; overrides the slot), else the Title Music slot.</summary>
+        /// <summary>The title screen's music: Resources/Music/title if present (Kyle's Suno Pro cover of Tools/music/themes.py title; overrides the slot), else the Title Music slot.</summary>
         public AudioClip TitleMusic
         {
             get
