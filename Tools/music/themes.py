@@ -615,13 +615,15 @@ def your_room():
     def bed(b, c, v=.38, g=.5):
         t = T[c]
         for st, k, a in ((0, 0, 1.), (1, 2, .65), (2, 3, .75), (4, 1, .85), (5, 3, .65), (6, 4, .7)):   # fewer notes than the lodge, and further off
-            p.play('harp', b, st, t[k], 7, .36 * a, .34, jitter=.014, bright=1300, att=.025)
+            p.play('harp', b, st, t[k], 7, .34 * a, .17, jitter=.014, bright=1000, att=.06)
         p.play('cb', b, 0, t[0] - 12 if t[0] >= 43 else t[0], 8.8, v, g * .85, att=.7, bright=900)
         for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.8, v, g, att=.7, swell=.15, bright=1150)
-        p.play('glow', b, 0, t[4], 8, .32, .3, att=.9)
-    def bells(b, notes, v=.58, g=1.1):   # the summon's three notes
-        for (st, m) in zip((2, 4, 8), notes.split()): p.play('chime', b, st, n(m), 14, v, g, jitter=.01, att=.012)
-    def one(b, st, m, v=.45, g=.7): p.play('chime', b, st, n(m), 12, v, g, att=.012)
+        p.play('glow', b, 0, t[4], 8, .34, .36, att=.9)
+    # chimes that swell instead of being struck; the A5 recording has a loud wooden knock in it, so its neighbours sing that note
+    I('chime'); soft = Inst(SI + 'Hand Chimes', kind='hit', rel=.6); [soft.z.pop(k) for k in list(soft.z) if k == 81]; soft.keys = sorted(soft.z); _i['swell'] = soft; PAN['swell'] = -.1; SEND['swell'] = .75
+    def bells(b, notes, v=.5, g=.62):   # the summon's three notes
+        for (st, m) in zip((2, 4, 8), notes.split()): p.play('swell', b, st, n(m), 14, v, g, jitter=.01, att=.16, bright=2600)
+    def one(b, st, m, v=.45, g=.7): p.play('swell', b, st, n(m), 12, v, g * .75, att=.18, bright=2400)
     def sing(K, bar, text, lv, g, pan=0.):
         st = 0; ns = [w.split(':') for w in text.replace('|', ' ').split()]
         for i, (m, d) in enumerate(ns):
