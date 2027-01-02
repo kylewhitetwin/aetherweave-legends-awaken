@@ -105,9 +105,7 @@ namespace Aetherweave
         }
 
         // ------------------------------------------------------------------ what the hit will do
-        BattleUnit aimBy, aimAt, aimShown; ActionPreview aim; ActionKind aimKind; RectTransform tag; Text tagTop, tagMain; Image tagTab;
-        /// <summary>World point over his head (the screen knows how tall he stands).</summary>
-        public Func<BattleUnit, Vector3?> HeadOf;
+        BattleUnit aimBy, aimAt, aimShown; ActionPreview aim; ActionKind aimKind;
 
         /// <summary>Your turn: who acts, whom he aims at and with what. Null: nothing to show.</summary>
         public void SetAim(BattleUnit by, BattleUnit at, ActionKind kind)
@@ -117,49 +115,15 @@ namespace Aetherweave
             aimShown = at; if (aim != null && !aim.allies && aim.targets.Count > 0 && (at == null || !aim.damage.ContainsKey(at))) aimShown = aim.targets[0];   // this move can't reach him: whom it would hit instead
         }
 
-        void BuildTag()
-        {
-            tag = UI.Node("AimTag", enemyLayer); UI.Place(tag, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(150, 54));
-            tagTab = UI.Image(tag, new Color(0.08f, 0.05f, 0.04f, 0.93f), UI.RoundedSmall, "Tablet"); tagTab.raycastTarget = false; UI.Fill(tagTab.rectTransform); UI.Trim(tagTab, UI.Gold);
-            tagTop = UI.Text(tag, "", 30, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold); tagMain = UI.Text(tag, "", 38, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-            foreach (var t in new[] { tagTop, tagMain }) { t.raycastTarget = false; t.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f); t.horizontalOverflow = HorizontalWrapMode.Overflow; }
-            tag.gameObject.SetActive(false);
-        }
-
-        static readonly Color WeakCol = new Color32(122, 224, 116, 255), ResistCol = new Color32(186, 170, 150, 255);
-
-        void TickAim(Camera cam, float time)
-        {
-            if (tag == null) BuildTag();
-            bool show = aim != null && aimShown != null && !aimShown.dead && !aim.allies && aim.damage.ContainsKey(aimShown) && !hold; Vector2 at = Vector2.zero;
-            if (show) { var w = HeadOf != null ? HeadOf(aimShown) : null; show = w.HasValue && cam != null; if (show) { var sp = cam.WorldToScreenPoint(w.Value); show = sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(enemyLayer, new Vector2(sp.x, sp.y), null, out at); } }
-            if (tag.gameObject.activeSelf != show) tag.gameObject.SetActive(show);
-            if (!show) return;
-            int dmg = aim.damage[aimShown]; bool weak = aim.weak.Contains(aimShown), res = aim.resisted.Contains(aimShown); string top = weak ? "WEAK" : res ? "RESISTS" : "HIT";   // never a bare number (Kyle, 1 Jan: "whats the numbers above the enemy?")
-            bool down = Falls(aimShown); if (down && !weak && !res) { top = "DEFEATS"; down = false; } string main = dmg.ToString("N0") + (aim.hits > 1 ? " x" + aim.hits : "") + (down ? "  DEFEATS" : "");
-            if (tagTop.text != top) tagTop.text = top; if (tagMain.text != main) tagMain.text = main;
-            tagTop.color = weak ? WeakCol : res ? ResistCol : UI.GoldLight; float width = Mathf.Max(tagMain.preferredWidth, top != "" ? tagTop.preferredWidth : 0f) * 0.5f + 46f, height = top != "" ? 64f : 44f; tag.sizeDelta = new Vector2(width, height);
-            UI.Place(tagTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -21), new Vector2(600, 50)); UI.Place(tagMain.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 22), new Vector2(900, 60));
-            float s = Mathf.Min(BottomScale, 2f); tag.localScale = new Vector3(s, s, 1f);
-            // under the top row, and clear of a boss's long bar: beside him when his head is up there
-            float half = enemyLayer.rect.height * 0.5f, roof = half - (aimShown.isBoss ? (10f + TopBtn * TopZoom + 126f * bossBar.localScale.x) : TopInset) - height * s - 6f;
-            if (at.y > roof) { if (aimShown.isBoss && at.y > roof + 70f * s) at.x -= (width * 0.5f + 70f) * s; at.y = roof; }
-            float side = enemyLayer.rect.width * 0.5f - width * 0.5f * s - 12f; at.x = Mathf.Clamp(at.x, -side, side); tag.anchoredPosition = at; tag.SetAsLastSibling();
-        }
-
-        /// <summary>Whether the move should finish him even on a low roll.</summary>
-        bool Falls(BattleUnit u)
-        {
-            int d; if (aim == null || !aim.damage.TryGetValue(u, out d)) return false; var c = Cfg; float low = d * (aim.randomTargets ? 1 : Mathf.Max(1, aim.hits)) * (1f - (c != null ? c.damageVariance : 0f)); return low >= u.hp + u.shield;
-        }
         /// <summary>What part of his health the move would take (0 when he isn't in its reach).</summary>
         float Loses(BattleUnit u) { int d; if (aim == null || hold || aim.allies || !aim.damage.TryGetValue(u, out d)) return 0f; return Mathf.Clamp01(Mathf.Max(0f, d * (aim.randomTargets ? 1 : Mathf.Max(1, aim.hits)) - u.shield) / Mathf.Max(1f, u.maxHp)); }
 
-        /// <summary>The striped end of a bar: what the move would take.</summary>
-        static void SetGhost(Image ghost, float hp, float loss, float time)
+        /// <summary>What the move would take, as part of the bar itself (Kyle, 1 Jan: no numbers, and it must sit in the bar's own shape): the
+        /// red shrinks to what he'd have left, and the rest of his health shows pale behind it. All pale: the move should finish him.</summary>
+        static void SetGhost(Image ghost, Image fill, float hp, float loss, float time)
         {
-            bool on = loss > 0.001f && hp > 0.001f; if (ghost.enabled != on) ghost.enabled = on; if (!on) return;
-            var rt = ghost.rectTransform; rt.anchorMin = new Vector2(Mathf.Max(0f, hp - loss), 0); rt.anchorMax = new Vector2(hp, 1); rt.offsetMin = new Vector2(0, 2); rt.offsetMax = new Vector2(0, -2); float p = 0.5f + 0.5f * Mathf.Sin(time * 5f); ghost.color = new Color(1f, 0.86f, 0.55f, 0.55f + 0.4f * p);
+            bool on = loss > 0.001f && hp > 0.001f; if (!on) { if (ghost.enabled) ghost.enabled = false; return; }
+            SetBar(ghost, hp); SetBar(fill, Mathf.Max(0f, hp - loss)); float p = 0.5f + 0.5f * Mathf.Sin(time * 4f); ghost.color = Color.Lerp(new Color(0.93f, 0.52f, 0.26f, 1f), new Color(1f, 0.80f, 0.46f, 1f), p);
         }
 
         // ------------------------------------------------------------------ a fighter's card

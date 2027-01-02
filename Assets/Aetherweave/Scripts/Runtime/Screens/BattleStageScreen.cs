@@ -789,7 +789,7 @@ namespace Aetherweave
                         case "Fire-kissed": fx.Kissed(feet, h); fx.Hear("ember_hit", 0.5f); break;
                         case "Marked": fx.Marked(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
                         case "Thorns": fx.Thorned(feet, h); fx.Hear("verdant_hit", 0.5f); break;
-                        case "Poisoned": fx.Poisoned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Poisoned": fx.Poisoned(feet, h); fx.Hear("poisoned", 0.9f); break;
                         case "Paralyzed": case "Stunned": fx.Stunned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
                         case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
                         case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
@@ -1790,7 +1790,6 @@ namespace Aetherweave
             hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); else if (AutoNow && AutoMode == 2) { hud.asked = hud.asked == b ? null : b; Haptics.Tick(); AudioManager.I.Sfx("click"); } };
             hud.OnPeek = k => peek = k;
             hud.OnCard = () => { if (finished || ended || teaching || paused) return false; paused = true; return true; };   // it goes on when the card closes (Update)
-            hud.HeadOf = b => { var hf = FigOf(b); if (hf == null || hf.fade <= 0.5f) return null; return hf.pose.pos + Vector3.up * (Tall(hf) + hf.hover + 0.25f); };
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
             hud.OnAuto = () =>
             {

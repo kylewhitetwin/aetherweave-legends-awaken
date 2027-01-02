@@ -1,4 +1,4 @@
-"""Poison taking hold (Kyle, 1 Jan: the poison sound needs to change). Short, quiet, nothing musical.
+"""Poison taking hold (Kyle, 1 Jan: the poison sound needs to change). He chose B.
 A thick bubbles, three rising out of mud   B a dart's prick, then a wet sizzle   C a dry rattle, tail shaking, closing in
 No argument: writes the chosen one into the game. An outdir: all three, to compare."""
 import numpy as np, sys
@@ -21,6 +21,6 @@ def C():
         u = at/.55; put(m, hiss(.03, 1900+900*u, 5200+1500*u, .001, .006), at, .5+.9*np.sin(np.pi*min(1, u*1.05))); at += .034-.012*u
     put(m, hiss(.6, 400, 1100, .15, .2), .05, .25); return m
 if __name__ == '__main__':
-    if len(sys.argv) < 2: done(A(), 'Assets/Aetherweave/Resources/Audio/Elements/poisoned.wav', .6)
+    if len(sys.argv) < 2: A(); done(B(), 'Assets/Aetherweave/Resources/Audio/Elements/poisoned.wav', .6)
     else:
         for n, f in (('A', A), ('B', B), ('C', C)): done(f(), '%s/Poison_%s.wav' % (sys.argv[1], n), .6)

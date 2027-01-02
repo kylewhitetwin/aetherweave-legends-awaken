@@ -135,7 +135,7 @@ namespace Aetherweave
         readonly RectTransform root;
         RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, descPanel, bossBar;
         Text descText, speedLabel, bossName, bossHpText;
-        Image bossFill, bossShield, bossMark, bossGhost;
+        Image bossFill, bossShield, bossMark, bossGhost, bossEdge;
         RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
         string bossDotKey = "";
         float bossScale = 3f;
@@ -263,8 +263,9 @@ namespace Aetherweave
             UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-18, -8), new Vector2(150, 32));
             var bBack = UI.Image(bossBar, HpBack, UI.Pill, "Back");
             UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 34, 19));
+            bossGhost = BarFill(bBack.rectTransform, Color.white, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;   // behind the red
             bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
-            bossGhost = UI.Image(bBack.transform, Color.white, UI.White, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;
+            bossEdge = UI.Image(bossBar, Color.white, Pic(PicWeak), "Edge"); bossEdge.raycastTarget = false; bossEdge.preserveAspect = true; UI.Place(bossEdge.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(200, -26), new Vector2(34, 34)); bossEdge.gameObject.SetActive(false);
             bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
             bossMark = UI.Image(bBack.transform, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
@@ -747,8 +748,8 @@ namespace Aetherweave
             var back = UI.Image(b.rt, HpBack, UI.Pill, "Back");
             UI.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, EnemyBarH));
             UI.Outline(back, new Color(0.45f, 0.12f, 0.1f, 0.9f), 1.5f);
+            b.ghost = BarFill(back.rectTransform, Color.white, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;   // behind the red
             b.fill = BarFill(back.rectTransform, EnemyRed, "Hp");
-            b.ghost = UI.Image(back.transform, Color.white, UI.White, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;
             b.shield = BarFill(back.rectTransform, ShieldBlue, "Shield");
             var el = UI.ElementIcon(b.rt, u.element, 22);
             el.raycastTarget = false;
@@ -1045,7 +1046,7 @@ namespace Aetherweave
                 SetBar(b.fill, v.hp / max);
                 SetBar(b.shield, v.shield / max);
                 if (!hold || v.seen) UpdateMarks(u, b.dots, ref b.dotKey, 32f, 3);
-                SetGhost(b.ghost, v.hp / max, Loses(u), time);
+                SetGhost(b.ghost, b.fill, v.hp / max, Loses(u), time);
                 // your turn: an arrow on everyone who is weak to you or resists you, a name only on the one you aim at
                 bool yours = aimBy != null && !hold, picked = yours && u == aimShown; int edge = !yours ? 0 : ElementInfo.Beats(aimBy.element, u.element) ? 1 : ElementInfo.Resists(aimBy.element, u.element) ? -1 : 0;
                 if (b.arrow.gameObject.activeSelf != (edge != 0)) b.arrow.gameObject.SetActive(edge != 0);
@@ -1057,7 +1058,6 @@ namespace Aetherweave
             }
 
             SeparateBars(udt);
-            TickAim(cam, time);
 
             // the boss's long bar
             if (bossUnit != null && bossBar.gameObject.activeSelf)
@@ -1067,7 +1067,10 @@ namespace Aetherweave
                 SetBar(bossFill, v.dead ? 0 : v.hp / max);
                 SetBar(bossShield, v.dead ? 0 : v.shield / max);
                 if (!hold || v.seen) UpdateMarks(bossUnit, bossDots, ref bossDotKey, 40f, 5, true);
-                SetGhost(bossGhost, v.hp / max, Loses(bossUnit), time); TickFlames(time);
+                SetGhost(bossGhost, bossFill, v.hp / max, Loses(bossUnit), time); TickFlames(time);
+                bool byYou = aimBy != null && !hold; int edge = !byYou ? 0 : ElementInfo.Beats(aimBy.element, bossUnit.element) ? 1 : ElementInfo.Resists(aimBy.element, bossUnit.element) ? -1 : 0;   // the same arrow as the small bars have, after his name
+                if (bossEdge.gameObject.activeSelf != (edge != 0)) bossEdge.gameObject.SetActive(edge != 0);
+                if (edge != 0) { bossEdge.sprite = Pic(edge > 0 ? PicWeak : PicResist); bossEdge.rectTransform.anchoredPosition = new Vector2(24f + Mathf.Min(bossName.preferredWidth, BossBarW - 350f), -26f); }
                 bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, v.hp)).ToString("N0") + " / " + Mathf.CeilToInt(bossUnit.maxHp).ToString("N0");
                 if (v.dead) bossBar.gameObject.SetActive(false);
             }
@@ -1131,7 +1134,7 @@ namespace Aetherweave
         {
             if (hud != null) UnityEngine.Object.Destroy(hud.gameObject);
             hud = null;
-            orderStrip = partyRow = partyFrame = partySun = cmdBlock = topRight = enemyLayer = descPanel = bossBar = tag = null; flames = null; aim = null; aimBy = aimAt = aimShown = null;
+            orderStrip = partyRow = partyFrame = partySun = cmdBlock = topRight = enemyLayer = descPanel = bossBar = null; flames = null; aim = null; aimBy = aimAt = aimShown = null;
             speedBtn = autoBtn = pauseBtn = null;
             speedLabel = null;
             cards.Clear(); bars.Clear(); cmds.Clear(); orderItems.Clear();
