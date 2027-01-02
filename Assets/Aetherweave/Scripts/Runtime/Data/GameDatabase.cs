@@ -171,7 +171,7 @@ namespace Aetherweave
                 return homeOverride != null ? homeOverride : homeMusic;
             }
         }
-        /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
+        /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
         /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip SummonMusic { get { return ScreenMusic(summonMusic, ref summonFallback, "summon"); } }
