@@ -1656,7 +1656,8 @@ namespace Aetherweave
                     yield return Wait(0.75f);
                     Sprite art = u.hero != null ? u.hero.FullBody(Emotion.Serious) : null;
                     AudioManager.I.Sfx("whoosh");
-                    yield return cutIn.Play(u.hero != null ? u.hero.id : null, art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, u.element, EmblemFor(sf), () => Speeds[speedIdx]);
+                    string tune = "banner_" + u.element.ToString().ToLowerInvariant(); fx.Hear(tune, 0.9f);   // leaves, fire, water, a bell or a hum
+                    yield return cutIn.Play(u.hero != null ? u.hero.id : null, art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, u.hero != null ? u.hero.title : "", name, u.element, EmblemFor(sf), u.hero != null && u.hero.rarity >= 5, () => Speeds[speedIdx], () => { if (fx != null) fx.Hear(tune + "_out", 0.85f); });
                 }
                 else
                 {
