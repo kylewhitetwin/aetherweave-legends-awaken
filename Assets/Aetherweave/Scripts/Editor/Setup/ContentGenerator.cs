@@ -1666,6 +1666,7 @@ namespace Aetherweave.EditorTools
                     e.bossSkillName = string.IsNullOrEmpty(je.special) ? "Crushing Blow" : je.special;
                     e.effect = skillFx[e.element];
                 }
+                if (e.threadbound) e.tint = new Color(0.50f, 0.38f, 0.86f, 1f);   // his face in lists and the turn order; on the stage the shader makes the shadow
                 if (standIn && je.tint != null && je.tint.Length >= 3) e.tint = new Color(je.tint[0], je.tint[1], je.tint[2], 1f);
                 // a boss based on a hero uses his own picture once there is one (Art/Enemies/<id>.png), untinted
                 if (e.bossHero != null) { var own = LoadSprite(Root + "/Art/Enemies/" + je.id + ".png"); if (own != null) { e.portrait = own; e.tint = Color.white; } }

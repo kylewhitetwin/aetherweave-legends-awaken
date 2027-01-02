@@ -48,7 +48,7 @@ namespace Aetherweave
         static readonly Vector3 Target = new Vector3(0f, 1.4f, 0.8f);
 
         // ---------- fighters ----------
-        const float ChibiH = 2.5f, EnemyH = 2.4f, BossScale = 1.45f;
+        const float ChibiH = 2.5f, EnemyH = 2.4f, BossScale = 1.45f, LeaderScale = 1.22f;
 
         class Fig
         {
@@ -70,6 +70,7 @@ namespace Aetherweave
             public bool flat;
             public bool mirror;   // a borrowed set drawn facing right, flipped to face the heroes
             public Color tint = Color.white;
+            public Strings strings;   // the threads that hold a Threadbound (BattleStageThreads.cs)
             public Transform shadow;
             // the shadow the sun casts of him on the floor (places with LightsFighters)
             public Mesh castMesh; public Material castMat; public Vector3[] castVerts; public GameObject cast;
@@ -338,7 +339,7 @@ namespace Aetherweave
         static void Drop(Fig f)
         {
             if (f.t != null) Object.Destroy(f.t.gameObject);
-            Free(f.shadow); Free(f.ring);
+            Free(f.shadow); Free(f.ring); if (f.strings != null) { f.strings.Free(); f.strings = null; }
             DropCast(f);
             if (f.mesh != null) Object.Destroy(f.mesh);
             if (f.mat != null) Object.Destroy(f.mat);
@@ -530,8 +531,8 @@ namespace Aetherweave
 
         void Add(BattleUnit u, Vector3 pos)
         {
-            var f = new Fig { u = u, home = pos, pos = pos, scale = u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
-            if (!u.isHero)
+            var f = new Fig { u = u, home = pos, pos = pos, scale = u.Shadow ? (u.isBoss ? LeaderScale : 1f) : u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
+            if (!u.isHero && !u.Shadow)
             {
                 f.kind = KindOf(u.enemy);
                 if (!u.isBoss) f.scale = SizeOf(u.enemy);
@@ -568,6 +569,7 @@ namespace Aetherweave
                 if (set == null) set = Borrowed(u.enemy, out f.mirror, out f.tint);
             }
             if (set == null && !u.isHero && Settings.ChibiBattle) set = Puppet(f);
+            if (u.Shadow) f.tint = Color.white;   // the shader makes the shadow
             if (set != null) MakeChibi(f, set);
             else MakeFlat(f);
             figs.Add(f);
@@ -640,6 +642,7 @@ namespace Aetherweave
             var mr = f.t.gameObject.AddComponent<MeshRenderer>();
             mr.sharedMaterial = f.mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (f.u.Shadow) { if (f.shader) f.mat.SetColor("_Bound", BoundEdge); else f.tint = ChibiSet.ThreadTint; f.strings = new Strings(world.transform, f.u.uid); }
             f.renderer = mr;
             f.actor.ranged = Ranged(f.u);   // the game's rule, not the art's guess
             f.actor.Play("entrance");
@@ -733,6 +736,7 @@ namespace Aetherweave
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
             }
             if (f.castMat != null) StepCast(f, p, rot);
+            if (f.strings != null) f.strings.Step(p, ChibiH * f.scale, Right, time, dt, hud != null ? hud.Down(f.u) : f.u.dead, f.fade * (f == dimFocus ? 1f : 1f - 0.6f * dim));
             StepSigns(f, p, dt);
         }
 
@@ -752,10 +756,10 @@ namespace Aetherweave
             }
             a.shelled = s.shelled; a.raised = s.raised; a.scent = s.scent; a.glow = s.glow;
             fx.Wear(a, feet, Tall(f), f.u.isHero ? 1f : -1f, dt);
-            if (f.u.isHero && (hud == null || !hud.Hold))
+            if (f.u.Kit && (hud == null || !hud.Hold))
             {
                 bool full = f.u.ultCost > 0 && f.u.energy >= f.u.ultCost && f.u.ultSealed <= 0 && !f.u.dead;
-                if (full && !f.full && f.fullSeen && seen && !f.away) { fx.Ready(feet, Tall(f)); fx.Hear("ult_ready", 0.9f); }
+                if (full && !f.full && f.fullSeen && seen && !f.away) { fx.Ready(feet, Tall(f)); if (f.u.isHero) fx.Hear("ult_ready", 0.9f); }
                 f.full = full; f.fullSeen = true;   // whoever starts a fight full isn't news
             }
         }
@@ -1141,7 +1145,7 @@ namespace Aetherweave
         Vector3 Head(Fig f) { return f.pos + Right * ((f.u.isHero ? -1f : 1f) * (1.1f * f.scale)) + new Vector3(0f, ChibiH * f.scale * 0.75f + f.hover, 0f); }
 
         /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
-        static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
+        static bool Ranged(BattleUnit u) { return u.Kit ? StageMoves.Ranged(u) : u.backRow; }
 
         /// <summary>The arc and the sound of a melee swing, just before it lands.</summary>
         void SwingAt(Fig a, Fig t, bool heavy)
@@ -1254,7 +1258,7 @@ namespace Aetherweave
                         break;
 
                     case BattleEventType.UltimateCast:
-                        if (sf != null && sf.u.isHero) { yield return Ultimate(sf, e, events, i, arrived); break; }
+                        if (sf != null && sf.u.Kit) { yield return Ultimate(sf, e, events, i, arrived); break; }
                         goto case BattleEventType.SkillCast;
 
                     case BattleEventType.SkillCast:
@@ -1263,7 +1267,7 @@ namespace Aetherweave
                         if (sf == null) break;
                         bool ult = e.type == BattleEventType.UltimateCast;
                         bool special = e.type == BattleEventType.BossSpecial;
-                        VoiceLines.Skill(sf.u.isHero ? sf.u.hero : sf.u.enemy != null ? sf.u.enemy.bossHero : null);
+                        VoiceLines.Skill(sf.u.Kit ? sf.u.hero : sf.u.enemy != null ? sf.u.enemy.bossHero : null);
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text,
                             ult ? (Color)new Color32(255, 214, 100, 255) : special ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         var foe = FirstFoeHit(events, i, e.source);
@@ -1637,8 +1641,9 @@ namespace Aetherweave
         IEnumerator Ultimate(Fig sf, BattleEvent e, List<BattleEvent> events, int i, HashSet<Fig> arrived)
         {
             var u = sf.u;
-            bool first = !ultUsed.Contains(u);
+            bool ours = u.isHero, first = ours && !ultUsed.Contains(u);   // a Threadbound's is always the short version
             ultUsed.Add(u);
+            var word = ours ? new Color32(255, 214, 100, 255) : new Color32(206, 160, 255, 255);
             string name = string.IsNullOrEmpty(e.text) ? "Ultimate" : e.text;
             bool leaps; var foe = FirstFoeAnyway(events, i, u, out leaps);   // a flurry or a charge reports its leap first
             var foeF = FigOf(foe);
@@ -1661,14 +1666,14 @@ namespace Aetherweave
                 }
                 else
                 {
-                    Banner(name, new Color32(255, 214, 100, 255));
+                    Banner(name, word); if (!ours) fx.Hear("boss_warn", 0.7f);
                     scam.Shot(Chest(sf), 0.65f, -8f, -4f, 0.88f, 0.2f, 0.25f, 0.4f);
                     Act(sf, "ultimate");
                     OpenEmblem(sf, 0.95f);
                     yield return Wait(0.65f);
                 }
             }
-            else Banner(name, new Color32(255, 214, 100, 255));
+            else Banner(name, word);
 
             // the leap
             if (foeF != null)
@@ -1678,21 +1683,21 @@ namespace Aetherweave
                 yield return Travel(sf, true);
                 if (Ranged(u)) { sf.pos += Vector3.up * 0.9f; }   // he hangs in the air while he unleashes it
                 // the wide shot as it lands
-                scam.Hold((GroupCentre(false) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
+                scam.Hold((GroupCentre(!ours) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
                 Act(sf, "ultimate");
                 var foes = FoesHit(events, i, u, true);
                 if (sf.actor != null && sf.actor.set.data.ultfx == "cardring") fx.Volley(Chest(sf), foes, ChibiH);
-                float big = 1f; foreach (var t in figs) if (!t.u.isHero && ultHit.Contains(t)) big = Mathf.Max(big, t.scale);
+                float big = 1f; foreach (var t in figs) if (t.u.isHero != ours && ultHit.Contains(t)) big = Mathf.Max(big, t.scale);
                 ultHit.Clear(); ultBy = u; if (leaps) ultLunge = u;
-                fx.Finisher(foes, ChibiH * Mathf.Min(1.5f, big), u.element, true);
+                fx.Finisher(foes, ChibiH * Mathf.Min(1.5f, big), u.element, ours);
                 yield return Wait(StageFx.FinisherLead);
             }
             else
             {
                 // an Ultimate for allies (heals, shields): he rises where he stands
-                scam.Hold(GroupCentre(true), 1.0f, -6f, 0f, 1f, 0.3f);
+                scam.Hold(GroupCentre(ours), 1.0f, -6f, 0f, 1f, 0.3f);
                 Act(sf, "ultimate");
-                var team = new List<Vector3>(); foreach (var t in figs) if (t.u.isHero && !t.u.dead && t.fade > 0.5f) team.Add(t.pos);
+                var team = new List<Vector3>(); foreach (var t in figs) if (t.u.isHero == ours && !t.u.dead && t.fade > 0.5f) team.Add(t.pos);
                 fx.Blessing(team, ChibiH, EmblemFor(sf), u.element);
                 yield return Wait(0.6f);
             }

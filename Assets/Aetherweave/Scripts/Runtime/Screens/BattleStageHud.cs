@@ -135,7 +135,7 @@ namespace Aetherweave
         readonly RectTransform root;
         RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, descPanel, bossBar;
         Text descText, speedLabel, bossName, bossHpText;
-        Image bossFill, bossShield, bossMark, bossGhost, bossEdge;
+        Image bossFill, bossShield, bossMark, bossGhost, bossEdge, bossEnergy;
         RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
         string bossDotKey = "";
         float bossScale = 3f;
@@ -172,7 +172,7 @@ namespace Aetherweave
         {
             public BattleUnit u;
             public RectTransform rt;
-            public Image fill, shield, ghost, arrow;
+            public Image fill, shield, ghost, arrow, energy;   // energy: a Threadbound's way to his Ultimate
             public RectTransform dots;
             public string dotKey = "";
             public Text name;
@@ -269,6 +269,7 @@ namespace Aetherweave
             bossShield = BarIn(bIn, ShieldBlue, "Shield"); var over = UI.Node("Over", bBack.transform); UI.Fill(over, 2f, 0f, 2f, 0f);
             bossMark = UI.Image(over, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
+            bossEnergy = EnergyLine(bossBar, 6f); UI.Place(bossEnergy.transform.parent as RectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(BossBarW - 36, 6));
             bossDots = UI.Node("Effects", bossBar);
             UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 42));
             BuildFlames();
@@ -353,6 +354,19 @@ namespace Aetherweave
             var b = UI.Image(parent, HpBack, UI.White, name); b.raycastTarget = false;
             var o = b.gameObject.AddComponent<Outline>(); o.effectColor = new Color32(150, 108, 48, 255); o.effectDistance = new Vector2(1, -1);
             return b;
+        }
+
+        /// <summary>A Threadbound's thin energy line, and how it fills: violet on the way, gold and pulsing when his Ultimate is next.</summary>
+        static Image EnergyLine(RectTransform parent, float h)
+        {
+            var back = UI.Image(parent, HpBack, UI.White, "EnergyBack"); back.raycastTarget = false;
+            var area = UI.Node("Inside", back.transform); UI.Fill(area, 1f, 1f, 1f, 1f); return BarIn(area, EnergyViolet, "Energy");
+        }
+        static readonly Color EnergyViolet = new Color32(176, 120, 255, 255);
+        static void Charge(Image line, BattleUnit u, float time)
+        {
+            float k = u.ultCost > 0f ? Mathf.Clamp01(u.energy / u.ultCost) : 0f; SetBar(line, k); bool full = k >= 0.999f && u.ultSealed <= 0;
+            line.color = full ? Color.Lerp(EnergyGold, Color.white, 0.25f + 0.25f * Mathf.Sin(time * 7f)) : u.ultSealed > 0 ? new Color(0.45f, 0.4f, 0.5f, 1f) : EnergyViolet;
         }
 
         static void SetBar(Image fill, float ratio)
@@ -745,6 +759,7 @@ namespace Aetherweave
             bossScale = 3f;
             bossDotKey = "";
             if (bossUnit != null) bossName.text = bossUnit.name;
+            bool kit = bossUnit != null && bossUnit.Kit; bossEnergy.transform.parent.gameObject.SetActive(kit); if (flames != null) foreach (var f in flames) f.gameObject.SetActive(!kit);   // a Threadbound leader charges an Ultimate instead
         }
 
         EnemyBar MakeEnemyBar(BattleUnit u)
@@ -761,6 +776,7 @@ namespace Aetherweave
             b.ghost = BarIn(inside, Color.white, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;   // behind the red
             b.fill = BarIn(inside, EnemyRed, "Hp");
             b.shield = BarIn(inside, ShieldBlue, "Shield");
+            if (u.Kit) { b.energy = EnergyLine(b.rt, 5f); UI.Place(b.energy.transform.parent as RectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -EnemyBarH - 1), new Vector2(w - 14, 6)); }
             var el = UI.ElementIcon(b.rt, u.element, 22);
             el.raycastTarget = false;
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(-4, -EnemyBarH / 2), new Vector2(22, 22));
@@ -769,7 +785,7 @@ namespace Aetherweave
             b.arrow.gameObject.SetActive(false);
             b.dots = UI.Node("Effects", b.rt);
             UI.Place(b.dots, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 3), new Vector2(w, 25));
-            b.name = UI.Text(b.rt, u.name, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
+            b.name = UI.Text(b.rt, u.Shadow ? u.hero.ShortName : u.name, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
             b.name.raycastTarget = false;
             b.name.resizeTextForBestFit = true; b.name.resizeTextMinSize = 20; b.name.resizeTextMaxSize = 30; b.name.verticalOverflow = VerticalWrapMode.Truncate;
             b.name.rectTransform.localScale = new Vector3(0.5f, 0.5f, 1f);
@@ -1062,9 +1078,10 @@ namespace Aetherweave
                 if (b.arrow.gameObject.activeSelf != (edge != 0)) b.arrow.gameObject.SetActive(edge != 0);
                 if (edge != 0) { b.arrow.sprite = Pic(edge > 0 ? PicWeak : PicResist); float bob = edge > 0 ? 1f + 0.08f * Mathf.Sin(time * 5f) : 1f; b.arrow.rectTransform.localScale = new Vector3(bob, bob, 1f); }
                 if (b.name.gameObject.activeSelf != picked) b.name.gameObject.SetActive(picked);
-                b.tall = EnemyBarH + 6f + (picked ? 20f : 0f) + (b.dotKey != "" ? 27f : 0f);
-                UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 1), new Vector2(b.rt.sizeDelta.x * 2f, 40));
-                b.dots.anchoredPosition = new Vector2(0, -EnemyBarH - 3 - (picked ? 20f : 0f));
+                float low = b.energy != null ? 7f : 0f; if (b.energy != null && !hold) Charge(b.energy, u, time);
+                b.tall = EnemyBarH + 6f + low + (picked ? 20f : 0f) + (b.dotKey != "" ? 27f : 0f);
+                UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 1 - low), new Vector2(b.rt.sizeDelta.x * 2f, 40));
+                b.dots.anchoredPosition = new Vector2(0, -EnemyBarH - 3 - low - (picked ? 20f : 0f));
             }
 
             SeparateBars(udt);
@@ -1077,7 +1094,7 @@ namespace Aetherweave
                 SetBar(bossFill, v.dead ? 0 : v.hp / max);
                 SetBar(bossShield, v.dead ? 0 : v.shield / max);
                 if (!hold || v.seen) UpdateMarks(bossUnit, bossDots, ref bossDotKey, 40f, 5, true);
-                SetGhost(bossGhost, bossFill, v.hp / max, Loses(bossUnit), time); TickFlames(time);
+                SetGhost(bossGhost, bossFill, v.hp / max, Loses(bossUnit), time); if (bossUnit.Kit) { if (!hold) Charge(bossEnergy, bossUnit, time); } else TickFlames(time);
                 bool byYou = aimBy != null && !hold; int edge = !byYou ? 0 : ElementInfo.Beats(aimBy.element, bossUnit.element) ? 1 : ElementInfo.Resists(aimBy.element, bossUnit.element) ? -1 : 0;   // the same arrow as the small bars have, after his name
                 if (bossEdge.gameObject.activeSelf != (edge != 0)) bossEdge.gameObject.SetActive(edge != 0);
                 if (edge != 0) { bossEdge.sprite = Pic(edge > 0 ? PicWeak : PicResist); bossEdge.rectTransform.anchoredPosition = new Vector2(24f + Mathf.Min(bossName.preferredWidth, BossBarW - 350f), -26f); }

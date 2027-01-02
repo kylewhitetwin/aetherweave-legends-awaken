@@ -38,7 +38,7 @@ namespace Aetherweave
             var l = new List<Mark>(); if (u == null || u.dead) return l; var cfg = Cfg; bool foe = !u.isHero;
             if (u.paralyzed > 0) l.Add(M(24, 0, false, foe ? "Paralyzed" : "Stunned", foe ? "May lose his turn" : "Loses his next turn"));
             if (u.ultSealed > 0) l.Add(M(25, u.ultSealed, false, "Ultimate sealed", "Can't use his Ultimate"));
-            if (u.sealLeft > 0) l.Add(M(25, u.sealLeft, false, "Sealed", foe ? "No trait and no big attack" : "Can't use his Skill"));
+            if (u.sealLeft > 0) l.Add(M(25, u.sealLeft, false, "Sealed", foe && !u.Kit ? "No trait and no big attack" : "Can't use his Skill"));
             if (u.Burning) l.Add(M(0, u.burnTurns, false, u.burnStacks > 1 ? "Burning x" + u.burnStacks : "Burning", "Hurt at the start of his turn, and healing is weaker"));
             if (u.poisonTurns > 0) l.Add(M(23, u.rot > 0f ? 0 : u.poisonTurns, false, "Poisoned", "Hurt at the start of his turn" + (u.rot > 0f ? ", more each time" : "")));
             if (u.markTurns > 0) l.Add(M(34, u.markTurns, false, "Marked", "Takes more damage"));
@@ -52,7 +52,7 @@ namespace Aetherweave
             if (u.scentTurns > 0) l.Add(M(44, u.scentTurns, false, "Scented", "Every hound goes for him, and hits harder. Guard to lose them"));
             if (u.shield >= 1f) l.Add(M(16, 0, true, "Shield", "Takes the next " + Mathf.CeilToInt(u.shield).ToString("N0") + " damage for him"));
             if (u.wardTurns > 0) l.Add(M(27, u.wardTurns, true, "Ward", "Blocks the next bad effect"));
-            if (u.taunt > 0) l.Add(M(32, u.taunt, true, "Taunt", "Enemies go for him first"));
+            if (u.taunt > 0) l.Add(M(32, u.taunt, true, "Taunt", foe ? "Moves that pick one enemy must hit him first. A seal stops it" : "Enemies go for him first"));
             if (u.counter) l.Add(M(33, 0, true, "Counter stance", u.counterAll ? "Strikes back at every hit until his next turn" : "Strikes back at the next hit"));
             if (us.Count > 0) l.Add(M(PicUp, ut, true, "Strengthened", string.Join(", ", us.ToArray())));
             if (u.RegrowTurns > 0) l.Add(M(20, u.RegrowTurns, true, "Regrowth", "Heals at the start of his turn"));
@@ -98,7 +98,7 @@ namespace Aetherweave
 
         // ------------------------------------------------------------------ a boss's big attack
         /// <summary>How many of his turns since the last big attack, and whether the next one is it (BattleEngine.EnemyAct).</summary>
-        static bool BigNext(BattleUnit u) { var c = Cfg; return u != null && u.isBoss && !u.dead && c != null && c.bossSpecialEvery > 0 && u.sealLeft <= 0 && (u.turns + 1) % c.bossSpecialEvery == 0; }
+        static bool BigNext(BattleUnit u) { var c = Cfg; return u != null && u.isBoss && !u.Kit && !u.dead && c != null && c.bossSpecialEvery > 0 && u.sealLeft <= 0 && (u.turns + 1) % c.bossSpecialEvery == 0; }
         Image[] flames; Text bossSoon;
         void BuildFlames()
         {
@@ -141,7 +141,7 @@ namespace Aetherweave
             if (u == null || GameRoot.I == null || GameRoot.I.ModalOpen) return;
             if (OnCard != null && !OnCard()) return;
             var m = GameRoot.I.Modal(1180); GameRoot.ModalTitle(m, u.name);
-            var marks = Marks(u); int rows = Mathf.Max(1, marks.Count); bool big = u.isBoss && Cfg != null && Cfg.bossSpecialEvery > 0 && u.enemy != null; const float Row = 76f; float lines = 128f + Mathf.Min(rows, 6) * Row + (big ? 92f : 0f) + (u.isHero ? 104f : 0f), high = Mathf.Max(430f, lines);
+            var marks = Marks(u); int rows = Mathf.Max(1, marks.Count); bool big = u.isBoss && !u.Kit && Cfg != null && Cfg.bossSpecialEvery > 0 && u.enemy != null; const float Row = 76f; float lines = 128f + Mathf.Min(rows, 6) * Row + (big ? 92f : 0f) + (u.Kit ? 104f : 0f), high = Mathf.Max(430f, lines);
             var body = UI.Node("Body", m); UI.Size(body, 1100, high);
             var art = UI.Image(body, u.Tint, u.Art, "Art"); art.preserveAspect = true; art.raycastTarget = false; UI.Place(art.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0), new Vector2(360, Mathf.Min(high, 560f)));
             const float X = 390f, Wide = 700f; float y = 0f;
@@ -161,7 +161,7 @@ namespace Aetherweave
                 int left = Cfg.bossSpecialEvery - u.turns % Cfg.bossSpecialEvery; Rule(body, X, y, Wide); y += 10; var f = UI.Image(body, Color.white, Pic(PicRage), "Flame"); f.preserveAspect = true; f.raycastTarget = false; UI.Place(f.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(X, -y), new Vector2(64, 64));
                 Put(UI.Text(body, u.enemy.SpecialName + (u.sealLeft > 0 ? ": held back by the seal" : left == 1 ? ": on his next turn" : ": in " + left + " of his turns"), 30, new Color32(255, 140, 104, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold), X + 78, y, Wide - 78, 34); Put(UI.Text(body, "His big attack. Guard takes half the damage off.", 25, UI.Ink, TextAnchor.MiddleLeft), X + 78, y + 32, Wide - 78, 32); y += 82;
             }
-            if (u.isHero && u.hero != null)
+            if (u.hero != null)
             {
                 Rule(body, X, y, Wide); y += 10; var cfg = Cfg; Put(UI.Text(body, "Skill   <color=#ffd970>" + (u.hero.skill != null ? u.hero.skill.name : "") + "</color>" + (u.cooldown > 0 ? "   ready in " + u.cooldown + (u.cooldown == 1 ? " turn" : " turns") : "   ready"), 27, UI.Ink, TextAnchor.MiddleLeft), X, y, Wide, 38);
                 int pct = u.ultCost > 0 ? Mathf.Clamp(Mathf.FloorToInt(u.energy / u.ultCost * 100f), 0, 100) : 0; Put(UI.Text(body, "Ultimate   <color=#ffd970>" + (u.hero.ultimate != null ? u.hero.ultimate.name : "") + "</color>   " + (pct >= 100 ? "ready" : pct + "% charged"), 27, UI.Ink, TextAnchor.MiddleLeft), X, y + 42, Wide, 38);
