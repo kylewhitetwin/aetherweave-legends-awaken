@@ -165,3 +165,6 @@ Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder,
 ## Ultimate videos off, and advice about the tricks (Kyle, 1 January 2027)
 - "Disable ultimate videos for now": `Settings.UltimateVideosReady = false` (`Core/Settings.cs`). Everybody gets the emblem, the sweep of his art and the finisher. Their setting and their page in the art gallery are hidden too; the clips are still in `Resources/Cinematics/Ultimates` (87 MB, so still in the APK). Set it to true to bring all of it back. The summon intros are untouched.
 - After a loss the first tip is the enemy trick that hurt most (`BattleEngine.WorstTrick`, `BattleOutcome.TrickTip`). Not seen in Unity yet.
+
+## The Ultimate banner (Kyle, 1 January 2027: B; branch `ult-banner`, waiting for his yes on the film)
+`Screens/BattleStageCutIn.cs`, rebuilt now that the videos are off: a band in the hero's element colour (amber for Solar: a darkened yellow is olive), his own emblem opening behind him, his art twice the band's height and out over its top edge with a light round him (`Resources/Shaders/ArtGlowUI.shader`), and leaves, flames, drops, sparks or threads blowing past. 1.46 s at 1x. Seven heroes have a nudge (`Frames`). Preview: `Tools/art/banner/banner3.py` (needs a dimmed screenshot for its background).

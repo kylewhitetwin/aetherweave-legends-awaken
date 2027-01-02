@@ -1655,7 +1655,8 @@ namespace Aetherweave
                     OpenEmblem(sf, 2.15f);   // it stays behind him through the cut-in
                     yield return Wait(0.75f);
                     Sprite art = u.hero != null ? u.hero.FullBody(Emotion.Serious) : null;
-                    yield return cutIn.Play(art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, HitColour(u), () => Speeds[speedIdx]);
+                    AudioManager.I.Sfx("whoosh");
+                    yield return cutIn.Play(u.hero != null ? u.hero.id : null, art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, u.element, EmblemFor(sf), () => Speeds[speedIdx]);
                 }
                 else
                 {
