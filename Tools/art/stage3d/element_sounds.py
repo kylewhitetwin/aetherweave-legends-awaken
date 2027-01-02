@@ -48,14 +48,9 @@ t = T(1.0); x = sum(g*np.sin(2*np.pi*523.25*f*t+p)*np.exp(-t/d) for f, d, g, p i
 for k, f in enumerate((1046.5, 1318.5, 1568, 2093)): q = T(.30); put(x, .05+.035*k, np.sin(2*np.pi*f*q)*env(q, .004, .09), .13)
 finish('solar_hit', x, .16, .25, .2)
 t = T(.36); finish('solar_shot', sum(sweep(t, f, f*1.5)*g for f, g in ((620, 1), (930, .5), (1245, .35)))*env(t, .05, .12)*.5+moving(.36, 2500, 6000, 1.6)*env(t, .04, .12)*.35, .10)
-# arcane: threads drawn tight (0.17 s, as the picture does), then they snap
-def pluck(f, s, damp): 
-    n = int(SR/f); b = R.uniform(-1, 1, n); y = np.zeros(int(s*SR))
-    for i in range(len(y)): y[i] = b[i % n]; b[i % n] = damp*.5*(b[i % n]+b[(i+1) % n])
-    return y
-q = T(.17); x = np.zeros(int(.85*SR)); x[:len(q)] += unit(sum(sweep(q, f, f*2.6, 1.6)+.5*sweep(q, f*1.507, f*3.9, 1.6) for f in (210, 318)))*(q/.17)**1.3*.45+moving(.17, 900, 5000, 1.4)*(q/.17)**2*.3
-for f, g in ((196, .8), (277.2, .6), (415.3, .5)): put(x, .17, unit(pluck(f, .55, .990)), g)
-put(x, .17, unit(noise(.02)*np.exp(-T(.02)/.003)), .8); put(x, .17, thump(64, .05), .6)
-for k in range(9): d = R.uniform(.05, .14); z = T(d*4); put(x, .18+R.exponential(.05), np.sin(2*np.pi*R.uniform(2300, 5600)*z)*np.exp(-z/d), .07)
-finish('arcane_hit', x, .165, .22, .2)
-t = T(.36); finish('arcane_shot', np.sin(2*np.pi*(430*t+380*t*t)+3.2*np.sin(2*np.pi*64*t))*env(t, .05, .14)*.6+moving(.36, 1500, 3800, 1.5)*env(t, .05, .14)*.35, .10)
+# arcane (Kyle, 1 Jan: picked C, "dark pulse", of three): it draws in for 0.17 s as the threads do, then a heavy warble bends down with a whisper in it
+x = np.zeros(int(.95*SR)); q = T(.17); x[:len(q)] += sweep(q, 120, 420, 1.5)*(q/.17)**2*.5
+t = T(.7); f = np.interp(t, [0, .12, .7], [520, 210, 120]); ph = 2*np.pi*np.cumsum(f)/SR; w = np.sin(ph+2.4*np.sin(ph*.5)*np.exp(-t/.25))*(1-.55*(.5+.5*np.sin(2*np.pi*19*t)))*env(t, .004, .17)
+w = unit(lp(w, 2600)); w = unit(.5*w+.9*unit(hp(np.tanh(2.2*w), 380)))   # its upper voice, so a phone's small speaker carries the bend too
+put(x, .17, w, .85); z = T(.6); put(x, .17, unit(bp(noise(.6), 1100, 3600)*env(z, .05, .12)*(1+.8*np.sin(2*np.pi*13*z))), .36); put(x, .17, thump(60, .06), .3); finish('arcane_hit', x, .165, .22, .22)
+t = T(.36); f = np.linspace(300, 520, len(t)); ph = 2*np.pi*np.cumsum(f)/SR; finish('arcane_shot', unit(lp(np.sin(ph+1.8*np.sin(ph*.5)), 2200))*(1-.5*(.5+.5*np.sin(2*np.pi*24*t)))*env(t, .05, .15), .11)

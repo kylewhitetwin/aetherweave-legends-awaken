@@ -22,7 +22,7 @@ namespace Aetherweave.EditorTools
         static readonly string[] Places = { "Courtyard", "Jungle", "Fields", "Water: causeway", "Inside: stone hall", "Mountains: road", "City: market street", "Ruins", "Water: shore", "Inside: storeroom", "Inside: tomb", "Inside: throne hall", "Inside: roots (the Depths)", "Inside: Sunwheel chamber", "Mountains: rope bridge", "Mountains: high pass", "City: canal gardens", "Sun temple", "The black river", "Inside: Hall of Two Truths" };
         static readonly string[] Hours = { "Dawn", "Day", "Dusk", "Night" };
         static readonly string[] Airs = { "Clear", "Mist", "Smoke", "Siege", "Storm" };
-        static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss" };
+        static readonly string[] LineUps = { "One in front, one behind", "Three small", "Three large", "A boss", "The chosen fight's own" };
         static readonly string[] Shared = { "Brazier", "Banner", "Leaves" };
 
         [SerializeField] StageChoice look = new StageChoice(StageKind.Jungle, StageHour.Day);   // kept while the window is open
@@ -164,11 +164,14 @@ namespace Aetherweave.EditorTools
                           : lineUp == 2 ? new[] { "sungolem", "stone_guardian", "cragroller" } : new[] { "boss_durgan" };
             var wave = new EnemyWave();
             foreach (var id in want) { var e = db.Enemy(id); if (e != null) wave.enemies.Add(e); }
+            // the last wave of the mission picked in "Or a fight", at its own level
+            var own = lineUp == 4 ? db.stages.Find(x => x != null && x.id == fight && x.waves.Count > 0) : null;
+            if (own != null) { wave.enemies.Clear(); wave.enemies.AddRange(own.waves[own.waves.Count - 1].enemies); }
             if (wave.enemies.Count == 0) foreach (var e in db.enemies) if (e != null && e.isBoss == (lineUp == 3)) { wave.enemies.Add(e); break; }
             if (wave.enemies.Count == 0) { status = "No enemies found for that line-up."; return; }
             var fake = CreateInstance<StageData>();
             fake.hideFlags = HideFlags.DontSave;
-            fake.id = "lab"; fake.displayName = "Battle Stage Lab"; fake.chapter = -1; fake.level = 10;
+            fake.id = "lab"; fake.displayName = "Battle Stage Lab"; fake.chapter = -1; fake.level = own != null ? own.level : 10;
             fake.waves = new List<EnemyWave> { wave };
             if (moving) Screen.LabPlay(fake); else Screen.LabLineUp(fake);
             if (dummy != null) DestroyImmediate(dummy);
@@ -269,6 +272,7 @@ namespace Aetherweave.EditorTools
                 fight = fights[at].id;
                 look = BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign, fights[at]);
                 place = (int)look.kind; hour = (int)look.hour; air = (int)look.mood;
+                if (lineUp == 4) ShowLineUp();
                 Rebuild(0);
             }
             if (!BattleStagePlaces.Built(look.kind)) EditorGUILayout.HelpBox(Places[place] + " isn't built yet, so its fights show the courtyard in their own light. Light and props you change here are the courtyard's.", MessageType.Warning);
@@ -478,6 +482,28 @@ namespace Aetherweave.EditorTools
                 shot = 0; shotStep = 0; shotFrame = 0; shotFolder = PictureFolder();
             }
             if (GUILayout.Button("Save every place the campaign fights in, and what each costs", GUILayout.Height(28))) ShootCampaign();
+            EditorGUI.BeginDisabledGroup(filming);
+            if (GUILayout.Button(filming ? "Filming..." : "Film 14 seconds of fighting", GUILayout.Height(28))) { lineUp = OwnLineUp(); moving = true; ShowLineUp(); GameRoot.I.StartCoroutine(Film(14f)); }
+            EditorGUI.EndDisabledGroup();
+        }
+
+        [System.NonSerialized] bool filming;
+        int OwnLineUp() { return string.IsNullOrEmpty(fight) ? lineUp : 4; }
+
+        /// <summary>Films the fight: the game's clock moves a twentieth of a second per picture, however long each takes to save.</summary>
+        System.Collections.IEnumerator Film(float seconds)
+        {
+            const int W = 640, H = 360, N = 4; string folder = PictureFolder(); filming = true; Time.captureFramerate = 20;
+            foreach (var old in Directory.GetFiles(folder, "film_*.jpg")) File.Delete(old);
+            var sheet = new Texture2D(W * N, H * N, TextureFormat.RGB24, false); var rt = new RenderTexture(W, H, 0); int total = Mathf.RoundToInt(seconds * 20f), at = 0;
+            for (int i = 0; i < total && EditorApplication.isPlaying; i++)
+            {
+                yield return new WaitForEndOfFrame();
+                var shot = ScreenCapture.CaptureScreenshotAsTexture(); Graphics.Blit(shot, rt); DestroyImmediate(shot);
+                var was = RenderTexture.active; RenderTexture.active = rt; sheet.ReadPixels(new Rect(0, 0, W, H), (at % N) * W, (N - 1 - at / N) * H); RenderTexture.active = was; at++;
+                if (at == N * N || i == total - 1) { sheet.Apply(); File.WriteAllBytes(Path.Combine(folder, "film_" + (i / (N * N)).ToString("00") + ".jpg"), sheet.EncodeToJPG(88)); at = 0; }
+            }
+            Time.captureFramerate = 0; filming = false; DestroyImmediate(sheet); rt.Release(); DestroyImmediate(rt); status = "Filmed " + seconds + " seconds in " + folder; Repaint();
         }
 
         /// <summary>Every different place, hour, air and extra that the campaign's fights use, once each.</summary>
