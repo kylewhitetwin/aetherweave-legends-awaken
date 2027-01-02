@@ -301,7 +301,7 @@ def summon():
     """Calm all the way, with no tune (Kyle: a background beat and emotional resonance, the feeling of 1:20 in the first draft, which is in git).
     Harp over warm strings, a soft glow, a few hand chimes, and a slow heartbeat. Steps are eighths; waves of 4 bars. No falling chimes."""
     p = Piece(.415, 8, 24, 1.15)
-    deep = Hits(ETH + 'mallet/*_mf_*.wav'); heart = Hits(ETH + 'hand/*_pp_*.wav', ETH + 'hand/*_p_*.wav'); frame = Hits(MEM + 'Frame Drum/HDrumL_Hand*.wav')
+    deep = Hits(ETH + 'mallet/*_mf_*.wav'); heart = Hits(ETH + 'hand/*_pp_*.wav', ETH + 'hand/*_p_*.wav')
     C = {'Cl': ('C2', 'C3 G3 B3 E4 G4 B4 E5 G5'), 'Em': ('E2', 'E3 B3 D4 G4 B4 D5 G5 B5'), 'G': ('G1', 'G2 D3 B3 D4 A4 B4 D5 A5'), 'DF': ('F#2', 'F#3 A3 D4 F#4 A4 D5 F#5 A5'),
          'Am': ('A1', 'A2 E3 B3 C4 E4 B4 C5 E5'), 'Ds': ('D2', 'D3 A3 D4 G4 A4 D5 G5 A5')}
     def wave(b, chords, chimes):
@@ -314,9 +314,8 @@ def summon():
             p.play('cb', b + i, 0, bs, 8.8, v * .85, .75, **e); p.play('vc', b + i, 0, t[0], 8.8, v * .88, .48, **e)
             p.play('vla', b + i, 0, t[2], 8.8, v * .88, .46, **e); p.play('vla', b + i, 0, t[3], 8.8, v * .88, .42, **e)
             p.play('glow', b + i, 0, t[4], 8, v * .8, .34, att=.9)
-            # the heartbeat: a soft double beat, then an even softer answer
-            p.drum(deep, b + i, 0, .42, 1.25, 0, .5, -2); p.drum(heart, b + i, 1, .4, .6, 0, .5, -3)
-            p.drum(frame, b + i, 4, .4, 1.25, .15, .5); p.drum(heart, b + i, 6, .35, .6, -.15, .5)
+            # the heartbeat: one soft double beat a bar. (Not HDrumL_Hand: it is a rub, and swooshes; Kyle, 2 Jan.)
+            p.drum(deep, b + i, 0, .42, 1.25, 0, .3, -2); p.drum(heart, b + i, 1, .4, .6, 0, .3, -3)
         for bar, st, m in chimes: p.play('chime', b + bar, st, n(m), 14, .52, .5)
     wave(0, ('G', 'DF', 'Cl', 'Ds'), ((0, 4, 'D5'), (2, 0, 'B5')))
     wave(4, ('G', 'DF', 'Em', 'Cl'), ((1, 0, 'A5'), (3, 4, 'G5')))
