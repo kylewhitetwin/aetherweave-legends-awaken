@@ -225,7 +225,7 @@ namespace Aetherweave
             bool on = Playing && game.shoo; var c0 = UI.GoldBright; reach.color = new Color(c0.r, c0.g, c0.b, on ? 0.7f : 0f); reachSoft.color = new Color(1f, 0.9f, 0.6f, on ? 0.35f : 0f);
             if (on)
             {
-                var at = At(game.hand); float z = game.hand.y / RoundupGame.Deep, r = 1.5f * GameLab.By("turkey.fright") * (1f + (still ? 0f : 0.05f * Mathf.Sin(now * 9f))); var box = new Vector2(2f * r * HalfAt(z) / RoundupGame.Wide, 2f * r * (FarY - NearY) / RoundupGame.Deep);
+                var at = At(game.hand); float z = game.hand.y / RoundupGame.Deep, r = RoundupGame.Reach * 0.72f * GameLab.By("turkey.fright") * (1f + (still ? 0f : 0.05f * Mathf.Sin(now * 9f))); var box = new Vector2(2f * r * HalfAt(z) / RoundupGame.Wide, 2f * r * (FarY - NearY) / RoundupGame.Deep);
                 UI.Place(reach.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at, box); UI.Place(reachSoft.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at, box * 1.25f);
             }
             foreach (var b in bits)
