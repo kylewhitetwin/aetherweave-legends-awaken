@@ -175,7 +175,7 @@ namespace Aetherweave
             new HeroCityHours.Entry("hector", 15, 17, "The Temple Steps", null),
             new HeroCityHours.Entry("marrek", 22, 0, "The Tavern", null),
             new HeroCityHours.Entry("hildergrant", 22, 0, "The Tavern", null),
-            // and twenty more pairs (approved by Kyle, 1 Jan)
+            // and twenty-five more pairs (approved by Kyle, 1 Jan)
             new HeroCityHours.Entry("renzo", 8, 10, "Renzo's Stall", null),
             new HeroCityHours.Entry("ollin", 8, 10, "Renzo's Stall", null),
             new HeroCityHours.Entry("xico", 9, 11, "The Great Ball Court", null),
@@ -216,6 +216,16 @@ namespace Aetherweave
             new HeroCityHours.Entry("bram", 9, 11, "Garrick's Forge", null),
             new HeroCityHours.Entry("rowan", 16, 18, "Renzo's Stall", null),
             new HeroCityHours.Entry("renzo", 16, 18, "Renzo's Stall", null),
+            new HeroCityHours.Entry("tezca", 7, 9, "The Festival Steps", null),
+            new HeroCityHours.Entry("cuica", 7, 9, "The Festival Steps", null),
+            new HeroCityHours.Entry("corin", 20, 22, "Huo's Clinic", null),
+            new HeroCityHours.Entry("bram", 20, 22, "Huo's Clinic", null),
+            new HeroCityHours.Entry("jasper", 11, 13, "The West Gate", null),
+            new HeroCityHours.Entry("tavi", 11, 13, "The West Gate", null),
+            new HeroCityHours.Entry("marrek", 20, 22, "The Fishers' Dock", null),
+            new HeroCityHours.Entry("breno", 20, 22, "The Fishers' Dock", null),
+            new HeroCityHours.Entry("kemmet", 17, 19, "Palace Garden", null),
+            new HeroCityHours.Entry("pip", 17, 19, "Palace Garden", null),
             // the night owls, midnight to 5 AM (approved by Kyle, 1 Jan)
             new HeroCityHours.Entry("griff", 23, 1, "Nsaku's Home", null),
             new HeroCityHours.Entry("vesper", 0, 2, "The Market Rooftops", null),

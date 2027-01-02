@@ -737,6 +737,36 @@ namespace Aetherweave
                 new[] { "renzo", "Your beans came up lovely.", "I sang to them." },
                 new[] { "rowan", "Do you ever close the stall?", "When everybody's full." },
                 new[] { "renzo", "There's a leaf in your antler.", "It's growing there." });
+            Talk(all, "tezca", "cuica",
+                new[] { "cuica", "Left foot. Your other left.", "I've only got the two!" },
+                new[] { "tezca", "Was that better?", "It was braver." },
+                new[] { "cuica", "You ran from my last lesson.", "I ran in time to the drum." },
+                new[] { "tezca", "How do you not fall over?", "I wouldn't dare. People are watching." },
+                new[] { "cuica", "Again, from the top.", "The top of the steps?" });
+            Talk(all, "corin", "bram",
+                new[] { "corin", "What was it this time?", "A wall. You should see the wall." },
+                new[] { "bram", "It doesn't hurt.", "Then stop holding my sleeve." },
+                new[] { "corin", "No fighting for three days.", "What if it's a small fight?" },
+                new[] { "bram", "You're scarier than the Pit.", "Good. Sit." },
+                new[] { "corin", "I keep this stool just for you.", "Aw. It's got my dent in it!" });
+            Talk(all, "jasper", "tavi",
+                new[] { "tavi", "I know a shorter way.", "Does it go through a wall?" },
+                new[] { "jasper", "Race you to the palace?", "I've already been. Twice." },
+                new[] { "tavi", "Do you ever forget a message?", "No. I read them." },
+                new[] { "jasper", "Swap you two letters for a scroll.", "That's how the last one got to the turkeys." },
+                new[] { "tavi", "What if it's bad news?", "Knock, smile, run." });
+            Talk(all, "marrek", "breno",
+                new[] { "marrek", "What's in the crate?", "What crate?" },
+                new[] { "breno", "Half now, half later.", "Whose half?" },
+                new[] { "marrek", "I've gone honest.", "Since when?" },
+                new[] { "breno", "Nice boat. Yours?", "It is tonight." },
+                new[] { "marrek", "Count it again.", "It gets smaller when I do." });
+            Talk(all, "kemmet", "pip",
+                new[] { "pip", "Are you a scary judge?", "Only to people who ask politely." },
+                new[] { "kemmet", "What is that on your head?", "A helmet. It's also a bowl." },
+                new[] { "pip", "How old are you?", "I stopped counting at the first thousand." },
+                new[] { "kemmet", "Your pockets are very heavy.", "It's just beetles. They're light inside." },
+                new[] { "pip", "Want to play?", "I don't know how. ...Yes." });
             return all;
         }
 
