@@ -615,7 +615,165 @@ namespace Aetherweave
                 },
             };
             tochinMazatl.banterAfter[4] = 3;   // only after the third scene
-            return new List<PairSet> { kusiTavi, kanekHildergrant, tezcaTlachi, xookTochin, tochinMazatl };
+            // ---------- pairs with talk only, no scenes (approved by Kyle, 1 Jan 2027): overheard where they meet on the city map, or by the fire ----------
+            var all = new List<PairSet> { kusiTavi, kanekHildergrant, tezcaTlachi, xookTochin, tochinMazatl };
+            Talk(all, "garrick", "jasper",
+                new[] { "jasper", "Letter for you. Good news, mostly.", "You read it, then." },
+                new[] { "garrick", "Hands off the blade. It's hot.", "I know that now." },
+                new[] { "jasper", "What's the heaviest thing you've ever made?", "Your bill." },
+                new[] { "garrick", "You've got soot round your eyes.", "That's just my face." },
+                new[] { "jasper", "Can you make me a key?", "Whose door?" });
+            Talk(all, "ollin", "renzo",
+                new[] { "ollin", "I need forty tortillas by noon.", "I made fifty. I know you." },
+                new[] { "renzo", "Have you eaten, lad?", "I fed everyone else first." },
+                new[] { "ollin", "Tezca was here, wasn't he?", "So was the honey. Both gone." },
+                new[] { "renzo", "Sit down a moment.", "I am sitting. On the inside." },
+                new[] { "ollin", "I counted these beans twice.", "So did I. We're both right." });
+            Talk(all, "lumen", "noct",
+                new[] { "lumen", "Does it have to be so sad?", "It's a wedding. So, yes." },
+                new[] { "noct", "Your song has forty verses.", "Forty-one. I had an idea on the stairs." },
+                new[] { "lumen", "Smile! It's a duet!", "I am smiling. This is it." },
+                new[] { "noct", "You came in early.", "You came in gloomy." },
+                new[] { "lumen", "Clap along, everyone!", "Please don't." });
+            Talk(all, "brannoc", "griff",
+                new[] { "griff", "Heh! You're blocking the sun again.", "You are welcome. It is hot." },
+                new[] { "brannoc", "Your stew has too much chilli.", "You had four bowls!" },
+                new[] { "griff", "Ever laughed so hard you fell over?", "Once. We had to rebuild the wall." },
+                new[] { "brannoc", "A guest should knock.", "I did! The door fell in." },
+                new[] { "griff", "What's in the jar?", "Water from home. Put it down slowly." });
+            Talk(all, "elden", "ishan",
+                new[] { "ishan", "That star wasn't there yesterday.", "That's a lamp, my boy." },
+                new[] { "elden", "I have a chart of the whole sky.", "So have I. Mine's got a hole in it. I call it north." },
+                new[] { "ishan", "Which way is the school?", "You're in it." },
+                new[] { "elden", "I slept through an eclipse once.", "I slept through a coastline." },
+                new[] { "ishan", "What's an owl's favourite hour?", "The one with no questions in it." });
+            Talk(all, "bram", "ari",
+                new[] { "bram", "Arm wrestle?", "Again? We've run out of tables!" },
+                new[] { "ari", "You'd make a fine anchor!", "Thanks! ...Hang on." },
+                new[] { "bram", "I can hold my breath for an hour.", "Ha! I can talk for two!" },
+                new[] { "ari", "Who's hungry?", "That's not a question. That's my name." },
+                new[] { "bram", "We broke the bench.", "The bench was weak. The crew is strong!" });
+            Talk(all, "lanu", "vesper",
+                new[] { "vesper", "You heard me coming.", "I smelled you. You had fish." },
+                new[] { "lanu", "That's my shadow.", "There's room." },
+                new[] { "vesper", "Quiet night.", "It was." },
+                new[] { "lanu", "You sleep on roofs.", "You live in a tree." },
+                new[] { "vesper", "Do you ever smile?", "Fifty teeth. You don't want that." });
+            Talk(all, "corin", "thane",
+                new[] { "corin", "When did you last sleep?", "When did you?" },
+                new[] { "thane", "It's only a splinter.", "It's a branch." },
+                new[] { "corin", "Drink this. It's bitter.", "So is bark. I like bark." },
+                new[] { "thane", "My knees say rain.", "Your knees said that yesterday." },
+                new[] { "corin", "Sit still for one minute.", "I once sat still for a winter." });
+            Talk(all, "kael", "xico",
+                new[] { "xico", "One cut, you say. I counted three.", "The first was enough." },
+                new[] { "kael", "Your guard is low.", "It's an invitation." },
+                new[] { "xico", "Do you ever talk in a fight?", "Hm." },
+                new[] { "kael", "Again.", "That's the nicest thing you've said all day." },
+                new[] { "xico", "You fold your cloak before you fight?", "I only have the one." });
+            Talk(all, "cuica", "caelum",
+                new[] { "caelum", "You dance like fire.", "Fire dances like me." },
+                new[] { "cuica", "Is that violet?", "It's evening. I merely wear it." },
+                new[] { "caelum", "Shall I lead?", "You may try." },
+                new[] { "cuica", "They're all staring at me.", "Naturally. I'm standing next to you." },
+                new[] { "caelum", "In Vienna we waltz in circles.", "Here we do it on hot coals." });
+            Talk(all, "toma", "nilo",
+                new[] { "toma", "I made you a yellow one.", "That's eleven yellows. I love it." },
+                new[] { "toma", "Mind the ladder!", "What ladder?" },
+                new[] { "nilo", "Hold the light higher.", "This is as high as I go." },
+                new[] { "toma", "Cacao? I made too much.", "Is it for drinking or painting?" },
+                new[] { "nilo", "I painted your lantern on the wall.", "It's so good I tried to light it." });
+            Talk(all, "reyn", "kemmet",
+                new[] { "kemmet", "You are very quiet.", "You're quieter." },
+                new[] { "reyn", "Third watch is mine.", "I shall keep it company." },
+                new[] { "kemmet", "Do you ever sleep?", "Do you?" },
+                new[] { "reyn", "You don't leave tracks.", "I was never in a hurry." },
+                new[] { "kemmet", "A lovely evening. Nothing has happened.", "Don't say that out loud." });
+            Talk(all, "ozric", "kesh",
+                new[] { "kesh", "Is that poison?", "It's lunch." },
+                new[] { "ozric", "Your darts need a better brew.", "Finally. Somebody with manners." },
+                new[] { "kesh", "Did you just curse me?", "Only slightly." },
+                new[] { "ozric", "Desert snakes. Good company?", "Terrible listeners." },
+                new[] { "kesh", "What's in the pot?", "Don't wake it." });
+            Talk(all, "breno", "pizo",
+                new[] { "pizo", "That's my fish.", "Was it? Funny." },
+                new[] { "breno", "Heads or tails?", "Where's my bean?" },
+                new[] { "pizo", "I buried something here.", "Not any more." },
+                new[] { "breno", "We'd make good partners.", "Hold on. I'm counting my spears." },
+                new[] { "pizo", "Five for you, five for me.", "There were twelve." });
+            Talk(all, "lin", "aurelian",
+                new[] { "aurelian", "Would you guard my crown?", "From you? You've dropped it twice." },
+                new[] { "lin", "Walk slower.", "I thought this was slower." },
+                new[] { "aurelian", "The sea says hello.", "Tell her the rain says hello back." },
+                new[] { "lin", "You don't have to thank me every time.", "Thank you for saying so." },
+                new[] { "aurelian", "Is that hat heavy?", "Lighter than yours." });
+            Talk(all, "tzayul", "lucien",
+                new[] { "tzayul", "Hear ye! Sir Lucien approaches!", "I have been here an hour." },
+                new[] { "lucien", "A splendid proclamation.", "I only said good evening." },
+                new[] { "tzayul", "How do you bow like that?", "Slowly. And mean it." },
+                new[] { "lucien", "After you, good herald.", "After YOU! ...We'll be here all night." },
+                new[] { "tzayul", "Do knights get announced?", "Seldom this loudly." });
+            Talk(all, "tezca", "ollin",
+                new[] { "ollin", "Where are your sandals?", "On the roof. It's a long story." },
+                new[] { "tezca", "I'm not hungry.", "I'll get the big bowl." },
+                new[] { "ollin", "Did you jump off something?", "Only something little." },
+                new[] { "tezca", "How do you always know when I'm fibbing?", "Your ears go flat." },
+                new[] { "ollin", "Your speech is in an hour.", "I've got the first word!" });
+            Talk(all, "elden", "pip",
+                new[] { "pip", "What's the biggest number?", "Yours, plus one." },
+                new[] { "elden", "Were you asleep in my lesson?", "I was guarding it with my eyes shut." },
+                new[] { "pip", "Can owls turn all the way round?", "Far enough to see who's whispering." },
+                new[] { "elden", "Who drew a beetle in this book?", "It walked in." },
+                new[] { "pip", "Are you a hundred?", "Only on school days." });
+            Talk(all, "garrick", "bram",
+                new[] { "bram", "My gauntlet's bent.", "Again? What did you hit?" },
+                new[] { "garrick", "I made it twice as thick.", "I'll hit it twice as hard!" },
+                new[] { "bram", "Can I swing the hammer?", "Once. Outside." },
+                new[] { "garrick", "That anvil's not for lifting.", "Nobody told the anvil." },
+                new[] { "bram", "Ever fight in the Pit?", "I make what you hide behind." });
+            Talk(all, "rowan", "renzo",
+                new[] { "renzo", "Chilli, maize, and a bit of that.", "That's a flower. ...Actually, yes." },
+                new[] { "rowan", "Is this for the pot or the clinic?", "Yes." },
+                new[] { "renzo", "Your beans came up lovely.", "I sang to them." },
+                new[] { "rowan", "Do you ever close the stall?", "When everybody's full." },
+                new[] { "renzo", "There's a leaf in your antler.", "It's growing there." });
+            Talk(all, "tezca", "cuica",
+                new[] { "cuica", "Left foot. Your other left.", "I've only got the two!" },
+                new[] { "tezca", "Was that better?", "It was braver." },
+                new[] { "cuica", "You ran from my last lesson.", "I ran in time to the drum." },
+                new[] { "tezca", "How do you not fall over?", "I wouldn't dare. People are watching." },
+                new[] { "cuica", "Again, from the top.", "The top of the steps?" });
+            Talk(all, "corin", "bram",
+                new[] { "corin", "What was it this time?", "A wall. You should see the wall." },
+                new[] { "bram", "It doesn't hurt.", "Then stop holding my sleeve." },
+                new[] { "corin", "No fighting for three days.", "What if it's a small fight?" },
+                new[] { "bram", "You're scarier than the Pit.", "Good. Sit." },
+                new[] { "corin", "I keep this stool just for you.", "Aw. It's got my dent in it!" });
+            Talk(all, "jasper", "tavi",
+                new[] { "tavi", "I know a shorter way.", "Does it go through a wall?" },
+                new[] { "jasper", "Race you to the palace?", "I've already been. Twice." },
+                new[] { "tavi", "Do you ever forget a message?", "No. I read them." },
+                new[] { "jasper", "Swap you two letters for a scroll.", "That's how the last one got to the turkeys." },
+                new[] { "tavi", "What if it's bad news?", "Knock, smile, run." });
+            Talk(all, "marrek", "breno",
+                new[] { "marrek", "What's in the crate?", "What crate?" },
+                new[] { "breno", "Half now, half later.", "Whose half?" },
+                new[] { "marrek", "I've gone honest.", "Since when?" },
+                new[] { "breno", "Nice boat. Yours?", "It is tonight." },
+                new[] { "marrek", "Count it again.", "It gets smaller when I do." });
+            Talk(all, "kemmet", "pip",
+                new[] { "pip", "Are you a scary judge?", "Only to people who ask politely." },
+                new[] { "kemmet", "What is that on your head?", "A helmet. It's also a bowl." },
+                new[] { "pip", "How old are you?", "I stopped counting at the first thousand." },
+                new[] { "kemmet", "Your pockets are very heavy.", "It's just beetles. They're light inside." },
+                new[] { "pip", "Want to play?", "I don't know how. ...Yes." });
+            return all;
+        }
+
+        /// <summary>A pair who only talk: who speaks first, his line, and the other's answer.</summary>
+        static void Talk(List<PairSet> to, string a, string b, params string[][] banter)
+        {
+            to.Add(new PairSet { a = a, b = b, scenes = new PairScene[0], banter = banter });
         }
 
         static PairSet PairOf(string x, string y)
@@ -634,9 +792,11 @@ namespace Aetherweave
 
         /// <summary>The pairs written so far, as card ids (the tests, and the favours' pairs still to come).</summary>
         public static List<string[]> WrittenPairs() { return Pairs.ConvertAll(p => new[] { p.a, p.b }); }
+        /// <summary>Those with scenes of their own as well.</summary>
+        public static List<string[]> ScenePairs() { return Pairs.FindAll(p => p.scenes.Length > 0).ConvertAll(p => new[] { p.a, p.b }); }
 
         /// <summary>The pair scenes this hero shares with heroes you own, told from his side: his lines are his, the other's a guest's.
-        /// why says what a shut one waits for: the story, favours together, or bond.</summary>
+        /// why says what a shut one waits for: the story, or bond.</summary>
         public static List<PairOption> PairOptions(string heroId, bool withLines = true)
         {
             var list = new List<PairOption>();
@@ -648,14 +808,13 @@ namespace Aetherweave
                 if (p.a != me && p.b != me) continue;
                 var other = OwnedCard(p.a == me ? p.b : p.a);
                 if (other == null) continue;
-                int bond = Mathf.Min(Game.Owned(c.id).bond, Game.Owned(other.id).bond), together = Favours.PairCount(p.a, p.b);
+                int bond = Mathf.Min(Game.Owned(c.id).bond, Game.Owned(other.id).bond);
                 for (int i = 0; i < p.scenes.Length; i++)
                 {
                     var s = p.scenes[i];
                     int n = i + 1;
                     var need = s.need ?? p.need;
-                    string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
-                        : together < n ? (n == 1 ? "(after a favour together)" : "(after " + n + " favours together)")
+                    string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"   // favours together opened them too, until 1 Jan 2027
                         : bond < PairBondNeed(n) ? "(both at bond " + PairBondNeed(n) + ")" : "";
                     if (TestMode.On) why = "";   // TEST MODE (remove before release): every pair scene is open
                     var o = new PairOption { partner = other.id, enterWho = s.enterWho, enterLine = s.enterLine, number = n, outing = PairKey(p, n), name = s.title, place = s.place, why = why, seen = PairSeen(p, n),

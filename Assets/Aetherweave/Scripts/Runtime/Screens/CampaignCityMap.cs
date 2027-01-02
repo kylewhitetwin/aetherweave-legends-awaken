@@ -242,7 +242,7 @@ namespace Aetherweave
             var stones = new GameObject("CityStones").transform; stones.SetParent(worldRoot, false);
             groups.Add(new Group { t = stones, anchor = Vector3.zero, chapter = city.chapter });
 
-            PickLook(ChapterToShow());   // whole, or one of Chapter XI's looks (CampaignCitySiege)
+            PickLook(hearth ? -1 : ChapterToShow());   // whole, or one of Chapter XI's looks (CampaignCitySiege)
             cityMesh = new Mesh { name = "CityPlan" };
             cityMesh.MarkDynamic();
             cityPlane = new GameObject("CityPlan");
@@ -259,6 +259,7 @@ namespace Aetherweave
             for (int i = 0; i < st.Count; i++)
                 if (CityOf(st[i]) == city && chapterOpen[st[i].chapter] && StoneOpen(i) && (IsPreviewStone(i) || !Game.Save.cleared.Contains(st[i].id))) { cityDone = false; break; }
 
+            if (hearth) return;   // its places have names of their own
             // the district names, in ink, and the road out's plaque
             cityLabelLayer = UI.Fill(UI.Node("CityNames", root));
             cityLabelLayer.SetAsFirstSibling();

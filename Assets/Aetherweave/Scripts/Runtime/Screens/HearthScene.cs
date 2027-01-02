@@ -203,9 +203,11 @@ namespace Aetherweave
             int choices = 0;
             talk.picked = k => { Answer = k; if (title == null) LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, k); };
             var story = GameRoot.I.Story;
+            if (HearthCity.On && !o.camp) AudioManager.I.PlayPlace(HearthSounds.Place(o.place));   // the scene sounds like its own place
             bool done = false;
             story.PlayTalk(script, talk, title ?? (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName, () => done = true);
             while (!done && story.IsOpen) yield return null;
+            if (GameRoot.I.Current != null) AudioManager.I.PlayPlace(GameRoot.I.Current.PlaceSound);
             Finished = done && story.Watched;
             Playing = false;
             if (made != null) UnityEngine.Object.Destroy(made);
@@ -289,7 +291,7 @@ namespace Aetherweave
         internal static Texture Backdrop(string place, string outing, HearthPlaces.Time time, out Color tint, out Rect uv)
         {
             uv = new Rect(0, 0, 1, 1); tint = Color.white;
-            var now = time != HearthPlaces.Time.Any ? time : HearthPlaces.At(DateTime.Now.Hour);
+            var now = time != HearthPlaces.Time.Any ? time : HearthCity.Time;
             foreach (var n in HearthPlaces.Art(place, outing, now))
             {
                 var own = Resources.Load<Texture2D>("Hearth/bg_" + n);

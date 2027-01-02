@@ -169,7 +169,27 @@ namespace Aetherweave
                     Say("The right weapon for the right hero: signatures for their owner, class weapons for the class. You can always open the Weaver's Codex in Account to read this again."),
                 }
             });
+            // the Hearth's city map, the first time it opens (Kyle, 1 Jan 2027)
+            l.Add(new Lesson
+            {
+                id = "hearth",
+                ready = () => HearthCity.On && Unlocks.Has(Feature.Interact) && On(ScreenId.HearthMap),
+                beats =
+                {
+                    Show("hearth_greeter", () => "There's always somebody here to greet you. Tap him to talk, or to spend time together."),
+                    Show("hearth_pin", () => "See a bright face on the map? He's there right now. Tap it and say hello!"),
+                    Show("hearth_room", () => "This one's yours! Your keepsakes live there. Now and then, somebody drops by."),
+                    Show("hearth_today", () => "Here's what's left for today: a scene, a ball match, and two friends to find."),
+                    Show("hearth_find", () => "Looking for somebody? This tells you where everybody is, and who has news."),
+                }
+            });
             return l;
+        }
+
+        /// <summary>Test mode: plays a lesson again.</summary>
+        public void Replay(string id)
+        {
+            foreach (var ls in Lessons()) if (ls.id == id) { lesson = ls; beat = 0; beatStart = Time.unscaledTime; sceneStarted = fanfareShown = false; return; }
         }
 
         static string PickName() { var p = Tutorial.Pick; return p != null ? p.ShortName : "your hero"; }

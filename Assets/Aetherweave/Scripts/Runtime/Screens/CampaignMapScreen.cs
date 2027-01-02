@@ -16,7 +16,7 @@ namespace Aetherweave
     /// </summary>
     public partial class CampaignMapScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
+        public override AudioClip MusicClip { get { return hearth ? HearthSounds.Music("") : Game.DB.CampaignMusic; } }
 
         /// <summary>A redraw (a stamina refill, mail and so on call RefreshScreen) would build a second room over the
         /// first; the war room keeps itself up to date, so nothing to do.</summary>
@@ -47,10 +47,12 @@ namespace Aetherweave
 
         public override void Build()
         {
+            if (hearth) EnterHearth();
             quality = Mathf.Clamp(Settings.LodgeQuality, 0, 2);
             if (Settings.BatterySaver) quality = Mathf.Min(quality, 1);
             GameRoot.I.SetBackdrop(false);   // the 3D room shows through
             BuildWorld();
+            if (hearth) { StartHearth(); return; }   // the Hearth's city map (CampaignMapHearth)
             BuildHud();
             BuildBackToTezca();
             BuildBadges();
@@ -84,6 +86,7 @@ namespace Aetherweave
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
             if (renderState != null) { renderState.Restore(); renderState = null; }
             if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
+            if (hearth) LeaveHearth();
         }
 
         void BuildWorld()
@@ -123,7 +126,7 @@ namespace Aetherweave
             if (city != null) BuildCity();   // a city's own map (CampaignCityMap): its plan and buildings instead of the world's land
             else if (world3D) Build3DWorld();
             else BuildTiles();
-            BuildBoard();
+            if (!hearth) BuildBoard();
             if (city == null && actShown == 0) { if (!world3D) BuildHarbours(); BuildFindsAndSpots(); BuildFoes(); if (world3D) Trail3D(); }
             if (city == null) ClearTreesFromStones();
             StartView();
@@ -167,7 +170,7 @@ namespace Aetherweave
                 {
                     unrolling = false;
                     if (skipBtn != null) skipBtn.gameObject.SetActive(false);
-                    AudioManager.I.Sfx("page");
+                    if (!hearth) AudioManager.I.Sfx("page");
                 }
             }
             else
@@ -182,6 +185,7 @@ namespace Aetherweave
             }
             AnimateRoom(dt);
             AnimateMap(Time.unscaledTime);
+            if (hearth) { UpdateHearth(dt); return; }
             bool risen = !unrolling && landWave >= MapW * 0.5f + 3.4f && (revealPhase == 0 || revealPhase == 5);
             if (city != null) BeforeCityBoard(risen);
             if (city == null && world3D) { Update3DWorld(); ShowTrail3D(risen); }

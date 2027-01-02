@@ -80,7 +80,7 @@ namespace Aetherweave
             {
                 case ScreenId.Summon: return Feature.Summon;
                 case ScreenId.Team: return Feature.BuildTeam;
-                case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.Lodge3D: return Feature.Interact;
+                case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.Lodge3D: case ScreenId.HearthMap: case ScreenId.CityPlace: case ScreenId.BallCourt: case ScreenId.YourRoom: return Feature.Interact;
                 case ScreenId.Shop: return Feature.Shop;
                 case ScreenId.Farm: return Feature.Farm;
                 case ScreenId.Events: return Feature.Events; // the tab opens with the festival (1-6); its tower cards stay locked until 2-4
@@ -156,7 +156,7 @@ namespace Aetherweave
         public static void Skip()
         {
             S.tutorialSkipped = true;
-            foreach (var id in new[] { "prologue", "battle", "levelup", "summon", "forge" }) if (!S.tutDone.Contains(id)) S.tutDone.Add(id);
+            foreach (var id in new[] { "prologue", "battle", "levelup", "summon", "forge", "hearth" }) if (!S.tutDone.Contains(id)) S.tutDone.Add(id);
             Game.Commit();
         }
 

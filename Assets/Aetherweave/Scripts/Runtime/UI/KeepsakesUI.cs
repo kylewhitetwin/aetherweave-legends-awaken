@@ -9,7 +9,8 @@ namespace Aetherweave
     /// </summary>
     public static class KeepsakesUI
     {
-        public static void Show()
+        /// <summary>pick: choose one of yours instead of reading about it (for a place in your room).</summary>
+        public static void Show(System.Action<CharacterData> pick = null)
         {
             Keepsakes.Seen();
             var o = GameRoot.I.Sheet(new Color(0.07f, 0.05f, 0.04f, 0.97f));
@@ -24,20 +25,20 @@ namespace Aetherweave
                 int d = string.CompareOrdinal(a.ShortName, b.ShortName);
                 return d != 0 ? d : string.CompareOrdinal(a.id, b.id);
             });
-            var title = UI.Text(o, "Keepsakes", 48, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, -24), new Vector2(420, 72));
+            var title = UI.Text(o, pick != null ? "Choose what goes here" : "Keepsakes", pick != null ? 40 : 48, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(60, -24), new Vector2(pick != null ? 640 : 420, 72));
             var count = UI.Text(o, have + " / " + heroes.Count, 30, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Place(count.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(490, -28), new Vector2(240, 68));
+            UI.Place(count.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(pick != null ? 710 : 490, -28), new Vector2(240, 68));
             var close = UI.Button(o, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
             UI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-60, -20), new Vector2(240, 104));
             var body = UI.Fill(UI.Node("Shelf", o), 40, 140, 40, 20);
             var content = UI.Scroll(body, 0, 12);
             UI.AddScrollBar(content);
             var grid = Widgets.GridOf(content, new Vector2(270, 290), heroes.Count, w - 180f);
-            foreach (var c in heroes) Place(grid, c);
+            foreach (var c in heroes) Place(grid, c, pick);
         }
 
-        static void Place(Transform grid, CharacterData c)
+        static void Place(Transform grid, CharacterData c, System.Action<CharacterData> pick)
         {
             bool has = Keepsakes.Has(c);
             var card = UI.Image(grid, has ? new Color32(44, 31, 23, 255) : new Color32(24, 19, 16, 255), UI.RoundedSmall, "Keepsake_" + c.id);
@@ -52,7 +53,8 @@ namespace Aetherweave
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 23;
             var who = UI.Text(card.transform, c.ShortName, 21, has ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter);
             UI.Place(who.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(244, 32));
-            if (has) UI.Click(card, () => Read(c));
+            if (has && pick == null) UI.Click(card, () => Read(c));
+            else if (has && !Keepsakes.Returned(c)) UI.Click(card, () => { GameRoot.I.CloseModal(); pick(c); });
         }
 
         /// <summary>The keepsake's picture: Muse's painting, else a plain gold icon; faded when he has it back.</summary>

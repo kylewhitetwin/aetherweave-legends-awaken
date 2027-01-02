@@ -220,7 +220,7 @@ namespace Aetherweave
             {
                 var h = Game.Owned(hu.hero.id);
                 if (h == null) continue;
-                int before = h.level;
+                int before = h.level; h.fights++;
                 Game.AddXp(h, xp);
                 if (h.level > before) levelled.Add(hu.hero.ShortName);
                 if (Game.AddBond(hu.hero.id, bond)) bonds.Add(hu.hero.ShortName);
