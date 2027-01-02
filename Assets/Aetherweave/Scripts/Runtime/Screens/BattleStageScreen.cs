@@ -1035,6 +1035,14 @@ namespace Aetherweave
         /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
         static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
 
+        /// <summary>The arc and the sound of a melee swing, just before it lands.</summary>
+        void SwingAt(Fig a, Fig t, bool heavy)
+        {
+            if (a == null || t == null || a.u.dead) return;
+            fx.Swing((Chest(a) + Chest(t)) * 0.5f, Vector3.Dot(t.pos - a.pos, Right) >= 0f, HitColour(a.u), heavy);
+            AudioManager.I.Sfx(heavy ? "swing" : "whoosh", Random.Range(0.94f, 1.08f));
+        }
+
         static Color HitColour(BattleUnit src) { return src != null ? ElementInfo.Color(src.element) : Color.white; }
 
         void Act(Fig f, string action) { if (f != null && f.actor != null && !f.u.dead) f.actor.Play(action); }
@@ -1097,7 +1105,7 @@ namespace Aetherweave
                         {
                             Act(sf, "attack");   // a caster casts where he stands; the shot travels
                             yield return Wait(0.22f);
-                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.26f);
+                            fx.Bolt(Chest(sf), Chest(tf), sf.u.element, 0.26f);
                             yield return Wait(0.26f);
                         }
                         else if (Ranged(sf.u))
@@ -1106,7 +1114,7 @@ namespace Aetherweave
                             yield return Travel(sf, true);
                             Act(sf, "attack");
                             yield return Wait(0.22f);
-                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.22f);
+                            fx.Bolt(Chest(sf), Chest(tf), sf.u.element, 0.22f);
                             yield return Wait(0.22f);
                         }
                         else
@@ -1115,7 +1123,9 @@ namespace Aetherweave
                             yield return Travel(sf, true);
                             scam.Shot((Chest(sf) + Chest(tf)) * 0.5f, 0.85f, 0f, 0f, 0.95f, 0.15f, 0.25f, 0.45f);   // a little closer on the strike
                             Act(sf, "attack");
-                            yield return Wait(0.26f);
+                            yield return Wait(0.18f);
+                            SwingAt(sf, tf, false);
+                            yield return Wait(0.08f);
                         }
                         arrived.Add(sf);
                         break;
@@ -1161,7 +1171,8 @@ namespace Aetherweave
                             }
                         }
                         Act(sf, ult ? "ultimate" : e.type == BattleEventType.SkillCast ? "skill" : "attack");
-                        yield return Wait(ult ? 0.7f : 0.45f);
+                        if (foeF != null && !Ranged(sf.u)) { yield return Wait(ult ? 0.6f : 0.36f); SwingAt(sf, foeF, true); yield return Wait(0.09f); }
+                        else yield return Wait(ult ? 0.7f : 0.45f);
                         // a big enemy attack: push toward the hero it hits; a skill: pan with it to the target
                         if (foeF != null && (special || ult) && !sf.u.isHero) scam.Shot(Chest(foeF), 0.7f, 0f, 0f, 0.92f, 0.3f, 0.5f, 0.6f);
                         else if (foeF != null) scam.Shot(Chest(foeF), 0.88f, 0f, 0f, 0.97f, 0.25f, 0.2f, 0.5f);
@@ -1185,7 +1196,9 @@ namespace Aetherweave
                                 arrived.Add(sf);
                             }
                             Act(sf, "attack");
-                            yield return Wait(0.22f);
+                            yield return Wait(0.14f);
+                            if (af != null && !Ranged(sf.u)) SwingAt(sf, af, false);
+                            yield return Wait(0.08f);
                         }
                         else if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), e.text, UI.GoldLight, false);
                         if (tf != null && e.text == "Gulp!")
@@ -1206,8 +1219,10 @@ namespace Aetherweave
                     case BattleEventType.Damage:
                     {
                         if (tf == null) break;
+                        // burn and poison bite at the start of his turn: nobody hops over or shoots again for that
+                        bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison");
                         // a melee hitter who's already struck someone else hops over to this target first
-                        if (sf != null && sf != tf && sf.away && arrived.Contains(sf) && !Ranged(sf.u))
+                        if (!bite && sf != null && sf != tf && sf.away && arrived.Contains(sf) && !Ranged(sf.u))
                         {
                             var spot = Strike(sf, tf);
                             if ((spot - sf.pos).sqrMagnitude > 0.5f)
@@ -1215,19 +1230,23 @@ namespace Aetherweave
                                 Go(sf, spot, LeapKind.Hop, false);
                                 yield return Travel(sf);
                                 Act(sf, "attack");
-                                yield return Wait(0.2f);
+                                yield return Wait(0.12f);
+                                SwingAt(sf, tf, false);
+                                yield return Wait(0.08f);
                             }
                         }
-                        else if (sf != null && sf != tf && !sf.away && Ranged(sf.u))
+                        else if (!bite && sf != null && sf != tf && !sf.away && Ranged(sf.u))
                         {
                             // cast where he stands: the shot travels
-                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.2f);
+                            fx.Bolt(Chest(sf), Chest(tf), sf.u.element, 0.2f);
                             yield return Wait(0.2f);
                         }
                         var col = HitColour(e.source);
                         bool big = e.crit || e.weak;
                         Landed(e);
-                        fx.Impact(Chest(tf), col, big);
+                        var el = e.source != null ? e.source.element : e.element;
+                        if (bite) fx.Bite(Chest(tf), e.element);
+                        else fx.Impact(Chest(tf), tf.pos, el, big, sf == null || sf == tf ? !tf.u.isHero : Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
                         if (e.weak) TeachWeak(e.source, e.target);
@@ -1236,7 +1255,7 @@ namespace Aetherweave
                         hitStop = big || ultLanding ? 0.12f : 0.05f;
                         scam.Shake(ultLanding ? 0.6f : e.crit ? 0.35f : 0.15f);
                         if (ultLanding) { fx.Impact(Chest(tf), Color.white, true); ultLanding = false; }
-                        AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        if (!bite) { AudioManager.I.Sfx(e.crit ? "crit" : "hit"); Haptics.Hit(e.crit); }
                         if (tf.u.isHero && !tf.u.dead) VoiceLines.Hit(tf.u.hero);
                         yield return Wait(0.16f);
                         break;

@@ -1795,6 +1795,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 }
 { // the water's edge (27 Dec): a causeway or a shore for each of its fights
   int cw=0, sh=0; bool strays=false; for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; var k=BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=CAMPN[i],chapter=ch-1}).kind; if(k==StageKind.Causeway) cw++; else if(k==StageKind.Shore) sh++; if((int)k==3&&k!=StageKind.Causeway) strays=true; }
+  { string miss=""; foreach(Element el in Enum.GetValues(typeof(Element))) foreach(var w in new[]{"_hit","_shot"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Audio/Elements/"+el.ToString().ToLowerInvariant()+w+".wav")) miss+=el+w+" ";
+    Check(miss==""&&System.IO.File.Exists("Assets/Aetherweave/Resources/Textures/Lodge3D/tex_fx_elements.png"),"Element hits: every element has its two sounds, and the sheet of shapes is there. "+miss); }
   { string pbad=""; int gn=(EnemyPuppet.Grid+1)*(EnemyPuppet.Grid+1); var pv=new Vector2[gn]; var pu=new Vector2[gn];
     foreach(var id in EnemyPuppet.Ids){ var pup=EnemyPuppet.For(id); int jn=0; foreach(var l in pup.Lines) jn++; if(jn<1) pbad+=id+" no joints; ";
       var pact=new ChibiActor(ChibiSet.OnePicture(id,new Texture2D(1024,1024),1024f,pup.feet*102.4f)); Vector2[] r0=null; float most=0f;
