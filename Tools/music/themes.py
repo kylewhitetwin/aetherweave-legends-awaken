@@ -672,11 +672,10 @@ def temple():
         p.drum(gran, b, 0, v, 1.1 * g, 0, .8, -3, 3.); p.drum(big, b, 0, v, .5 * g, 0, .9, -3)
         p.drum(gran, b, 5, v * .7, .7 * g, 0, .8, -3, 3.)
 
-    # dawn on the lowest step
-    for i, c in enumerate(('Em', 'Em', 'C', 'GB')): ground(i, c, .34, .5)
-    heart(0, .5); heart(2, .5)
-    p.line('horn', 0, '-:2 F#4:2 B3:4 | G4:12', .5, .8, art=1.02)
-    for b in (0, 4): p.play('horn', b, 4, n('B3'), 4, .8, 1.5 if b else 1.1, legato=True); p.play('cb', b, 4, n('B1'), 4, .4, .4, att=.3)   # the dip has to be heard
+    # dawn on the lowest step: no tune yet, it leads into the motif (Kyle)
+    for i, c in enumerate(('Em', 'Em', 'C', 'GB')): ground(i, c, .38 + .02 * i, .62)
+    heart(0, .5); heart(1, .5); heart(2, .55); heart(3, .6)
+    p.play('horn', 4, 4, n('B3'), 4, .8, 1.5, legato=True); p.play('cb', 4, 4, n('B1'), 4, .4, .4, att=.3)   # the dip has to be heard
     # the great horns
     for i, c in enumerate(('Em', 'Em', 'C', 'GB', 'Am', 'C', 'D', 'G')): ground(4 + i, c, .42, .5); brass(4 + i, c, .42 + .02 * i); heart(4 + i, .6, .85)
     p.line('horn', 4, '-:2 F#4:2 B3:4 | G4:8 | B3:2 F#4:2 E4:2 D4:2 | B3:8 | -:2 D4:2 A3:4 | E4:8 | B4:3 A4:1 G4:2 F#4:2 | G4:7 -:1', .62, 1.15, to=.75)
