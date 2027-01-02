@@ -183,15 +183,16 @@ class Mix:
         g = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * 1.414
         y = y * g; s.dry[i:i + k] += y; s.wet[i:i + k] += y * send
         if who: s.stems[who] = s.stems.get(who, 0) + float((y ** 2).sum())
-    def master(s, rt=2.4, target=-17.0, drive=1.0, low=.5, air=.9):
+    def master(s, rt=2.4, target=-17.0, drive=1.0, low=.5, air=.9, gain=None):
         w = np.stack([fftconvolve(s.wet[:, c], hall(rt)[:, c]) for c in (0, 1)], 1)[:len(s.dry)]
         w = sosfilt(butter(2, 180 / (SR / 2), 'high', output='sos'), w, axis=0)
         x = s.dry + w; out = x[:s.len].copy(); t = x[s.len:]; out[:len(t)] += t   # tail wraps to the start
         out = np.concatenate([out[-SR:], out]); out = sosfilt(butter(2, 32 / (SR / 2), 'high', output='sos'), out, axis=0)
         # a little warmth below 110 Hz and air above 3.5 kHz
         out = out + low * sosfilt(butter(1, 110 / (SR / 2), output='sos'), out, axis=0) + air * sosfilt(butter(1, 3500 / (SR / 2), 'high', output='sos'), out, axis=0)
+        if gain is not None: return (out[SR:] * gain).clip(-.97, .97)   # a layer that must sit exactly on another: same path, fixed level, no level riding
         # gentle glue: slow level riding, 2:1 above the knee
         e = np.sqrt(sosfilt(butter(1, 3 / (SR / 2), output='sos'), (out ** 2).mean(1)).clip(1e-9)); ref = np.percentile(e, 70)
         out *= (np.maximum(1, e / ref) ** -.45)[:, None]; out = out[SR:]
-        rms = np.sqrt((out ** 2).mean()); out *= 10 ** (target / 20) / rms
+        rms = np.sqrt((out ** 2).mean()); s.gain = 10 ** (target / 20) / rms; out *= s.gain
         return np.tanh(out * drive) / drive * .97
