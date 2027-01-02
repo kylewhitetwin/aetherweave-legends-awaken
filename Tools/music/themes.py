@@ -1,9 +1,10 @@
 """Original themes for Sunweaver.
-  python3 Tools/music/themes.py title|shop|campaign|summon [out.wav]
+  python3 Tools/music/themes.py title|shop|campaign|summon|lodge [out.wav]
 title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
 shop:  the motif as a jig, 6/8, with stomps and claps, a strummer and plucked bass.
 campaign: the motif on the road, 4/4 at 95, deep and wide, walking drums.
 summon: calm, no tune: harp, warm strings, a soft glow and a slow heartbeat.
+lodge:  the motif as a lullaby by the fire, 70 beats a minute, picked harp, clarinet, humming.
 """
 import sys
 from orchestra import *
@@ -27,11 +28,12 @@ DEF = {
  'sop': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain', rel=.07),
  'ocs': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus', rel=.07),
  'fid': lambda: Inst(S + 'Solo Violin/Arco Vib', rel=.09, fine=True), 'fsp': lambda: Inst(S + 'Solo Violin/spic', kind='hit', rel=.1),
+ 'cl': lambda: Inst(VS + 'Woodwinds/Clarinet/susLong', rel=.3),
  'glow': lambda: Inst(SI + 'Vibraphone/Bowed', rel=1.2, fine=True),
  'strum': lambda: Inst(VC + 'Chordophones/Composite Chordophones/Strumstick/Finger', kind='hit', rel=.1),
 }
 PAN = dict(vln=-.35, trem=-.3, vspic=-.35, vpz=-.3, vla=.1, aspic=.1, apz=.15, vc=.35, cspic=.35, cpz=.3, cb=.3, bpz=.15, harp=-.45, folk=.45,
-           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4, glow=.1)
+           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4, glow=.1, cl=.05)
 SEND = dict(horn=.5, tpt=.45, oca=.55, harp=.4, folk=.4, chime=.6, vln=.4, vla=.4, trem=.5)
 LEAD = dict(vln=.07, vla=.07, vc=.07, cb=.06, trem=.08, horn=.05, tpt=.03, tbn=.05, tuba=.05, oca=.03, fl=.04, rec=.03)
 _i = {}
@@ -378,6 +380,59 @@ def summon(choir=None, gain=None):
     return p.mix.master(4.2, low=1.6, air=1.0)
 
 
+def lodge():
+    """Kyle's motif as a lullaby by the fire: 70 beats a minute, G major, fingerpicked harp, a low clarinet, then friends humming along.
+    Mellow and close, no drums, no big moment. Steps are eighths."""
+    p = Piece(60 / 70 / 2, 8, 28, .75)
+    C = {'G': 'G2 D3 B3 D4 G4', 'Gm7': 'G2 D3 B3 F#4 A4', 'Em': 'E2 B2 G3 D4 G4', 'C': 'C3 G3 B3 E4 G4', 'GB': 'B2 G3 D4 G4 B4', 'Am': 'A2 E3 C4 G4 B4', 'Ds': 'D3 A3 C4 G4 A4', 'D': 'D3 A3 C4 F#4 A4', 'Cm': 'C3 G3 D#4 G4 A4'}
+    T = {k: [n(x) for x in v.split()] for k, v in C.items()}
+
+    def pick(b, c, v=.46, end=False):   # fingers on strings: thumb on 1 and 3, the others between
+        t = T[c]
+        for st, k, a in ((0, 0, 1.1), (1, 2, .7), (2, 3, .8), (3, 2, .65), (4, 1, .95), (5, 3, .7), (6, 4, .75), (7, 3, .6)):
+            if end and st > 4: break
+            p.play('harp', b, st, t[k], 6, v * a, .78, jitter=.014, bright=2600)
+    def warm(b, c, v=.34, g=.34):   # a blanket of low strings, hardly there
+        t = T[c]
+        for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.7, v, g, att=.7, swell=.15, bright=1100)
+        p.play('cb', b, 0, t[0] - 12 if t[0] >= 43 else t[0], 8.7, v, g * .8, att=.7, bright=900)
+    def sing(K, bar, text, lv, g, pan=0., sh=0):
+        st = 0; ns = [w.split(':') for w in text.replace('|', ' ').split()]
+        for i, (m, d) in enumerate(ns):
+            d = float(d)
+            if m != '-':
+                fresh = i == 0 or ns[i - 1][0] == '-'; last = i == len(ns) - 1 or ns[i + 1][0] == '-'
+                y = K.note(n(m) + sh, d * p.u + (0 if last else .1), lv, att=.4 if fresh else .25, rel=1.1 if last else .4)
+                p.mix.put(p.t(bar, st), y, g * (1.15 if d <= 2 else 1), pan, .45, .1, 'hum')
+            st += d
+    TUNE = '-:2 F#5:2 B4:4 | G5:7 -:1 | B4:2 F#5:2 E5:2 D5:2 | B4:7 -:1 | -:2 D5:2 A4:4 | E5:7 -:1 | B5:2 A5:2 G5:2 D5:2 | D5:2 C5:1 B4:5'
+    HT = ['G', 'Em', 'C', 'GB', 'Am', 'C', 'Ds', 'G']
+    BR = 'E5:3 D5:1 G4:4 | D5:3 C5:1 A4:4 | B4:4 D5:4 | G4:7 -:1 | C5:3 B4:1 E5:4 | D5:4 A4:4 | B4:8 | -:8'
+    HB = ['C', 'Cm', 'GB', 'Em', 'Am', 'Ds', 'G', 'Gm7']
+    # one pair of hands by the fire
+    for i, c in enumerate(HT): pick(i, c, .40); warm(i, c, .30, .28)
+    st = 0
+    for w in TUNE.replace('|', ' ').split():
+        m, d = w.split(':'); d = float(d)
+        if m != '-': p.play('folk', st // 8, st % 8, n(m), max(d, 4), .9 if m == 'A4' else .66, 1.9, jitter=.012, bright=4200)
+        st += d
+    # someone joins in, low
+    for i, c in enumerate(HT): pick(8 + i, c, .46); warm(8 + i, c, .33, .32)
+    p.line('cl', 8, TUNE, .5, .62, -12, bright=2200)
+    for b, m in ((9, 'D5'), (11, 'G5'), (13, 'E5'), (15, 'D5')): p.play('folk', b, 4, n(m), 6, .42, .6, bright=3200)
+    # and then the friends hum along
+    hum = Choir('voice_oohs')
+    for i, c in enumerate(HB): pick(16 + i, c, .46, i == 7); warm(16 + i, c, .35, .34)
+    sing(hum, 16, BR, .48, 1.15); p.line('cl', 16, 'C4:8 | D#4:4 C4:4 | D4:8 | B3:7 -:1 | E4:8 | C4:4 D4:4 | D4:8 | -:8', .4, .34, 0, bright=1600)
+    sing(hum, 16, 'G4:8 | G4:8 | G4:8 | E4:7 -:1 | G4:8 | G4:4 F#4:4 | G4:8', .42, .34, -.35)
+    # the fire burns down
+    for i, c in enumerate(('C', 'GB', 'Am', 'D')): pick(24 + i, c, .42 - .02 * i); warm(24 + i, c, .30, .28)
+    sing(hum, 24, '-:2 F#4:2 B4:4 | G4:7 -:1', .44, .8)
+    for st, m in ((2, 'D5'), (4, 'A4')): p.play('folk', 26, st, n(m), 6, .55, 1.4, bright=3200)
+    p.play('folk', 27, 0, n('E5'), 7, .55, 1.4, bright=3200)
+    return p.mix.master(1.9, low=.7, air=.6)
+
+
 def summon_layers(out='/tmp'):
     """Two files of exactly the same length, played together: the menu's music, and the choir that is faded in over it."""
     bed, g = summon('bed'); voices = summon('voices', gain=g * 1.08); assert len(bed) == len(voices)
@@ -386,5 +441,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
