@@ -99,7 +99,8 @@ def title(low_voice='cello'):
     # the call, with harp and low strings from the first second
     hold(4, 2, low('E2', 'E3', 'B3', 'G3'), .36); hold(6, 2, low('C2', 'C3', 'G3', 'E4'), .36); hold(8, 4, low('G1', 'G2', 'D3', 'B3'), .36)
     for b, h in ((4, 'E2 B2 G3 -'), (6, 'C3 G3 E4 -'), (8, 'G2 D3 B3 -'), (10, 'D4 - G4 -')): harp(b, h)
-    p.line('oca', 4, '-:1 F#5:1 B4:2 | G5:8 | B4:1 F#5:1 E5:1 D5:2 B4:8', .62, .62)
+    p.line('oca', 4, '-:1 F#5:1 B4:2', .8, .68)   # the first two notes a little stronger: they have to be heard over the opening chord
+    p.line('oca', 5, 'G5:8 | B4:1 F#5:1 E5:1 D5:2 B4:8', .62, .62)
     # the answer, a step lower
     hold(12, 2, low('A1', 'A2', 'E3', 'C4'), .36); hold(14, 2, low('C2', 'C3', 'G3', 'C4'), .36); hold(16, 4, low('G1', 'G2', 'D3', 'B3'), .36)
     for b, h in ((12, 'A2 E3 C4 -'), (14, 'C3 G3 C4 -'), (16, 'G2 D3 B3 -'), (18, 'D4 - G4 -')): harp(b, h)
