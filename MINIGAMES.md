@@ -50,17 +50,19 @@ Settings > Testing > "Minigame lab", Test mode only. `Core/GameLab.cs`, `Screens
 
 **Waiting for his answer:** a short scene the first time Xook takes you to the sea (his lines need approval); a gift for your shelf for each full page of the fish book; a fish dish in the Kitchens.
 
-## The other ideas (offered 1 Jan, none chosen or approved yet)
+## The other ideas (offered 1 Jan, Liar's Beans chosen, the rest not)
 
 Kyle asked for ideas, picked fishing, and said "return to the minigames list after". He may have more of his own: ask.
 
 | Idea | Where and who | How it plays | Feel |
 |---|---|---|---|
-| **Liar's Beans** (Claude's first choice) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
+| **Liar's Beans** (Kyle picked it 1 Jan; mockup made, waiting for his verdict) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
 | **Drum Circle** | Festival Steps: Cuica or Lumen | Beats roll in; tap the left or right drum. Play well and the crowd and dancers join, so the music builds as you go. | Lively, rhythm |
 | **Turkey Roundup** | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
 | **Hildergrant's Cups** | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
 | **Nilo's Mural** | The Dawn Mural | Fill in a picture a little at a time with matching colours. A finished picture could hang in Your Room. | Calm |
+
+**Liar's Beans mockup:** `Tools/art/beans/mockup.html`, online https://claude.ai/artifact/SRrnMaAWQoYPPwAdRxjKya (its pictures are the heroes' Expressions and the night tavern). Four players hide 0 to 3 beans; say how many there are at least, each higher, or call Liar; the one who was right gets a point, first to 3. Each hero has a habit when he holds 0 or 1 (85%, else 10%): Nsaku laughs, Kanek stops smiling, Mapach blushes. Simulated: a player who ignores faces wins about 24%, one who reads them about 36%. Lines are drafts: Kyle approves them (the Lines button lists them all).
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
