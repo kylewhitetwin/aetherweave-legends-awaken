@@ -173,7 +173,7 @@ namespace Aetherweave
         }
         /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
         public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
-        /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (kept out of git), else null (home music).</summary>
+        /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip SummonMusic { get { return ScreenMusic(summonMusic, ref summonFallback, "summon"); } }
         /// <summary>The campaign screen's music: the slot above, else Resources/Music/campaign (our own, from Tools/music/themes.py), else null (home music).</summary>
         public AudioClip CampaignMusic { get { return ScreenMusic(campaignMusic, ref campaignFallback, "campaign"); } }

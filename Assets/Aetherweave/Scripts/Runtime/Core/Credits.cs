@@ -15,6 +15,7 @@ namespace Aetherweave
                 new Entry("Created by Kyle", "")),
             new Group("Music",
                 new Entry("Title, shop and campaign themes", "Built on the motif of the home theme by Kyle."),
+                new Entry("Summon theme", ""),
                 new Entry("Instruments", "VSCO 2 Community Edition and the Versilian Community Sample Library, by Versilian Studios. Public domain (CC0).")),
             new Group("Fonts",
                 new Entry("Cinzel", "Copyright 2020 The Cinzel Project Authors. SIL Open Font License 1.1."),
