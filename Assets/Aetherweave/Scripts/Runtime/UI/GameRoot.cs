@@ -408,7 +408,7 @@ namespace Aetherweave
                 else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
-            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.AnyNewStory());
+            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.AnyNewStory() || HearthDay.Calls());
             if (farmDot != null) farmDot.gameObject.SetActive(Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0);
         }
 

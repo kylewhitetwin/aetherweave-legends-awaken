@@ -68,7 +68,7 @@ namespace Aetherweave
             UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(262, -16), new Vector2(330, 100));
             var t = UI.Text(plate.transform, "Your Room", 36, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(t.rectTransform, 20, 0, 20, 2);
             visitor = YourRoom.Visitor();
-            if (visitor != null) Guest();
+            if (visitor != null) { Guest(); if (Game.Save.roomMet != Game.Today) { Game.Save.roomMet = Game.Today; Game.Commit(); } }
         }
 
         static RectTransform At(RectTransform r, float x, float y, Vector2 pivot, float w, float h) { return UI.Place(r, new Vector2(0, 1), pivot, new Vector2(x, -y), new Vector2(w, h)); }

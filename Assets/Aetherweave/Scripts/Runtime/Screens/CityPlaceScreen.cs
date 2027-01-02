@@ -54,7 +54,7 @@ namespace Aetherweave
             int first = HearthCity.FindsLeft, found = 0;
             foreach (var s in people) if (s.hero != null && s.favour == null) found = Mathf.Max(found, HearthCity.Find(s.hero));
             if (found > 0 && first > 0) GameRoot.I.Toast("You found him here: +" + HearthCity.FindBond + " bond  ·  " + found + " of " + HearthCity.FindsADay + " today");
-            if (people.Count > 0) Speak(people[0]);
+            if (!Overhear() && people.Count > 0) Speak(people[0]);
         }
 
         void Gather()
@@ -129,7 +129,7 @@ namespace Aetherweave
             UI.Fill(nm.rectTransform, 20, 0, 20, 2);
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 26;
             var news = s.favour != null ? HearthDay.News.Favour : s.hero != null ? HearthDay.For(s.hero) : HearthDay.News.None;
-            if (news == HearthDay.News.None) return;
+            if (news == HearthDay.News.None || (s.favour == null && !HearthDay.SceneNow(s.hero))) return;
             var tag = UI.Image(s.plate.transform, UI.Red, UI.Pill, "New"); tag.raycastTarget = false; UI.Trim(tag, UI.GoldBright);
             UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, 14), new Vector2(116, 34));
             var tt = UI.Text(tag.transform, HearthDay.Label(news), 20, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(tt.rectTransform, 6, 0, 6, 2);
@@ -154,7 +154,7 @@ namespace Aetherweave
             if (s != null && s.favour != null) list.Add(new KeyValuePair<string, Action>("Help", () => FavoursUI.Ask(s.favour, Send, false)));
             else if (s != null && s.hero != null)
             {
-                bool news = HearthDay.For(s.hero) == HearthDay.News.Scene || HearthDay.For(s.hero) == HearthDay.News.Final;
+                bool news = HearthDay.SceneNow(s.hero);
                 list.Add(new KeyValuePair<string, Action>("Spend time" + (news ? "  (new)" : ""), () => SpendTime(s.hero)));
                 list.Add(new KeyValuePair<string, Action>("Talk", () => GameRoot.I.Navigate(ScreenId.InteractRoom, s.hero)));
             }
@@ -176,10 +176,44 @@ namespace Aetherweave
         {
             if (player != null && player.Playing) return;
             bool other = now != s; now = s;
-            foreach (var p in people) if (p.plate != null) p.plate.color = p == s && people.Count > 1 ? new Color(0.24f, 0.17f, 0.1f, 0.95f) : new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f);
+            Lit(s);
             string line = s.line ?? HearthCity.Line(s.hero, Place, s.said++);
             if (other || buttons == null) Buttons();
             GameRoot.I.StartCoroutine(Say(++chat, s, line));
+        }
+
+        /// <summary>Two heroes here who have a written exchange (the one for the fire) are at it as you come in; then you can tap either.</summary>
+        bool Overhear()
+        {
+            for (int i = 0; i < people.Count; i++)
+                for (int j = i + 1; j < people.Count; j++)
+                {
+                    var a = people[i]; var b = people[j];
+                    if (a.hero == null || b.hero == null || a.favour != null || b.favour != null) continue;
+                    var said = LodgeCityScreen.PairBanter(a.hero, b.hero, HearthDay.Roll("banter"));
+                    if (said == null || said.Count == 0) continue;
+                    GameRoot.I.StartCoroutine(Exchange(++chat, said, a, b));
+                    return true;
+                }
+            return false;
+        }
+
+        IEnumerator Exchange(int id, List<HearthDay.Said> said, Somebody a, Somebody b)
+        {
+            for (int i = 0; i < said.Count; i++)
+            {
+                var s = said[i].who == a.hero ? a : b;
+                now = s; Lit(s); Buttons();
+                yield return Say(id, s, said[i].line);
+                float until = Time.unscaledTime + 1.6f + said[i].line.Length * 0.02f; skip = false;
+                while (i < said.Count - 1 && Current(id) && Time.unscaledTime < until && !skip) yield return null;   // a tap on the bubble moves on
+                if (!Current(id)) yield break;
+            }
+        }
+
+        void Lit(Somebody s)
+        {
+            foreach (var p in people) if (p.plate != null) p.plate.color = p == s && people.Count > 1 ? new Color(0.24f, 0.17f, 0.1f, 0.95f) : new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f);
         }
 
         bool Current(int id) { return id == chat && root != null; }

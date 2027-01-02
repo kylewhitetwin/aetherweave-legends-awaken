@@ -218,11 +218,12 @@ namespace Aetherweave
             pin.label = plate.gameObject.AddComponent<CanvasGroup>();
             pin.foot = foot; pin.plate = plate.rectTransform; pin.wide = name.preferredWidth + 34f; if (pin.half <= 0f) pin.half = foot;
             // what waits there
-            string tag = p.go == HearthCity.Go.Room ? (who.Count > 0 ? "Visiting" : YourRoom.AnyNew ? "New" : null) : asks.Count > 0 ? "Favour" : who.Exists(c => HearthDay.For(c) == HearthDay.News.Scene || HearthDay.For(c) == HearthDay.News.Final) ? "New scene" : null;
+            string tag = p.go == HearthCity.Go.Room ? (who.Count > 0 ? "Visiting" : YourRoom.AnyNew ? "New" : null) : asks.Count > 0 ? "Favour" : who.Exists(HearthDay.SceneNow) ? "New scene"
+                : p.go == HearthCity.Go.Court && Aetherweave.BallCourt.BondToday ? "Match today" : p.go == HearthCity.Go.Farm && Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0 ? "Ready" : null;
             if (tag != null)
             {
                 var t = UI.Image(pin.rt, UI.BannerRed, UI.Pill, "New"); t.raycastTarget = false; UI.Trim(t, UI.GoldBright);
-                UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(foot * 0.4f, foot), new Vector2(tag.Length > 6 ? 138 : 100, 36));
+                UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(foot * 0.4f, foot), new Vector2(tag.Length > 9 ? 158 : tag.Length > 6 ? 138 : 100, 36));
                 pin.tag = t.rectTransform;
                 var tt = UI.Text(t.transform, tag, 22, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); tt.raycastTarget = false; UI.Fill(tt.rectTransform, 6, 0, 6, 2);
             }
@@ -372,8 +373,7 @@ namespace Aetherweave
             var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
             UI.Fill(art.rectTransform);
             UI.Click(art, () => GreeterMenu(c));
-            var news = HearthDay.For(c);
-            if (news == HearthDay.News.Scene || news == HearthDay.News.Final)
+            if (HearthDay.SceneNow(c))
             {
                 var tag = UI.Image(welcome, UI.BannerRed, UI.Pill, "New"); tag.raycastTarget = false; UI.Trim(tag, UI.GoldBright);
                 UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-50, 128), new Vector2(138, 38));
@@ -418,7 +418,7 @@ namespace Aetherweave
             var p = welcomePlayer = new HearthScene();
             var pair = o as LodgeCityScreen.PairOption;
             yield return pair != null ? p.PlayPair(c, pair) : p.Play(c, o);
-            if (p.Finished && world != null && GameRoot.I.CurrentId == ScreenId.HearthMap) { BuildPins(); Welcome(); }
+            if (p.Finished && world != null && GameRoot.I.CurrentId == ScreenId.HearthMap) { BuildPins(); Welcome(); TodayPanel(); }
         }
 
         // ---------- the small card of a place with nobody in ----------
@@ -485,6 +485,37 @@ namespace Aetherweave
             // the beta's own tools, for trying it out
             var test = UI.Button(root, "Beta", BetaTools, BtnStyle.Dark, 24);
             UI.Place((RectTransform)test.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(382, 16), new Vector2(130, 100));
+            todayAt = UI.Node("Today", root); UI.Place(todayAt, Vector2.zero, Vector2.zero, new Vector2(526, 16), new Vector2(TodayW * 3f + 24f, 100));
+            TodayPanel();
+        }
+
+        const float TodayW = 146f;
+        RectTransform todayAt;
+
+        /// <summary>What the day still has for you (Kyle, 1 Jan): the scene, the ball match and the heroes to find. Tap one to go there.</summary>
+        void TodayPanel()
+        {
+            if (todayAt == null) return;
+            UI.Clear(todayAt);
+            var plate = UI.Image(todayAt, new Color(0.07f, 0.045f, 0.03f, 0.84f), UI.Pill, "Plate"); UI.Fill(plate.rectTransform);
+            bool scene = !LodgeCityScreen.InviteSpentToday; int finds = HearthCity.FindsADay - HearthCity.FindsLeft;
+            TodayPart(0, "Scene", scene ? "To do" : "Done", scene, () =>
+            {
+                var c = Game.OwnedCharacters().Find(x => HearthDay.SceneNow(x) && HearthCity.WhereIs(x) != null);
+                if (c != null) GoTo(HearthCity.WhereIs(c)); else FindPeople();
+            });
+            TodayPart(1, "Ball match", Aetherweave.BallCourt.BondToday ? "To do" : "Done", Aetherweave.BallCourt.BondToday, () => GoTo(HearthCity.Get("court")));
+            TodayPart(2, "Finds", finds + " of " + HearthCity.FindsADay, HearthCity.FindsLeft > 0, FindPeople);
+        }
+
+        void TodayPart(int i, string name, string state, bool waits, Action tap)
+        {
+            var hit = UI.Image(todayAt, new Color(0, 0, 0, 0.004f), UI.White, "Today_" + name); UI.Place(hit.rectTransform, Vector2.zero, Vector2.zero, new Vector2(12f + i * TodayW, 0), new Vector2(TodayW, 100));
+            var n = UI.Text(hit.transform, name, 24, waits ? UI.Gold : UI.Mute, TextAnchor.LowerCenter, false, FontStyle.Bold); n.raycastTarget = false;
+            n.rectTransform.anchorMin = new Vector2(0, 0.47f); n.rectTransform.anchorMax = Vector2.one; n.rectTransform.offsetMin = n.rectTransform.offsetMax = Vector2.zero;
+            var s = UI.Text(hit.transform, state, 24, waits ? UI.Ink : UI.Mute, TextAnchor.UpperCenter); s.raycastTarget = false;
+            s.rectTransform.anchorMin = Vector2.zero; s.rectTransform.anchorMax = new Vector2(1, 0.45f); s.rectTransform.offsetMin = s.rectTransform.offsetMax = Vector2.zero;
+            UI.Click(hit, tap);
         }
 
         void BetaTools()
@@ -541,8 +572,15 @@ namespace Aetherweave
             UI.AddScrollBar(content);
             var rows = new List<KeyValuePair<CharacterData, HearthCity.Place>>();
             foreach (var c in Game.OwnedCharacters()) rows.Add(new KeyValuePair<CharacterData, HearthCity.Place>(c, HearthCity.WhereIs(c)));
-            rows.Sort((a, b) => { int d = (a.Value == null ? 1 : 0) - (b.Value == null ? 1 : 0); return d != 0 ? d : string.Compare(a.Key.ShortName, b.Key.ShortName, StringComparison.Ordinal); });
+            rows.Sort((a, b) => { int d = (NewsOf(a.Key) != null ? 0 : 1) - (NewsOf(b.Key) != null ? 0 : 1); if (d != 0) return d; d = (a.Value == null ? 1 : 0) - (b.Value == null ? 1 : 0); return d != 0 ? d : string.Compare(a.Key.ShortName, b.Key.ShortName, StringComparison.Ordinal); });
             foreach (var r in rows) FindRow(content, r.Key, r.Value);
+        }
+
+        /// <summary>What he has for you, for the list.</summary>
+        static string NewsOf(CharacterData c)
+        {
+            if (Favours.Here().Exists(f => f.hero == Game.Card(c.id) && !Favours.Done(f))) return "Favour";
+            return HearthDay.SceneNow(c) ? "New scene" : null;
         }
 
         void FindRow(Transform list, CharacterData c, HearthCity.Place p)
@@ -562,7 +600,14 @@ namespace Aetherweave
                 where = HearthCity.Next(c.id, HearthCity.Hour, out e) ? Named(e) + ", " + HearthCity.When(c, e) : "About the city";
             }
             var w = UI.Text(row.transform, where, 24, p != null ? UI.GoldBright : UI.Mute, TextAnchor.MiddleLeft); w.raycastTarget = false;
-            UI.Fill(w.rectTransform, 300, 4, 24, 4);
+            string mark = NewsOf(c);
+            UI.Fill(w.rectTransform, 300, 4, mark != null ? 176 : 24, 4);
+            if (mark != null)
+            {
+                var tag = UI.Image(row.transform, UI.BannerRed, UI.Pill, "New"); tag.raycastTarget = false; UI.Trim(tag, UI.GoldBright);
+                UI.Place(tag.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(142, 40));
+                var tt = UI.Text(tag.transform, mark, 22, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); tt.raycastTarget = false; UI.Fill(tt.rectTransform, 6, 0, 6, 2);
+            }
             w.resizeTextForBestFit = true; w.resizeTextMinSize = 17; w.resizeTextMaxSize = 24;
             var to = p;
             if (to == null) { HeroCityHours.Entry e; if (HearthCity.Next(c.id, HearthCity.Hour, out e)) to = HearthCity.Named(e.place); }

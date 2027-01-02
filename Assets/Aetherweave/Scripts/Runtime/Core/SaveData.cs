@@ -315,7 +315,7 @@ namespace Aetherweave
         public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
         public bool roomReady;
         /// <summary>The day's visitor there, the last day somebody came, whose room scene has brought him already, and the bond levels that are no news ("card:level").</summary>
-        public string roomDay = "", roomVisitor = "", roomLast = "";
+        public string roomDay = "", roomVisitor = "", roomLast = "", roomMet = "";
         public List<string> roomCalled = new List<string>(), roomBonds = new List<string>();
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>

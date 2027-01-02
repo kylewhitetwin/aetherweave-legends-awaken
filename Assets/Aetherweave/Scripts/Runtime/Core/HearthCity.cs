@@ -345,6 +345,8 @@ namespace Aetherweave
             string hero = Game.Card(c.id);
             var said = new List<string>();
             var own = Own(hero, p);
+            LodgeLines.Line[] bath;
+            if (own == null && p.id == "baths" && LodgeLines.Bath.TryGetValue(hero, out bath)) own = bath;   // his lines for a bath visit
             if (own != null) foreach (var l in own) said.Add(l.text);
             else
             {

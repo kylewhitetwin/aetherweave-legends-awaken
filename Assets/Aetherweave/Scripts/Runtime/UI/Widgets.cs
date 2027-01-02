@@ -529,6 +529,12 @@ namespace Aetherweave
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
                     UI.Badge(dot, false);
                 }
+                if (k == 2 && i != active && HearthDay.Calls())
+                {
+                    var news = UI.Image(b.transform, UI.Red, UI.Circle, "News");   // the heart has the other corner
+                    UI.Place(news.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(14, -12), new Vector2(18, 18));
+                    UI.Badge(news, false);
+                }
                 if (k == 2 && Game.PetsLeftAll() > 0)
                 {
                     var small = Resources.Load<Sprite>("Rail/nav_interact_small");
