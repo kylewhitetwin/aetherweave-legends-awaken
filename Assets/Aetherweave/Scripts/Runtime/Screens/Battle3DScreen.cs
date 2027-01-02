@@ -990,7 +990,7 @@ namespace Aetherweave
         {
             if (!waiting || eng.current == null) return;
             if (!eng.CanUse(eng.current, (ActionKind)k)) { AudioManager.I.Sfx("click"); return; }
-            if (required >= 0 && k != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
+            if (required >= 0 && k != required && Tutorial.Active) { AudioManager.I.Sfx("click", 0.8f); return; }   // the lesson asks for one move
             AudioManager.I.Sfx("click");
             chosen = k;
         }

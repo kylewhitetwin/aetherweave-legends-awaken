@@ -68,7 +68,7 @@ namespace Aetherweave
         public static bool Gate(Feature f)
         {
             if (Has(f)) return true;
-            AudioManager.I.Sfx("debuff");
+            AudioManager.I.Sfx("click", 0.8f);
             GameRoot.I.Toast(LockText(f));
             return false;
         }

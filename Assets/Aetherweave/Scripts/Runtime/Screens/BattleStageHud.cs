@@ -120,7 +120,7 @@ namespace Aetherweave
         public const float TopZoom = 1.4f;
         const float TopSide = 588f;   // the room kept for each corner: the stage tablet on the left is the wider one
         const float NowSize = 104f, NextSize = 72f, OrderGap = 10f;
-        const float EnemyBarW = 150f, EnemyBarH = 14f;
+        const float EnemyBarW = 150f, EnemyBarH = 18f;
         const float BossBarW = 560f;
 
         static readonly Color EnemyRed = new Color32(222, 72, 58, 255);
@@ -261,13 +261,13 @@ namespace Aetherweave
             UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -8), new Vector2(BossBarW - 350, 38)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
             bossHpText = UI.Text(bossBar, "", 20, UI.Ink, TextAnchor.MiddleRight);
             UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-18, -8), new Vector2(150, 32));
-            var bBack = UI.Image(bossBar, HpBack, UI.Pill, "Back");
-            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 34, 19));
-            bossGhost = BarFill(bBack.rectTransform, Color.white, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;   // behind the red
-            bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
+            var bBack = FlatBack(bossBar, "Back");   // thin-edged like the team's bars: his panel has the carved border
+            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 36, 20));
+            var bIn = UI.Node("Inside", bBack.transform); UI.Fill(bIn, 2f, 2f, 2f, 2f); bossGhost = BarIn(bIn, Color.white, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;   // behind the red
+            bossFill = BarIn(bIn, EnemyRed, "Fill");
             bossEdge = UI.Image(bossBar, Color.white, Pic(PicWeak), "Edge"); bossEdge.raycastTarget = false; bossEdge.preserveAspect = true; UI.Place(bossEdge.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(200, -26), new Vector2(34, 34)); bossEdge.gameObject.SetActive(false);
-            bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
-            bossMark = UI.Image(bBack.transform, UI.GoldBright, UI.White, "WinMark");
+            bossShield = BarIn(bIn, ShieldBlue, "Shield"); var over = UI.Node("Over", bBack.transform); UI.Fill(over, 2f, 0f, 2f, 0f);
+            bossMark = UI.Image(over, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
             bossDots = UI.Node("Effects", bossBar);
             UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 42));
@@ -336,6 +336,16 @@ namespace Aetherweave
             else f.type = Image.Type.Sliced;
             return f;
         }
+
+        /// <summary>The carved gold frame around a health bar, on top of everything inside it; returns the space inside (Kyle, 1 Jan: the colours
+        /// used to be tablets of their own, ends and all, lying over the frame). The frame's opening is pointed, 8 in from each end.</summary>
+        static RectTransform BarInside(Image back, float h)
+        {
+            var area = UI.Node("Inside", back.transform); float y = h * 0.19f; UI.Fill(area, 8f, y, 8f, y);
+            var rim = UI.Trim(back, UI.Gold); if (rim != null) { rim.raycastTarget = false; rim.transform.SetAsLastSibling(); }
+            return area;
+        }
+        static Image BarIn(RectTransform area, Color c, string name) { var f = BarFill(area, c, name, true); f.rectTransform.offsetMin = f.rectTransform.offsetMax = Vector2.zero; return f; }
 
         /// <summary>A plain dark bar with a thin bronze edge: the party's small bars (the carved bar's stepped ends ate a third of them).</summary>
         static Image FlatBack(RectTransform parent, string name)
@@ -747,10 +757,10 @@ namespace Aetherweave
             b.group.blocksRaycasts = false; b.group.interactable = false;
             var back = UI.Image(b.rt, HpBack, UI.Pill, "Back");
             UI.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, EnemyBarH));
-            UI.Outline(back, new Color(0.45f, 0.12f, 0.1f, 0.9f), 1.5f);
-            b.ghost = BarFill(back.rectTransform, Color.white, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;   // behind the red
-            b.fill = BarFill(back.rectTransform, EnemyRed, "Hp");
-            b.shield = BarFill(back.rectTransform, ShieldBlue, "Shield");
+            var inside = BarInside(back, EnemyBarH);
+            b.ghost = BarIn(inside, Color.white, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;   // behind the red
+            b.fill = BarIn(inside, EnemyRed, "Hp");
+            b.shield = BarIn(inside, ShieldBlue, "Shield");
             var el = UI.ElementIcon(b.rt, u.element, 22);
             el.raycastTarget = false;
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(-4, -EnemyBarH / 2), new Vector2(22, 22));

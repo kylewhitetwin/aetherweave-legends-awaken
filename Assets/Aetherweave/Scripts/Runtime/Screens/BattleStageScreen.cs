@@ -787,10 +787,10 @@ namespace Aetherweave
                         case "Enraged": case "Fury": raging = true; fx.Enrage(feet, h); fx.Hear("boss_rage", f.u.isBoss ? 0.95f : 0.6f); scam.Shake(f.u.isBoss ? 0.45f : 0.2f); break;
                         case "Counter stance": fx.Poised(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield", 1.2f); break;
                         case "Fire-kissed": fx.Kissed(feet, h); fx.Hear("ember_hit", 0.5f); break;
-                        case "Marked": fx.Marked(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Marked": fx.Marked(feet, h); break;
                         case "Thorns": fx.Thorned(feet, h); fx.Hear("verdant_hit", 0.5f); break;
                         case "Poisoned": fx.Poisoned(feet, h); fx.Hear("poisoned", 0.9f); break;
-                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); break;
                         case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
                         case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
                         case "Regrowth": fx.Healed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal"); break;
@@ -1330,7 +1330,7 @@ namespace Aetherweave
                         {
                             // swallowed whole: he's gone until it spits him out
                             tf.fade = 0f; if (tf.shadow != null) tf.shadow.gameObject.SetActive(false);
-                            Banner("Gulp!", new Color32(255, 190, 120, 255)); AudioManager.I.Sfx("debuff");
+                            Banner("Gulp!", new Color32(255, 190, 120, 255));
                             yield return Wait(0.5f);
                         }
                         else if (tf != null && e.text == "Spat out!")
@@ -1517,7 +1517,7 @@ namespace Aetherweave
         {
             var u = acting;
             if (u == null || committed || paused || !eng.CanUse(u, k)) return;
-            if (Refused(k)) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
+            if (Refused(k)) { AudioManager.I.Sfx("click", 0.8f); return; }   // the lesson asks for one move
             if (k == ActionKind.Defend) { Commit(k, null); return; }
             var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
             Commit(k, aim);   // one tap (owner, 23 Dec): on the picked enemy if this move can reach him, else its usual target
