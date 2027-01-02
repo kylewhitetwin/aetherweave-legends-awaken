@@ -68,7 +68,7 @@ namespace Aetherweave
             if (c.expressions != null && c.expressions.Length > 0) l.Add(new Pic { name = "Expressions", expressions = true });
             if (SideArt.Get(c, false, false) != null) l.Add(new Pic { name = "Side profiles", sides = true });   // four views, the arrows step through them
             if (UltimateCinematic.IntroClip(c.id) != null) l.Add(new Pic { name = "Summon intro", video = true, intro = true });
-            if (UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
+            if (Settings.UltimateVideosReady && UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
             if (c.classicArt != null) l.Add(new Pic { name = "Classic art", sprite = c.classicArt });
             var extra = Resources.LoadAll<Sprite>("Gallery/" + c.id);
             if (extra != null && extra.Length > 0)

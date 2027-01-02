@@ -24,6 +24,9 @@ namespace Aetherweave
             s = Sprite.Create(t, new Rect(x + 2, y + 2, q - 4, q - 4), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect); pics[cell] = s; return s;
         }
 
+        /// <summary>The picture that stands for an enemy's trick, as it shows in the fight (the advice after a loss uses it).</summary>
+        public static Sprite TrickPic(MonsterTrait t) { return Pic(t == MonsterTrait.Lure ? 22 : t == MonsterTrait.Shell ? 42 : t == MonsterTrait.Quills ? 43 : t == MonsterTrait.Sunblast ? 29 : t == MonsterTrait.Scent ? 44 : 45); }
+
         // ------------------------------------------------------------------ statuses
         struct Mark { public int pic, turns; public bool good; public string name, text; }
         static Mark M(int pic, int turns, bool good, string name, string text) { return new Mark { pic = pic, turns = turns, good = good, name = name, text = text }; }

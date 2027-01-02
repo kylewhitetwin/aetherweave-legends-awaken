@@ -16,6 +16,20 @@ namespace Aetherweave
     {
         public const int ScentTurns = 2;
 
+        // ---------- what hurt, for the advice after a loss (Kyle, 1 Jan) ----------
+
+        /// <summary>How much each trick cost the team in this battle, as shares of a hero's full health.</summary>
+        readonly Dictionary<MonsterTrait, float> trickCost = new Dictionary<MonsterTrait, float>();
+        void Cost(MonsterTrait t, float share) { float was; trickCost.TryGetValue(t, out was); trickCost[t] = was + share; }
+
+        /// <summary>The trick that cost the team most, or None when none of them mattered (less than half a hero's health).</summary>
+        public MonsterTrait WorstTrick()
+        {
+            var worst = MonsterTrait.None; float most = 0.5f;
+            foreach (var kv in trickCost) if (kv.Value > most) { worst = kv.Key; most = kv.Value; }
+            return worst;
+        }
+
         /// <summary>Whom a tricky enemy goes for, or null for the usual choice. A taunt still comes first.</summary>
         BattleUnit TrickTarget(BattleUnit u, List<BattleUnit> hs)
         {
@@ -40,7 +54,7 @@ namespace Aetherweave
             {
                 case MonsterTrait.Shell:
                     if (u.turns % 3 != 2) return false;
-                    u.shelled = true;
+                    u.shelled = true; Cost(e.trait, 0.1f);
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Shell shut" });
                     return true;
 
@@ -56,7 +70,7 @@ namespace Aetherweave
                     var row = FrontRow(heroes).FindAll(h => !Away(h));
                     if (row.Count == 0) row = hs;
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Sunburst" });
-                    foreach (var h in row) Hit(u, h, e.traitPower, ev, e.effect);
+                    foreach (var h in row) Cost(e.trait, Hit(u, h, e.traitPower, ev, e.effect) / h.maxHp);
                     return true;
                 }
 
@@ -66,7 +80,7 @@ namespace Aetherweave
                         u.raised = false;
                         ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Big swing" });
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                        Hit(u, PickTarget(hs), e.traitPower, ev, e.effect);
+                        var at = PickTarget(hs); if (at != null) Cost(e.trait, Hit(u, at, e.traitPower, ev, e.effect) / at.maxHp);
                         return true;
                     }
                     if ((u.turns + u.uid) % 3 != 2) return false;   // a line of soldiers takes it in turns
@@ -86,15 +100,16 @@ namespace Aetherweave
         }
 
         /// <summary>What a tricky enemy's bite leaves behind.</summary>
-        void TrickAfterHit(BattleUnit u, BattleUnit t, List<BattleEvent> ev)
+        void TrickAfterHit(BattleUnit u, BattleUnit t, int dealt, List<BattleEvent> ev)
         {
             var e = u.enemy;
             if (e.trait == MonsterTrait.Lure && t.energy >= 1f && t.sippedRound != round)
             {
-                t.sippedRound = round;
+                t.sippedRound = round; Cost(e.trait, 0.12f);
                 t.energy = Mathf.Max(0f, t.energy - e.traitPower * t.ultCost);
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Light eaten" });
             }
+            if (e.trait == MonsterTrait.Scent && t.scentTurns > 0) Cost(e.trait, dealt / t.maxHp);
             if (e.trait == MonsterTrait.Scent && t.scentTurns <= 0 && !heroes.Exists(h => !h.dead && h.scentTurns > 0))
             {
                 if (Resisted(u, t, ev) || Warded(u, t, ev)) return;
@@ -140,7 +155,7 @@ namespace Aetherweave
             float d = b.Stat(StatKind.ATK) * b.enemy.traitPower * DefK / (DefK + u.Stat(StatKind.DEF)) * (1f - u.damageReduction);
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d)); float rem = dmg;
             if (u.shield > 0) { float ab = Mathf.Min(u.shield, rem); u.shield -= ab; rem -= ab; }
-            u.hp = Mathf.Max(1f, u.hp - rem); b.damageDealt += dmg;
+            u.hp = Mathf.Max(1f, u.hp - rem); b.damageDealt += dmg; Cost(MonsterTrait.Quills, dmg / u.maxHp);
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = b, target = u, text = "Quills" });
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = b, target = u, amount = dmg, element = b.element });
         }

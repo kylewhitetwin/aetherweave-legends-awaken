@@ -831,7 +831,7 @@ namespace Aetherweave
             // Battle
             pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            if (Settings.UltimateVideosReady) ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             ToggleRow(pg, "Painted stage", "Heroes leap across the battlefield. Off is lighter for older phones.", Settings.StageBattle, v => Settings.StageBattle = v);
             ToggleRow(pg, "Chibi heroes", "Off shows them as cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
             ToggleRow(pg, "Reduce motion", "No flashes, shaking or hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);

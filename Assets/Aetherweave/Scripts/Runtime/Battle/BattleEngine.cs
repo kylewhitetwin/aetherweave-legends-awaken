@@ -1360,7 +1360,7 @@ namespace Aetherweave
             if (u.dead || u.sealLeft > 0) return;   // killed by a counterattack, or a sealed enemy's trait is off
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
-            TrickAfterHit(u, t, ev);
+            TrickAfterHit(u, t, dealt, ev);
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Snatch) Snatch(u, t, ev);
             if (e.trait == MonsterTrait.StealHeart && t.isHero) StealHeart(u, t, ev);

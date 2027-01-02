@@ -161,3 +161,7 @@ Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder,
 
 ## Button sounds (Kyle, 1 January 2027: C, gourd and seeds)
 `Core/UiSound.cs`, sounds in `Resources/Audio/UI` (`Tools/art/stage3d/button_sounds.py`). Four kinds, chosen from the words on the button: tap, back (Close, Cancel, "‹ City"), big (Summon, Start, Buy, yes to a question), no (not allowed). One sound a press: a refusal replaces the tap. Empty taps and the fight's own moves stay silent. `Sfx("click")` goes here; with a low pitch it is "no". Not heard in Unity yet.
+
+## Ultimate videos off, and advice about the tricks (Kyle, 1 January 2027)
+- "Disable ultimate videos for now": `Settings.UltimateVideosReady = false` (`Core/Settings.cs`). Everybody gets the emblem, the sweep of his art and the finisher. Their setting and their page in the art gallery are hidden too; the clips are still in `Resources/Cinematics/Ultimates` (87 MB, so still in the APK). Set it to true to bring all of it back. The summon intros are untouched.
+- After a loss the first tip is the enemy trick that hurt most (`BattleEngine.WorstTrick`, `BattleOutcome.TrickTip`). Not seen in Unity yet.
