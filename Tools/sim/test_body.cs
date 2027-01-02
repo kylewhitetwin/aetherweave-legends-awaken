@@ -2063,6 +2063,28 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
         Check(loff==1f&&Mathf.Abs(on2-2f)<.001f&&GameLab.Times(.5f)==1f,"Minigame lab: the dials only work in the lab, and 50 is the game as it is"); GameLab.Put("fish.tap",.5f);
         var idl=ScreenId.HearthMap; object arl=null; GameLab.On=true; GameLab.Route(ref idl,ref arl,ScreenId.Fishing); bool home1=idl==ScreenId.GameLab&&!GameLab.On; idl=ScreenId.Shop; GameLab.On=true; GameLab.Route(ref idl,ref arl,ScreenId.Fishing); bool gone=idl==ScreenId.Shop&&!GameLab.On; idl=ScreenId.HearthMap; GameLab.Route(ref idl,ref arl,ScreenId.Fishing); Check(home1&&gone&&idl==ScreenId.HearthMap,"Minigame lab: its games lead back to it, and leaving ends it"); }
       S.fish=fWas; S.fishSpot=spotWas; S.fishPal=palWas; S.fishDay=dWas; S.fishGaveDay=gdWas; S.fishGave=gWas; }
+    { // Liar's Beans (Kyle, 1 Jan 2027)
+      var bnWas=S.beans; bool btWas=S.beansTaught; S.beans=new List<BeanNote>(); S.beansTaught=false; string bad=""; var bIds=new List<string>();
+      foreach(var t in LiarsBeans.All){ bIds.Add(t.id); var hero=db.characters.Find(c=>c!=null&&c.id==t.id); if(hero==null) bad+=" nobody "+t.id; if(t.habit==Emotion.Neutral||t.guess.Length==0||t.slip.Length==0) bad+=" "+t.id;
+        foreach(var em in new[]{"neutral",t.habit.ToString().ToLowerInvariant(),"happy","surprised"}) if(!System.IO.File.Exists("Assets/Aetherweave/Art/Expressions/"+t.id+"_"+em+".png")) bad+=" no "+t.id+"_"+em; foreach(var l in t.guess) if(!l.Contains("{0}")) bad+=" "+l; foreach(var l in t.slip) if(!l.Contains("{0}")) bad+=" "+l; }
+      foreach(var f in new[]{"cup.png","bean.png","table.jpg"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Hearth/Beans/"+f)) bad+=" "+f;
+      Check(bad==""&&bIds.Count==3,"Liar's Beans: three players with a habit, its face and their lines, and the pictures"+bad);
+      int long1=0,wrong=0; var bwon=new int[2]; var bothers=new int[3]; int rounds=0,says=0;
+      for(int smart=0;smart<2;smart++) for(int g=0;g<4000;g++){ var bg=new BeanGame(bIds,g*7+smart+1); var hand=new System.Random(g+5); int turns=0;
+        while(!bg.Over&&turns<2000){ bg.Deal(hand.Next(4)); rounds++; while(true){ turns++; var la=bg.Last; int n;
+            if(bg.turn==0){ float hint=0; if(smart==1) for(int q=1;q<bg.Seats;q++){ var b=bg.said.FindLast(x=>x.seat==q); if(b!=null) hint+=b.habit?-.8f:.8f; } Func<int,float> sure=m=>bg.Likely(m-bg.hand[0]-hint);
+              n=la==null?bg.hand[0]+1:la.n>=bg.Top||1f-sure(la.n)>sure(la.n+1)+(smart==1?.1f:-.05f)?0:la.n+1; }
+            else n=bg.Think();
+            if(n<=0){ if(la==null){wrong++;break;} int sum=0; foreach(var h in bg.hand) sum+=h; var e=bg.Call(); if(e.total!=sum||e.real!=(sum>=la.n)||e.winner==e.loser) wrong++; break; }
+            bool sh=bg.Shows(); if(bg.Say(n,sh)==null){ wrong++; break; } says++; } }
+        if(!bg.Over) long1++; else if(bg.Winner==0) bwon[smart]++; else if(smart==1) bothers[bg.Winner-1]++; }
+      int p0=bwon[0]/40,p1=bwon[1]/40; Check(long1==0&&wrong==0,"Liar's Beans: every game ends, every guess is higher, and the count is right ("+(rounds/8000f).ToString("0.0")+" rounds a game, "+(says/(float)rounds).ToString("0.0")+" guesses a round)");
+      Check(p0>=17&&p0<=31&&p1>=p0+8&&bothers[0]>400&&bothers[1]>400&&bothers[2]>400,"Liar's Beans: knowing their habits wins more ("+p1+"% of games against "+p0+"%), and each of them can win ("+bothers[0]/40+"%, "+bothers[1]/40+"%, "+bothers[2]/40+"%)");
+      var b3=new BeanGame(bIds.GetRange(0,2),3); int guard=0; while(!b3.Over&&guard++<300){ b3.Deal(1); while(true){ int n=b3.turn==0?(b3.Last==null?2:b3.Last.n>=6?0:b3.Last.n+1):b3.Think(); if(n<=0){ b3.Call(); break; } b3.Say(n,false); } } Check(b3.Over&&b3.Top==9,"Liar's Beans: it plays with two of them as well");
+      bool n1=LiarsBeans.Note("griff",true,1),n2=LiarsBeans.Note("griff",false,3),n3=LiarsBeans.Note("griff",true,0),n4=LiarsBeans.Note("griff",true,2); var kn=LiarsBeans.Look("griff");
+      Check(!n1&&!n2&&n3&&!n4&&LiarsBeans.Noticed("griff")&&!LiarsBeans.Noticed("marrek")&&kn.habitLow==2&&kn.habitHigh==1&&kn.calmHigh==1&&S.beans.Count==1,"Liar's Beans: a habit is noticed the second time it is seen");
+      GameLab.On=true; bool blank=!LiarsBeans.Noticed("griff")&&!LiarsBeans.Taught; LiarsBeans.Note("marrek",true,0); LiarsBeans.Taught=true; GameLab.On=false; GameLab.Beans=null; GameLab.BeansTaught=false; Check(blank&&S.beans.Count==1&&!S.beansTaught,"Liar's Beans: nothing noticed in the lab is kept");
+      S.beans=bnWas; S.beansTaught=btWas; }
     { // your room (Kyle, 1 Jan 2027)
       var room=HearthCity.Get("room"); var heroes=Game.OwnedCharacters(); var lv=new Dictionary<string,int>(); foreach(var c in heroes) lv[c.id]=Game.Owned(c.id).bond;
       Action clear=()=>{ S.roomShelf=new List<string>(); S.roomSeen=new List<string>(); S.roomReady=false; S.roomDay=S.roomVisitor=S.roomLast=""; S.roomCalled=new List<string>(); S.roomBonds=new List<string>(); };

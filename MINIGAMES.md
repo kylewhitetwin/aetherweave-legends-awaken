@@ -56,13 +56,18 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 
 | Idea | Where and who | How it plays | Feel |
 |---|---|---|---|
-| **Liar's Beans** (Kyle picked it 1 Jan; mockup made, waiting for his verdict) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
+| **Liar's Beans** (Kyle picked it 1 Jan; built, see below) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
 | **Drum Circle** | Festival Steps: Cuica or Lumen | Beats roll in; tap the left or right drum. Play well and the crowd and dancers join, so the music builds as you go. | Lively, rhythm |
 | **Turkey Roundup** | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
 | **Hildergrant's Cups** | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
 | **Nilo's Mural** | The Dawn Mural | Fill in a picture a little at a time with matching colours. A finished picture could hang in Your Room. | Calm |
 
-**Liar's Beans mockup:** `Tools/art/beans/mockup.html`, online https://claude.ai/artifact/SRrnMaAWQoYPPwAdRxjKya (its pictures are the heroes' Expressions and the night tavern). Four players hide 0 to 3 beans; say how many there are at least, each higher, or call Liar; the one who was right gets a point, first to 3. Each hero has a habit when he holds 0 or 1 (85%, else 10%): Nsaku laughs, Kanek stops smiling, Mapach blushes. Simulated: a player who ignores faces wins about 24%, one who reads them about 36%. Lines are drafts: Kyle approves them (the Lines button lists them all).
+**Liar's Beans (built 1 Jan, same branch).** Kyle on the mockup: needs clarity and a better UI, he noticed no habits, lines ok; then "put it in the game and tweak it in the lab". In the lab, and "Liar's Beans" at the Tavern (with two of Nsaku, Kanek, Mapach). `Core/LiarsBeans.cs` (players, habits, lines, notes; `BeanGame` has the rules, seeded), `Screens/LiarsBeansScreen.cs`. Save: `beans`, `beansTaught`.
+- Everybody hides 0 to 3; say how many at least, each higher, or Liar; whoever was right gets a point, first to 3. It pays nothing (bond not offered yet).
+- Habits show 90% of the time with 0 or 1 under his cup, 5% otherwise: Nsaku laughs and bounces, Kanek's smile goes and he leans back, Mapach blushes and turns away. Otherwise one calm face. The wait is the same either way, or it would give them away. After a habit is seen twice, a "!" by his name; tap the face for the notes. Nobody tells the player the habits beforehand: don't spoil them to Kyle.
+- Dials: Habits, Time to look, Bluffing, Speed. Tests: 39% of games won knowing the habits, 22% not.
+- Cup, bean, table (`Resources/Hearth/Beans`) are stand-ins from `Tools/art/beans/stand_ins.py`. Hands over the cups would need Muse.
+- The old mockup: `Tools/art/beans/mockup.html`, https://claude.ai/artifact/SRrnMaAWQoYPPwAdRxjKya.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 

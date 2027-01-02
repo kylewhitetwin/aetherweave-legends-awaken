@@ -20,6 +20,8 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Dial[] FishDials = { new Dial("fish.fight", "Fight"), new Dial("fish.tap", "Time to tap"), new Dial("fish.reel", "Reel speed"), new Dial("fish.rare", "Rare fish") };
         [NoAutoStaticsCleanup] public static readonly Dial[] CourtDials = { new Dial("court.speed", "Ball speed"), new Dial("court.window", "Easy timing") };
 
+        [NoAutoStaticsCleanup] public static readonly Dial[] BeanDials = { new Dial("beans.habit", "Habits"), new Dial("beans.look", "Time to look"), new Dial("beans.bold", "Bluffing"), new Dial("beans.speed", "Speed") };
+
         /// <summary>Where a dial stands, 0 to 1; 0.5 is the game as it is.</summary>
         public static float Set(string key) { return PlayerPrefs.GetFloat("aw.lab." + key, 0.5f); }
         public static void Put(string key, float v) { PlayerPrefs.SetFloat("aw.lab." + key, Mathf.Clamp01(v)); }
@@ -39,6 +41,8 @@ namespace Aetherweave
 
         [AutoStaticsCleanup] public static List<FishLog> Fish;
         [AutoStaticsCleanup] public static int Spot; [AutoStaticsCleanup] public static string Pal = "";
+        /// <summary>What was noticed at Liar's Beans in the lab, and whether it has explained itself there.</summary>
+        [AutoStaticsCleanup] public static List<BeanNote> Beans; [AutoStaticsCleanup] public static bool BeansTaught;
         /// <summary>The hour it plays at (-1: the clock's).</summary>
         [AutoStaticsCleanup] public static int Hour = -1;
 
@@ -53,7 +57,7 @@ namespace Aetherweave
 
         public static void Leave() { if (On) HearthCity.TestHour = hourWas; On = false; }
 
-        static bool IsGame(ScreenId id) { return id == ScreenId.Fishing || id == ScreenId.BallCourt || id == ScreenId.EventGame; }
+        static bool IsGame(ScreenId id) { return id == ScreenId.Fishing || id == ScreenId.BallCourt || id == ScreenId.LiarsBeans || id == ScreenId.EventGame; }
 
         /// <summary>GameRoot.Navigate asks here first: a game started from the lab goes back to it, and going anywhere else ends the lab.</summary>
         public static void Route(ref ScreenId id, ref object arg, ScreenId current)
