@@ -1960,6 +1960,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     Check(full==""&&dbl2==""&&bath=="","City map: at most three at a place, one time at once, and no minor at the bathhouse"+full+dbl2+bath); }
   string mute=""; foreach(var e in hrs){ var c=db.Character(e.id); if(c==null) continue; for(int n=0;n<4;n++) if(string.IsNullOrEmpty(HearthCity.Line(c,HearthCity.Named(e.place),n))&&c.tapLines!=null&&c.tapLines.Count>0) { mute+=" "+e.id; break; } }
   Check(mute=="","City map: everybody has a line at his place"+mute);
+  { string no=""; foreach(var c in db.characters) if(c!=null&&string.IsNullOrEmpty(c.formOf)) foreach(bool dark in new[]{false,true}){ var l=LodgeLines.For(c.id,dark); if(l==null||l.Length<1) no+=" "+c.id+(dark?" night":" day"); } Check(no=="","City map: every hero has lines for about the city, by day and by night"+no); }
   Check(HearthCity.Hours(new HeroCityHours.Entry("a",20,23,"",null))=="8 to 11 PM" && HearthCity.Hours(new HeroCityHours.Entry("a",21,5,"",null))=="9 PM to 5 AM" && HearthCity.Hours(new HeroCityHours.Entry("a",21,0,"",null))=="9 PM to 12 AM" && HearthCity.Hours(new HeroCityHours.Entry("a",11,13,"",null))=="11 AM to 1 PM","City map: hours read plainly");
   // switched on: who is where, and the way about
   bool tm=TestMode.On; HearthCity.Switch=true;

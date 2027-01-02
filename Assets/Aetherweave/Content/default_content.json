@@ -117,7 +117,13 @@
      "name": "Western Cowboy"
     }
    ],
-   "ultBurn": 0.6
+   "ultBurn": 0.6,
+   "greetings": [
+    "Good morning. I bet myself you'd come. I've won again.",
+    "Good afternoon, Weaver. Heads, we stay in. Tails, we cause trouble.",
+    "Good evening. The cards are warm and so's the chair beside me.",
+    "Up at this hour? You're either lucky or losing. Sit down, we'll find out."
+   ]
   },
   {
    "id": "bartholomew",
@@ -153,6 +159,12 @@
      "id": "winter-briar-king",
      "name": "Winter Briar King"
     }
+   ],
+   "greetings": [
+    "Good morning, Weaver. You slept. Good. I checked the door twice.",
+    "Good afternoon. Have you eaten? That wasn't a polite question.",
+    "Good evening. Sit a while. The shield can wait for its polish.",
+    "You should be resting. So should I. We'll say nothing of it."
    ]
   },
   {
@@ -988,6 +1000,12 @@
      "id": "aztec-pit-champion",
      "name": "Aztec Pit Champion"
     }
+   ],
+   "greetings": [
+    "Morning! I've done a hundred push-ups. You can have the next hundred.",
+    "Afternoon, champ! That's you. I'm the other champ.",
+    "Evening! Nothing's broken and I'm starving. Good day.",
+    "Can't sleep? Me neither. Wanna arm wrestle? Quietly."
    ]
   },
   {
@@ -1064,7 +1082,13 @@
     }
    ],
    "hpMod": 1.06,
-   "atkMod": 1.06
+   "atkMod": 1.06,
+   "greetings": [
+    "Morning. Heard you coming. You step heavy on the left.",
+    "Hot hour. Anything with sense is in the shade. Come on.",
+    "Evening. Wind's dropped. Stay and listen.",
+    "You're awake. So's the owl. That makes three of us."
+   ]
   },
   {
    "id": "finn",

@@ -330,6 +330,9 @@ namespace Aetherweave
                 case "ishan/stars": return LodgeLines.IshanPlatform;
                 case "elden/school": return LodgeLines.EldenSchool;
                 case "thane/thane": return LodgeLines.ThaneGrove;
+                case "ari/reach": return LodgeLines.AriReach;
+                case "tzayul/drums": return LodgeLines.TzayulLoft;
+                case "kemmet/terrace": return LodgeLines.KemmetTerrace;
                 case "finn/dock": return LodgeLines.FinnDock;
             }
             return null;
