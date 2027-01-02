@@ -297,7 +297,7 @@ def campaign():
     return p.mix.master(2.6, low=2.2, air=.6)
 
 
-def summon():
+def summon(choir=None):
     """Calm all the way, with no tune (Kyle: a background beat and emotional resonance, the feeling of 1:20 in the first draft, which is in git).
     Harp over warm strings, a soft glow, a few hand chimes, and a slow heartbeat. Steps are eighths; waves of 4 bars. No falling chimes."""
     p = Piece(.415, 8, 24, 1.15)
@@ -323,9 +323,26 @@ def summon():
     wave(12, ('G', 'DF', 'Cl', 'Ds'), ((1, 0, 'D5'), (2, 4, 'E5'), (3, 4, 'A5')))
     wave(16, ('Em', 'Cl', 'G', 'DF'), ((0, 4, 'B5'), (2, 0, 'D5')))
     wave(20, ('Am', 'Em', 'Cl', 'Ds'), ((0, 4, 'E5'), (2, 0, 'G5')))
+    if choir:   # soft held chords, each voice keeping its note when the next chord shares it; a breath between waves
+        G = {'ooh': .36, 'aah': .44}[choir]
+        K = Choir({'ooh': 'voice_oohs', 'aah': 'choir_aahs'}[choir])
+        V = {'G': ('G4', 'B4', 'D5'), 'DF': ('F#4', 'A4', 'D5'), 'Cl': ('G4', 'B4', 'E5'), 'Ds': ('G4', 'A4', 'D5'), 'Em': ('G4', 'B4', 'E5'), 'Am': ('G4', 'C5', 'E5')}
+        sung = ('G', 'DF', 'Cl', 'Ds', 'G', 'DF', 'Em', 'Cl', 'Cl', 'G', 'Am', 'Ds', 'G', 'DF', 'Cl', 'Ds', 'Em', 'Cl', 'G', 'DF', 'Am', 'Em', 'Cl', 'Ds')
+        for w in range(6):
+            bars = sung[w * 4:w * 4 + 4]; lv = (.42, .5, .55, .46, .58, .48)[w]
+            for v in range(3):
+                i = 0
+                while i < 4:
+                    j = i
+                    while j + 1 < 4 and V[bars[j + 1]][v] == V[bars[i]][v]: j += 1
+                    last = j == 3; d = (j - i + 1) * 8 - (1.5 if last else 0)
+                    y = K.note(n(V[bars[i]][v]), d * p.u, lv * (1, .9, .85)[v], att=1.5 if i == 0 else .7, rel=1.8 if last else .9)
+                    p.mix.put(p.t(w * 4 + i), y, G, 0, .8, 0, 'choir'); i = j + 1
+            if w in (2, 4):   # one high voice, very far off
+                for i, m in ((0, 'B5'), (2, 'G5')): p.mix.put(p.t(w * 4 + i), K.note(n(m), 14 * p.u, .34, att=2.2, rel=2.), G * .8, 0, .95, 0, 'choir')
     return p.mix.master(4.2, low=1.6, air=1.0)
 
 
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))

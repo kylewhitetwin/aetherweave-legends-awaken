@@ -134,6 +134,34 @@ class Hits:
         return sosfilt(butter(1, (1200 + 12000 * vel) / (SR / 2), output='sos'), y, axis=0) * vel ** 1.4 * s.g
 
 
+class Choir:
+    """A soft choir from FluidR3 GM's voices (gleitz/midi-js-soundfonts, CC BY 3.0: it must be credited), unpacked to $AW_SAMPLES/choir.
+    Each note is sung by several 'singers': neighbouring recordings tuned to the same pitch, each with its own start, drift and place."""
+    def __init__(s, kind):
+        s.z = {}
+        for f in glob.glob(ROOT + '/choir/%s/v_*.ogg' % kind):
+            k = n(os.path.basename(f)[2:-4])
+            if 50 <= k <= 88:
+                x = load(f); p = pitch(x); c = (p - k) if p is not None and abs(p - k) < .5 else 0.
+                a = x[int(.5 * SR):int(2.4 * SR)]; s.z[k] = (x * (.12 / np.sqrt((a ** 2).mean())), k + c)
+        assert len(s.z) > 20, kind
+    def note(s, m, dur, vel=.5, singers=(-3, -2, 1, 2, 4), att=1.2, rel=1.6):
+        N = int((dur + rel) * SR); out = np.zeros((N, 2)); T = np.arange(N) / SR
+        for j, o in enumerate(singers):
+            x, p = s.z[min(max(m + o, 51), 88)]
+            cents = rng.normal(0, 5) + rng.uniform(3, 7) * np.sin(2 * np.pi * (rng.uniform(4.3, 5.4) * T + rng.random())) * np.minimum(1, T / 1.5) + 4 * np.sin(2 * np.pi * (rng.uniform(.1, .25) * T + rng.random()))
+            pos = np.cumsum(2 ** ((m - p + cents / 100) / 12)); A, B = int(.55 * SR), int(2.55 * SR); L = B - A; xf = int(.7 * SR)
+            # loop the steady middle with a long crossfade, from a different place for each singer
+            loop = x[A:B].copy(); w = np.linspace(0, 1, xf)[:, None]; loop[:xf] = loop[:xf] * np.sin(w * np.pi / 2) + x[B:B + xf][:xf] * np.cos(w * np.pi / 2) if len(x) >= B + xf else loop[:xf]
+            q = (pos + rng.integers(0, L)) % (L - 1); i = q.astype(int); f = (q - i)[:, None]; y = loop[i] * (1 - f) + loop[np.minimum(i + 1, L - 1)] * f
+            d = rng.uniform(0, .25); e = np.clip((T - d) / att, 0, 1); e = np.sin(e * np.pi / 2) ** 2
+            pan = (j / (len(singers) - 1) * 2 - 1) * .8; mono = y.mean(1) * e
+            out[:, 0] += mono * np.cos((pan + 1) * np.pi / 4); out[:, 1] += mono * np.sin((pan + 1) * np.pi / 4)
+        r = int(rel * SR); out[-r:] *= (np.cos(np.linspace(0, np.pi / 2, r)) ** 2)[:, None]
+        out = sosfilt(butter(1, 1800 + 5000 * vel, fs=SR, output='sos'), out, axis=0)
+        return out / np.sqrt(len(singers)) * vel ** 1.3
+
+
 def hall(rt=2.4, pre=.022, seed=3):
     r = np.random.default_rng(seed); N = int(rt * 1.3 * SR); t = np.arange(N) / SR; out = np.zeros((N, 2))
     for lo, hi, k in ((120, 500, 1.1), (500, 2000, 1.0), (2000, 5000, .7), (5000, 11000, .4)):
