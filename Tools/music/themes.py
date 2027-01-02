@@ -381,9 +381,9 @@ def summon(choir=None, gain=None):
 
 
 def lodge():
-    """Kyle's motif as a lullaby by the fire: 70 beats a minute, G major, fingerpicked harp, a low clarinet, then friends humming along.
+    """Kyle's motif as a lullaby by the fire: 70 beats a minute, G major, softly picked harp, a low clarinet, then friends humming along.
     Mellow and close, no drums, no big moment. Steps are eighths."""
-    p = Piece(60 / 70 / 2, 8, 28, .75)
+    p = Piece(60 / 70 / 2, 8, 28, .85, first=4)
     C = {'G': 'G2 D3 B3 D4 G4', 'Gm7': 'G2 D3 B3 F#4 A4', 'Em': 'E2 B2 G3 D4 G4', 'C': 'C3 G3 B3 E4 G4', 'GB': 'B2 G3 D4 G4 B4', 'Am': 'A2 E3 C4 G4 B4', 'Ds': 'D3 A3 C4 G4 A4', 'D': 'D3 A3 C4 F#4 A4', 'Cm': 'C3 G3 D#4 G4 A4'}
     T = {k: [n(x) for x in v.split()] for k, v in C.items()}
 
@@ -391,7 +391,7 @@ def lodge():
         t = T[c]
         for st, k, a in ((0, 0, 1.1), (1, 2, .7), (2, 3, .8), (3, 2, .65), (4, 1, .95), (5, 3, .7), (6, 4, .75), (7, 3, .6)):
             if end and st > 4: break
-            p.play('harp', b, st, t[k], 6, v * a, .78, jitter=.014, bright=2600)
+            p.play('harp', b, st, t[k], 6, v * a, .50, jitter=.014, bright=1500, att=.022)   # fingertips, not nails
     def warm(b, c, v=.34, g=.34):   # a blanket of low strings, hardly there
         t = T[c]
         for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.7, v, g, att=.7, swell=.15, bright=1100)
@@ -409,27 +409,22 @@ def lodge():
     HT = ['G', 'Em', 'C', 'GB', 'Am', 'C', 'Ds', 'G']
     BR = 'E5:3 D5:1 G4:4 | D5:3 C5:1 A4:4 | B4:4 D5:4 | G4:7 -:1 | C5:3 B4:1 E5:4 | D5:4 A4:4 | B4:8 | -:8'
     HB = ['C', 'Cm', 'GB', 'Em', 'Am', 'Ds', 'G', 'Gm7']
-    # one pair of hands by the fire
-    for i, c in enumerate(HT): pick(i, c, .40); warm(i, c, .30, .28)
-    st = 0
-    for w in TUNE.replace('|', ' ').split():
-        m, d = w.split(':'); d = float(d)
-        if m != '-': p.play('folk', st // 8, st % 8, n(m), max(d, 4), .9 if m == 'A4' else .66, 1.9, jitter=.012, bright=4200)
-        st += d
+    # a short opening with no tune (Kyle: the plucking was too strong, and no melody yet)
+    for i, c in enumerate(('G', 'Em', 'C', 'Ds')): pick(4 + i, c, .40 + .01 * i); warm(4 + i, c, .34, .46)
     # someone joins in, low
-    for i, c in enumerate(HT): pick(8 + i, c, .46); warm(8 + i, c, .33, .32)
+    for i, c in enumerate(HT): pick(8 + i, c, .46); warm(8 + i, c, .36, .48)
     p.line('cl', 8, TUNE, .5, .62, -12, bright=2200)
-    for b, m in ((9, 'D5'), (11, 'G5'), (13, 'E5'), (15, 'D5')): p.play('folk', b, 4, n(m), 6, .42, .6, bright=3200)
+    for b, m in ((9, 'D5'), (11, 'G5'), (13, 'E5'), (15, 'D5')): p.play('folk', b, 4, n(m), 6, .42, .42, bright=1900, att=.02)
     # and then the friends hum along
     hum = Choir('voice_oohs')
-    for i, c in enumerate(HB): pick(16 + i, c, .46, i == 7); warm(16 + i, c, .35, .34)
+    for i, c in enumerate(HB): pick(16 + i, c, .46, i == 7); warm(16 + i, c, .38, .5)
     sing(hum, 16, BR, .48, 1.15); p.line('cl', 16, 'C4:8 | D#4:4 C4:4 | D4:8 | B3:7 -:1 | E4:8 | C4:4 D4:4 | D4:8 | -:8', .4, .34, 0, bright=1600)
     sing(hum, 16, 'G4:8 | G4:8 | G4:8 | E4:7 -:1 | G4:8 | G4:4 F#4:4 | G4:8', .42, .34, -.35)
     # the fire burns down
-    for i, c in enumerate(('C', 'GB', 'Am', 'D')): pick(24 + i, c, .42 - .02 * i); warm(24 + i, c, .30, .28)
+    for i, c in enumerate(('C', 'GB', 'Am', 'D')): pick(24 + i, c, .42 - .02 * i); warm(24 + i, c, .34, .46)
     sing(hum, 24, '-:2 F#4:2 B4:4 | G4:7 -:1', .44, .8)
-    for st, m in ((2, 'D5'), (4, 'A4')): p.play('folk', 26, st, n(m), 6, .55, 1.4, bright=3200)
-    p.play('folk', 27, 0, n('E5'), 7, .55, 1.4, bright=3200)
+    for st, m in ((2, 'D5'), (4, 'A4')): p.play('folk', 26, st, n(m), 6, .5, .7, bright=2000, att=.02)
+    p.play('folk', 27, 0, n('E5'), 7, .5, .7, bright=2000, att=.02)
     return p.mix.master(1.9, low=.7, air=.6)
 
 
