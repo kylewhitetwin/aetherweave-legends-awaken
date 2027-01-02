@@ -23,14 +23,21 @@ namespace Aetherweave
 
         static P Pic(int cell, Vector3 pos, float life, float s0, float s1, float alpha = 1f) { return Cut((Shape)cell, pos, life, s0, s1, alpha); }
         static Vector3 Up(float y) { return new Vector3(0f, y, 0f); }
-        void Floor(int cell, Vector3 feet, float s0, float s1, float life, float alpha) { var p = Pic(cell, feet + Up(0.08f), life, s0, s1, alpha); p.aspect = 0.34f; p.fadeIn = 0.1f; p.fadeOut = 0.5f; p.bias = 0.1f; Add(p); }
+        void Floor(int cell, Vector3 feet, float s0, float s1, float life, float alpha) { var p = Pic(cell, new Vector3(feet.x, 0.08f, feet.z), life, s0, s1, alpha); p.aspect = 0.34f; p.fadeIn = 0.1f; p.fadeOut = 0.5f; p.bias = 0.1f; Add(p); }
         void Glow(Vector3 pos, Color c, float life, float s0, float s1) { var p = Make(SoftB, pos, c, life, s0, s1); p.fadeIn = 0.15f; p.fadeOut = 0.3f; p.bias = 0.3f; Add(p); }
         void Twinkles(Vector3 feet, float h, Color c, int n, float from, float to)
         {
             for (int i = 0; i < n; i++) { var p = Pic(Twinkle, feet + new Vector3(R(-0.42f, 0.42f) * h, R(0.1f, 0.95f) * h, 0f), R(0.3f, 0.55f), R(0.3f, 0.55f), 0.1f); p.col = c; p.vel = Up(R(0.3f, 1f)); p.delay = R(from, to); p.fadeIn = 0.25f; p.fadeOut = 0.5f; p.bias = 0.9f; Add(p); }
         }
 
+        readonly System.Collections.Generic.Dictionary<string, float> heard = new System.Collections.Generic.Dictionary<string, float>();
+        /// <summary>True when this sound hasn't just played: a shield on the whole team is one sound, not five.</summary>
+        public bool Once(string key) { float at, now = Time.unscaledTime; if (heard.TryGetValue(key, out at) && now - at < 0.4f) return false; heard[key] = now; return true; }
+        /// <summary>One of the battle's own clips (Resources/Audio/Elements), at most once in that time.</summary>
+        public void Hear(string key, float volume) { if (!(key == lastKey && Time.unscaledTime - lastSaid < 0.4f) && Once(key)) Clip(key, volume); }
+
         // ------------------------------------------------------------------ the moment it lands
+        public void Cleansed(Vector3 feet, float h) { Glow(feet + Up(0.5f * h), new Color(0.95f, 1f, 0.9f, 0.45f), 0.5f, 0.7f * h, 1.4f * h); Twinkles(feet, h, Color.white, 9, 0f, 0.4f); }
         public void Healed(Vector3 feet, float h)
         {
             Floor(LeafRing, feet, 0.5f * h, 1.35f * h, 0.9f, 1f); Glow(feet + Up(0.5f * h), new Color(0.35f, 1f, 0.62f, 0.42f), 0.8f, 0.9f * h, 1.5f * h);
@@ -107,10 +114,11 @@ namespace Aetherweave
         /// <summary>Call once a frame for each fighter, before Tick. side: +1 when his back is to the left (a hero), -1 for an enemy.</summary>
         public void Wear(Aura a, Vector3 feet, float h, float side, float dt)
         {
+            if (!(a.shield || a.ward || a.seal || a.stun || a.poison || a.up || a.down || a.regrow || a.burn > 0)) { bool left = false; for (int i = 0; i < 7; i++) left |= a.k[i] > 0f; if (!left) return; }
             if (!a.started) { a.started = true; a.t = R(0f, 5f); } a.t += dt;
             Ease(a, 0, a.shield, dt); Ease(a, 1, a.ward, dt); Ease(a, 2, a.seal, dt); Ease(a, 3, a.stun, dt); Ease(a, 4, a.regrow, dt); Ease(a, 5, a.burn > 0, dt); Ease(a, 6, a.poison, dt);
             float s;
-            if ((s = a.k[4]) > 0f) { var p = Pic(LeafRing, feet + Up(0.08f), 1f, 1.05f * h, 1.05f * h); p.aspect = 0.34f; p.bias = 0.1f; Keep(p, s * (0.72f + 0.16f * Mathf.Sin(a.t * 2.4f))); }
+            if ((s = a.k[4]) > 0f) { var p = Pic(LeafRing, new Vector3(feet.x, 0.08f, feet.z), 1f, 1.05f * h, 1.05f * h); p.aspect = 0.34f; p.bias = 0.1f; Keep(p, s * (0.72f + 0.16f * Mathf.Sin(a.t * 2.4f))); }
             if ((s = a.k[5]) > 0f) { var p = Make(SoftB, feet + Up(0.22f * h), new Color(1f, 0.42f, 0.08f, 0.34f + 0.08f * Mathf.Sin(a.t * 13f)), 1f, 1.15f * h, 1.15f * h); p.aspect = 0.7f; p.bias = 0.2f; Keep(p, s); }
             if ((s = a.k[6]) > 0f) { var p = Make(SoftB, feet + Up(0.20f * h), new Color(0.42f, 0.78f, 0.12f, 0.34f), 1f, 1.15f * h, 1.15f * h); p.aspect = 0.5f; p.bias = 0.2f; Keep(p, s); }
             if ((s = a.k[2]) > 0f)

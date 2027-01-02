@@ -85,6 +85,7 @@ namespace Aetherweave
             public Transform ring;       // the target ring under an enemy (step 4)
             public EnemyKind kind;       // how an enemy moves (step 5)
             public float hover;          // a flyer floats this high over his shadow
+            public Signs signs; public readonly Aura aura = new Aura();   // the statuses the player has seen land, and how they look
         }
 
         readonly List<Fig> figs = new List<Fig>();
@@ -707,6 +708,52 @@ namespace Aetherweave
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
             }
             if (f.castMat != null) StepCast(f, p, rot);
+            StepSigns(f, p, dt);
+        }
+
+        static float Tall(Fig f) { return ChibiH * f.scale * (f.actor != null ? f.actor.set.Tall : 1f); }
+
+        /// <summary>His shield, flames, stars and so on follow him (StageFx.Wear). They clear while the stage is dark for an Ultimate.</summary>
+        void StepSigns(Fig f, Vector3 feet, float dt)
+        {
+            if (fx == null) return;
+            if (hud == null || !hud.Hold) f.signs = Signs.Of(f.u);
+            bool seen = f.fade > 0.5f && !ended && dimTo <= 0f && f.t.gameObject.activeSelf && !(hud != null ? hud.Down(f.u) : f.u.dead); var s = seen ? f.signs : new Signs(); var a = f.aura;
+            a.shield = s.shield; a.ward = s.ward; a.seal = s.seal; a.stun = s.stun; a.poison = s.poison; a.up = s.up; a.down = s.down; a.regrow = s.regrow; a.burn = s.burn;
+            if (f.actor != null)
+            {
+                f.actor.Stunned = s.stun;
+                if (s.stun) { var c = f.actor.set.Crown(f.actor.set.Has("stunned") ? "stunned" : f.actor.set.P("hurt")); float k = ChibiH * f.scale / f.actor.set.HeightPx; a.head = new Vector2(c.x * k * (f.mirror ? -1f : 1f), c.y * k); }
+            }
+            fx.Wear(a, feet, Tall(f), f.u.isHero ? 1f : -1f, dt);
+        }
+
+        /// <summary>An event has landed: what it did to him shows on him, with its sound.</summary>
+        void Mark(BattleEvent e)
+        {
+            var f = FigOf(e.target); if (f == null || fx == null) return;
+            bool broke = f.signs.shield && !e.signs.shield && !e.deadNow; f.signs = e.signs;
+            if (f.fade <= 0.5f) return;
+            var feet = f.pos + Vector3.up * f.hover; float h = Tall(f);
+            if (broke) fx.ShieldBreak(feet, h);
+            switch (e.type)
+            {
+                case BattleEventType.Heal: fx.Healed(feet, h); break;
+                case BattleEventType.Shield: if (e.amount > 0) { fx.ShieldUp(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield"); } break;
+                case BattleEventType.Buff: fx.Raised(feet, h, e.amount >= 0); if (e.amount >= 0) fx.Hear("buff_up", 0.9f); else if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                case BattleEventType.Trait:
+                    switch (e.text)
+                    {
+                        case "Burning": fx.Lit(feet, h); fx.Hear("ember_hit", 0.55f); break;
+                        case "Poisoned": fx.Poisoned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
+                        case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
+                        case "Regrowth": fx.Healed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal"); break;
+                        case "Cleansed": case "Seal lifted": fx.Cleansed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal", 1.12f); break;
+                    }
+                    break;
+            }
         }
 
         static void DropCast(Fig f)
@@ -1080,7 +1127,7 @@ namespace Aetherweave
         }
 
         /// <summary>This event is on the screen now: the bars may show it.</summary>
-        void Landed(BattleEvent e) { if (hud != null) hud.Landed(e); }
+        void Landed(BattleEvent e) { if (hud != null) hud.Landed(e); Mark(e); }
 
         /// <summary>
         /// Plays one turn's events with movement (doc, "Movement"):

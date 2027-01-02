@@ -127,7 +127,10 @@ namespace Aetherweave
         /// <summary>The element's own sound (Resources/Audio/Elements, made by Tools/art/stage3d/element_sounds.py), a little different each time.</summary>
         void Say(Element element, string what, float volume)
         {
-            string key = element.ToString().ToLowerInvariant() + what; float now = Time.unscaledTime; if (key == lastKey && now - lastSaid < 0.07f) return; lastKey = key; lastSaid = now;
+            string key = element.ToString().ToLowerInvariant() + what; float now = Time.unscaledTime; if (key == lastKey && now - lastSaid < 0.07f) return; lastKey = key; lastSaid = now; Clip(key, volume);
+        }
+        void Clip(string key, float volume)
+        {
             AudioClip c; if (!sounds.TryGetValue(key, out c)) { c = Resources.Load<AudioClip>("Audio/Elements/" + key); sounds[key] = c; }
             if (c != null && AudioManager.I != null) AudioManager.I.PlayClip(c, volume, R(0.95f, 1.06f));
         }
