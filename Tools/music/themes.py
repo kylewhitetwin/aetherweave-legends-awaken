@@ -317,6 +317,34 @@ def summon(choir=None):
             # the heartbeat: one soft double beat a bar. (Not HDrumL_Hand: it is a rub, and swooshes; Kyle, 2 Jan.)
             p.drum(deep, b + i, 0, .42, 1.25, 0, .3, -2); p.drum(heart, b + i, 1, .4, .6, 0, .3, -3)
         for bar, st, m in chimes: p.play('chime', b + bar, st, n(m), 14, .52, .5)
+    if choir == 'sing':   # chords that fit the motif while it is sung
+        wave(0, ('G', 'Cl', 'DF', 'Em'), ((3, 4, 'B5'),))
+        wave(4, ('DF', 'Cl', 'Em', 'G'), ((3, 4, 'G5'),))
+        wave(8, ('Cl', 'G', 'Am', 'Ds'), ((0, 4, 'E5'), (2, 0, 'B5')))
+        wave(12, ('G', 'Cl', 'DF', 'Em'), ((3, 4, 'B5'),))
+        wave(16, ('DF', 'Cl', 'Em', 'G'), ((3, 4, 'G5'),))
+        wave(20, ('Am', 'Em', 'Cl', 'Ds'), ((0, 4, 'E5'), (2, 0, 'G5')))
+        aah, ooh = Choir('choir_aahs'), Choir('voice_oohs')
+        def sing(K, bar, text, lv, g, pan=0., sh=0):
+            st = 0; ns = [w.split(':') for w in text.replace('|', ' ').split()]
+            for i, (m, d) in enumerate(ns):
+                d = float(d)
+                if m != '-':
+                    fresh = i == 0 or ns[i - 1][0] == '-'; last = i == len(ns) - 1 or ns[i + 1][0] == '-'
+                    y = K.note(n(m) + sh, d * p.u + (0 if last else .12), lv, att=.55 if fresh else .28, rel=1.6 if last else .45)
+                    if len(y) > 2.5 * SR: y = y * (1 + .22 * np.sin(np.linspace(0, np.pi, len(y))))[:, None]   # long notes open and close
+                    p.mix.put(p.t(bar, st), y, g * (1.25 if d <= 2 else 1), pan, .8, .12, 'choir')
+                st += d
+        A = '-:2 F#5:2 B4:4 | G5:8 | B4:2 F#5:2 E5:2 D5:2 | B4:6 -:2'
+        B = '-:2 D5:2 A4:4 | E5:8 | B5:2 A5:2 G5:4 | D5:3 C5:1 B4:3 -:1'
+        sing(aah, 0, A, .52, .98); sing(ooh, 0, A, .5, .32)
+        sing(aah, 4, B, .52, .98); sing(ooh, 4, B, .5, .32)
+        for v, t in enumerate(('E5:8 | D5:8 | E5:8 | D5:6 -:2', 'B4:16 | C5:8 | A4:6 -:2', 'G4:32')): sing(ooh, 8, t if v < 2 else 'G4:30 -:2', .42, .26, (-.3, 0, .3)[v])
+        sing(aah, 12, A, .58, 1.0); sing(ooh, 12, A, .5, .3)
+        sing(ooh, 12, '-:2 D5:2 G4:4 | E5:8 | F#4:2 D5:2 A4:4 | G4:6 -:2', .5, .34, -.35); sing(ooh, 12, '-:2 G4:2 D4:4 | G4:8 | D4:8 | E4:6 -:2', .5, .32, .35)
+        sing(aah, 16, B, .6, 1.0); sing(ooh, 16, B, .5, .3)
+        sing(ooh, 16, '-:2 A4:2 F#4:4 | G4:8 | G5:2 F#5:2 E5:4 | B4:4 G4:3 -:1', .52, .34, -.35); sing(ooh, 16, '-:2 F#4:2 D4:4 | E4:8 | G4:8 | D4:7 -:1', .5, .32, .35)
+        return p.mix.master(4.2, low=1.6, air=1.0)
     wave(0, ('G', 'DF', 'Cl', 'Ds'), ((0, 4, 'D5'), (2, 0, 'B5')))
     wave(4, ('G', 'DF', 'Em', 'Cl'), ((1, 0, 'A5'), (3, 4, 'G5')))
     wave(8, ('Cl', 'G', 'Am', 'Ds'), ((0, 4, 'E5'), (2, 0, 'B5')))
@@ -344,5 +372,5 @@ def summon(choir=None):
 
 
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
