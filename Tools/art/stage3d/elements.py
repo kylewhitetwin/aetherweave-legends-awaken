@@ -1,9 +1,10 @@
-"""Paints Resources/Textures/Lodge3D/tex_fx_elements.png: the shapes the element hits are made of (4 x 4, StageFx.Elements).
-0-2 flame, full to dying  3 smoke | 4 water crown  5 drop  6 water slash  7 foam | 8 claw of leaves' green  9-10 leaves  11 plain swing | 12 sun rays  13 lance of light  14 threads pulled tight  15 needle"""
+"""Paints Resources/Textures/Lodge3D/tex_fx_elements.png: the shapes the element hits are made of (4 x 8, StageFx.Elements and StageFx.Status).
+0-2 flame, full to dying  3 smoke | 4 water crown  5 drop  6 water slash  7 foam | 8 claw of leaves' green  9-10 leaves  11 plain swing | 12 sun rays  13 lance of light  14 threads pulled tight  15 needle
+16 woven shield  17 its broken thread  18 carved arrow up, gold  19 carved arrow down, wine | 20 jade flower  21 petal  22 twinkle  23 poison bubble | 24 dizzy star  25 seal knot  26 binding thread  27 ward feather | 28 ring of leaves  29 ring of rays, gold  30 ring of rays, wine  31 crackle"""
 import numpy as np, sys
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G, map_coordinates
-N = 512; out = np.zeros((N*4, N*4, 4), 'f4'); Y, X = np.mgrid[0:N, 0:N].astype('f4'); X = (X+.5)/N*2-1; Y = 1-(Y+.5)/N*2   # x right, y up, -1..1
+N = 512; out = np.zeros((N*8, N*4, 4), 'f4'); Y, X = np.mgrid[0:N, 0:N].astype('f4'); X = (X+.5)/N*2-1; Y = 1-(Y+.5)/N*2   # x right, y up, -1..1
 R = np.hypot(X, Y); A = np.arctan2(Y, X); ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
 def noise(f, seed, oct=4, sx=1, sy=1):
     r = np.random.default_rng(seed); o = 0; a = 1; t = 0
@@ -67,6 +68,55 @@ for k in range(9):
 k = np.exp(-(R/.16)**2); a = np.clip(a+k, 0, 1); hot = np.clip(hot+k, 0, 1)[..., None]; put(14, np.dstack([np.array([.56, .22, 1])*(1-hot)+np.array([.97, .88, 1])*hot, a]))
 d = (.20*np.clip(1-np.abs(X)/.92, 0, 1)-np.abs(Y))/.14; put(15, layers(d, [(0, (.26, .05, .55)), (.15, (.58, .24, 1)), (.45, (.84, .62, 1)), (.75, (1, .97, 1))]))
 
+# ---- what sits on a fighter: shields, heals, buffs, statuses
+def flat(c, a): return np.dstack([np.ones((N, N, 3), 'f4')*np.array(c, 'f4'), np.clip(a, 0, 1)])
+def mix(c0, c1, t): return np.array(c0, 'f4')+(np.array(c1, 'f4')-np.array(c0, 'f4'))*np.clip(t, 0, 1)[..., None]
+# the shield: a round cloth of light, its weave clear at the rim and gone in the middle
+g_ = 4.5; bulge = 1+.55*R**2; wu = (X+Y)*g_*.5*bulge; wv = (X-Y)*g_*.5*bulge
+thr = np.maximum(ss(.17, .09, np.abs((wu % 1)-.5)), ss(.17, .09, np.abs((wv % 1)-.5))); inn = ss(.96, .93, R)
+two = ss(.030, .012, np.abs(R-.955))+ss(.022, .008, np.abs(R-.885)); a = np.maximum.reduce([np.clip(two, 0, 1), thr*inn*.95*ss(.42, .80, R), inn*.42*ss(.50, 1, R)]); put(16, np.dstack([mix((.10, .42, .92), (.66, .90, 1), np.clip(two, 0, 1)*.9+thr*.75), a]))   # cloth, not glass: no shine on it
+d = (.15*(1-np.abs(X)**3)-np.abs(Y-.20*np.sin(X*2.6)))/.12; put(17, layers(np.where(np.abs(X) < .93, d, -1), [(0, (.16, .40, .74)), (.25, (.45, .78, 1)), (.6, (.94, .99, 1))]))
+# arrows: two chevrons, cut square at the ends
+def arrow(cols, down):
+    y = -Y if down else Y; best = np.full((N, N), -1., 'f4')
+    for cy, k in ((.50, 1.), (-.18, .74)): best = np.maximum(best, np.minimum(.21*k-np.abs(y-cy+np.abs(X)*.70), .80*k-np.abs(X))/.15)
+    return layers(best, cols)
+put(18, arrow([(0, (.42, .20, .02)), (.16, (.93, .58, .10)), (.45, (1, .83, .32)), (.8, (1, .97, .74))], False)); put(19, arrow([(0, (.17, .02, .12)), (.16, (.56, .07, .26)), (.45, (.86, .20, .36)), (.8, (1, .62, .58))], True))
+def bloom(n, cols, heart, r0=.90):
+    k = np.abs(np.cos(A*n/2)); rr_ = r0*(.50+.50*k**.55); im = layers((rr_-R)/.42, cols); im[..., :3] *= (1-.20*ss(.25, .0, k)*ss(.15, .4, R))[..., None]
+    return over(im, layers((.20-R)/.12, heart))
+put(20, bloom(5, [(0, (.04, .36, .27)), (.14, (.16, .70, .50)), (.5, (.56, .93, .70)), (.85, (.94, 1, .90))], [(0, (.66, .40, .04)), (.3, (1, .80, .24)), (.7, (1, .97, .72))]))
+put(21, leaf(.34, .10, [(0, (.05, .40, .30)), (.2, (.30, .80, .58)), (.6, (.82, 1, .84))], 120))
+tw = np.maximum(np.clip(1-np.abs(X)/.95-np.sqrt(np.abs(Y)*2.3), 0, 1), np.clip(1-np.abs(Y)/.95-np.sqrt(np.abs(X)*2.3), 0, 1)); put(22, flat((1, 1, 1), ss(0, .18, tw)+.5*np.exp(-(R/.20)**2)))
+# poison: a bubble, dark rimmed
+d = (.74-R)/.30; b = layers(d, [(0, (.14, .24, .05)), (.20, (.36, .62, .10)), (.55, (.60, .88, .22)), (.9, (.80, .98, .42))]); b[..., 3] *= 1-.42*ss(.3, .9, d); b = over(b, flat((1, 1, .92), .95*ss(.15, .08, np.hypot(X+.24, (Y-.28)*1.3)))); put(23, over(b, flat((.50, .22, .66), .55*ss(.10, .0, np.abs(np.hypot(X-.06, Y+.06)-.58))*ss(.2, .9, np.cos(A+.9)))))
+# the dizzy star: four long points and four short, a carved eye
+k8 = np.abs(((A/(np.pi/4)+.5) % 1)-.5)*2; long_ = np.cos(4*A) > 0; rs = np.where(long_, .30+.62*(1-k8)**1.5, .30+.26*(1-k8)**1.5); st = layers((rs-R)/.26, [(0, (.48, .24, .02)), (.16, (1, .70, .14)), (.5, (1, .91, .45)), (.85, (1, 1, .88))]); st = over(st, layers((.13-R)/.09, [(0, (.70, .34, .04)), (.5, (1, .98, .80))])); put(24, st)
+# the seal: a knot of purple thread over a dark disc
+disc_ = layers((.86-R)/.20, [(0, (.10, .02, .20)), (.25, (.26, .09, .46)), (.7, (.34, .14, .58))]); pu = [(0, (.14, .03, .28)), (.22, (.58, .28, .95)), (.55, (.84, .62, 1)), (.85, (1, .95, 1))]
+im = over(disc_, layers((.085-np.abs(R-.80))/.075, pu))
+for q in range(2): rot_ = q*np.pi/2+np.pi/4; x_ = X*np.cos(rot_)+Y*np.sin(rot_); y_ = -X*np.sin(rot_)+Y*np.cos(rot_); im = over(im, layers((.085-np.abs(np.hypot(x_/.66, y_/.30)-1)*.30)/.075, pu))
+im = over(im, layers((.17-np.abs(X)-np.abs(Y))/.12, pu)); put(25, im)
+# a binding thread: two strands twisted, along x, sagging like something wound round a body
+sag = -.42*(1-X**2)+.20; best = np.full((N, N), -1., 'f4'); tone = np.zeros((N, N), 'f4')
+for q in range(2): v_ = Y-sag-.055*np.sin(X*15+q*np.pi); e_ = (.075-np.abs(v_))/.065; front = np.cos(X*15+q*np.pi)*.12; tone = np.where(e_+front > best, e_, tone); best = np.maximum(best, e_+np.where(e_ > 0, front, 0))
+im = layers(np.where(np.abs(X) < .97, tone, -1), pu); im[..., 3] *= ss(.97, .80, np.abs(X)); put(26, im)
+# the ward: one long feather, jade to gold, standing up
+u = (Y+.95)/1.9; cx = .10*np.sin(u*2.4); h = .30*np.sin(np.pi*np.clip((u-.22)/.78, 0, 1)**.80)**.75; d = np.where((u > .22) & (u < 1), (h-np.abs(X-cx))/.24, -1); d = d-.30*ss(.30, .46, noise(4.2, 131, 2, .4, 2.4))*ss(.45, .1, d)
+f = layers(d, [(0, (.02, .24, .24)), (.16, (.05, .52, .46)), (.5, (.22, .80, .62)), (.9, (.70, .98, .78))]); barb = ss(.06, .0, np.abs(((u*13-np.abs(X-cx)*9) % 1)-.5)*.3)*ss(.05, .3, d); f[..., :3] *= (1-.22*barb)[..., None]
+eye_ = np.hypot((X-cx)/.15, (Y-.44)/.24); f = over(f, layers((1-eye_)/.6, [(0, (.55, .30, .03)), (.25, (1, .78, .22)), (.8, (.10, .25, .50))])); put(27, over(f, layers(np.where((u > .02) & (u < .96), (.030-np.abs(X-cx))/.022, -1), [(0, (.45, .36, .16)), (.5, (1, .96, .78))])))
+# rings for the floor, drawn from above (the quad is squashed flat)
+im = flat((.30, .85, .55), .55*ss(.06, .0, np.abs(R-.74)))
+for q in range(18):
+    t = q*np.pi/9; cx_, cy_ = np.cos(t)*.74, np.sin(t)*.74; ang = t+np.pi/2+(.55 if q % 2 else -.55); x_ = (X-cx_)*np.cos(ang)+(Y-cy_)*np.sin(ang); y_ = -(X-cx_)*np.sin(ang)+(Y-cy_)*np.cos(ang)
+    w_ = (x_+.03)/.27; im = over(im, layers(np.where((w_ > 0) & (w_ < 1), (.075*np.sin(np.pi*np.clip(w_, 0, 1)**.7)-np.abs(y_))/.06, -1), [(0, (.05, .34, .20)), (.25, (.24, .74, .42)), (.7, (.78, 1, .66))]))
+put(28, im)
+def rays(cols):   # the edge of a carved sun: pointed rays and a dot between each (never square teeth: that is a gear)
+    c_ = np.abs(((A/(2*np.pi)*12) % 1)-.5)*2; out_ = .70+.26*np.clip(1-(1-c_)/.62, 0, 1)**1.1; d = np.maximum(np.minimum(R-.60, out_-R)/.06, (.045-np.abs(R-.50))/.04)
+    th_ = (np.floor(A/(2*np.pi)*12)+.5)*np.pi/6; d = np.maximum(d, (.045-np.hypot(X-np.cos(th_)*.86, Y-np.sin(th_)*.86))/.04); return layers(d, cols)
+put(29, rays([(0, (.45, .22, .02)), (.3, (.98, .66, .14)), (.8, (1, .92, .50))])); put(30, rays([(0, (.16, .02, .12)), (.3, (.60, .08, .28)), (.8, (.95, .32, .42))]))
+zz = np.array([.0, .30, -.16, .24, -.34, .18, -.22, .10, 0]); yy_ = np.interp(X, np.linspace(-.95, .95, 9), zz); d = (.085*ss(.97, .5, np.abs(X))-np.abs(Y-yy_)*.72)/.07; put(31, layers(np.where(np.abs(X) < .96, d, -1), [(0, (.62, .34, .02)), (.2, (1, .76, .16)), (.6, (1, .98, .76))]))
+
 im = out.copy(); m = G(im[..., 3:], (3, 3, 0)) if 0 else None
 rgb = im[..., :3]; a = im[..., 3:]; blur = G(rgb*a, (6, 6, 0))/np.maximum(G(a, (6, 6, 0)), 1e-3); rgb = np.where(a > .02, rgb, blur)   # colour under the clear parts, so edges don't go dark
-q = Image.fromarray(np.uint8(np.clip(np.dstack([rgb, a]), 0, 1)*255+.5)).resize((1024, 1024), Image.LANCZOS); q.save(sys.argv[1] if len(sys.argv) > 1 else 'Assets/Aetherweave/Resources/Textures/Lodge3D/tex_fx_elements.png')
+q = Image.fromarray(np.uint8(np.clip(np.dstack([rgb, a]), 0, 1)*255+.5)).resize((1024, 2048), Image.LANCZOS); q.save(sys.argv[1] if len(sys.argv) > 1 else 'Assets/Aetherweave/Resources/Textures/Lodge3D/tex_fx_elements.png')
