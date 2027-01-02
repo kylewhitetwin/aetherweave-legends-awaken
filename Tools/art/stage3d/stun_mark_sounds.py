@@ -15,7 +15,7 @@ def stunA():
     return m
 def stunB():
     m = new(1.2); put(m, drum(82), 0, 1.1); put(m, nz(.1, 200, 1200, .001, .02), 0, .7); t = T(1.05)
-    put(m, (np.sin(2*np.pi*415*t)+.6*np.sin(2*np.pi*423*t)+.25*np.sin(2*np.pi*838*t))*(.55+.45*np.sin(2*np.pi*7*t))*np.clip(t/.04, 0, 1)*np.exp(-t/.28), .05, .33); return m
+    put(m, (np.sin(2*np.pi*415*t)+.6*np.sin(2*np.pi*423*t)+.25*np.sin(2*np.pi*838*t))*(.55+.45*np.sin(2*np.pi*7*t))*np.clip(t/.04, 0, 1)*np.exp(-t/.28), .05, .8); return m
 def stunC():
     m = new(.85); put(m, nz(.06, 900, 6000, .001, .012), 0, 1.4); at = .05
     while at < .6: put(m, nz(.03, 1500+2500*rng.random(), 8500, .0005, .004), at, (.3+.9*rng.random())*(1-at/.75)); at += .012+.03*rng.random()
@@ -24,7 +24,7 @@ def markA(): m = new(.7); put(m, drum(165), 0, .9); put(m, wood(430, .2), 0, .25
 def markB():
     m = new(.75); t = T(.24); s = band(N(.24)[:len(t)], 1400, 5200)*np.sin(np.pi*t/.24)**.7*(.6+.4*np.sin(2*np.pi*95*t)); put(m, s, 0, 1.); put(m, wood(330, .25), .27, .9); put(m, drum(140), .27, .7); return m
 def markC():
-    m = new(1.); t = T(.28); put(m, band(N(.28)[:len(t)], 500, 2400)*(t/.28)**2*np.clip((.28-t)/.02, 0, 1), 0, .7); put(m, drum(68), .28, 1.3); put(m, drum(92), .28, .5); put(m, drum(64), .47, .9); put(m, drum(88), .47, .35); return m
+    m = new(1.); t = T(.28); put(m, band(N(.28)[:len(t)], 500, 2400)*(t/.28)**2*np.clip((.28-t)/.02, 0, 1), 0, 1.6); put(m, drum(68), .28, 1.3); put(m, drum(92), .28, .5); put(m, drum(64), .47, .9); put(m, drum(88), .47, .35); put(m, wood(360, .2), .28, .8); put(m, wood(330, .2), .47, .5); return m
 ALL = dict(stunA=stunA, stunB=stunB, stunC=stunC, markA=markA, markB=markB, markC=markC)
 if len(sys.argv) < 2: sys.exit(__doc__)
 out = {k: f() for k, f in ALL.items()}   # always all, so a pick is the very sound he heard
