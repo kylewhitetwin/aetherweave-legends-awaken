@@ -1795,6 +1795,13 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 }
 { // the water's edge (27 Dec): a causeway or a shore for each of its fights
   int cw=0, sh=0; bool strays=false; for(int i=0;i<CAMP.Count;i++){ var pt=CAMPN[i].Split('-'); int ch; if(CAMP[i].waves.Count==0||pt.Length!=2||!int.TryParse(pt[0],out ch)) continue; var k=BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=CAMPN[i],chapter=ch-1}).kind; if(k==StageKind.Causeway) cw++; else if(k==StageKind.Shore) sh++; if((int)k==3&&k!=StageKind.Causeway) strays=true; }
+  { string pbad=""; int gn=(EnemyPuppet.Grid+1)*(EnemyPuppet.Grid+1); var pv=new Vector2[gn]; var pu=new Vector2[gn];
+    foreach(var id in EnemyPuppet.Ids){ var pup=EnemyPuppet.For(id); int jn=0; foreach(var l in pup.Lines) jn++; if(jn<1) pbad+=id+" no joints; ";
+      var pact=new ChibiActor(ChibiSet.OnePicture(id,new Texture2D(1024,1024),1024f,pup.feet*102.4f)); Vector2[] r0=null; float most=0f;
+      foreach(var pa in new[]{"","attack","hurt","guard","skill","ultimate","cheer","entrance","downed"}){ if(pa!="") pact.Play(pa); for(int q=0;q<60;q++){ var fr=pact.Step(1f/30f); pup.Build(pact,fr,1024f,pv,pu); if(r0==null) r0=(Vector2[])pv.Clone();
+        for(int z=0;z<gn;z++){ float d=(pv[z]-r0[z]).magnitude; if(float.IsNaN(d)||d>1400f){ pbad+=id+" breaks in "+pa+"; "; q=99; break; } if(pa=="attack"&&d>most) most=d; } } }
+      if(most<60f) pbad+=id+" hardly moves; "; }
+    Check(pbad==""&&EnemyPuppet.Ids.Length==21,"Enemy puppets: every picture has joints, acts and never breaks. "+pbad); }
   Check(cw==8&&sh==19&&!strays&&BattleStagePlaces.Built(StageKind.Causeway)&&BattleStagePlaces.Built(StageKind.Shore),"Water: "+cw+" fights on a causeway, "+sh+" on a shore, both built");
   Func<string,StageChoice> Wh=id=>BattleStagePlaces.For(BattleStagePlaces.Mode.Campaign,new StageData{id=id,chapter=5}); Check(Wh("11-9").kind==StageKind.Causeway&&Wh("11-9").hour==StageHour.Night&&Wh("11-9").dress==(StageDress.Held|StageDress.Low)&&Wh("11-24").kind==StageKind.Causeway&&Wh("11-24").hour==StageHour.Night&&Wh("11-24").mood==StageMood.War&&Wh("6-2").Equals(new StageChoice(StageKind.Shore,StageHour.Day))&&Wh("2-2").mood==StageMood.Mist,"Water: the west causeway once the torches are out, the last bridge at night, the beach, the misty far shore");
   string bad=""; int n=0, torch=0; foreach(bool dk in new[]{true,false}) foreach(bool tc in new[]{true,false}) for(int dt=0;dt<3;dt++) foreach(var pr in WaterStage.Props(dk,tc,dt)){ n++; if(pr.what=="Torch"){ torch++; if(!dk||!tc) bad+=" torch"; } if(!StagePlace.Fits(pr)) bad+=" "+pr.what+"@"+pr.side.ToString("0.0")+","+pr.depth.ToString("0.0"); }
