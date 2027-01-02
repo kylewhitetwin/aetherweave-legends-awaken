@@ -227,6 +227,7 @@ namespace Aetherweave
             {
                 var test = UI.Button(hud, "Test: " + time, NextTime, BtnStyle.Dark, 24); UI.Place((RectTransform)test.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -128), new Vector2(210, 100));
                 if (Fishing.At(spot).Exists(k => k.rarity == 4)) { var big = UI.Button(hud, "Test: legend", Legend, BtnStyle.Dark, 24); UI.Place((RectTransform)big.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(262, -128), new Vector2(230, 100)); }
+                bool two = Fishing.At(spot).Exists(k => k.rarity == 4); var hit = UI.Button(hud, "Test: catch", Hook, BtnStyle.Dark, 24); UI.Place((RectTransform)hit.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(two ? 508 : 262, -128), new Vector2(230, 100));
             }
             say = UI.Image(hud, new Color(0.07f, 0.045f, 0.03f, 0.9f), UI.Rounded, "Say"); say.raycastTarget = false; UI.Trim(say, UI.SandstoneDark);
             UI.Place(say.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, SayY), new Vector2(SayW, SayH));
@@ -254,6 +255,14 @@ namespace Aetherweave
         {
             HearthCity.TestHour = time == HearthPlaces.Time.Dawn ? 12 : time == HearthPlaces.Time.Day ? 18 : time == HearthPlaces.Time.Dusk ? 22 : 6; if (GameLab.On) GameLab.Hour = HearthCity.TestHour;
             GameRoot.I.Navigate(ScreenId.Fishing, from);
+        }
+
+        /// <summary>Test mode: the first tap puts a fish on the hook, the second lands it, to see the fight and the catch without waiting for a bite.</summary>
+        void Hook()
+        {
+            if (trip == null || sheet != null) return; if (trip.state == FishingTrip.State.Reel) { trip.away = -1f; return; }
+            if (trip.state != FishingTrip.State.Idle || trip.fish.Count == 0) return;
+            var f = trip.fish[Random.Range(0, trip.fish.Count)]; f.gone = false; f.busy = true; trip.Cast(0.5f, (trip.far + trip.near) * 0.5f); trip.on = f; trip.state = FishingTrip.State.Bite; trip.Press(); trip.Release();
         }
 
         void Legend()
@@ -405,7 +414,7 @@ namespace Aetherweave
                 var h = UI.Text(list, Fishing.Name((Fishing.Spot)s) + "   " + Fishing.Caught((Fishing.Spot)s) + " of " + spotKinds.Count, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 56, 1);
                 for (int i = 0; i < spotKinds.Count; i += 4)
                 {
-                    var row = UI.Node("Row", list); UI.Size(row, -1, 290, 1);
+                    var row = UI.Node("Row", list); UI.Size(row, -1, 306, 1);
                     for (int j = i; j < i + 4 && j < spotKinds.Count; j++) Card(row, spotKinds[j], (j - i) * (cw + 14f), cw);
                 }
             }
@@ -414,12 +423,15 @@ namespace Aetherweave
         void Card(RectTransform row, Fishing.Kind k, float x, float w)
         {
             var log = Fishing.Look(k.id); bool known = log.total > 0;
-            var c = UI.Image(row, new Color(0.13f, 0.09f, 0.065f, 1f), UI.Rounded, "Card_" + k.id); UI.Trim(c, known ? UI.Sandstone : UI.SandstoneDark); UI.Place(c.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(w, 288));
-            Picture(c.transform, k, new Vector2(0, 72), w - 60f, 108, known);
+            var c = UI.Image(row, new Color(0.13f, 0.09f, 0.065f, 1f), UI.Rounded, "Card_" + k.id); UI.Trim(c, known ? UI.Sandstone : UI.SandstoneDark, true); UI.Place(c.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(w, 304));
+            // its own water behind it, so a fish you haven't met is a shadow in the sea and not black on black; no carved frame inside the book's own
+            var sea = UI.Image(c.transform, Color.white, UI.White, "Water"); sea.raycastTarget = false; UI.Place(sea.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(w - 16f, 122)); var g = sea.gameObject.AddComponent<UIGradient>(); float lit = known ? 1f : 0.62f;
+            g.top = Color.Lerp(Color.black, new Color(0.24f, 0.56f, 0.6f), lit); g.bottom = Color.Lerp(Color.black, new Color(0.05f, 0.24f, 0.3f), lit);
+            Picture(c.transform, k, new Vector2(0, 69), w - 60f, 104, known);
             var n = UI.Text(c.transform, known ? k.name : "Not caught yet", 28, known ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold); n.raycastTarget = false; Row(n.rectTransform, 22, -134, 16, 38);
-            var d = UI.Text(c.transform, Fishing.Rarities[k.rarity] + "\n" + Fishing.Times(k) + (known ? "\nBiggest " + log.best + " cm, caught " + log.total : ""), 23, UI.Mute, TextAnchor.UpperLeft); d.raycastTarget = false; Row(d.rectTransform, 22, -172, 16, 96);
+            var d = UI.Text(c.transform, Fishing.Rarities[k.rarity] + "\n" + Fishing.Times(k) + (known ? "\nBiggest " + log.best + " cm\nCaught " + log.total : ""), 23, UI.Mute, TextAnchor.UpperLeft); d.raycastTarget = false; Row(d.rectTransform, 22, -172, log.have > 0 ? 152 : 16, 124);
             if (log.have <= 0) return;
-            var b = UI.Button(c.transform, "Give (" + log.have + ")", () => Give(k), BtnStyle.Gold, 24); UI.Place((RectTransform)b.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-10, -128), new Vector2(150, 100)); b.interactable = Fishing.GiftsLeft > 0;
+            var b = UI.Button(c.transform, "Give (" + log.have + ")", () => Give(k), BtnStyle.Gold, 24); UI.Place((RectTransform)b.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -186), new Vector2(138, 100)); b.interactable = Fishing.GiftsLeft > 0;
         }
 
         /// <summary>Who gets it: everybody who hasn't had a fish today and has bond to gain.</summary>
