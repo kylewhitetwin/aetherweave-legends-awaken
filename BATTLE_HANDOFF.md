@@ -147,7 +147,7 @@ Kyle asked for the places to be checked against the story, events and towers too
 - Not yet seen: Tide and Solar skills, shield/heal/ward/taunt looks on heroes, a boss's rage and warned attack in motion, Low and High, the phone.
 - Caelum's Ultimate video has a human-looking dark enemy in it (no humans in this world): waiting on Kyle.
 
-## Six enemies with a trick of their own (1 January 2027; branch `enemy-tricks`, waiting for Kyle's yes on the film)
+## Six enemies with a trick of their own (1 January 2027; Kyle saw the film and said yes, 20:10)
 Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder, Twin Strike). Rules: `Battle/BattleTricks.cs`; looks: `Screens/BattleStageFxTricks.cs` (cells 42-45 of `tex_fx_elements`); sounds: `Tools/art/stage3d/trick_sounds.py` (`trick_*.wav`); numbers: `default_content.json` (content v394).
 - **Gloomwing Moth (Lure):** goes for the hero with the fullest Ultimate and eats 20% of it, once a hero a round.
 - **Reefjaw Crab (Shell):** shuts every third turn instead of attacking, hits do 75% less; poison and burn get in. Auto hits somebody else meanwhile.
