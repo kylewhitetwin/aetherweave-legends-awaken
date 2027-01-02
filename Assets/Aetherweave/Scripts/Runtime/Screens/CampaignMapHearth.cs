@@ -161,6 +161,7 @@ namespace Aetherweave
             var here = new Dictionary<HearthCity.Place, List<CharacterData>>();
             foreach (var p in order) here[p] = p.Plaza ? fire.FindAll(c => c != Greeter()) : HearthCity.Here(p);   // the one who greets you is with you
             order.Sort((a, b) => { int d = Mathf.Min(1, here[a].Count) - Mathf.Min(1, here[b].Count); return d != 0 ? d : b.at.y.CompareTo(a.at.y); });
+            foreach (var g in HearthGames.Open) pins.Add(MakeGamePin(g));   // under everybody's pictures
             foreach (var p in order) pins.Add(MakePin(p, here[p]));
             // for the first visit's guide: a hero's pin near the middle of the view, and your room
             Pin near = null; foreach (var p in pins) if (p.ring != null && p.busy && p.p.go != HearthCity.Go.Room && !p.p.Plaza && (near == null || (p.at - new Vector3(viewC.x, 0, viewC.y)).sqrMagnitude < (near.at - new Vector3(viewC.x, 0, viewC.y)).sqrMagnitude)) near = p;
@@ -236,6 +237,19 @@ namespace Aetherweave
                 var tt = UI.Text(t.transform, tag, 22, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); tt.raycastTarget = false; UI.Fill(tt.rectTransform, 6, 0, 6, 2);
             }
             return pin;
+        }
+
+        /// <summary>A minigame's badge: square, where the places' pins are round. A tap opens the game.</summary>
+        Pin MakeGamePin(HearthGames.Game g)
+        {
+            var pin = new Pin { p = new HearthCity.Place { id = "game_" + g.id, name = g.name, at = g.at, open = true, go = HearthCity.Go.None }, at = CityPoint(g.at) + Vector3.up * 0.25f, foot = 43f, half = 43f };
+            pin.rt = UI.Node("Game_" + g.id, pinLayer); pin.rt.anchorMin = pin.rt.anchorMax = new Vector2(0.5f, 0.5f); pin.rt.sizeDelta = new Vector2(10, 10); pin.all = pin.rt.gameObject.AddComponent<CanvasGroup>();
+            Action tap = () => GameRoot.I.Navigate(g.screen, g.arg);
+            var hit = UI.Image(pin.rt, new Color(0, 0, 0, 0.001f), UI.White, "Badge"); UI.Place(hit.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(86, 86)); hit.raycastPadding = new Vector4(-8, -8, -8, -8);
+            var ic = UI.Node("Icon", hit.transform).gameObject.AddComponent<RawImage>(); ic.texture = Resources.Load<Texture2D>(g.Icon); ic.raycastTarget = false; UI.Fill(ic.rectTransform); UI.Click(hit, tap);
+            var plate = UI.Image(pin.rt, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Pill, "Name"); UI.Click(plate, tap);
+            var name = UI.Text(plate.transform, g.name, 24, UI.GoldBright, TextAnchor.MiddleCenter, false, FontStyle.Bold); name.raycastTarget = false; UI.Fill(name.rectTransform, 12, 0, 12, 2); name.horizontalOverflow = HorizontalWrapMode.Overflow;
+            pin.wide = name.preferredWidth + 34f; UI.Place(plate.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(0, -pin.foot - 4f), new Vector2(pin.wide, 38)); pin.label = plate.gameObject.AddComponent<CanvasGroup>(); pin.plate = plate.rectTransform; return pin;
         }
 
         /// <summary>A hero in a round frame: his face turned right (as on the battle's cards), or his front portrait to compare.</summary>
