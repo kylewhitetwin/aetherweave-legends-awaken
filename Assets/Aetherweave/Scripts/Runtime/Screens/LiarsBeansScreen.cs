@@ -238,8 +238,8 @@ namespace Aetherweave
                 while (id == run && !game.Over) yield return Round(id);
                 if (id != run) yield break;
                 int w = game.Winner; var won = w > 0 ? seats[w - 1] : null; Fresh(); if (won != null) Look(won, Emotion.Happy);
-                AudioManager.I.PlayClip(CourtSounds.Ring, 0.4f);
-                Words(won != null ? won.hero.ShortName + " wins the game." : "You win the game!", won != null ? "Tap a face to see what you know about him." : "The table owes you a drink.");
+                AudioManager.I.PlayClip(CourtSounds.Ring, 0.4f); string bond = LiarsBeans.Finish(seats.ConvertAll(s => s.hero));
+                Words(won != null ? won.hero.ShortName + " wins the game." : "You win the game!", bond != "" ? bond : won != null ? "Tap a face to see what you know about him." : "The table owes you a drink.");
                 UI.Clear(acts); float half = (acts.sizeDelta.x - 16f) * 0.5f;
                 var again = UI.Button(acts, "Play again", () => answer = 1, BtnStyle.Gold, 32); UI.Place((RectTransform)again.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(half, 110));
                 var leave = UI.Button(acts, "Leave", () => GameRoot.I.Navigate(ScreenId.HearthMap), BtnStyle.Dark, 32); UI.Place((RectTransform)leave.transform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(half, 110));

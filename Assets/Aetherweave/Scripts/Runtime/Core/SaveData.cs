@@ -332,8 +332,8 @@ namespace Aetherweave
         public int fishSpot;
         public string fishPal = "", fishDay = "", fishGaveDay = "";
         public List<string> fishGave = new List<string>();
-        /// <summary>Liar's Beans: what you have noticed, and whether the first game has explained itself.</summary>
-        public List<BeanNote> beans = new List<BeanNote>(); public bool beansTaught;
+        /// <summary>Liar's Beans: what you have noticed, whether the first game has explained itself, and the day a game last gave bond.</summary>
+        public List<BeanNote> beans = new List<BeanNote>(); public bool beansTaught; public string beansDay = "";
         /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
         public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
         public bool roomReady;

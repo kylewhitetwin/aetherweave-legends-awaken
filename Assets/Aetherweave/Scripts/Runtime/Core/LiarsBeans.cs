@@ -8,7 +8,7 @@ namespace Aetherweave
     /// <summary>
     /// Liar's Beans at the Tavern (Kyle, 1 Jan 2027; mocked up, then his notes): who plays, the habit that gives each one away, and what you
     /// have noticed about them. BeanGame below has the rules; LiarsBeansScreen draws them. Never a chore: nothing of it is on the Today panel,
-    /// and it pays nothing.
+    /// and it only gives a little bond for the day's first game (Kyle, 1 Jan: "sure").
     /// </summary>
     public static class LiarsBeans
     {
@@ -80,6 +80,20 @@ namespace Aetherweave
         {
             get { return GameLab.On ? GameLab.BeansTaught : Game.Save.beansTaught; }
             set { if (GameLab.On) GameLab.BeansTaught = value; else Game.Save.beansTaught = value; }
+        }
+        /// <summary>The bond with each of them for the day's first game played to its end, won or lost (30 between three, as a ball match gives).</summary>
+        public const int GameBond = 10;
+        /// <summary>A game is over. Returns what to say about the bond, or "".</summary>
+        public static string Finish(List<CharacterData> players)
+        {
+            if (GameLab.On || Game.Save.beansDay == Game.Today) return "";
+            Game.Save.beansDay = Game.Today; int got = 0; string rose = "";
+            foreach (var c in players)
+            {
+                var own = Game.Owned(c.id); if (own == null || own.bond >= Game.BondCap(own.id)) continue;
+                got++; if (Game.AddBond(c.id, GameBond)) rose += " " + c.ShortName + "\u2019s rose to " + own.bond + "!";
+            }
+            Game.Commit(); return got == 0 ? "" : "+" + GameBond + " bond with everyone at the table." + rose;
         }
         public static void Keep() { if (!GameLab.On) Game.Commit(); }
     }

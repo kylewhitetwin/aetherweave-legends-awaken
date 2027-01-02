@@ -2084,6 +2084,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       bool n1=LiarsBeans.Note("griff",true,1),n2=LiarsBeans.Note("griff",false,3),n3=LiarsBeans.Note("griff",true,0),n4=LiarsBeans.Note("griff",true,2); var kn=LiarsBeans.Look("griff");
       Check(!n1&&!n2&&n3&&!n4&&LiarsBeans.Noticed("griff")&&!LiarsBeans.Noticed("marrek")&&kn.habitLow==2&&kn.habitHigh==1&&kn.calmHigh==1&&S.beans.Count==1,"Liar's Beans: a habit is noticed the second time it is seen");
       GameLab.On=true; bool blank=!LiarsBeans.Noticed("griff")&&!LiarsBeans.Taught; LiarsBeans.Note("marrek",true,0); LiarsBeans.Taught=true; GameLab.On=false; GameLab.Beans=null; GameLab.BeansTaught=false; Check(blank&&S.beans.Count==1&&!S.beansTaught,"Liar's Beans: nothing noticed in the lab is kept");
+      var bdWas=S.beansDay; S.beansDay=""; var bPl=LiarsBeans.Players(); var bKeep=new List<int[]>(); foreach(var c in bPl){ var o=Game.Owned(c.id); bKeep.Add(new[]{o.bond,o.bondPoints}); o.bond=1; o.bondPoints=0; }
+      GameLab.On=true; string labPay=LiarsBeans.Finish(bPl); GameLab.On=false; bool dayKept=S.beansDay==""; string pay1=LiarsBeans.Finish(bPl),pay2=LiarsBeans.Finish(bPl); bool allTen=bPl.Count>0&&bPl.TrueForAll(c=>Game.Owned(c.id).bondPoints==LiarsBeans.GameBond);
+      for(int q=0;q<bPl.Count;q++){ var o=Game.Owned(bPl[q].id); o.bond=bKeep[q][0]; o.bondPoints=bKeep[q][1]; } S.beansDay=bdWas;
+      Check(labPay==""&&dayKept&&pay1!=""&&pay2==""&&allTen,"Liar's Beans: 10 bond each for the day's first game only, and none from the lab ("+bPl.Count+" players)");
       S.beans=bnWas; S.beansTaught=btWas; }
     { // your room (Kyle, 1 Jan 2027)
       var room=HearthCity.Get("room"); var heroes=Game.OwnedCharacters(); var lv=new Dictionary<string,int>(); foreach(var c in heroes) lv[c.id]=Game.Owned(c.id).bond;
