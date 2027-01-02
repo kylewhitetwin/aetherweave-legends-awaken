@@ -13,7 +13,8 @@ namespace Aetherweave
     /// </summary>
     public class CityPlaceScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
+        public override AudioClip MusicClip { get { return HearthSounds.Music(Place.art); } }
+        public override AudioClip PlaceSound { get { return HearthSounds.Place(Place.art); } }
 
         class Somebody
         {

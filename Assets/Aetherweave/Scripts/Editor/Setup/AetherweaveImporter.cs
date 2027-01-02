@@ -110,6 +110,15 @@ namespace Aetherweave.EditorTools
                 wi.defaultSampleSettings = ws;
                 return;
             }
+            if (assetPath.StartsWith("Assets/Aetherweave/Resources/Audio/Hearth/"))
+            {
+                // the Hearth's music and place sounds (1 Jan): loops of half a minute, streamed
+                var hi = (AudioImporter)assetImporter;
+                var hs = hi.defaultSampleSettings;
+                hs.loadType = AudioClipLoadType.Streaming; hs.compressionFormat = AudioCompressionFormat.Vorbis; hs.quality = 0.7f; hs.preloadAudioData = false;
+                hi.defaultSampleSettings = hs;
+                return;
+            }
             if (!assetPath.StartsWith(VoiceRoot)) return;
             // short spoken lines: mono Vorbis at 22 kHz, quality 0.4 (speech needs no more; owner, 23 Dec: halves the build size),
             // unpacked when loaded so they start at once, and only loaded when played

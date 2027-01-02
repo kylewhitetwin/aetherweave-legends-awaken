@@ -16,7 +16,7 @@ namespace Aetherweave
     /// </summary>
     public partial class CampaignMapScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return hearth ? Game.DB.LodgeMusic : Game.DB.CampaignMusic; } }
+        public override AudioClip MusicClip { get { return hearth ? HearthSounds.Music("") : Game.DB.CampaignMusic; } }
 
         /// <summary>A redraw (a stamina refill, mail and so on call RefreshScreen) would build a second room over the
         /// first; the war room keeps itself up to date, so nothing to do.</summary>

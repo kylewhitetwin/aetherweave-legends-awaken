@@ -19,6 +19,8 @@ namespace Aetherweave
         public virtual MusicTrack Music { get { return MusicTrack.Home; } }
         /// <summary>A screen's own music clip (events, towers). When set it plays in place of Music.</summary>
         public virtual AudioClip MusicClip { get { return null; } }
+        /// <summary>A place's own sound, softly under the music (the Hearth's city map), or null.</summary>
+        public virtual AudioClip PlaceSound { get { return null; } }
         public abstract void Build();
         public virtual void OnKey(KeyCode k) { }
         /// <summary>True while Escape / Android Back must not close the open modal (battle results).</summary>
@@ -519,6 +521,7 @@ namespace Aetherweave
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
             if (current.MusicClip != null) AudioManager.I.PlayMusicClip(current.MusicClip); else AudioManager.I.PlayMusic(current.Music);
+            AudioManager.I.PlayPlace(current.PlaceSound);
             RefreshTopBar();
         }
 

@@ -20,6 +20,7 @@ namespace Aetherweave
     {
         readonly bool hearth;
         public CampaignMapScreen() { }
+        public override AudioClip PlaceSound { get { return hearth ? HearthSounds.Place("") : null; } }
         public CampaignMapScreen(bool hearth) { this.hearth = hearth; }
 
         /// <summary>The whole city is in memory, so its map opens at once.</summary>
@@ -68,7 +69,7 @@ namespace Aetherweave
 
         void UpdateHearth(float dt)
         {
-            if (HearthCity.Hour != shownHour) { HourLight(); BuildPins(); Welcome(); if (clockText != null) clockText.text = ClockLine(); if (findPanel != null) FindPeople(); }
+            if (HearthCity.Hour != shownHour) { HourLight(); BuildPins(); Welcome(); AudioManager.I.PlayMusicClip(MusicClip); AudioManager.I.PlayPlace(PlaceSound); if (clockText != null) clockText.text = ClockLine(); if (findPanel != null) FindPeople(); }
             if (lampMat != null)
             {
                 lampMat.SetVector("_View", new Vector4(viewC.x, viewC.y, viewS, 99f));

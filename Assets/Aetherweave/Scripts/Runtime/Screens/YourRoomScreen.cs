@@ -15,7 +15,8 @@ namespace Aetherweave
     /// </summary>
     public class YourRoomScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
+        public override AudioClip MusicClip { get { return HearthSounds.Music("Your Room"); } }
+        public override AudioClip PlaceSound { get { return HearthSounds.Place("Your Room"); } }
 
         // places on the painting, 1280 by 720 from its top left: the middle of the thing and the line it stands on (or hangs from)
         struct Spot { public float x, y; public bool hangs; public Spot(float x, float y, bool hangs = false) { this.x = x; this.y = y; this.hangs = hangs; } }

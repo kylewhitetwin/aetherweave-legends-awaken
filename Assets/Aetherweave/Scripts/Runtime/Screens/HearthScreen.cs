@@ -17,7 +17,8 @@ namespace Aetherweave
     /// </summary>
     public partial class HearthScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
+        public override AudioClip MusicClip { get { return HearthCity.On ? HearthSounds.Music("The Plaza") : Game.DB.LodgeMusic; } }
+        public override AudioClip PlaceSound { get { return HearthCity.On ? HearthSounds.Place("The Plaza") : null; } }
 
         class Standing { public CharacterData c; public RectTransform art; public float x, phase; }
 

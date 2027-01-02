@@ -120,7 +120,7 @@ namespace Aetherweave
 
         // ---------- the hours ----------
 
-        /// <summary>A second time and place for each hero (DRAFT for Kyle's yes, 1 Jan 2027). The 3D lodge's hours put eleven heroes out at
+        /// <summary>A second time and place for each hero (approved by Kyle, 1 Jan 2027). The 3D lodge's hours put eleven heroes out at
         /// dawn and nobody at noon; with these everybody is out at least once between noon and 10 PM, and his own early or late hours
         /// stay as they were.</summary>
         static readonly HeroCityHours.Entry[] more =
@@ -164,6 +164,28 @@ namespace Aetherweave
             new HeroCityHours.Entry("breno", 10, 12, "Chinampa Fields", null),
             new HeroCityHours.Entry("lanu", 17, 19, "The Great Bathhouse", null),
             new HeroCityHours.Entry("kemmet", 15, 17, "The Palace Terrace", null),
+            // the five pairs with a written exchange meet once a day (approved by Kyle, 1 Jan)
+            new HeroCityHours.Entry("kusi", 9, 11, "The Market", null),
+            new HeroCityHours.Entry("tavi", 9, 11, "The Market", null),
+            new HeroCityHours.Entry("pip", 9, 11, "Mazātl's Herb Garden", null),
+            new HeroCityHours.Entry("rowan", 9, 11, "Mazātl's Herb Garden", null),
+            new HeroCityHours.Entry("finn", 11, 13, "The Fishers' Dock", null),
+            new HeroCityHours.Entry("pip", 11, 13, "The Fishers' Dock", null),
+            new HeroCityHours.Entry("tezca", 15, 17, "The Temple Steps", null),
+            new HeroCityHours.Entry("hector", 15, 17, "The Temple Steps", null),
+            new HeroCityHours.Entry("marrek", 22, 0, "The Tavern", null),
+            new HeroCityHours.Entry("hildergrant", 22, 0, "The Tavern", null),
+            // the night owls, midnight to 5 AM (approved by Kyle, 1 Jan)
+            new HeroCityHours.Entry("griff", 23, 1, "Nsaku's Home", null),
+            new HeroCityHours.Entry("vesper", 0, 2, "The Market Rooftops", null),
+            new HeroCityHours.Entry("lanu", 0, 2, "The Night Garden", null),
+            new HeroCityHours.Entry("ishan", 0, 2, "The Star Platform", null),
+            new HeroCityHours.Entry("noct", 0, 3, "Noct's Tower", null),
+            new HeroCityHours.Entry("jasper", 1, 4, "The Market Gate", null),
+            new HeroCityHours.Entry("aurelian", 2, 4, "Aurelian's Water Steps", null),
+            new HeroCityHours.Entry("lin", 2, 5, "The West Gate", null),
+            new HeroCityHours.Entry("kemmet", 3, 5, "The Palace Terrace", null),
+            new HeroCityHours.Entry("garrick", 4, 6, "Garrick's Forge", null),
         };
         public static HeroCityHours.Entry[] More { get { return more; } }
 

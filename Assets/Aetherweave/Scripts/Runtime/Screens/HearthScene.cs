@@ -203,9 +203,11 @@ namespace Aetherweave
             int choices = 0;
             talk.picked = k => { Answer = k; if (title == null) LodgeCityScreen.SaveSceneChoice(c.id, o.outing, ++choices, k); };
             var story = GameRoot.I.Story;
+            if (HearthCity.On && !o.camp) AudioManager.I.PlayPlace(HearthSounds.Place(o.place));   // the scene sounds like its own place
             bool done = false;
             story.PlayTalk(script, talk, title ?? (o.flashback ? "Flashback  ·  " : "") + "With " + c.ShortName, () => done = true);
             while (!done && story.IsOpen) yield return null;
+            if (GameRoot.I.Current != null) AudioManager.I.PlayPlace(GameRoot.I.Current.PlaceSound);
             Finished = done && story.Watched;
             Playing = false;
             if (made != null) UnityEngine.Object.Destroy(made);

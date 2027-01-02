@@ -24,7 +24,7 @@ namespace Aetherweave
     public class BallCourtScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
+        public override AudioClip MusicClip { get { return HearthSounds.Music("The Great Ball Court"); } }
 
         // who you last chose, for the session (card ids)
         [AutoStaticsCleanup] static string lastFoe, lastMate; [AutoStaticsCleanup] static bool lastTwo;
