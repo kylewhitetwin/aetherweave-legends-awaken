@@ -897,8 +897,8 @@ namespace Aetherweave
                 pg = pages[5];
                 // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
                 if (TestMode.On) ToggleRow(pg, "Risky normal fights", "Off: about 99% wins. On: about 90%.", TestMode.Risky, v => TestMode.Risky = v);
+                if (TestMode.On) ToggleRow(pg, "City map Hearth", "Off: the Hearth is the painted plaza, as it was.", HearthCity.Switch, v => HearthCity.Switch = v);
                 SettingsHeader(pg, "Not finished yet");
-                ToggleRow(pg, "City map Hearth", "The Hearth opens on the 3D city, with heroes at their own places by the hour. Off: the plaza, as before.", HearthCity.Switch, v => HearthCity.Switch = v);
                 foreach (var e in BetaMenu.Entries())
                 {
                     var open = e.open;

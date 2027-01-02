@@ -53,6 +53,7 @@ namespace Aetherweave
         /// <summary>The map lies open at once: no unrolling, no Tezca, no missions.</summary>
         void StartHearth()
         {
+            if (!TestMode.On) { HearthCity.TestHour = -1; YourRoom.TestVisit = false; RoomParty.TestParty(false); }
             HearthDay.Visit();
             FitView();
             unrollTime = unrollLen = 0.01f; unrolling = false;
@@ -161,6 +162,11 @@ namespace Aetherweave
             foreach (var p in order) here[p] = p.Plaza ? fire.FindAll(c => c != Greeter()) : HearthCity.Here(p);   // the one who greets you is with you
             order.Sort((a, b) => { int d = Mathf.Min(1, here[a].Count) - Mathf.Min(1, here[b].Count); return d != 0 ? d : b.at.y.CompareTo(a.at.y); });
             foreach (var p in order) pins.Add(MakePin(p, here[p]));
+            // for the first visit's guide: a hero's pin near the middle of the view, and your room
+            Pin near = null; foreach (var p in pins) if (p.ring != null && p.busy && p.p.go != HearthCity.Go.Room && !p.p.Plaza && (near == null || (p.at - new Vector3(viewC.x, 0, viewC.y)).sqrMagnitude < (near.at - new Vector3(viewC.x, 0, viewC.y)).sqrMagnitude)) near = p;
+            if (near == null) near = pins.Find(p => p.p.Plaza);
+            if (near != null) TutorialCoach.Mark("hearth_pin", near.ring);
+            var mine = pins.Find(p => p.p.go == HearthCity.Go.Room); if (mine != null) TutorialCoach.Mark("hearth_room", mine.ring);
             byWeight = new List<Pin>(pins); byWeight.Sort((a, b) => (a.p.go == HearthCity.Go.Room) != (b.p.go == HearthCity.Go.Room) ? (a.p.go == HearthCity.Go.Room ? -1 : 1) : a.busy != b.busy ? (a.busy ? -1 : 1) : a.quiet != b.quiet ? (a.quiet ? 1 : -1) : string.CompareOrdinal(a.p.id, b.p.id));
             PlacePins();
         }
@@ -374,7 +380,7 @@ namespace Aetherweave
             stand.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(Mathf.RoundToInt(size * 0.08f), 0);
             var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
             UI.Fill(art.rectTransform);
-            UI.Click(art, () => GreeterMenu(c));
+            UI.Click(art, () => GreeterMenu(c)); TutorialCoach.Mark("hearth_greeter", welcome);
             if (HearthDay.SceneNow(c))
             {
                 var tag = UI.Image(welcome, UI.BannerRed, UI.Pill, "New"); tag.raycastTarget = false; UI.Trim(tag, UI.GoldBright);
@@ -484,11 +490,15 @@ namespace Aetherweave
                 var fav = UI.Button(root, "Favours · " + left.Count, () => ShowFavour(left), BtnStyle.Dark, 28);
                 UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-322, 16), new Vector2(240, 104));
             }
-            // the beta's own tools, for trying it out
-            var test = UI.Button(root, "Beta", BetaTools, BtnStyle.Dark, 24);
-            UI.Place((RectTransform)test.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(382, 16), new Vector2(130, 100));
-            todayAt = UI.Node("Today", root); UI.Place(todayAt, Vector2.zero, Vector2.zero, new Vector2(526, 16), new Vector2(TodayW * 3f + 24f, 100));
+            // Test mode's own tools, for trying it out; without them everything is as the clock and the save say
+            if (TestMode.On)
+            {
+                var test = UI.Button(root, "Test", BetaTools, BtnStyle.Dark, 24);
+                UI.Place((RectTransform)test.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(382, 16), new Vector2(130, 100));
+            }
+            todayAt = UI.Node("Today", root); UI.Place(todayAt, Vector2.zero, Vector2.zero, new Vector2(TestMode.On ? 526 : 382, 16), new Vector2(TodayW * 3f + 24f, 100));
             TodayPanel();
+            TutorialCoach.Mark("hearth_today", todayAt); TutorialCoach.Mark("hearth_find", find);
         }
 
         const float TodayW = 146f;
@@ -524,7 +534,7 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(820);
             GameRoot.ModalTitle(m, "Try the city map");
-            GameRoot.ModalText(m, "Only in the beta. A test hour gives no bond for finding heroes.", 22, UI.Mute);
+            GameRoot.ModalText(m, "Only in Test mode. A test hour gives no bond for finding heroes.", 22, UI.Mute);
             Transform row = null; int n = 0;
             Action<string, int> hour = (label, h) =>
             {
@@ -535,7 +545,9 @@ namespace Aetherweave
             UI.Size(UI.Button(m, YourRoom.TestVisit ? "Your room: nobody visits" : "Your room: somebody visits", () => { GameRoot.I.CloseModal(); YourRoom.TestVisit = !YourRoom.TestVisit; BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
             UI.Size(UI.Button(m, RoomParty.Test ? "Your room: no party" : "Your room: a birthday party", () => { GameRoot.I.CloseModal(); RoomParty.TestParty(!RoomParty.Test); BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
             UI.Size(UI.Button(m, HearthCity.FrontFaces ? "Pictures: turn them to the right" : "Pictures: show them from the front", () => { GameRoot.I.CloseModal(); HearthCity.FrontFaces = !HearthCity.FrontFaces; BuildPins(); }, BtnStyle.Dark, 28), 694, 100);
-            UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
+            var foot = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(foot, "Guide", () => { GameRoot.I.CloseModal(); if (TutorialCoach.I != null) TutorialCoach.I.Replay("hearth"); }, BtnStyle.Dark, 28), 260, 100);
+            UI.Size(UI.Button(foot, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }
 
         int favourShown;

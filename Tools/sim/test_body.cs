@@ -1,3 +1,4 @@
+bool cityDefault=HearthCity.Switch; HearthCity.Switch=false;   // the checks of the painted Hearth come first
 var db=new GameDatabase(); db.battle=cfg; db.gacha=new GachaConfig(); db.shop=new ShopConfig();
 foreach(var c in CH.Values) if(c.lendOnly) db.lent.Add(c); else db.characters.Add(c);
 foreach(var e in EN.Values) db.enemies.Add(e);
@@ -1955,7 +1956,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(ok,"Mobile layout on a computer: a 20:9 screen fits"+at);
 }
 { // the Hearth on the city map, a beta (Kyle, 1 Jan 2027): every hour and every Act 1 favour has a place on the map, with a painting
-  Check(!HearthCity.On,"City map: off unless switched on");
+  Check(cityDefault&&!HearthCity.On,"City map: on for everybody, and off when switched off");
   string lost="",art="",off="",near=""; var ids=new HashSet<string>(); bool twice=false;
   var hrs=new List<HeroCityHours.Entry>(HeroCityHours.All); hrs.AddRange(HearthCity.More); foreach(var e in hrs) if(HearthCity.Named(e.place)==null) lost+=" "+e.id+":"+e.place;
   foreach(var f in Favours.All) if(HearthCity.Named(f.place)==null) lost+=" favour "+f.id+":"+f.place;

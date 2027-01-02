@@ -156,7 +156,7 @@ namespace Aetherweave
         public static void Skip()
         {
             S.tutorialSkipped = true;
-            foreach (var id in new[] { "prologue", "battle", "levelup", "summon", "forge" }) if (!S.tutDone.Contains(id)) S.tutDone.Add(id);
+            foreach (var id in new[] { "prologue", "battle", "levelup", "summon", "forge", "hearth" }) if (!S.tutDone.Contains(id)) S.tutDone.Add(id);
             Game.Commit();
         }
 

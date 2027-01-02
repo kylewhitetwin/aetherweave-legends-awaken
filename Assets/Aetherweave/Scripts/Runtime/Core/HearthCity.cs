@@ -19,8 +19,8 @@ namespace Aetherweave
     {
         const string Key = "aw.beta.hearthCity", FrontKey = "aw.beta.hearthCity.front";
 
-        /// <summary>The beta's switch (Settings > Testing).</summary>
-        public static bool Switch { get { return PlayerPrefs.GetInt(Key, 0) == 1; } set { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } }
+        /// <summary>On for everybody since 1 Jan 2027 (Kyle); Test mode can go back to the painted plaza (Settings > Testing).</summary>
+        public static bool Switch { get { return PlayerPrefs.GetInt(Key, 1) == 1; } set { PlayerPrefs.SetInt(Key, value ? 1 : 0); PlayerPrefs.Save(); } }
         /// <summary>The Hearth opens on the city map now.</summary>
         public static bool On { get { return Switch && !Hearth.Act2; } }
         /// <summary>To compare: the front portraits on the map instead of the faces turned right.</summary>
