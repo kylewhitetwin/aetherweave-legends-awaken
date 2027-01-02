@@ -25,6 +25,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Dial[] CupsDials = { new Dial("cups.speed", "Speed"), new Dial("cups.swaps", "Swaps"), new Dial("cups.cheat", "Cheating"), new Dial("cups.show", "How clearly it shows") };
         [NoAutoStaticsCleanup] public static readonly Dial[] DrumDials = { new Dial("drum.speed", "Speed"), new Dial("drum.ease", "Easy timing"), new Dial("drum.long", "Length"), new Dial("drum.band", "Band loudness") };
         [NoAutoStaticsCleanup] public static readonly Dial[] MuralDials = { new Dial("mural.spread", "Paint speed"), new Dial("mural.reach", "Your reach"), new Dial("mural.size", "Number size") };
+        [NoAutoStaticsCleanup] public static readonly Dial[] GardenDials = { new Dial("garden.slide", "Slide speed"), new Dial("garden.water", "Water speed"), new Dial("garden.hop", "Hop speed") };
 
         /// <summary>Where a dial stands, 0 to 1; 0.5 is the game as it is.</summary>
         public static float Set(string key) { return PlayerPrefs.GetFloat("aw.lab." + key, 0.5f); }
@@ -47,6 +48,8 @@ namespace Aetherweave
         [AutoStaticsCleanup] public static int Spot; [AutoStaticsCleanup] public static string Pal = "";
         /// <summary>What was noticed at Liar's Beans in the lab, and whether it has explained itself there.</summary>
         [AutoStaticsCleanup] public static List<BeanNote> Beans; [AutoStaticsCleanup] public static bool BeansTaught;
+        /// <summary>The gardens you watered and crossed in the lab.</summary>
+        [AutoStaticsCleanup] public static List<GardenSave> Gardens;
         /// <summary>What you painted with Nilo in the lab.</summary>
         [AutoStaticsCleanup] public static List<MuralSave> Murals;
         /// <summary>With whom you finished a song at the Drum Circle in the lab.</summary>
@@ -69,7 +72,7 @@ namespace Aetherweave
 
         public static void Leave() { if (On) HearthCity.TestHour = hourWas; On = false; }
 
-        static bool IsGame(ScreenId id) { return id == ScreenId.Fishing || id == ScreenId.BallCourt || id == ScreenId.LiarsBeans || id == ScreenId.TurkeyRoundup || id == ScreenId.FollowTheBean || id == ScreenId.DrumCircle || id == ScreenId.Mural || id == ScreenId.EventGame; }
+        static bool IsGame(ScreenId id) { return id == ScreenId.Fishing || id == ScreenId.BallCourt || id == ScreenId.LiarsBeans || id == ScreenId.TurkeyRoundup || id == ScreenId.FollowTheBean || id == ScreenId.DrumCircle || id == ScreenId.Mural || id == ScreenId.ThirstyGarden || id == ScreenId.EventGame; }
 
         /// <summary>GameRoot.Navigate asks here first: a game started from the lab goes back to it, and going anywhere else ends the lab.</summary>
         public static void Route(ref ScreenId id, ref object arg, ScreenId current)

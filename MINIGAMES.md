@@ -95,6 +95,13 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Pictures are stand-ins from `Tools/art/mural/stand_ins.py`, pots and numbers from `pots.py`. Muse can paint over `<id>_art` as long as the outlines stay; `<id>_map` says which pixel belongs to which patch. They are `.bytes` files so the game can read their pixels.
 - Seen in Unity 1 Jan (lab, 16:9): the wall of six, the marigold from start to end, a wrong patch, the start of the sunrise with its 14 pots. Not yet seen: the other four being painted, the Dawn Mural button, the picture in Your Room, a phone. Nobody has listened to the sounds.
 
+**Thirsty Garden (built 1 Jan, same branch).** Mazatl's (`rowan`) moving puzzle; Kyle liked two ideas and said yes to both in one. In his Herb Garden (place `herbs`, when you have him) and in the lab. Ten gardens, each in two halves: slide the channel tiles until every bed has its water, which fills the pond; then hop him over the lily pads with every herb. `Core/GardenPuzzles.cs` (the rules and solvers, no Unity: `Channels`, `Pond`, `Garden`), `Core/ThirstyGarden.cs` (his lines, what is done), `Core/GardenSounds.cs`, `Screens/GardenScreen.cs`. Save: `gardens`, `gardenDay`.
+- New things come one at a time: grey stones that don't move and leaves that hold twice (4), a cactus that must stay dry and leaves that drift (7), a cool and a warm spring that mustn't mix (8), all of it on 5 by 5 (10). He can hop over one empty place.
+- No clock, no losing: undo, start over, and "Ask Mazatl" shows one move. If he is stranded he splashes in and the pond starts again; the channels stay done. +30 bond with him for the day's first finished garden.
+- The gardens are in `Resources/Hearth/Garden/gardens.txt`, made and solved by `Tools/garden/make.cs` (ten minutes); a test plays all ten.
+- PC: arrow keys slide and hop. Dials: Slide speed, Water speed, Hop speed. Lines are drafts for Kyle. He is always his young self here.
+- Pictures are stand-ins from `Tools/art/garden/stand_ins.py`.
+
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
 ## Art from Muse

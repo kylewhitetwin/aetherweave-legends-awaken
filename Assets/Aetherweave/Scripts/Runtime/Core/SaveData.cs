@@ -148,6 +148,13 @@ namespace Aetherweave
         public string id; public int habitLow, habitHigh, calmLow, calmHigh;
     }
 
+    /// <summary>One of Thirsty Garden's gardens (from 0): its water is through and the pond waits, or it has been finished.</summary>
+    [Serializable]
+    public class GardenSave
+    {
+        public int n; public bool watered, done;
+    }
+
     /// <summary>A picture of Nilo's Mural (NilosMural): a 1 for each painted patch and a 0 for the others, until it is done.</summary>
     [Serializable]
     public class MuralSave
@@ -349,6 +356,8 @@ namespace Aetherweave
         public List<string> songs = new List<string>(); public string songDay = "";
         /// <summary>Nilo's Mural: the pictures you have begun or finished, the day a finished one last gave bond, and the one in Your Room.</summary>
         public List<MuralSave> murals = new List<MuralSave>(); public string muralDay = "", muralShown = "";
+        /// <summary>Thirsty Garden: the gardens you have watered or finished, and the day a finished one last gave bond.</summary>
+        public List<GardenSave> gardens = new List<GardenSave>(); public string gardenDay = "";
         /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
         public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
         public bool roomReady;
