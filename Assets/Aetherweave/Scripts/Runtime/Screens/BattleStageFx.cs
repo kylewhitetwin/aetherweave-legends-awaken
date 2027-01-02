@@ -494,6 +494,7 @@ namespace Aetherweave
                     n.rt.gameObject.SetActive(false);
                     continue;
                 }
+                if (local.x > 0f) local.y = Mathf.Min(local.y, hud.rect.height * 0.5f - 375f);   // a tall boss: his words and numbers stop below his long bar
                 float t = n.age;
                 // pop: 0.45 -> 1.25 in 0.08 s, settle to 1 by 0.2 s
                 float s = t < 0.08f ? Mathf.Lerp(0.45f, n.big ? 1.32f : 1.22f, t / 0.08f)
