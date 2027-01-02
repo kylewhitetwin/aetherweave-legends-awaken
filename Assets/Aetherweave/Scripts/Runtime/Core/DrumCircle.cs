@@ -96,7 +96,7 @@ namespace Aetherweave
         /// <summary>Seconds for one beat.</summary>
         public float Second { get { return 60f / (leader.tempo * GameLab.By("drum.speed")); } }
         /// <summary>How many of the circle have joined in, 0 to Goal; a miss sends some off.</summary>
-        public int Circle { get { return Mathf.Clamp(done - misses, 0, Goal); } }
+        public int Circle { get; private set; }
         /// <summary>How well in time you have been, 0 to 1.</summary>
         public float InTime { get { return timed == 0 ? 1f : Mathf.Clamp01(1f - drift / timed); } }
 
@@ -132,7 +132,7 @@ namespace Aetherweave
         float Gap(int i) { return i <= 0 ? 0f : (beat[i].at - beat[i - 1].at) * Second; }
         float Slack(int i) { return (0.14f + 0.5f * Gap(i)) * ease; }
 
-        Tap Miss(Tap why) { misses++; again = true; half = -1; return why; }
+        Tap Miss(Tap why) { misses++; Circle = Mathf.Max(0, Circle - 1); again = true; half = -1; return why; }
 
         /// <summary>You hit a drum (Low, High or Rattle; Both is the two drums within Together).</summary>
         public Tap Hit(int hit, float now)
@@ -148,7 +148,7 @@ namespace Aetherweave
                 float off = now - lastAt - Gap(heard); if (off < -Slack(heard)) return Miss(Tap.Early); if (off > Slack(heard) + 0.35f) return Miss(Tap.Late);
                 drift += Mathf.Min(1f, Mathf.Abs(off) / (0.45f * Gap(heard))); timed++;
             }
-            lastAt = now; heard++; if (heard < beat.Count) return Tap.Good; done++; return Tap.Done;
+            lastAt = now; heard++; if (heard < beat.Count) return Tap.Good; done++; Circle++; return Tap.Done;
         }
 
         /// <summary>Time passes while you answer: too long, or only one drum of two, is a miss. Good when nothing is the matter.</summary>

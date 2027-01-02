@@ -22,13 +22,13 @@ namespace Aetherweave
         public override AudioClip PlaceSound { get { return HearthSounds.Place("The Temple Steps"); } }
 
         class Dancer { public string id; public RectTransform rt; public RawImage art; public float x, y, size, shown; public int side; public string pose; }
-        class Drum { public RectTransform rt; public Image glow; public float hit; public Vector2 at, size; }
+        class Drum { public RectTransform rt; public Image glow; public RawImage pic; public float hit, lit = 1f; public Vector2 at, size; }
 
         static readonly Color LowC = new Color32(226, 86, 60, 255), HighC = new Color32(255, 205, 92, 255), RattleC = new Color32(70, 205, 150, 255);
 
         int run; float W, H, k; DrumCircle.Leader leader; CharacterData hero; DrumGame game; RectTransform stage, tokensAt, panel, bubble; Text msg, sub, says; Image dark; Color tone = Color.white;
         readonly List<Dancer> circle = new List<Dancer>(); Dancer lead; readonly Drum[] drums = new Drum[3]; readonly List<Image> torches = new List<Image>(), tokens = new List<Image>(), tokensIn = new List<Image>(); List<Image> pips, strikes;
-        bool answering, dancing; float poseLeft, danceFrom, second = 0.6f, lightNow; DrumGame.Tap result; string hitPose;
+        bool answering, dancing, listening; float poseLeft, danceFrom, second = 0.6f, lightNow; DrumGame.Tap result; string hitPose;
 
         static Texture2D Art(string n) { return Resources.Load<Texture2D>("Hearth/Drums/" + n); }
         static Texture2D Pose(string id, string pose) { return Resources.Load<Texture2D>("BattleSprites/" + id + "_chibi/" + pose); }
@@ -36,7 +36,7 @@ namespace Aetherweave
         public override void OnClose() { run++; game = null; answering = false; }
         public override void Build() { run++; W = root.rect.width > 300f ? root.rect.width : 1920f; H = root.rect.height > 300f ? root.rect.height : 1080f; k = Mathf.Max(W / 1920f, H / 1080f) * 1.1f; stage = null; Ladder(); }
 
-        void Clean() { run++; game = null; answering = dancing = false; circle.Clear(); lead = null; torches.Clear(); tokens.Clear(); tokensIn.Clear(); panel = null; if (stage != null) Object.Destroy(stage.gameObject); stage = UI.Fill(UI.Node("Stage", root)); }
+        void Clean() { run++; game = null; answering = dancing = listening = false; circle.Clear(); lead = null; torches.Clear(); tokens.Clear(); tokensIn.Clear(); panel = null; if (stage != null) Object.Destroy(stage.gameObject); stage = UI.Fill(UI.Node("Stage", root)); }
 
         void Backdrop(float shade)
         {
@@ -74,14 +74,14 @@ namespace Aetherweave
             Clean(); leader = l; hero = DrumCircle.Hero(l); game = new DrumGame(l, Random.Range(1, 1000000)); second = game.Second; lightNow = 0f; Backdrop(0.55f);
             // who joins: other friends of yours, never the same crowd twice
             var pool = Game.OwnedCharacters().FindAll(c => c.id != hero.id && Game.Card(c.id) != l.id && Pose(c.id, "victory") != null); for (int i = pool.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-            for (int i = Mathf.Min(DrumGame.Goal, pool.Count) - 1; i >= 0; i--) { int side = i % 2 == 0 ? -1 : 1, far = i / 2; circle.Insert(0, Stand(pool[i].id, W * 0.5f + side * (262f + far * Mathf.Min(178f, (W * 0.5f - 350f) / 3f)), 392f + (far % 2) * 46f, 300f, side)); }
+            for (int i = Mathf.Min(DrumGame.Goal, pool.Count) - 1; i >= 0; i--) { int side = i % 2 == 0 ? -1 : 1, far = i / 2; circle.Insert(0, Stand(pool[i].id, W * 0.5f + side * (262f + far * Mathf.Min(178f, (W * 0.5f - 350f) / 3f)), 322f + (far % 2) * 36f, 300f, side)); }
             lead = Stand(hero.id, W * 0.5f, 300f, 470f, 1); lead.shown = 1f;
             string[] names = { "low", "high", "rattle" }; Vector2[] at = { new Vector2(W * 0.17f, 186f), new Vector2(W * 0.83f, 166f), new Vector2(W * 0.5f, 136f) }, size = { new Vector2(360f, 399f), new Vector2(440f, 330f), new Vector2(202f, 270f) }; var tint = new[] { LowC, HighC, RattleC };
             for (int i = 0; i < 3; i++)
             {
                 if (i == DrumGame.Rattle && l.rattle == 0) { drums[i] = null; continue; }
-                var d = drums[i] = new Drum { at = at[i], size = size[i] }; d.glow = UI.Image(stage, Color.clear, UI.Soft, "Glow"); d.glow.raycastTarget = false; d.glow.color = new Color(tint[i].r, tint[i].g, tint[i].b, 0f); UI.Place(d.glow.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at[i], size[i] * 1.9f);
-                var pic = UI.Node("Drum_" + names[i], stage).gameObject.AddComponent<RawImage>(); pic.texture = Art(names[i]); pic.raycastTarget = false; d.rt = pic.rectTransform; UI.Place(d.rt, Vector2.zero, new Vector2(0.5f, 0.5f), at[i], size[i]);
+                var d = drums[i] = new Drum { at = at[i], size = size[i] }; d.glow = UI.Image(stage, Color.clear, UI.Soft, "Glow"); d.glow.raycastTarget = false; d.glow.color = new Color(tint[i].r, tint[i].g, tint[i].b, 0f); UI.Place(d.glow.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at[i] + new Vector2(0, size[i].y * 0.12f), size[i] * 2.5f);
+                var pic = UI.Node("Drum_" + names[i], stage).gameObject.AddComponent<RawImage>(); pic.texture = Art(names[i]); pic.raycastTarget = false; d.pic = pic; d.rt = pic.rectTransform; UI.Place(d.rt, Vector2.zero, new Vector2(0.5f, 0.5f), at[i], size[i]);
             }
             // the whole lower part of the screen is the drums
             float mid = l.rattle > 0 ? W * 0.15f : 0f; Pad(0f, W * 0.5f - mid, DrumGame.Low); Pad(W * 0.5f + mid, W, DrumGame.High); if (l.rattle > 0) Pad(W * 0.5f - mid, W * 0.5f + mid, DrumGame.Rattle);
@@ -135,7 +135,7 @@ namespace Aetherweave
             {
                 // his turn
                 game.Next(); second = game.Second; Tokens(false); Say("Listen.", game.done == 0 && game.misses == 0 ? "Watch which drum lights up." : game.beat.Count + " hits."); yield return Wait(0.35f, id); if (id != run) yield break; Speak(null);
-                var clip = DrumSounds.Play(game.beat, second, 1, 0, 1); AudioManager.I.PlayClip(clip, 0.95f); float from = Time.unscaledTime, last = game.beat[game.beat.Count - 1].at * second;
+                var clip = DrumSounds.Play(game.beat, second, 1, 0, 1); AudioManager.I.PlayClip(clip, 0.95f); listening = true; float from = Time.unscaledTime, last = game.beat[game.beat.Count - 1].at * second;
                 for (int i = 0; i < game.beat.Count && id == run;)
                 {
                     if (Time.unscaledTime - from >= game.beat[i].at * second) { int h = game.beat[i].hit; Fill(i); if (h != DrumGame.High && h != DrumGame.Rattle) drums[0].hit = 1f; if (h == DrumGame.High || h == DrumGame.Both) drums[1].hit = 1f; if (h == DrumGame.Rattle && drums[2] != null) drums[2].hit = 1f; hitPose = h == DrumGame.Low ? "strike" : h == DrumGame.High ? "skill" : h == DrumGame.Rattle ? "windup" : "victory"; poseLeft = Mathf.Min(0.3f, second * 0.42f); i++; continue; }
@@ -143,7 +143,7 @@ namespace Aetherweave
                 }
                 if (id != run) { Object.Destroy(clip); yield break; } yield return Wait(Mathf.Max(0.45f, second * 0.9f), id); if (id != run) yield break;
                 // yours
-                Tokens(false); Say("Your turn!", game.beat.Exists(n => n.hit == DrumGame.Both) ? UI.ByDevice("Two colours: both drums at once.", "Two colours: both drums at once (the up arrow).") : UI.ByDevice("Start when you like.", "Start when you like. The arrow keys work too.")); result = DrumGame.Tap.Good; answering = true;
+                listening = false; Tokens(false); Say("Your turn!", game.beat.Exists(n => n.hit == DrumGame.Both) ? UI.ByDevice("Two colours: both drums at once.", "Two colours: both drums at once (the up arrow).") : UI.ByDevice("Start when you like.", "Start when you like. The arrow keys work too.")); result = DrumGame.Tap.Good; answering = true;
                 while (id == run && answering) { if (!Busy) { var w = game.Wait(Time.unscaledTime); if (w != DrumGame.Tap.Good) { result = w; answering = false; } } yield return null; }
                 if (id != run) yield break; Object.Destroy(clip); Score();
                 if (result != DrumGame.Tap.Done)
@@ -151,12 +151,12 @@ namespace Aetherweave
                     Haptics.Hit(true); AudioManager.I.PlayClip(CourtSounds.Groan, 0.3f); Say(result == DrumGame.Tap.Wrong ? "The wrong drum." : result == DrumGame.Tap.Early ? "Too quick." : "Too slow.", game.Over ? "" : "He plays it again."); Speak(leader.wrong); yield return Wait(1.9f, id); continue;
                 }
                 // the circle plays it with you
-                yield return Wait(0.45f, id); if (id != run) yield break; Say(game.Won ? "Everybody now!" : "Yes!", game.Circle <= 0 ? "" : game.Circle == 1 ? "Somebody joins in." : game.Circle < DrumGame.Goal ? "The circle grows." : "The whole city is here."); Speak(leader.right);
+                yield return Wait(0.45f, id); if (id != run) yield break; Say(game.Won ? "Everybody now!" : "Yes!", game.Won ? "The whole city is here." : game.Circle <= 0 ? "" : game.Circle == 1 ? "Somebody joins in." : "The circle grows."); Speak(leader.right);
                 int times = game.Won ? 3 : 2; float length = DrumSounds.Bar(game.beat) * times * second; var all = DrumSounds.Play(game.beat, second, times, Mathf.Max(1, game.Circle), Random.Range(1, 9999)); AudioManager.I.PlayClip(all, Mathf.Clamp01(0.8f * GameLab.By("drum.band"))); dancing = true; danceFrom = Time.unscaledTime;
                 float until = danceFrom + length; int beatNow = -1; while (id == run && Time.unscaledTime < until) { int n = Mathf.FloorToInt((Time.unscaledTime - danceFrom) / second); if (n != beatNow) { beatNow = n; if (n % 2 == 0) Haptics.Tick(); } if (Time.unscaledTime - danceFrom > 1.8f && bubble.gameObject.activeSelf && !game.Won) Speak(null); yield return null; }
                 dancing = false; yield return Wait(0.3f, id); Object.Destroy(all); if (id != run) yield break;
             }
-            if (id != run) yield break; bool won = game.Won; string bond = DrumCircle.Finish(leader, won, game.misses); dancing = won; danceFrom = Time.unscaledTime; AudioManager.I.PlayClip(won ? CourtSounds.Cheer : CourtSounds.Groan, 0.5f); Speak(won ? leader.done : leader.over); Say("", ""); UI.Clear(tokensAt); yield return Wait(1.6f, id); if (id != run) yield break;
+            if (id != run) yield break; bool won = game.Won; string bond = DrumCircle.Finish(leader, won, game.misses); dancing = won; danceFrom = Time.unscaledTime; AudioManager.I.PlayClip(won ? CourtSounds.Cheer : CourtSounds.Groan, 0.5f); Speak(won ? leader.done : leader.over); msg.transform.parent.gameObject.SetActive(false); UI.Clear(tokensAt); yield return Wait(1.6f, id); if (id != run) yield break;
             var l = DrumCircle.Ladder(); int at = l.FindIndex(x => x.id == leader.id); var next = won && at + 1 < l.Count ? l[at + 1] : null;
             var box = UI.Panel(stage); box.raycastTarget = true; panel = box.rectTransform; UI.Place(panel, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(980, 330));
             var t = UI.Text(panel, won ? "What a song!" : "The circle breaks up.", 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(880, 60));
@@ -178,7 +178,7 @@ namespace Aetherweave
             if (game == null || lead == null) return; if (poseLeft > 0f) poseLeft -= dt; float beat = (now - danceFrom) / Mathf.Max(0.2f, second); int step = Mathf.FloorToInt(beat);
             Move(lead, dancing ? (step % 4 == 3 ? "skill" : step % 2 == 0 ? "victory" : "idle") : poseLeft > 0f ? hitPose : "idle", dancing, beat, still, now, 0);
             for (int i = 0; i < circle.Count; i++) { var d = circle[i]; d.shown = Mathf.MoveTowards(d.shown, i < game.Circle ? 1f : 0f, dt * 2.6f); Move(d, dancing ? ((step + i) % 4 == 3 ? "skill" : (step + i) % 2 == 0 ? "victory" : "idle") : "idle", dancing, beat, still, now, i + 1); }
-            foreach (var d in drums) if (d != null) { d.hit = Mathf.MoveTowards(d.hit, 0f, dt * 4.5f); d.rt.localScale = new Vector3(1f + 0.05f * d.hit, 1f - 0.09f * d.hit, 1f); var c = d.glow.color; c.a = d.hit * 0.85f; d.glow.color = c; if (d == drums[2] && !still) d.rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(now * 60f) * 13f * d.hit); }
+            foreach (var d in drums) if (d != null) { d.hit = Mathf.MoveTowards(d.hit, 0f, dt * 3f); d.lit = Mathf.MoveTowards(d.lit, listening ? 0.42f : 1f, dt * 3f); float li = Mathf.Max(d.lit, Mathf.Clamp01(d.hit * 1.8f)); d.pic.color = new Color(li, li, li, 1f); d.rt.localScale = new Vector3(1f + 0.05f * d.hit, 1f - 0.09f * d.hit, 1f); var c = d.glow.color; c.a = Mathf.Clamp01(d.hit * 1.6f); d.glow.color = c; if (d == drums[2] && !still) d.rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(now * 60f) * 13f * d.hit); }
             foreach (var t in tokens) if (t != null) t.rectTransform.localScale = Vector3.one * Mathf.MoveTowards(t.rectTransform.localScale.x, 1f, dt * 2f);
         }
 

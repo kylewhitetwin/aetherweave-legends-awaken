@@ -84,7 +84,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Left deep drum, right high drum, rattle in the middle, both at once for two-coloured beats. Eight beats finish a song, three misses end it; after a miss the same beat comes again. Each right beat brings in another of your heroes, more torchlight and another layer of music; a miss sends one off. +30 bond for the day's first song.
 - Timed from your own hit to the next, so a phone that plays sound late does no harm. PC keys: left, right, down (rattle), up (both).
 - Dials: Speed, Easy timing, Length, Band loudness. Lines are drafts for Kyle.
-- Drums (`Resources/Hearth/Drums`) are stand-ins from `Tools/art/drums/stand_ins.py`. Nobody has listened to the sounds yet, and it has not been seen in Unity or on a phone.
+- Drums (`Resources/Hearth/Drums`) are stand-ins from `Tools/art/drums/stand_ins.py`. Seen in Unity 1 Jan (lab, 16:9): the ladder and a whole song with Ming, with a miss and the ending. Not yet seen: the other four, both drums at once, the Festival Steps button, a phone. Nobody has listened to the sounds yet.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
