@@ -615,7 +615,75 @@ namespace Aetherweave
                 },
             };
             tochinMazatl.banterAfter[4] = 3;   // only after the third scene
-            return new List<PairSet> { kusiTavi, kanekHildergrant, tezcaTlachi, xookTochin, tochinMazatl };
+            // ---------- pairs with talk only, no scenes (approved by Kyle, 1 Jan 2027): overheard where they meet on the city map, or by the fire ----------
+            var all = new List<PairSet> { kusiTavi, kanekHildergrant, tezcaTlachi, xookTochin, tochinMazatl };
+            Talk(all, "garrick", "jasper",
+                new[] { "jasper", "Letter for you. Good news, mostly.", "You read it, then." },
+                new[] { "garrick", "Hands off the blade. It's hot.", "I know that now." },
+                new[] { "jasper", "What's the heaviest thing you've ever made?", "Your bill." },
+                new[] { "garrick", "You've got soot round your eyes.", "That's just my face." },
+                new[] { "jasper", "Can you make me a key?", "Whose door?" });
+            Talk(all, "ollin", "renzo",
+                new[] { "ollin", "I need forty tortillas by noon.", "I made fifty. I know you." },
+                new[] { "renzo", "Have you eaten, lad?", "I fed everyone else first." },
+                new[] { "ollin", "Tezca was here, wasn't he?", "So was the honey. Both gone." },
+                new[] { "renzo", "Sit down a moment.", "I am sitting. On the inside." },
+                new[] { "ollin", "I counted these beans twice.", "So did I. We're both right." });
+            Talk(all, "lumen", "noct",
+                new[] { "lumen", "Does it have to be so sad?", "It's a wedding. So, yes." },
+                new[] { "noct", "Your song has forty verses.", "Forty-one. I had an idea on the stairs." },
+                new[] { "lumen", "Smile! It's a duet!", "I am smiling. This is it." },
+                new[] { "noct", "You came in early.", "You came in gloomy." },
+                new[] { "lumen", "Clap along, everyone!", "Please don't." });
+            Talk(all, "brannoc", "griff",
+                new[] { "griff", "Heh! You're blocking the sun again.", "You are welcome. It is hot." },
+                new[] { "brannoc", "Your stew has too much chilli.", "You had four bowls!" },
+                new[] { "griff", "Ever laughed so hard you fell over?", "Once. We had to rebuild the wall." },
+                new[] { "brannoc", "A guest should knock.", "I did! The door fell in." },
+                new[] { "griff", "What's in the jar?", "Water from home. Put it down slowly." });
+            Talk(all, "elden", "ishan",
+                new[] { "ishan", "That star wasn't there yesterday.", "That's a lamp, my boy." },
+                new[] { "elden", "I have a chart of the whole sky.", "So have I. Mine's got a hole in it. I call it north." },
+                new[] { "ishan", "Which way is the school?", "You're in it." },
+                new[] { "elden", "I slept through an eclipse once.", "I slept through a coastline." },
+                new[] { "ishan", "What's an owl's favourite hour?", "The one with no questions in it." });
+            Talk(all, "bram", "ari",
+                new[] { "bram", "Arm wrestle?", "Again? We've run out of tables!" },
+                new[] { "ari", "You'd make a fine anchor!", "Thanks! ...Hang on." },
+                new[] { "bram", "I can hold my breath for an hour.", "Ha! I can talk for two!" },
+                new[] { "ari", "Who's hungry?", "That's not a question. That's my name." },
+                new[] { "bram", "We broke the bench.", "The bench was weak. The crew is strong!" });
+            Talk(all, "lanu", "vesper",
+                new[] { "vesper", "You heard me coming.", "I smelled you. You had fish." },
+                new[] { "lanu", "That's my shadow.", "There's room." },
+                new[] { "vesper", "Quiet night.", "It was." },
+                new[] { "lanu", "You sleep on roofs.", "You live in a tree." },
+                new[] { "vesper", "Do you ever smile?", "Fifty teeth. You don't want that." });
+            Talk(all, "corin", "thane",
+                new[] { "corin", "When did you last sleep?", "When did you?" },
+                new[] { "thane", "It's only a splinter.", "It's a branch." },
+                new[] { "corin", "Drink this. It's bitter.", "So is bark. I like bark." },
+                new[] { "thane", "My knees say rain.", "Your knees said that yesterday." },
+                new[] { "corin", "Sit still for one minute.", "I once sat still for a winter." });
+            Talk(all, "kael", "xico",
+                new[] { "xico", "One cut, you say. I counted three.", "The first was enough." },
+                new[] { "kael", "Your guard is low.", "It's an invitation." },
+                new[] { "xico", "Do you ever talk in a fight?", "Hm." },
+                new[] { "kael", "Again.", "That's the nicest thing you've said all day." },
+                new[] { "xico", "You fold your cloak before you fight?", "I only have the one." });
+            Talk(all, "cuica", "caelum",
+                new[] { "caelum", "You dance like fire.", "Fire dances like me." },
+                new[] { "cuica", "Is that violet?", "It's evening. I merely wear it." },
+                new[] { "caelum", "Shall I lead?", "You may try." },
+                new[] { "cuica", "They're all staring at me.", "Naturally. I'm standing next to you." },
+                new[] { "caelum", "In Vienna we waltz in circles.", "Here we do it on hot coals." });
+            return all;
+        }
+
+        /// <summary>A pair who only talk: who speaks first, his line, and the other's answer.</summary>
+        static void Talk(List<PairSet> to, string a, string b, params string[][] banter)
+        {
+            to.Add(new PairSet { a = a, b = b, scenes = new PairScene[0], banter = banter });
         }
 
         static PairSet PairOf(string x, string y)
@@ -634,6 +702,8 @@ namespace Aetherweave
 
         /// <summary>The pairs written so far, as card ids (the tests, and the favours' pairs still to come).</summary>
         public static List<string[]> WrittenPairs() { return Pairs.ConvertAll(p => new[] { p.a, p.b }); }
+        /// <summary>Those with scenes of their own as well.</summary>
+        public static List<string[]> ScenePairs() { return Pairs.FindAll(p => p.scenes.Length > 0).ConvertAll(p => new[] { p.a, p.b }); }
 
         /// <summary>The pair scenes this hero shares with heroes you own, told from his side: his lines are his, the other's a guest's.
         /// why says what a shut one waits for: the story, favours together, or bond.</summary>
