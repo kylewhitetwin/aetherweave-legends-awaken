@@ -48,13 +48,14 @@ namespace Aetherweave
         static readonly Vector3 Target = new Vector3(0f, 1.4f, 0.8f);
 
         // ---------- fighters ----------
-        const float ChibiH = 2.5f, EnemyH = 2.4f, BossScale = 1.45f;
+        const float ChibiH = 2.5f, EnemyH = 2.4f, BossScale = 1.45f, LeaderScale = 1.22f;
 
         class Fig
         {
             public BattleUnit u;
             public Transform t;
             public Vector3 home;
+            public readonly StageFx.Rider ride = new StageFx.Rider();
             public float scale;
             // a chibi
             public ChibiActor actor;
@@ -101,13 +102,14 @@ namespace Aetherweave
         ScriptableObject post;
         Light sceneLight; float sceneLightIntensity;
         Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg; bool camOrtho;
-        Text camText, waveText, turnText, bannerText;
+        Text camText, waveText, turnText, bannerText; Image bannerPlate; CanvasGroup bannerGroup;
         float time;
         // the fight (step 2)
         StageFx fx;
         Coroutine loop;
         bool ended;
-        [AutoStaticsCleanup] static int speedIdx;   // 1x, 2x, 3x (kept from fight to fight)
+        [AutoStaticsCleanup] static int speedKept;   // 0: not read yet, else the index + 1
+        static int speedIdx { get { if (speedKept == 0) speedKept = Mathf.Clamp(PlayerPrefs.GetInt("aw.stage.speed", 0), 0, Speeds.Length - 1) + 1; return speedKept - 1; } set { speedKept = value + 1; PlayerPrefs.SetInt("aw.stage.speed", value); } }   // 1x, 2x, 3x (kept, also after the game closes)
         static readonly float[] Speeds = { 1f, 2f, 3f };
         float hitStop;                      // a short freeze on impact
         // step 3: the cinematic camera, the Ultimate sequence
@@ -123,6 +125,7 @@ namespace Aetherweave
         bool ultLanding;                    // the next hit is the Ultimate's landing (a bigger shake and flash)
         BattleUnit ultBy;                   // whose finisher is on the stage: its hits land together, nobody hops from foe to foe
         readonly HashSet<Fig> ultHit = new HashSet<Fig>();
+        ActionKind peek;                    // the move whose effect the aim shows (a command held down)
         BattleUnit ultLunge;                // his finisher is his first strike, so the leap the engine sends for it is skipped
         BattleUnit skillBy, specialBy;      // whose Skill is landing; which boss has warned and not struck yet
         readonly HashSet<Fig> skillHit = new HashSet<Fig>();
@@ -131,7 +134,9 @@ namespace Aetherweave
         Text motionText;
         // step 4: the battle screen (StageHud) and your own turns
         StageHud hud;
-        static bool Auto { get { return PlayerPrefs.GetInt("aw.stage.auto", 0) == 1; } set { PlayerPrefs.SetInt("aw.stage.auto", value ? 1 : 0); } }
+        /// <summary>0: you play, 1: Auto, 2: Auto that saves Ultimates.</summary>
+        static int AutoMode { get { return PlayerPrefs.GetInt("aw.stage.auto", 0); } set { PlayerPrefs.SetInt("aw.stage.auto", value); } }
+        static bool Auto { get { return AutoMode > 0; } }
         bool paused;
         BattleUnit acting;                  // the hero whose command we're waiting for (null otherwise)
         bool targeting, committed;
@@ -219,7 +224,7 @@ namespace Aetherweave
         /// fight itself). It goes on when the card closes, however it closes (see Update).</summary>
         void PauseMenu()
         {
-            if (paused || finished || GameRoot.I.ModalOpen) return;
+            if (paused || finished || GameRoot.I.ModalOpen || Time.unscaledTime - UltimateShow.ClosedAt < 0.6f) return;   // a second tap on a video's Skip lands on this button
             paused = true;
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, "Paused");
@@ -525,8 +530,8 @@ namespace Aetherweave
 
         void Add(BattleUnit u, Vector3 pos)
         {
-            var f = new Fig { u = u, home = pos, pos = pos, scale = u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
-            if (!u.isHero)
+            var f = new Fig { u = u, home = pos, pos = pos, scale = u.Shadow ? (u.isBoss ? LeaderScale : 1f) : u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
+            if (!u.isHero && !u.Shadow)
             {
                 f.kind = KindOf(u.enemy);
                 if (!u.isBoss) f.scale = SizeOf(u.enemy);
@@ -563,6 +568,7 @@ namespace Aetherweave
                 if (set == null) set = Borrowed(u.enemy, out f.mirror, out f.tint);
             }
             if (set == null && !u.isHero && Settings.ChibiBattle) set = Puppet(f);
+            if (u.Shadow) f.tint = Color.white;   // the shader makes the shadow
             if (set != null) MakeChibi(f, set);
             else MakeFlat(f);
             figs.Add(f);
@@ -617,6 +623,9 @@ namespace Aetherweave
             return ChibiSet.OnePicture(art.name, t, t.width * ChibiH / EnemyH, t.width * f.puppet.feet / 10f);
         }
 
+        /// <summary>The Threadbound's violet edge and halo (Kyle, 1 Jan 2027; no threads from above: the fight reads better without).</summary>
+        static readonly Color BoundEdge = new Color(0.62f, 0.36f, 1f, 1f);
+
         void MakeChibi(Fig f, ChibiSet set)
         {
             if (chibiTris == null) { chibiTris = ChibiMesh.Triangles(); puppetTris = EnemyPuppet.Triangles(); }
@@ -635,6 +644,7 @@ namespace Aetherweave
             var mr = f.t.gameObject.AddComponent<MeshRenderer>();
             mr.sharedMaterial = f.mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (f.u.Shadow) { if (f.shader) f.mat.SetColor("_Bound", BoundEdge); else f.tint = ChibiSet.ThreadTint; }
             f.renderer = mr;
             f.actor.ranged = Ranged(f.u);   // the game's rule, not the art's guess
             f.actor.Play("entrance");
@@ -678,6 +688,7 @@ namespace Aetherweave
                 f.pose = f.move.Sample(f.moveT);
                 if (f.moveT >= f.move.Duration) { f.pos = f.pose.pos; f.move = null; f.pose.squash = 1f; f.pose.spin = 0f; f.pose.lean = 0f; }
             }
+            f.ride.step = f.pose.pos - f.ride.at; f.ride.at = f.pose.pos; if (f.ride.step.sqrMagnitude > 64f) f.ride.step = Vector3.zero;   // he was put somewhere else, not walked there
             if (f.actor != null)
             {
                 var a = f.actor;
@@ -741,34 +752,41 @@ namespace Aetherweave
             a.shield = s.shield; a.ward = s.ward; a.seal = s.seal; a.stun = s.stun; a.poison = s.poison; a.up = s.up; a.down = s.down; a.regrow = s.regrow; a.burn = s.burn; a.taunt = s.taunt; a.counter = s.counter; a.kiss = s.kiss; a.mark = s.mark; a.thorns = s.thorns; a.rage = s.rage;
             if (f.actor != null)
             {
-                f.actor.Stunned = s.stun;
+                f.actor.Stunned = s.stun; f.actor.Shut = s.shelled; f.actor.Raised = s.raised && !s.stun;
                 if (s.stun) { var c = f.actor.set.Crown(f.actor.set.Has("stunned") ? "stunned" : f.actor.set.P("hurt")); float k = ChibiH * f.scale / f.actor.set.HeightPx; a.head = new Vector2(c.x * k * (f.mirror ? -1f : 1f), c.y * k); }
             }
+            a.shelled = s.shelled; a.raised = s.raised; a.scent = s.scent; a.glow = s.glow;
             fx.Wear(a, feet, Tall(f), f.u.isHero ? 1f : -1f, dt);
-            if (f.u.isHero && (hud == null || !hud.Hold))
+            if (f.u.Kit && (hud == null || !hud.Hold))
             {
                 bool full = f.u.ultCost > 0 && f.u.energy >= f.u.ultCost && f.u.ultSealed <= 0 && !f.u.dead;
-                if (full && !f.full && f.fullSeen && seen && !f.away) { fx.Ready(feet, Tall(f)); fx.Hear("ult_ready", 0.9f); }
+                if (full && !f.full && f.fullSeen && seen && !f.away) { fx.Ready(feet, Tall(f)); if (f.u.isHero) fx.Hear("ult_ready", 0.9f); }
                 f.full = full; f.fullSeen = true;   // whoever starts a fight full isn't news
             }
         }
 
+        BattleUnit swinging;   // his next blow is the big one
         bool raging;   // the stat that goes up with his anger needs no arrows of its own
 
         /// <summary>An event has landed: what it did to him shows on him, with its sound.</summary>
         void Mark(BattleEvent e)
         {
+            var w = FigOf(e.target); if (fx != null && w != null) fx.On = w.ride;
+            try { MarkOn(e); } finally { if (fx != null) fx.On = null; }
+        }
+        void MarkOn(BattleEvent e)
+        {
             var f = FigOf(e.target); if (f == null || fx == null) return;
             bool broke = f.signs.shield && !e.signs.shield && !e.deadNow; f.signs = e.signs;
             if (f.fade <= 0.5f) return;
-            var feet = f.pos + Vector3.up * f.hover; float h = Tall(f);
+            var feet = (f.move != null ? f.pose.pos : f.pos) + Vector3.up * f.hover; float h = Tall(f);
             if (broke) fx.ShieldBreak(feet, h);
             switch (e.type)
             {
                 case BattleEventType.Heal: fx.Healed(feet, h); break;
                 case BattleEventType.Shield: if (e.amount > 0) { fx.ShieldUp(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield"); } break;
                 case BattleEventType.Taunt: fx.Challenge(feet, h); fx.Hear("boss_land", 0.7f); break;
-                case BattleEventType.Buff: if (raging) { raging = false; break; } fx.Raised(feet, h, e.amount >= 0); if (e.amount >= 0) fx.Hear("buff_up", 0.9f); else if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                case BattleEventType.Buff: if (raging) { raging = false; break; } fx.Raised(feet, h, e.amount >= 0); break;   // silent, up and down (Kyle, 1 Jan): no sound has fitted yet
                 case BattleEventType.Trait:
                     switch (e.text)
                     {
@@ -776,13 +794,21 @@ namespace Aetherweave
                         case "Enraged": case "Fury": raging = true; fx.Enrage(feet, h); fx.Hear("boss_rage", f.u.isBoss ? 0.95f : 0.6f); scam.Shake(f.u.isBoss ? 0.45f : 0.2f); break;
                         case "Counter stance": fx.Poised(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield", 1.2f); break;
                         case "Fire-kissed": fx.Kissed(feet, h); fx.Hear("ember_hit", 0.5f); break;
-                        case "Marked": fx.Marked(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Marked": fx.Marked(feet, h); fx.Hear("marked", 0.9f); break;
                         case "Thorns": fx.Thorned(feet, h); fx.Hear("verdant_hit", 0.5f); break;
-                        case "Poisoned": fx.Poisoned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
-                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                        case "Poisoned": fx.Poisoned(feet, h); fx.Hear("poisoned", 0.9f); break;
+                        case "Paralyzed": case "Stunned": fx.Stunned(feet, h); fx.Hear("stunned", 0.9f); break;
                         case "Sealed": case "Ultimate Sealed": if (e.source != e.target) { fx.Sealed(feet, h); fx.Hear("arcane_hit", 0.7f); } break;   // "Sealed" on himself only says he still is
                         case "Ward": case "Warded": fx.Warded(feet, h, f.u.isHero ? 1f : -1f); if (fx.Once("ward")) AudioManager.I.Sfx("shield", 1.15f); break;
                         case "Regrowth": fx.Healed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal"); break;
+                        case "Shell shut": fx.ShellShut(feet, h); fx.Hear("trick_shell", 0.9f); break;
+                        case "Light eaten": { var m = FigOf(e.source); if (m != null) fx.LightEaten(Chest(f), Chest(m), h); fx.Hear("trick_moth", 0.85f); break; }
+                        case "Quills": { var b = FigOf(e.source); if (b != null) fx.Pricked(b.pos, feet, h); fx.Hear("trick_quills", 0.85f); break; }
+                        case "Glowing": fx.GlowUp(feet, h, 1); fx.Hear("trick_glow", 0.6f); break;
+                        case "Glowing bright": fx.GlowUp(feet, h, 2); fx.Hear("trick_glow", 0.95f); break;
+                        case "Light put out": fx.LightOut(feet, h); fx.Hear("trick_out", 0.85f); break;
+                        case "Scented": fx.Scented(feet, h); fx.Hear("trick_scent", 0.85f); break;
+                        case "Sword raised": fx.SwordUp(feet, h); fx.Hear("trick_sword", 0.9f); break;
                         case "Cleansed": case "Seal lifted": fx.Cleansed(feet, h); if (fx.Once("heal")) AudioManager.I.Sfx("heal", 1.12f); break;
                     }
                     break;
@@ -876,8 +902,9 @@ namespace Aetherweave
                 if (bannerText != null)
                 {
                     float bs = Mathf.Min(hud.BottomScale, 1.6f);
-                    bannerText.rectTransform.localScale = new Vector3(bs, bs, 1f);
-                    bannerText.rectTransform.anchoredPosition = new Vector2(0, Mathf.Max(150f, hud.BottomHeight + 12f));
+                    bs = Mathf.Clamp(hud.TopScale, 0.9f, 1.25f);
+                    bannerPlate.rectTransform.localScale = new Vector3(bs, bs, 1f);
+                    bannerPlate.rectTransform.anchoredPosition = new Vector2(0, -hud.TopInset + 14f);   // under the turn order, off the fighters (Kyle, 1 Jan)
                 }
             }
             PulseTargets();
@@ -885,7 +912,7 @@ namespace Aetherweave
             if (bannerText != null)
             {
                 bannerT -= dt;
-                var c = bannerText.color; c.a = Mathf.Clamp01(bannerT / 0.3f); bannerText.color = c;
+                var c = bannerText.color; c.a = Mathf.Clamp01(bannerT / 0.3f); bannerText.color = c; bannerPlate.gameObject.SetActive(c.a > 0.01f); bannerGroup.alpha = c.a;
             }
         }
 
@@ -913,7 +940,7 @@ namespace Aetherweave
             if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
             ults.Prepare(eng.heroes, Real ? outcome.StageLabel : "battle-stage-beta");
             if (cutIn == null) cutIn = new StageCutIn(root);
-            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); hud.SetAuto(AutoNow); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
+            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); hud.SetAuto(AutoNow ? AutoMode : 0); hud.asked = null; hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
             acting = null; targeting = false; committed = false; ShowTargets(false); paused = false;
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
@@ -1029,7 +1056,9 @@ namespace Aetherweave
                         ShowTargets(true);
                         TeachTurn(u);   // after the targets are known: the aim step points at one
                         hud.ShowCommands(u, eng);   // and after the lent energy
-                        while (!committed && !AutoNow && !ended) yield return null;
+                        peek = ActionKind.Attack;
+                        while (!committed && !AutoNow && !ended) { hud.SetAim(u, selected, peek); yield return null; }
+                        hud.SetAim(null, null, ActionKind.Attack);
                         acting = null; targeting = false;
                         hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
                         TeachDone();
@@ -1038,7 +1067,9 @@ namespace Aetherweave
                     if (!committed)
                     {
                         yield return Wait(0.3f);
+                        eng.keepUlts = AutoMode == 2 && (hud == null || hud.asked != u);
                         kind = eng.AutoAction(u, out target);
+                        eng.keepUlts = false; if (hud != null && hud.asked == u) { if (eng.CanUse(u, ActionKind.Ultimate)) { kind = ActionKind.Ultimate; target = eng.DefaultTarget(u, kind); } hud.asked = null; }
                     }
                     if (target == null || target.dead) target = eng.DefaultTarget(u, kind);
                     if (target != null && !target.isHero) selected = target;
@@ -1115,7 +1146,7 @@ namespace Aetherweave
         Vector3 Head(Fig f) { return f.pos + Right * ((f.u.isHero ? -1f : 1f) * (1.1f * f.scale)) + new Vector3(0f, ChibiH * f.scale * 0.75f + f.hover, 0f); }
 
         /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
-        static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
+        static bool Ranged(BattleUnit u) { return u.Kit ? StageMoves.Ranged(u) : u.backRow; }
 
         /// <summary>The arc and the sound of a melee swing, just before it lands.</summary>
         void SwingAt(Fig a, Fig t, bool heavy)
@@ -1173,7 +1204,7 @@ namespace Aetherweave
         IEnumerator Play(List<BattleEvent> events)
         {
             var arrived = new HashSet<Fig>();   // who has struck from his current spot already (melee)
-            ultBy = ultLunge = skillBy = specialBy = null; raging = false;
+            ultBy = ultLunge = skillBy = specialBy = null; raging = false; swinging = null;
             for (int i = 0; i < events.Count && !ended; i++)
             {
                 var e = events[i];
@@ -1228,7 +1259,7 @@ namespace Aetherweave
                         break;
 
                     case BattleEventType.UltimateCast:
-                        if (sf != null && sf.u.isHero) { yield return Ultimate(sf, e, events, i, arrived); break; }
+                        if (sf != null && sf.u.Kit) { yield return Ultimate(sf, e, events, i, arrived); break; }
                         goto case BattleEventType.SkillCast;
 
                     case BattleEventType.SkillCast:
@@ -1237,7 +1268,7 @@ namespace Aetherweave
                         if (sf == null) break;
                         bool ult = e.type == BattleEventType.UltimateCast;
                         bool special = e.type == BattleEventType.BossSpecial;
-                        VoiceLines.Skill(sf.u.isHero ? sf.u.hero : sf.u.enemy != null ? sf.u.enemy.bossHero : null);
+                        VoiceLines.Skill(sf.u.Kit ? sf.u.hero : sf.u.enemy != null ? sf.u.enemy.bossHero : null);
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text,
                             ult ? (Color)new Color32(255, 214, 100, 255) : special ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         var foe = FirstFoeHit(events, i, e.source);
@@ -1310,11 +1341,18 @@ namespace Aetherweave
                             yield return Wait(0.08f);
                         }
                         else if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), e.text, UI.GoldLight, false);
+                        if (tf != null && e.text == "Sunburst")
+                        {
+                            var row = FoesHit(events, i, e.source, false); Act(tf, "attack"); fx.Sunburst(tf.pos + Vector3.up * tf.hover, Tall(tf), row); fx.Hear("trick_burst", 0.95f);
+                            scam.Shake(0.4f); yield return Wait(0.34f);
+                        }
+                        else if (tf != null && e.text == "Big swing") swinging = e.source;
+                        else if (tf != null && (e.text == "Shell shut" || e.text == "Sword raised" || e.text == "Glowing bright")) yield return Wait(0.45f);   // time to read it
                         if (tf != null && e.text == "Gulp!")
                         {
                             // swallowed whole: he's gone until it spits him out
                             tf.fade = 0f; if (tf.shadow != null) tf.shadow.gameObject.SetActive(false);
-                            Banner("Gulp!", new Color32(255, 190, 120, 255)); AudioManager.I.Sfx("debuff");
+                            Banner("Gulp!", new Color32(255, 190, 120, 255));
                             yield return Wait(0.5f);
                         }
                         else if (tf != null && e.text == "Spat out!")
@@ -1329,7 +1367,7 @@ namespace Aetherweave
                     {
                         if (tf == null) break;
                         // burn and poison bite at the start of his turn: nobody hops over or shoots again for that
-                        bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison");
+                        bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison" || events[i - 1].text == "Quills");
                         // a melee hitter who's already struck someone else hops over to this target first
                         bool under = !bite && ultBy != null && e.source == ultBy && tf.u.isHero != ultBy.isHero, first = under && ultHit.Add(tf);   // under the finisher
                         if (under) { }
@@ -1360,6 +1398,7 @@ namespace Aetherweave
                         else if (first) { }   // the finisher is his hit; more blows on him show as their own
                         else if (e.source != null && e.source == skillBy && tf.u.isHero != skillBy.isHero && skillHit.Add(tf)) fx.SkillHit(Chest(tf), tf.pos, Tall(tf), el, big, sf == null || Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
                         else fx.Impact(Chest(tf), tf.pos, el, big, sf == null || sf == tf ? !tf.u.isHero : Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
+                        if (swinging != null && e.source == swinging) { swinging = null; fx.BigSwing(Chest(tf), tf.pos, Tall(tf)); fx.Hear("trick_swing", 0.95f); scam.Shake(0.45f); }
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
                         if (e.weak) { TeachWeak(e.source, e.target); fx.Hear("weak_hit", 0.85f); }
@@ -1501,7 +1540,7 @@ namespace Aetherweave
         {
             var u = acting;
             if (u == null || committed || paused || !eng.CanUse(u, k)) return;
-            if (Refused(k)) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
+            if (Refused(k)) { AudioManager.I.Sfx("click", 0.8f); return; }   // the lesson asks for one move
             if (k == ActionKind.Defend) { Commit(k, null); return; }
             var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
             Commit(k, aim);   // one tap (owner, 23 Dec): on the picked enemy if this move can reach him, else its usual target
@@ -1603,8 +1642,9 @@ namespace Aetherweave
         IEnumerator Ultimate(Fig sf, BattleEvent e, List<BattleEvent> events, int i, HashSet<Fig> arrived)
         {
             var u = sf.u;
-            bool first = !ultUsed.Contains(u);
+            bool ours = u.isHero, first = ours && !ultUsed.Contains(u);   // a Threadbound's is always the short version
             ultUsed.Add(u);
+            var word = ours ? new Color32(255, 214, 100, 255) : new Color32(206, 160, 255, 255);
             string name = string.IsNullOrEmpty(e.text) ? "Ultimate" : e.text;
             bool leaps; var foe = FirstFoeAnyway(events, i, u, out leaps);   // a flurry or a charge reports its leap first
             var foeF = FigOf(foe);
@@ -1621,18 +1661,20 @@ namespace Aetherweave
                     OpenEmblem(sf, 2.15f);   // it stays behind him through the cut-in
                     yield return Wait(0.75f);
                     Sprite art = u.hero != null ? u.hero.FullBody(Emotion.Serious) : null;
-                    yield return cutIn.Play(art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, HitColour(u), () => Speeds[speedIdx]);
+                    AudioManager.I.Sfx("whoosh");
+                    string tune = "banner_" + u.element.ToString().ToLowerInvariant(); fx.Hear(tune, 0.9f);   // leaves, fire, water, a bell or a hum
+                    yield return cutIn.Play(u.hero != null ? u.hero.id : null, art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, u.hero != null ? u.hero.title : "", name, u.element, EmblemFor(sf), u.hero != null && u.hero.rarity >= 5, () => Speeds[speedIdx], () => { if (fx != null) fx.Hear(tune + "_out", 0.85f); });
                 }
                 else
                 {
-                    Banner(name, new Color32(255, 214, 100, 255));
+                    Banner(name, word); if (!ours) fx.Hear("boss_warn", 0.7f);
                     scam.Shot(Chest(sf), 0.65f, -8f, -4f, 0.88f, 0.2f, 0.25f, 0.4f);
                     Act(sf, "ultimate");
                     OpenEmblem(sf, 0.95f);
                     yield return Wait(0.65f);
                 }
             }
-            else Banner(name, new Color32(255, 214, 100, 255));
+            else Banner(name, word);
 
             // the leap
             if (foeF != null)
@@ -1642,21 +1684,21 @@ namespace Aetherweave
                 yield return Travel(sf, true);
                 if (Ranged(u)) { sf.pos += Vector3.up * 0.9f; }   // he hangs in the air while he unleashes it
                 // the wide shot as it lands
-                scam.Hold((GroupCentre(false) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
+                scam.Hold((GroupCentre(!ours) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
                 Act(sf, "ultimate");
                 var foes = FoesHit(events, i, u, true);
                 if (sf.actor != null && sf.actor.set.data.ultfx == "cardring") fx.Volley(Chest(sf), foes, ChibiH);
-                float big = 1f; foreach (var t in figs) if (!t.u.isHero && ultHit.Contains(t)) big = Mathf.Max(big, t.scale);
+                float big = 1f; foreach (var t in figs) if (t.u.isHero != ours && ultHit.Contains(t)) big = Mathf.Max(big, t.scale);
                 ultHit.Clear(); ultBy = u; if (leaps) ultLunge = u;
-                fx.Finisher(foes, ChibiH * Mathf.Min(1.5f, big), u.element, true);
+                fx.Finisher(foes, ChibiH * Mathf.Min(1.5f, big), u.element, ours);
                 yield return Wait(StageFx.FinisherLead);
             }
             else
             {
                 // an Ultimate for allies (heals, shields): he rises where he stands
-                scam.Hold(GroupCentre(true), 1.0f, -6f, 0f, 1f, 0.3f);
+                scam.Hold(GroupCentre(ours), 1.0f, -6f, 0f, 1f, 0.3f);
                 Act(sf, "ultimate");
-                var team = new List<Vector3>(); foreach (var t in figs) if (t.u.isHero && !t.u.dead && t.fade > 0.5f) team.Add(t.pos);
+                var team = new List<Vector3>(); foreach (var t in figs) if (t.u.isHero == ours && !t.u.dead && t.fade > 0.5f) team.Add(t.pos);
                 fx.Blessing(team, ChibiH, EmblemFor(sf), u.element);
                 yield return Wait(0.6f);
             }
@@ -1771,17 +1813,23 @@ namespace Aetherweave
             hud.TopLeft = topLeft;
             hud.TargetScale = BattleStageLayout.Current.hudScale;
             hud.OnCommand = OnCommand;
-            hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
+            hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); else if (AutoNow && AutoMode == 2) { hud.asked = hud.asked == b ? null : b; Haptics.Tick(); AudioManager.I.Sfx("click"); } };
+            hud.OnPeek = k => peek = k;
+            hud.OnCard = () => { if (finished || ended || teaching || paused) return false; paused = true; return true; };   // it goes on when the card closes (Update)
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
             hud.OnAuto = () =>
             {
                 if (teaching && !review && (practice || Tutorial.Active) && !(stepOn && step == Teach.Auto)) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
-                if (teaching) { EndLesson(); Auto = true; } else Auto = !Auto;
-                hud.SetAuto(AutoNow);
+                if (teaching) { EndLesson(); AutoMode = 1; } else AutoMode = (AutoMode + 1) % 3;
+                hud.SetAuto(AutoNow ? AutoMode : 0);
+                if (AutoNow && AutoMode == 2) GameRoot.I.Toast("Auto saves Ultimates. Tap a glowing portrait to use one.");
             };
             hud.OnPause = PauseMenu;
-            bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
-            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
+            bannerPlate = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.RoundedSmall, "MoveName"); bannerPlate.raycastTarget = false; UI.Trim(bannerPlate, UI.Gold);
+            UI.Place(bannerPlate.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(400, 62)); bannerGroup = bannerPlate.gameObject.AddComponent<CanvasGroup>(); bannerGroup.blocksRaycasts = false;
+            bannerText = UI.Text(bannerPlate.transform, "", 38, UI.GoldLight, TextAnchor.MiddleCenter, true);
+            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 60)); bannerText.raycastTarget = false; bannerText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            bannerPlate.gameObject.SetActive(false);
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
             bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();
@@ -1793,7 +1841,8 @@ namespace Aetherweave
         void Banner(string s, Color c)
         {
             if (bannerText == null || string.IsNullOrEmpty(s)) return;
-            bannerText.text = s; c.a = 1f; bannerText.color = c; bannerT = 1.4f;
+            bannerText.text = s; c.a = 1f; bannerText.color = c; bannerT = 1.4f; bannerPlate.gameObject.SetActive(true); bannerGroup.alpha = 1f;
+            bannerPlate.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(bannerText.preferredWidth + 90f, 240f, 1100f), 62);
         }
 
         void Row(Transform parent, int i, string label, System.Action minus, System.Action plus)

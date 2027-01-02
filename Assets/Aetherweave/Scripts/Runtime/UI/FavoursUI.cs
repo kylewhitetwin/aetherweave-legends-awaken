@@ -17,7 +17,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(960);
             GameRoot.ModalTitle(m, "Favours");
             var today = Favours.Today();
-            GameRoot.ModalText(m, "Two a day. Pick who helps.", 22, UI.Mute);
+            GameRoot.ModalText(m, "Pick who helps.", 22, UI.Mute);
             var list = HearthScene.ListIn(m, today.Count);
             foreach (var f in today)
             {

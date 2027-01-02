@@ -42,6 +42,8 @@ namespace Aetherweave
         public bool isBoss;
         [Tooltip("A hero fought as a boss. Their ultimate becomes the boss special.")]
         public CharacterData bossHero;
+        [Tooltip("A Threadbound: he fights with every move of the hero above instead of a monster's (BattleShadows.cs).")]
+        public bool threadbound;
         public string bossSkillName = "Crushing Blow";
         public BattleEffect effect;
 
@@ -84,6 +86,12 @@ namespace Aetherweave
                 case MonsterTrait.Gale: return "Wind of Knives: strips your team's shields and boosts and cuts everyone for " + p + "% power. Every third turn it has to land, and takes " + Mathf.RoundToInt(BattleEngine.LandedDamage * 100) + "% more damage.";
                 case MonsterTrait.Swallow: return "Gulp: every third turn it swallows a hero whole. He's back after his turn, or as soon as you've hurt it enough.";
                 case MonsterTrait.Hoard: return "Stolen Hearts: he deals " + p + "% more damage for each scarab of his that carries a heart. When he is badly hurt, the fallen ones get up again.";
+                case MonsterTrait.Lure: return "Drawn to Light: flies at the hero with the fullest Ultimate and eats " + p + "% of it. Use the Ultimate before it does.";
+                case MonsterTrait.Shell: return "Shut Shell: every third turn it shuts instead of attacking, and hits do " + p + "% less. Poison and burn still get in.";
+                case MonsterTrait.Quills: return "Quills: close-range heroes who hit it with an Attack or Skill are pricked. Ranged heroes are safe.";
+                case MonsterTrait.Sunblast: return "Soaks Up Sun: glows for two turns, then burns your whole front row. An Arcane hit puts the light out.";
+                case MonsterTrait.Scent: return "The Scent: its bite marks a hero. Every hound goes for him and hits " + p + "% harder, until he guards.";
+                case MonsterTrait.BigSwing: return "Big Swing: raises his sword a turn early, then strikes for " + p + "% power. Guard, or stop it with a stun or a seal.";
                 case MonsterTrait.Sneeze: return "Sneeze: " + c + "% chance per hit to stun the target for a turn.";
             }
             return "No trait.";

@@ -7,6 +7,8 @@ namespace Aetherweave
     [Serializable]
     public class TowerFloor
     {
+        [Tooltip("What this floor's team is called (Starlit Ascent). Empty: just its number.")]
+        public string title;
         [Tooltip("The battle: waves, level and background.")]
         public StageData stage;
         [Tooltip("Single-element towers: the only element allowed on this floor.")]

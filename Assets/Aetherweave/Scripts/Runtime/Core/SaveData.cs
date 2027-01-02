@@ -8,6 +8,8 @@ namespace Aetherweave
     {
         public string id;
         public int level = 1, xp, awakening, bond, bondPoints, costume;
+        /// <summary>Battles won with him in the team (counted since 1 Jan 2027): who fought beside you most comes to your birthday party.</summary>
+        public int fights;
         /// <summary>Star tier reached by ascension (0 = the hero's birth rarity). A 3-star at its max rank becomes 4 (then 5),
         /// and its ascension rank (awakening) starts again at +0. See Ascension.Tier.</summary>
         public int stars;
@@ -123,6 +125,13 @@ namespace Aetherweave
         public int pulls;
         /// <summary>Banners that mix in weapons: a 4-star weapon makes the next 4-star a hero.</summary>
         public bool next4Hero;
+    }
+
+    /// <summary>Your matches at the Great Ball Court (BallCourt): against this hero (card id), and side by side with him.</summary>
+    [Serializable]
+    public class CourtScore
+    {
+        public string id; public int won, lost, withWon, withLost; public bool ring;
     }
 
     [Serializable]
@@ -298,12 +307,30 @@ namespace Aetherweave
         public string hearthPin = "";
         public List<string> hearthKnown = new List<string>();
         public List<string> hearthNews = new List<string>();
+        /// <summary>The heroes found at their own places today on the Hearth's city map (HearthCity; card ids), and the day.</summary>
+        public List<string> cityFound = new List<string>();
+        public string cityFoundDay = "";
+        /// <summary>The ball court's record, and the day its first match last gave bond (BallCourt).</summary>
+        public List<CourtScore> court = new List<CourtScore>();
+        public string courtDay = "";
+        /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
+        public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
+        public bool roomReady;
+        /// <summary>The day's visitor there, the last day somebody came, whose room scene has brought him already, and the bond levels that are no news ("card:level").</summary>
+        public string roomDay = "", roomVisitor = "", roomLast = "", roomMet = "";
+        /// <summary>Your birthday parties (RoomParty): the years that have a reed in the bundle, the day of the last wish, and the day's guests.</summary>
+        public List<int> yearReeds = new List<int>();
+        public string partyDay = "", partyListDay = "";
+        public List<string> partyGuests = new List<string>();
+        public List<string> roomCalled = new List<string>(), roomBonds = new List<string>();
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>
         public List<string> keepsakesTold = new List<string>();
         /// <summary>Favours (Favours.cs): the day they count for, the ones done and the heroes (card ids) who helped that day, and how
         /// often each pair has done its own pair favours together ("kusi+tavi"; kept for good, it opens their pair scenes).</summary>
         public string favourDay = "";
+        /// <summary>The town story that waits (Favours.Now) and the day from which it does.</summary>
+        public string storyNow = "", storyFrom = "";
         public List<string> favoursDone = new List<string>();
         public List<string> favourHelpers = new List<string>();
         public List<PurchaseCount> favourPairs = new List<PurchaseCount>();

@@ -26,7 +26,8 @@ namespace Aetherweave
         const int TilesX = 8, TilesY = 5;
         const float FrameM = 0.55f;                         // the paper's margin round the map window (parchment units)
         const float FoldBand = 1.3f;                        // relief folds flat over this last stretch before the frame
-        const float MaxS = 1.45f, ChapterS = 1f;
+        const float ChapterS = 1f;
+        float MaxS { get { return hearth ? 2.1f : 1.45f; } }   // the Hearth's city map comes closer
         static float MinS { get { return city != null ? Mathf.Max((MapH - 2f * FrameM) / WorldH, (MapW - 2f * FrameM) / WorldW) : (MapH - 2f * FrameM) / WorldH; } }   // zoomed right out: the whole world; a city's plan always fills the window
 
         Transform worldRoot;
@@ -394,6 +395,7 @@ namespace Aetherweave
         {
             var es = EventSystem.current;
             if (GameRoot.I.ModalOpen) { dragging = false; return; }   // the stage card is up
+            if (hearth && findPanel != null) { dragging = false; return; }   // the list of people scrolls, not the map
             float paperPerPixel = 2f * dist * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height);
             if (Input.touchCount >= 2)
             {

@@ -37,8 +37,13 @@ namespace Aetherweave
             public float delay;             // waits this long before it appears
             public bool along, flip;        // turned along its velocity; mirrored
             public bool foot;               // pos is its bottom edge: it stands on the ground and grows up
+            public Rider on;                // moves along with this fighter
             public float pop;               // reaches its full size this far into its life, with a little overshoot, and stays there
         }
+
+        /// <summary>A fighter's step this frame: what he was given on the move goes with him (Kyle's film, 1 Jan: a stance stayed beside the boss while he hopped home).</summary>
+        public class Rider { public Vector3 at, step; }
+        public Rider On;   // set while effects that belong to one fighter are made
 
         class Batch
         {
@@ -160,6 +165,7 @@ namespace Aetherweave
         void Add(P p)
         {
             if (parts.Count >= MaxParts) return;
+            if (On != null && p.on == null) p.on = On;
             parts.Add(p);
         }
 
@@ -311,14 +317,14 @@ namespace Aetherweave
             n.age = 0f; n.life = big ? 1.15f : 0.95f;
             n.driftX = R(-18f, 18f);
             // numbers landing on the same fighter at about the same time stack upward instead of overlapping
-            int stack = 0;
+            int stack = 0; float under = 0f;
             for (int i = 0; i < nums.Count; i++)
             {
                 var o = nums[i];
-                if (o == n || !o.active || o.age > 0.35f) continue;
-                if ((o.world - worldPos).sqrMagnitude < 1.5f * 1.5f) stack++;
+                if (o == n || !o.active || (o.world - worldPos).sqrMagnitude >= 1.5f * 1.5f) continue;
+                if (o.age <= 0.35f) stack++; else if (o.life - o.age > 0.15f) under = Mathf.Min(under, o.lift - (big || o.big ? 56f : 44f));   // one already up there: this one stops below it
             }
-            n.lift = stack * (big ? 62f : 46f);
+            n.lift = stack > 0 ? stack * (big ? 62f : 46f) : Mathf.Max(under, -88f);
             n.active = true;
             n.rt.SetAsLastSibling();
             n.rt.gameObject.SetActive(false);   // shown on the next Tick, once it has a screen position
@@ -338,6 +344,7 @@ namespace Aetherweave
             {
                 var p = parts[i];
                 if (p.oneFrame) { Draw(ref p, eye); parts[i] = parts[parts.Count - 1]; parts.RemoveAt(parts.Count - 1); continue; }
+                if (p.on != null) p.pos += p.on.step;
                 if (p.delay > 0f) { p.delay -= dt; parts[i] = p; continue; }
                 p.age += dt;
                 if (p.age >= p.life) { parts[i] = parts[parts.Count - 1]; parts.RemoveAt(parts.Count - 1); continue; }
@@ -487,6 +494,7 @@ namespace Aetherweave
                     n.rt.gameObject.SetActive(false);
                     continue;
                 }
+                if (local.x > 0f) local.y = Mathf.Min(local.y, hud.rect.height * 0.5f - 375f);   // a tall boss: his words and numbers stop below his long bar
                 float t = n.age;
                 // pop: 0.45 -> 1.25 in 0.08 s, settle to 1 by 0.2 s
                 float s = t < 0.08f ? Mathf.Lerp(0.45f, n.big ? 1.32f : 1.22f, t / 0.08f)

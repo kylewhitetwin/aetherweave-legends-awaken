@@ -19,7 +19,7 @@ namespace Aetherweave
         public const int Spots = 3;
 
         /// <summary>The word on his card and nameplate.</summary>
-        public static string Label(News n) { return n == News.None ? "" : n == News.Final ? "Scene" : n.ToString(); }
+        public static string Label(News n) { return n == News.None ? "" : n == News.Final ? "Scene" : n == News.Favour ? "Needs you" : n.ToString(); }
 
         /// <summary>A steady number for today: the same all day, different tomorrow.</summary>
         public static int Roll(string what)
@@ -91,6 +91,45 @@ namespace Aetherweave
             return best;
         }
 
+        /// <summary>He has a new scene and you can watch it today: pair scenes always, his own ones until the day's scene is used.</summary>
+        public static bool SceneNow(CharacterData c)
+        {
+            var n = For(c);
+            if (n != News.Scene && n != News.Final) return false;
+            if (!LodgeCityScreen.InviteSpentToday) return true;
+            var own = Game.Card(c.id) + ":pair:";
+            return Game.Save.hearthNews != null && Game.Save.hearthNews.Exists(k => k.StartsWith(own, System.StringComparison.Ordinal));
+        }
+
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] static string calledFor;
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] static bool calls;
+
+        /// <summary>The red dot on Heroes and on the Hearth's tab (Kyle, 1 Jan): a new scene you can watch today, somebody in your room
+        /// you haven't been in to see, or a keepsake you haven't looked at. Only with the city map.</summary>
+        public static bool Calls()
+        {
+            var s = Game.Save;
+            if (s == null || !HearthCity.On || !Unlocks.Has(Feature.Interact)) return false;
+            // worked out again only when something it depends on has changed
+            int bonds = 0; foreach (var c in Game.OwnedCharacters()) { var o = Game.Owned(c.id); if (o != null) bonds += o.bond; }
+            string key = Game.Today + "|" + s.cleared.Count + "|" + bonds + "|" + (s.seenScenes != null ? s.seenScenes.Count : 0) + "|" + (s.hearthNews != null ? s.hearthNews.Count : 0) + "|" + (s.hearthKnown != null ? s.hearthKnown.Count : 0)
+                + "|" + s.readStories.Count + "|" + (s.roomSeen != null ? s.roomSeen.Count : 0) + "|" + s.roomReady + "|" + s.roomMet + "|" + LodgeCityScreen.InviteSpentToday + YourRoom.TestVisit + RoomParty.Test + TestMode.On;
+            if (key == calledFor) return calls;
+            calledFor = key;
+            return calls = (YourRoom.Visitor() != null && s.roomMet != Game.Today) || YourRoom.AnyNew || SceneWaits();
+        }
+
+        /// <summary>A scene that is news, or will be at your next visit, and can be watched today.</summary>
+        static bool SceneWaits()
+        {
+            var s = Game.Save; var l = Game.OwnedCharacters();
+            if (l.Exists(SceneNow)) return true;
+            if (TestMode.On || !s.hearthVisited || s.hearthKnown == null) return false;
+            bool spent = LodgeCityScreen.InviteSpentToday; var known = new HashSet<string>(s.hearthKnown);
+            foreach (var c in l) foreach (var id in Unwatched(c)) if ((!spent || id.StartsWith("pair:", System.StringComparison.Ordinal)) && !known.Contains(Key(c, id))) return true;
+            return false;
+        }
+
         // ---------- the pinned favourite ----------
 
         public static bool Pinned(CharacterData c) { return c != null && !string.IsNullOrEmpty(Game.Save.hearthPin) && Game.Save.hearthPin == Game.Card(c.id); }
@@ -114,6 +153,7 @@ namespace Aetherweave
             var l = Game.OwnedCharacters();
             foreach (var c in l) news[c.id] = For(c);
             l.RemoveAll(c => Favours.AskedBy(c) && !Pinned(c));   // he's waiting with the others who need a favour
+            l.RemoveAll(HearthCity.Away);   // the city map (beta): he's at his own place
             l.Sort((a, b) =>
             {
                 bool pa = Pinned(a), pb = Pinned(b);
@@ -131,7 +171,7 @@ namespace Aetherweave
         /// from the day's draw. Never somebody by the fire or asking a favour. Null when fewer than two are left.</summary>
         public static List<CharacterData> PairHere(List<CharacterData> fire)
         {
-            var free = Game.OwnedCharacters().FindAll(c => !fire.Contains(c) && !Favours.AskedBy(c));
+            var free = Game.OwnedCharacters().FindAll(c => !fire.Contains(c) && !Favours.AskedBy(c) && !HearthCity.Away(c));
             List<CharacterData> best = null; int score = -1;
             foreach (var w in LodgeCityScreen.WrittenPairs())
             {

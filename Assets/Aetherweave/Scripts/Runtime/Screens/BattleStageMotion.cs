@@ -268,7 +268,7 @@ namespace Aetherweave
         public static MoveStyle StyleFor(BattleUnit u)
         {
             if (u == null) return MoveStyle.Steady;
-            if (u.isHero)
+            if (u.Kit)
             {
                 switch (u.cls)
                 {

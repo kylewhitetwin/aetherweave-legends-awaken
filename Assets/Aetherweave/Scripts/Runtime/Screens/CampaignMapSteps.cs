@@ -29,7 +29,7 @@ namespace Aetherweave
                 bool open = act == 0 || Game.Act2Started;
                 var b = UI.Button(root, act == 0 ? "Act I" : "Act II", () =>
                 {
-                    if (!open) { GameRoot.I.Toast("Act II opens after " + Game.DB.act2StartsAfter); AudioManager.I.Sfx("debuff"); return; }
+                    if (!open) { GameRoot.I.Toast("Act II opens after " + Game.DB.act2StartsAfter); AudioManager.I.Sfx("click", 0.8f); return; }
                     ShowAct(act);
                 }, act == actShown ? BtnStyle.Gold : BtnStyle.Dark, 27);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(8f, -124f - i * 106f), new Vector2(172f, 100f));
@@ -157,7 +157,7 @@ namespace Aetherweave
             if (hops.Count > 0 || journey != null || cityWalk != null) { FinishTrip(); return; }
             int stage; var to = StepTo(dir, out stage);
             if (to == null) { GameRoot.I.Toast(dir < 0 ? "This is the first mission" : "This is the last mission" + (city != null ? " here" : "")); return; }
-            if (!StoneOpen(stage)) { var prev = StageBefore(stage); GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet"); AudioManager.I.Sfx("debuff"); return; }
+            if (!StoneOpen(stage)) { var prev = StageBefore(stage); GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet"); AudioManager.I.Sfx("click", 0.8f); return; }
             openAfterHops = -1; openDelay = 0f;
             cardOnArrival = stage; homeStage = city == null && CityOf(to.s) != null ? stage : -1;
             if (to.index == tokenAt) return;

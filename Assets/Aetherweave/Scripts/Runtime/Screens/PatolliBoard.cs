@@ -474,7 +474,7 @@ namespace Aetherweave
             if (!best.open)
             {
                 GameRoot.I.Toast(best.trial ? "Clear every mission before the trials" : "Clear the previous mission first");
-                AudioManager.I.Sfx("debuff");
+                AudioManager.I.Sfx("click", 0.8f);
                 return;
             }
             if (best.node == tokenNode) { AudioManager.I.Sfx("choice"); OpenSpot(best); return; }

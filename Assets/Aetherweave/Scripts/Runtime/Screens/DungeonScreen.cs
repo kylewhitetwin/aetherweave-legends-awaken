@@ -275,13 +275,13 @@ namespace Aetherweave
         }
 
         /// <summary>An enemy's face in a ring (a hero boss: his bust in the Threadbound violet).</summary>
-        static RectTransform Face(Transform p, EnemyData e, float x, float y, float size, Color edge, bool dim = false)
+        internal static RectTransform Face(Transform p, EnemyData e, float x, float y, float size, Color edge, bool dim = false)
         {
             var node = UI.Node(e.displayName, p); At(node, x, y, size, size);
             var back = UI.Image(node, new Color32(36, 26, 44, 255), UI.Circle, "Back"); back.raycastTarget = false; UI.Fill(back.rectTransform);
             back.gameObject.AddComponent<Mask>().showMaskGraphic = true;
             var art = UI.Image(back.transform, Color.white, null, "Art"); art.raycastTarget = false;
-            if (e.bossHero != null) { Widgets.FrameFace(art, e.bossHero, size); art.color = ChibiSet.ThreadTint; }
+            if (e.bossHero != null) { Widgets.FrameFace(art, e.bossHero, size); art.color = e.threadbound ? e.tint : ChibiSet.ThreadTint; }
             else
             {
                 art.sprite = e.portrait; art.type = Image.Type.Simple; art.color = e.portrait != null ? e.tint : Color.clear;

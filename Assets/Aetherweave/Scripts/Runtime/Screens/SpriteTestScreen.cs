@@ -880,7 +880,7 @@ namespace Aetherweave
                 Burst(Stage(HomeX, 170), 120, 1.9f, FxCol, 0.6f, 1.3f, 0.025f, 0.06f, -0.2f);
                 Snd("ult");
             }
-            if (Once("stun", tau, S("stunned"))) { foeJabTau = tau - 0.12f; shake = 7; Burst(Stage(HomeX + 40, 170), 18, 1.0f, UI.Amethyst, 0.2f, 0.45f, 0.025f, 0.05f); Pop(Stage(HomeX, 340), "STUNNED", UI.Amethyst, false, 34); Snd("debuff"); }
+            if (Once("stun", tau, S("stunned"))) { foeJabTau = tau - 0.12f; shake = 7; Burst(Stage(HomeX + 40, 170), 18, 1.0f, UI.Amethyst, 0.2f, 0.45f, 0.025f, 0.05f); Pop(Stage(HomeX, 340), "STUNNED", UI.Amethyst, false, 34); }
             if (Once("lowhp", tau, S("lowhp") + 0.05f)) { Pop(Stage(HomeX, 340), "LOW HP", UI.Red, false, 30); Snd("weak"); }
             float dn = S("downed");
             if (Once("downhit", tau, dn)) { shake = 10; foeJabTau = tau - 0.12f; Burst(Stage(HomeX + 40, 170), 20, 1.1f, UI.Amethyst, 0.25f, 0.6f, 0.025f, 0.05f); Snd("hit"); }

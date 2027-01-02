@@ -17,7 +17,8 @@ namespace Aetherweave
     /// </summary>
     public partial class HearthScreen : GameScreen
     {
-        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
+        public override AudioClip MusicClip { get { return HearthCity.On ? HearthSounds.Music("The Plaza") : Game.DB.LodgeMusic; } }
+        public override AudioClip PlaceSound { get { return HearthCity.On ? HearthSounds.Place("The Plaza") : null; } }
 
         class Standing { public CharacterData c; public RectTransform art; public float x, phase; }
 
@@ -46,7 +47,7 @@ namespace Aetherweave
             views.Clear(); heard.Clear();
             if (pair != null) views.Add(HearthPlaces.View.Pair);
             views.Add(HearthPlaces.View.Middle);
-            if (Favours.Here().Count > 0) views.Add(HearthPlaces.View.Favours);
+            if (Favours.Here().Count > 0 && !HearthCity.On) views.Add(HearthPlaces.View.Favours);
             at = views.IndexOf(back.HasValue && views.Contains(back.Value) ? back.Value : HearthPlaces.View.Middle); back = null; slide = 1f;
             // the views side by side on one strip that slides
             strip = UI.Node("Views", root);
@@ -212,7 +213,7 @@ namespace Aetherweave
                 else { var t = Favours.Look(StoryPlayer.NpcKey(f.asker)); if (t != null) { s = Citizens.Full(t.key); tall = t.height; } }
                 Action ask = () => { if (!done && (player == null || !player.Playing)) FavoursUI.Ask(f, Send, false); };
                 if (s != null) Figure(view, s, x, Room * Mathf.Clamp(tall / 1.9f, 0.6f, 1f), done ? new Color(0.72f, 0.7f, 0.74f, 1f) : Color.white, ask);
-                AskerPlate(view, (done ? "<color=#ffd36a>✓</color>  " : "") + Favours.AskerName(f), x, done ? null : "Favour", ask);
+                AskerPlate(view, (done ? "<color=#ffd36a>✓</color>  " : "") + Favours.AskerName(f), x, done ? null : "Needs you", ask);
             }
         }
 
@@ -252,7 +253,7 @@ namespace Aetherweave
         void Backdrop(RectTransform view, HearthPlaces.View v)
         {
             bool act2 = Hearth.Act2;
-            var now = HearthPlaces.At(DateTime.Now.Hour);
+            var now = HearthCity.Time;
             var catcher = UI.Image(view, new Color(0, 0, 0, 0), UI.White, "Swipe"); catcher.raycastTarget = true; UI.Fill(catcher.rectTransform);
             Texture2D art = null; Color light; tone = Color.white;
             foreach (var n in HearthPlaces.ViewArt(act2, v, now, out light)) { art = Resources.Load<Texture2D>("Hearth/bg_" + n); if (art != null) break; }
@@ -333,7 +334,12 @@ namespace Aetherweave
             var keep = UI.Button(root, "Keepsakes", () => { if (player == null || !player.Playing) KeepsakesUI.Show(); }, BtnStyle.Dark, 28);
             UI.Place((RectTransform)keep.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 16), new Vector2(230, 104));
             // the favour board (step 5): how many are left today on a red badge
-            if (Favours.Today().Count > 0)
+            if (HearthCity.On)   // the city map (beta): favours are asked round the city, so the map's button stands here
+            {
+                var map = UI.Button(root, "‹ City", () => { if (player == null || !player.Playing) GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Gold, 28);
+                UI.Place((RectTransform)map.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 16), new Vector2(230, 104));
+            }
+            else if (Favours.Today().Count > 0)
             {
                 var fav = UI.Button(root, "Favours", () => { int f = views.IndexOf(HearthPlaces.View.Favours); if (f >= 0 && at != f) Look(f); else if (player == null || !player.Playing) FavoursUI.Board(Send); }, BtnStyle.Dark, 28);
                 UI.Place((RectTransform)fav.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-282, 16), new Vector2(230, 104));
@@ -429,7 +435,7 @@ namespace Aetherweave
             UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 30), -1, 104);
             UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 30), -1, 104);
             bool pinned = HearthDay.Pinned(c);
-            UI.Size(UI.Button(m, pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
+            UI.Size(UI.Button(m, HearthCity.On ? (pinned ? "Let somebody else greet me" : "Always greet me") : pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }

@@ -224,6 +224,14 @@ namespace Aetherweave
             { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
             { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
+            // approved by Kyle, 1 Jan 2027
+            { "ari", new[] { "Ha! Straight down the river!", "Good arm, little Weaver! You should row.", "The whole crew heard that one!", "Sunk! Ha! Well played." } },
+            { "kusi", new[] { "Delivered!", "Oh, that one got past me. Nice!", "I'm tying a knot for this one.", "Good game! Soup after?" } },
+            { "nilo", new[] { "Did you see the light on that one?", "Lovely curve. I forgot to move.", "I won? I was mostly watching the wall.", "Gravity took their side." } },
+            { "pizo", new[] { "Snatched it!", "Hey! I had that. Nearly.", "That's five! Or six. I win.", "I smelled that coming. Still missed." } },
+            { "tavi", new[] { "It went in? It went in!", "Eep! Too fast!", "I won! Who do I tell first?", "My legs did their best." } },
+            { "tzayul", new[] { "Hear ye! A point for me!", "Hear ye! A p-point for you.", "Hear ye! The winner is ME!", "Hear ye... I lost. That's all." } },
+            { "xico", new[] { "Guard your left.", "Good. Do it again.", "I've had harder mornings in the maize.", "Fair beating. I'll remember it." } },
         };
 
         // Mateo and Noct, approved by the owner 20 Dec ("Mateo and Noct: personal areas")
@@ -464,9 +472,58 @@ namespace Aetherweave
             return keep.Count > 0 ? keep.ToArray() : null;
         }
 
+        /// <summary>Ari's lines at the Racing Reach (afternoon). Approved by Kyle, 1 Jan 2027.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] AriReach =
+        {
+            L(Emotion.Happy, "There she is! Flat, straight, no rocks. A river for babies! I love it."),
+            L(Emotion.Neutral, "Hear that? Thump, and pull. You don't learn it with your ears."),
+            L(Emotion.Neutral, "I put my hand in first, always. You say hello before you climb in."),
+            L(Emotion.Happy, "Twenty paddles at home. Here I count ducks. The ducks don't keep time."),
+        };
+
+        /// <summary>Tzayul's lines in the Drum Loft (afternoon). Approved by Kyle, 1 Jan 2027.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] TzayulLoft =
+        {
+            L(Emotion.Serious, "Mind the third drum. It's in a mood."),
+            L(Emotion.Embarrassed, "I've got oil on my feathers again. It's a herald's shine. That's what I'm calling it."),
+            L(Emotion.Happy, "You can see the whole plaza from here. Everyone looks like they need an announcement."),
+            L(Emotion.Neutral, "I'm not allowed to hit the big one. I've asked. I ask every day."),
+        };
+
+        /// <summary>Kemmet's lines on the Palace Terrace (afternoon and late evening). Approved by Kyle, 1 Jan 2027.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] KemmetTerrace =
+        {
+            L(Emotion.Neutral, "Sit. There's nothing to do here. I recommend it."),
+            L(Emotion.Happy, "I've been watching that cloud. It has no plans at all. I admire it."),
+            L(Emotion.Neutral, "People wave from down there. I wave back. I'm told that's the whole of it."),
+            L(Emotion.Happy, "I used to know people only at the end. It's nicer to start in the middle."),
+        };
+
         // id -> { day lines, night lines }
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
         {
+            // ---------- the seven who had none (approved by Kyle, 1 Jan 2027) ----------
+            { "ari", new[] {
+                new[] { L(Emotion.Happy, "Everyone here carries things on their backs. Get a boat! Get ten boats!"), L(Emotion.Happy, "I've been greeted nine times this morning. I've hugged eight. One got away.") },
+                new[] { L(Emotion.Happy, "Quiet city tonight. I could fix that."), L(Emotion.Neutral, "Lights on the water. Now that looks like home.") } } },
+            { "kusi", new[] {
+                new[] { L(Emotion.Happy, "I took the long way. I also took the short way. I had time."), L(Emotion.Happy, "Ask me the quickest way anywhere. Go on. Anywhere!") },
+                new[] { L(Emotion.Neutral, "Roads are best at night. Nobody in front of you but the moon."), L(Emotion.Happy, "My feet say stop. My feet don't get a vote.") } } },
+            { "nilo", new[] {
+                new[] { L(Emotion.Serious, "See that wall? Blank. It's keeping me up at night."), L(Emotion.Happy, "I walked here on the ceiling. Mostly.") },
+                new[] { L(Emotion.Happy, "Torchlight's a good yellow. Wobbly, but good."), L(Emotion.Neutral, "Everything's blue now. I respect blue. We're not close.") } } },
+            { "pizo", new[] {
+                new[] { L(Emotion.Happy, "Somebody's grilling something. Three streets over. Walk faster."), L(Emotion.Embarrassed, "I'm not following that basket. It's going my way.") },
+                new[] { L(Emotion.Neutral, "Market's shut. Smells aren't."), L(Emotion.Embarrassed, "I've got something in my pocket for you. ...It was in there earlier.") } } },
+            { "tavi", new[] {
+                new[] { L(Emotion.Embarrassed, "I can't stop long. I can stop a bit. How long is a bit?"), L(Emotion.Neutral, "I know every hole in every wall here. In case. Always in case.") },
+                new[] { L(Emotion.Surprised, "Was that an owl? Tell me that wasn't an owl."), L(Emotion.Neutral, "All quiet. I checked. I'll check again in a minute.") } } },
+            { "tzayul", new[] {
+                new[] { L(Emotion.Happy, "Make way for the Weaver! ...Nobody's in the way. I just like saying it."), L(Emotion.Happy, "I've learned a new big word. I'm waiting for somewhere to put it.") },
+                new[] { L(Emotion.Embarrassed, "Hear ye... it's late. That's my quiet one. Was it quiet?"), L(Emotion.Neutral, "The plaza's so big when it's empty. I practised in it once. It answered.") } } },
+            { "xico", new[] {
+                new[] { L(Emotion.Serious, "Good walls, this city. I've counted the ways over them. Habit."), L(Emotion.Neutral, "Everyone bows here. At home we just nod and get back to work.") },
+                new[] { L(Emotion.Neutral, "I walk before I sleep. Learn a place in the dark and you know it."), L(Emotion.Serious, "Nobody's challenged me all day. It's very polite here. I hate it.") } } },
             // ---------- the market (owner, 26 Dec): Breno ----------
             { "breno", new[] {
                 new[] { L(Emotion.Happy, "Market's busy. Watch your purse. ...Not because of me."), L(Emotion.Happy, "Need anything found? A lost sandal? A lost turkey? I'm good at lost.") },

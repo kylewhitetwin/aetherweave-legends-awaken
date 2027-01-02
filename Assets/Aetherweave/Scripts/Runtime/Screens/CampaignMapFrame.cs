@@ -66,7 +66,7 @@ namespace Aetherweave
             if (key == fittedTo || key.z - key.x < 10f || root.rect.width < 10f) return;
             fittedTo = key;
             float unit = (key.z - key.x) / root.rect.width, w = Screen.width, h = Screen.height;
-            var window = new Vector4((key.x + SideBand * unit) / w * 2f - 1f, (key.y + FootBand * unit) / h * 2f - 1f, (key.z - SideBand * unit) / w * 2f - 1f, (key.w - TopBand * unit) / h * 2f - 1f);
+            var window = new Vector4((key.x + SideBand * unit) / w * 2f - 1f, (key.y + (hearth ? 128f : FootBand) * unit) / h * 2f - 1f, (key.z - SideBand * unit) / w * 2f - 1f, (key.w - TopBand * unit) / h * 2f - 1f);
             var fit = FitCamera(window, cam.fieldOfView, w / h);
             look = new Vector3(fit.x, 0f, fit.y); dist = fit.z;
             RenderSettings.fogStartDistance = 18f + Mathf.Max(0f, dist - 13.5f); RenderSettings.fogEndDistance = 40f + Mathf.Max(0f, dist - 13.5f);

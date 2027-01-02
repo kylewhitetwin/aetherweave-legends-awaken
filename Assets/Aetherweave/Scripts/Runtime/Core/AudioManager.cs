@@ -69,8 +69,39 @@ namespace Aetherweave
         /// <summary>The effects' voice-duck gain (1 = none). Sources outside the pool can multiply their volume by it.</summary>
         public float SfxDuckGain { get { return Mathf.Pow(10f, sfxDuckDb / 20f); } }
 
+        // ---- a place's own sound (HearthSounds): one loop under the music, fading into the next ----
+        AudioSource placeA, placeB; float placeFade = 1f;
+        const float PlaceLoud = 0.5f;
+
+        /// <summary>Plays a place's sound in a loop until the next one (null: silence). The same one goes on without a break.</summary>
+        public void PlayPlace(AudioClip clip)
+        {
+            if (placeA == null)
+            {
+                if (clip == null) return;
+                placeA = gameObject.AddComponent<AudioSource>(); placeB = gameObject.AddComponent<AudioSource>();
+                foreach (var s in new[] { placeA, placeB }) { s.loop = true; s.playOnAwake = false; s.volume = 0f; }
+            }
+            if (placeA.clip == clip) return;
+            var old = placeA; placeA = placeB; placeB = old;
+            placeA.Stop(); placeA.clip = clip; placeA.volume = 0f;
+            if (clip != null) placeA.Play();
+            placeFade = 0f;
+        }
+
+        void UpdatePlace(float dt)
+        {
+            if (placeA == null) return;
+            placeFade = Mathf.Min(1f, placeFade + dt / 1.2f);
+            float full = SoundOn ? PlaceLoud * SfxVolume * VoiceMusicGain : 0f;   // it gives way to a voice, as the music does
+            placeA.volume = full * placeFade;
+            placeB.volume = full * (1f - placeFade);
+            if (placeFade >= 1f && placeB.clip != null) { placeB.Stop(); placeB.clip = null; }
+        }
+
         void Update()
         {
+            UpdatePlace(Time.unscaledDeltaTime);
             if (voice == null) return;
             float now = Time.unscaledTime;
             bool speaking = voice.isPlaying && voiceDuckKind != VoiceDuck.None;
@@ -254,6 +285,7 @@ namespace Aetherweave
 
         public void Sfx(string key, float pitch = 1f)
         {
+            if (key == "click") { UiSound.Play(pitch < 0.9f ? UiSound.No : UiSound.Tap); return; }   // the buttons' own set
             if (!SoundOn || Game.DB == null) return;
             float now = Time.unscaledTime, last;
             if (key != "blip" && lastPlayed.TryGetValue(key, out last) && now - last < 0.05f) return;
@@ -263,14 +295,15 @@ namespace Aetherweave
             PlayClip(e.clip, e.volume, pitch);
         }
 
-        public void PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)
+        public AudioSource PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)
         {
-            if (!SoundOn || clip == null) return;
+            if (!SoundOn || clip == null) return null;
             AudioSource free = null;
             foreach (var s in pool) if (!s.isPlaying) { free = s; break; }
             if (free == null) free = pool[0];
             free.pitch = pitch;
             free.PlayOneShot(clip, volume * SfxVolume);
+            return free;
         }
 
         public void PlayEffect(BattleEffect fx)

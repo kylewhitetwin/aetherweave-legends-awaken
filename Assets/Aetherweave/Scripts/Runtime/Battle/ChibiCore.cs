@@ -141,6 +141,8 @@ namespace Aetherweave
         public bool ranged;
         string action = ""; float t, idleT;
         public bool Down, Stunned, Low, Celebrating;
+        /// <summary>Shut: curled up behind his guard (the crab in its shell). Raised: he holds the top of his wind-up until he strikes (BattleTricks).</summary>
+        public bool Shut, Raised; bool held;
         float springA, springV, prevX; bool havePrev;
         /// <summary>The head's lag behind the body (degrees), from how fast he moves sideways.</summary>
         public float HeadLag { get { return springA; } }
@@ -181,13 +183,15 @@ namespace Aetherweave
             if (a == "revive") Down = false;
             if (a == "victory") { Celebrating = true; a = "victory"; }
             if (Down && a != "downed") return;   // a fallen hero doesn't act until revived
-            action = a; t = 0f;
+            action = a; t = 0f; held = false;
         }
 
         /// <summary>Advance by dt seconds and return the frame to draw.</summary>
         public ChibiFrame Step(float dt)
         {
             t += dt; idleT += dt;
+            if (Raised && !Down) { if (action == "" || held) { action = "attack"; held = true; t = Mathf.Min(t, ImpactAt - 0.13f); } }
+            else if (held) { held = false; if (action == "attack") action = ""; }
             var c = Frame();
             if (mirrorMotion) { c.x = -c.x; c.lean = -c.lean; c.hr = -c.hr; }
             if (!set.Has(c.pose)) c.pose = c.pose == "stunned" ? set.P("hurt") : c.pose == "idle_low" ? "idle" : set.P("idle");
@@ -222,6 +226,7 @@ namespace Aetherweave
             c.hy = -5.5f * amp * Mathf.Sin(ph - 0.7f);
             if (Stunned) { c.pose = "stunned"; c.lean = 7 * Mathf.Sin(idleT * 4.2f); c.hr = -6 * Mathf.Sin(idleT * 4.2f - 0.6f); c.hy = 0; }
             else if (Low) c.pose = "idle_low";
+            if (Shut && action == "") { c.pose = set.P("guard", "hurt"); c.sx = 1.06f; c.sy = 0.84f + 0.01f * Mathf.Sin(ph); c.lean = 0f; c.hr = 0f; c.hy = 0f; }
             if (Celebrating && action == "") { action = "victory"; t = 0.62f + Mathf.Repeat(idleT, 2f); }
 
             float u = t, len = Length(action);

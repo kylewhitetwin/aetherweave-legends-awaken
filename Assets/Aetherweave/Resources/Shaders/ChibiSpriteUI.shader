@@ -9,6 +9,7 @@ Shader "Aetherweave/ChibiSpriteUI"
         _Color ("Tint", Color) = (1,1,1,1)
         _Flash ("Flash (rgb colour, a amount)", Color) = (1,1,1,0)
         _Sat ("Saturation", Range(0,1)) = 1
+        _Bound ("Threadbound (rgb edge, a amount): as in ChibiSprite", Color) = (0.62,0.36,1,0)
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -55,6 +56,14 @@ Shader "Aetherweave/ChibiSpriteUI"
             fixed4 _Color;
             fixed4 _Flash;
             half _Sat;
+            fixed4 _Bound;
+
+            half Near (float2 uv, float r)
+            {
+                float d = r * 0.7071;
+                return (tex2D(_MainTex, uv + float2(r, 0)).a + tex2D(_MainTex, uv - float2(r, 0)).a + tex2D(_MainTex, uv + float2(0, r)).a + tex2D(_MainTex, uv - float2(0, r)).a
+                    + tex2D(_MainTex, uv + float2(d, d)).a + tex2D(_MainTex, uv - float2(d, d)).a + tex2D(_MainTex, uv + float2(d, -d)).a + tex2D(_MainTex, uv - float2(d, -d)).a) * 0.125;
+            }
             float4 _ClipRect;
 
             v2f vert (appdata v)
@@ -74,6 +83,14 @@ Shader "Aetherweave/ChibiSpriteUI"
                 fixed4 c = tex2D(_MainTex, i.uv);
                 half g = dot(c.rgb, half3(0.3, 0.59, 0.11));
                 c.rgb = lerp(half3(g, g, g) * half3(0.92, 0.95, 1.05), c.rgb, _Sat);
+                if (_Bound.a > 0.0)
+                {
+                    half line_ = saturate((1.0 - Near(i.uv, 0.008)) * 1.5) * smoothstep(0.5, 1.0, c.a);   // drawn small here, so the edge is wider
+                    half3 dark = half3(0.045, 0.03, 0.10) + pow(saturate((g - 0.06) * 1.25), 1.25) * half3(0.36, 0.26, 0.66);
+                    dark = dark * 0.86 + c.rgb * 0.14 + _Bound.rgb * line_ * 0.72;
+                    half halo = Near(i.uv, 0.02) * 0.5 + Near(i.uv, 0.04) * 0.35;
+                    c.rgb = lerp(c.rgb, lerp(_Bound.rgb, dark, c.a), _Bound.a); c.a = saturate(c.a + halo * 0.55 * (1.0 - c.a) * _Bound.a);
+                }
                 c.rgb = lerp(c.rgb, _Flash.rgb, saturate(_Flash.a));
                 c *= i.color;
                 #ifdef UNITY_UI_CLIP_RECT

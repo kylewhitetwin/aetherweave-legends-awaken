@@ -63,7 +63,9 @@ namespace Aetherweave
         /// <summary>Story text speed: 0 Slow, 1 Normal, 2 Fast, 3 Instant.</summary>
         public static int StorySpeed { get { Load(); return storySpeed; } set { Load(); storySpeed = Mathf.Clamp(value, 0, 3); PlayerPrefs.SetInt(P + "storySpeed", storySpeed); PlayerPrefs.Save(); } }
         public static string StorySpeedName(int s) { return s <= 0 ? "Slow" : s == 1 ? "Normal" : s == 2 ? "Fast" : "Instant"; }
-        public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
+        /// <summary>Off for everybody for now (Kyle, 1 Jan 2027): every hero gets the emblem, the sweep of his art and the finisher. True brings the videos, their setting and their gallery page back.</summary>
+        public static readonly bool UltimateVideosReady = false;
+        public static bool UltimateVideos { get { Load(); return ultVideos && UltimateVideosReady; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>Battle view (owner, 27 Dec 2026): every fight on the HD-2D stage (default), or the flat 2D battle for slow phones.</summary>
         public static bool StageBattle { get { Load(); return stageBattle; } set { Load(); stageBattle = value; Set("stageBattle", value); } }
         /// <summary>Story view (owner, 27 Dec 2026): the Story button opens the 3D map (default), or the mission list for slow phones.</summary>

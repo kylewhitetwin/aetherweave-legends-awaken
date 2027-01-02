@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D, EventGame, HearthMap, CityPlace, BallCourt, YourRoom }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -19,6 +19,8 @@ namespace Aetherweave
         public virtual MusicTrack Music { get { return MusicTrack.Home; } }
         /// <summary>A screen's own music clip (events, towers). When set it plays in place of Music.</summary>
         public virtual AudioClip MusicClip { get { return null; } }
+        /// <summary>A place's own sound, softly under the music (the Hearth's city map), or null.</summary>
+        public virtual AudioClip PlaceSound { get { return null; } }
         public abstract void Build();
         public virtual void OnKey(KeyCode k) { }
         /// <summary>True while Escape / Android Back must not close the open modal (battle results).</summary>
@@ -408,7 +410,7 @@ namespace Aetherweave
                 else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
-            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.AnyNewStory());
+            if (heroesDot != null) heroesDot.gameObject.SetActive(Game.AnyNewStory() || HearthDay.Calls());
             if (farmDot != null) farmDot.gameObject.SetActive(Unlocks.Has(Feature.Farm) && Farm.ReadyCount() > 0);
         }
 
@@ -419,7 +421,7 @@ namespace Aetherweave
         {
             switch (id)
             {
-                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
+                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.HearthMap: case ScreenId.CityPlace: case ScreenId.BallCourt: case ScreenId.YourRoom: return ScreenId.Heroes;
                 case ScreenId.Events: case ScreenId.Event: case ScreenId.EventGame: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: case ScreenId.CampaignMap3D: return ScreenId.Campaign;   // Events live under Story now
                 default: return id;
             }
@@ -455,6 +457,7 @@ namespace Aetherweave
                 if (hc != null && Game.Save != null && Game.Owned(hc.id) != null) { id = ScreenId.InteractRoom; arg = hc; }
                 else { id = ScreenId.Interact; arg = null; }
             }
+            HearthCity.Route(ref id, ref arg, CurrentId, current);   // the Hearth on the city map (beta)
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
@@ -493,6 +496,10 @@ namespace Aetherweave
                 case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new HearthScreen(); break;
+                case ScreenId.HearthMap: current = new CampaignMapScreen(true); break;
+                case ScreenId.CityPlace: current = new CityPlaceScreen(arg as string); break;
+                case ScreenId.YourRoom: current = new YourRoomScreen(); break;
+                case ScreenId.BallCourt: current = new BallCourtScreen(arg as CharacterData); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
@@ -514,6 +521,7 @@ namespace Aetherweave
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
             if (current.MusicClip != null) AudioManager.I.PlayMusicClip(current.MusicClip); else AudioManager.I.PlayMusic(current.Music);
+            AudioManager.I.PlayPlace(current.PlaceSound);
             RefreshTopBar();
         }
 
@@ -690,8 +698,8 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 260, 104);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 260, 104);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30, UiSound.Big), 260, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30, UiSound.Back), 260, 104);
         }
 
         public void Toast(string s)
@@ -823,7 +831,7 @@ namespace Aetherweave
             // Battle
             pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            if (Settings.UltimateVideosReady) ToggleRow(pg, "Ultimate videos", "The first time a hero uses his ultimate in a mission.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             ToggleRow(pg, "Painted stage", "Heroes leap across the battlefield. Off is lighter for older phones.", Settings.StageBattle, v => Settings.StageBattle = v);
             ToggleRow(pg, "Chibi heroes", "Off shows them as cards.", Settings.ChibiBattle, v => Settings.ChibiBattle = v);
             ToggleRow(pg, "Reduce motion", "No flashes, shaking or hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
@@ -840,13 +848,13 @@ namespace Aetherweave
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
                 var id = CurrentId;
-                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
+                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.HearthMap && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
             });
             Action again = () =>
             {
                 if (!TestMode.On) Toast("It starts when test mode is on.");
                 var id = CurrentId;   // the hero pages behind show it at once; battles and 3D screens when next opened
-                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
+                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.BattleStage && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.HearthMap && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
             };
             ToggleRow(pg, "Max level heroes", "Every hero at the top level. Off puts the real ones back.", TestMode.MaxLevels, v => { TestMode.MaxLevels = v; again(); });
             ToggleRow(pg, "Max signature weapons", "Every hero wears his own at +" + WeaponData.MaxAscension + ". Off puts back what he wore.", TestMode.MaxWeapons, v => { TestMode.MaxWeapons = v; again(); });
@@ -889,6 +897,7 @@ namespace Aetherweave
                 pg = pages[5];
                 // Kyle's experiment (27 Dec): normal fights that are safe at the right level, or risky (TEST MODE, remove before release)
                 if (TestMode.On) ToggleRow(pg, "Risky normal fights", "Off: about 99% wins. On: about 90%.", TestMode.Risky, v => TestMode.Risky = v);
+                if (TestMode.On) ToggleRow(pg, "City map Hearth", "Off: the Hearth is the painted plaza, as it was.", HearthCity.Switch, v => HearthCity.Switch = v);
                 SettingsHeader(pg, "Not finished yet");
                 foreach (var e in BetaMenu.Entries())
                 {
@@ -1153,7 +1162,10 @@ namespace Aetherweave
                     return true;
                 case ScreenId.HeroDetail: { var hd = current as HeroDetailScreen; Navigate(hd != null ? hd.ReturnTo : ScreenId.Heroes); return true; }
                 case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
-                case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.Interact: Navigate(HearthCity.On ? ScreenId.HearthMap : ScreenId.Heroes); return true;
+                case ScreenId.HearthMap: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.CityPlace: case ScreenId.YourRoom: Navigate(ScreenId.HearthMap); return true;
+                case ScreenId.BallCourt: { var court = current as BallCourtScreen; if (court == null || !court.StopPlaying()) Navigate(ScreenId.HearthMap); return true; }
                 case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.EventGame: { var fc = current as FeatherCatchScreen; var sc = current as ScalesScreen; EventScreen.StartTab = 2; Navigate(ScreenId.Event, fc != null ? fc.Event : sc != null ? sc.Event : null); return true; }
                 case ScreenId.Event: EventsScreen.OpenEvents(); return true;

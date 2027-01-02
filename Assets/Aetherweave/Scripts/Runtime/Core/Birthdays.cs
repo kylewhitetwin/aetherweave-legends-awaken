@@ -56,7 +56,7 @@ namespace Aetherweave
             var now = Game.Clock; var o = BirthdayLetters.Get(c.FormGroup);
             if (o != null && IsHis(c.FormGroup, now)) return o.hisSay;
             if (o != null && IsYours(now)) return o.yoursSay;
-            return Game.DB.Greeting(c, DateTime.Now.Hour);
+            return Game.DB.Greeting(c, HearthCity.Hour);
         }
 
         // ---------- the letters ----------

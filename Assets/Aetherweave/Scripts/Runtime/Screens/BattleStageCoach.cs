@@ -154,7 +154,7 @@ namespace Aetherweave
         {
             if (finished || ended) return;
             StartLesson(true);
-            if (hud != null) hud.SetAuto(AutoNow);
+            if (hud != null) hud.SetAuto(AutoNow ? AutoMode : 0);
             if (acting != null && !committed) TeachTurn(acting);
         }
     }
