@@ -120,6 +120,8 @@ namespace Aetherweave
         float sunBase = -1f;
         Color ambBase;
         bool ultLanding;                    // the next hit is the Ultimate's landing (a bigger shake and flash)
+        BattleUnit ultBy;                   // whose finisher is on the stage: its hits land together, nobody hops from foe to foe
+        readonly HashSet<Fig> ultHit = new HashSet<Fig>();
         static int Motion { get { return PlayerPrefs.GetInt("aw.stage.motion", 0); } set { PlayerPrefs.SetInt("aw.stage.motion", value); } }   // 0 Full, 1 Light, 2 Off
         static readonly string[] MotionNames = { "Full", "Light", "Off" };
         Text motionText;
@@ -1139,9 +1141,11 @@ namespace Aetherweave
         IEnumerator Play(List<BattleEvent> events)
         {
             var arrived = new HashSet<Fig>();   // who has struck from his current spot already (melee)
+            ultBy = null;
             for (int i = 0; i < events.Count && !ended; i++)
             {
                 var e = events[i];
+                if (e.type == BattleEventType.Lunge || e.type == BattleEventType.SkillCast || e.type == BattleEventType.UltimateCast || e.type == BattleEventType.Trait && e.text == "Counter!") ultBy = null;
                 var sf = FigOf(e.source);
                 var tf = FigOf(e.target);
                 switch (e.type)
@@ -1270,7 +1274,9 @@ namespace Aetherweave
                         // burn and poison bite at the start of his turn: nobody hops over or shoots again for that
                         bool bite = i > 0 && events[i - 1].type == BattleEventType.Trait && (events[i - 1].text == "Burn" || events[i - 1].text == "Poison");
                         // a melee hitter who's already struck someone else hops over to this target first
-                        if (!bite && sf != null && sf != tf && sf.away && arrived.Contains(sf) && !Ranged(sf.u))
+                        bool under = !bite && ultBy != null && e.source == ultBy && !tf.u.isHero, first = under && ultHit.Add(tf);   // under the finisher
+                        if (under) { }
+                        else if (!bite && sf != null && sf != tf && sf.away && arrived.Contains(sf) && !Ranged(sf.u))
                         {
                             var spot = Strike(sf, tf);
                             if ((spot - sf.pos).sqrMagnitude > 0.5f)
@@ -1294,18 +1300,19 @@ namespace Aetherweave
                         Landed(e);
                         var el = e.source != null ? e.source.element : e.element;
                         if (bite) fx.Bite(Chest(tf), e.element);
+                        else if (first) { }   // the finisher is his hit; more blows on him show as their own
                         else fx.Impact(Chest(tf), tf.pos, el, big, sf == null || sf == tf ? !tf.u.isHero : Vector3.Dot(tf.pos - sf.pos, Right) >= 0f);
                         fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
                         if (e.weak) TeachWeak(e.source, e.target);
                         if (e.weak) fx.Number(Head(tf) + Vector3.up * 0.8f, "WEAK", Color.Lerp(col, Color.white, 0.25f), false);
                         if (!tf.u.dead) Act(tf, e.guarded ? "guard" : "hurt");
-                        hitStop = big || ultLanding ? 0.12f : 0.05f;
+                        hitStop = ultLanding ? 0.14f : first ? 0.02f : big ? 0.12f : 0.05f;
                         scam.Shake(ultLanding ? 0.6f : e.crit ? 0.35f : 0.15f);
-                        if (ultLanding) { fx.Impact(Chest(tf), Color.white, true); ultLanding = false; }
+                        ultLanding = false;
                         if (!bite) { AudioManager.I.Sfx(e.crit ? "crit" : "hit"); Haptics.Hit(e.crit); }
                         if (tf.u.isHero && !tf.u.dead) VoiceLines.Hit(tf.u.hero);
-                        yield return Wait(0.16f);
+                        yield return Wait(first ? 0.05f : under ? 0.11f : 0.16f);
                         break;
                     }
 
@@ -1538,7 +1545,8 @@ namespace Aetherweave
                 {
                     scam.Hold(Chest(sf), 0.42f, -12f, -6f, 0.8f, 0.35f);   // close on him
                     Act(sf, "ultimate");
-                    yield return Wait(0.45f);
+                    OpenEmblem(sf, 2.15f);   // it stays behind him through the cut-in
+                    yield return Wait(0.75f);
                     Sprite art = u.hero != null ? u.hero.FullBody(Emotion.Serious) : null;
                     yield return cutIn.Play(art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, HitColour(u), () => Speeds[speedIdx]);
                 }
@@ -1547,7 +1555,8 @@ namespace Aetherweave
                     Banner(name, new Color32(255, 214, 100, 255));
                     scam.Shot(Chest(sf), 0.65f, -8f, -4f, 0.88f, 0.2f, 0.25f, 0.4f);
                     Act(sf, "ultimate");
-                    yield return Wait(0.4f);
+                    OpenEmblem(sf, 0.95f);
+                    yield return Wait(0.65f);
                 }
             }
             else Banner(name, new Color32(255, 214, 100, 255));
@@ -1562,16 +1571,45 @@ namespace Aetherweave
                 // the wide shot as it lands
                 scam.Hold((GroupCentre(false) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
                 Act(sf, "ultimate");
-                yield return Wait(0.3f);
+                var foes = FoesHit(events, i, u);
+                if (sf.actor != null && sf.actor.set.data.ultfx == "cardring") fx.Volley(Chest(sf), foes, ChibiH);
+                float big = 1f; foreach (var t in figs) if (!t.u.isHero && ultHit.Contains(t)) big = Mathf.Max(big, t.scale);
+                ultHit.Clear(); ultBy = u;
+                fx.Finisher(foes, ChibiH * Mathf.Min(1.5f, big), u.element, true);
+                yield return Wait(StageFx.FinisherLead);
             }
             else
             {
                 // an Ultimate for allies (heals, shields): he rises where he stands
                 scam.Hold(GroupCentre(true), 1.0f, -6f, 0f, 1f, 0.3f);
                 Act(sf, "ultimate");
-                yield return Wait(0.5f);
+                var team = new List<Vector3>(); foreach (var t in figs) if (t.u.isHero && !t.u.dead && t.fade > 0.5f) team.Add(t.pos);
+                fx.Blessing(team, ChibiH, EmblemFor(sf), u.element);
+                yield return Wait(0.6f);
             }
-            ultLanding = true;
+            ultLanding = foeF != null;
+        }
+
+        static Emblem EmblemFor(Fig f) { return StageFx.EmblemOf(f.actor != null ? f.actor.set.data.ultfx : "", f.u.element); }
+
+        void OpenEmblem(Fig f, float seconds)
+        {
+            fx.Charge(f.pos, Tall(f), EmblemFor(f), f.u.element, seconds);
+            AudioManager.I.Sfx("ult");
+        }
+
+        /// <summary>Where everyone this Ultimate hits stands (and ultHit: who they are).</summary>
+        List<Vector3> FoesHit(List<BattleEvent> events, int from, BattleUnit src)
+        {
+            var l = new List<Vector3>(); ultHit.Clear();
+            for (int i = from; i < events.Count; i++)
+            {
+                var e = events[i];
+                if (i > from && (e.type == BattleEventType.Lunge || e.type == BattleEventType.SkillCast || e.type == BattleEventType.UltimateCast)) break;
+                if (e.type != BattleEventType.Damage || e.source != src || e.target == null || e.target.isHero == src.isHero) continue;
+                var f = FigOf(e.target); if (f != null && ultHit.Add(f)) l.Add(f.pos);
+            }
+            return l;
         }
 
         /// <summary>Darkens the stage toward dimTo (sun, ambient light and everyone but dimFocus).</summary>
