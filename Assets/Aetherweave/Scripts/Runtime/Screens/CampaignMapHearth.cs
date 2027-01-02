@@ -11,7 +11,7 @@ namespace Aetherweave
     /// The Hearth's city map, a beta (Kyle, 1 Jan 2027; the rules are in Core/HearthCity): the story's 3D Tonatitlan without its
     /// missions or Tezca's piece. Drag to look about, pinch or the wheel to come closer. The light follows the hour, with lamps after
     /// dark. Each place has a pin: a hero's picture while he is there, an emblem for the places that are always open, a small dim
-    /// picture for a hero who is out. "Find people" lists everybody and takes you to whoever is about.
+    /// picture for a hero who is out. "Who's Where" lists everybody and takes you to whoever is about.
     ///
     /// It is the same screen as the Story map (the city's model, camera and zoom), opened with hearth = true. What the Story map keeps
     /// between visits (which map, the view, Chapter XI's look) is put aside while it is open, and put back when it closes.
@@ -482,7 +482,7 @@ namespace Aetherweave
             t.rectTransform.anchorMin = new Vector2(0, 0.44f); t.rectTransform.anchorMax = Vector2.one; t.rectTransform.offsetMin = t.rectTransform.offsetMax = Vector2.zero;
             clockText = UI.Text(plate.transform, ClockLine(), 24, UI.Ink, TextAnchor.UpperCenter);
             clockText.rectTransform.anchorMin = Vector2.zero; clockText.rectTransform.anchorMax = new Vector2(1, 0.44f); clockText.rectTransform.offsetMin = clockText.rectTransform.offsetMax = Vector2.zero;
-            var find = UI.Button(root, "Find people", FindPeople, BtnStyle.Gold, 30);
+            var find = UI.Button(root, "Who's Where", FindPeople, BtnStyle.Gold, 30);
             UI.Place((RectTransform)find.transform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-36, 16), new Vector2(270, 104));
             var left = Favours.Here().FindAll(f => !Favours.Done(f));
             if (left.Count > 0)
@@ -578,7 +578,7 @@ namespace Aetherweave
             findPanel = panel.rectTransform;
             findPanel.anchorMin = new Vector2(1, 0); findPanel.anchorMax = new Vector2(1, 1); findPanel.pivot = new Vector2(1, 0.5f);
             findPanel.offsetMin = new Vector2(-780, 8); findPanel.offsetMax = new Vector2(-8, -122);   // below the currencies
-            var t = UI.Text(findPanel, "Find people", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var t = UI.Text(findPanel, "Who's Where", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -22), new Vector2(420, 90));
             var close = UI.Button(findPanel, "Close", CloseFind, BtnStyle.Dark, 28);
             UI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-26, -16), new Vector2(200, 100));
