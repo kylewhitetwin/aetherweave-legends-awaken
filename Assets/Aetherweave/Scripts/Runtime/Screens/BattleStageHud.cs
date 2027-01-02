@@ -253,23 +253,23 @@ namespace Aetherweave
 
             // ---- top right, under the buttons: boss bar (hidden until a boss is on the field)
             bossBar = UI.Node("BossBar", hud);
-            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtn - 6), new Vector2(BossBarW, 64));
+            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtn - 6), new Vector2(BossBarW, 76));
             var bTab = UI.Image(bossBar, InkPanel, UI.RoundedSmall, "Tablet");
             UI.Fill(bTab.rectTransform);
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
-            bossName = UI.Text(bossBar, "", 22, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -2), new Vector2(BossBarW - 290, 32)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
-            bossHpText = UI.Text(bossBar, "", 18, UI.Ink, TextAnchor.MiddleRight);
-            UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -2), new Vector2(150, 32));
+            bossName = UI.Text(bossBar, "", 27, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -5), new Vector2(BossBarW - 350, 38)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
+            bossHpText = UI.Text(bossBar, "", 20, UI.Ink, TextAnchor.MiddleRight);
+            UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-18, -8), new Vector2(150, 32));
             var bBack = UI.Image(bossBar, HpBack, UI.Pill, "Back");
-            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(BossBarW - 32, 18));
+            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 34, 19));
             bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
             bossGhost = UI.Image(bBack.transform, Color.white, UI.White, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;
             bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
             bossMark = UI.Image(bBack.transform, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
             bossDots = UI.Node("Effects", bossBar);
-            UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 28));
+            UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 42));
             BuildFlames();
             bossBar.gameObject.SetActive(false);
 
@@ -1066,7 +1066,7 @@ namespace Aetherweave
                 float max = Mathf.Max(1f, bossUnit.maxHp);
                 SetBar(bossFill, v.dead ? 0 : v.hp / max);
                 SetBar(bossShield, v.dead ? 0 : v.shield / max);
-                if (!hold || v.seen) UpdateMarks(bossUnit, bossDots, ref bossDotKey, 27f, 5, true);
+                if (!hold || v.seen) UpdateMarks(bossUnit, bossDots, ref bossDotKey, 40f, 5, true);
                 SetGhost(bossGhost, v.hp / max, Loses(bossUnit), time); TickFlames(time);
                 bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, v.hp)).ToString("N0") + " / " + Mathf.CeilToInt(bossUnit.maxHp).ToString("N0");
                 if (v.dead) bossBar.gameObject.SetActive(false);

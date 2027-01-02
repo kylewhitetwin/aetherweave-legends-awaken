@@ -971,7 +971,7 @@ namespace Aetherweave
                         if (tv == null) break;
                         Popup(tv, e.text + (e.amount > 0 ? " ↑" : " ↓"), new Color32(255, 176, 224, 255), 22);
                         Rising(tv, e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 120, 110, 255), true, 4, e.amount < 0);
-                        AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); Refresh(tv);
+                        Refresh(tv);
                         if (e.amount > 0) Cheer(tv, e);
                         break;
                     case BattleEventType.Taunt:

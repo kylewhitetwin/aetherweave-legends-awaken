@@ -80,7 +80,7 @@ namespace Aetherweave
             if (holder == null) return;
             var l = Marks(u); var sb = new System.Text.StringBuilder(); foreach (var m in l) sb.Append(m.pic).Append(':').Append(m.turns).Append(m.good ? '+' : '-'); string k = sb.ToString(); if (k == key) return; key = k;
             for (int i = holder.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(holder.GetChild(i).gameObject);
-            int n = Mathf.Min(most, l.Count), more = l.Count - n; float step = size * 1.08f, x = right ? holder.sizeDelta.x - step * (n + (more > 0 ? 1 : 0)) : 0f;
+            int n = Mathf.Min(most, l.Count), more = l.Count - n; float step = size * 1.26f, x = right ? holder.sizeDelta.x - step * (n + (more > 0 ? 1 : 0)) : 0f;
             for (int i = 0; i < n; i++) Badge(holder, l[i], new Vector2(x + i * step, 0), size);
             if (more > 0)
             {
@@ -96,7 +96,7 @@ namespace Aetherweave
         void BuildFlames()
         {
             var c = Cfg; int n = c != null ? Mathf.Clamp(c.bossSpecialEvery, 0, 5) : 0; flames = new Image[n];
-            for (int i = 0; i < n; i++) { flames[i] = UI.Image(bossBar, Color.white, Pic(PicRage), "Flame"); flames[i].raycastTarget = false; flames[i].preserveAspect = true; UI.Place(flames[i].rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-186 - (n - 1 - i) * 27f, -18), new Vector2(38, 38)); }
+            for (int i = 0; i < n; i++) { flames[i] = UI.Image(bossBar, Color.white, Pic(PicRage), "Flame"); flames[i].raycastTarget = false; flames[i].preserveAspect = true; UI.Place(flames[i].rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-190 - (n - 1 - i) * 29f, -24), new Vector2(40, 40)); }
         }
         void TickFlames(float time)
         {
@@ -138,12 +138,12 @@ namespace Aetherweave
             int dmg = aim.damage[aimShown]; bool weak = aim.weak.Contains(aimShown), res = aim.resisted.Contains(aimShown); string top = weak ? "WEAK" : res ? "RESISTS" : "";
             bool down = Falls(aimShown); string main = dmg.ToString("N0") + (aim.hits > 1 ? " x" + aim.hits : "") + (down ? "  DEFEATS" : "");
             if (tagTop.text != top) tagTop.text = top; if (tagMain.text != main) tagMain.text = main;
-            tagTop.color = weak ? WeakCol : ResistCol; float width = Mathf.Max(tagMain.preferredWidth, top != "" ? tagTop.preferredWidth : 0f) * 0.5f + 30f, height = top != "" ? 54f : 34f; tag.sizeDelta = new Vector2(width, height);
-            UI.Place(tagTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -16), new Vector2(600, 50)); UI.Place(tagMain.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 17), new Vector2(900, 60));
+            tagTop.color = weak ? WeakCol : ResistCol; float width = Mathf.Max(tagMain.preferredWidth, top != "" ? tagTop.preferredWidth : 0f) * 0.5f + 46f, height = top != "" ? 64f : 44f; tag.sizeDelta = new Vector2(width, height);
+            UI.Place(tagTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -21), new Vector2(600, 50)); UI.Place(tagMain.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 22), new Vector2(900, 60));
             float s = Mathf.Min(BottomScale, 2f); tag.localScale = new Vector3(s, s, 1f);
             // under the top row, and clear of a boss's long bar: beside him when his head is up there
-            float half = enemyLayer.rect.height * 0.5f, roof = half - (aimShown.isBoss ? (10f + TopBtn * TopZoom + 110f * bossBar.localScale.x) : TopInset) - height * s - 6f;
-            if (at.y > roof) { if (aimShown.isBoss) at.x -= (width * 0.5f + 70f) * s; at.y = roof; }
+            float half = enemyLayer.rect.height * 0.5f, roof = half - (aimShown.isBoss ? (10f + TopBtn * TopZoom + 126f * bossBar.localScale.x) : TopInset) - height * s - 6f;
+            if (at.y > roof) { if (aimShown.isBoss && at.y > roof + 70f * s) at.x -= (width * 0.5f + 70f) * s; at.y = roof; }
             float side = enemyLayer.rect.width * 0.5f - width * 0.5f * s - 12f; at.x = Mathf.Clamp(at.x, -side, side); tag.anchoredPosition = at; tag.SetAsLastSibling();
         }
 

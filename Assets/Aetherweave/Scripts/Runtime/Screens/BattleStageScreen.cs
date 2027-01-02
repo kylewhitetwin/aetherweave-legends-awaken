@@ -55,6 +55,7 @@ namespace Aetherweave
             public BattleUnit u;
             public Transform t;
             public Vector3 home;
+            public readonly StageFx.Rider ride = new StageFx.Rider();
             public float scale;
             // a chibi
             public ChibiActor actor;
@@ -223,7 +224,7 @@ namespace Aetherweave
         /// fight itself). It goes on when the card closes, however it closes (see Update).</summary>
         void PauseMenu()
         {
-            if (paused || finished || GameRoot.I.ModalOpen) return;
+            if (paused || finished || GameRoot.I.ModalOpen || Time.unscaledTime - UltimateShow.ClosedAt < 0.6f) return;   // a second tap on a video's Skip lands on this button
             paused = true;
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, "Paused");
@@ -682,6 +683,7 @@ namespace Aetherweave
                 f.pose = f.move.Sample(f.moveT);
                 if (f.moveT >= f.move.Duration) { f.pos = f.pose.pos; f.move = null; f.pose.squash = 1f; f.pose.spin = 0f; f.pose.lean = 0f; }
             }
+            f.ride.step = f.pose.pos - f.ride.at; f.ride.at = f.pose.pos; if (f.ride.step.sqrMagnitude > 64f) f.ride.step = Vector3.zero;   // he was put somewhere else, not walked there
             if (f.actor != null)
             {
                 var a = f.actor;
@@ -762,17 +764,22 @@ namespace Aetherweave
         /// <summary>An event has landed: what it did to him shows on him, with its sound.</summary>
         void Mark(BattleEvent e)
         {
+            var w = FigOf(e.target); if (fx != null && w != null) fx.On = w.ride;
+            try { MarkOn(e); } finally { if (fx != null) fx.On = null; }
+        }
+        void MarkOn(BattleEvent e)
+        {
             var f = FigOf(e.target); if (f == null || fx == null) return;
             bool broke = f.signs.shield && !e.signs.shield && !e.deadNow; f.signs = e.signs;
             if (f.fade <= 0.5f) return;
-            var feet = f.pos + Vector3.up * f.hover; float h = Tall(f);
+            var feet = (f.move != null ? f.pose.pos : f.pos) + Vector3.up * f.hover; float h = Tall(f);
             if (broke) fx.ShieldBreak(feet, h);
             switch (e.type)
             {
                 case BattleEventType.Heal: fx.Healed(feet, h); break;
                 case BattleEventType.Shield: if (e.amount > 0) { fx.ShieldUp(feet, h); if (fx.Once("shield")) AudioManager.I.Sfx("shield"); } break;
                 case BattleEventType.Taunt: fx.Challenge(feet, h); fx.Hear("boss_land", 0.7f); break;
-                case BattleEventType.Buff: if (raging) { raging = false; break; } fx.Raised(feet, h, e.amount >= 0); if (e.amount >= 0) fx.Hear("buff_up", 0.9f); else if (fx.Once("debuff")) AudioManager.I.Sfx("debuff"); break;
+                case BattleEventType.Buff: if (raging) { raging = false; break; } fx.Raised(feet, h, e.amount >= 0); break;   // silent, up and down (Kyle, 1 Jan): no sound has fitted yet
                 case BattleEventType.Trait:
                     switch (e.text)
                     {

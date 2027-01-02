@@ -131,6 +131,8 @@ namespace Aetherweave
             videos.Clear();
         }
 
+        [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup] public static float ClosedAt = -9f;   // when the last video left the screen
+
         /// <summary>Plays an ultimate video over the whole screen. Skip cuts it short. Reports false if the clip
         /// could not start (the drawn cut-in plays instead).</summary>
         IEnumerator PlayUltimateVideo(UltimateCinematic c, System.Action<bool> done)
@@ -186,7 +188,7 @@ namespace Aetherweave
                 if (c.audio != null) c.audio.volume = vol * (1 - k);
             });
             if (o != null) Object.Destroy(o.gameObject);
-            cover = null;
+            cover = null; ClosedAt = Time.unscaledTime;
             c.Rewind();
             AudioManager.I.Duck(1f, 0.6f);
             done(true);

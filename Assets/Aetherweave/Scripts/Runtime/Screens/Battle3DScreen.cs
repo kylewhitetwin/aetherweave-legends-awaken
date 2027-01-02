@@ -1213,7 +1213,7 @@ namespace Aetherweave
                         Motes(tv, e.amount > 0 ? new Color(0.5f, 1f, 0.65f, 1f) : new Color(1f, 0.45f, 0.4f, 1f), e.amount > 0);
                         if (e.amount > 0 && sv != tv && ChibiIdle(tv)) ChibiAct(tv, "cheer");
                         Popup(tv, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 140, 120, 255), 24);
-                        AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); RefreshHud();
+                        RefreshHud();
                         break;
                     case BattleEventType.Defend:
                         if (tv == null) break;
