@@ -19,9 +19,9 @@ namespace Aetherweave
         public override AudioClip PlaceSound { get { return HearthSounds.Place("The Tavern"); } }
 
         const float PanelH = 176f, TableH = 540f, CupY = 345f, CupW = 176f, CupH = 206f;
-        class Cup { public RectTransform rt, shadow; public float x, y, scale = 1f, tilt, lift; }
+        class Cup { public RectTransform rt, shadow; public float x, y, scale = 1f, tilt, lift, lean, was, scrape; public Image contact; }
 
-        int run, answer; float W, H, show = 1f, faceLeft; Color tone = Color.white; FollowTheBean.Dealer dealer; CharacterData hero; CupsGame game;
+        BeanTable lamp; Fx air; float seenAt = -9f, mote, nod; int run, answer; float W, H, show = 1f, faceLeft; Color tone = Color.white; FollowTheBean.Dealer dealer; CharacterData hero; CupsGame game;
         RectTransform stage, field, acts, bubble, bean, beanShadow, panel, hero_; Image face; Text msg, sub, says, title; readonly List<Cup> cups = new List<Cup>(); readonly List<Image> pips = new List<Image>(), strikes = new List<Image>(); Emotion look;
 
         static Texture2D Art(string n) { return Resources.Load<Texture2D>("Hearth/Beans/" + n); }
@@ -37,7 +37,7 @@ namespace Aetherweave
             Ladder();
         }
 
-        void Clean() { run++; game = null; cups.Clear(); pips.Clear(); strikes.Clear(); panel = null; if (stage != null) Object.Destroy(stage.gameObject); stage = UI.Fill(UI.Node("Stage", root)); }
+        void Clean() { run++; game = null; cups.Clear(); pips.Clear(); strikes.Clear(); panel = null; lamp = null; air = null; nod = 0f; if (stage != null) Object.Destroy(stage.gameObject); stage = UI.Fill(UI.Node("Stage", root)); }
 
         void Backdrop(string place)
         {
@@ -72,7 +72,7 @@ namespace Aetherweave
             UI.Place(face.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(fw * 1.06f, fh));
             var table = UI.Node("Table", stage); UI.Place(table, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(W, TableH)); var shade = UI.Image(table, new Color(0f, 0f, 0f, 0.5f), UI.Soft, "Shadow"); UI.Place(shade.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(W * 1.3f, 90));
             var wood = Pic(table, "table", "Wood"); UI.Fill(wood.rectTransform); var edge = UI.Image(table, new Color(0.84f, 0.58f, 0.33f, 1f), UI.White, "Edge"); UI.Place(edge.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, 7));
-            field = UI.Fill(UI.Node("Cups", stage));
+            if (W >= 1700f) lamp = new BeanTable(stage, W - 130f, CupY + 62f, 212f); field = UI.Fill(UI.Node("Cups", stage)); air = new Fx(UI.Fill(UI.Node("Air", stage)), Color.white, 110);
             // the strip: words and choices
             var strip = UI.Image(stage, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.White, "Strip"); strip.raycastTarget = true; UI.Place(strip.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(W, PanelH)); var rim = UI.Image(strip.transform, UI.SandstoneDark, UI.White, "Rim"); UI.Place(rim.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, 3));
             float w = Mathf.Min(W - 72f, 1560f); var mine = UI.Node("Yours", strip.transform); UI.Place(mine, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w, PanelH));
@@ -101,8 +101,8 @@ namespace Aetherweave
         void Lay()
         {
             foreach (var c in cups) { Object.Destroy(c.rt.gameObject); Object.Destroy(c.shadow.gameObject); } cups.Clear(); if (bean != null) { Object.Destroy(bean.gameObject); Object.Destroy(beanShadow.gameObject); }
-            var bs = UI.Image(field, new Color(0.04f, 0.015f, 0f, 0.8f), UI.Soft, "BeanShadow"); bs.raycastTarget = false; beanShadow = bs.rectTransform; for (int i = 0; i < game.cups; i++) { var s = UI.Image(field, new Color(0.04f, 0.015f, 0f, 0.9f), UI.Soft, "Shadow"); s.raycastTarget = false; cups.Add(new Cup { shadow = s.rectTransform, x = SlotX(i, game.cups), y = CupY }); }
-            bean = Pic(field, "bean", "Bean").rectTransform; for (int i = 0; i < cups.Count; i++) cups[i].rt = Pic(field, "cup", "Cup").rectTransform; Draw();
+            var bs = UI.Image(field, new Color(0.04f, 0.015f, 0f, 0.8f), UI.Soft, "BeanShadow"); bs.raycastTarget = false; beanShadow = bs.rectTransform; for (int i = 0; i < game.cups; i++) { var s = UI.Image(field, new Color(0.04f, 0.015f, 0f, 0.9f), UI.Soft, "Shadow"); s.raycastTarget = false; cups.Add(new Cup { shadow = s.rectTransform, x = SlotX(i, game.cups), y = CupY, was = SlotX(i, game.cups), contact = BeanTable.Contact(s.rectTransform, 34f, -6f, 214f, 50f) }); }
+            bean = Pic(field, "bean", "Bean").rectTransform; for (int i = 0; i < cups.Count; i++) { var pot = Pic(field, "cup", "Cup"); pot.texture = BeanTable.CupOf(dealer.id); cups[i].rt = pot.rectTransform; } Draw();
         }
 
         // ---------- the game ----------
@@ -114,9 +114,12 @@ namespace Aetherweave
         /// <summary>Lifts or lowers a cup (both: all of them).</summary>
         IEnumerator Lift(int cup, bool up, float secs, int id)
         {
-            float from = cup >= 0 ? cups[cup].lift : cups[0].lift;
+            float from = cup >= 0 ? cups[cup].lift : cups[0].lift; if (up) { seenAt = Time.unscaledTime; for (int i = 0; i < cups.Count; i++) if ((cup < 0 || i == cup) && cups[i].lift < 0.1f) Dust(cups[i]); }
             for (float t = 0f; t < 1f && id == run;) { t = Mathf.Min(1f, t + Step / secs); float k = UI.EaseOut(t); for (int i = 0; i < cups.Count; i++) if (cup < 0 || i == cup) cups[i].lift = Mathf.Lerp(cup < 0 ? cups[i].lift : from, up ? 1f : 0f, k); yield return null; }
+            if (!up && id == run) for (int i = 0; i < cups.Count; i++) if (cup < 0 || i == cup) Dust(cups[i]);
         }
+
+        void Dust(Cup c) { air.Puff(new Vector2(c.x - 74f, c.y - 88f), 72f, -1f); air.Puff(new Vector2(c.x + 74f, c.y - 88f), 72f, 1f); }
 
         IEnumerator Play(int id)
         {
@@ -140,9 +143,9 @@ namespace Aetherweave
                     bool gone = game.bean < 0; int cup = game.at[pick]; right = game.Pick(pick); yield return Lift(cup, true, 0.35f, id); if (id != run) yield break; if (!right) { yield return Wait(0.45f, id); yield return Lift(-1, true, 0.35f, id); if (id != run) yield break; }
                     Words(right ? "There it is!" : gone ? "No bean under any of them!" : "Not that one.", right ? "One point." : gone ? "He took it while he shuffled. That's a miss." : "That's a miss."); Look(right ? Emotion.Surprised : Emotion.Happy); Speak(right ? dealer.right : dealer.wrong);
                 }
-                AudioManager.I.PlayClip(right ? CourtSounds.Chime : CourtSounds.Thud, 0.5f); if (right) Haptics.Hit(true); Score(); first = false; yield return Wait(1.9f, id);
+                AudioManager.I.PlayClip(right ? CourtSounds.Chime : CourtSounds.Thud, 0.5f); nod = 1f; if (lamp != null) lamp.Flare(); if (right) { Haptics.Hit(true); var spot = game.bean >= 0 ? new Vector2(cups[game.bean].x, CupY - 60f) : new Vector2(W * 0.5f, TableH + 60f); air.Ring(spot, 260f, 0.5f, Fx.Gold, 0.7f); air.Burst("spark", spot, 24, 620f, 1f, new Vector2(24, 24), Fx.Gold, Color.white, new Color(1f, 0.5f, 0.3f)); air.Add("glint", spot + new Vector2(0, 20f), Vector2.zero, 0.8f, new Vector2(300, 300), Fx.Gold, 0f, 0f, 50f, 0.4f); } else if (pick < 100) { var spot = new Vector2(SlotX(pick, game.cups), CupY - 70f); for (int i = 0; i < 4; i++) air.Puff(spot + new Vector2(Random.Range(-40f, 40f), 0f), 120f, Random.Range(-1f, 1f)); } Score(); first = false; yield return Wait(1.9f, id);
             }
-            if (id != run) yield break; bool won = game.Won; string bond = FollowTheBean.Finish(dealer, won, game.misses); AudioManager.I.PlayClip(won ? CourtSounds.Ring : CourtSounds.Groan, 0.5f); Look(won ? Emotion.Sad : Emotion.Happy); Speak(won ? dealer.beaten : dealer.wins);
+            if (id != run) yield break; bool won = game.Won; string bond = FollowTheBean.Finish(dealer, won, game.misses); AudioManager.I.PlayClip(won ? CourtSounds.Ring : CourtSounds.Groan, 0.5f); Look(won ? Emotion.Sad : Emotion.Happy); if (won) for (int i = 0; i < 6; i++) air.Burst("petal", new Vector2(W * (0.1f + 0.16f * i), TableH - 40f), 8, 680f, 2.4f, new Vector2(34, 21), new Color(1f, 0.62f, 0.2f), new Color(1f, 0.84f, 0.35f), new Color(0.9f, 0.34f, 0.28f)); Speak(won ? dealer.beaten : dealer.wins);
             var l = FollowTheBean.Ladder(); int at = l.FindIndex(x => x.id == dealer.id); var next = won && at + 1 < l.Count ? l[at + 1] : null;
             Words(won ? "You beat " + hero.ShortName + "!" : hero.ShortName + " wins.", bond != "" ? bond : won && next == null ? "There's nobody left to beat. You're the best in the city." : won ? FollowTheBean.Hero(next).ShortName + " wants a word with you." : "So close. Try him again.");
             if (won && next != null) Two("Play " + FollowTheBean.Hero(next).ShortName, () => Sit(next), "Leave", Ladder); else Two("Again", () => Sit(dealer), "Leave", Ladder);
@@ -188,7 +191,11 @@ namespace Aetherweave
 
         public override void Update()
         {
-            if (game == null || cups.Count == 0) return; if (faceLeft > 0f) { faceLeft -= Step; if (faceLeft <= 0f && look == dealer.guilty) Look(Emotion.Neutral); } Draw();
+            if (game == null || cups.Count == 0) return; float dt = Step; bool still = Settings.ReduceMotion; if (lamp != null) lamp.Tick(dt); if (air != null) air.Tick(dt); nod = Mathf.MoveTowards(nod, 0f, dt * 2.2f); if (hero_ != null && !still) hero_.localScale = new Vector3(1f, 1f + 0.006f * Mathf.Sin(Time.unscaledTime * 1.8f) + 0.035f * Mathf.Sin(nod * Mathf.PI * 2f) * nod, 1f);
+            mote -= dt; if (mote <= 0f && air != null) { mote = Random.Range(0.4f, 0.9f); air.Add("spark", new Vector2(Random.Range(0f, W), Random.Range(TableH, H * 0.85f)), new Vector2(Random.Range(-14f, 14f), Random.Range(-8f, 18f)), Random.Range(3f, 5f), Vector2.one * Random.Range(7f, 15f), new Color(1f, 0.82f, 0.5f, 0.5f), 0f, 0f, 0f, 0f, 14f); }
+            // a cup leans back against its way, and scuffs the cloth when it is fast
+            foreach (var c in cups) { float way = dt > 0f ? (c.x - c.was) / dt : 0f; c.was = c.x; c.lean = Mathf.Lerp(c.lean, still ? 0f : Mathf.Clamp(way * 0.0042f, -6f, 6f), 1f - Mathf.Exp(-16f * dt)); c.scrape -= dt; if (Mathf.Abs(way) > 420f && c.scrape <= 0f) { c.scrape = 0.07f; air.Add("puff", new Vector2(c.x - Mathf.Sign(way) * 70f, c.y - 90f), new Vector2(-Mathf.Sign(way) * 40f, 16f), 0.4f, Vector2.one * 46f * c.scale, new Color(1f, 0.9f, 0.74f, 0.4f), 0f, 2f, 30f, 0.9f); } }
+            if (faceLeft > 0f) { faceLeft -= Step; if (faceLeft <= 0f && look == dealer.guilty) Look(Emotion.Neutral); } Draw();
         }
 
         void Draw()
@@ -196,10 +203,10 @@ namespace Aetherweave
             if (game == null || bean == null) return;
             foreach (var c in cups)
             {
-                Put(c.rt, c.x, c.y + c.lift * 128f, CupW * c.scale, CupH * c.scale); c.rt.localEulerAngles = new Vector3(0, 0, c.tilt - c.lift * 12f); Put(c.shadow, c.x - 34f - c.lift * 20f, c.y - 84f, 300f * c.scale, 88f * c.scale); c.shadow.localScale = Vector3.one * (1f - 0.25f * c.lift);
+                Put(c.rt, c.x, c.y + c.lift * 128f, CupW * c.scale, CupH * c.scale); c.rt.localEulerAngles = new Vector3(0, 0, c.tilt - c.lift * 12f + c.lean); c.contact.color = new Color(0.02f, 0.008f, 0f, 0.85f * (1f - Mathf.Clamp01(c.lift * 1.6f))); Put(c.shadow, c.x - 34f - c.lift * 20f, c.y - 84f, 300f * c.scale, 88f * c.scale); c.shadow.localScale = Vector3.one * (1f - 0.25f * c.lift);
             }
             bool under = beanAt == -2 && game.bean >= 0 && game.bean < cups.Count && cups[game.bean].lift > 0.02f, seen = under || beanAt == 1; bean.gameObject.SetActive(seen); beanShadow.gameObject.SetActive(seen); if (!seen) return;
-            if (under) { var c = cups[game.bean]; beanPos = new Vector2(c.x, c.y - 72f); beanSize = 1f; }
+            if (under) { var c = cups[game.bean]; float q = Time.unscaledTime - seenAt - 0.06f; beanPos = new Vector2(c.x, c.y - 72f + (Settings.ReduceMotion || q < 0f ? 0f : 34f * Mathf.Abs(Mathf.Sin(q * 8f)) * Mathf.Exp(-q * 4f))); beanSize = 1f; }
             Put(bean, beanPos.x, beanPos.y, 74f * beanSize, 54f * beanSize); Put(beanShadow, beanPos.x - 8f, beanPos.y - 20f, 120f * beanSize, 40f * beanSize); if (beanAt == 1) bean.SetAsLastSibling();
         }
     }

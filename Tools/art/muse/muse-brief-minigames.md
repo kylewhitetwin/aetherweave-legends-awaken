@@ -54,6 +54,8 @@ Everything here is seen **straight from above**.
 
 ## 4. Liar's Beans and Follow the Bean
 
+**Not urgent:** the cups, the beans and the table in the game already look good (2 Jan). Do these only if credits are left over.
+
 Cups stand **upside down**, seen from the front and slightly above, all the same size.
 
 | Sheet | Top left | Top right | Bottom left | Bottom right |
@@ -62,7 +64,7 @@ Cups stand **upside down**, seen from the front and slightly above, all the same
 | **beans_2** (cups) | Maize-yellow with cobs (Renzo) | Sand-coloured with desert patterns (Kesh) | Green with snakes (Acoatl) | Gold and black lacquer, very fine (Hildergrant) |
 | **beans_3** | One large shiny red bean | A small heap of mixed beans, red, black and speckled | A clay candle lamp, lit | A plate with tortillas, chilies and a lime |
 
-**beans_table.jpg**, 2560 x 800, not transparent: an old wooden tavern table seen from the front and slightly above, filling the picture. Scratches, cup rings, warm lamp light from the left, a woven red cloth across the middle. Empty: nothing stands on it.
+**beans_table.jpg**, 2560 x 800, not transparent: an old wooden tavern table seen from the front and slightly above, filling the picture. Scratches, cup rings, warm hearth light from the right, a woven blue-green cloth with a gold and red pattern across the middle (the beans are red and must show on it). Empty: nothing stands on it.
 
 ## 5. Nilo's Mural
 
@@ -93,8 +95,7 @@ Already has its own list: `muse-brief-fishing.md` (the seaside painting and seve
 1. turkeys_1, turkeys_2
 2. drums_1, festival_crowd
 3. garden_1, garden_2, garden_3, garden_pond
-4. beans_1, beans_table
-5. turkeys_3, drums_2, garden_4, beans_3
-6. mural_marigold first, as a test. If its shapes stay in place, the other five
-7. The seaside painting and fish_1 to fish_4
-8. Everything else
+4. turkeys_3, garden_4
+5. mural_marigold first, as a test. If its shapes stay in place, the other five
+6. The seaside painting and fish_1 to fish_4
+7. Everything else (drums_2 and the bean sheets last: the game's own stones, cups and table already look good)

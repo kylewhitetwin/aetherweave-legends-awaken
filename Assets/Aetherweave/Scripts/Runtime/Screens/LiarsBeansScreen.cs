@@ -27,14 +27,14 @@ namespace Aetherweave
         {
             public CharacterData hero; public LiarsBeans.Table habits; public int i; public float x, shade = 1f;
             public RectTransform body, bubble, cup, shadow, thumb; public Image face, eye; public Text says, had; public readonly Image[] pips = new Image[BeanGame.Goal];
-            public Emotion look; public bool shows; public float since; public float cupUp, cupTo;
+            public Emotion look; public bool shows; public float since; public float cupUp, cupTo; public RawImage pot; public Image contact, veil; public bool down = true; public readonly List<RawImage> under = new List<RawImage>(); public float bare;
         }
 
         int run; BeanGame game; readonly List<Seat> seats = new List<Seat>(); readonly Image[] myPips = new Image[BeanGame.Goal];
         float W, H, faceH, speed = 1f, hold = 1f; Color tone = Color.white;
         RectTransform table, tray, panel, acts, mine, sheet, flying; Text msg, sub, by, big, count;
         readonly List<Image> spots = new List<Image>(), rings = new List<Image>(); readonly List<RawImage> beans = new List<RawImage>();
-        int answer; float pop; bool teach;
+        int answer; float pop, jolt, mote; bool teach; BeanTable lamp; Fx air; readonly List<float> drop = new List<float>();
 
         static Texture2D Art(string n) { return Resources.Load<Texture2D>("Hearth/Beans/" + n); }
 
@@ -42,7 +42,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            run++; seats.Clear(); spots.Clear(); rings.Clear(); beans.Clear(); sheet = null;
+            run++; seats.Clear(); spots.Clear(); rings.Clear(); beans.Clear(); drop.Clear(); sheet = null; lamp = null; air = null; jolt = 0f;
             W = root.rect.width > 300f ? root.rect.width : 1920f; H = root.rect.height > 300f ? root.rect.height : 1080f;
             speed = GameLab.By("beans.speed"); hold = GameLab.By("beans.look");
             Backdrop();
@@ -50,9 +50,9 @@ namespace Aetherweave
             float step = Mathf.Min(W / Mathf.Max(1, who.Count), 560f);
             for (int i = 0; i < who.Count; i++) seats.Add(new Seat { hero = who[i], i = i + 1, habits = LiarsBeans.Of(Game.Card(who[i].id)), x = W * 0.5f + (i - (who.Count - 1) * 0.5f) * step });
             foreach (var s in seats) Body(s);
-            TableTop();
+            TableTop(); float free = W - (seats.Count > 0 ? seats[seats.Count - 1].x : 0f); if (free > 380f) lamp = new BeanTable(root, W - 106f, CupY + 2f, 176f);   // only where there is room beside the last name
             foreach (var s in seats) Place(s);
-            Tray(); flying = UI.Fill(UI.Node("Flying", root)); Panel(); Bar();
+            Tray(); flying = UI.Fill(UI.Node("Flying", root)); Panel(); air = new Fx(UI.Fill(UI.Node("Air", root)), Color.white, 110); Bar();
             foreach (var s in seats) Bubble(s);
             if (seats.Count < 2) { Words("It takes two more to play.", "Come back with more friends."); return; }
             GameRoot.I.StartCoroutine(Games(run));
@@ -96,8 +96,9 @@ namespace Aetherweave
 
         void Place(Seat s)
         {
-            var dark = UI.Image(root, new Color(0.04f, 0.015f, 0f, 0.9f), UI.Soft, "CupShadow"); s.shadow = dark.rectTransform; Put(s.shadow, s.x - 26f, CupY - 54f, 210, 64);   // the hearth is on the right
-            var c = Pic(root, "cup", "Cup"); s.cup = c.rectTransform; Put(s.cup, s.x, CupY, 112, 131);
+            var dark = UI.Image(root, new Color(0.04f, 0.015f, 0f, 0.9f), UI.Soft, "CupShadow"); s.shadow = dark.rectTransform; Put(s.shadow, s.x - 26f, CupY - 54f, 210, 64); s.contact = BeanTable.Contact(s.shadow, 26f, -2f, 142f, 34f);   // the hearth is on the right
+            var c = s.pot = Pic(root, "cup", "Cup"); c.texture = BeanTable.CupOf(Game.Card(s.hero.id)); s.cup = c.rectTransform; Put(s.cup, s.x, CupY, 112, 131);
+            s.veil = UI.Image(root, Color.clear, UI.Soft, "Veil"); s.veil.raycastTarget = false; Put(s.veil.rectTransform, s.x, CupY - 4f, 300, 190);   // a shade on the cloth's pattern, so that the number can be read
             s.had = UI.Text(root, "", 62, UI.GoldBright, TextAnchor.MiddleCenter, true, FontStyle.Bold); s.had.raycastTarget = false; UI.Shadow(s.had); Put(s.had.rectTransform, s.x, CupY, 150, 90); s.had.gameObject.SetActive(false);
             var plate = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.95f), UI.Pill, "Plate"); UI.Trim(plate, UI.SandstoneDark, true); Put(plate.rectTransform, s.x, PlateY, 330, 58); UI.Click(plate, () => Notes(s), false);
             var n = UI.Text(plate.transform, s.hero.ShortName, 28, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold); n.raycastTarget = false; UI.Fill(n.rectTransform, 32, 0, 130, 2);
@@ -149,7 +150,7 @@ namespace Aetherweave
             {
                 var ring = UI.Image(tray, UI.SandstoneDark, UI.Circle, "Ring"); UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(left + (i + 0.5f) * gap, 0), new Vector2(56, 56)); rings.Add(ring);
                 var hole = UI.Image(ring.transform, UI.Obsidian, UI.Circle, "Spot"); UI.Fill(hole.rectTransform, 4, 4, 4, 4); spots.Add(hole);
-                var bean = Pic(ring.transform, "bean", "Bean"); UI.Place(bean.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(42, 31)); bean.gameObject.SetActive(false); beans.Add(bean);
+                var bean = Pic(ring.transform, "bean", "Bean"); UI.Place(bean.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(42, 31)); bean.gameObject.SetActive(false); beans.Add(bean); drop.Add(0f);
             }
             count = UI.Text(tray, "", 27, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Place(count.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(right - 22, 84));
         }
@@ -164,7 +165,7 @@ namespace Aetherweave
             for (int i = 0; i < rings.Count; i++) rings[i].color = g != null && i < g.n ? UI.GoldBright : new Color(UI.SandstoneDark.r, UI.SandstoneDark.g, UI.SandstoneDark.b, 0.55f);
         }
 
-        void Fill(int n) { for (int i = 0; i < beans.Count; i++) beans[i].gameObject.SetActive(i < n); }
+        void Fill(int n) { for (int i = 0; i < beans.Count; i++) { if (i < n && !beans[i].gameObject.activeSelf) drop[i] = 1f; beans[i].gameObject.SetActive(i < n); } }
 
         // ---------- your side ----------
 
@@ -242,7 +243,7 @@ namespace Aetherweave
                 while (id == run && !game.Over) yield return Round(id);
                 if (id != run) yield break;
                 int w = game.Winner; var won = w > 0 ? seats[w - 1] : null; Fresh(); if (won != null) Look(won, Emotion.Happy);
-                AudioManager.I.PlayClip(CourtSounds.Ring, 0.4f); string bond = LiarsBeans.Finish(seats.ConvertAll(s => s.hero));
+                AudioManager.I.PlayClip(CourtSounds.Ring, 0.4f); if (won == null) for (int i = 0; i < 5; i++) air.Burst("petal", new Vector2(W * (0.14f + 0.18f * i), TableH), 8, 640f, 2.3f, new Vector2(32, 20), new Color(1f, 0.62f, 0.2f), new Color(1f, 0.84f, 0.35f), new Color(0.9f, 0.34f, 0.28f)); else air.Burst("spark", new Vector2(won.x, CupY + 60f), 22, 560f, 1.1f, new Vector2(24, 24), Fx.Gold, Color.white); string bond = LiarsBeans.Finish(seats.ConvertAll(s => s.hero));
                 Words(won != null ? won.hero.ShortName + " wins the game." : "You win the game!", bond != "" ? bond : won != null ? "Tap a face to see what you know about him." : "The table owes you a drink.");
                 UI.Clear(acts); float half = (acts.sizeDelta.x - 16f) * 0.5f;
                 var again = UI.Button(acts, "Play again", () => answer = 1, BtnStyle.Gold, 32); UI.Place((RectTransform)again.transform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(half, 110));
@@ -256,7 +257,7 @@ namespace Aetherweave
         {
             foreach (var s in seats)
             {
-                s.shows = false; s.shade = 1f; s.cupTo = 0f; Look(s, Emotion.Neutral); s.bubble.gameObject.SetActive(false); s.had.gameObject.SetActive(false); s.cup.gameObject.SetActive(true);
+                foreach (var b in s.under) if (b != null) Object.Destroy(b.gameObject); s.under.Clear(); s.shows = false; s.shade = 1f; s.cupTo = 0f; Look(s, Emotion.Neutral); s.bubble.gameObject.SetActive(false); s.had.gameObject.SetActive(false); s.cup.gameObject.SetActive(true);
                 if (s.thumb != null) Object.Destroy(s.thumb.gameObject); s.thumb = null;
             }
             UI.Clear(flying); count.text = ""; Fill(0);
@@ -300,7 +301,7 @@ namespace Aetherweave
 
         IEnumerator Reveal(int id, Seat caller)
         {
-            var e = game.Call(); Light(null); Haptics.Hit(true); AudioManager.I.PlayClip(CourtSounds.Thud, 0.8f, 0.8f);
+            var e = game.Call(); Light(null); Haptics.Hit(true); AudioManager.I.PlayClip(CourtSounds.Thud, 0.8f, 0.8f); jolt = 1f; if (lamp != null) lamp.Flare(); foreach (var s in seats) { air.Puff(new Vector2(s.x - 44f, CupY - 58f), 52f, -1f); air.Puff(new Vector2(s.x + 44f, CupY - 58f), 52f, 1f); }
             foreach (var s in seats) if (s != caller) s.bubble.gameObject.SetActive(false);
             if (caller != null) Speak(caller, caller.habits.call);
             string liar = e.guesser == 0 ? "you" : seats[e.guesser - 1].hero.ShortName, goal = "It takes " + e.guess + ".";
@@ -309,11 +310,11 @@ namespace Aetherweave
             foreach (var s in seats)
             {
                 if (id != run) yield break;
-                Thumb(s); s.cupTo = 1f; int has = game.hand[s.i]; AudioManager.I.PlayClip(CourtSounds.Thud, 0.3f, 1.1f);
+                Thumb(s); s.cupTo = 1f; int has = game.hand[s.i]; Bare(s, has); AudioManager.I.PlayClip(CourtSounds.Thud, 0.3f, 1.1f);
                 Words(s.hero.ShortName + " had " + (has == 0 ? "none." : Count(has) + "."), goal, game.said.Exists(g => g.seat == s.i) ? "Beside the cup is the face he made when he guessed." : null);
                 yield return Wait(0.45f, id); if (id != run) yield break;
-                s.had.text = has == 0 ? "None" : has.ToString(); s.had.fontSize = has == 0 ? 38 : 62; s.had.gameObject.SetActive(true);
-                for (int k = 0; k < has; k++) { yield return Fly(new Vector2(s.x, CupY - 20f), sum, id); if (id != run) yield break; sum++; Fill(sum); count.text = sum + " so far"; AudioManager.I.PlayClip(CourtSounds.Thud, 0.4f, sum >= e.guess ? 2.4f : 1.9f); }
+                s.had.text = has == 0 ? "None" : has.ToString(); s.had.fontSize = has == 0 ? 38 : 62; s.had.rectTransform.anchoredPosition = new Vector2(s.x, CupY + (has == 0 ? 0f : 16f)); s.had.gameObject.SetActive(true); if (has == 0) air.Puff(new Vector2(s.x, CupY - 40f), 90f);
+                for (int k = 0; k < has; k++) { var from = s.under[k].rectTransform.anchoredPosition; Object.Destroy(s.under[k].gameObject); s.under[k] = null; yield return Fly(from, sum, id); if (id != run) yield break; sum++; Fill(sum); var spot = Spot(Mathf.Min(sum, rings.Count) - 1); if (sum == e.guess) { air.Ring(spot, 130f, 1f, Fx.Gold, 0.6f); air.Burst("spark", spot, 16, 460f, 0.8f, new Vector2(20, 20), Fx.Gold, Color.white); air.Add("glint", spot, Vector2.zero, 0.7f, new Vector2(190, 190), Fx.Gold, 0f, 0f, 60f, 0.4f); } else air.Burst("spark", spot, 4, 240f, 0.45f, new Vector2(13, 13), new Color(1f, 0.6f, 0.4f), Fx.Gold); count.text = sum + " so far"; AudioManager.I.PlayClip(CourtSounds.Thud, 0.4f, sum >= e.guess ? 2.4f : 1.9f); }
                 yield return Wait(teach ? 1.3f : 0.7f, id);
             }
             if (id != run) yield break;
@@ -324,14 +325,21 @@ namespace Aetherweave
             if (e.winner > 0) { var s = seats[e.winner - 1]; s.shows = false; Look(s, Emotion.Happy); Speak(s, s.habits.win); }
             if (e.loser > 0) { var s = seats[e.loser - 1]; s.shows = false; Look(s, Emotion.Surprised); Speak(s, s.habits.lose); }
             Words(Count(e.total) + (e.real ? ". The guess was true!" : ". It was a lie!"), noticed ?? (e.winner == 0 ? "You get a point." : seats[e.winner - 1].hero.ShortName + " gets a point."), noticed);
+            var mark = e.winner > 0 ? new Vector2(seats[e.winner - 1].x + 80f, PlateY) : new Vector2((W - panel.sizeDelta.x) * 0.5f + 150f, PanelH - 46f); air.Ring(mark, 110f, 1f, Fx.Gold, 0.7f); air.Burst("spark", mark, 12, 380f, 0.8f, new Vector2(18, 18), Fx.Gold, Color.white); if (e.loser > 0) air.Puff(new Vector2(seats[e.loser - 1].x, CupY - 30f), 110f);
             UI.Clear(acts); var next = UI.Button(acts, game.Over ? "See who won" : "Next round", () => answer = 1, BtnStyle.Gold, 32); UI.Place((RectTransform)next.transform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(420, 110));
             yield return Ask(id);
+        }
+
+        /// <summary>What lay under his cup, still on the cloth behind it, to be seen as it goes up.</summary>
+        void Bare(Seat s, int has)
+        {
+            s.bare = Time.unscaledTime; for (int k = 0; k < has; k++) { var b = Pic(root, "bean", "Under"); b.transform.SetSiblingIndex(s.cup.GetSiblingIndex()); Put(b.rectTransform, s.x + (k - (has - 1) * 0.5f) * 40f, CupY - 48f - (k % 2) * 7f, 46, 30); b.rectTransform.localEulerAngles = new Vector3(0, 0, k * 47f - 30f); s.under.Add(b); }
         }
 
         IEnumerator Fly(Vector2 from, int spot, int id)
         {
             var b = Pic(flying, "bean", "Bean"); var to = Spot(Mathf.Min(spot, rings.Count - 1)); float t = 0f;
-            while (t < 1f && id == run) { if (!Busy) t += Mathf.Min(0.05f, Time.unscaledDeltaTime) * speed / 0.28f; var at = Vector2.Lerp(from, to, UI.EaseOut(Mathf.Clamp01(t))); at.y += Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * 50f; Put(b.rectTransform, at.x, at.y, 46, 34); yield return null; }
+            while (t < 1f && id == run) { if (!Busy) t += Mathf.Min(0.05f, Time.unscaledDeltaTime) * speed / 0.28f; var at = Vector2.Lerp(from, to, UI.EaseOut(Mathf.Clamp01(t))); at.y += Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * 74f; b.rectTransform.localEulerAngles = new Vector3(0, 0, Settings.ReduceMotion ? 0f : -360f * t); Put(b.rectTransform, at.x, at.y, 46, 34); yield return null; }
             if (b != null) Object.Destroy(b.gameObject);
         }
 
@@ -395,6 +403,9 @@ namespace Aetherweave
         public override void Update()
         {
             if (seats.Count == 0 || tray == null) return; float now = Time.unscaledTime, dt = Mathf.Min(0.05f, Time.unscaledDeltaTime); bool still = Settings.ReduceMotion;
+            jolt = Mathf.MoveTowards(jolt, 0f, dt * 2.4f); float jump = still ? 0f : Mathf.Abs(Mathf.Sin(jolt * Mathf.PI * 2f)) * 20f * jolt, glow = lamp == null ? 1f : lamp.Light; if (lamp != null) lamp.Tick(dt); if (air != null) air.Tick(dt); tray.anchoredPosition = new Vector2(W * 0.5f, TrayY + jump * 0.3f);
+            mote -= dt; if (mote <= 0f && air != null) { mote = Random.Range(0.4f, 0.9f); air.Add("spark", new Vector2(Random.Range(0f, W), Random.Range(TableH, H * 0.85f)), new Vector2(Random.Range(-14f, 14f), Random.Range(-8f, 18f)), Random.Range(3f, 5f), Vector2.one * Random.Range(7f, 15f), new Color(1f, 0.82f, 0.5f, 0.5f), 0f, 0f, 0f, 0f, 14f); }
+            for (int i = 0; i < beans.Count; i++) { drop[i] = Mathf.MoveTowards(drop[i], 0f, dt * 3.4f); beans[i].rectTransform.anchoredPosition = new Vector2(0, still ? 0f : Mathf.Abs(Mathf.Sin(drop[i] * Mathf.PI * 1.5f)) * 15f * drop[i]); beans[i].rectTransform.localScale = Vector3.one * (1f + 0.28f * drop[i]); }
             foreach (var s in seats)
             {
                 var c = s.face.color; float k = Mathf.MoveTowards(c.r / Mathf.Max(0.01f, tone.r), s.shade, dt * 3f); s.face.color = new Color(tone.r * k, tone.g * k, tone.b * k, 1f);
@@ -408,7 +419,7 @@ namespace Aetherweave
                 }
                 s.body.anchoredPosition = new Vector2(s.x + x, TableH - 26f + y); s.body.localEulerAngles = new Vector3(0, 0, turn); s.body.localScale = new Vector3(size, size * (1f + breath), 1f);
                 s.cupUp = Mathf.MoveTowards(s.cupUp, s.cupTo, dt * 3.4f); float up = UI.EaseOut(s.cupUp);
-                s.cup.anchoredPosition = new Vector2(s.x - 128f * up, CupY + Mathf.Sin(up * Mathf.PI) * 46f); s.cup.localEulerAngles = new Vector3(0, 0, Mathf.Sin(up * Mathf.PI) * 24f); s.shadow.anchoredPosition = new Vector2(s.x - 26f - 128f * up, CupY - 54f);
+                s.cup.anchoredPosition = new Vector2(s.x - 128f * up, CupY + Mathf.Sin(up * Mathf.PI) * 62f + jump * (s.i % 2 == 0 ? 0.7f : 1f) * (1f - up)); s.veil.color = new Color(0.03f, 0.015f, 0.01f, 0.8f * up); float li = (0.55f + 0.45f * k) * Mathf.Clamp01(0.9f * glow); s.pot.color = new Color(tone.r * li, tone.g * li, tone.b * li, 1f); s.contact.color = new Color(0.02f, 0.008f, 0f, 0.85f * (1f - Mathf.Clamp01(Mathf.Sin(up * Mathf.PI) * 1.5f + jump * 0.05f))); bool down = s.cupUp >= 1f || s.cupUp <= 0f; if (down && !s.down && air != null) air.Puff(new Vector2(s.x - 128f * up, CupY - 58f), 74f); s.down = down; for (int i = 0; i < s.under.Count; i++) if (s.under[i] != null) { float q = now - s.bare - 0.1f - 0.05f * i; s.under[i].rectTransform.anchoredPosition = new Vector2(s.under[i].rectTransform.anchoredPosition.x, CupY - 48f - (i % 2) * 7f + (still || q < 0f ? 0f : 26f * Mathf.Abs(Mathf.Sin(q * 9f)) * Mathf.Exp(-q * 4.5f))); } s.cup.localEulerAngles = new Vector3(0, 0, Mathf.Sin(up * Mathf.PI) * 24f); s.shadow.anchoredPosition = new Vector2(s.x - 26f - 128f * up, CupY - 54f);
                 if (s.eye.gameObject.activeSelf && !still) s.eye.rectTransform.localScale = Vector3.one * (1f + 0.07f * Mathf.Sin(now * 4f));
             }
             pop = Mathf.MoveTowards(pop, 0f, dt * 3f); big.rectTransform.localScale = Vector3.one * (1f + 0.07f * pop * (still ? 0f : 1f));
