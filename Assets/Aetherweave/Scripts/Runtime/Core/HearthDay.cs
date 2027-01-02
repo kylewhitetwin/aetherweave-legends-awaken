@@ -113,7 +113,7 @@ namespace Aetherweave
             // worked out again only when something it depends on has changed
             int bonds = 0; foreach (var c in Game.OwnedCharacters()) { var o = Game.Owned(c.id); if (o != null) bonds += o.bond; }
             string key = Game.Today + "|" + s.cleared.Count + "|" + bonds + "|" + (s.seenScenes != null ? s.seenScenes.Count : 0) + "|" + (s.hearthNews != null ? s.hearthNews.Count : 0) + "|" + (s.hearthKnown != null ? s.hearthKnown.Count : 0)
-                + "|" + s.readStories.Count + "|" + (s.roomSeen != null ? s.roomSeen.Count : 0) + "|" + s.roomReady + "|" + s.roomMet + "|" + LodgeCityScreen.InviteSpentToday + YourRoom.TestVisit + TestMode.On;
+                + "|" + s.readStories.Count + "|" + (s.roomSeen != null ? s.roomSeen.Count : 0) + "|" + s.roomReady + "|" + s.roomMet + "|" + LodgeCityScreen.InviteSpentToday + YourRoom.TestVisit + RoomParty.Test + TestMode.On;
             if (key == calledFor) return calls;
             calledFor = key;
             return calls = (YourRoom.Visitor() != null && s.roomMet != Game.Today) || YourRoom.AnyNew || SceneWaits();

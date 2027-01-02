@@ -8,6 +8,8 @@ namespace Aetherweave
     {
         public string id;
         public int level = 1, xp, awakening, bond, bondPoints, costume;
+        /// <summary>Battles won with him in the team (counted since 1 Jan 2027): who fought beside you most comes to your birthday party.</summary>
+        public int fights;
         /// <summary>Star tier reached by ascension (0 = the hero's birth rarity). A 3-star at its max rank becomes 4 (then 5),
         /// and its ascension rank (awakening) starts again at +0. See Ascension.Tier.</summary>
         public int stars;
@@ -316,6 +318,10 @@ namespace Aetherweave
         public bool roomReady;
         /// <summary>The day's visitor there, the last day somebody came, whose room scene has brought him already, and the bond levels that are no news ("card:level").</summary>
         public string roomDay = "", roomVisitor = "", roomLast = "", roomMet = "";
+        /// <summary>Your birthday parties (RoomParty): the years that have a reed in the bundle, the day of the last wish, and the day's guests.</summary>
+        public List<int> yearReeds = new List<int>();
+        public string partyDay = "", partyListDay = "";
+        public List<string> partyGuests = new List<string>();
         public List<string> roomCalled = new List<string>(), roomBonds = new List<string>();
         public bool hearthVisited;
         /// <summary>Heroes (card ids) whose keepsake you've been told about (Keepsakes; having one is read from the scenes watched).</summary>

@@ -136,6 +136,7 @@ namespace Aetherweave
         public static CharacterData Visitor()
         {
             if (Game.Save == null || !HearthCity.On) return null;
+            if (RoomParty.On) { var g = RoomParty.Guests(); return g.Count > 0 ? g[0] : null; }   // your birthday: the first of the guests
             if (TestVisit)
             {
                 var l = Game.OwnedCharacters().FindAll(MayVisit);
@@ -146,7 +147,14 @@ namespace Aetherweave
             return Game.OwnedCharacters().Find(c => Game.Card(c.id) == Game.Save.roomVisitor);
         }
 
-        public static bool Visiting(CharacterData c) { var v = Visitor(); return v != null && c != null && Game.Card(v.id) == Game.Card(c.id); }
+        /// <summary>Everybody who is in your room: the day's visitor, or the party.</summary>
+        public static List<CharacterData> Here()
+        {
+            if (RoomParty.On) return RoomParty.Guests();
+            var v = Visitor(); return v != null ? new List<CharacterData> { v } : new List<CharacterData>();
+        }
+
+        public static bool Visiting(CharacterData c) { return c != null && Here().Exists(v => Game.Card(v.id) == Game.Card(c.id)); }
 
         /// <summary>The favourites from your profile, for the frames.</summary>
         public static List<CharacterData> Favourites(int most)

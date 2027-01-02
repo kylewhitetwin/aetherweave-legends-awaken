@@ -241,7 +241,7 @@ namespace Aetherweave
         public static List<CharacterData> Here(Place p)
         {
             var l = new List<CharacterData>();
-            if (p.go == Go.Room) { var v = YourRoom.Visitor(); if (v != null) l.Add(v); return l; }
+            if (p.go == Go.Room) { l.AddRange(YourRoom.Here()); if (l.Count > 3) l.RemoveRange(3, l.Count - 3); return l; }   // the pin has room for three faces
             foreach (var c in Game.OwnedCharacters()) { HeroCityHours.Entry e; if (AtPlace(c, Hour, out e) && Named(e.place) == p && !l.Contains(c)) l.Add(c); }
             return l;
         }

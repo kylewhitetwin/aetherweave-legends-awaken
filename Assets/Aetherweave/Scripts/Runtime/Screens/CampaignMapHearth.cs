@@ -532,6 +532,7 @@ namespace Aetherweave
             };
             hour("Dawn, 6 AM", 6); hour("Day, 10 AM", 10); hour("Dusk, 6 PM", 18); hour("Night, 9 PM", 21); hour("The real hour", -1);
             UI.Size(UI.Button(m, YourRoom.TestVisit ? "Your room: nobody visits" : "Your room: somebody visits", () => { GameRoot.I.CloseModal(); YourRoom.TestVisit = !YourRoom.TestVisit; BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
+            UI.Size(UI.Button(m, RoomParty.Test ? "Your room: no party" : "Your room: a birthday party", () => { GameRoot.I.CloseModal(); RoomParty.TestParty(!RoomParty.Test); BuildPins(); Welcome(); }, BtnStyle.Dark, 28), -1, 100);
             UI.Size(UI.Button(m, HearthCity.FrontFaces ? "Pictures: turn them to the right" : "Pictures: show them from the front", () => { GameRoot.I.CloseModal(); HearthCity.FrontFaces = !HearthCity.FrontFaces; BuildPins(); }, BtnStyle.Dark, 28), 694, 100);
             UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 28), 260, 100);
         }

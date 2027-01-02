@@ -13,7 +13,7 @@ namespace Aetherweave
     /// keepsakes on the sill, hanging in the window and on the ledge, your favourites in frames, all the keepsakes behind the wooden shelf,
     /// and now and then somebody who drops by (YourRoom).
     /// </summary>
-    public class YourRoomScreen : GameScreen
+    public partial class YourRoomScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return HearthSounds.Music("Your Room"); } }
         public override AudioClip PlaceSound { get { return HearthSounds.Place("Your Room"); } }
@@ -46,12 +46,12 @@ namespace Aetherweave
             { "xico", new Rect(0.150f, 0.008f, 0.699f, 0.859f) },
         };
 
-        float W, H; RectTransform stage, card, guest, chip; HearthScene player; CharacterData visitor; bool away; int said; Color tone = Color.white; bool night;
+        float W, H; RectTransform stage, card, guest, chip, bundle; HearthScene player; CharacterData visitor; bool away; int said; Color tone = Color.white; bool night;
 
         public override void Build()
         {
             W = root.rect.width > 300f ? root.rect.width : 1920f; H = root.rect.height > 300f ? root.rect.height : 1080f;
-            card = guest = chip = null; player = null; away = false;
+            card = guest = chip = bundle = null; player = null; away = false;
             YourRoom.Enter();
             var time = HearthCity.Time; night = time == HearthPlaces.Time.Night || time == HearthPlaces.Time.Dusk;
             float k = Mathf.Max(W / 1280f, H / 720f), spare = 720f * k - H;
@@ -62,13 +62,15 @@ namespace Aetherweave
             Color light; Rect uv; var art = HearthScene.Backdrop("Your Room", "", time, out light, out uv);
             if (art != null) { var raw = UI.Node("Art", stage).gameObject.AddComponent<RawImage>(); raw.texture = art; raw.uvRect = uv; raw.color = light; raw.raycastTarget = false; UI.Fill(raw.rectTransform); }
             tone = night ? new Color(0.76f, 0.76f, 0.84f, 1f) : Color.Lerp(Color.white, light, 0.5f);
-            Frames(); Things(); Shelf();
+            Frames(); Things(); YearBundle(); Shelf();
             var back = UI.Button(root, "‹ City", () => { if (player == null || !player.Playing) GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Dark, 30);
             UI.Place((RectTransform)back.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(210, 100));
             var plate = UI.Image(root, new Color(0.07f, 0.045f, 0.03f, 0.84f), UI.Pill, "Title"); plate.raycastTarget = false;
             UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(262, -16), new Vector2(330, 100));
             var t = UI.Text(plate.transform, "Your Room", 36, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(t.rectTransform, 20, 0, 20, 2);
-            visitor = YourRoom.Visitor();
+            partyOn = false; partyBox = null; bool festive = RoomParty.On;
+            visitor = festive ? null : YourRoom.Visitor();
+            if (festive) { Party(); if (Game.Save.roomMet != Game.Today) { Game.Save.roomMet = Game.Today; Game.Commit(); } }
             if (visitor != null) { Guest(); if (Game.Save.roomMet != Game.Today) { Game.Save.roomMet = Game.Today; Game.Commit(); } }
         }
 
@@ -128,6 +130,16 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>The year bundle leans by the window once you have a reed.</summary>
+        void YearBundle()
+        {
+            if (RoomParty.Count == 0) return;
+            var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "YearBundle"); bundle = hit.rectTransform; At(hit.rectTransform, 982, 512, new Vector2(0.5f, 0), 96, 124);
+            var shade = UI.Image(hit.transform, new Color(0, 0, 0, 0.5f), UI.Soft, "Shade"); shade.raycastTarget = false; UI.Place(shade.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 3), new Vector2(96, 24));
+            Bundle(hit.transform, RoomParty.Count, new Vector2(0.5f, 0), Vector2.zero, 116f, tone);
+            UI.Click(hit, () => { if (player == null || !player.Playing) BundleCard("Close", null); });
+        }
+
         /// <summary>The wooden shelf in the painting holds all of them.</summary>
         void Shelf()
         {
@@ -145,7 +157,7 @@ namespace Aetherweave
 
         void CloseCard() { if (card != null) Object.Destroy(card.gameObject); card = null; }
 
-        void Card(Action<RectTransform> picture, string name, string from, string line, Action swap)
+        void Card(Action<RectTransform> picture, string name, string from, string line, Action swap, string closes = "Close", Action closed = null)
         {
             CloseCard(); if (guest != null) SeeOff();
             var box = UI.Panel(root); box.raycastTarget = true; card = box.rectTransform;
@@ -155,7 +167,7 @@ namespace Aetherweave
             var f = UI.Text(card, from, 26, UI.Mute, TextAnchor.MiddleLeft); Row(f.rectTransform, 246, -74, 40, 36);
             var l = UI.Text(card, line, 29, UI.Ink, TextAnchor.UpperLeft); Row(l.rectTransform, 246, -116, 44, 96); l.resizeTextForBestFit = true; l.resizeTextMinSize = 20; l.resizeTextMaxSize = 29;
             if (swap != null) { var s = UI.Button(card, "Put something else here", () => swap(), BtnStyle.Gold, 28); UI.Place((RectTransform)s.transform, Vector2.zero, Vector2.zero, new Vector2(246, 24), new Vector2(430, 100)); }
-            var x = UI.Button(card, "Close", CloseCard, BtnStyle.Dark, 28); UI.Place((RectTransform)x.transform, Vector2.zero, Vector2.zero, new Vector2(swap != null ? 692 : 246, 24), new Vector2(220, 100));
+            var x = UI.Button(card, closes, () => { CloseCard(); if (closed != null) closed(); }, closed != null ? BtnStyle.Gold : BtnStyle.Dark, 28); UI.Place((RectTransform)x.transform, Vector2.zero, Vector2.zero, new Vector2(swap != null ? 692 : 246, 24), new Vector2(closed != null ? 360 : 220, 100));
             AudioManager.I.Sfx("choice");
         }
 
@@ -174,19 +186,26 @@ namespace Aetherweave
 
         // ---------- somebody drops by ----------
 
+        /// <summary>A hero on his feet at a spot of the screen, his body's middle on x.</summary>
+        static RectTransform Figure(Transform parent, CharacterData c, float x, float y, float size, Action tap)
+        {
+            var own = Game.Owned(c.id); int costume = own != null ? own.costume : 0;
+            var portrait = c.GetPortrait(costume); var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
+            var body = HearthFit.Body(portrait != null ? portrait.name : null);
+            var stand = UI.Node("Stand_" + c.id, parent); stand.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(Mathf.RoundToInt(size * 0.09f), y > 0f ? Mathf.RoundToInt(size * 0.05f) : 0);
+            var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
+            UI.Fill(art.rectTransform);
+            UI.Place(stand, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x - ((body.x + body.y) * 0.5f - 0.5f) * size, y), new Vector2(size, size));
+            UI.Click(art, tap);
+            return stand;
+        }
+
         void Guest()
         {
             if (guest != null) Object.Destroy(guest.gameObject); if (chip != null) Object.Destroy(chip.gameObject); chip = null; away = false;
             CloseCard();
-            var c = visitor; var own = Game.Owned(c.id); int costume = own != null ? own.costume : 0;
-            guest = UI.Fill(UI.Node("Guest", root));
-            float size = Mathf.Min(H * 0.74f, 820f);
-            var portrait = c.GetPortrait(costume); var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
-            var body = HearthFit.Body(portrait != null ? portrait.name : null);
-            var stand = UI.Node("Stand", guest); stand.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(Mathf.RoundToInt(size * 0.09f), 0);
-            var art = cut != null ? HomeScreen.CutoutArt(stand, cut, c.GetTint(costume)) : UI.FadedArt(stand, portrait, c.GetTint(costume));
-            UI.Fill(art.rectTransform);
-            float x = W * 0.46f; UI.Place(stand, Vector2.zero, new Vector2(0.5f, 0), new Vector2(x - ((body.x + body.y) * 0.5f - 0.5f) * size, 0), new Vector2(size, size));
+            var c = visitor; guest = UI.Fill(UI.Node("Guest", root));
+            Action talk = null; Figure(guest, c, W * 0.46f, 0f, Mathf.Min(H * 0.74f, 820f), () => { if (talk != null) talk(); });
             var scene = YourRoom.Scene(c);
             var bubble = UI.Image(guest, new Color32(255, 248, 234, 240), UI.ParchmentTablet, "Bubble"); bubble.raycastTarget = true;
             var words = UI.Text(bubble.transform, "", 29, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
@@ -197,7 +216,7 @@ namespace Aetherweave
             };
             UI.Place(bubble.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 136), new Vector2(900, 150)); UI.Trim(bubble, UI.Sandstone); UI.BubblePaper(bubble, 150); UI.NameTag(bubble, c.ShortName);
             UI.Fill(words.rectTransform, 46, 32, 46, 18); words.resizeTextForBestFit = true; words.resizeTextMinSize = 20; words.resizeTextMaxSize = 29;
-            UI.Click(art, speak); UI.Click(bubble, speak, false);
+            talk = speak; UI.Click(bubble, speak, false);
             var go = UI.Button(guest, "Spend time" + (scene != null ? "  (new)" : ""), () => SpendTime(c), BtnStyle.Gold, 30);
             UI.Place((RectTransform)go.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-190, 18), new Vector2(360, 104));
             var bye = UI.Button(guest, "See you later", SeeOff, BtnStyle.Dark, 30);
@@ -219,6 +238,8 @@ namespace Aetherweave
             var t = UI.Text(plate.transform, c.ShortName, 30, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); t.raycastTarget = false; UI.Fill(t.rectTransform, 106, 0, 20, 2); t.resizeTextForBestFit = true; t.resizeTextMinSize = 18; t.resizeTextMaxSize = 30;
             UI.Click(plate, Guest);
         }
+
+        public override void Update() { UpdateParty(); }
 
         void SpendTime(CharacterData c)
         {
