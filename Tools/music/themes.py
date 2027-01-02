@@ -1,7 +1,8 @@
 """Original themes for Sunweaver.
-  python3 Tools/music/themes.py title|shop [out.wav]
+  python3 Tools/music/themes.py title|shop|campaign [out.wav]
 title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
 shop:  the motif as a jig, 6/8, with stomps and claps, a strummer and plucked bass.
+campaign: the motif on the road, 4/4 at 95, deep and wide, walking drums.
 """
 import sys
 from orchestra import *
@@ -233,6 +234,69 @@ def shop(lead='duo', bars=None):
     return p.mix.master(1.3, low=.35, air=1.1)
 
 
+def campaign():
+    """Kyle's motif on the road: 4/4 at 95, E minor, deep and wide. Horns carry it, violins open the view, the drums walk. Steps are eighths."""
+    p = Piece(60 / 95 / 2, 8, 48, .9)
+    deep = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); big = Hits(ETH + 'mallet/*_ff_*.wav')
+    frame = Hits(MEM + 'Frame Drum/HDrumL_Hit_v2*.wav'); hand = Hits(ETH + 'hand/*_mp_*.wav'); log = Hits(PERC + 'varWood/log_drum/slitdrum[12]_mp_*.wav')
+    shk = Hits(SI + 'Shaker, Small/Mid_ShakerLowFaster*.wav'); cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav')
+    Em = ('E2', 'E3 B3 E4 G4 B4'); C = ('C2', 'C3 G3 C4 E4 G4'); G = ('G1', 'G2 D3 B3 D4 G4'); Am = ('A1', 'A2 E3 A3 C4 E4'); D = ('D2', 'D3 A3 D4 F#4 A4')
+    V = lambda c: (n(c[0]), [n(x) for x in c[1].split()])
+
+    def bed(b, c, v=.45, g=.45, hi=False):
+        bs, t = V(c); k = dict(att=.25, swell=.1)
+        p.play('cb', b, 0, bs, 8.5, v, g * 1.5, **k); p.play('vc', b, 0, t[0], 8.5, v, g, **k); p.play('vc', b, 0, t[1], 8.5, v, g * .7, **k); p.play('vla', b, 0, t[2], 8.5, v, g * .8, **k)
+        if hi: p.play('vla', b, 0, t[3], 8.5, v, g * .8, **k)
+    def walk(b, c, v=.5):   # plucked footsteps
+        bs, t = V(c)
+        for st, m, a in ((0, t[0], 1.1), (2, t[1], .8), (4, t[0] + 12, .95), (6, t[1], .8), (7, t[1], .55)): p.play('cpz', b, st, m, 2, v * a, .62)
+        p.play('bpz', b, 0, bs if bs > 28 else bs + 12, 3, v, .8)
+    def drums(b, lv=.6, full=False):
+        p.drum(deep, b, 0, .5 + .3 * lv, 1.25 * lv, 0, .45, -1); p.drum(frame, b, 4, .5, .6 * lv, .15, .4)
+        p.drum(hand, b, 7, .5, .42 * lv, -.15, .35); p.drum(hand, b, 7.5, .6, .5 * lv, -.15, .35)
+        p.drum(log, b, 3, .5, .26 * lv, .4, .4); p.drum(log, b, 6, .5, .22 * lv, .4, .4, 3)
+        for i in range(8): p.drum(shk, b, i, .6 if i % 4 == 2 else .4, .13 * lv, -.45, .2)
+        if full: p.drum(deep, b, 3, .6, .6 * lv, .05, .45); p.drum(deep, b, 4, .75, .95 * lv, .05, .45, 2); p.drum(hand, b, 2.5, .5, .35 * lv, .2, .35)
+    def gallop(b, c, v=.45):
+        _, t = V(c)
+        for q in range(4):
+            for st, a in ((0, 1.1), (1, .6), (1.5, .7)): p.play('aspic', b, q * 2 + st, t[2 + (q % 2)], 1, v * a, .5); p.play('cspic', b, q * 2 + st, t[0] if q % 2 == 0 else t[1], 1, v * a, .55)
+    def harp(b, c, v=.42):
+        _, t = V(c)
+        for st, k in ((0, 0), (1, 1), (2, 2), (3, 3), (4, 4)): p.play('harp', b, st, t[k], 7, v * (1 if st == 0 else .85), .75)
+
+    A1 = 'F#4:2 B3:2 G4:4 | G4:3 A4:1 G4:2 F#4:2 | B3:2 F#4:2 E4:2 D4:2 | B3:7 -:1 | D4:2 A3:2 E4:4 | E4:3 F#4:1 G4:2 A4:2 | B4:3 A4:1 G4:2 D4:2 | E4:7 -:1'
+    A2 = 'F#4:2 B3:2 G4:4 | G4:3 A4:1 G4:2 F#4:2 | B3:2 F#4:2 E4:2 D4:2 | B3:7 -:1 | D4:2 A3:2 E4:4 | E4:3 F#4:1 G4:2 A4:2 | B4:3 A4:1 G4:2 F#4:2 | G4:7 -:1'
+    HA, HA2 = [Em, Em, C, G, Am, Am, C, Em], [Em, Em, C, G, Am, C, D, G]
+    B = 'E5:3 F#5:1 G5:4 | D5:6 B4:2 | E5:3 F#5:1 G5:2 B5:2 | A5:7 -:1 | F#5:2 B4:2 G5:4 | B5:3 A5:1 G5:2 E5:2 | F#5:3 E5:1 D5:2 A4:2 | B4:7 -:1'
+    HB = [C, G, Am, D, Em, C, D, Em]
+    # one horn sets out
+    for i, c in enumerate(HA): bed(i, c, .36, .42); walk(i, c, .45); drums(i, .42 if i < 4 else .5)
+    p.line('horn', 0, 'F#4:2', .7, 1.0); p.play('horn', 0, 2, n('B3'), 2, .8, 1.5, legato=True); p.line('horn', 0, '-:4 G4:4 |' + A1.split('|', 1)[1], .62, .95)   # the dip has to be heard over the strings
+    # company on the road
+    for i, c in enumerate(HA2): bed(8 + i, c, .42, .45, True); walk(8 + i, c, .5); drums(8 + i, .62); harp(8 + i, c) if i % 2 == 0 else None
+    p.line('horn', 8, A2, .6, .75); p.line('vla', 8, A2, .6, .85, art=.96); p.line('oca', 11, '-:2 F#5:1 B4:1 G5:4', .5, .42)
+    # the view opens
+    for i, c in enumerate(HB): bed(16 + i, c, .5, .5, True); harp(16 + i, c, .5); drums(16 + i, .75, i > 3); walk(16 + i, c, .45)
+    p.line('vln', 16, B, .6, 1.15, to=.75); p.line('horn', 20, 'B3:8 | C4:4 E4:4 | D4:8 | B3:7 -:1', .5, .5)
+    # a rest by the water
+    for i, c in enumerate((C, G, Am, D)): bed(24 + i, c, .34, .42); harp(24 + i, c, .45)
+    p.line('oca', 24, 'F#5:2 B4:2 G5:4 | D5:6 -:2 | D5:2 A4:2 E5:4 | F#5:7 -:1', .6, .62)
+    for st, v in ((0, .5), (2, .55), (4, .65), (5, .6), (6, .75), (7, .8)): p.drum(deep, 27, st, v, .75, 0, .45)
+    p.drum(cresc, 26, 1.5, .7, .24, .1, .5)
+    # the whole company, marching
+    p.drum(crash, 28, 0, .75, .26, .1, .5); p.drum(big, 28, 0, .85, 1., 0, .5)
+    for i, c in enumerate(HA2): bed(28 + i, c, .6, .5, True); drums(28 + i, .92, True); gallop(28 + i, c, .45); p.play('tbn', 28 + i, 0, V(c)[1][0], 8, .55, .42, att=.1)
+    p.line('horn', 28, A2, .75, 1.0); p.line('vln', 28, A2, .7, .95, 12)
+    p.drum(crash, 36, 0, .75, .26, -.1, .5); p.drum(big, 36, 0, .9, 1.1, 0, .5)
+    for i, c in enumerate(HB): bed(36 + i, c, .66, .55, True); drums(36 + i, 1., True); gallop(36 + i, c, .44); harp(36 + i, c, .55); p.play('tbn', 36 + i, 0, V(c)[1][0], 8, .6, .45, att=.1); p.play('tuba', 36 + i, 0, V(c)[1][0], 8, .5, .35, att=.1)
+    p.line('vln', 36, B, .85, 1.55); p.line('horn', 36, B, .7, .85, -12)
+    # the road goes on
+    for i, c in enumerate((Em, C, Am, D)): bed(44 + i, c, .42 - .02 * i, .45); walk(44 + i, c, .48); drums(44 + i, .58 - .04 * i)
+    p.line('oca', 44, '-:2 F#5:1 B4:1 G5:4 | -:8 | -:2 D5:1 A4:1 E5:4 | -:8', .5, .5)
+    return p.mix.master(2.6, low=2.2, air=.6)
+
+
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
