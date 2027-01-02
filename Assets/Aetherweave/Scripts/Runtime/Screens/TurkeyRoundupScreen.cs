@@ -81,13 +81,13 @@ namespace Aetherweave
             for (float x = l; x <= r + 0.01f; x += gap) { Post(new Vector2(x, t)); Post(new Vector2(x, b)); }
             for (float y = t + gap; y < b - 0.1f; y += gap) { Post(new Vector2(r, y)); var g = Post(new Vector2(l, y)); if (y > RoundupGame.GateT - 0.1f && y < RoundupGame.GateB + 0.1f) door.Add(g); }
             // rails tie the stakes together; the gate has its own, which fall with it
-            Rails(new Vector2(l, t), new Vector2(r, t), 4); Rails(new Vector2(l, b), new Vector2(r, b), 4); Rails(new Vector2(r, t), new Vector2(r, b), 4); Rails(new Vector2(l, t), new Vector2(l, RoundupGame.GateT), 1); Rails(new Vector2(l, RoundupGame.GateB), new Vector2(l, b), 1);
+            Rails(new Vector2(l, t), new Vector2(r, t), 4); Rails(new Vector2(l, b), new Vector2(r, b), 4); Rails(new Vector2(r, t), new Vector2(r, b), 4); Rails(new Vector2(l, t), new Vector2(l, RoundupGame.GateT), 1); Rails(new Vector2(l, RoundupGame.GateB), new Vector2(l, b), 1); Rails(new Vector2(l, RoundupGame.GateT), new Vector2(l, RoundupGame.GateB), 1, true);
         }
-        void Rails(Vector2 from, Vector2 to, int parts)
+        void Rails(Vector2 from, Vector2 to, int parts, bool gate = false)
         {
             for (int i = 0; i < parts; i++)
             {
-                Vector2 a = Vector2.Lerp(from, to, i / (float)parts), b = Vector2.Lerp(from, to, (i + 1f) / parts), p = At(a), q = At(b), d = q - p; var n = Add("Rail", Mathf.Max(a.y, b.y) + 0.02f); n.rt.anchoredPosition = p; float size = (Size(a.y) + Size(b.y)) * 0.5f;
+                Vector2 a = Vector2.Lerp(from, to, i / (float)parts), b = Vector2.Lerp(from, to, (i + 1f) / parts), p = At(a), q = At(b), d = q - p; var n = Add("Rail", Mathf.Max(a.y, b.y) + 0.02f); n.rt.anchoredPosition = p; if (gate) door.Add(n); float size = (Size(a.y) + Size(b.y)) * 0.5f;
                 foreach (float up in new[] { 26f, 58f }) { var w = Raw(n.rt, Art("rail"), "Wood"); w.color = tone; UI.Place(w.rectTransform, new Vector2(0.5f, 0), new Vector2(0f, 0.5f), new Vector2(0, up * size), new Vector2(d.magnitude + 6f, 21f * size)); w.rectTransform.localEulerAngles = new Vector3(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg); }
             }
         }
@@ -95,7 +95,7 @@ namespace Aetherweave
         /// <summary>Straw on the floor of the pen.</summary>
         void Straw()
         {
-            Vector2 a = At(new Vector2(RoundupGame.PenL, RoundupGame.PenT)), b = At(new Vector2(RoundupGame.PenR, RoundupGame.PenB)), c = At(new Vector2(RoundupGame.PenL, RoundupGame.PenB)); var s = Raw(shadows, Art("litter"), "Straw"); s.color = tone; s.transform.SetAsFirstSibling(); float x0 = Mathf.Min(a.x, c.x) - 26f, x1 = b.x + 14f; UI.Place(s.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2((x0 + x1) * 0.5f, (a.y + b.y) * 0.5f), new Vector2(x1 - x0, (a.y - b.y) * 1.16f));
+            Vector2 a = At(new Vector2(RoundupGame.PenL, RoundupGame.PenT)), b = At(new Vector2(RoundupGame.PenR, RoundupGame.PenB)), c = At(new Vector2(RoundupGame.PenL, RoundupGame.PenB)); var s = Raw(shadows, Art("litter"), "Straw"); s.color = tone; s.transform.SetAsFirstSibling(); float x0 = (a.x + c.x) * 0.5f, x1 = (b.x + At(new Vector2(RoundupGame.PenR, RoundupGame.PenT)).x) * 0.5f; UI.Place(s.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2((x0 + x1) * 0.5f, (a.y + b.y) * 0.5f), new Vector2(x1 - x0, (a.y - b.y) * 0.98f));
         }
 
         Actor Post(Vector2 m)
@@ -221,7 +221,7 @@ namespace Aetherweave
                 if (b.captain) tag.anchoredPosition = at + new Vector2(0, 176f * size + (game.tamper > 0f ? Mathf.Abs(Mathf.Sin(now * 12f)) * 14f : 0f));
             }
             // the gate falls open
-            doorH = Mathf.Lerp(1f, 0.14f, game.gate); float rattle = game.tamper > 0f && !still ? Mathf.Sin(now * 40f) * 5f * game.tamper : 0f;
+            doorH = Mathf.Lerp(1f, 0f, game.gate); float rattle = game.tamper > 0f && !still ? Mathf.Sin(now * 40f) * 5f * game.tamper : 0f;
             foreach (var d in door) { d.rt.localScale = new Vector3(1f, doorH, 1f); d.rt.localEulerAngles = new Vector3(0, 0, rattle); }
             // Tochin: he hops
             {

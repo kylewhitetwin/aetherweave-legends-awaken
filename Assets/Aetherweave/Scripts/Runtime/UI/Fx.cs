@@ -13,7 +13,7 @@ namespace Aetherweave
     {
         class Bit { public RawImage art; public Vector2 at, vel, size; public Color color; public float life, whole, pull, drag, turn, spin, grow, sway; }
         readonly RectTransform layer; readonly List<Bit> bits = new List<Bit>(); readonly Color tone; readonly int most;
-        public static readonly Color Dust = new Color(0.82f, 0.7f, 0.54f, 0.55f), Straw = new Color(1f, 0.86f, 0.5f, 1f), Gold = new Color(1f, 0.84f, 0.42f, 1f);
+        public static readonly Color Dust = new Color(1f, 0.86f, 0.66f, 0.85f), Straw = new Color(1f, 0.86f, 0.5f, 1f), Gold = new Color(1f, 0.84f, 0.42f, 1f);
 
         /// <summary>tone: the light of the place, over every colour.</summary>
         public Fx(RectTransform layer, Color tone, int most = 90) { this.layer = layer; this.tone = tone; this.most = most; }
@@ -29,7 +29,7 @@ namespace Aetherweave
         }
 
         /// <summary>A little dust from a foot.</summary>
-        public void Puff(Vector2 at, float size, float way = 0f) { Add("puff", at + new Vector2(Random.Range(-6f, 6f), 4f), new Vector2(way * Random.Range(20f, 60f), Random.Range(10f, 34f)), Random.Range(0.45f, 0.75f), Vector2.one * size * Random.Range(0.8f, 1.2f), Dust, 0f, 1.5f, Random.Range(-40f, 40f), 0.9f, 0f, Random.Range(0f, 360f)); }
+        public void Puff(Vector2 at, float size, float way = 0f) { Add("puff", at + new Vector2(Random.Range(-6f, 6f), 4f), new Vector2(way * Random.Range(20f, 60f), Random.Range(10f, 34f)), Random.Range(0.55f, 0.9f), Vector2.one * size * Random.Range(1f, 1.5f), Dust, 0f, 1.5f, Random.Range(-40f, 40f), 0.9f, 0f, Random.Range(0f, 360f)); }
 
         /// <summary>A handful thrown up from one place.</summary>
         public void Burst(string art, Vector2 at, int n, float speed, float life, Vector2 size, params Color[] colors)
