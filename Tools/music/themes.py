@@ -605,55 +605,47 @@ def tavern():
 
 
 def your_room():
-    """A music box among the keepsakes: the motif as a slow waltz (3/4 at 80, G major), and in the middle a few bars each of the road,
-    the tavern, the shop, the city and the summons, as memories. No drums; everything soft. Steps are eighths."""
-    p = Piece(60 / 80 / 2, 6, 40, .95)
-    C = {'G': 'G2 D3 B3 D4 G4', 'Em': 'E2 B2 G3 B3 E4', 'C': 'C3 G3 B3 E4 G4', 'GB': 'B2 G3 B3 D4 G4', 'Am': 'A2 E3 G3 C4 E4', 'D': 'D3 A3 C4 F#4 A4', 'Ds': 'D3 A3 C4 G4 A4'}
+    """The Weaver's own room: the lodge lullaby's close cousin (4/4 at 68, warm strings, fingertip harp far back, low clarinet, humming),
+    led by the summon's hand chimes: three notes that dip and reach. The motif only whispers under them, once. No drums, no plucked
+    lead (Kyle: the thumb piano was too much; the chimes should matter more than the motif). Steps are eighths."""
+    p = Piece(60 / 68 / 2, 8, 28, 1.)
+    C = {'G': 'G2 D3 B3 D4 G4', 'DF': 'F#2 D3 A3 D4 A4', 'Em': 'E2 B2 G3 D4 G4', 'C': 'C3 G3 B3 E4 G4', 'GB': 'B2 G3 D4 G4 B4', 'Am': 'A2 E3 C4 G4 B4', 'Ds': 'D3 A3 C4 G4 A4'}
     T = {k: [n(x) for x in v.split()] for k, v in C.items()}
 
-    def waltz(b, c, v=.4):
-        t = T[c]; p.play('mar', b, 0, t[0] if t[0] >= 43 else t[0] + 12, 5, v, .8, att=.01, bright=1500)
-        for st, ks, a in ((2, (2, 3), .62), (4, (2, 4), .55)):
-            for k in ks: p.play('mar', b, st, t[k], 3, v * a, .46, att=.01, bright=1700)
-    def warm(b, c, v=.34, g=.4):
+    def bed(b, c, v=.38, g=.5):
         t = T[c]
-        p.play('cb', b, 0, t[0] - 12 if t[0] > 42 else t[0], 6.6, v, g * .9, att=.6, bright=900)
-        for who, m in (('vc', t[1]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 6.6, v, g, att=.6, swell=.15, bright=1300)
-    def box(b, text, v=.6, g=.9):   # the music box: thumb piano, with a breath of chimes on the long notes
-        st = 0
-        for w in text.replace('|', ' ').split():
-            m, d = w.split(':'); d = float(d)
+        for st, k, a in ((0, 0, 1.), (1, 2, .65), (2, 3, .75), (4, 1, .85), (5, 3, .65), (6, 4, .7)):   # fewer notes than the lodge, and further off
+            p.play('harp', b, st, t[k], 7, .36 * a, .34, jitter=.014, bright=1300, att=.025)
+        p.play('cb', b, 0, t[0] - 12 if t[0] >= 43 else t[0], 8.8, v, g * .85, att=.7, bright=900)
+        for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.8, v, g, att=.7, swell=.15, bright=1150)
+        p.play('glow', b, 0, t[4], 8, .32, .3, att=.9)
+    def bells(b, notes, v=.58, g=1.1):   # the summon's three notes
+        for (st, m) in zip((2, 4, 8), notes.split()): p.play('chime', b, st, n(m), 14, v, g, jitter=.01, att=.012)
+    def one(b, st, m, v=.45, g=.7): p.play('chime', b, st, n(m), 12, v, g, att=.012)
+    def sing(K, bar, text, lv, g, pan=0.):
+        st = 0; ns = [w.split(':') for w in text.replace('|', ' ').split()]
+        for i, (m, d) in enumerate(ns):
+            d = float(d)
             if m != '-':
-                p.play('kal', b, st, n(m), max(d, 4), v * (1 if d > 2 else .92), g, jitter=.013, att=.008, bright=4200)
-                if d >= 4: p.play('chime', b, st, n(m), 8, .5, .62 * g)
+                fresh = i == 0 or ns[i - 1][0] == '-'; last = i == len(ns) - 1 or ns[i + 1][0] == '-'
+                p.mix.put(p.t(bar, st), K.note(n(m), d * p.u + (0 if last else .1), lv, att=.7 if fresh else .35, rel=1.3 if last else .5), g, pan, .55, .1, 'hum')
             st += d
-    def remember(who, b, text, v, g, sh=0, **k): p.line(who, b, text, v, g, sh, art=.95, **k)
 
-    A = 'F#5:2 B4:4 | G5:6 | B4:2 F#5:2 E5:2 | D5:2 C5:1 B4:3 | D5:2 A4:4 | E5:6 | B5:2 A5:2 G5:2 | B4:6'
-    HA = ['G', 'Em', 'C', 'GB', 'Am', 'C', 'Ds', 'G']
-    for i, c in enumerate(('G', 'C')): waltz(i, c, .36); warm(i, c, .3, .34)
-    # you lift the lid
-    for i, c in enumerate(HA): waltz(2 + i, c, .38); warm(2 + i, c, .32, .36)
-    box(2, A, .62, 1.0)
-    # and hum it yourself
-    for i, c in enumerate(HA): waltz(10 + i, c, .4); warm(10 + i, c, .36, .46); p.play('glow', 10 + i, 0, T[c][4], 6, .3, .22, att=.8)
-    p.line('rec', 10, A, .6, .62, art=.97)
-    for b, x in ((11, '-:2 E5:2 B5:2'), (13, '-:3 G5:1 D5:2'), (15, '-:2 G5:2 C6:2'), (17, '-:2 D5:2 G5:2')): box(b, x, .42, .55)
-    # the keepsakes: the road, the tavern, the shop, the city, a summons
-    HM = ['C', 'GB', 'C', 'G', 'G', 'G', 'C', 'Em', 'Ds', 'G', 'Am', 'D']
-    for i, c in enumerate(HM): warm(18 + i, c, .38, .5); waltz(18 + i, c, .34)
-    remember('oca', 18, 'E5:3 F#5:1 G5:2 | D5:4 B4:2', .55, .46)
-    remember('cl', 20, 'G4:1 G4:1 A4:1 G4:1 E4:2 | D4:1 D4:1 E4:1 D4:1 B3:2', .5, .6, 0, bright=2400)
-    p.line('mar', 22, 'B5:2 F#5:1 G5:2 D5:1 | B4:2 D5:1 G5:3', .6, .8, -12, art=1); p.line('fl', 22, 'B5:2 F#5:1 G5:2 D5:1 | B4:2 D5:1 G5:3', .5, .26, art=.9)
-    remember('vln', 24, 'G5:3 E5:1 G5:2 | B5:3 A5:1 G5:2', .5, .72, 0, bright=3200)
-    for st, m in ((0, 'A5'), (2, 'D5'), (6, 'B5')): p.play('chime', 26, st, n(m), 12, .55, .62)
-    remember('rec', 28, 'E5:2 D5:1 C5:3 | F#5:2 E5:1 D5:3', .5, .5)
-    # the lid is still open
-    for i, c in enumerate(HA): waltz(30 + i, c, .42); warm(30 + i, c, .42, .56)
-    box(30, A, .66, 1.2); p.line('vln', 30, A, .46, .7, -12, art=.98, bright=2400); p.line('rec', 30, A, .5, .3, art=.97)
-    for i, c in enumerate(('C', 'D')): waltz(38 + i, c, .36); warm(38 + i, c, .32, .38)
-    box(38, '-:2 E5:2 G5:2 | F#5:4 -:2', .48, .6)
-    return p.mix.master(2.2, low=.9, air=.7)
+    ch = ['G', 'DF', 'C', 'GB',  'G', 'DF', 'Em', 'C',  'Am', 'C', 'GB', 'Ds',  'G', 'Em', 'C', 'GB',  'Am', 'C', 'Ds', 'G',  'C', 'GB', 'Am', 'Em',  'C', 'GB', 'Am', 'Ds']
+    for i, c in enumerate(ch): bed(i, c, .36 + (.04 if 12 <= i < 24 else 0), .48 + (.06 if 12 <= i < 24 else 0))
+    # the chimes, and room around them
+    bells(0, 'A5 D5 B5'); one(2, 4, 'E5'); one(3, 4, 'D5')
+    bells(4, 'A5 D5 B5'); bells(6, 'F#5 B4 G5')
+    bells(8, 'B5 E5 C6'); bells(10, 'F#5 B4 G5', .56)
+    # the motif, whispered under them
+    p.line('cl', 12, '-:2 F#4:2 B3:4 | G4:7 -:1 | B3:2 F#4:2 E4:2 D4:2 | B3:7 -:1 | -:2 D4:2 A3:4 | E4:7 -:1 | -:2 B3:2 C4:2 D4:2 | B3:7 -:1', .44, .5, bright=1900)
+    for b, st, m in ((13, 4, 'B5'), (15, 2, 'D5'), (15, 4, 'G5'), (17, 4, 'G5'), (19, 2, 'A5'), (19, 4, 'B5')): one(b, st, m, .5, .85)
+    # the chimes again, with the friends humming far behind
+    hum = Choir('voice_oohs')
+    sing(hum, 20, 'G4:8 | G4:8 | G4:8 | G4:7 -:1', .42, .42, -.35); sing(hum, 20, 'B4:8 | D5:8 | C5:8 | B4:7 -:1', .42, .4, .35); sing(hum, 20, 'E4:8 | D4:8 | E4:8 | E4:7 -:1', .42, .36)
+    bells(20, 'F#5 B4 G5'); bells(22, 'B5 E5 C6')
+    bells(24, 'A5 D5 B5', .58); one(26, 4, 'E5', .42, .6); one(27, 4, 'A5', .4, .55)
+    return p.mix.master(2.8, low=.7, air=.7)
 
 
 def summon_layers(out='/tmp'):
