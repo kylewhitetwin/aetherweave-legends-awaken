@@ -1,7 +1,7 @@
-"""Original themes for Sunweaver, sharing one tune ("the thread": 1-2-5, 3-2-1).
+"""Original themes for Sunweaver.
   python3 Tools/music/themes.py title|shop [out.wav]
-title: 6/8, D. A lone ocarina before dawn, harps weave in, strings take the tune, full orchestra at sunrise.
-shop:  4/4, G. The same tune as a market-day dance: marimba, kalimba, plucked strings, recorder, hand drums.
+title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
+shop:  4/4, G. First draft, on an older tune (to be rebuilt on the motif): a market-day dance: marimba, kalimba, plucked strings, recorder, hand drums.
 """
 import sys
 from orchestra import *
@@ -74,89 +74,68 @@ CH = {  # bass, chord tones from around middle C up
 def ch(c): b, t = CH[c]; return n(b), [n(x) for x in t.split()]
 
 
+# The game's motif, from Kyle's home song (Resources/Music/home): dip, leap, hold; again a step lower; walk down to rest.
+MOTIF_A = '-:1 F#5:1 B4:2 | G5:3.5 G5:.5 G5:1 G5:.5 G5:.5 G5:2 | B4:1 F#5:1 E5:1 D5:2 B4:5 -:10'
+MOTIF_B = '-:1 D5:1 A4:2 | E5:3 E5:.5 E5:4.5 | E5:1 B5:1 A5:1 G5:2 D5:1 D5:1.5 C5:.5 B4:6 -:6'
+
+
 def title():
-    p = Piece(.32, 6, 58)
+    """Kyle's motif, with room around it. E minor before dawn, G major at sunrise. 4 steps a bar, 60 bars."""
+    p = Piece(.47, 4, 60)
     big = Hits(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); soft = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_pp_*.wav')
-    stick = Hits(ETH + 'sticks/*_f_*.wav', ETH + 'sticks/*_mf_*.wav'); log = Hits(PERC + 'varWood/log_drum/slitdrum[12]_*f_*.wav', PERC + 'varWood/log_drum/slitdrum[12]_mp_*.wav')
-    frame = Hits(MEM + 'Frame Drum/HDrumL_Hit_v2*.wav'); shk = Hits(SI + 'Shaker, Small/Mid_ShakerLowFaster*.wav')
     cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav')
-    ocean = Hits(VC + 'Membranophones/Other Membranophones/Ocean Drum/*Sus*.wav')
 
-    def harp(bar, c, vel, both=False):
-        _, t = ch(c)
-        for i, k in enumerate((0, 2, 3, 4, 3, 2)): p.play('harp', bar, i, t[k], 5, vel * (1.1 if i in (0, 3) else .85), .75)
-        if both:
-            for i, k in enumerate((5, 4, 3, 5, 3, 4)): p.play('folk', bar, i + .5, t[k] + 12, 3, vel * .7, .42)
-    def pad(bar, c, vel, gain=.5, bars=1, hi=True):
-        b, t = ch(c); L = 6 * bars
-        p.play('cb', bar, 0, b, L, vel, gain * 1.5, swell=.15); p.play('vc', bar, 0, t[0], L, vel, gain, swell=.2)
-        p.play('vc', bar, 0, t[1], L, vel, gain * .7, swell=.2); p.play('vla', bar, 0, t[2], L, vel, gain * .8, swell=.2); p.play('vla', bar, 0, t[3], L, vel, gain * .8, swell=.2)
-        if hi: p.play('vln', bar, 0, t[4], L, vel * .9, gain * .6, swell=.2)
-    def pulse(bar, c, vel):  # short bowed notes that drive the sunrise
-        b, t = ch(c)
-        for i in range(6):
-            a = 1.15 if i in (0, 3) else .75
-            p.play('cspic', bar, i, t[0] if i % 3 == 0 else t[1], 1, vel * a, .75); p.play('aspic', bar, i, t[(2, 3, 4, 3, 2, 3)[i]], 1, vel * a, .6)
-            p.play('vspic', bar, i, t[(4, 3, 5, 4, 5, 3)[i]], 1, vel * a * .9, .45)
-    def drums(bar, lv):
-        h = big if lv > .7 else soft
-        p.drum(h, bar, 0, lv, 1.5 * lv, 0, .5)
-        p.drum(frame, bar, 3, lv * .8, .55, .2); p.drum(log, bar, 2, lv * .7, .30, -.35, .3); p.drum(log, bar, 5, lv * .75, .30, -.35, .3, 3)
-        if lv > .6: p.drum(stick, bar, 3, lv * .7, .42, .15, .45); p.drum(stick, bar, 5, lv * .6, .32, .15, .45)
-        if lv > .85: p.drum(stick, bar, 4, lv * .5, .28, .1, .45)
-        for i in range(6): p.drum(shk, bar, i, lv * (.8 if i in (0, 3) else .45), .13, .5, .15)
+    def hold(bar, bars, notes, vel, gain=.5, **k):
+        for who, m in notes: p.play(who, bar, 0, n(m), bars * 4 + .6, vel, gain * (1.35 if who == 'cb' else 1), att=.5, swell=.12, **k)
+    def harp(bar, notes, vel=.45, step=1, gain=.8):
+        for i, m in enumerate(notes.split()):
+            if m != '-': p.play('harp', bar, i * step, n(m), 7, vel * (1 if i == 0 else .85), gain)
+    low = lambda *m: list(zip(('cb', 'vc', 'vc', 'vla', 'vla'), m))
 
-    # before dawn
-    p.drum(ocean, 0, 0, .5, .25, 0, .5)
-    for b, c in ((0, 'Dm'), (2, 'Bb'), (4, 'Dm')): pad(b, c, .28, .42, 2, hi=False)
-    pad(6, 'C/D', .32, .45); pad(7, 'Asus', .4, .5)
-    for b, m in ((2, 'D5'), (4, 'A5')): p.play('trem', b, 0, n(m), 12, .25, .22, att=1.2)
-    p.line('oca', 1, 'D5:2 E5:1 A5:9 | G5:2 F5:1 D5:7 -:2 | D5:2 E5:1 A5:6 C6:3 | G5:2 E5:1 A5:3 -:6', .6, .62)
-    for b, c in ((4, 'Dm'), (5, 'Dm'), (6, 'C/D'), (7, 'Asus')): harp(b, c, .36)
-    for b, m in ((0, 'A4'), (2, 'F5'), (4, 'D5')): p.play('chime', b, 0, n(m), 12, .4, .25)
-    # the tune
-    T1 = 'D5:2 E5:1 A5:3 | F#5:2 E5:1 D5:3 | C5:2 D5:1 G5:3 | E5:2 D5:1 B4:3 | D5:2 E5:1 F#5:2 A5:1 | B5:4 A5:2 | G5:2 F#5:1 E5:3 | E5:6'
-    H1 = ['D', 'D', 'C/D', 'G/B', 'Bm', 'G', 'Em', 'Asus']
-    T2 = 'D5:2 E5:1 A5:3 | F#5:2 E5:1 D5:3 | C5:2 D5:1 G5:3 | E5:2 D5:1 B4:3 | F#5:2 A5:1 D6:3 | B5:2 A5:1 G5:3 | A5:2 F#5:1 E5:3 | D5:6'
-    H2 = ['D', 'D', 'C', 'G/B', 'Bm', 'G', 'A', 'D']
-    for i, c in enumerate(H1): harp(8 + i, c, .5); pad(8 + i, c, .32 + .01 * i, .42, hi=False)
-    for b in (8, 10, 12, 14): p.drum(soft, b, 0, .4, .45, 0, .5)
-    p.line('oca', 8, T1, .7, .62)
-    for i, c in enumerate(H2): harp(16 + i, c, .55, True); pad(16 + i, c, .42, .45, hi=False); drums(16 + i, .42 + .015 * i)
-    p.line('vln', 16, T2, .5, 1.0, to=.65); p.line('fl', 16, T2, .6, .30)
-    p.line('vc', 16, 'F#3:3 E3:3 | D3:3 A3:3 | G3:3 E3:3 | G3:6 | D4:3 C#4:3 | B3:3 D4:3 | C#4:3 A3:3 | F#3:6', .55, .7, shift=0)
-    # the horns answer, from the shadows
-    B = 'B3:2 C#4:1 F#4:3 | E4:2 D4:1 B3:3 | A3:2 B3:1 D4:3 | E4:4 C#4:2 | D4:2 E4:1 A4:3 | G4:2 F#4:1 D4:3 | E4:2 F#4:1 G4:3 | A4:6'
-    HB = ['Bm', 'G', 'D', 'A', 'Bm', 'G', 'Em', 'Asus']
-    for i, c in enumerate(HB):
-        pad(24 + i, c, .42 + .03 * i, .45); harp(24 + i, c, .5); drums(24 + i, .5 + .045 * i)
-        if i > 3: pulse(24 + i, c, .35 + .08 * (i - 4))
-    p.line('horn', 24, B, .55, .95, to=.85); p.line('tbn', 28, 'F#3:6 | D3:6 | E3:6 | E3:6', .5, .5, to=.7)
-    p.line('vln', 30, 'E5:1 F#5:1 G5:1 A5:1 B5:1 C#6:1 | D6:6', .5, .55, to=.8)
-    p.drum(cresc, 30, 1, .8, .30, .1, .5); p.drum(soft, 31, 3, .7, .6); p.drum(soft, 31, 4, .75, .65); p.drum(soft, 31, 5, .85, .7)
-    # sunrise
-    T3 = 'D5:2 E5:1 A5:3 | F#5:2 E5:1 D5:3 | C5:2 D5:1 G5:3 | E5:2 D5:1 B4:3 | F#5:2 A5:1 D6:3 | D6:2 C6:1 A#5:3 | C6:2 D6:1 E6:3 | F#6:6 | D6:6'
-    H3 = ['D', 'D', 'C', 'G/B', 'Bm', 'Bb', 'C', 'D', 'D']
-    p.drum(crash, 32, 0, .8, .32, .1, .5); p.drum(crash, 40, 0, .7, .25, -.1, .5); p.drum(crash, 47, 0, .95, .38, .1, .5)
-    for i, c in enumerate(H1 + H3):
-        b = 32 + i; v = .68 + .015 * i; pad(b, c, v, .5); harp(b, c, .7, True)
-        if i < 16: pulse(b, c, .6 + .012 * i)
-        drums(b, min(1, .8 + .014 * i)) if i < 16 else None
-        root, t = ch(c); p.play('tuba', b, 0, root if root > 30 else root + 12, 6, .55, .42); p.play('tbn', b, 0, t[1] if t[1] < 65 else t[1] - 12, 6, .6, .42); p.play('tbn', b, 0, t[0], 6, .6, .36)
-    for who, g, sh in (('vln', 1.15, 0), ('horn', .95, -12), ('fl', .28, 12)):
-        p.line(who, 32, T1, .8, g, sh); p.line(who, 40, T3 if who != 'fl' else T3.replace('F#6:6', 'F#5:6').replace('E6:3', 'E5:3').replace('D6:', 'D5:'), .85, g, sh, to=1.)
-    p.line('vln', 32, T1, .7, .55, 12); p.line('vln', 40, T3, .7, .6, -12)
-    p.line('vc', 32, 'F#3:3 A3:3 | D4:6 | E4:3 C4:3 | D4:6 | B3:3 D4:3 | D4:3 B3:3 | B3:3 G3:3 | A3:3 C#4:3', .75, .8)
-    p.line('tpt', 40, 'F#4:2 A4:1 D5:3 | D5:2 A4:1 F#4:3 | E4:2 G4:1 C5:3 | B4:2 G4:1 D4:3 | D5:2 F#5:1 F#5:3 | F5:2 D5:1 D5:3 | E5:2 G5:1 G5:3 | A5:6 | F#5:6', .6, .5, to=.9)
-    p.drum(cresc, 45, 3, .9, .32, 0, .5)
-    for k in (3, 4, 5): p.drum(big, 46, k, .75 + .07 * k / 5, .7, 0, .5)
-    p.drum(big, 47, 0, 1, 1.3, 0, .6); p.drum(big, 48, 0, .7, .8, 0, .6)
-    # the light settles
-    for i, c in enumerate(('G', 'D', 'C', 'G/B', 'Bb', 'Bb', 'Asus', 'A', 'D5')):
-        if 49 + i < 58: harp(49 + i, c, .5 - .02 * i); pad(49 + i, c, .42 - .02 * i, .42, hi=i < 4)
-    p.line('oca', 49, 'B5:3 A5:3 | F#5:2 E5:1 D5:3 | E5:2 G5:1 E5:3 | D5:6 | D5:2 E5:1 F5:3 | D5:6 | -:6 | A5:5 -:1', .6, .55, to=.45)
-    p.play('chime', 55, 0, n('A4'), 12, .35, .22)
-    return p.mix.master(2.8)
+    # before dawn: one low note, one voice
+    dark = [('cb', 'E2'), ('vc', 'E3'), ('vla', 'G3'), ('vla', 'B3')]
+    hold(0, 4, dark, .34, .6, bright=500); hold(4, 4, dark, .36, .6, bright=600); hold(8, 4, low('G1', 'G2', 'D3', 'B3'), .36)
+    p.play('chime', 1, 0, n('B4'), 12, .4, .3)
+    p.line('oca', 3, '-:1 F#5:1 B4:2 | G5:11', .62, .74)
+    p.line('oca', 7, 'B4:1 F#5:1 E5:1 D5:2 B4:8', .6, .7)
+    # the thread is picked up: a few harp notes, warm low strings
+    hold(12, 2, low('A1', 'A2', 'E3', 'C4'), .36); hold(14, 2, low('C2', 'C3', 'G3', 'C4'), .36); hold(16, 4, low('G1', 'G2', 'D3', 'B3'), .36)
+    for b, h in ((12, 'A2 E3 C4 -'), (14, 'C3 G3 C4 -'), (16, 'G2 D3 B3 -'), (18, 'D4 - G4 -')): harp(b, h)
+    p.line('oca', 12, '-:1 D5:1 A4:2 | E5:8 | E5:1 B5:1 A5:1 G5:3 D5:2 | B4:8', .62, .6)
+    # the strings sing it low and close
+    hold(20, 2, low('E2', 'E3', 'B3'), .4); hold(22, 2, low('C2', 'C3', 'G3'), .4); hold(24, 4, low('G1', 'G2', 'D3'), .4)
+    for b, h in ((20, 'E3 B3 E4 -'), (22, 'C3 G3 E4 -'), (24, 'G2 D3 B3 -'), (26, 'D4 - G4 -')): harp(b, h, .48)
+    p.line('vc', 20, '-:1 F#4:1 B3:2 | G4:8 | B3:1 F#4:1 E4:1 D4:2 B3:10', .6, 1.05)
+    p.line('oca', 26, '-:1 F#5:1 B4:2 | G5:4', .42, .42)   # a far-off answer
+    # light on the horizon
+    hold(28, 2, low('A1', 'A2', 'E3', 'C4', 'E4'), .45); hold(30, 2, low('C2', 'C3', 'G3', 'C4', 'E4'), .5); hold(32, 2, low('G1', 'G2', 'D3', 'B3', 'D4'), .55)
+    hold(34, 2, low('D2', 'D3', 'A3', 'D4', 'G4'), .6, .55)
+    for b, h in ((28, 'A2 E3 C4 E4'), (29, 'A4 - E4 -'), (30, 'C3 G3 C4 E4'), (31, 'G4 - E4 -'), (32, 'G2 D3 B3 D4'), (33, 'G4 - D4 -'), (34, 'D3 A3 D4 G4'), (35, 'A4 D5 G5 A5')): harp(b, h, .5)
+    p.line('vln', 28, '-:1 D5:1 A4:2 | E5:8 | E5:1 B5:1 A5:1 G5:3 D5:2 | B4:4 A4:4', .5, .95, to=.68)
+    p.line('horn', 32, 'D4:8 | D4:8', .45, .6, to=.75)
+    for b in (28, 30, 32): p.drum(soft, b, 0, .5, .7, 0, .55)
+    p.drum(soft, 34, 0, .6, .8, 0, .55); p.drum(soft, 35, 0, .65, .8, 0, .55); p.drum(soft, 35, 2, .75, .9, 0, .55)
+    p.drum(cresc, 34, .2, .8, .3, .1, .5)
+    # sunrise: the whole tune, once
+    R = [('C2', 'C3', 'G3', 'E4', 'G4'), ('C2', 'C3', 'G3', 'E4', 'G4'), ('B1', 'B2', 'G3', 'D4', 'G4'), ('E2', 'E3', 'G3', 'B3', 'E4'), ('G1', 'G2', 'D3', 'B3', 'D4'), ('G1', 'G2', 'D3', 'B3', 'D4'), ('B1', 'B2', 'G3', 'D4', 'G4'), ('G1', 'G2', 'D3', 'B3', 'D4'),
+         ('A1', 'A2', 'E3', 'C4', 'E4'), ('A1', 'A2', 'E3', 'C4', 'E4'), ('C2', 'C3', 'G3', 'C4', 'E4'), ('C2', 'C3', 'G3', 'C4', 'E4'), ('D2', 'D3', 'G3', 'B3', 'D4')]
+    for i, c in enumerate(R):
+        b = 36 + i; v = .78 if i < 8 else .84; hold(b, 1, low(*c), v, .55)
+        p.play('tbn', b, 0, n(c[1]), 4.4, .55, .42, att=.12); p.play('tbn', b, 0, n(c[2]), 4.4, .55, .36, att=.12)
+        harp(b, ' '.join((c[1], c[2], c[3], c[4])), .65)
+        p.drum(big if i in (0, 4, 8, 12) else soft, b, 0, .85 if i in (0, 4, 8, 12) else .6, 1.1, 0, .55)
+    p.drum(crash, 36, 0, .85, .34, .1, .55); p.drum(crash, 44, 0, .7, .24, -.1, .55)
+    tune = [(0, '-:1 F#5:1 B4:2 | G5:4 G5:1.5 G5:.5 G5:2 | B4:1 F#5:1 E5:1 D5:2 B4:7'), (8, '-:1 D5:1 A4:2 | E5:3.5 E5:.5 E5:4 | E5:1 B5:1 A5:1 G5:2 D5:1 D5:1.5 C5:.5 B4:10')]
+    for off, t in tune:
+        p.line('vln', 36 + off, t, .82, 1.25, to=.9 if off == 0 else .7); p.line('horn', 36 + off, t, .7, .85, -12, to=.75 if off == 0 else .5)
+        p.line('vln', 36 + off, t, .6, .4, 12, to=.7 if off == 0 else .45)
+    p.line('tpt', 42, '-:1 F#4:1 B3:2 | G4:4', .55, .5)    # the motif answers itself in the rest
+    # home
+    hold(49, 3, low('G1', 'G2', 'D3', 'B3', 'D4'), .45); hold(52, 4, low('G1', 'G2', 'D3'), .34); hold(56, 4, dark, .33, .6, bright=500)
+    for b, h in ((49, 'G2 D3 B3 D4'), (50, 'G4 - - -'), (52, 'G2 D3 B3 -')): harp(b, h, .42)
+    p.line('oca', 52, '-:1 F#5:1 B4:2 | G5:10', .52, .58)
+    p.play('chime', 56, 0, n('B4'), 12, .38, .28)
+    return p.mix.master(3.4, low=.35)
 
 
 def shop():
