@@ -169,5 +169,5 @@ Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder,
 ## The Ultimate banner (Kyle, 1 January 2027: B; branch `ult-banner`, waiting for his yes on the film)
 `Screens/BattleStageCutIn.cs`, rebuilt now that the videos are off: a band in the hero's element colour (amber for Solar: a darkened yellow is olive), his own emblem opening behind him, his art twice the band's height and out over its top edge with a light round him (`Resources/Shaders/ArtGlowUI.shader`), and leaves, flames, drops, sparks or threads blowing past. 1.46 s at 1x. Seven heroes have a nudge (`Frames`). Preview: `Tools/art/banner/banner3.py` (needs a dimmed screenshot for its background).
 
-## The Ultimate banner, finished version (1 Jan 2027, branch ult-banner)
+## The Ultimate banner, finished version (1 Jan 2027, approved by Kyle)
 `BattleStageCutIn.cs`, `GoldText.cs`, shaders `BannerGoldUI`, `BannerHeroUI`, `ArtGlowUI`; painted parts `Resources/BattleHud/banner_*.png` from `Tools/art/banner/bake_banner.py`; sounds `banner_<element>` and `banner_<element>_out` from `Tools/art/stage3d/banner_sounds.py`. `film_banner.py` draws the same thing outside Unity: change both together. The HUD fades through a CanvasGroup and always comes back in `Clear()`. Not yet seen in Unity: check masks, the glint, the gold lettering and the hero's lit edge first.
