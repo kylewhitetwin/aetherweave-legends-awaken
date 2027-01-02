@@ -1032,6 +1032,85 @@ def battle():
     return p.mix.master(1.5, target=-16.5, drive=1.15, low=.9, air=.5)
 
 
+def boss():
+    """The boss: the conflict theme at a giant's walk. D minor, 4/4 at 84, steps are beats, 48 bars. Something huge comes closer; the world theme tries to
+    break through (12), is crushed (15), tries again with friends (24), is crushed (27), and the third time it holds (32). Meant as a draft for a full band."""
+    p = Piece(60 / 84, 4, 48, .8)
+    G = lambda *a: Hits(*a)
+    big = G(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); deep = G(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); hand = G(ETH + 'hand/*_f_*.wav', ETH + 'hand/*_mp_*.wav'); stick = G(ETH + 'sticks/*_f_*.wav', ETH + 'sticks/*_mf_*.wav')
+    gran = G(MEM + 'Bass Drum 2/bassdrum_hit_f.wav', MEM + 'Bass Drum 2/bassdrum_hit_ff.wav'); log = G(PERC + 'varWood/log_drum/slitdrum1_*f_*.wav')
+    crash = G(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav'); cresc = G(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav')
+    C = {'Dm': 'D2 A2 F3 A3 D4 F4', 'F': 'F2 C3 F3 A3 C4 F4', 'C': 'C2 G2 E3 G3 C4 E4', 'Bb': 'A#1 F2 D3 A#3 D4 F4', 'Gm': 'G1 G2 D3 A#3 D4 G4', 'A': 'A1 A2 E3 A3 C#4 E4', 'D5': 'D2 A2 D3 A3 D4 A4', 'Eb': 'D#2 A#2 G3 A#3 D#4 G4'}
+    T = {k: [n(x) for x in v.split()] for k, v in C.items()}
+    HOOK = ((0, 1.), (.667, .6), (1, 1.), (2.667, .6), (3, .9))
+
+    def step(b, lv=1.):                  # one giant footstep to each half bar, the ground answering after it
+        for st, a in ((0, 1.), (2, .72)):
+            p.drum(big, b, st, .95, 1.35 * lv * a, 0, .45, -4); p.drum(gran, b, st, .9, 1.25 * lv * a, 0, .45, -4, 2.2); p.drum(deep, b, st + .09, .6, .5 * lv * a, .2, .5, -2)
+    def war(b, lv=1., full=True):        # the danger's rhythm over the footsteps
+        for st, a in HOOK:
+            p.drum(deep if not full else big, b, st, .6 + .3 * a, .85 * a * lv, -.1, .28)
+            if full: p.drum(stick, b, st, .5 * a, .36 * a * lv, .25, .22)
+        for q in range(4): p.drum(hand, b, q + .333, .45, .28 * lv, .3, .2); p.drum(hand, b, q + .667, .5, .36 * lv, -.3, .2)
+        p.drum(log, b, 1.667, .6, .26 * lv, .5, .25); p.drum(log, b, 3.333, .6, .26 * lv, .5, .25)
+    def roll(b, a=2., lv=1.):
+        k = int((4 - a) * 6)
+        for i in range(k): p.drum(deep if i < k // 2 else big, b, a + i / 6, .4 + .5 * i / k, .62 * lv, .25 - .5 * i / k, .25, 2 - 4 * i // k)
+    def crushed(b, st=0):                # the foot comes down
+        p.drum(big, b, st, 1., 1.7, 0, .5, -5); p.drum(gran, b, st, 1., 1.6, 0, .5, -5, 3); p.drum(crash, b, st, .95, .34, .1, .5)
+        for who, m, g in (('tuba', 'D#2', .8), ('tbn', 'A2', .7), ('tbn', 'D#3', .75), ('horn', 'A3', .6), ('cb', 'D#2', .8)): p.play(who, b, st, n(m), 4 - st, .85, g, att=.02)
+    def low(b, c, v=.5, g=.6):           # low strings in slow triplets, half a step leaning in on the last beat
+        t = T[c]
+        for q in range(4):
+            for o, x in ((0, 1.1), (.333, .6), (.667, .75)): p.play('cspic', b, q + o, t[1] + (1 if q == 3 and o else 0), .34, v * x, g); p.play('aspic', b, q + o, t[2], .34, v * x * .8, g * .55)
+    def floor(b, c, v=.6, L=4.2):        # the ground itself
+        t = T[c][0]; p.play('cb', b, 0, t if t >= 28 else t + 12, L, v * .75, .75, att=.1); p.play('tuba', b, 0, t if t >= 29 else t + 12, L - .3, v, .5); p.play('tbn', b, 0, T[c][1], L - .3, v * .9, .34)
+    def bed(b, c, v=.46, g=.4, hi=False):
+        for who, m, a in (('vc', T[c][1], 1), ('vla', T[c][3], .9), ('vla', T[c][4], .9)) + ((('vln', T[c][5] + 12 if T[c][5] < 67 else T[c][5], .6),) if hi else ()): p.play(who, b, 0, m, 4.3, v, g * a, att=.2, swell=.14)
+    def horns(b, c, v=.7, g=.5):         # the great temple horns, calling over the top
+        t = T[c]
+        for who, m, a in (('horn', t[3], 1), ('horn', t[4], 1), ('tbn', t[2], .8)): p.play(who, b, 0, m, 4.2, v, g * a, att=.09, swell=.25)
+
+    B = CHORUS['B']; bars = B[1].split('|'); T1, T2 = '|'.join(bars[:8]), '|'.join(bars[8:]); ch = B[0]
+    # 1. it is coming
+    for i in range(4): step(i, .6 + .13 * i); floor(i, 'D5', .4 + .06 * i)
+    p.line('tbn', 0, '-:4 | A2:1 D3:2 C3:1 | A2:4 | -:2 G#2:1 A2:1', .7, .95); war(2, .4, False); war(3, .6, False)
+    # 2. its theme, low and slow
+    for i in range(8): c = ch[i]; step(4 + i, .95); floor(4 + i, c); low(4 + i, c, .42 + .012 * i, .55); war(4 + i, .5 + .04 * i, i > 3); bed(4 + i, c, .42, .3)
+    p.drum(crash, 4, 0, .8, .26, .1, .5)
+    p.line('tbn', 4, T1, .84, 1.35, -12, art=.96); p.line('horn', 4, T1, .76, 1.1, -12, art=.96); p.line('tuba', 4, T1, .62, .45, -24, art=.95)
+    # 3. the world tries: one flute and one violin, and the foot comes down
+    for i, c in enumerate(('Gm', 'Gm', 'Eb')): bed(12 + i, c, .36, .5); step(12 + i, .3 + .1 * i)
+    p.line('fl', 12, '-:1 A5:1 D5:2 | A#5:4 | D5:1 A5:1 G5:1.5', .7, 1.5); p.line('fid', 12, '-:1 A5:1 D5:2 | A#5:4 | D5:1 A5:1 G5:1.5', .6, 1.2, bright=3400)
+    crushed(14, 3.5); crushed(15, .5); roll(15, 2)
+    # 4. bigger, the temple horns over it
+    for i in range(8): c = ch[8 + i]; step(16 + i, 1.05); floor(16 + i, c, .68); low(16 + i, c, .52, .6); war(16 + i, .85); bed(16 + i, c, .5, .36); horns(16 + i, c, .66, .32)
+    p.drum(crash, 16, 0, .9, .3, .1, .5)
+    p.line('tbn', 16, T2, .9, 1.4, -12, art=.96); p.line('horn', 16, T2, .86, 1.5, art=.96); p.line('tpt', 20, '|'.join(bars[12:]), .74, .7, art=.95)
+    # 5. the world tries again, with friends; crushed again, but it takes more
+    for i, c in enumerate(('Gm', 'Bb', 'C')): bed(24 + i, c, .46, .56, True); step(24 + i, .45 + .1 * i); war(24 + i, .4 + .1 * i, False)
+    for who, v, g, sh in (('vln', .74, 1.7, 0), ('fl', .7, .5, 0), ('horn', .6, .8, -12)): p.line(who, 24, '-:1 A5:1 D5:2 | A#5:3 C6:1 | D6:1 C6:1 A#5:1.5', v, g, sh, art=.98)
+    crushed(26, 3.5); crushed(27, .5); crushed(27, 2)
+    # 6. its full height: the rhythm in the low brass, leaning half a step
+    for i, c in enumerate(('D5', 'Eb', 'D5', 'A')):
+        b = 28 + i; step(b, 1.35); war(b, 1.25); low(b, c, .62, .9); bed(b, c, .56, .5)
+        for st, a in HOOK:
+            for who, m, g in (('tbs', T[c][1] + (12 if T[c][1] < 40 else 0), 1.25), ('tbs', T[c][2], 1.05), ('hns', T[c][3], 1.4)): p.play(who, b, st, m, .55, .9 * (.7 + .3 * a), g)
+        floor(b, c, .7)
+    roll(31, 2, 1.1); p.drum(cresc, 30, 2.6, .9, .34, .1, .4)
+    # 7. the third time it holds: world theme on top, the boss still walking under it
+    p.drum(crash, 32, 0, .95, .34, -.1, .45)
+    for i, c in enumerate(('Dm', 'Bb', 'F', 'C', 'Bb', 'Gm', 'C', 'A')): step(32 + i, 1.); war(32 + i, .85); floor(32 + i, c, .62); low(32 + i, c, .46, .5); bed(32 + i, c, .54, .46, True)
+    W = 'A5:1 D5:3 | A#5:4 | F5:1 C5:3 | G5:4 | D6:2 C6:2 | A#5:2 G5:2 | G5:2 C6:2 | C#6:2 E6:2'
+    p.line('vln', 32, W, .88, 3., art=.98); p.line('fl', 32, W, .78, .8, art=.97); p.line('horn', 32, W, .78, 1.35, -12, art=.97)
+    p.line('tbn', 32, 'A3:1 D4:2 C4:1 | A#3:4 | F3:1 C4:2 A#3:1 | G3:4 | D3:1 F3:2 D3:1 | G3:2 D3:2 | E3:1 G3:3 | A3:4', .78, .9, art=.95); roll(39, 2)
+    # 8. everybody against it; the last note stays open, and it is still coming
+    p.drum(crash, 40, 0, .95, .34, .1, .45)
+    for i in range(8): c = ch[8 + i] if i < 7 else 'D5'; step(40 + i, 1.15); war(40 + i, 1.); floor(40 + i, c, .7); low(40 + i, c, .54, .6); bed(40 + i, c, .58, .44, True); horns(40 + i, c, .74, .34)
+    p.line('horn', 40, T2, .92, 1.5, art=.96); p.line('tpt', 40, T2, .88, 1.15, art=.95); p.line('vln', 40, T2, .82, 1.35, 12, art=.97); p.line('tbn', 40, T2, .84, .9, -12, art=.96)
+    return p.mix.master(1.6, target=-15.5, drive=1.15, low=1., air=.4)
+
+
 def summon_layers(out='/tmp'):
     """Two files of exactly the same length, played together: the menu's music, and the choir that is faded in over it."""
     bed, g = summon('bed'); voices = summon('voices', gain=g * 1.08); assert len(bed) == len(voices)
@@ -1040,5 +1119,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'ball_court': ball_court, 'battle': battle, 'two_themes': two_themes, 'battle_fast': battle_fast, **{'chorus' + k: (lambda k=k: chorus(k)) for k in 'ABC'}, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'ball_court': ball_court, 'battle': battle, 'boss': boss, 'two_themes': two_themes, 'battle_fast': battle_fast, **{'chorus' + k: (lambda k=k: chorus(k)) for k in 'ABC'}, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
