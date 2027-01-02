@@ -736,8 +736,10 @@ def temple():
 def two_themes():
     """A sketch (Kyle, 2 Jan 2027): the world theme and the conflict theme meet. Both moved to one key: world A D A#, conflict A D C A. They share
     their first two notes; the world leaps up and holds, the conflict steps back and falls. At the end the conflict's fall lands on home (A#, not A).
-    Beats at 138; peace and home move at half the speed of the fight. Bars: peace 0, danger 8, clash 16, home 32."""
-    p = Piece(60 / 138, 4, 43, .95)
+    The conflict
+    has a rhythm of its own, da-da DUM, da-DUM (HOOK), so a drum alone can say it. Beats at 138; peace and home move at half the speed of the
+    fight. Bars: peace 0, danger 8, clash 18, a hero stands alone 26, both 30, home 38, rest 46. (Second version; the first is in git.)"""
+    p = Piece(60 / 138, 4, 53, .95)
     deep = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); big = Hits(ETH + 'mallet/*_ff_*.wav'); hand = Hits(ETH + 'hand/*_mp_*.wav', ETH + 'hand/*_f_*.wav'); stick = Hits(ETH + 'sticks/*_f_*.wav')
     gran = Hits(MEM + 'Bass Drum 2/bassdrum_hit_f.wav', MEM + 'Bass Drum 2/bassdrum_hit_mf*.wav'); cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav')
     C = {'Gm': 'G1 G2 D3 A#3 D4 G4', 'Eb': 'D#2 A#2 G3 A#3 D#4 G4', 'Bb': 'A#1 F2 D3 A#3 D4 F4', 'BbD': 'D2 F2 D3 A#3 D4 F4', 'Cm': 'C2 G2 D#3 G3 C4 D#4', 'Dm': 'D2 A2 F3 A3 D4 F4', 'D5': 'D2 A2 D3 A3 D4 A4',
@@ -750,45 +752,61 @@ def two_themes():
     def harp(b, c, v=.4, g=.55):
         for st, k in ((0, 0), (1, 2), (2, 3), (3, 4)): p.play('harp', b, st, T[c][k], 6, v * (1 if st == 0 else .8), g, bright=2400, att=.012)
 
+    HOOK = ((0, 1.), (.667, .6), (1, 1.), (2.667, .6), (3, .9))
+    def tap(b, h, v, g, tune=0., pan=0., send=.5):   # the conflict, said by a drum
+        for st, a in HOOK: p.drum(h, b, st, v * (.75 + .25 * a), g * a, pan, send, tune)
+
     # 1. the world at peace
     for b, c, k in ((0, 'Gm', 2), (2, 'Eb', 2), (4, 'Bb', 2), (6, 'Bb', 2)): bed(b, c, .38, .74, k); harp(b, c, .42, .85); harp(b + 1, c, .36, .85)
     p.line('oca', 0, '-:1 A5:1 D5:2 | A#5:7 -:1 | -:1 D5:1 A5:1 G5:1 | F5:2 D5:8', .66, .9)
-    # 2. something under it
-    bed(8, 'Cm', .34, .64, 2); harp(8, 'Cm', .36, .8); p.line('oca', 8, '-:1 F5:1 C5:2 | G5:4', .58, .78)
-    for b, v in ((10, .3), (12, .36), (14, .44)): bed(b, 'D5', v, .5, 2); p.play('trem', b, 0, n('A4'), 8.4, v, .4, att=.9); p.play('trem', b, 0, n('D5'), 8.4, v, .3, att=.9)
-    for b in range(10, 16): p.drum(gran, b, 0, .4 + .05 * (b - 10), .9, 0, .6, -2, 2.); p.drum(gran, b, 1, .3 + .05 * (b - 10), .6, 0, .6, -2, 2.)
-    for who, g in (('tbn', .75), ('vc', .8), ('tuba', .4)): p.line(who, 10, 'A2:1 D3:2 C3:1 | A2:4', .5, g, art=.97)
-    p.line('oca', 12, '-:1 A5:1 D5:2', .45, .42)                       # the world tries again, and stops
-    for who, g in (('tbn', .9), ('horn', .9), ('tuba', .5)): p.line(who, 13, 'A3:1 D4:2 C4:1 | A3:4' if who != 'tuba' else 'A2:1 D3:2 C3:1 | A2:4', .66, g, art=.97)
-    p.drum(cresc, 13, 3, .85, .34, .1, .5)
-    for i in range(12): p.drum(deep if i < 8 else big, 15, i / 3, .4 + .05 * i, .6, .2 - .03 * i, .3, 3 - i // 4)
-    # 3. the clash: first the conflict has it alone
-    p.drum(crash, 16, 0, .85, .3, .1, .4)
+    # 2. something under it: first only its rhythm, then its notes
+    bed(8, 'Cm', .34, .64, 2); harp(8, 'Cm', .36, .8); p.line('oca', 8, '-:1 F5:1 C5:2 | G5:5', .58, .78)
+    for b, v, k in ((10, .3, 2), (12, .34, 2), (14, .4, 2)): bed(b, 'D5', v, .55, k)
+    for b, v in ((10, .3), (12, .36), (14, .42)): p.play('trem', b, 0, n('A4'), 8.4, v, .36, att=.9)
+    bed(16, 'D5', .46, .6, 1); p.play('trem', 16, 0, n('D5'), 6.8, .5, .42, att=.5); p.play('cb', 17, 0, n('D2'), 2.8, .5, .7); p.play('vc', 17, 0, n('D3'), 2.8, .5, .6)
+    for b, v, g in ((9, .36, .7), (10, .42, .95), (11, .46, 1.05), (12, .48, 1.), (13, .5, 1.1), (14, .52, 1.1), (15, .56, 1.2), (16, .62, 1.3)): tap(b, deep, v, g, -2)
+    for who, g in (('tbn', 1.), ('vc', .8), ('tuba', .5)): p.line(who, 12, 'A2:.667 A2:.333 D3:1.667 C3:.333 A2:1 | A2:3 -:1', .56, g, art=.93)
+    p.line('oca', 14, '-:1 A5:1 D5:2', .5, .62)                       # the world tries again, and stops
+    for who, g in (('tbn', 1.1), ('horn', 1.1)): p.line(who, 15, 'A3:.667 A3:.333 D4:1.667 C4:.333 A3:1 | A3:3 -:1', .7, g, art=.93)
+    p.line('tuba', 15, 'A2:.667 A2:.333 D3:1.667 C3:.333 A2:1 | A2:3 -:1', .6, .5, art=.93)
+    for i in range(9): p.drum(deep if i < 5 else big, 17, i / 3 * .9, .45 + .06 * i, .7, .2 - .04 * i, .22, 3 - i // 3)
+    # ... one beat of nothing ...
+    # 3. the clash: the conflict has it alone
     def fight(b, c, lv=1.):
         t = T[c]
-        for q, a in ((0, 1.), (1, .6), (2, .85), (3, .7)):
-            p.drum(big if q == 0 else deep, b, q, .6 + .3 * a, 1.1 * a * lv, 0, .3); p.drum(hand, b, q + .667, .55, .45 * lv, .25, .25); p.drum(stick, b, q + .333, .45, .2 * lv, -.25, .25) if q % 2 else None
-            for o, x in ((0, 1.1), (.333, .6), (.667, .75)): p.play('cspic', b, q + o, t[1] if q % 2 == 0 else t[2], .34, .5 * x, .6); p.play('aspic', b, q + o, t[3] if q % 2 == 0 else t[4], .34, .46 * x, .5)
-        p.drum(gran, b, 0, .8, .9 * lv, 0, .3, -2, 1.4); p.play('tuba', b, 0, t[0] if t[0] >= 29 else t[0] + 12, 3.8, .55, .4)
-    for i, c in enumerate(('Dm', 'F', 'C', 'Gm', 'Bb', 'F', 'Gm', 'A')): fight(16 + i, c); bed(16 + i, c, .46, .36)
-    L1 = 'A4:1 D5:2 C5:1 | A4:4 | G4:1 C5:2 A#4:1 | G4:4 | F4:1 A#4:2 A4:1 | F4:4 | G4:1 A#4:2 G4:1 | A4:4'
-    p.line('horn', 16, L1, .88, 1.5, art=.96); p.line('tpt', 16, L1, .8, .8, art=.95); p.line('tbn', 16, L1, .7, .5, -12, art=.96)
-    # then both at once: the same two notes, and two different fates
-    p.drum(crash, 24, 0, .8, .26, -.1, .4)
-    for i, c in enumerate(('Dm', 'Bb', 'F', 'C', 'Bb', 'Gm', 'C', 'F')): fight(24 + i, c, .8); bed(24 + i, c, .5, .42, 1, True)
+        for st, a in HOOK: p.drum(big, b, st, .7 + .28 * a, 1.25 * a * lv, 0, .28); p.drum(stick, b, st, .6 * a, .5 * a * lv, .2, .25)
+        for q in range(4):
+            p.drum(hand, b, q + .333, .5, .3 * lv, .3, .2); p.drum(hand, b, q + .667, .55, .4 * lv, -.3, .2)
+            for o, x in ((0, 1.1), (.333, .55), (.667, .75)): p.play('cspic', b, q + o, t[1] if q % 2 == 0 else t[2], .34, .5 * x, .6); p.play('aspic', b, q + o, t[3] if q % 2 == 0 else t[4], .34, .46 * x, .5)
+        p.drum(gran, b, 0, .85, 1. * lv, 0, .3, -2, 1.4); p.play('tuba', b, 0, t[0] if t[0] >= 29 else t[0] + 12, 3.8, .55, .4)
+    p.drum(crash, 18, 0, .9, .34, .1, .4); p.drum(gran, 18, 0, 1., 1.2, 0, .4, -4, 2.5)
+    for i, c in enumerate(('Dm', 'F', 'C', 'C', 'Bb', 'F', 'Gm', 'A')): fight(18 + i, c); bed(18 + i, c, .46, .36)
+    L1 = ('A4:.667 A4:.333 D5:1.667 C5:.333 A4:1 | F4:1 G4:1 A4:2 | G4:.667 G4:.333 C5:1.667 A#4:.333 G4:1 | E4:1 F4:1 G4:2 | '
+          'F4:.667 F4:.333 A#4:1.667 A4:.333 F4:1 | A4:1 G4:1 F4:2 | G4:.667 G4:.333 A#4:1.667 A4:.333 G4:1 | A4:3.5 -:.5')
+    p.line('horn', 18, L1, .9, 1.55, art=.94); p.line('tpt', 18, L1, .84, .9, art=.92); p.line('tbn', 18, L1, .74, .6, -12, art=.94)
+    # 4. a hero stands: everything stops, one violin
+    p.drum(gran, 26, 0, .9, 1.1, 0, .6, -4, 3.)
+    p.play('vc', 26, 0, n('D3'), 8.4, .3, .4, att=.8); p.play('cb', 26, 0, n('D2'), 8.4, .3, .5, att=.8); bed(28, 'F', .3, .42, 1); bed(29, 'C', .36, .5, 1)
+    p.line('fid', 26, '-:1 A5:1 D5:2 | A#5:4 | -:1 F5:1 C5:2 | G5:4', .66, 1.9, art=1., bright=3600)
+    tap(28, deep, .42, .8, -2); tap(29, deep, .56, 1.1, -1)               # the danger answers, getting closer
+    p.drum(cresc, 28, 1, .85, .32, .1, .5)
+    # and then both: the same first notes, and two different fates
+    p.drum(crash, 30, 0, .85, .3, -.1, .4)
+    for i, c in enumerate(('Dm', 'Bb', 'F', 'C', 'Bb', 'Gm', 'C', 'F')): fight(30 + i, c, .8); bed(30 + i, c, .5, .42, 1, True)
     W2 = 'A5:1 D5:3 | A#5:4 | F5:1 C5:3 | G5:4 | D6:2 C6:2 | A#5:2 G5:2 | G5:2 C6:2 | C6:4'
-    p.line('vln', 24, W2, .85, 2.1, art=.98); p.line('fl', 24, W2, .75, .5, art=.97); p.line('sop', 24, W2, .7, .3, art=.95)
-    p.line('horn', 24, 'A4:1 D5:2 C5:1 | F4:4 | F4:1 C5:2 A#4:1 | G4:4 | D4:1 F4:2 D4:1 | G4:2 D4:2 | E4:1 G4:3 | A4:4', .74, .95, art=.96)
-    p.drum(cresc, 29, 2.5, .8, .3, .1, .5)
-    # 4. home: the world theme whole, and the fight's own tune lands on the home note
-    p.drum(crash, 32, 0, .8, .3, .1, .5); p.drum(big, 32, 0, .9, 1.1, 0, .5); p.drum(gran, 32, 0, .9, 1.1, 0, .5, -2, 3.)
-    for b, c, k, v in ((32, 'Eb', 2, .66), (34, 'BbD', 1, .64), (35, 'Gm', 1, .62), (36, 'Bb', 2, .56)): bed(b, c, v, .55, k, True); harp(b, c, .55, .7); harp(b + 1, c, .5, .6) if k == 2 else None; p.play('tbn', b, 0, T[c][2], k * 4, .5, .4, att=.1)
-    H = '-:1 A5:1 D5:2 | A#5:4 | D5:1 A5:1 G5:1 F5:1 | F5:1 D5:1 D5:2 | A#4:1 D5:1 F5:2 | D5:4'
-    p.line('vln', 32, H, .85, 2.3, art=.99); p.line('horn', 32, H, .78, 1.25, -12, art=.99); p.line('vln', 32, '-:1 A5:1 D5:2 | A#5:4', .6, .5, 12, art=.99)
-    p.drum(deep, 34, 0, .55, .7, 0, .5); p.drum(deep, 36, 0, .5, .6, 0, .5)
-    bed(38, 'Gm', .38, .74, 1); bed(39, 'Bb', .38, .74, 3); harp(38, 'Gm', .4, .85); harp(39, 'Bb', .38, .85); harp(41, 'Bb', .34, .8)
-    p.line('horn', 38, 'A4:1 D5:2 C5:1 | A#4:6', .5, 1.15, art=1.)
-    p.line('oca', 40, '-:2 A5:1 D5:1 | A#5:6', .54, .74)
+    p.line('vln', 30, W2, .88, 2.3, art=.98); p.line('fl', 30, W2, .78, .55, art=.97); p.line('sop', 30, W2, .72, .34, art=.95)
+    p.line('horn', 30, 'A4:.667 A4:.333 D5:1.667 C5:.333 A4:1 | F4:4 | F4:.667 F4:.333 C5:1.667 A#4:.333 F4:1 | G4:4 | D4:.667 D4:.333 F4:1.667 D4:.333 D4:1 | G4:2 D4:2 | E4:.667 E4:.333 G4:3 | A4:4', .76, 1., art=.94)
+    p.drum(cresc, 35, 2.5, .8, .3, .1, .5)
+    # 5. home: the world theme whole
+    p.drum(crash, 38, 0, .8, .3, .1, .5); p.drum(big, 38, 0, .9, 1.1, 0, .5); p.drum(gran, 38, 0, .9, 1.1, 0, .5, -2, 3.)
+    for b, c, k, v in ((38, 'Eb', 2, .66), (40, 'BbD', 1, .64), (41, 'Gm', 1, .62), (42, 'Eb', 1, .6), (43, 'F', 1, .58), (44, 'Bb', 2, .52)): bed(b, c, v, .55, k, True); harp(b, c, .55, .7); harp(b + 1, c, .5, .6) if k == 2 else None; p.play('tbn', b, 0, T[c][2], k * 4, .5, .4, att=.1)
+    H = '-:1 A5:1 D5:2 | A#5:4 | D5:1 A5:1 G5:1 F5:1 | F5:1 D5:1 D5:2 | -:1 G5:1 A#5:2 | C6:2 A5:2 | A#5:7 -:1'
+    p.line('vln', 38, H, .85, 2.3, art=.99); p.line('horn', 38, H, .78, 1.25, -12, art=.99); p.line('vln', 38, '-:1 A5:1 D5:2 | A#5:4', .6, .5, 12, art=.99)
+    for b in (40, 42, 44): p.drum(deep, b, 0, .55, .7, 0, .5)
+    # 6. and the fight's own tune, slowly, comes to rest on the home note
+    for b, c, k in ((46, 'Gm', 2), (48, 'Eb', 1), (49, 'Bb', 4)): bed(b, c, .36, .74, k); harp(b, c, .38, .8)
+    p.line('horn', 46, 'A4:1.333 A4:.667 D5:3.333 C5:.667 A4:2 | A#4:8', .5, 1.15, art=1.)
+    p.line('oca', 50, '-:1 A5:1 D5:2 | A#5:6', .52, .7)
     return p.mix.master(2.6, low=.9, air=.6)
 
 
