@@ -34,7 +34,7 @@ Seen from the front and slightly above, as if you sit behind them.
 
 | Sheet | Top left | Top right | Bottom left | Bottom right |
 |---|---|---|---|---|
-| **drums_1** | **Huehuetl:** tall upright drum, one carved log on three cut feet, jaguar-skin head, red and turquoise painted carvings of an eagle | **Teponaztli:** log drum lying on its side on a low wooden stand, H-shaped slit on top, carved as a crouching jaguar | **Ayacachtli:** gourd rattle with a wooden handle, painted zigzags, red and green feathers | Two drumsticks with rubber-wrapped ends, crossed |
+| **drums_1** | **Huehuetl:** tall upright drum, one carved log on three cut feet, jaguar-skin head, red and turquoise painted carvings of an eagle | **Teponaztli:** log drum lying on its side on a low wooden stand, H-shaped slit on top, carved as a crouching jaguar | **Ayacachtli:** gourd rattle with a wooden handle, painted zigzags, red and green feathers | One drumstick lying flat, grip at the left, rubber-wrapped head at the right, seen from the side |
 | **drums_2** (beat markers, seen straight from the front, all the same size) | Round carved stone disc, red, with a drum sign | Round carved disc, gold, with a sun sign | Round carved disc, jade, with a shell sign | The same disc, empty, plain dark stone |
 
 **festival_crowd.png**, 2560 x 720, transparent: a row of townsfolk seen **from behind**, shoulders and heads only, dancing with arms up. All are animal people like the heroes: jaguars, deer, rabbits, parrots, coatis, opossums. Feather headdresses, cotton cloaks, a few torches. Dark against the firelight, with warm light on the edges.
