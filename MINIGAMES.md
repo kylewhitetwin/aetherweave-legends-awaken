@@ -59,7 +59,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 | **Liar's Beans** (Kyle picked it 1 Jan; built, see below) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
 | **Drum Circle** | Festival Steps: Cuica or Lumen | Beats roll in; tap the left or right drum. Play well and the crowd and dancers join, so the music builds as you go. | Lively, rhythm |
 | **Turkey Roundup** (built, see below) | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
-| **Hildergrant's Cups** | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
+| **Hildergrant's Cups** (built as Follow the Bean, see below) | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
 | **Nilo's Mural** | The Dawn Mural | Fill in a picture a little at a time with matching colours. A finished picture could hang in Your Room. | Calm |
 
 **Liar's Beans (built 1 Jan, same branch).** Kyle on the mockup: needs clarity and a better UI, he noticed no habits, lines ok; then "put it in the game and tweak it in the lab". In the lab, and "Liar's Beans" at the Tavern (with two of Nsaku, Kanek, Mapach). `Core/LiarsBeans.cs` (players, habits, lines, notes; `BeanGame` has the rules, seeded), `Screens/LiarsBeansScreen.cs`. Save: `beans`, `beansTaught`.
@@ -75,6 +75,10 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Dials: Turkey speed, Your reach, Captain's mischief, Time. Kyle, 1 Jan: herding "a little tough", the gate "has a hard time opening": now the gate opens for any turkey within 2.8 m (calm too) and stays 1.2 s, is wider, never blocks one that may go in; your reach is 3 m, they are slower, keep together, and Captain and Tochin meddle less. Real hands are clumsier than the test's ordinary one: tune against its clumsy one. Tochin alone never.
 - +30 bond with Tochin for the day's first cleared round, and his lines: both approved by Kyle, 1 Jan. The panels' words he was not asked about one by one.
 - Art (`Resources/Hearth/Turkeys`: turkey, captain, leg, feather, post) are stand-ins from `Tools/art/turkeys/stand_ins.py`; Muse's should face right, legs apart from the body. Tochin is his battle chibi.
+
+**Follow the Bean (built 1 Jan, same branch; was Hildergrant's Cups).** Kyle: faster and harder ones with other characters, Hildergrant last and hardest; no Mapach, "he is already in Liar's Beans" (Nsaku and Kanek are too: Kyle was told). At the Tavern, Hildergrant's Parlour when he's in, and the lab. `Core/FollowTheBean.cs` (`Dealer`s, lines, whom you beat; `CupsGame` has the rules, seeded), `Screens/FollowTheBeanScreen.cs`. Save: `cups`, `cupsDay`. **Not yet seen in Unity.**
+- Ladder: Nsaku (slow), Kanek (begins a swap and goes back), Acoatl (four cups, two pairs at once), Breno (steals the bean), Hildergrant (all of it, fastest, and the bean can jump between cups). Beating one opens the next. Five points win, three misses lose; "You cheated!" when he has it is worth two, wrong it's a miss. Points only, never gems. +30 bond with whoever shuffled for the day's first game.
+- Dials: Speed, Swaps, Cheating, How clearly it shows. Lines are drafts for Kyle. Uses Liar's Beans' cup, bean and table.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
