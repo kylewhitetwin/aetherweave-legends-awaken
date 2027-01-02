@@ -58,7 +58,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 |---|---|---|---|
 | **Liar's Beans** (Kyle picked it 1 Jan; built, see below) | The Tavern: Nsaku, Kanek, Mapach | Everybody hides some beans. Take turns guessing the total, each guess higher, or call a bluff. Each hero has a tell you learn over time, so it gets better the more heroes you know. | Clever, sociable |
 | **Drum Circle** | Festival Steps: Cuica or Lumen | Beats roll in; tap the left or right drum. Play well and the crowd and dancers join, so the music builds as you go. | Lively, rhythm |
-| **Turkey Roundup** | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
+| **Turkey Roundup** (built, see below) | The Palace: Tochin | The turkeys are loose again. Swipe to herd them into the pen while Captain leads them astray. About a minute. | Silly, quick |
 | **Hildergrant's Cups** | His parlour | He hides a bean under one of three cups and shuffles, faster each time. Sometimes he cheats: catch him at it and you win double. | Sneaky |
 | **Nilo's Mural** | The Dawn Mural | Fill in a picture a little at a time with matching colours. A finished picture could hang in Your Room. | Calm |
 
@@ -69,6 +69,12 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Dials: Habits, Time to look, Bluffing, Speed. Tests: 39% of games won knowing the habits, 22% not.
 - Cup, bean, table (`Resources/Hearth/Beans`) are stand-ins from `Tools/art/beans/stand_ins.py`. Hands over the cups would need Muse.
 - The old mockup: `Tools/art/beans/mockup.html`, https://claude.ai/artifact/SRrnMaAWQoYPPwAdRxjKya.
+
+**Turkey Roundup (built 1 Jan, same branch; Kyle: "lets try turkey roundup").** In the lab, and "Turkey Roundup" at the Palace when you have Tochin. `Core/TurkeyRoundup.cs` (rounds, best times; `RoundupGame` has the rules, in metres, seeded), `Core/TurkeySounds.cs`, `Screens/TurkeyRoundupScreen.cs`. Save: `turkeys`. **Not yet seen in Unity.**
+- Hold and drag: the turkeys run from your finger. Five rounds (5, 7, 9, 12, 15 turkeys and Captain; 60 to 75 s), each opens the next. Captain calls them about, lets two out if left alone at the gate, and goes in last. Tochin chases the nearest, and now and then trips and scatters them.
+- Dials: Turkey speed, Your reach, Captain's mischief, Time. Tests play it: an ordinary hand clears round 1 95% of the time in about 35 s, round 5 83% in about 55 s; Tochin alone never.
+- No bond yet (Kyle hasn't been asked). His lines and the panels are drafts for Kyle.
+- Art (`Resources/Hearth/Turkeys`: turkey, captain, leg, feather, post) are stand-ins from `Tools/art/turkeys/stand_ins.py`; Muse's should face right, legs apart from the body. Tochin is his battle chibi.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 

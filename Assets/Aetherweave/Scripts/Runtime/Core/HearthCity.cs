@@ -493,7 +493,7 @@ namespace Aetherweave
         public static void Route(ref ScreenId id, ref object arg, ScreenId current, GameScreen screen)
         {
             if (id == ScreenId.HearthMap && !On) { id = ScreenId.Interact; arg = null; return; }   // Act 2, or switched off meanwhile
-            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt || id == ScreenId.YourRoom || id == ScreenId.Fishing || id == ScreenId.LiarsBeans) && !On && !GameLab.On) { id = ScreenId.Interact; arg = null; return; }
+            if ((id == ScreenId.CityPlace || id == ScreenId.BallCourt || id == ScreenId.YourRoom || id == ScreenId.Fishing || id == ScreenId.LiarsBeans || id == ScreenId.TurkeyRoundup) && !On && !GameLab.On) { id = ScreenId.Interact; arg = null; return; }
             if (!On) return;
             if (id == ScreenId.InteractRoom)
             {

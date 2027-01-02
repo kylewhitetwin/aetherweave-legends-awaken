@@ -2089,6 +2089,23 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       for(int q=0;q<bPl.Count;q++){ var o=Game.Owned(bPl[q].id); o.bond=bKeep[q][0]; o.bondPoints=bKeep[q][1]; } S.beansDay=bdWas;
       Check(labPay==""&&dayKept&&pay1!=""&&pay2==""&&allTen,"Liar's Beans: 10 bond each for the day's first game only, and none from the lab ("+bPl.Count+" players)");
       S.beans=bnWas; S.beansTaught=btWas; }
+    { // Turkey Roundup (Kyle, 1 Jan 2027)
+      string tkBad=""; foreach(var f in new[]{"turkey","captain","leg","feather","post"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Hearth/Turkeys/"+f+".png")) tkBad+=" "+f;
+      foreach(var f in new[]{"idle","entrance","hurt","downed","victory"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/BattleSprites/pip_chibi/"+f+".png")) tkBad+=" Tochin "+f; Check(tkBad=="","Turkey Roundup: the turkeys, the fence and Tochin have their pictures"+tkBad);
+      int tkOdd=0,tkOut=0,tkTrip=0; string tkSays="";
+      // a hand that goes behind the one farthest from the gate and pushes; slow and clumsy, as a person's (skill: metres a second)
+      Func<int,int,float,RoundupGame> tkPlay=(rd,sd,skill)=>{ var g=new RoundupGame(TurkeyRoundup.Birds(rd),TurkeyRoundup.Limit(rd),sd); g.Happened=(w,wat)=>{ if(w=="out") tkOut++; if(w=="trip") tkTrip++; }; g.hand=new Vector2(0f,3f); var hnd=new System.Random(sd); RoundupGame.Bird tg=null; float think=0; var miss=new Vector2();
+        while(!g.over){ g.Tick(.02f); think-=.02f; if(think<=0||tg==null||tg.penned){ think=skill<6f?.8f:.5f; miss=new Vector2((float)hnd.NextDouble()-.5f,(float)hnd.NextDouble()-.5f)*(skill<6f?1.6f:.5f); tg=null; float fd=-1; foreach(var b in g.birds){ if(b.penned||(b.captain&&g.Loose>1)) continue; float d=(b.at-RoundupGame.Gate).magnitude; if(d>fd){ fd=d; tg=b; } } }
+          g.shoo=skill>0&&tg!=null; if(tg!=null&&skill>0){ var aim=RoundupGame.Gate-tg.at; if(tg.at.x>RoundupGame.PenL-.5f) aim=new Vector2(-1f,tg.at.y<3f?-.3f:.3f); var want=tg.at-aim.normalized*1.1f+miss; var mv=want-g.hand; float far=mv.magnitude; if(far>2.2f) g.shoo=false; g.hand+=far>skill*.02f?mv.normalized*(skill*.02f):mv; }
+          foreach(var b in g.birds){ bool box=b.at.x>RoundupGame.PenL&&b.at.x<RoundupGame.PenR&&b.at.y>RoundupGame.PenT&&b.at.y<RoundupGame.PenB; if(float.IsNaN(b.at.x)||b.at.x<-8.01f||b.at.x>8.01f||b.at.y<-.01f||b.at.y>5.51f||(b.penned&&!box)||(!b.penned&&box&&b.at.x>RoundupGame.PenL+.6f)) tkOdd++; if(b.captain&&b.penned&&g.Loose>0) tkOdd++; } }
+        return g; };
+      var tkWon=new int[TurkeyRoundup.Rounds]; var tkSlow=new int[TurkeyRoundup.Rounds]; for(int pl=0;pl<2;pl++){ tkSays+=pl==0?" steady":" ordinary"; for(int rd=0;rd<TurkeyRoundup.Rounds;rd++){ var wonN=pl==0?tkWon:tkSlow; float secs=0; for(int i=0;i<60;i++){ var g=tkPlay(rd,i*31+rd,pl==0?7f:4.5f); if(g.won){ wonN[rd]++; secs+=g.time; } } tkSays+=" "+(rd+1)+": "+wonN[rd]*100/60+"% in "+(secs/Math.Max(1,wonN[rd])).ToString("0")+" s;"; } }
+      int tkIdle=0; for(int i=0;i<40;i++) if(tkPlay(0,i+900,0f).won) tkIdle++;
+      Check(tkOdd==0,"Turkey Roundup: nobody walks through the fence, and Captain is always last ("+tkOdd+")");
+      Check(tkWon[0]>=55&&tkWon[TurkeyRoundup.Rounds-1]>=35&&tkSlow[0]>=30&&tkSlow[0]>tkSlow[TurkeyRoundup.Rounds-1]&&tkIdle<=4,"Turkey Roundup: a steady hand wins, an ordinary one wins the first rounds and not always the last, and Tochin alone doesn't ("+tkSays+" alone "+tkIdle+" of 40)");
+      Check(tkOut>0&&tkTrip>0,"Turkey Roundup: Captain lets some out and Tochin falls over ("+tkOut+", "+tkTrip+")");
+      var tkWas=S.turkeys; S.turkeys=new List<float>(); bool o0=TurkeyRoundup.Open(0)&&!TurkeyRoundup.Open(1); bool r1=TurkeyRoundup.Record(0,40f),r2=TurkeyRoundup.Record(0,45f),r3=TurkeyRoundup.Record(0,31f); bool o1=TurkeyRoundup.Open(1)&&!TurkeyRoundup.Open(2)&&TurkeyRoundup.Furthest==1;
+      GameLab.On=true; bool lo=TurkeyRoundup.Open(4)&&TurkeyRoundup.Best(0)==0f; TurkeyRoundup.Record(4,9f); GameLab.On=false; GameLab.Turkeys=null; Check(o0&&r1&&!r2&&r3&&o1&&lo&&S.turkeys.Count==1&&S.turkeys[0]==31f,"Turkey Roundup: rounds open one by one, the best time stays, and the lab keeps nothing"); S.turkeys=tkWas; }
     { // your room (Kyle, 1 Jan 2027)
       var room=HearthCity.Get("room"); var heroes=Game.OwnedCharacters(); var lv=new Dictionary<string,int>(); foreach(var c in heroes) lv[c.id]=Game.Owned(c.id).bond;
       Action clear=()=>{ S.roomShelf=new List<string>(); S.roomSeen=new List<string>(); S.roomReady=false; S.roomDay=S.roomVisitor=S.roomLast=""; S.roomCalled=new List<string>(); S.roomBonds=new List<string>(); };
