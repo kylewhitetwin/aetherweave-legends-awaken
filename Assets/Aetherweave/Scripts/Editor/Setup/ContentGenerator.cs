@@ -390,14 +390,14 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JStory { public string id, owner, title, background, summary; public int episode; public List<JLine> lines = new List<JLine>(); }
         [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult, child, noSummon, unreleased, skillCounterAll, ultHealModeCleanse, act2Pool; public int ultHits; public float ultAllyHeal, skillCounterAlly, skillWinds, skillLostTurnEnergy, skillRot; public bool skillShockBosses; public string id, name, fullName, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultFireKiss, ultJudge, ultJudgeBonus, skillRegrow, ultRegrow, ascSkillRegrow, ultPower, ultCost; public bool ascStartWard, ascRegrowSave, storyHero; public int skillRegrowTurns, ultRegrowTurns, ascSkillRegrowTurns; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
-        [Serializable] public class JEnemy { public bool cutout; public string id, name, element, hero, trait, desc, art, special; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
+        [Serializable] public class JEnemy { public bool cutout, threadbound; public string id, name, element, hero, trait, desc, art, special; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro, place, soloHero, requiredHero, excludeTeamOf, of; public float winAt; public List<string> loans = new List<string>(), joins = new List<string>(), joinLines = new List<string>(); public int chapter, level; public float power, attack; public bool boss; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, costume; public int price, amount = 1, fangs, dailyLimit, lifetimeLimit; }
         [Serializable] public class JMission { public bool afterGame; public string id, name, kind, desc, scene, bg, intro, outro, goal, place; public int level, stamina, currency, tickets, gems, goalReward; public float power, attack; public List<string> loans = new List<string>(); public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount, level; public bool clean; public string kind; }
         [Serializable] public class JMini { public string name, kind; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
-        [Serializable] public class JFloor { public int level; public float power = 1f, attack = 1f; public string element; public List<JWave> waves = new List<JWave>(); public List<JReward> rewards = new List<JReward>(); }
+        [Serializable] public class JFloor { public string title; public int level; public float power = 1f, attack = 1f; public string element; public List<JWave> waves = new List<JWave>(); public List<JReward> rewards = new List<JReward>(); }
         [Serializable] public class JTower { public string id, name, subtitle, desc, background, music, rule; public int maxRarity = 4; public float[] accent; public List<JFloor> floors = new List<JFloor>(); }
         [Serializable] public class JEvent { public string id, name, subtitle, desc, startDate, endDate, needStage, hero, background, currencyName, currencyIcon, music; public List<string> talk = new List<string>(); public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
         [Serializable] public class JCode { public string code, kind; public int amount; }
@@ -1647,7 +1647,7 @@ namespace Aetherweave.EditorTools
                 e.tier = Mathf.Max(1, je.tier);
                 e.hpMultiplier = je.hpMul; e.atkMultiplier = je.atkMul; e.defMultiplier = je.defMul > 0 ? je.defMul : 1f; e.speed = je.speed; e.isBoss = je.boss; e.backRow = je.back;
                 e.trait = Parse(je.trait, MonsterTrait.None); e.traitChance = je.traitChance; e.traitPower = je.traitPower; e.weakenChance = 0f; e.ultSeal = je.ultSeal;
-                e.bossHero = string.IsNullOrEmpty(je.hero) ? null : db.Character(je.hero);
+                e.bossHero = string.IsNullOrEmpty(je.hero) ? null : db.Character(je.hero); e.threadbound = je.threadbound && e.bossHero != null;
                 bool standIn = true;
                 if (e.bossHero != null)
                 {
@@ -2036,7 +2036,7 @@ namespace Aetherweave.EditorTools
                     }
                     st.introScene = null; st.outroScene = null;
                     EditorUtility.SetDirty(st);
-                    var f = new TowerFloor { stage = st, requiredElement = Parse(jf.element, Element.Ember), rewards = new List<RewardItem>() };
+                    var f = new TowerFloor { title = jf.title, stage = st, requiredElement = Parse(jf.element, Element.Ember), rewards = new List<RewardItem>() };
                     foreach (var r in jf.rewards) f.rewards.Add(new RewardItem { kind = Parse(r.kind, ShopItemKind.Gold), amount = r.amount });
                     t.floors.Add(f);
                 }

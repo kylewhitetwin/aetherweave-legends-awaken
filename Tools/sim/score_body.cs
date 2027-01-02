@@ -70,6 +70,7 @@ for(int f=0;f<dfl.Count;f++){ var q=dfl[f]; var days=new List<StageData>(); for(
   for(int w=0;w<Math.Max(1,q[3]);w++){ var wave=new EnemyWave(); for(int k=0;k<Mathf.Clamp(q[4],1,4);k++) wave.enemies.Add(pool[rng.Next(pool.Count)]); st.waves.Add(wave); }
   if(dboss[f]!=null){ var last=st.waves[st.waves.Count-1].enemies; if(last.Count>=3) last[1]=dboss[f]; else last.Add(dboss[f]); } days.Add(st); }
   TF.Add(new object[]{"depths "+(f+1),dboss[f]!=null?"boss":"normal",days.ToArray(),new[]{TEAMS[0],TEAMS[1],TEAMS[2],TEAMS[3],TEAMS[4]}}); }
+{ var to=Environment.GetEnvironmentVariable("TOWER"); if(!string.IsNullOrEmpty(to)) TF.RemoveAll(x=>!((string)x[0]).StartsWith(to+" ")); }   // env TOWER=starlit: only that one
 // [win %, rounds, heroes lost, lowest team's win %] over every sample and team, heroes at level L
 Func<StageData[],string[][],int,int,float[]> TAvg=(sts,tms,L,runs)=>{ var p=PathAt(L); float w=0,r=0,d=0,lo=100; int c=0; foreach(var st in sts) foreach(var ids in tms){ var q=Fight(st,()=>Squad(ids,L,p[0],(int)p[1],(int)p[2],(int)p[3],(int)p[4]),runs,900); w+=q[0]; r+=q[1]; d+=q[2]; lo=Math.Min(lo,q[0]); c++; } return new[]{w/c,r/c,d/c,lo}; };
 if(mode=="towers"){
@@ -84,6 +85,9 @@ if(mode=="fittowers"){
  for(int i=0;i<TF.Count;i++){ if(i%parts!=part) continue; var f=TF[i]; var sts=(StageData[])f[2]; var tms=(string[][])f[3]; bool boss=(string)f[1]=="boss"; int L=Math.Min(cfg.maxLevel,sts[0].level+1);
   float gw=boss?BW:GW, gr=boss?BR:GR; int k=sts.Length>1?8:24; Action<float,float> Set=(xp,xa)=>{ foreach(var st in sts){ st.enemyPower=xp; st.enemyAttack=xa; } };
   float ph=1f,pa=1f; for(int it=0;it<12;it++){ float lo2=0.01f,hi2=30f; for(int b=0;b<10;b++){ float mm=Mathf.Sqrt(lo2*hi2); Set(ph,mm); if(TAvg(sts,tms,L,k*2)[0]>=gw) lo2=mm; else hi2=mm; } pa=lo2; Set(ph,pa); var q=TAvg(sts,tms,L,k*3); if(Math.Abs(q[1]-gr)<0.6f) break; ph*=Mathf.Clamp(Mathf.Pow(gr/Mathf.Max(1f,q[1]),1.15f),0.6f,1.7f); }
+  { var he=Environment.GetEnvironmentVariable("HPAT"); if(!string.IsNullOrEmpty(he)){ var q=Array.Find(he.Split(','),x=>((string)f[0]).EndsWith(" "+x.Split(':')[0])); if(q==null) continue; ph=float.Parse(q.Split(':')[1],inv); } }   // env HPAT="20:1.9": only these floors, with this HP; finds their ATK
+  float cap=99f; { var ce=Environment.GetEnvironmentVariable("CAP"); if(!string.IsNullOrEmpty(ce)) cap=float.Parse(ce,inv); }   // env CAP=6: nobody hits harder than this; the floor is easier instead
+  { float lo2=0.01f,hi2=30f; for(int b=0;b<11;b++){ float mm=Mathf.Sqrt(lo2*hi2); Set(ph,mm); if(TAvg(sts,tms,L,k*3)[0]>=gw) lo2=mm; else hi2=mm; } pa=Math.Min(cap,lo2); }
   Set(ph,pa); var r0=TAvg(sts,tms,L,k*6); var r5=TAvg(sts,tms,Math.Min(cfg.maxLevel,L+5),k*6);
   Console.WriteLine("F\t"+(string)f[0]+"\t"+(string)f[1]+"\t"+sts[0].level+"\t"+ph.ToString("0.000",inv)+"\t"+pa.ToString("0.000",inv)+"\t"+F(r0[0])+"\t"+F(r0[1])+"\t"+F(r0[2])+"\t"+F(r0[3])+"\t"+F(r5[0])); }
 }

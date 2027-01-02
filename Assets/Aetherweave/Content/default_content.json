@@ -3344,6 +3344,822 @@
    "desc": "Lord of the Sable Crown, at the Sunstone. Everything is his eventually.",
    "art": "boss_aldent",
    "cutout": true
+  },
+  {
+   "id": "th_ari",
+   "name": "Threadbound Ari",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "ari",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Ari, but a shape the tower wove from his thread. He fights as Ari fights."
+  },
+  {
+   "id": "th_aurelian",
+   "name": "Threadbound Aurelian",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "aurelian",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Aurelian, but a shape the tower wove from his thread. He fights as Aurelian fights."
+  },
+  {
+   "id": "th_bartholomew",
+   "name": "Threadbound Bartholomew",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "bartholomew",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Bartholomew, but a shape the tower wove from his thread. He fights as Bartholomew fights."
+  },
+  {
+   "id": "th_bram",
+   "name": "Threadbound Bram",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "bram",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Bram, but a shape the tower wove from his thread. He fights as Bram fights."
+  },
+  {
+   "id": "th_brannoc",
+   "name": "Threadbound Suamo",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "brannoc",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Suamo, but a shape the tower wove from his thread. He fights as Suamo fights."
+  },
+  {
+   "id": "th_breno",
+   "name": "Threadbound Breno",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "breno",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Breno, but a shape the tower wove from his thread. He fights as Breno fights."
+  },
+  {
+   "id": "th_caelum",
+   "name": "Threadbound Caelum",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "caelum",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Caelum, but a shape the tower wove from his thread. He fights as Caelum fights."
+  },
+  {
+   "id": "th_corin",
+   "name": "Threadbound Huo",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "corin",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Huo, but a shape the tower wove from his thread. He fights as Huo fights."
+  },
+  {
+   "id": "th_cuica",
+   "name": "Threadbound Cuica",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "cuica",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Cuica, but a shape the tower wove from his thread. He fights as Cuica fights."
+  },
+  {
+   "id": "th_durgan",
+   "name": "Threadbound Durgan",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "durgan",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Durgan, but a shape the tower wove from his thread. He fights as Durgan fights."
+  },
+  {
+   "id": "th_elden",
+   "name": "Threadbound Elden",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "elden",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Elden, but a shape the tower wove from his thread. He fights as Elden fights."
+  },
+  {
+   "id": "th_finn",
+   "name": "Threadbound Xook",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "finn",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Xook, but a shape the tower wove from his thread. He fights as Xook fights."
+  },
+  {
+   "id": "th_garrick",
+   "name": "Threadbound Garrick",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "garrick",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Garrick, but a shape the tower wove from his thread. He fights as Garrick fights."
+  },
+  {
+   "id": "th_griff",
+   "name": "Threadbound Nsaku",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "griff",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Nsaku, but a shape the tower wove from his thread. He fights as Nsaku fights."
+  },
+  {
+   "id": "th_hector",
+   "name": "Threadbound Tlachi",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "hector",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tlachi, but a shape the tower wove from his thread. He fights as Tlachi fights."
+  },
+  {
+   "id": "th_hildergrant",
+   "name": "Threadbound Hildergrant",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "hildergrant",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Hildergrant, but a shape the tower wove from his thread. He fights as Hildergrant fights."
+  },
+  {
+   "id": "th_ishan",
+   "name": "Threadbound Ishan",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "ishan",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Ishan, but a shape the tower wove from his thread. He fights as Ishan fights."
+  },
+  {
+   "id": "th_jasper",
+   "name": "Threadbound Mapach",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "jasper",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Mapach, but a shape the tower wove from his thread. He fights as Mapach fights."
+  },
+  {
+   "id": "th_kael",
+   "name": "Threadbound Mateo",
+   "element": "ember",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "kael",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Mateo, but a shape the tower wove from his thread. He fights as Mateo fights."
+  },
+  {
+   "id": "th_kemmet",
+   "name": "Threadbound Kemmet",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "kemmet",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Kemmet, but a shape the tower wove from his thread. He fights as Kemmet fights."
+  },
+  {
+   "id": "th_kesh",
+   "name": "Threadbound Kesh",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "kesh",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Kesh, but a shape the tower wove from his thread. He fights as Kesh fights."
+  },
+  {
+   "id": "th_kusi",
+   "name": "Threadbound Kusi",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "kusi",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Kusi, but a shape the tower wove from his thread. He fights as Kusi fights."
+  },
+  {
+   "id": "th_lanu",
+   "name": "Threadbound Lanu",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "lanu",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Lanu, but a shape the tower wove from his thread. He fights as Lanu fights."
+  },
+  {
+   "id": "th_lin",
+   "name": "Threadbound Lin",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "lin",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Lin, but a shape the tower wove from his thread. He fights as Lin fights."
+  },
+  {
+   "id": "th_lucien",
+   "name": "Threadbound Sir Lucien",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "lucien",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Sir Lucien, but a shape the tower wove from his thread. He fights as Sir Lucien fights."
+  },
+  {
+   "id": "th_lumen",
+   "name": "Threadbound Lumen",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "lumen",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Lumen, but a shape the tower wove from his thread. He fights as Lumen fights."
+  },
+  {
+   "id": "th_marrek",
+   "name": "Threadbound Kanek",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "marrek",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Kanek, but a shape the tower wove from his thread. He fights as Kanek fights."
+  },
+  {
+   "id": "th_nilo",
+   "name": "Threadbound Nilo",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "nilo",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Nilo, but a shape the tower wove from his thread. He fights as Nilo fights."
+  },
+  {
+   "id": "th_noct",
+   "name": "Threadbound Noct",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "noct",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Noct, but a shape the tower wove from his thread. He fights as Noct fights."
+  },
+  {
+   "id": "th_ollin",
+   "name": "Threadbound Ollin",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "ollin",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Ollin, but a shape the tower wove from his thread. He fights as Ollin fights."
+  },
+  {
+   "id": "th_ozric",
+   "name": "Threadbound Acoatl",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "ozric",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Acoatl, but a shape the tower wove from his thread. He fights as Acoatl fights."
+  },
+  {
+   "id": "th_pip",
+   "name": "Threadbound Tochin",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "pip",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tochin, but a shape the tower wove from his thread. He fights as Tochin fights."
+  },
+  {
+   "id": "th_pizo",
+   "name": "Threadbound Pizo",
+   "element": "tide",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "pizo",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Pizo, but a shape the tower wove from his thread. He fights as Pizo fights."
+  },
+  {
+   "id": "th_renzo",
+   "name": "Threadbound Renzo",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "renzo",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Renzo, but a shape the tower wove from his thread. He fights as Renzo fights."
+  },
+  {
+   "id": "th_reyn",
+   "name": "Threadbound Reyn",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "reyn",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Reyn, but a shape the tower wove from his thread. He fights as Reyn fights."
+  },
+  {
+   "id": "th_rowan",
+   "name": "Threadbound Mazātl",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "rowan",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Mazātl, but a shape the tower wove from his thread. He fights as Mazātl fights."
+  },
+  {
+   "id": "th_tavi",
+   "name": "Threadbound Tavi",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "tavi",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tavi, but a shape the tower wove from his thread. He fights as Tavi fights."
+  },
+  {
+   "id": "th_tezca_prince",
+   "name": "Threadbound Tezca",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "tezca_prince",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tezca, but a shape the tower wove from his thread. He fights as Tezca fights."
+  },
+  {
+   "id": "th_thane",
+   "name": "Threadbound Thane",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "thane",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Thane, but a shape the tower wove from his thread. He fights as Thane fights."
+  },
+  {
+   "id": "th_toma",
+   "name": "Threadbound Ming",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "toma",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Ming, but a shape the tower wove from his thread. He fights as Ming fights."
+  },
+  {
+   "id": "th_tzayul",
+   "name": "Threadbound Tzayul",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "tzayul",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tzayul, but a shape the tower wove from his thread. He fights as Tzayul fights."
+  },
+  {
+   "id": "th_vesper",
+   "name": "Threadbound Vesper",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "vesper",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Vesper, but a shape the tower wove from his thread. He fights as Vesper fights."
+  },
+  {
+   "id": "th_xico",
+   "name": "Threadbound Xico",
+   "element": "verdant",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 6,
+   "hero": "xico",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Xico, but a shape the tower wove from his thread. He fights as Xico fights."
+  },
+  {
+   "id": "thl_bram",
+   "name": "Threadbound Bram",
+   "element": "ember",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 4,
+   "hero": "bram",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Bram, but a shape the tower wove from his thread. He fights as Bram fights."
+  },
+  {
+   "id": "thl_durgan",
+   "name": "Threadbound Durgan",
+   "element": "ember",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "durgan",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Durgan, but a shape the tower wove from his thread. He fights as Durgan fights."
+  },
+  {
+   "id": "thl_hildergrant",
+   "name": "Threadbound Hildergrant",
+   "element": "ember",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "hildergrant",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Hildergrant, but a shape the tower wove from his thread. He fights as Hildergrant fights."
+  },
+  {
+   "id": "thl_tezca",
+   "name": "Threadbound Tezca",
+   "element": "solar",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "tezca",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tezca, but a shape the tower wove from his thread. He fights as Tezca fights."
+  },
+  {
+   "id": "thl_vesper",
+   "name": "Threadbound Vesper",
+   "element": "arcane",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "vesper",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Vesper, but a shape the tower wove from his thread. He fights as Vesper fights."
   }
  ],
  "stages": [
@@ -55156,8 +55972,8 @@
   {
    "id": "starlit",
    "name": "Starlit Ascent",
-   "subtitle": "A tower for rising stars",
-   "desc": "Only 3-star and 4-star heroes may climb. The upper floors demand heroes trained to their limits.",
+   "subtitle": "Your rising stars against the Threadbound",
+   "desc": "The tower remembers every hero whose thread the Weaver has touched, and weaves their shadows to guard its floors. Only 3-star and 4-star heroes may climb.",
    "background": "night",
    "music": "music_starlit",
    "accent": [
@@ -55169,20 +55985,17 @@
    "maxRarity": 4,
    "floors": [
     {
+     "title": "First Threads",
      "level": 6,
-     "power": 8.14,
-     "attack": 2.169,
+     "power": 1.27,
+     "attack": 5.0,
      "waves": [
       {
        "enemies": [
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "mossling"
+        "th_pip",
+        "th_hector",
+        "th_tezca_prince",
+        "th_rowan"
        ]
       }
      ],
@@ -55202,20 +56015,17 @@
      ]
     },
     {
+     "title": "The Gatekeepers",
      "level": 10,
-     "power": 8.78,
-     "attack": 2.354,
+     "power": 1.18,
+     "attack": 6.0,
      "waves": [
       {
        "enemies": [
-        "mossling",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
+        "th_hector",
+        "th_bram",
+        "th_ollin",
+        "th_renzo"
        ]
       }
      ],
@@ -55235,20 +56045,17 @@
      ]
     },
     {
+     "title": "Light Fingers",
      "level": 13,
-     "power": 7.79,
-     "attack": 2.336,
+     "power": 1.94,
+     "attack": 2.71,
      "waves": [
       {
        "enemies": [
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
+        "th_griff",
+        "th_finn",
+        "th_breno",
+        "th_jasper"
        ]
       }
      ],
@@ -55268,21 +56075,17 @@
      ]
     },
     {
+     "title": "Out of the Reeds",
      "level": 17,
-     "power": 3.2,
-     "attack": 1.936,
+     "power": 2.89,
+     "attack": 2.496,
      "waves": [
       {
        "enemies": [
-        "reefjaw",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "mossling",
-        "reefjaw"
+        "th_finn",
+        "th_bram",
+        "th_reyn",
+        "th_ozric"
        ]
       }
      ],
@@ -55302,21 +56105,17 @@
      ]
     },
     {
+     "title": "The Arena",
      "level": 20,
-     "power": 2.82,
-     "attack": 1.052,
+     "power": 3.72,
+     "attack": 1.478,
      "waves": [
       {
        "enemies": [
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "boss_elden",
-        "reefjaw"
+        "thl_bram",
+        "th_griff",
+        "th_finn",
+        "th_cuica"
        ]
       }
      ],
@@ -55348,27 +56147,17 @@
      ]
     },
     {
+     "title": "Night Market",
      "level": 24,
-     "power": 4.72,
-     "attack": 2.246,
+     "power": 2.06,
+     "attack": 2.796,
      "waves": [
       {
        "enemies": [
-        "cinderbat",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "cinderbat",
-        "cinderbat"
+        "th_ollin",
+        "th_griff",
+        "th_lanu",
+        "th_jasper"
        ]
       }
      ],
@@ -55392,27 +56181,17 @@
      ]
     },
     {
+     "title": "A House of Healing",
      "level": 28,
-     "power": 3.0,
-     "attack": 1.749,
+     "power": 1.59,
+     "attack": 6.0,
      "waves": [
       {
        "enemies": [
-        "mossling",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "cinderbat",
-        "reefjaw"
+        "th_hector",
+        "th_bram",
+        "th_rowan",
+        "th_renzo"
        ]
       }
      ],
@@ -55436,27 +56215,17 @@
      ]
     },
     {
+     "title": "The Signal Drums",
      "level": 31,
-     "power": 3.19,
-     "attack": 1.921,
+     "power": 3.41,
+     "attack": 2.487,
      "waves": [
       {
        "enemies": [
-        "thornboar",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "thornboar",
-        "mossling"
+        "th_bram",
+        "th_finn",
+        "th_tzayul",
+        "th_toma"
        ]
       }
      ],
@@ -55480,29 +56249,17 @@
      ]
     },
     {
+     "title": "Slow and Sure",
      "level": 35,
-     "power": 2.67,
-     "attack": 1.394,
+     "power": 2.89,
+     "attack": 3.059,
      "waves": [
       {
        "enemies": [
-        "thornboar",
-        "thornboar",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "gloommoth",
-        "cinderbat"
+        "th_thane",
+        "th_pip",
+        "th_reyn",
+        "th_ozric"
        ]
       }
      ],
@@ -55526,29 +56283,18 @@
      ]
     },
     {
+     "title": "The Card Table",
      "level": 38,
-     "power": 2.3,
-     "attack": 1.0,
+     "power": 2.0,
+     "attack": 1.84,
      "waves": [
       {
        "enemies": [
-        "thornboar",
-        "gloommoth",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "cinderbat",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "boss_caelum",
-        "gloommoth"
+        "th_marrek",
+        "th_griff",
+        "thl_hildergrant",
+        "th_breno",
+        "th_jasper"
        ]
       }
      ],
@@ -55584,29 +56330,18 @@
      ]
     },
     {
+     "title": "The Long Wall",
      "level": 42,
-     "power": 2.38,
-     "attack": 1.484,
+     "power": 1.23,
+     "attack": 6.0,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "reefjaw",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "cinderbat",
-        "thornboar"
+        "th_garrick",
+        "th_brannoc",
+        "th_hector",
+        "th_tavi",
+        "th_corin"
        ]
       }
      ],
@@ -55630,29 +56365,18 @@
      ]
     },
     {
+     "title": "The Poisoner's Garden",
      "level": 46,
-     "power": 1.71,
-     "attack": 1.709,
+     "power": 3.37,
+     "attack": 2.291,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "reefjaw",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "thornboar",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "reefjaw",
-        "reefjaw"
+        "th_ollin",
+        "th_griff",
+        "th_finn",
+        "th_kesh",
+        "th_lanu"
        ]
       }
      ],
@@ -55676,29 +56400,18 @@
      ]
     },
     {
+     "title": "Crossed Blades",
      "level": 49,
-     "power": 1.29,
-     "attack": 1.568,
+     "power": 2.28,
+     "attack": 2.796,
      "waves": [
       {
        "enemies": [
-        "sungolem",
-        "sungolem",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "sungolem",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "sungolem",
-        "sungolem"
+        "th_kael",
+        "th_xico",
+        "th_finn",
+        "th_lumen",
+        "th_kusi"
        ]
       }
      ],
@@ -55722,29 +56435,18 @@
      ]
     },
     {
+     "title": "High Water",
      "level": 53,
-     "power": 1.63,
-     "attack": 1.682,
+     "power": 1.7,
+     "attack": 3.059,
      "waves": [
       {
        "enemies": [
-        "reefjaw",
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "reefjaw",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "reefjaw",
-        "thornboar"
+        "th_brannoc",
+        "th_pizo",
+        "th_finn",
+        "th_marrek",
+        "th_ishan"
        ]
       }
      ],
@@ -55768,29 +56470,18 @@
      ]
     },
     {
+     "title": "Eclipse",
      "level": 56,
-     "power": 2.01,
-     "attack": 1.16,
+     "power": 1.9,
+     "attack": 1.502,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "direwolf",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "gloommoth",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "ev_golem",
-        "thornboar"
+        "th_ollin",
+        "thl_vesper",
+        "th_lumen",
+        "th_noct",
+        "th_kusi"
        ]
       }
      ],
@@ -55826,29 +56517,18 @@
      ]
     },
     {
+     "title": "Feathers and Paint",
      "level": 60,
-     "power": 2.02,
-     "attack": 1.478,
+     "power": 2.61,
+     "attack": 3.648,
      "waves": [
       {
        "enemies": [
-        "sungolem",
-        "sungolem",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "thornboar",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "thornboar"
+        "th_tavi",
+        "th_xico",
+        "th_thane",
+        "th_nilo",
+        "th_tzayul"
        ]
       }
      ],
@@ -55872,29 +56552,18 @@
      ]
     },
     {
+     "title": "The Forge Burns",
      "level": 64,
-     "power": 2.09,
-     "attack": 1.574,
+     "power": 2.17,
+     "attack": 3.648,
      "waves": [
       {
        "enemies": [
-        "sungolem",
-        "sungolem",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "direwolf",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "gloommoth",
-        "gloommoth"
+        "th_garrick",
+        "th_bram",
+        "th_kael",
+        "th_corin",
+        "th_cuica"
        ]
       }
      ],
@@ -55918,29 +56587,18 @@
      ]
     },
     {
+     "title": "The Masked Ball",
      "level": 68,
-     "power": 1.36,
-     "attack": 1.798,
+     "power": 2.1,
+     "attack": 2.487,
      "waves": [
       {
        "enemies": [
-        "direwolf",
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "stormdrake",
-        "gloommoth"
+        "th_caelum",
+        "th_lucien",
+        "th_marrek",
+        "th_hildergrant",
+        "th_lumen"
        ]
       }
      ],
@@ -55964,29 +56622,18 @@
      ]
     },
     {
+     "title": "Deep Forest",
      "level": 73,
-     "power": 2.2,
-     "attack": 1.833,
+     "power": 3.17,
+     "attack": 3.763,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "gloommoth",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "stormdrake",
-        "direwolf"
+        "th_thane",
+        "th_lin",
+        "th_xico",
+        "th_elden",
+        "th_reyn"
        ]
       }
      ],
@@ -56010,29 +56657,18 @@
      ]
     },
     {
+     "title": "Iron and Oath",
      "level": 78,
-     "power": 1.73,
-     "attack": 1.791,
+     "power": 2.2,
+     "attack": 3.749,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "stormdrake",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "gloommoth",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "ev_quetzal",
-        "gloommoth"
+        "th_bartholomew",
+        "thl_durgan",
+        "th_lucien",
+        "th_corin",
+        "th_noct"
        ]
       }
      ],
@@ -56068,29 +56704,18 @@
      ]
     },
     {
+     "title": "The Final Hour",
      "level": 82,
-     "power": 1.87,
-     "attack": 2.11,
+     "power": 4.37,
+     "attack": 2.238,
      "waves": [
       {
        "enemies": [
-        "direwolf",
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "stormdrake",
-        "sungolem"
+        "th_ollin",
+        "th_vesper",
+        "th_pizo",
+        "th_kemmet",
+        "th_kesh"
        ]
       }
      ],
@@ -56114,29 +56739,18 @@
      ]
     },
     {
+     "title": "The Lake Remembers",
      "level": 86,
-     "power": 2.2,
-     "attack": 2.487,
+     "power": 1.5,
+     "attack": 4.967,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "direwolf",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "direwolf",
-        "sungolem"
+        "th_brannoc",
+        "th_pizo",
+        "th_ari",
+        "th_aurelian",
+        "th_ishan"
        ]
       }
      ],
@@ -56160,29 +56774,18 @@
      ]
     },
     {
+     "title": "No Way Through",
      "level": 91,
-     "power": 2.32,
-     "attack": 2.373,
+     "power": 2.4,
+     "attack": 6.0,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "direwolf",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "direwolf",
-        "gloommoth"
+        "th_bartholomew",
+        "th_durgan",
+        "th_thane",
+        "th_elden",
+        "th_aurelian"
        ]
       }
      ],
@@ -56206,29 +56809,18 @@
      ]
     },
     {
+     "title": "Sudden Storm",
      "level": 96,
-     "power": 3.05,
-     "attack": 2.71,
+     "power": 4.09,
+     "attack": 3.648,
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "direwolf",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "gloommoth",
-        "gloommoth"
+        "th_lin",
+        "th_durgan",
+        "th_caelum",
+        "th_vesper",
+        "th_noct"
        ]
       }
      ],
@@ -56252,29 +56844,18 @@
      ]
     },
     {
+     "title": "The Sunfeather",
      "level": 100,
-     "power": 2.28,
-     "attack": 1.862,
+     "power": 2.64,
+     "attack": 3.373,
      "waves": [
       {
        "enemies": [
-        "stormdrake",
-        "direwolf",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "direwolf",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "ev_shadowtezca",
-        "gloommoth"
+        "th_bartholomew",
+        "th_lin",
+        "thl_tezca",
+        "th_elden",
+        "th_kemmet"
        ]
       }
      ],

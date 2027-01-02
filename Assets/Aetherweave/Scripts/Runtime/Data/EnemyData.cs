@@ -42,6 +42,8 @@ namespace Aetherweave
         public bool isBoss;
         [Tooltip("A hero fought as a boss. Their ultimate becomes the boss special.")]
         public CharacterData bossHero;
+        [Tooltip("A Threadbound: he fights with every move of the hero above instead of a monster's (BattleShadows.cs).")]
+        public bool threadbound;
         public string bossSkillName = "Crushing Blow";
         public BattleEffect effect;
 
