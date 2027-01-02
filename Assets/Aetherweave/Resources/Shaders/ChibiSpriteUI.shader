@@ -85,11 +85,11 @@ Shader "Aetherweave/ChibiSpriteUI"
                 c.rgb = lerp(half3(g, g, g) * half3(0.92, 0.95, 1.05), c.rgb, _Sat);
                 if (_Bound.a > 0.0)
                 {
-                    half line_ = saturate((1.0 - Near(i.uv, 0.008)) * 1.5) * smoothstep(0.5, 1.0, c.a);   // drawn small here, so the edge is wider
-                    half3 dark = half3(0.045, 0.03, 0.10) + pow(saturate((g - 0.06) * 1.25), 1.25) * half3(0.36, 0.26, 0.66);
-                    dark = dark * 0.86 + c.rgb * 0.14 + _Bound.rgb * line_ * 0.72;
+                    half line_ = saturate((1.0 - Near(i.uv, 0.011)) * 2.0) * smoothstep(0.5, 1.0, c.a);   // drawn small here, so the edge is wider
+                    half3 dark = half3(0.15, 0.08, 0.32) + pow(saturate((g - 0.06) * 1.25), 1.25) * half3(0.50, 0.37, 0.74);
+                    dark = lerp(dark * 0.86 + c.rgb * 0.14, lerp(_Bound.rgb, half3(1,1,1), 0.55), line_ * 0.8);
                     half halo = Near(i.uv, 0.02) * 0.5 + Near(i.uv, 0.04) * 0.35;
-                    c.rgb = lerp(c.rgb, lerp(_Bound.rgb, dark, c.a), _Bound.a); c.a = saturate(c.a + halo * 0.55 * (1.0 - c.a) * _Bound.a);
+                    c.rgb = lerp(c.rgb, lerp(_Bound.rgb, dark, c.a), _Bound.a); c.a = saturate(c.a + halo * 0.8 * (1.0 - c.a) * _Bound.a);
                 }
                 c.rgb = lerp(c.rgb, _Flash.rgb, saturate(_Flash.a));
                 c *= i.color;

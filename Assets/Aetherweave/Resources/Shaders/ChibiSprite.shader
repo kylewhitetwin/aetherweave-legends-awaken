@@ -78,13 +78,14 @@ Shader "Aetherweave/ChibiSprite"
                 }
                 if (_Bound.a > 0.0)
                 {
-                    half near = Near(i.uv, 0.0045), line_ = saturate((1.0 - near) * 1.5) * smoothstep(0.5, 1.0, c.a);
-                    half3 dark = half3(0.045, 0.03, 0.10) + pow(saturate((g - 0.06) * 1.25), 1.25) * half3(0.48, 0.35, 0.84);
-                    dark = dark * 0.86 + c.rgb * 0.14 + _Bound.rgb * line_ * 0.72;
-                    half halo = Near(i.uv, 0.011) * 0.5 + Near(i.uv, 0.024) * 0.35;
+                    // violet all through, with a pale edge: his dark heroes must never look like their shadows (Kyle, 2 Jan 2027: B)
+                    half near = Near(i.uv, 0.0085), line_ = saturate((1.0 - near) * 2.2) * smoothstep(0.5, 1.0, c.a);
+                    half3 dark = half3(0.17, 0.09, 0.36) + pow(saturate((g - 0.06) * 1.25), 1.25) * half3(0.62, 0.46, 0.86);
+                    dark = lerp(dark * 0.86 + c.rgb * 0.14, lerp(_Bound.rgb, half3(1,1,1), 0.65), line_ * 0.9);
+                    half halo = Near(i.uv, 0.013) * 0.5 + Near(i.uv, 0.032) * 0.35;
                     half3 b = lerp(_Bound.rgb, dark, c.a);
                     c.rgb = lerp(c.rgb, b, _Bound.a);
-                    c.a = saturate(c.a + halo * 0.55 * (1.0 - c.a) * _Bound.a);
+                    c.a = saturate(c.a + halo * 1.15 * (1.0 - c.a) * _Bound.a);
                 }
                 c.rgb = lerp(c.rgb, _Flash.rgb, saturate(_Flash.a + _Silhouette));
                 c *= _Color;
