@@ -1413,7 +1413,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       foreach(var ac in new[]{false,true}) foreach(HearthPlaces.View vw in Enum.GetValues(typeof(HearthPlaces.View))) foreach(var nt in times){ Color li; var va=HearthPlaces.ViewArt(ac,vw,nt,out li); if(va.Count==0||!have.Contains(va[0])) lost+=" "+ac+"/"+vw; else used.Add(va[0]); }
       used.Add("hearth_palace"); used.Add("hearth_palace_night");   // the old fire room, kept
       string spare=""; foreach(var n in have) if(!used.Contains(n) && !n.StartsWith("camp_") && !n.StartsWith("quarter_")) spare+=" "+n;
-      Check(lost=="","Hearth: every place has its painting"+lost); Check(spare=="" && have.Count==77,"Hearth: every painting has a place (the camp's quarters wait for step 7)"+spare); }
+      Check(lost=="","Hearth: every place has its painting"+lost); Check(spare=="" && have.Count==79,"Hearth: every painting has a place (the camp's quarters wait for step 7)"+spare); }
     Check(HearthPlaces.Light("The West Gate",HearthPlaces.Time.Day,HearthPlaces.Time.Dusk).b<0.7f && HearthPlaces.Light("Palace Courtyard",HearthPlaces.Time.Day,HearthPlaces.Time.Night).r<0.5f && HearthPlaces.Light("Your Room",HearthPlaces.ShownStandIn("palace"),HearthPlaces.Time.Night)==Color.white && HearthPlaces.Shown("The Temple Steps","temple_steps")==HearthPlaces.Time.Dawn && HearthPlaces.Shown("The Temple Steps","temple_steps_day")==HearthPlaces.Time.Day,"Hearth: a painting is tinted toward the scene's hour, and one already at that hour isn't");
     // step 2: no scene waits for an hour, and Act 2 turns city scenes into flashbacks
     string start=db.act2StartsAfter; var act=new List<string>(SL.cleared); SL.cleared.Remove(start);
@@ -2013,6 +2013,36 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       Check(first==BallCourt.MatchBond&&own.bondPoints==first&&sc.won==1&&sc.lost==1&&sc.ring&&!BallCourt.BondToday,"Ball court: bond for the day's first match only, and the record kept");
       S.courtDay=dayWas; S.court=courtWas; own.bond=bl; own.bondPoints=bp;
       if(players.Count>2){ string same=""; foreach(var f in players) foreach(var mt in players) if(f!=mt){ var b=BallCourt.Beside(f,mt,players); if(b==null||b==f||b==mt) same+=" "+f.id+"/"+mt.id; } Check(same=="","Ball court: the opponent always finds somebody to play beside him"+same); } }
+    { // fishing (Kyle, 1 Jan 2027)
+      var fWas=S.fish; int spotWas=S.fishSpot; var palWas=S.fishPal; var dWas=S.fishDay; var gdWas=S.fishGaveDay; var gWas=S.fishGave; S.fish=new List<FishLog>(); S.fishSpot=0; S.fishDay=S.fishGaveDay=""; S.fishGave=new List<string>();
+      string bad=""; var fids=new HashSet<string>(); foreach(var k in Fishing.All){ if(!fids.Add(k.id)) bad+=" double "+k.id; if(k.small>=k.big||k.when==0||k.rarity<0||k.rarity>4) bad+=" "+k.id; if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Hearth/Fish/"+k.id+".png")) bad+=" no picture "+k.id; }
+      var spots=new[]{Fishing.Spot.Canals,Fishing.Spot.Lake,Fishing.Spot.Seaside}; var fhrs=new[]{HearthPlaces.Time.Dawn,HearthPlaces.Time.Day,HearthPlaces.Time.Dusk,HearthPlaces.Time.Night};
+      foreach(var sp in spots) foreach(var ftm in fhrs) if(!Fishing.All.Exists(k=>k.spot==sp&&(k.when&Fishing.Flag(ftm))!=0)) bad+=" nothing bites at "+sp+" "+ftm;
+      Check(bad==""&&Fishing.All.Count==28,"Fishing: 28 fish, each with its picture, size and hours, and something bites everywhere at every hour"+bad);
+      Check(Fishing.Needs(Fishing.Spot.Canals)==0&&Fishing.Needs(Fishing.Spot.Lake)==6&&Fishing.Needs(Fishing.Spot.Seaside)==12&&Fishing.Open(Fishing.Spot.Canals)&&!Fishing.Open(Fishing.Spot.Lake)&&!Fishing.Open(Fishing.Spot.Seaside),"Fishing: the lake asks for 6 of the 8 canal fish, the seaside for 12 of the 16 freshwater fish");
+      var who=Game.OwnedCharacters()[0]; var own=Game.Owned(who.id); int bp=own.bondPoints,bl=own.bond; own.bond=1; own.bondPoints=0; int n=0; Fishing.Spot? first=null,second=null; int at1=0,at2=0;
+      foreach(var k in Fishing.All){ if(k.spot==Fishing.Spot.Seaside) break; var c=Fishing.Land(k,k.small,who); var again=Fishing.Land(k,k.big,who); n++; if(!c.isNew||again.isNew||!again.biggest) bad+=" book "+k.id; if(c.opened.HasValue){ if(first==null){first=c.opened;at1=n;} else {second=c.opened;at2=n;} } }
+      Check(bad==""&&first==Fishing.Spot.Lake&&at1==6&&second==Fishing.Spot.Seaside&&at2==12,"Fishing: the places open at the 6th and the 12th fish, and the book keeps the biggest ("+at1+", "+at2+")"+bad);
+      Check(own.bondPoints==Fishing.FirstBond&&own.bond==1,"Fishing: bond for the day's first catch only ("+own.bondPoints+")");
+      var gk=Fishing.Get("charal"); for(int i=0;i<9;i++) Fishing.Keep(gk); int gave=0; string twc=""; foreach(var c in Fishing.Takers()){ if(Fishing.Give(gk,c)!=null){ gave++; if(Fishing.Give(gk,c)!=null) twc+=" "+c.id; } } Check(gave==Fishing.GiftsADay&&twc==""&&Fishing.Look("charal").have==9-gave,"Fishing: three heroes a day take a fish, one each ("+gave+")"+twc);
+      own.bond=bl; own.bondPoints=bp;
+      // somebody with ordinary hands: taps a little late, lets go a little late when it fights
+      int seed=0,casts=0,stuck=0,odd=0; double worst=0; var got=new int[3]; var tried=new int[3]; var seen=new HashSet<string>(); double secs=0; int won=0;
+      Func<Fishing.Spot,HearthPlaces.Time,string,double,int,int> play=(sp,ftm,pal,slow,want)=>{ var t=new FishingTrip(sp,ftm,pal,++seed); var hand=new System.Random(seed*3+1); int wins=0; t.Landed=f=>{ wins++; seen.Add(f.kind.id); }; t.Start();
+        for(int cn=0;cn<want;cn++){ casts++; var f=t.fish.Find(x=>!x.gone); float fx=f!=null?f.x+.03f:.5f,fy=f!=null?f.y+.04f:.7f; t.Cast(fx,fy); double time=0,react=-1; bool was=false; double since=0; while(t.state!=FishingTrip.State.Idle&&t.state!=FishingTrip.State.Landed&&time<180){ t.Tick(.0167f); time+=.0167;
+            if(float.IsNaN(t.hookX)||t.hookX<0||t.hookX>1||t.hookY<.5||t.hookY>.95) odd++;
+            if(t.state==FishingTrip.State.Bite){ if(react<0) react=.25+hand.NextDouble()*slow; if(t.T>react){ t.Press(); react=-1; was=false; since=0; } }
+            else if(t.state==FishingTrip.State.Reel){ if(t.fighting!=was){ was=t.fighting; since=0; } since+=.0167; bool pull=since>.25+slow*.2?!t.fighting&&t.strain<.66f&&(t.held||t.strain<.45f):t.held; if(pull&&!t.held) t.Press(); else if(!pull&&t.held) t.Release(); } }
+          if(time>=180) stuck++; worst=Math.Max(worst,time); if(t.state==FishingTrip.State.Landed){ secs+=time; won++; t.Again("",""); } } return wins; };
+      foreach(var sp in spots) foreach(var ftm in fhrs) for(int r=0;r<12;r++){ got[(int)sp]+=play(sp,ftm,"",.9,40); tried[(int)sp]+=40; }
+      for(int i=0;i<3;i++) got[i]=got[i]*100/tried[i];
+      Check(stuck==0&&odd==0,"Fishing: every cast ends and the float stays on the water ("+casts+" casts, longest "+worst.ToString("0")+" s, a catch takes "+(secs/Math.Max(1,won)).ToString("0")+" s)");
+      Check(got[0]>45&&got[0]<100&&got[0]>=got[2]&&got[2]>20,"Fishing: ordinary hands land most fish, fewer at the seaside ("+got[0]+"%, "+got[1]+"%, "+got[2]+"%)");
+      var missing=Fishing.All.FindAll(k=>!seen.Contains(k.id)).ConvertAll(k=>k.id); Check(missing.Count==0,"Fishing: every fish has been landed by somebody "+string.Join(" ",missing.ToArray()));
+      int plain=0,kanek=0,ari=0,alone=0; for(int i=0;i<12;i++) foreach(var ftm in fhrs){ plain+=play(Fishing.Spot.Seaside,ftm,"",1.0,25); kanek+=play(Fishing.Spot.Seaside,ftm,"marrek",1.0,25); ari+=play(Fishing.Spot.Seaside,ftm,"ari",1.0,1); alone+=play(Fishing.Spot.Seaside,ftm,"",1.0,1); }
+      int small=0,smallX=0; foreach(var ftm in fhrs) for(int i=0;i<600;i++){ if(new FishingTrip(Fishing.Spot.Canals,ftm,"",i+1).Roll().rarity==0) small++; if(new FishingTrip(Fishing.Spot.Canals,ftm,"finn",i+1).Roll().rarity==0) smallX++; }
+      Check(kanek>plain&&ari>=alone&&smallX<small*.8,"Fishing: each friend helps (Kanek "+kanek+" against "+plain+", Ari "+ari+" against "+alone+", little ones with Xook "+smallX+" against "+small+")");
+      S.fish=fWas; S.fishSpot=spotWas; S.fishPal=palWas; S.fishDay=dWas; S.fishGaveDay=gdWas; S.fishGave=gWas; }
     { // your room (Kyle, 1 Jan 2027)
       var room=HearthCity.Get("room"); var heroes=Game.OwnedCharacters(); var lv=new Dictionary<string,int>(); foreach(var c in heroes) lv[c.id]=Game.Owned(c.id).bond;
       Action clear=()=>{ S.roomShelf=new List<string>(); S.roomSeen=new List<string>(); S.roomReady=false; S.roomDay=S.roomVisitor=S.roomLast=""; S.roomCalled=new List<string>(); S.roomBonds=new List<string>(); };

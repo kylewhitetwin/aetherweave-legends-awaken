@@ -51,6 +51,8 @@ namespace Aetherweave
             Add(d, "The Tavern", "tavern", DayNight, "home", true);
             Add(d, "Chinampa Fields", "chinampas", AtDay, "sky");
             Add(d, "The Reed Shallows", "reeds", DayDusk, "sky");
+            Add(d, "The Canals", "canals", AtDay, "sky");       // where you fish (Fishing); the lake is the Reed Shallows' painting
+            Add(d, "The Seaside", "seaside", DayDusk, "sky");   // a stand-in until Muse paints it
             Add(d, "The Lakeshore Reeds", "reeds", DayDusk, "sky");
             Add(d, "The Racing Reach", "reeds", DayDusk, "sky");
             Add(d, "The Great Ball Court", "ballcourt", AtDay, "festival");

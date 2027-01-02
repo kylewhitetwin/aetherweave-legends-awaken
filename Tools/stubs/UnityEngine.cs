@@ -108,7 +108,7 @@ public class EventSystem:UIBehaviour{ public static EventSystem current; public 
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
 public class BaseEventData{}
-public class PointerEventData:BaseEventData{ public PointerEventData(EventSystem es=null){}  public bool dragging,eligibleForClick,useDragThreshold; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
+public class PointerEventData:BaseEventData{ public int pointerId; public PointerEventData(EventSystem es=null){}  public bool dragging,eligibleForClick,useDragThreshold; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
 public interface IEventSystemHandler{}
 public interface IPointerClickHandler:IEventSystemHandler{ void OnPointerClick(PointerEventData e); }
 public interface IPointerDownHandler:IEventSystemHandler{ void OnPointerDown(PointerEventData e); }

@@ -200,7 +200,7 @@ namespace Aetherweave
             return i;
         }
 
-        static void Face(Transform p, CharacterData c, Vector2 at, float size)
+        internal static void Face(Transform p, CharacterData c, Vector2 at, float size)
         {
             var ring = UI.Image(p, UI.Sandstone, UI.Circle, "Face"); ring.raycastTarget = false;
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), at, new Vector2(size, size));

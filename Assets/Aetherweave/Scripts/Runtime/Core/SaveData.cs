@@ -134,6 +134,13 @@ namespace Aetherweave
         public string id; public int won, lost, withWon, withLost; public bool ring;
     }
 
+    /// <summary>A fish in your fish book (Fishing): how many you have kept, how many you ever caught, and the biggest in cm.</summary>
+    [Serializable]
+    public class FishLog
+    {
+        public string id; public int have, total, best;
+    }
+
     [Serializable]
     public class SaveData
     {
@@ -313,6 +320,11 @@ namespace Aetherweave
         /// <summary>The ball court's record, and the day its first match last gave bond (BallCourt).</summary>
         public List<CourtScore> court = new List<CourtScore>();
         public string courtDay = "";
+        /// <summary>Fishing: the fish book, where and with whom (card id, or "alone") you fished last, the day its first catch last gave bond, and who had a fish from you today.</summary>
+        public List<FishLog> fish = new List<FishLog>();
+        public int fishSpot;
+        public string fishPal = "", fishDay = "", fishGaveDay = "";
+        public List<string> fishGave = new List<string>();
         /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
         public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
         public bool roomReady;

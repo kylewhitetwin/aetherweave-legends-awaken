@@ -28,7 +28,7 @@ namespace Aetherweave
 
         public static AudioClip Music(string place) { return Load(MusicName(place)) ?? Game.DB.LodgeMusic; }
 
-        static readonly string[] water = { "The Fishers' Dock", "The Racing Reach", "The Reed Shallows", "The West Gate", "Aurelian's Water Steps", "Chinampa Fields", "Kanek's Home" };
+        static readonly string[] water = { "The Fishers' Dock", "The Racing Reach", "The Reed Shallows", "The West Gate", "Aurelian's Water Steps", "Chinampa Fields", "Kanek's Home", "The Canals", "The Seaside" };
         static readonly string[] fire = { "The Palace Kitchens", "Bartholomew's Workshop", "Suamo's Guest House", "Nsaku's Home", "Mapach's Home", "Acoatl's Home", "Reyn's Camp", "Huo's Clinic",
             "Ming's Lantern Workshop", "Hildergrant's Parlour", "Tochin's Loft", "The Plaza" };
         static readonly string[] market = { "The East Ring Market", "Renzo's Stall" };
