@@ -1,8 +1,9 @@
 """Original themes for Sunweaver.
-  python3 Tools/music/themes.py title|shop|campaign [out.wav]
+  python3 Tools/music/themes.py title|shop|campaign|summon [out.wav]
 title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
 shop:  the motif as a jig, 6/8, with stomps and claps, a strummer and plucked bass.
 campaign: the motif on the road, 4/4 at 95, deep and wide, walking drums.
+summon: only the first half of the motif, in waves, never answered.
 """
 import sys
 from orchestra import *
@@ -26,10 +27,11 @@ DEF = {
  'sop': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain', rel=.07),
  'ocs': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus', rel=.07),
  'fid': lambda: Inst(S + 'Solo Violin/Arco Vib', rel=.09, fine=True), 'fsp': lambda: Inst(S + 'Solo Violin/spic', kind='hit', rel=.1),
+ 'glow': lambda: Inst(SI + 'Vibraphone/Bowed', rel=1.2, fine=True),
  'strum': lambda: Inst(VC + 'Chordophones/Composite Chordophones/Strumstick/Finger', kind='hit', rel=.1),
 }
 PAN = dict(vln=-.35, trem=-.3, vspic=-.35, vpz=-.3, vla=.1, aspic=.1, apz=.15, vc=.35, cspic=.35, cpz=.3, cb=.3, bpz=.15, harp=-.45, folk=.45,
-           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4)
+           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4, glow=.1)
 SEND = dict(horn=.5, tpt=.45, oca=.55, harp=.4, folk=.4, chime=.6, vln=.4, vla=.4, trem=.5)
 LEAD = dict(vln=.07, vla=.07, vc=.07, cb=.06, trem=.08, horn=.05, tpt=.03, tbn=.05, tuba=.05, oca=.03, fl=.04, rec=.03)
 _i = {}
@@ -295,6 +297,51 @@ def campaign():
     return p.mix.master(2.6, low=2.2, air=.6)
 
 
+def summon():
+    """Only the first half of Kyle's motif (dip, leap, hold), reaching higher with each wave and never answered: the hero is the answer.
+    Waves of 4 bars (about 13 seconds) that swell and fall almost silent, as the placeholder did. Steps are eighths. No falling chimes."""
+    p = Piece(.415, 8, 28, 1.15)
+    deep = Hits(ETH + 'mallet/*_pp_*.wav', ETH + 'mallet/*_mf_*.wav')
+    C = {'Cl': ('C2', 'C3 G3 B3 E4 G4 B4 E5 G5'), 'Em': ('E2', 'E3 B3 D4 G4 B4 D5 G5 B5'), 'G': ('G1', 'G2 D3 B3 D4 A4 B4 D5 A5'), 'DF': ('F#2', 'F#3 A3 D4 F#4 A4 D5 F#5 A5'),
+         'Am': ('A1', 'A2 E3 B3 C4 E4 B4 C5 E5'), 'C': ('C2', 'C3 G3 C4 E4 G4 C5 E5 G5'), 'Ds': ('D2', 'D3 A3 D4 G4 A4 D5 G5 A5')}
+    def wave(b, chords, lv, strings=True, shimmer=0., harp=True, glow=True):
+        for i, (c, f) in enumerate(zip(chords, (.8, 1., .85, .5))):
+            bs, t = n(C[c][0]), [n(x) for x in C[c][1].split()]; v = lv * f
+            if harp:
+                for st, k in enumerate((0, 2, 1, 3, 4, 3, 5, 6)):
+                    if i == 3 and st > 4: break      # the wave runs out
+                    p.play('harp', b + i, st, t[k], 8, v * (1 if st in (0, 4) else .82), .8)
+            if shimmer and i < 3:
+                for st, k in enumerate((6, 4, 7, 5, 6, 5, 7, 6)): p.play('folk', b + i, st + .5, t[k], 5, shimmer * f * (1 if st % 2 else .8), .42)
+            if strings:
+                e = dict(att=1.1, swell=.3)
+                p.play('cb', b + i, 0, bs, 8.8, v * .8, .6, **e); p.play('vc', b + i, 0, t[0], 8.8, v * .85, .42, **e); p.play('vla', b + i, 0, t[2], 8.8, v * .85, .4, **e); p.play('vla', b + i, 0, t[3], 8.8, v * .85, .36, **e)
+            if glow: p.play('glow', b + i, 0, t[4], 8, v * .8, .30, att=.9)
+        p.drum(deep, b, 0, .45, .9 * lv, 0, .6, -2)
+    def call(who, b, a, d, h, v=.6, g=.6, sh=0, hold=12): p.line(who, b, '-:2 %s:2 %s:4 | %s:%d' % (a, d, h, hold), v, g, sh)
+
+    wave(0, ('Cl', 'Em', 'Cl', 'Ds'), .48, strings=False)
+    call('oca', 0, 'F#5', 'B4', 'G5', .62, .62)
+    wave(4, ('G', 'DF', 'Em', 'Em'), .52)
+    call('oca', 4, 'A5', 'D5', 'B5', .6, .55); p.play('chime', 6, 4, n('G5'), 10, .4, .26); p.play('chime', 7, 0, n('B5'), 10, .36, .22)
+    wave(8, ('Am', 'C', 'Cl', 'Ds'), .56, shimmer=.38)
+    call('vln', 8, 'B4', 'E4', 'C5', .58, 1.15); call('oca', 10, 'F#5', 'B4', 'G5', .45, .4, hold=8)   # a far echo
+    wave(12, ('Cl', 'Em', 'G', 'DF'), .6, shimmer=.45)
+    call('vln', 12, 'F#5', 'B4', 'G5', .66, 1.5); p.line('horn', 13, 'E3:8 | D4:8 | D4:4 F#4:4', .4, .4)
+    call('vln', 14, 'A5', 'D5', 'B5', .62, .95, hold=8)
+    # closest: it almost arrives
+    wave(16, ('Am', 'C', 'Em', 'Ds'), .74, shimmer=.55)
+    call('vln', 16, 'B5', 'E5', 'C6', .74, 1.1, hold=8); call('horn', 16, 'B4', 'E4', 'C5', .6, .6, hold=8)
+    p.line('vln', 18, '-:2 D6:2 G5:4 | E6:10', .8, 1.0); p.line('horn', 18, '-:2 D5:2 G4:4 | E5:8', .62, .55)
+    for who, m in (('trem', 'E5'), ('trem', 'A5')): p.play(who, 18, 0, n(m), 14, .5, .2, att=3.)
+    # and waits
+    wave(20, ('Cl', 'Em', 'Am', 'Ds'), .38)
+    for st, m in ((2, 'F#5'), (4, 'B4'), (8, 'G5')): p.play('chime', 20, st, n(m), 14, .65, .95)
+    wave(24, ('G', 'DF', 'Cl', 'Ds'), .42, strings=True, glow=True)
+    for st, m in ((2, 'A5'), (4, 'D5'), (8, 'B5')): p.play('chime', 24, st, n(m), 14, .6, .8)
+    return p.mix.master(4.2, low=1.2, air=1.1)
+
+
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'summon': summon, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
