@@ -21,11 +21,10 @@ namespace Aetherweave
 
         /// <summary>Something that stands on the floor; the nearer ones are drawn over the others.</summary>
         class Actor { public RectTransform rt; public float y; public int id; }
-        class Fowl { public RoundupGame.Bird bird; public Actor actor; public RectTransform turn, body, shadow; public RawImage pic; public readonly RectTransform[] legs = new RectTransform[2]; public float way; }
-        class Bit { public RawImage art; public Vector2 at, vel; public float life, turn, spin; }
+        class Fowl { public RoundupGame.Bird bird; public Actor actor; public RectTransform turn, body, shadow; public RawImage pic; public readonly RectTransform[] legs = new RectTransform[2]; public float way, stride, scared; public Text mark; }
 
         float W, H, k; Color tone = Color.white; int round; RoundupGame game;
-        RectTransform shadows, field, air, hud, panel; readonly List<Actor> actors = new List<Actor>(); readonly List<Fowl> flock = new List<Fowl>(); readonly List<Actor> door = new List<Actor>(); readonly List<Bit> bits = new List<Bit>();
+        RectTransform shadows, field, air, hud, panel; readonly List<Actor> actors = new List<Actor>(); readonly List<Fowl> flock = new List<Fowl>(); readonly List<Actor> door = new List<Actor>(); Fx floor, sky; RectTransform ground; float shake, mateStride, handRing, drift, punch;
         Actor mate; RawImage mateArt; RectTransform mateShadow, bubble, tag; Text bubbleText, clock, tally, title; float bubbleLeft, doorH; Image reach, reachSoft; string pose;
 
         static Texture2D Art(string n) { return Resources.Load<Texture2D>("Hearth/Turkeys/" + n); }
@@ -36,7 +35,7 @@ namespace Aetherweave
         public override void Build()
         {
             W = root.rect.width > 300f ? root.rect.width : 1920f; H = root.rect.height > 300f ? root.rect.height : 1080f; k = Mathf.Max(W / 1920f, H / 1080f) * 1.25f;
-            actors.Clear(); flock.Clear(); door.Clear(); bits.Clear(); game = null; panel = null; mate = null; pose = null; round = Mathf.Clamp(TurkeyRoundup.Furthest, 0, TurkeyRoundup.Rounds - 1);
+            actors.Clear(); flock.Clear(); door.Clear(); shake = punch = 0f; game = null; panel = null; mate = null; pose = null; round = Mathf.Clamp(TurkeyRoundup.Furthest, 0, TurkeyRoundup.Rounds - 1);
             Color light; Rect uv; var art = HearthScene.Backdrop(Yard, "", HearthCity.Time, out light, out uv); tone = Color.Lerp(Color.white, light, 0.45f);
             if (art != null)
             {
@@ -44,7 +43,7 @@ namespace Aetherweave
                 UI.Place(raw.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(1920f * k, 1080f * k));   // closer than elsewhere: more floor, less sky
             }
             shadows = UI.Fill(UI.Node("Shadows", root)); reachSoft = Dot(shadows, UI.Soft, Color.clear); reach = Dot(shadows, UI.Ring, Color.clear);
-            field = UI.Fill(UI.Node("Field", root)); Fence(); air = UI.Fill(UI.Node("Air", root));
+            Straw(); ground = UI.Fill(UI.Node("Ground", root)); floor = new Fx(ground, tone); field = UI.Fill(UI.Node("Field", root)); Fence(); air = UI.Fill(UI.Node("Air", root)); sky = new Fx(UI.Fill(UI.Node("Bits", air)), tone, 110);
             tag = Label(air, "Captain", 24, UI.GoldBright, 150); tag.gameObject.SetActive(false);
             var b = UI.Image(air, UI.Parchment, UI.ParchmentTablet, "Bubble"); b.raycastTarget = false; UI.BubblePaper(b, 72); UI.Trim(b, UI.Sandstone, true); UI.Tail(b, new Color(0.91f, 0.85f, 0.74f, 1f), false); bubble = b.rectTransform;
             bubbleText = UI.Text(b.transform, "", 28, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); bubbleText.raycastTarget = false; UI.Fill(bubbleText.rectTransform, 20, 2, 20, 4); bubble.gameObject.SetActive(false);
@@ -81,7 +80,24 @@ namespace Aetherweave
             const float gap = 0.31f; float l = RoundupGame.PenL, r = RoundupGame.PenR, t = RoundupGame.PenT, b = RoundupGame.PenB;
             for (float x = l; x <= r + 0.01f; x += gap) { Post(new Vector2(x, t)); Post(new Vector2(x, b)); }
             for (float y = t + gap; y < b - 0.1f; y += gap) { Post(new Vector2(r, y)); var g = Post(new Vector2(l, y)); if (y > RoundupGame.GateT - 0.1f && y < RoundupGame.GateB + 0.1f) door.Add(g); }
+            // rails tie the stakes together; the gate has its own, which fall with it
+            Rails(new Vector2(l, t), new Vector2(r, t), 4); Rails(new Vector2(l, b), new Vector2(r, b), 4); Rails(new Vector2(r, t), new Vector2(r, b), 4); Rails(new Vector2(l, t), new Vector2(l, RoundupGame.GateT), 1); Rails(new Vector2(l, RoundupGame.GateB), new Vector2(l, b), 1);
         }
+        void Rails(Vector2 from, Vector2 to, int parts)
+        {
+            for (int i = 0; i < parts; i++)
+            {
+                Vector2 a = Vector2.Lerp(from, to, i / (float)parts), b = Vector2.Lerp(from, to, (i + 1f) / parts), p = At(a), q = At(b), d = q - p; var n = Add("Rail", Mathf.Max(a.y, b.y) + 0.02f); n.rt.anchoredPosition = p; float size = (Size(a.y) + Size(b.y)) * 0.5f;
+                foreach (float up in new[] { 26f, 58f }) { var w = Raw(n.rt, Art("rail"), "Wood"); w.color = tone; UI.Place(w.rectTransform, new Vector2(0.5f, 0), new Vector2(0f, 0.5f), new Vector2(0, up * size), new Vector2(d.magnitude + 6f, 21f * size)); w.rectTransform.localEulerAngles = new Vector3(0, 0, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg); }
+            }
+        }
+
+        /// <summary>Straw on the floor of the pen.</summary>
+        void Straw()
+        {
+            Vector2 a = At(new Vector2(RoundupGame.PenL, RoundupGame.PenT)), b = At(new Vector2(RoundupGame.PenR, RoundupGame.PenB)), c = At(new Vector2(RoundupGame.PenL, RoundupGame.PenB)); var s = Raw(shadows, Art("litter"), "Straw"); s.color = tone; s.transform.SetAsFirstSibling(); float x0 = Mathf.Min(a.x, c.x) - 26f, x1 = b.x + 14f; UI.Place(s.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2((x0 + x1) * 0.5f, (a.y + b.y) * 0.5f), new Vector2(x1 - x0, (a.y - b.y) * 1.16f));
+        }
+
         Actor Post(Vector2 m)
         {
             var a = Add("Post", m.y); float z = m.y / RoundupGame.Deep, wide = HalfAt(z) / RoundupGame.Wide * 0.36f; a.rt.anchoredPosition = At(m);
@@ -96,7 +112,8 @@ namespace Aetherweave
             f.turn = UI.Node("Turn", f.actor.rt); UI.Place(f.turn, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(10, 10));
             for (int i = 0; i < 2; i++) { var leg = Raw(f.turn, Art("leg"), "Leg"); leg.color = tone * (i == 0 ? new Color(0.72f, 0.72f, 0.72f, 1f) : Color.white); f.legs[i] = leg.rectTransform; UI.Place(f.legs[i], new Vector2(0.5f, 0), new Vector2(50f / 120f, 1f - 6f / 130f), new Vector2(i == 0 ? 34 : -30, 118), new Vector2(120, 130)); }
             f.pic = Raw(f.turn, Art(b.captain ? "captain" : "turkey"), "Body"); f.body = f.pic.rectTransform; UI.Place(f.body, new Vector2(0.5f, 0), new Vector2(0.5f, 0.2f), new Vector2(-16, 126), new Vector2(440, 360));
-            f.pic.color = tone * (b.captain || b.look == 0 ? Color.white : b.look == 1 ? new Color(1f, 0.84f, 0.72f, 1f) : new Color(0.8f, 0.93f, 1f, 1f)); flock.Add(f); return f;
+            f.pic.color = tone * (b.captain || b.look == 0 ? Color.white : b.look == 1 ? new Color(1f, 0.84f, 0.72f, 1f) : new Color(0.8f, 0.93f, 1f, 1f));
+            f.mark = UI.Text(f.actor.rt, "!", 54, UI.GoldBright, TextAnchor.MiddleCenter, true, FontStyle.Bold); f.mark.raycastTarget = false; UI.Place(f.mark.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(60, 70)); f.mark.gameObject.SetActive(false); flock.Add(f); return f;
         }
 
         // ---------- the words ----------
@@ -166,23 +183,16 @@ namespace Aetherweave
         void Happened(string what, Vector2 m)
         {
             var at = At(m);
-            if (what == "flap") { AudioManager.I.PlayClip(TurkeySounds.Flap, 0.35f, Random.Range(0.9f, 1.2f)); Feathers(at, 2); }
-            else if (what == "in") { AudioManager.I.PlayClip(CourtSounds.Chime, 0.3f, 0.9f + 0.06f * game.In); Haptics.Tick(); Feathers(at, 4); }
-            else if (what == "gobble") { AudioManager.I.PlayClip(TurkeySounds.Gobble, 0.9f, 0.85f); Haptics.Hit(true); Speak("Captain! No!", 1.8f); }
-            else if (what == "out") { AudioManager.I.PlayClip(TurkeySounds.Flap, 0.6f); Feathers(at, 6); }
-            else if (what == "trip") { AudioManager.I.PlayClip(CourtSounds.Thud, 0.6f); AudioManager.I.PlayClip(TurkeySounds.Gobble, 0.4f, 1.25f); Feathers(at, 7); Speak(Random.value < 0.5f ? "Ow! Sorry! Sorry!" : "I meant to do that!", 1.8f); }
-            else if (what == "won") { AudioManager.I.PlayClip(CourtSounds.Ring, 0.6f); Haptics.Big(); Speak("All of them! I counted twice!", 9f); }
+            if (what == "flap") { AudioManager.I.PlayClip(TurkeySounds.Flap, 0.35f, Random.Range(0.9f, 1.2f)); Feathers(at, 2); floor.Puff(at, 54f); }
+            else if (what == "in") { AudioManager.I.PlayClip(CourtSounds.Chime, 0.3f, 0.9f + 0.06f * game.In); Haptics.Tick(); Feathers(at, 4); punch = 1f; sky.Burst("straw", at, 9, 330f, 0.9f, new Vector2(30, 6), Fx.Straw); sky.Add("glint", at + new Vector2(0, 90f), new Vector2(0, 60f), 0.6f, new Vector2(110, 110), Fx.Gold, 0f, 0f, 60f, 0.5f); }
+            else if (what == "gobble") { AudioManager.I.PlayClip(TurkeySounds.Gobble, 0.9f, 0.85f); Haptics.Hit(true); Speak("Captain! No!", 1.8f); shake = 1f; for (int i = 0; i < 3; i++) sky.Ring(at + new Vector2(0, 90f), 120f + 90f * i, 0.8f, new Color(1f, 0.55f, 0.35f, 0.7f - 0.15f * i), 0.5f + 0.12f * i); }
+            else if (what == "out") { AudioManager.I.PlayClip(TurkeySounds.Flap, 0.6f); Feathers(at, 6); sky.Burst("straw", at, 8, 300f, 0.9f, new Vector2(30, 6), Fx.Straw); floor.Puff(at, 90f); }
+            else if (what == "trip") { AudioManager.I.PlayClip(CourtSounds.Thud, 0.6f); AudioManager.I.PlayClip(TurkeySounds.Gobble, 0.4f, 1.25f); Feathers(at, 7); for (int i = 0; i < 6; i++) floor.Puff(at + new Vector2(Random.Range(-60f, 60f), 0f), 100f, Random.Range(-1f, 1f)); Speak(Random.value < 0.5f ? "Ow! Sorry! Sorry!" : "I meant to do that!", 1.8f); }
+            else if (what == "won") { AudioManager.I.PlayClip(CourtSounds.Ring, 0.6f); Haptics.Big(); for (int i = 0; i < 5; i++) { var p = new Vector2(W * (0.14f + 0.18f * i), FarY + 40f); sky.Burst("petal", p, 9, 620f, 2.1f, new Vector2(34, 21), new Color(1f, 0.62f, 0.2f), new Color(1f, 0.82f, 0.3f), new Color(0.95f, 0.38f, 0.3f)); } Speak("All of them! I counted twice!", 9f); }
             else if (what == "lost") { AudioManager.I.PlayClip(TurkeySounds.Gobble, 0.8f, 0.8f); Speak("I only opened the gate a little!", 9f); }
         }
 
-        void Feathers(Vector2 at, int n)
-        {
-            for (int i = 0; i < n; i++)
-            {
-                var b = bits.Find(x => x.life <= 0f); if (b == null) { if (bits.Count > 40) return; b = new Bit { art = Raw(air, Art("feather"), "Feather") }; bits.Add(b); }
-                b.at = at + new Vector2(Random.Range(-20f, 20f), Random.Range(30f, 80f)); b.vel = new Vector2(Random.Range(-190f, 190f), Random.Range(90f, 320f)); b.life = Random.Range(0.8f, 1.5f); b.turn = Random.Range(0f, 360f); b.spin = Random.Range(-260f, 260f);
-            }
-        }
+        void Feathers(Vector2 at, int n) { for (int i = 0; i < n; i++) sky.Add("Turkeys/feather", at + new Vector2(Random.Range(-20f, 20f), Random.Range(30f, 80f)), new Vector2(Random.Range(-190f, 190f), Random.Range(120f, 330f)), Random.Range(1.1f, 2f), new Vector2(44, 19) * Random.Range(0.8f, 1.2f), Color.white, 300f, 2.1f, Random.Range(-200f, 200f), 0f, 22f, Random.Range(0f, 360f)); }
 
         // ---------- every frame ----------
 
@@ -205,17 +215,21 @@ namespace Aetherweave
                 float peck = run < 0.1f && !still ? Mathf.Max(0f, Mathf.Sin(now * 1.1f + b.look * 2f + b.goal.x) - 0.72f) * 90f : 0f, flap = b.panic > 0.5f ? Mathf.Sin(now * 45f + b.look) * 4f : 0f;
                 f.body.anchoredPosition = new Vector2(-16, 126f + Mathf.Abs(Mathf.Sin(step)) * 16f * run); f.body.localEulerAngles = new Vector3(0, 0, -peck - 9f * run + Mathf.Sin(step) * 4f * run + flap);
                 UI.Place(f.shadow, Vector2.zero, new Vector2(0.5f, 0.5f), at + new Vector2(0, 3), new Vector2(150f, 40f) * size * (b.captain ? 1.25f : 1f));
+                if (dt > 0f && run > 0.35f) { f.stride += dt * (1f + 2.4f * run); if (f.stride > 0.42f) { f.stride = 0f; floor.Puff(at + new Vector2(-b.way * 26f * size, 0f), (b.captain ? 66f : 50f) * size, -b.way); } }   // dust from its feet
+                if (b.penned && run > 0.1f && dt > 0f && Random.value < dt * 0.8f) sky.Burst("straw", at, 1, 120f, 0.5f, new Vector2(24, 5), Fx.Straw);
+                bool start = b.panic > 0.6f && f.scared <= 0f && !b.penned; if (start) f.scared = 1.6f; f.scared = Mathf.Max(0f, f.scared - dt); float up = Mathf.Clamp01((1.6f - f.scared) * 7f); bool show = f.scared > 1f; if (f.mark.gameObject.activeSelf != show) f.mark.gameObject.SetActive(show); if (show) { f.mark.rectTransform.anchoredPosition = new Vector2(b.way * 44f * size, (b.captain ? 168f : 134f) * size + 14f * up); f.mark.transform.localScale = Vector3.one * size * (0.5f + 0.6f * Mathf.Sin(up * Mathf.PI * 0.72f)); }
                 if (b.captain) tag.anchoredPosition = at + new Vector2(0, 176f * size + (game.tamper > 0f ? Mathf.Abs(Mathf.Sin(now * 12f)) * 14f : 0f));
             }
             // the gate falls open
-            doorH = Mathf.Lerp(1f, 0.14f, game.gate); float shake = game.tamper > 0f && !still ? Mathf.Sin(now * 40f) * 5f * game.tamper : 0f;
-            foreach (var d in door) { d.rt.localScale = new Vector3(1f, doorH, 1f); d.rt.localEulerAngles = new Vector3(0, 0, shake); }
+            doorH = Mathf.Lerp(1f, 0.14f, game.gate); float rattle = game.tamper > 0f && !still ? Mathf.Sin(now * 40f) * 5f * game.tamper : 0f;
+            foreach (var d in door) { d.rt.localScale = new Vector3(1f, doorH, 1f); d.rt.localEulerAngles = new Vector3(0, 0, rattle); }
             // Tochin: he hops
             {
                 var at = At(game.mate); float size = Size(game.mate.y), fast = Mathf.Clamp01(game.mateVel.magnitude / 2.5f); bool runs = game.mood == RoundupGame.Mate.Runs && Playing && fast > 0.15f;
                 string want = game.mood == RoundupGame.Mate.Trips ? (game.moodLeft > 1f ? "hurt" : "downed") : game.mood == RoundupGame.Mate.Cheers ? "victory" : runs ? "entrance" : "idle"; if (want != pose) { pose = want; mateArt.texture = Pose(want); }
                 float hop = game.mood == RoundupGame.Mate.Trips ? 0f : runs || game.mood == RoundupGame.Mate.Cheers ? Mathf.Abs(Mathf.Sin(now * 9f)) : 0f; if (still) hop = 0f;
                 mate.y = game.mate.y; mate.rt.anchoredPosition = at + new Vector2(0, hop * 30f * size); mate.rt.localScale = new Vector3(size * game.mateWay, size, 1f); UI.Place(mateShadow, Vector2.zero, new Vector2(0.5f, 0.5f), at + new Vector2(0, 3), new Vector2(150f, 42f) * size * (1f - hop * 0.25f));
+                if (runs && dt > 0f) { mateStride += dt; if (mateStride > 0.34f) { mateStride = 0f; floor.Puff(at, 62f * size, -game.mateWay); } }
                 if (bubbleLeft > 0f) { bubbleLeft -= dt; if (bubbleLeft <= 0f) bubble.gameObject.SetActive(false); }
                 float half = bubble.sizeDelta.x * 0.5f + 20f; UI.Place(bubble, Vector2.zero, new Vector2(0.5f, 0), new Vector2(Mathf.Clamp(at.x, half, W - half), at.y + 250f * size), bubble.sizeDelta);
             }
@@ -228,11 +242,11 @@ namespace Aetherweave
                 var at = At(game.hand); float z = game.hand.y / RoundupGame.Deep, r = RoundupGame.Reach * 0.72f * GameLab.By("turkey.fright") * (1f + (still ? 0f : 0.05f * Mathf.Sin(now * 9f))); var box = new Vector2(2f * r * HalfAt(z) / RoundupGame.Wide, 2f * r * (FarY - NearY) / RoundupGame.Deep);
                 UI.Place(reach.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at, box); UI.Place(reachSoft.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), at, box * 1.25f);
             }
-            foreach (var b in bits)
-            {
-                if (b.life <= 0f) { if (b.art.enabled) b.art.enabled = false; continue; }
-                b.life -= dt; b.vel.y -= 420f * dt; b.vel *= Mathf.Exp(-1.6f * dt); b.at += b.vel * dt; b.turn += b.spin * dt; b.art.enabled = true; b.art.color = new Color(tone.r, tone.g, tone.b, Mathf.Clamp01(b.life * 2.5f)); UI.Place(b.art.rectTransform, Vector2.zero, new Vector2(0.5f, 0.5f), b.at, new Vector2(40, 17)); b.art.rectTransform.localEulerAngles = new Vector3(0, 0, b.turn);
-            }
+            if (on && dt > 0f) { handRing -= dt; if (handRing <= 0f) { handRing = 0.3f; floor.Ring(At(game.hand), 150f, 0.36f, new Color(1f, 0.9f, 0.6f, 0.6f)); } }
+            // the air of the yard: a mote of light, a leaf now and then
+            drift -= dt; if (drift <= 0f && dt > 0f) { drift = Random.Range(0.35f, 0.8f); if (Random.value < 0.22f) sky.Add("leaf", new Vector2(Random.Range(0f, W), H * 0.9f), new Vector2(Random.Range(-60f, 60f), -90f), 6f, new Vector2(30, 19), new Color(0.62f, 0.74f, 0.3f, 0.95f), 0f, 0f, Random.Range(-70f, 70f), 0f, 44f); else sky.Add("spark", new Vector2(Random.Range(0f, W), Random.Range(H * 0.15f, H * 0.7f)), new Vector2(Random.Range(-14f, 14f), Random.Range(6f, 22f)), Random.Range(3f, 5.5f), Vector2.one * Random.Range(10f, 22f), new Color(1f, 0.92f, 0.66f, 0.6f), 0f, 0f, 0f, 0f, 12f); }
+            floor.Tick(dt); sky.Tick(dt); shake = Mathf.MoveTowards(shake, 0f, dt * 2.6f); var off = still ? Vector2.zero : new Vector2(Mathf.Sin(now * 71f), Mathf.Sin(now * 57f)) * 9f * shake; foreach (var layer in new[] { shadows, ground, field, air }) layer.anchoredPosition = off;
+            punch = Mathf.MoveTowards(punch, 0f, dt * 3.5f); tally.rectTransform.localScale = Vector3.one * (1f + 0.22f * punch); tally.color = Color.Lerp(UI.Ink, UI.GoldBright, punch);
             string left = Mathf.CeilToInt(game.Left).ToString(), sum = game.In + " of " + game.birds.Count + " in"; if (clock.text != left) clock.text = left; if (tally.text != sum) tally.text = sum; bool hurry = game.Left < 10f && !game.won; clock.color = hurry ? UI.Red : UI.GoldBright;
             clock.rectTransform.localScale = Vector3.one * (hurry && Playing && !still ? 1f + 0.08f * Mathf.Abs(Mathf.Sin(now * Mathf.PI)) : 1f);
         }
