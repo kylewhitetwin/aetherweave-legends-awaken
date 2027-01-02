@@ -30,11 +30,12 @@ DEF = {
  'fid': lambda: Inst(S + 'Solo Violin/Arco Vib', rel=.09, fine=True), 'fsp': lambda: Inst(S + 'Solo Violin/spic', kind='hit', rel=.1),
  'ob': lambda: Inst(VS + 'Woodwinds/Oboe/Vib', rel=.2),
  'cl': lambda: Inst(VS + 'Woodwinds/Clarinet/susLong', rel=.3),
+ 'tps': lambda: Inst(VS + 'Brass/Trumpet/stac', kind='hit', rel=.05), 'hns': lambda: Inst(VS + 'Brass/F Horn/stac', kind='hit', rel=.05), 'tbs': lambda: Inst(VS + 'Brass/Tenor Trombone/stac', kind='hit', rel=.05),
  'glow': lambda: Inst(SI + 'Vibraphone/Bowed', rel=1.2, fine=True),
  'strum': lambda: Inst(VC + 'Chordophones/Composite Chordophones/Strumstick/Finger', kind='hit', rel=.1),
 }
 PAN = dict(vln=-.35, trem=-.3, vspic=-.35, vpz=-.3, vla=.1, aspic=.1, apz=.15, vc=.35, cspic=.35, cpz=.3, cb=.3, bpz=.15, harp=-.45, folk=.45,
-           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4, glow=.1, cl=.05, ob=.15)
+           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4, glow=.1, cl=.05, ob=.15, tps=.2, hns=-.25, tbs=.3)
 SEND = dict(horn=.5, tpt=.45, oca=.55, harp=.4, folk=.4, chime=.6, vln=.4, vla=.4, trem=.5)
 LEAD = dict(vln=.07, vla=.07, vc=.07, cb=.06, trem=.08, horn=.05, tpt=.03, tbn=.05, tuba=.05, oca=.03, fl=.04, rec=.03)
 _i = {}
@@ -810,6 +811,50 @@ def two_themes():
     return p.mix.master(2.6, low=.9, air=.6)
 
 
+def battle_fast():
+    """A trial (Kyle, 2 Jan 2027): the conflict theme in double time, every note struck twice. Steps are sixteenths at 138: the echo (CHORUS B) goes by
+    in half its time, so a one-beat note is two quick strikes. Eight bars of strings and light drums, then eight with the brass and all the drums."""
+    p = Piece(60 / 138 / 4, 16, 18, .55)
+    chords, tune = CHORUS['B']
+    C = {'Dm': 'D2 A2 F3 A3 D4 F4', 'F': 'F2 C3 F3 A3 C4 F4', 'C': 'C2 G2 E3 G3 C4 E4', 'Bb': 'A#1 F2 D3 A#3 D4 F4', 'Gm': 'G1 G2 D3 A#3 D4 G4', 'A': 'A1 A2 E3 A3 C#4 E4'}
+    T = {k: [n(x) for x in v.split()] for k, v in C.items()}
+    big = Hits(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); deep = Hits(ETH + 'mallet/*_mf_*.wav'); stick = Hits(ETH + 'sticks/*_f_*.wav', ETH + 'sticks/*_mf_*.wav'); hand = Hits(ETH + 'hand/*_f_*.wav', ETH + 'hand/*_mp_*.wav')
+    gran = Hits(MEM + 'Bass Drum 2/bassdrum_hit_f.wav', MEM + 'Bass Drum 2/bassdrum_hit_ff.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav'); cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_2s.wav')
+    strikes = []; st = 0                       # (sixteenth, pitch, length, accent)
+    for w in tune.replace('|', ' ').split():
+        m, d = w.split(':'); d = int(float(d) * 2)
+        if d >= 8: strikes += [(st, m, 1, 1.), (st + 1, m, 1, .8), (st + 2, m, 5, 1.)]      # a long note: two strikes and hold
+        else: strikes += [(st + j, m, 1, 1. if j % 2 == 0 else .8) for j in range(d)]
+        st += d
+    def play(b0, parts, v):
+        for at, m, L, a in strikes:
+            for short, held, g, sh in parts:
+                if L == 1: p.play(short, b0, at, n(m) + sh, .9, v * a, g, jitter=.003)
+                else: p.play(held, b0, at, n(m) + sh, L, v * .95, g * 1.6, jitter=.003)
+    def groove(b, h1, h2, lv, full):
+        t1, t2 = T[h1], T[h2]
+        for q in range(4):
+            t = t1 if q < 2 else t2
+            for o, a in ((0, 1.1), (1, .6), (2, .8), (3, .65)): p.play('cspic', b, q * 4 + o, t[1] if o < 2 else t[2], 1, .55 * a, .7, jitter=.003)
+            p.play('bpz', b, q * 4, t[0] if t[0] >= 28 else t[0] + 12, 3, .6, .7)
+            p.drum(big if full else deep, b, q * 4, .95 if q % 2 == 0 else .7, 1.1 * lv, 0, .22); p.drum(stick, b, q * 4 + 2, .6, .55 * lv, .25, .2)
+            for o, a in ((1, .4), (3, .55)): p.drum(hand, b, q * 4 + o, a, .5 * lv, -.3, .18)
+            if full and q % 2: p.drum(stick, b, q * 4, .9, .8 * lv, -.1, .25); p.drum(stick, b, q * 4 + 3, .6, .45 * lv, .1, .2)
+        if full:
+            p.drum(gran, b, 0, .9, 1., 0, .25, -2, 1.); p.drum(gran, b, 8, .7, .7, 0, .25, -2, .8)
+            for h, t in ((0, t1), (8, t2)):
+                for m in (t[3], t[4]): p.play('hns', b, h, m, 2, .8, .5); p.play('hns', b, h + 3, m, 2, .7, .42); p.play('hns', b, h + 6, m, 2, .75, .45)
+                p.play('tuba', b, h, t[0] if t[0] >= 29 else t[0] + 12, 7, .6, .5)
+    for b in range(16): groove(b, chords[(b % 8) * 2], chords[(b % 8) * 2 + 1], .7 if b < 8 else 1., b >= 8)
+    play(0, (('vspic', 'vln', 1.5, 0), ('aspic', 'vla', .9, 0)), .85)
+    for i in range(8): p.drum(stick, 7, 8 + i, .45 + .07 * i, .8, .2 - .05 * i, .22, 2 - i // 4)
+    p.drum(cresc, 6, 8, .8, .3, .1, .4); p.drum(crash, 8, 0, .9, .34, .1, .35)
+    play(8, (('tps', 'tpt', 1.9, 0), ('hns', 'horn', 1.5, 0), ('vspic', 'vln', .9, 12), ('tbs', 'tbn', .8, -12)), .92)
+    p.drum(big, 16, 0, 1., 1.3, 0, .4); p.drum(gran, 16, 0, 1., 1.3, 0, .4, -3, 2.5); p.drum(crash, 16, 0, .9, .32, 0, .4)
+    for who, m in (('hns', 'D4'), ('tps', 'A4'), ('tps', 'D5'), ('tbs', 'D3'), ('cspic', 'D2'), ('vspic', 'D6')): p.play(who, 16, 0, n(m), 3, .95, 1.1)
+    return p.mix.master(1.3, low=.8, air=.6)
+
+
 def summon_layers(out='/tmp'):
     """Two files of exactly the same length, played together: the menu's music, and the choir that is faded in over it."""
     bed, g = summon('bed'); voices = summon('voices', gain=g * 1.08); assert len(bed) == len(voices)
@@ -818,5 +863,5 @@ def summon_layers(out='/tmp'):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'summon_layers': summon_layers(*sys.argv[2:]); sys.exit()
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'two_themes': two_themes, **{'chorus' + k: (lambda k=k: chorus(k)) for k in 'ABC'}, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, 'campaign': campaign, 'lodge': lodge, 'two_themes': two_themes, 'battle_fast': battle_fast, **{'chorus' + k: (lambda k=k: chorus(k)) for k in 'ABC'}, 'tavern': tavern, 'temple': temple, 'your_room': your_room, 'city_day': city_day, 'city_festival': lambda: city_day(True), 'summon': summon, 'summon_ooh': lambda: summon('ooh'), 'summon_aah': lambda: summon('aah'), 'summon_sing': lambda: summon('sing'), **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))
