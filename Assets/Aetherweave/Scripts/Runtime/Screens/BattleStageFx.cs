@@ -15,9 +15,9 @@ namespace Aetherweave
     public partial class StageFx
     {
         // ------------------------------------------------------------------ batches
-        const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 5;   // and ElemB, the element shapes (BattleStageFxElements)
-        static readonly int[] Capacity = { 320, 24, 40, 150, 320 };   // glow: room for a dissolving enemy's motes
-        static readonly int[] Queue = { 3100, 3101, 3102, 3104, 3103 };
+        const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 7;   // and ElemB (BattleStageFxElements), UltBack and UltFront (BattleStageFxUltimate)
+        static readonly int[] Capacity = { 320, 24, 40, 150, 320, 24, 80 };   // glow: room for a dissolving enemy's motes
+        static readonly int[] Queue = { 3100, 3101, 3102, 3105, 3104, 2995, 3103 };
 
         struct P
         {
@@ -36,6 +36,8 @@ namespace Aetherweave
             public float aspect, wide;      // height over width (0 = square); a fixed width in metres (0 = its size)
             public float delay;             // waits this long before it appears
             public bool along, flip;        // turned along its velocity; mirrored
+            public bool foot;               // pos is its bottom edge: it stands on the ground and grows up
+            public float pop;               // reaches its full size this far into its life, with a little overshoot, and stays there
         }
 
         class Batch
@@ -89,8 +91,9 @@ namespace Aetherweave
             Texture ring = UI.Ring != null && UI.Ring.texture != null ? (Texture)UI.Ring.texture : soft;
             Texture star = UI.Star != null && UI.Star.texture != null ? (Texture)UI.Star.texture : soft;
             var shapes = CityTex.Load("fx_elements"); if (shapes != null) shapes.wrapMode = TextureWrapMode.Clamp;
-            Texture[] tex = { soft, ring, star, soft, shapes != null ? shapes : soft };
-            string[] names = { "FxSoft", "FxRing", "FxStar", "FxGlow", "FxElements" };
+            var great = CityTex.Load("fx_ultimate"); if (great != null) great.wrapMode = TextureWrapMode.Clamp;
+            Texture[] tex = { soft, ring, star, soft, shapes != null ? shapes : soft, great != null ? great : soft, great != null ? great : soft };
+            string[] names = { "FxSoft", "FxRing", "FxStar", "FxGlow", "FxElements", "FxUltimateBack", "FxUltimate" };
             for (int b = 0; b < BatchCount; b++) batches[b] = MakeBatch(names[b], Capacity[b], RenderKit.Unlit(tex[b], Color.white, Queue[b]));
         }
 
@@ -328,7 +331,7 @@ namespace Aetherweave
             if (dt < 0f) dt = 0f;
             Vector3 eye = cam != null ? cam.transform.position : new Vector3(0f, 7f, -30f);
 
-            TickBolts(dt);
+            TickBolts(dt); TickDecks(dt);
 
             for (int b = 0; b < BatchCount; b++) batches[b].used = 0;
             for (int i = parts.Count - 1; i >= 0; i--)
@@ -396,7 +399,8 @@ namespace Aetherweave
             if (bt.used >= cap) return;
             float t = p.age / p.life;
             float e = 1f - (1f - t) * (1f - t);
-            float size = Mathf.Lerp(p.size0, p.size1, e);
+            if (p.pop > 0f) { float q = Mathf.Clamp01(t / p.pop) - 1f; e = 1f + 2.2f * q * q * q + 1.2f * q * q; }
+            float size = Mathf.LerpUnclamped(p.size0, p.size1, e);
             float a = 1f;
             if (p.fadeIn > 0f && t < p.fadeIn) a = t / p.fadeIn;
             if (p.fadeOut < 1f && t > p.fadeOut) a *= 1f - (t - p.fadeOut) / (1f - p.fadeOut);
@@ -421,11 +425,16 @@ namespace Aetherweave
             if (p.wide > 0f) hw = p.wide * 0.5f;
             float cs = Mathf.Cos(rot), sn = Mathf.Sin(rot);
             var ax = (right * cs + up * sn) * hw;
-            var ay = (right * -sn + up * cs) * hh;
+            var ay = (right * -sn + up * cs) * hh; if (p.foot) centre += ay;
             int v = bt.used * 4;
             bt.verts[v] = centre - ax - ay; bt.verts[v + 1] = centre - ax + ay; bt.verts[v + 2] = centre + ax + ay; bt.verts[v + 3] = centre + ax - ay;
             bt.cols[v] = c; bt.cols[v + 1] = c; bt.cols[v + 2] = c; bt.cols[v + 3] = c;
-            if (p.batch == ElemB)
+            if (p.batch >= UltBack)
+            {
+                const float edge = 0.002f; float u0 = (p.cell % 4) * 0.25f + edge, u1 = u0 + 0.25f - 2f * edge, v0 = 0.75f - (p.cell / 4) * 0.25f + edge, v1 = v0 + 0.25f - 2f * edge; if (p.flip) { float q = u0; u0 = u1; u1 = q; }
+                bt.uvs[v] = new Vector2(u0, v0); bt.uvs[v + 1] = new Vector2(u0, v1); bt.uvs[v + 2] = new Vector2(u1, v1); bt.uvs[v + 3] = new Vector2(u1, v0);
+            }
+            else if (p.batch == ElemB)
             {
                 int cell = p.cell + (p.frames > 1 ? Mathf.Min(p.frames - 1, (int)(t * p.frames)) : 0); const float pad = 0.004f;
                 float u0 = (cell % 4) * 0.25f + pad, u1 = u0 + 0.25f - 2f * pad, v0 = 0.875f - (cell / 4) * 0.125f + pad * 0.5f, v1 = v0 + 0.125f - pad; if (p.flip) { float q = u0; u0 = u1; u1 = q; }
@@ -455,7 +464,7 @@ namespace Aetherweave
             bt.prevUsed = bt.used;
             bt.mesh.vertices = bt.verts;
             bt.mesh.colors = bt.cols;
-            if (bt == batches[ElemB]) bt.mesh.uv = bt.uvs;
+            if (bt == batches[ElemB] || bt == batches[UltBack] || bt == batches[UltFront]) bt.mesh.uv = bt.uvs;
             bt.mesh.RecalculateBounds();
             bool show = bt.used > 0;
             if (show != bt.visible) { bt.go.SetActive(show); bt.visible = show; }
@@ -497,7 +506,7 @@ namespace Aetherweave
         public void Clear()
         {
             parts.Clear();
-            bolts.Clear();
+            bolts.Clear(); decks.Clear();
             for (int b = 0; b < BatchCount; b++)
             {
                 var bt = batches[b];
