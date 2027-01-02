@@ -173,6 +173,7 @@ namespace Aetherweave
             if (Place.id == "tavern" && LiarsBeans.Open) list.Add(new KeyValuePair<string, Action>("Liar\u2019s Beans", () => GameRoot.I.Navigate(ScreenId.LiarsBeans)));
             if (Place.id == "courtyard" && TurkeyRoundup.Tochin != null) list.Add(new KeyValuePair<string, Action>("Turkey Roundup", () => GameRoot.I.Navigate(ScreenId.TurkeyRoundup)));
             if ((Place.id == "tavern" || Place.id == "hild") && FollowTheBean.Ladder().Count > 0) list.Add(new KeyValuePair<string, Action>("Follow the Bean", () => GameRoot.I.Navigate(ScreenId.FollowTheBean)));
+            if (Place.id == "steps" && DrumCircle.Ladder().Count > 0) list.Add(new KeyValuePair<string, Action>("Drum Circle", () => GameRoot.I.Navigate(ScreenId.DrumCircle)));
             float w = 320f, gap = 16f;
             buttons = UI.Node("Buttons", root);
             UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(Mathf.Max(1, list.Count) * (w + gap), 104));

@@ -338,6 +338,8 @@ namespace Aetherweave
         public List<float> turkeys = new List<float>(); public string turkeyDay = "";
         /// <summary>Follow the Bean: whom you have beaten (card id; with a + when you never missed), and the day a game last gave bond.</summary>
         public List<string> cups = new List<string>(); public string cupsDay = "";
+        /// <summary>Drum Circle: with whom you have finished a song (card id; with a + when you never missed), and the day a song last gave bond.</summary>
+        public List<string> songs = new List<string>(); public string songDay = "";
         /// <summary>Your room (YourRoom): the keepsakes in its eight places (card ids), the ones you have looked at, and whether you've been in.</summary>
         public List<string> roomShelf = new List<string>(), roomSeen = new List<string>();
         public bool roomReady;

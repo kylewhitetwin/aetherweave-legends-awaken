@@ -80,6 +80,12 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Ladder: Renzo (slow), Kesh (begins a swap and goes back), Acoatl (four cups, two pairs at once), Breno (steals the bean), Hildergrant (all of it, fastest, and the bean can jump between cups). Beating one opens the next. Five points win, three misses lose; "You cheated!" when he has it is worth two, wrong it's a miss. Points only, never gems. +30 bond with whoever shuffled for the day's first game.
 - Dials: Speed, Swaps, Cheating, How clearly it shows. Lines are drafts for Kyle. Uses Liar's Beans' cup, bean and table.
 
+**Drum Circle (built 1 Jan, same branch).** "He drums, you answer", approved by Kyle with these five: Ming (`toma`), Lumen, Bram, Noct, Cuica last; none is in another minigame. At the Festival Steps (place `steps`) and in the lab. `Core/DrumCircle.cs` (`Leader`s, lines, songs finished; `DrumGame` has the rules, seeded), `Core/DrumSounds.cs` (every sound is made in code), `Screens/DrumCircleScreen.cs`; `UI/LadderCards.cs` is the card ladder it shares with Follow the Bean. Save: `songs`, `songDay`.
+- Left deep drum, right high drum, rattle in the middle, both at once for two-coloured beats. Eight beats finish a song, three misses end it; after a miss the same beat comes again. Each right beat brings in another of your heroes, more torchlight and another layer of music; a miss sends one off. +30 bond for the day's first song.
+- Timed from your own hit to the next, so a phone that plays sound late does no harm. PC keys: left, right, down (rattle), up (both).
+- Dials: Speed, Easy timing, Length, Band loudness. Lines are drafts for Kyle.
+- Drums (`Resources/Hearth/Drums`) are stand-ins from `Tools/art/drums/stand_ins.py`. Nobody has listened to the sounds yet, and it has not been seen in Unity or on a phone.
+
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
 ## Art from Muse

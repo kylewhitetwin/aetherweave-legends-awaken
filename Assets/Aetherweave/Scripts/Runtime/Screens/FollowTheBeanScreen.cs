@@ -59,20 +59,7 @@ namespace Aetherweave
             Clean(); Backdrop("The Tavern"); Back(GameLab.On ? "‹ Lab" : "‹ City", () => GameRoot.I.Navigate(ScreenId.HearthMap));
             var plate = Plate(new Vector2(0, 1), new Vector2(262, -16), new Vector2(560, 100)); var t = UI.Text(plate.transform, "Follow the Bean", 38, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); t.raycastTarget = false; UI.Fill(t.rectTransform, 20, 6, 20, 42);
             var s = UI.Text(plate.transform, "Who shuffles?", 25, UI.Mute, TextAnchor.MiddleCenter); s.raycastTarget = false; UI.Fill(s.rectTransform, 16, 56, 16, 8);
-            var l = FollowTheBean.Ladder(); if (l.Count == 0) return; float gap = 18f, w = Mathf.Min(344f, (W - 72f - gap * (l.Count - 1)) / l.Count), x0 = W * 0.5f - ((w + gap) * l.Count - gap) * 0.5f;
-            for (int i = 0; i < l.Count; i++)
-            {
-                var d = l[i]; var c = FollowTheBean.Hero(d); bool open = FollowTheBean.Open(d), beaten = FollowTheBean.Beaten(d.id), next = open && !beaten, last = i == l.Count - 1;
-                var card = UI.Image(stage, next ? new Color(0.2f, 0.14f, 0.08f, 0.97f) : new Color(0.11f, 0.08f, 0.055f, 0.95f), UI.Rounded, "Card_" + d.id); UI.Trim(card, next || last ? UI.GoldBright : UI.SandstoneDark, true); UI.Place(card.rectTransform, Vector2.zero, Vector2.zero, new Vector2(x0 + i * (w + gap), H * 0.5f - 330f), new Vector2(w, 600));
-                var window = UI.Node("Window", card.transform); window.gameObject.AddComponent<RectMask2D>(); UI.Place(window, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(w - 44f, 300));
-                var art = UI.Image(window, open ? Color.white : new Color(0.1f, 0.075f, 0.06f, 1f), c.Expression(Emotion.Neutral) ?? c.GetPortrait(0), "Art"); art.raycastTarget = false; art.preserveAspect = true; UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -4), new Vector2(w * 0.96f, w * 1.36f));
-                var n = UI.Text(card.transform, c.ShortName, 34, open ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold); n.raycastTarget = false; UI.Place(n.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(w - 30f, 50)); Fit(n, 22, 34);
-                var k = UI.Text(card.transform, open ? d.trick : "Beat " + FollowTheBean.Hero(l[i - 1]).ShortName + " first.", 26, open ? UI.Ink : UI.Mute, TextAnchor.UpperCenter); UI.Place(k.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -386), new Vector2(w - 48f, 108)); Fit(k, 20, 26);
-                if (!open) continue;
-                var b = UI.Button(card.transform, beaten ? "Again" : "Play", () => Sit(d), beaten ? BtnStyle.Dark : BtnStyle.Gold, 30); UI.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(w - 60f, 100)); UI.Click(card, () => Sit(d));
-                if (!beaten) continue;
-                var tag = UI.Image(card.transform, UI.Jade, UI.Pill, "Beaten"); tag.raycastTarget = false; UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -312), new Vector2(w - 90f, 40)); var tt = UI.Text(tag.transform, FollowTheBean.Clean(d.id) ? "Beaten, no misses" : "Beaten", 23, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold); tt.raycastTarget = false; UI.Fill(tt.rectTransform, 6, 0, 6, 2); Fit(tt, 17, 23);
-            }
+            LadderCards.Draw(stage, W, H, FollowTheBean.Ladder().ConvertAll(d => new LadderCards.Rung { hero = FollowTheBean.Hero(d), about = d.trick, open = FollowTheBean.Open(d), tag = FollowTheBean.Clean(d.id) ? "Beaten, no misses" : FollowTheBean.Beaten(d.id) ? "Beaten" : "", play = () => Sit(d) }));
         }
 
         // ---------- the table ----------

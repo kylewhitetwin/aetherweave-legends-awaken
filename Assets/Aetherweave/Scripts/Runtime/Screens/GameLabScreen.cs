@@ -24,6 +24,7 @@ namespace Aetherweave
             games.Add(new Entry { name = "Liar\u2019s Beans", about = "Guess how many beans are on the table, or call a liar.", dials = GameLab.BeanDials, play = () => GameLab.Play(ScreenId.LiarsBeans, null) });
             games.Add(new Entry { name = "Turkey Roundup", about = "Drive the turkeys into the pen before the time runs out.", dials = GameLab.TurkeyDials, play = () => GameLab.Play(ScreenId.TurkeyRoundup, null) });
             games.Add(new Entry { name = "Follow the Bean", about = "Keep your eye on the cup. Hildergrant is the last of five.", dials = GameLab.CupsDials, play = () => GameLab.Play(ScreenId.FollowTheBean, null) });
+            games.Add(new Entry { name = "Drum Circle", about = "He drums, you answer, and the circle grows.", dials = GameLab.DrumDials, play = () => GameLab.Play(ScreenId.DrumCircle, null) });
             var kinds = new HashSet<MiniGameKind>();
             foreach (var e in Game.DB.events)
             {
