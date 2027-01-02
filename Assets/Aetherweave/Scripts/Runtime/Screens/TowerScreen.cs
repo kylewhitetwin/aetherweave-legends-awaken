@@ -40,7 +40,7 @@ namespace Aetherweave
 
         class Tier { public RectTransform rt, folk; public Image lit, mark; public Image[] flames; public Text no; public float top, high; public bool boss; public int side; }
         readonly List<Tier> tiers = new List<Tier>();
-        RectTransform frame, content, stones, hero, panel; int litTo; bool boosts; ScrollRect scroll; Material bound; Image[] beads; Image sel;
+        RectTransform frame, content, stones, hero, panel; int litTo; bool boosts; ScrollRect scroll; Material bound; Image sel;
         int cleared, from = 0, to = -1;
         float climb = -1f; int climbTo; bool burned;
 
@@ -93,8 +93,7 @@ namespace Aetherweave
             float top = Sky;
             for (int i = n - 1; i >= 0; i--) { var r = new Tier { boss = Boss(i), top = top, side = i % 2 == 0 ? 1 : -1 }; r.high = r.boss ? BossH : FloorH; tiers[i] = r; top += r.high; }
             hero = UI.Node("Climber", content); UI.Place(hero, new Vector2(0, 1), new Vector2(0.5f, 0), Stand(Mathf.Min(lit, n - 1)), new Vector2(178, 178));
-            var who = Climber();
-            if (who != null && lit < n || who != null && cleared >= n) { var at = new ResultsUI.Hero { c = who, costume = Game.Owned(who.id) != null ? Game.Owned(who.id).costume : 0 }; var halo = Pic(hero, UI.Soft, -60, -40, 300, 260, "Halo"); halo.color = new Color(1f, 0.74f, 0.36f, 0.6f); ResultsUI.Figure(hero, at, "idle", 89, 178, 178, 0, false, Color.white); }
+            DrawClimber();
             sel = Pic(content, UI.White, 0, 0, 10, 10, "Chosen"); sel.color = new Color(1f, 0.84f, 0.45f, 0.04f);
             for (int k = 0; k < 4; k++)   // a thin gold line all round the floor he looks at
             {
@@ -144,10 +143,18 @@ namespace Aetherweave
         /// <summary>Where the climber stands on a floor: his feet, counted from the top of the stones.</summary>
         Vector2 Stand(int i) { var r = tiers[i]; return new Vector2(Mid - (r.boss ? 272f : r.side * 196f), -(r.top + r.high - 3f)); }
 
+        /// <summary>His own figure on the tower; drawn again whenever the team changes.</summary>
+        void DrawClimber()
+        {
+            if (hero == null) return; UI.Clear(hero); var who = Climber(); if (who == null) return; var own = Game.Owned(who.id);
+            var halo = Pic(hero, UI.Soft, -60, -40, 300, 260, "Halo"); halo.color = new Color(1f, 0.74f, 0.36f, 0.6f);
+            ResultsUI.Figure(hero, new ResultsUI.Hero { c = who, costume = own != null ? own.costume : 0 }, "idle", 89, 178, 178, 0, false, Color.white);
+        }
+
         /// <summary>The first of his team who may climb here, else whoever keeps him company at home.</summary>
         CharacterData Climber()
         {
-            var f = t.floors[Mathf.Min(cleared, t.floors.Count - 1)];
+            var f = t.floors[Selected];
             foreach (var c in Game.Team()) if (t.Allows(c, f)) return c;
             foreach (var c in Game.Team()) return c;
             return null;
@@ -206,23 +213,32 @@ namespace Aetherweave
             Line(frame, rule + "   ·   " + cleared + " of " + t.floors.Count + " floors cleared", 26, UI.Parchment, 290, 84, 720, 40, false, TextAnchor.MiddleLeft);
         }
 
-        /// <summary>The whole climb as a string of beads: tap one to go there.</summary>
+        /// <summary>
+        /// The whole climb as one bar, in the carved art of a hero's Ascension track (Rail/asc_*; Kyle, 2 Jan 2027): a pearl for every fifth
+        /// floor, a gem for every tenth, the sun gem at the top; gold as far as he has climbed. Tap one to go there.
+        /// </summary>
         void Beads()
         {
-            int n = t.floors.Count; const float X = 46f, Top = 176f, Bottom = 1040f; System.Func<int, float> y = i => Bottom - (Bottom - Top) * (i + 0.5f) / n;
-            var cord = Pic(frame, UI.White, X - 3, Top, 6, Bottom - Top, "Cord"); cord.color = new Color(0.08f, 0.055f, 0.045f, 0.95f);
-            if (cleared > 0) { float up = y(Mathf.Min(cleared, n - 1)); var lit = Pic(frame, UI.White, X - 2, up, 4, Bottom - up, "Lit"); lit.color = UI.Gold; }
-            beads = new Image[n];
+            int n = t.floors.Count; const float X = 36f, Top = 176f, Bottom = 1046f; System.Func<int, float> y = i => Bottom - (Bottom - Top) * (i + 0.5f) / n;
+            float last = y(n - 1), up = y(Mathf.Min(cleared, n - 1)); Bar("asc_line_empty", X, last, Bottom); if (cleared > 0) Bar("asc_line_full", X, up, Bottom);
+            int nextTen = (cleared / 10 + 1) * 10 - 1;
             for (int i = 0; i < n; i++)
             {
-                int idx = i; bool many = n > 30; if (many && !Boss(i) && i != cleared) continue;   // a hundred floors: a bead for each boss
-                float r = Boss(i) ? (many ? 9f : 13f) : i == cleared ? 10f : 6.5f; bool done = i < cleared;
-                var rim = Pic(frame, UI.Circle, X - r - 3, y(i) - r - 3, r * 2 + 6, r * 2 + 6, "Rim"); rim.color = new Color(0.07f, 0.045f, 0.04f, 1f);
-                beads[i] = Pic(frame, UI.Circle, X - r, y(i) - r, r * 2, r * 2, "Bead"); beads[i].color = done ? UI.Gold : i == cleared ? UI.GoldBright : Boss(i) ? (Color)new Color32(226, 70, 52, 255) : (Color)new Color32(122, 118, 136, 255);
-                if (Boss(i) && (!many || i % 10 == 9)) Line(frame, (i + 1).ToString(), many ? 22 : 20, done ? UI.GoldLight : (Color)new Color32(226, 180, 168, 255), X + 14, y(i) - 15, 42, 30, true, TextAnchor.MiddleLeft);
-                var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); float tall = many ? (Boss(i) ? 40f : 30f) : (Bottom - Top) / n; At(tap.rectTransform, 4, y(i) - tall * 0.5f, 84, tall); UI.Click(tap, () => { Pick(idx); glide = true; held = 0.25f; goal = Offset(idx); }, true);
+                if (!Boss(i) && i != n - 1) continue;
+                int idx = i; bool done = i < cleared, top = i == n - 1, gem = top || i % 10 == 9; float z = top ? 66f : gem ? 50f : 30f;
+                var b = Pic(frame, Asc(top ? (done ? "asc_star_gem_full" : "asc_star_gem_empty") : gem ? (done ? "asc_gem_full" : i == nextTen ? "asc_gem_next" : "asc_gem_empty") : done ? "asc_pip_full" : "asc_pip_empty"), X - z * 0.5f, y(i) - z * 0.5f, z, z, "Floor" + (i + 1)); b.preserveAspect = true;
+                if (gem) Line(frame, (i + 1).ToString(), 22, done ? UI.GoldLight : UI.Parchment, X + (top ? 30f : 24f), y(i) - 15, 42, 30, true, TextAnchor.MiddleLeft);
+                Tap(idx, y(i), (Bottom - Top) / n * 5f);
+            }
+            if (cleared < n)   // the floor he is on
+            {
+                var glow = Pic(frame, UI.Soft, X - 34, up - 34, 68, 68, "Here"); glow.color = new Color(1f, 0.80f, 0.36f, 0.75f);
+                if (!Boss(cleared)) { Pic(frame, Asc("asc_pip_full"), X - 15, up - 15, 30, 30, "You").preserveAspect = true; Tap(cleared, up, 30f); }
             }
         }
+        static Sprite Asc(string n) { return Resources.Load<Sprite>("Rail/" + n); }
+        void Bar(string art, float x, float top, float bottom) { var b = UI.Image(frame, Color.white, Asc(art), "Bar"); b.type = Image.Type.Simple; b.raycastTarget = false; UI.Place(b.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -(top + bottom) * 0.5f), new Vector2(bottom - top, 16)); b.rectTransform.localEulerAngles = new Vector3(0, 0, 90); }
+        void Tap(int i, float y, float tall) { var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); At(tap.rectTransform, 2, y - tall * 0.5f, 88, tall); UI.Click(tap, () => { Pick(i); glide = true; held = 0.25f; goal = Offset(i); }, true); }
 
         // ------------------------------------------------------------------ the floor he looks at
 
@@ -274,7 +290,7 @@ namespace Aetherweave
 
             // his team, and the door
             Head("Your team", 618); var team = UI.Node("Team", panel); At(team, X + (Wide - 650f) * 0.5f, 660, 660, 186); UI.VLayout(team, 0, 0);
-            Widgets.MiniTeam(team, () => { DrawPanel(); }, c => t.Allows(c, f), null, null, false, true);
+            Widgets.MiniTeam(team, () => { DrawClimber(); DrawPanel(); }, c => t.Allows(c, f), null, null, false, true);
             string problem = TowerSys.TeamProblem(t, i);
             Line(panel, !open ? "Clear floor " + i + " first." : problem != null ? problem : done ? "You have been here: no prizes the second time." : "Your team is ready.", 25, !open ? UI.Mute : problem != null ? (Color)new Color32(255, 154, 138, 255) : (Color)new Color32(176, 226, 158, 255), X, 852, Wide, 38);
             Go(i, f, st, done, open, X, Wide);
@@ -286,7 +302,7 @@ namespace Aetherweave
             string problem = TowerSys.TeamProblem(t, i); float left = X;
             if (Unlocks.Has(Feature.BuildTeam))
             {
-                var auto = UI.Button(panel, "Auto", () => { int got = Game.AutoTeam(c => t.Allows(c, f)); AudioManager.I.Sfx("buff"); GameRoot.I.Toast(got == 0 ? "None of your heroes may fight on this floor." : "Strongest allowed team set."); DrawPanel(); }, BtnStyle.Dark, 30); At((RectTransform)auto.transform, X, 898, 130, 96);
+                var auto = UI.Button(panel, "Auto", () => { int got = Game.AutoTeam(c => t.Allows(c, f)); AudioManager.I.Sfx("buff"); GameRoot.I.Toast(got == 0 ? "None of your heroes may fight on this floor." : "Strongest allowed team set."); DrawClimber(); DrawPanel(); }, BtnStyle.Dark, 30); At((RectTransform)auto.transform, X, 898, 130, 96);
                 var change = UI.Button(panel, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 30); At((RectTransform)change.transform, X + 142, 898, 176, 96); left = X + 332;
             }
             var go = UI.Button(panel, done ? "Fight it again" : i == cleared ? "Climb to floor " + (i + 1) : "Fight floor " + (i + 1), () => TowerSys.Start(t, i), BtnStyle.Gold, 36); At((RectTransform)go.transform, left, 892, X + Wide - left, 108);
