@@ -28,10 +28,10 @@ namespace Aetherweave
 
         [NoAutoStaticsCleanup] static readonly Dealer[] dealers =
         {
-            new Dealer { id = "griff", trick = "Slow and honest. Mostly.", cups = 3, later = 3, swaps = 4, secs = 0.66f, quicker = 0.035f,
-                hello = "Watch the cup, not the storyteller.", right = "Ha! Good eyes!", wrong = "Heh-heh! Not that one.", beaten = "Beaten fair! You want somebody quicker.", wins = "The tavern wins! Again?" },
-            new Dealer { id = "marrek", trick = "He starts a swap, then thinks better of it.", cups = 3, later = 3, swaps = 5, secs = 0.54f, quicker = 0.03f, feint = 0.3f,
-                hello = "Rule two of smuggling: make them look the other way.", right = "Hm. You were watching.", wrong = "Wrong boat, my friend.", beaten = "A loss. Mark it down.", wins = "Profit." },
+            new Dealer { id = "renzo", trick = "Slow and honest. He'd feel bad otherwise.", cups = 3, later = 3, swaps = 4, secs = 0.66f, quicker = 0.035f,
+                hello = "My own beans. Follow this one.", right = "Good eyes. Good appetite too, I hope.", wrong = "Not that one. Take your time.", beaten = "Well earned. Take the bean home.", wins = "Another go? I'm in no hurry." },
+            new Dealer { id = "kesh", trick = "He starts a swap, then thinks better of it.", cups = 3, later = 3, swaps = 5, secs = 0.54f, quicker = 0.03f, feint = 0.3f,
+                hello = "Watch this end. No, the other end.", right = "Tch. You didn't flinch.", wrong = "Stung. That's how I do it.", beaten = "Fine. You can keep up.", wins = "Too slow. Everyone is." },
             new Dealer { id = "ozric", trick = "Four cups, and two pairs at once.", cups = 4, later = 4, swaps = 5, secs = 0.54f, quicker = 0.03f, feint = 0.08f, twin = 0.3f,
                 hello = "Four cups. One's a hex. I'll tell you which. Eventually.", right = "Hm. The toad said you would.", wrong = "Not that one. That one's the hex.", beaten = "A fair win. I don't like it, but it's fair.", wins = "The bog always gets its bean." },
             new Dealer { id = "breno", trick = "Sometimes the bean goes home with him.", cups = 3, later = 4, swaps = 6, secs = 0.42f, quicker = 0.022f, feint = 0.1f, twin = 0.22f, steal = 0.32f, guilty = Emotion.Happy,
