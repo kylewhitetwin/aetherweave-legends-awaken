@@ -259,7 +259,7 @@ namespace Aetherweave
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
             bossName = UI.Text(bossBar, "", 27, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -8), new Vector2(BossBarW - 350, 38)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
-            bossHpText = UI.Text(bossBar, "", 20, UI.Ink, TextAnchor.MiddleRight);
+            bossHpText = UI.Text(bossBar, "", 20, UI.Ink, TextAnchor.MiddleRight); bossHpText.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-18, -8), new Vector2(150, 32));
             var bBack = FlatBack(bossBar, "Back");   // thin-edged like the team's bars: his panel has the carved border
             UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 36, 20));
