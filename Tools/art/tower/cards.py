@@ -41,8 +41,13 @@ def prism():
     return b
 def roots():
     b = cover(B('depths.png'), CW, CH_, .985, .78, 1.28); soft(b, 60, 260, 620, 620, (255, 190, 90), .28)
-    q = Image.open(R + 'Art/Enemies/stormdrake.png').convert('RGBA'); q = q.crop(q.getbbox()); q = tone(fit(q, h=400), (.42, .68, .70))
-    put(b, rim(q, (60, 255, 200), a=.9), CW - q.width - 50, 40); soft(b, -150, 800, 1000, 500, (4, 20, 22), .7); h = rim(body('xico', 760), (255, 190, 90)); put(b, h, -60, 330); return b
+    # a relic in its own light: what the descent pays (Kyle, 2 Jan)
+    x, y = 500, 268; soft(b, x - 380, y - 380, 760, 760, (30, 190, 170), .55); rs = np.random.RandomState(2)
+    for k in range(14): beam(b, x, y, k * 360 / 14 + rs.randint(-6, 7), 300 + 110 * (k % 2), 26 + 12 * (k % 2), (255, 214, 120), .26)
+    soft(b, x - 250, y - 250, 500, 500, (255, 206, 110), .85); q = Image.open(R + 'Art/Relics/relic_0.png').convert('RGBA'); q = fit(q.crop(q.getbbox()), h=340).filter(ImageFilter.UnsharpMask(2, 60, 2)); put(b, rim(q, (255, 226, 140), a=1.), x - q.width / 2 - 30, y - 170 - 30)
+    d = ImageDraw.Draw(b)
+    for _ in range(46): a, l, r = rs.rand() * 6.28, 170 + rs.rand() * 190, 1.2 + rs.rand() * 2.4; d.ellipse((x + math.cos(a) * l - r, y + math.sin(a) * l - r, x + math.cos(a) * l + r, y + math.sin(a) * l + r), fill=(255, 236, 170, 255))
+    soft(b, -150, 800, 1000, 500, (4, 20, 22), .7); h = rim(body('xico', 760), (255, 190, 90)); put(b, h, -60, 330); return b
 ART = {'starlit': starlit(), 'prism': prism(), 'roots': roots()}
 if __name__ == '__main__':
     im = Image.new('RGBA', (W, H)); w = tile(op('UI/Relic/temple_wall.png') if os.path.exists(RS + 'UI/Relic/temple_wall.png') else op('Textures/Lodge3D/tex_temple_stone_dark.png'), W, H, 700) if 'tile' in globals() else Image.new('RGBA', (W, H), (38, 30, 26, 255)); im.alpha_composite(w)
