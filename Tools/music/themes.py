@@ -90,10 +90,10 @@ def ch(c): b, t = CH[c]; return n(b), [n(x) for x in t.split()]
 MOTIF_A = '-:1 F#5:1 B4:2 | G5:3.5 G5:.5 G5:1 G5:.5 G5:.5 G5:2 | B4:1 F#5:1 E5:1 D5:2 B4:5 -:10'
 MOTIF_B = '-:1 D5:1 A4:2 | E5:3 E5:.5 E5:4.5 | E5:1 B5:1 A5:1 G5:2 D5:1 D5:1.5 C5:.5 B4:6 -:6'
 
-# The battle motif, from Kyle's battle song (Resources/Music/battle, 0:44 and again at 2:12), D minor at 144: leap, step back, fall home.
-# One note here is two beats; the song hammers each one in triplets (six to a note).
-BATTLE_MOTIF = 'A4 D5 C5 A4'
-BATTLE_MELODY = 'A4 D5 C5 A4 | E4 C5 F4 C4 | D4 F4 G4 E4 | D4'   # over Dm Bb F F | A A Dm C | Bb Bb C C | D
+# The battle chorus, from Kyle's battle song (Resources/Music/battle, 0:31-0:58 and again 1:59-2:25), D minor at 144. Steps are beats; the
+# song hammers every note in triplets, leaving out the last of each pair of beats. Both phrases open on the motif A D C A.
+BATTLE_CHORUS = ('A4:2 D5:2 C5:2 A4:2 | G4:3 C5:1 A4:2 F4:1 A4:1 | D4:2 F4:2 C4:1 F4:1 A4:2 | A#4:2 G4:2 E4:4',   # Dm Bb F F | C C Dm Dm | Bb Bb F F | Gm Gm A A
+                 'A4:2 D5:2 C5:2 A4:2 | G4:3 C5:1 F4:1 E4:1 C5:2 | D4:3 F4:1 G4:2 E4:2 | D4:8')                    # Dm Bb F F | A A Dm C | Bb Bb C C | D
 
 
 def title(low_voice='cello'):
