@@ -33,7 +33,7 @@ namespace Aetherweave
         /// <summary>Who needs a nudge in the frame: across (of the width), up (of the band), size. From a sheet of all 44 (1 Jan 2027).</summary>
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Vector3> Frames = new Dictionary<string, Vector3>
         {
-            { "cuica", new Vector3(0f, 0.05f, 1.14f) }, { "pizo", new Vector3(0.01f, 0.10f, 1.04f) }, { "kesh", new Vector3(0f, 0.02f, 1.07f) }, { "tzayul", new Vector3(0f, 0.01f, 1.06f) },
+            { "cuica", new Vector3(0f, 0.05f, 1.14f) }, { "pizo", new Vector3(-0.045f, 0.10f, 1f) }, { "kesh", new Vector3(0f, 0.02f, 1.07f) }, { "tzayul", new Vector3(0f, 0.01f, 1.06f) },
             { "ari", new Vector3(-0.01f, 0f, 1f) }, { "reyn", new Vector3(0f, 0f, 1.04f) }, { "griff", new Vector3(0f, 0f, 1.05f) },
         };
 
