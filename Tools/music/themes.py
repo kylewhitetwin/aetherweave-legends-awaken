@@ -1,7 +1,7 @@
 """Original themes for Sunweaver.
   python3 Tools/music/themes.py title|shop [out.wav]
 title: built on the motif of Kyle's own home song, slow and with space; the full tune once, at sunrise.
-shop:  4/4, G. First draft, on an older tune (to be rebuilt on the motif): a market-day dance: marimba, kalimba, plucked strings, recorder, hand drums.
+shop:  the motif as a jig, 6/8, with stomps and claps, a strummer and plucked bass.
 """
 import sys
 from orchestra import *
@@ -14,7 +14,7 @@ DEF = {
  'trem': lambda: Inst(S + 'Violin Section/Trem', rel=.6), 'vspic': lambda: Inst(S + 'Violin Section/Spic', kind='hit'),
  'aspic': lambda: Inst(S + 'Viola Section/spic', kind='hit'), 'cspic': lambda: Inst(S + 'Cello Section/spic', kind='hit'),
  'vpz': lambda: Inst(S + 'Violin Section/Pizz', kind='hit'), 'apz': lambda: Inst(S + 'Viola Section/pizz', kind='hit'),
- 'cpz': lambda: Inst(S + 'Cello Section/pizzT', kind='hit'), 'bpz': lambda: Inst(S + 'Solo Contrabass/Pizz', kind='hit'),
+ 'cpz': lambda: Inst(S + 'Cello Section/pizzT', kind='hit'), 'bpz': lambda: Inst(S + 'Solo Contrabass/Pizz', kind='hit', fine=True),
  'harp': lambda: Inst(S + 'Harp', kind='hit', rel=.4), 'folk': lambda: Inst(VC + 'Chordophones/Composite Chordophones/Folk Harp', kind='hit', rel=.4),
  'oca': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/SusVib', rel=.18),
  'rec': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib', rel=.14),
@@ -22,9 +22,13 @@ DEF = {
  'tpt': lambda: Inst(VS + 'Brass/Trumpet/sus', rel=.25), 'tbn': lambda: Inst(VS + 'Brass/Tenor Trombone/sus', rel=.3),
  'tuba': lambda: Inst(VS + 'Brass/Tuba/sus', rel=.3), 'mar': lambda: Inst(SI + 'Marimba', kind='hit'),
  'kal': lambda: Inst(VC + 'Idiophones/Plucked Idiophones/Kalimba, Kenya', kind='hit', shift=12, peak=True), 'chime': lambda: Inst(SI + 'Hand Chimes', kind='hit', rel=.6),
+ 'sop': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Sustain', rel=.07),
+ 'ocs': lambda: Inst(VC + 'Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus', rel=.07),
+ 'fid': lambda: Inst(S + 'Solo Violin/Arco Vib', rel=.09, fine=True), 'fsp': lambda: Inst(S + 'Solo Violin/spic', kind='hit', rel=.1),
+ 'strum': lambda: Inst(VC + 'Chordophones/Composite Chordophones/Strumstick/Finger', kind='hit', rel=.1),
 }
 PAN = dict(vln=-.35, trem=-.3, vspic=-.35, vpz=-.3, vla=.1, aspic=.1, apz=.15, vc=.35, cspic=.35, cpz=.3, cb=.3, bpz=.15, harp=-.45, folk=.45,
-           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1)
+           oca=0, rec=-.08, fl=.12, horn=-.25, tpt=.2, tbn=.3, tuba=.15, mar=.3, kal=-.4, chime=-.1, sop=0, ocs=0, fid=0, fsp=0, strum=-.4)
 SEND = dict(horn=.5, tpt=.45, oca=.55, harp=.4, folk=.4, chime=.6, vln=.4, vla=.4, trem=.5)
 LEAD = dict(vln=.07, vla=.07, vc=.07, cb=.06, trem=.08, horn=.05, tpt=.03, tbn=.05, tuba=.05, oca=.03, fl=.04, rec=.03)
 _i = {}
@@ -45,7 +49,7 @@ class Piece:
         if swell and len(y) > SR * .6:
             e = 1 + swell * np.sin(np.linspace(0, np.pi, len(y))); y = y * e[:, None]
         s.mix.put(max(0, s.t(bar, step) + rng.normal(0, jitter)) if s.t(bar, step) > 0 else 0, y, gain, PAN[who], SEND.get(who, .35) * s.dry, LEAD.get(who, 0), who)
-    def line(s, who, bar, text, vel=.6, gain=1., shift=0, to=None, **k):
+    def line(s, who, bar, text, vel=.6, gain=1., shift=0, to=None, art=None, **k):
         """'D5:2 E5:1 A5:3 -:6' from this bar on; vel moves to `to` by the end."""
         ns = []; st = 0
         for w in text.replace('|', ' ').split():
@@ -58,7 +62,7 @@ class Piece:
             if m is None: prev = None; continue
             v = vel + ((to if to is not None else vel) - vel) * a / st
             v *= 1.0 if a % s.pb == 0 else .93
-            s.play(who, bar, a, m, d * (.98 if d < 3 else .97), v, gain, legato=prev is not None, swell=.18, **k); prev = m
+            s.play(who, bar, a, m, d * (art or (.98 if d < 3 else .97)), v, gain, legato=prev is not None and not (art and prev == m), swell=.18, **k); prev = m
         return st
     def drum(s, h, bar, step, vel, gain, pan=0., send=.35, tune=0., dur=None):
         if not s.first <= bar + step / s.pb < s.last: return
@@ -143,50 +147,88 @@ def title(low_voice='cello'):
     return p.mix.master(3.4, low=.35)
 
 
-def shop():
-    p = Piece(60 / 112 / 2, 8, 40, .55)
-    con = Hits(MEM + 'Conga/Conga_HitN_v2*.wav'); qui = Hits(MEM + 'Conga/Quinto_HitN_v2*.wav'); tum = Hits(MEM + 'Conga/Tumba_HitN_v3*.wav')
-    shk = Hits(SI + 'Shaker, Small/Mid_ShakerHighFaster*.wav'); log = Hits(PERC + 'varWood/log_drum/slitdrum[12]_*f_*.wav'); clv = Hits(PERC + 'varWood/wood_click_mp.wav'); frame = Hits(MEM + 'Frame Drum/HDrumL_Hit_v2*.wav')
+def shop(lead='flute', bars=None):
+    """Kyle's motif as a jig (6/8, about 133 dotted beats a minute, the speed of the placeholder he liked), stomp-and-clap drums under it."""
+    N = bars or 92
+    p = Piece(60 / 133 / 3, 6, N, .5)
+    lilt = (0, .10, .05)   # the small lean that makes a jig skip
+    P0 = p.t; p.t = lambda bar, step=0: P0(bar, step + (lilt[int(step) % 3] if float(step).is_integer() else 0))
+    stomp = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); hand = Hits(ETH + 'hand/*_f_*.wav', ETH + 'hand/*_mp_*.wav')
+    clap = Hits(SI + 'Claps/Clap_rr*.wav'); rim = Hits(ETH + 'EthnicLargeStick_rimshot*.wav'); tamb = Hits(SI + 'Tambourine 1/Tamb1_Hit*.wav')
+    bh = Hits(MEM + 'Bongos/BongoH_Hit1_v2*.wav'); bl = Hits(MEM + 'Bongos/BongoL_Hit1_v2*.wav'); shk = Hits(SI + 'Shaker, Small/Mid_ShakerHighFaster*.wav')
+    big = Hits(ETH + 'mallet/*_ff_*.wav')
 
-    def groove(b, lv=1., top=True):
-        for i in range(8): p.drum(shk, b, i + (.08 if i % 2 else 0), .7 if i % 4 == 2 else .4, .34 * lv, .5, .15)
-        p.drum(tum, b, 0, .7, .36 * lv, -.1); p.drum(con, b, 3, .6, .38 * lv, .15); p.drum(qui, b, 4.06, .5, .3 * lv, .3); p.drum(con, b, 6, .65, .4 * lv, .15); p.drum(qui, b, 7.06, .55, .3 * lv, .3)
-        p.drum(frame, b, 0, .5, .25 * lv, 0)
-        if top:
-            for i in ((0, 3, 6) if b % 2 == 0 else (2, 4)): p.drum(clv, b, i, .5, .2 * lv, -.5, .3)
-    def comp(b, c, v=.55, kal=True):
-        bs, t = ch(c); b5 = bs + 7
-        for st, m in ((0, bs), (3, bs + 12), (4, b5), (6, bs + 12)): p.play('bpz', b, st, m if m >= 28 else m + 12, 2, v * (1.1 if st == 0 else .85), .52)
-        for st in (2, 5, 6) if b % 2 else (2, 3, 6):
-            for k in (2, 3, 4): p.play('mar', b, st + (.06 if st % 2 else 0), t[k], 2, v * .85, .42)
-        for st in (2, 6): p.play('apz', b, st, t[3], 1, v * .9, .55); p.play('vpz', b, st, t[4], 1, v * .9, .5)
-        if kal:
-            for st, k in zip((0, 1, 3, 4, 5, 7), (5, 4, 3, 5, 4, 3)): p.play('kal', b, st + (.08 if st % 2 else 0), t[k] + 12 if t[k] < 72 else t[k], 3, v * .8, .34)
-    A = 'G4:2 A4:1 D5:3 B4:1 A4:1 | B4:1 G4:3 -:2 D4:1 E4:1 | F4:2 G4:1 C5:3 A4:1 G4:1 | A4:1 E4:3 -:4 | G4:2 A4:1 B4:3 D5:2 | E5:2 D5:1 C5:2 B4:1 C5:2 | A4:2 C5:1 E5:3 D5:1 C5:1 | B4:1 A4:4 -:3'
-    A2 = 'G4:2 A4:1 D5:3 B4:1 A4:1 | B4:1 G4:3 -:2 D4:1 E4:1 | F4:2 G4:1 C5:3 A4:1 G4:1 | A4:1 E4:3 -:4 | G4:2 A4:1 B4:3 D5:2 | E5:2 D5:1 C5:2 B4:1 A4:2 | D5:2 C5:1 A4:2 F#4:1 A4:2 | G4:5 -:3'
-    HA = ['G', 'G', 'F', 'C', 'Em', 'C', 'Am', 'D7']; HA2 = ['G', 'G', 'F', 'C', 'Em', 'C', 'D7', 'G']
-    B = 'B5:3 A5:1 G5:4 | F#5:3 E5:1 D5:4 | E5:2 G5:2 C6:3 B5:1 | B5:2 G5:2 D5:4 | B5:3 A5:1 G5:4 | A5:3 F#5:1 D5:4 | E5:2 F#5:1 G5:3 A5:2 | A5:6 -:2'
-    HB = ['Em', 'Bm', 'C', 'G', 'Em', 'Bm', 'Am', 'D7']
-    def arco(b, c, v=.4, g=.3):
-        _, t = ch(c); p.play('vla', b, 0, t[2], 8, v, g, swell=.2); p.play('vc', b, 0, t[1], 8, v, g, swell=.2); p.play('vln', b, 0, t[4], 8, v, g * .8, swell=.2)
-    for i, c in enumerate(['G', 'G', 'F', 'D7']): comp(i, c, .5); groove(i, .55 + .15 * i, i > 1)
-    for i, c in enumerate(HA): comp(4 + i, c); groove(4 + i)
-    p.line('rec', 4, A, .7, .62)
-    for i, c in enumerate(HA2): comp(12 + i, c, .6); groove(12 + i); arco(12 + i, c)
-    p.line('rec', 12, A2, .7, .55); p.line('fl', 12, A2, .6, .3, 12)
-    for i, c in enumerate(HB):
-        comp(20 + i, c, .5, False); groove(20 + i, .8, False); arco(20 + i, c, .45, .42); _, t = ch(c)
-        for st, k in enumerate((0, 2, 3, 4, 5, 4, 3, 2)): p.play('folk', 20 + i, st, t[k], 4, .5, .5)
-    p.line('oca', 20, B, .65, .5)
-    for i, c in enumerate(HA2): comp(28 + i, c, .65); groove(28 + i, 1.1); arco(28 + i, c, .5, .35)
-    p.line('vln', 28, A2, .6, .6, 12); p.line('rec', 28, A2, .7, .5); p.line('fl', 28, A2, .6, .22, 12)
-    p.line('horn', 28, 'B3:8 | D4:8 | C4:8 | C4:8 | B3:8 | C4:8 | C4:8 | B3:8', .4, .35)
-    for i, c in enumerate(['C', 'G', 'Am', 'D7']): comp(36 + i, c, .5); groove(36 + i, .9 - .12 * i, i < 2)
-    p.line('rec', 36, 'E5:2 D5:1 C5:2 B4:1 A4:2 | B4:1 G4:4 -:3 | -:8 | -:8', .6, .5)
-    for st, m in enumerate(('A4', 'C5', 'E5', 'A5', 'C6', 'D6', 'F#6', 'A6')): p.play('folk', 39, st, n(m), 5, .5, .5)
-    return p.mix.master(1.5, low=.2, air=1.3)
+    def drums(b, lv=1., full=True):
+        """Two bars make one stomp-clap-stomp-clap."""
+        odd = b % 2
+        p.drum(stomp, b, 0, .75, .95 * lv, 0, .25, 2); p.drum(shk, b, 0, .8, .28 * lv, .45, .12); p.drum(shk, b, 3, .9, .34 * lv, .45, .12)
+        for i in (1, 2, 4, 5): p.drum(shk, b, i, .5, .2 * lv, .45, .12)
+        p.drum(bl, b, 2, .5, .30 * lv, .25, .2); p.drum(bh, b, 5, .55, .34 * lv, .3, .2)
+        if odd: p.drum(stomp, b, 2, .5, .55 * lv, 0, .25, 2)
+        if full:
+            p.drum(clap, b, 3, .8, .62 * lv, -.15, .35); p.drum(rim, b, 3, .6, .25 * lv, .1, .3); p.drum(tamb, b, 3, .6, .16 * lv, -.45, .3)
+            if odd: p.drum(hand, b, 4, .5, .35 * lv, .15, .2); p.drum(hand, b, 5, .6, .42 * lv, .15, .2)
+    def fill(b, lv=1.):
+        for i, (h, v) in enumerate(((bh, .6), (bh, .5), (bl, .6), (hand, .7), (hand, .75), (stomp, .8))): p.drum(h, b, i, v, .6 * lv, .3 - .1 * i, .25)
+    def band(b, c, v=.6, strum=True):
+        bs, t = ch(c); bs = bs if bs >= 31 else bs + 12
+        for st, m, a in ((0, bs, 1.1), (3, bs + 7 if bs < 38 else bs - 5, .9), (5, bs, .7)) if b % 2 else ((0, bs, 1.1), (3, bs + 7 if bs < 38 else bs - 5, .9)):
+            p.play('bpz', b, st, m, 2, v * a, .62); p.play('cpz', b, st, m + 12, 2, v * a * .8, .4)
+        if strum:
+            for st, a in ((0, .8), (2, .65), (3, 1.), (5, .7)):
+                for j, k in enumerate((1, 2, 3)): p.play('strum', b, st + j * .09 + .001, t[k], 2, v * a, .30)
+    def sing(bar, text, v=.75, g=1., who=None, sh=0):
+        who = who or lead
+        if who == 'mallets': p.line('mar', bar, text, v, .95 * g, sh, art=1); p.line('kal', bar, text, v, .34 * g, sh, art=1) if sh == 0 else None
+        else: p.line({'flute': 'sop', 'ocarina': 'ocs', 'fiddle': 'fid'}.get(who, who), bar, text, v, {'flute': .62, 'ocarina': .55, 'fiddle': .8}.get(who, .6) * g, sh, art=.86, **({'bright': 2600} if who == 'fiddle' else {}))
+
+    A = 'F#5:2 B4:1 G5:3 | G5:1 A5:1 G5:1 F#5:2 E5:1 | D5:2 A4:1 E5:3 | E5:1 F#5:1 E5:1 D5:2 B4:1 | F#5:2 B4:1 G5:3 | B5:2 A5:1 G5:2 E5:1 | '
+    A1, A2 = A + 'F#5:2 E5:1 D5:2 F#5:1 | E5:5 -:1', A + 'F#5:2 E5:1 D5:2 A4:1 | B4:2 D5:1 G5:2 -:1'
+    HA, HA2 = ['Em', 'Em', 'D', 'D', 'Em', 'C', 'D', 'Em'], ['Em', 'Em', 'D', 'D', 'Em', 'C', 'D', 'G']
+    B = 'B5:2 F#5:1 G5:2 D5:1 | B4:2 D5:1 G5:3 | A5:2 E5:1 F#5:2 D5:1 | A4:2 D5:1 F#5:3 | E5:2 F#5:1 G5:2 A5:1 | B5:2 A5:1 G5:2 D5:1 | F#5:2 E5:1 D5:1 E5:1 F#5:1 | G5:5 -:1'
+    HB = ['G', 'G', 'D', 'D', 'C', 'G', 'D', 'G']
+    LOW = {'Em': 'E4:3 G4:3', 'D': 'D4:3 F#4:3', 'C': 'C4:3 E4:3', 'G': 'D4:3 B3:3'}
+
+    def secA(b, h, text, v=.75, full=True):
+        for i, c in enumerate(h): band(b + i, c, .55 if not full else .62); drums(b + i, .85 if not full else 1., full)
+        sing(b, text, v)
+    if bars == 16:   # a taste of one lead instrument
+        secA(0, HA, A1); secA(8, HA2, A2); return p.mix.master(1.3, low=.35, air=1.1)
+    for i in range(8):
+        drums(i, .8 + .025 * i, i >= 2)
+        if i >= 4: band(i, ('Em', 'Em', 'D', 'D')[i - 4], .5)
+    fill(7)
+    secA(8, HA, A1, .7); secA(16, HA2, A2, .75); fill(23)
+    for k in (0, 8):
+        for i, c in enumerate(HB):
+            b = 24 + k + i; band(b, c, .68); drums(b, 1.05)
+            if k: p.line('vla', b, LOW[c], .5, .5, 0, art=.95)
+        sing(24 + k, B, .82)
+    p.drum(tamb, 24, 0, .9, .4, -.3, .4)
+    # the motif sung broad over the running drums: first light, then full
+    W = '-:3 F#5:3 | B4:6 | G5:12 | B4:3 F#5:3 | E5:3 D5:3 | B4:12 | -:3 D5:3 | A4:6 | E5:12 | B5:3 A5:3 | G5:3 D5:3 | B4:12'
+    HW = ['Em', 'Em', 'C', 'C', 'G', 'D', 'G', 'G', 'D', 'D', 'C', 'C', 'G', 'D', 'G', 'D']
+    for i, c in enumerate(HW):
+        b = 40 + i; _, t = ch(c); light = i < 8
+        band(b, c, .5 if light else .62, not light); drums(b, .6 if light else .95, not light)
+        for who, m in (('vc', t[1]), ('vla', t[2])): p.play(who, b, 0, m, 6, .45, .4, swell=.1)
+        if light:
+            for st, k in zip(range(6), (2, 3, 4, 5, 4, 3)): p.play('mar', b, st, t[k], 2, .5, .42)
+    p.line('vln', 40, W, .6, 1.0, to=.8); p.line('horn', 48, '-:3 D4:3 | A3:6 | E4:12 | B4:3 A4:3 | G4:3 D4:3 | B3:12', .55, .6)
+    fill(55, 1.2)
+    secA(56, HA, A1, .8); secA(64, HA2, A2, .85)
+    p.line('vln', 64, A2, .55, .5, 0, art=.9)
+    for k in (0, 8):
+        for i, c in enumerate(HB):
+            b = 72 + k + i; band(b, c, .75); drums(b, 1.12); p.line('vla', b, LOW[c], .55, .55, 0, art=.95); p.line('horn', b, LOW[c], .45, .35, 0, art=.95)
+        sing(72 + k, B, .88); p.line('vln', 72 + k, B, .6, .6, 0, art=.9)
+        if k: p.line('fid' if lead != 'fiddle' else 'sop', 72 + k, B, .6, .3, 12 if lead == 'fiddle' else -12, art=.88, bright=2600)
+    p.drum(big, 72, 0, .8, .8, 0, .4); p.drum(big, 80, 0, .8, .8, 0, .4)
+    for i, c in enumerate(('Em', 'Em', 'D', 'D')): drums(88 + i, 1. - .07 * i); band(88 + i, c, .55)
+    fill(91, .9)
+    return p.mix.master(1.3, low=.35, air=1.1)
 
 
 if __name__ == '__main__':
-    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
+    w = sys.argv[1]; x = {'title': title, 'title_horn': lambda: title('horn'), 'shop': shop, **{'shop_' + k: (lambda k=k: shop(k, 16)) for k in ('flute', 'ocarina', 'fiddle', 'mallets')}}[w](); out = sys.argv[2] if len(sys.argv) > 2 else '/tmp/%s.wav' % w
     sf.write(out, x.astype('float32'), SR); print(w, round(len(x) / SR, 1), 's peak', round(float(np.abs(x).max()), 2))

@@ -55,13 +55,13 @@ def pitch(x):
 
 class Inst:
     """kind: 'sus' (held, loops when a note is longer than the recording) or 'hit' (rings out)."""
-    def __init__(s, folder, pat='*.wav', kind='sus', lead=0.0, rel=0.25, note_re=r'_([A-G]#?)(\d)[_.]', shift=None, debug=None, peak=False):
+    def __init__(s, folder, pat='*.wav', kind='sus', lead=0.0, rel=0.25, note_re=r'_([A-G]#?)(\d)[_.]', shift=None, debug=None, peak=False, fine=False):
         s.kind, s.lead, s.rel = kind, lead, rel
         raw = {}
         for f in sorted(glob.glob(glob.escape(folder) + '/' + pat)):
             b = os.path.basename(f); m = re.search(note_re, b)
             if not m: continue
-            v = re.search(r'_v(\d)', b); vl = int(v.group(1)) if v else {'pp': 1, 'p': 1, 'mp': 2, 'mf': 2, 'f': 3, 'ff': 3}.get((re.search(r'_(pp|p|mp|mf|ff|f)\d?\.', b) or [0, 'mf'])[1], 2)
+            v = re.search(r'_vl?(\d)', b); vl = int(v.group(1)) if v else {'pp': 1, 'p': 1, 'mp': 2, 'mf': 2, 'f': 3, 'ff': 3}.get((re.search(r'_(pp|p|mp|mf|ff|f)\d?\.', b) or [0, 'mf'])[1], 2)
             raw.setdefault((PC[m.group(1)] + 12 * (int(m.group(2)) + 1), vl), []).append(load(f))
         det = []
         for (k, vl), xs in raw.items():
@@ -80,6 +80,10 @@ class Inst:
                 elif p is not None:
                     c = (p - k - s.oct); c = c - 12 * round(c / 12)
                     if abs(c) > 0.45: c = 0.0
+                if fine:   # tuned by its own lowest partial, for recordings the first method reads a little off
+                    q = x[3000:3000 + SR].mean(1); F = np.abs(np.fft.rfft(q * np.hanning(len(q)), 2 ** 18)); fr = np.fft.rfftfreq(2 ** 18, 1 / SR)
+                    f0 = 440 * 2 ** ((k + s.oct - 69) / 12); w = np.abs(fr - f0) < f0 * .035
+                    if F[w].max() > .3 * F.max(): c = 12 * np.log2(fr[w][F[w].argmax()] / f0)
                 if kind == 'sus':
                     a, b2 = int(len(x) * .2), int(len(x) * .7); r = np.sqrt((x[a:b2] ** 2).mean()) + 1e-6
                 else:
