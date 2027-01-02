@@ -93,7 +93,7 @@ namespace Aetherweave
             if (partySay != null) Object.Destroy(partySay.gameObject); partySay = null;
             var b = partyBox.Find("Wish"); if (b != null) Object.Destroy(b.gameObject);
             wishAt = Time.unscaledTime; gave = false;
-            for (int i = 0; i < 8; i++) { var p = UI.Image(partyBox, new Color(1, 1, 1, 0), UI.Soft, "Smoke"); p.raycastTarget = false; UI.Place(p.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(90, 90)); puffs.Add(p); }
+            for (int i = 0; i < 16; i++) { var p = UI.Image(partyBox, new Color(1, 1, 1, 0), UI.Soft, "Smoke"); p.raycastTarget = false; UI.Place(p.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(130, 130)); puffs.Add(p); }
             var plate = UI.Image(partyBox, UI.BannerRed, UI.Rounded, "Cheer"); plate.raycastTarget = false; UI.Trim(plate, UI.GoldBright); partyCheer = plate.rectTransform;
             UI.Place(partyCheer, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(960, 130));
             var t = UI.Text(plate.transform, "Happy birthday, Weaver!", 64, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(t.rectTransform, 30, 6, 30, 10);
@@ -107,11 +107,11 @@ namespace Aetherweave
             float t = Time.unscaledTime - wishAt, f = H / 720f;
             for (int i = 0; i < puffs.Count; i++)
             {
-                float k = (t - i * 0.42f) / 3.4f; if (k < 0f) continue; k %= 1f;
+                float k = (t - i * 0.21f) / 3.4f; if (k < 0f) continue; k %= 1f;
                 var p = puffs[i]; if (p == null) continue;
                 p.rectTransform.anchoredPosition = new Vector2((180f + Mathf.Sin(k * 5f + i) * 16f * k) * f, (142f + 430f * k) * f);
                 p.rectTransform.localScale = Vector3.one * f * (0.6f + 2.4f * k);
-                p.color = new Color(0.97f, 0.93f, 0.86f, 0.55f * Mathf.Min(1f, k * 7f) * (1f - k));
+                p.color = new Color(0.97f, 0.93f, 0.86f, 0.95f * Mathf.Min(1f, k * 9f) * Mathf.Pow(1f - k, 0.7f));
             }
             for (int i = 0; i < party.Count; i++)
             {

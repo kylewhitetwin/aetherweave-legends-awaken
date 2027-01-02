@@ -130,13 +130,14 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>The year bundle leans by the window once you have a reed.</summary>
+        /// <summary>The year bundle stands by the window once you have a reed.</summary>
         void YearBundle()
         {
             if (RoomParty.Count == 0) return;
-            var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "YearBundle"); bundle = hit.rectTransform; At(hit.rectTransform, 982, 512, new Vector2(0.5f, 0), 96, 124);
-            var shade = UI.Image(hit.transform, new Color(0, 0, 0, 0.5f), UI.Soft, "Shade"); shade.raycastTarget = false; UI.Place(shade.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 3), new Vector2(96, 24));
-            Bundle(hit.transform, RoomParty.Count, new Vector2(0.5f, 0), Vector2.zero, 116f, tone);
+            var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "YearBundle"); bundle = hit.rectTransform; At(hit.rectTransform, 946, 548, new Vector2(0.5f, 0), 100, 150);
+            var shade = UI.Image(hit.transform, new Color(0, 0, 0, 0.5f), UI.Soft, "Shade"); shade.raycastTarget = false; UI.Place(shade.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(112, 28));
+            Bundle(hit.transform, RoomParty.Count, new Vector2(0.5f, 0), new Vector2(0, 30), 116f, tone);   // in a clay jar on the floor by the window
+            var jar = Raw(hit.transform, "jar", tone); UI.Place(jar.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(74, 78));
             UI.Click(hit, () => { if (player == null || !player.Playing) BundleCard("Close", null); });
         }
 

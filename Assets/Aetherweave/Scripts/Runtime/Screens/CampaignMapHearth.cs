@@ -70,6 +70,7 @@ namespace Aetherweave
         void UpdateHearth(float dt)
         {
             if (HearthCity.Hour != shownHour) { HourLight(); BuildPins(); Welcome(); AudioManager.I.PlayMusicClip(MusicClip); AudioManager.I.PlayPlace(PlaceSound); if (clockText != null) clockText.text = ClockLine(); if (findPanel != null) FindPeople(); }
+            if (clockText != null && DateTime.Now.Minute != shownMinute) { shownMinute = DateTime.Now.Minute; clockText.text = ClockLine(); }
             if (lampMat != null)
             {
                 lampMat.SetVector("_View", new Vector4(viewC.x, viewC.y, viewS, 99f));
@@ -81,7 +82,7 @@ namespace Aetherweave
 
         // ---------- the light of the hour ----------
 
-        int shownHour = -1;
+        int shownHour = -1, shownMinute = -1;
         Material lampMat; Mesh lampMesh; GameObject lamps;
 
         static Color HourTint(HearthPlaces.Time t)
@@ -160,7 +161,7 @@ namespace Aetherweave
             foreach (var p in order) here[p] = p.Plaza ? fire.FindAll(c => c != Greeter()) : HearthCity.Here(p);   // the one who greets you is with you
             order.Sort((a, b) => { int d = Mathf.Min(1, here[a].Count) - Mathf.Min(1, here[b].Count); return d != 0 ? d : b.at.y.CompareTo(a.at.y); });
             foreach (var p in order) pins.Add(MakePin(p, here[p]));
-            byWeight = new List<Pin>(pins); byWeight.Sort((a, b) => a.busy != b.busy ? (a.busy ? -1 : 1) : a.quiet != b.quiet ? (a.quiet ? 1 : -1) : string.CompareOrdinal(a.p.id, b.p.id));
+            byWeight = new List<Pin>(pins); byWeight.Sort((a, b) => (a.p.go == HearthCity.Go.Room) != (b.p.go == HearthCity.Go.Room) ? (a.p.go == HearthCity.Go.Room ? -1 : 1) : a.busy != b.busy ? (a.busy ? -1 : 1) : a.quiet != b.quiet ? (a.quiet ? 1 : -1) : string.CompareOrdinal(a.p.id, b.p.id));
             PlacePins();
         }
 
@@ -317,13 +318,13 @@ namespace Aetherweave
                 for (int k = 0; k < 2 && !ok; k++)
                 {
                     bool up = k == 0 ? was : !was;
-                    if (up && p.tag != null) continue;   // what waits there is written above
-                    var r = Around(p, 0f, (up ? 1f : -1f) * (p.foot + 24f), p.wide - 6f, 32f, size);
+                    float above = p.tag != null ? 60f : 24f;   // over the tag, when something waits there
+                    var r = Around(p, 0f, up ? p.foot + above : -p.foot - 24f, p.wide - 6f, 32f, size);
                     if (taken.Exists(o => o.Overlaps(r))) continue;
                     ok = true; p.above = up;
                     if (p.label.alpha > 0.05f) taken.Add(r);
                 }
-                p.plate.anchoredPosition = new Vector2(0f, p.above ? p.foot + 42f : -p.foot - 4f);
+                p.plate.anchoredPosition = new Vector2(0f, p.above ? p.foot + (p.tag != null ? 78f : 42f) : -p.foot - 4f);
                 float want = ok || lit == p.p.id ? 1f : 0f;
                 p.seen = p.set ? Mathf.MoveTowards(p.seen, want, Time.unscaledDeltaTime * 6f) : want;
                 p.label.alpha *= p.seen; p.label.blocksRaycasts = p.label.alpha > 0.5f;
@@ -574,7 +575,8 @@ namespace Aetherweave
             UI.AddScrollBar(content);
             var rows = new List<KeyValuePair<CharacterData, HearthCity.Place>>();
             foreach (var c in Game.OwnedCharacters()) rows.Add(new KeyValuePair<CharacterData, HearthCity.Place>(c, HearthCity.WhereIs(c)));
-            rows.Sort((a, b) => { int d = (NewsOf(a.Key) != null ? 0 : 1) - (NewsOf(b.Key) != null ? 0 : 1); if (d != 0) return d; d = (a.Value == null ? 1 : 0) - (b.Value == null ? 1 : 0); return d != 0 ? d : string.Compare(a.Key.ShortName, b.Key.ShortName, StringComparison.Ordinal); });
+            var fresh = new HashSet<CharacterData>(); foreach (var r in rows) if (NewsOf(r.Key) != null) fresh.Add(r.Key);
+            rows.Sort((a, b) => { int d = (fresh.Contains(a.Key) ? 0 : 1) - (fresh.Contains(b.Key) ? 0 : 1); if (d != 0) return d; d = (a.Value == null ? 1 : 0) - (b.Value == null ? 1 : 0); return d != 0 ? d : string.Compare(a.Key.ShortName, b.Key.ShortName, StringComparison.Ordinal); });
             foreach (var r in rows) FindRow(content, r.Key, r.Value);
         }
 

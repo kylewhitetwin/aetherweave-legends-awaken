@@ -66,9 +66,9 @@ namespace Aetherweave
             P("gate", "The West Gate", "The West Gate", -134f, -12f, true, Go.None, "The West Gate", "Causeway"),
             P("dock", "The Fishers' Dock", "The Fishers' Dock", 98f, 128f, true, Go.None, "The Fishers' Dock"),
             P("baths", "The Bathhouse", "The Great Bathhouse", 36f, -140f, true, Go.None, "The Great Bathhouse"),
-            P("gardens", "The Royal Gardens", "Palace Garden", 4f, 96f, true, Go.None, "The Night Garden", "Palace Garden"),
-            P("courtyard", "The Palace", "Palace Courtyard", 0f, 52f, true, Go.None, "Palace Courtyard"),
-            P("room", "Your Room", "Your Room", -4f, 78f, true, Go.Room, "Your Room"),
+            P("gardens", "The Royal Gardens", "Palace Garden", 10f, 98f, true, Go.None, "The Night Garden", "Palace Garden"),
+            P("courtyard", "The Palace", "Palace Courtyard", 3f, 50f, true, Go.None, "Palace Courtyard"),
+            P("room", "Your Room", "Your Room", -13f, 84f, true, Go.Room, "Your Room"),
             P("kitchens", "The Kitchens", "The Palace Kitchens", -30f, 46f, true, Go.Kitchen, "The Palace Kitchens", "The Steward's Room"),
             P("fields", "Chinampa Fields", "Chinampa Fields", 160f, 18f, true, Go.Farm, "Chinampa Fields"),
             // heroes' own places
@@ -206,6 +206,15 @@ namespace Aetherweave
             return best < 99;
         }
 
+        [AutoStaticsCleanup] static List<CharacterData> owned; [AutoStaticsCleanup] static int ownedFrame;
+        /// <summary>Your heroes, looked up once a frame (Game.OwnedCharacters sorts them by power every time). Read only.</summary>
+        static List<CharacterData> Owned()
+        {
+            if (owned != null && UnityEngine.Time.frameCount > 0 && ownedFrame == UnityEngine.Time.frameCount) return owned;
+            ownedFrame = UnityEngine.Time.frameCount;
+            return owned = Game.OwnedCharacters();
+        }
+
         // ---------- who is where ----------
 
         /// <summary>The hour's entry of a hero who is at his own place now. The pinned favourite keeps his hours
@@ -221,7 +230,7 @@ namespace Aetherweave
         /// <summary>Who comes to meet you as the map opens: the pinned favourite, wherever he is; else the first by the fire.</summary>
         public static CharacterData Greeter()
         {
-            var his = Game.OwnedCharacters().Find(HearthDay.Pinned);
+            var his = Owned().Find(HearthDay.Pinned);
             if (his != null) return his;
             var l = HearthDay.ByTheFire();
             return l.Count > 0 ? l[0] : null;
@@ -242,14 +251,14 @@ namespace Aetherweave
         {
             var l = new List<CharacterData>();
             if (p.go == Go.Room) { l.AddRange(YourRoom.Here()); if (l.Count > 3) l.RemoveRange(3, l.Count - 3); return l; }   // the pin has room for three faces
-            foreach (var c in Game.OwnedCharacters()) { HeroCityHours.Entry e; if (AtPlace(c, Hour, out e) && Named(e.place) == p && !l.Contains(c)) l.Add(c); }
+            foreach (var c in Owned()) { HeroCityHours.Entry e; if (AtPlace(c, Hour, out e) && Named(e.place) == p && !l.Contains(c)) l.Add(c); }
             return l;
         }
 
         /// <summary>Your heroes who have hours there, in or out.</summary>
         public static List<CharacterData> Regulars(Place p)
         {
-            return Game.OwnedCharacters().FindAll(c => Times(c.id).Exists(e => Named(e.place) == p));
+            return Owned().FindAll(c => Times(c.id).Exists(e => Named(e.place) == p));
         }
 
         /// <summary>The day's favours asked there, not done yet.</summary>

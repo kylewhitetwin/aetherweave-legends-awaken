@@ -150,9 +150,15 @@ namespace Aetherweave
         /// <summary>Everybody who is in your room: the day's visitor, or the party.</summary>
         public static List<CharacterData> Here()
         {
-            if (RoomParty.On) return RoomParty.Guests();
-            var v = Visitor(); return v != null ? new List<CharacterData> { v } : new List<CharacterData>();
+            // the map asks this for every hero at every place as it draws its pins: once a frame is enough (seconds without it, seen in Unity 1 Jan)
+            int flags = (TestVisit ? 1 : 0) + (RoomParty.Test ? 2 : 0) + (HearthCity.Switch ? 4 : 0);
+            if (here != null && UnityEngine.Time.frameCount > 0 && hereFrame == UnityEngine.Time.frameCount && hereFlags == flags) return here;
+            if (RoomParty.On) here = RoomParty.Guests();
+            else { var v = Visitor(); here = new List<CharacterData>(); if (v != null) here.Add(v); }
+            hereFrame = UnityEngine.Time.frameCount; hereFlags = flags;
+            return here;
         }
+        [AutoStaticsCleanup] static List<CharacterData> here; [AutoStaticsCleanup] static int hereFrame, hereFlags;
 
         public static bool Visiting(CharacterData c) { return c != null && Here().Exists(v => Game.Card(v.id) == Game.Card(c.id)); }
 
