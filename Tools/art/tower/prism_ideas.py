@@ -31,6 +31,9 @@ def summit():
 T_ = 'Textures/Lodge3D/tex_'
 def strip(w, h): s = fit(op('BattleHud/banner_gold.png'), h=h); o = Image.new('RGBA', (w, h)); [o.paste(s, (x, 0)) for x in range(0, w, s.width)]; return o
 def tile(t, w, h, s): q = t.resize((s, s), Image.LANCZOS); o = Image.new('RGBA', (w, h)); [o.paste(q, (x, y)) for x in range(0, w, s) for y in range(0, h, s)]; return o
+if 'bake' in __import__('os').environ:   # the pictures the game uses: C for Prism (Kyle, 2 Jan)
+    for n, f in (('starlit', starlit), ('prism', summit), ('roots', roots)): f().convert('RGB').resize((600, 1025), Image.LANCZOS).save(RS + 'BattleHud/towercard_%s.jpg' % n, quality=93)
+    sys.exit()
 im = Image.new('RGBA', (1920, 1000), (30, 24, 21, 255)); cw, ch = 450, 760
 for k, (nm, a) in enumerate((('Starlit, for comparison', starlit()), ('A  ·  Five bands', bands()), ('B  ·  The crystal', crystal()), ('C  ·  The summit', summit()))):
     x = 24 + k * (cw + 24); y = 96; text(im, nm, x + cw / 2, 50, 34, MUTE if k == 0 else GOLD, 'mm'); q = cover(a, cw, ch, .5, 0); g = np.zeros((ch, cw, 4), 'uint8'); g[..., :3] = (9, 7, 6); g[..., 3] = (np.clip((np.arange(ch) - (ch - 320)) / 190, 0, 1) ** 1.1 * 243)[:, None]; q.alpha_composite(Image.fromarray(g)); q = tone(q, (.6, .6, .6)) if k == 0 else q; im.alpha_composite(q, (x, y)); text(im, 'Starlit Ascent' if k == 0 else 'Prism Spire', x + 28, y + ch - 170, 36, MUTE if k == 0 else GOLD, 'lm')
