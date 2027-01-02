@@ -26,7 +26,7 @@ namespace Aetherweave
         class Seat
         {
             public CharacterData hero; public LiarsBeans.Table habits; public int i; public float x, shade = 1f;
-            public RectTransform body, bubble, cup, thumb; public Image face, eye; public Text says, had; public readonly Image[] pips = new Image[BeanGame.Goal];
+            public RectTransform body, bubble, cup, shadow, thumb; public Image face, eye; public Text says, had; public readonly Image[] pips = new Image[BeanGame.Goal];
             public Emotion look; public bool shows; public float since; public float cupUp, cupTo;
         }
 
@@ -96,6 +96,7 @@ namespace Aetherweave
 
         void Place(Seat s)
         {
+            var dark = UI.Image(root, new Color(0.04f, 0.015f, 0f, 0.9f), UI.Soft, "CupShadow"); s.shadow = dark.rectTransform; Put(s.shadow, s.x - 26f, CupY - 54f, 210, 64);   // the hearth is on the right
             var c = Pic(root, "cup", "Cup"); s.cup = c.rectTransform; Put(s.cup, s.x, CupY, 112, 131);
             s.had = UI.Text(root, "", 62, UI.GoldBright, TextAnchor.MiddleCenter, true, FontStyle.Bold); s.had.raycastTarget = false; UI.Shadow(s.had); Put(s.had.rectTransform, s.x, CupY, 150, 90); s.had.gameObject.SetActive(false);
             var plate = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.95f), UI.Pill, "Plate"); UI.Trim(plate, UI.SandstoneDark, true); Put(plate.rectTransform, s.x, PlateY, 330, 58); UI.Click(plate, () => Notes(s), false);
@@ -169,7 +170,10 @@ namespace Aetherweave
 
         void Panel()
         {
-            float w = Mathf.Min(W - 48f, 1720f); var box = UI.Panel(root); box.raycastTarget = true; panel = box.rectTransform; UI.Place(panel, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(w, PanelH));
+            // a plain strip: the buttons are what stands out (style sheet: no carved frame inside another)
+            var strip = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.White, "Strip"); strip.raycastTarget = true; UI.Place(strip.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(W, PanelH));
+            var rim = UI.Image(strip.transform, UI.SandstoneDark, UI.White, "Rim"); UI.Place(rim.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, 3));
+            float w = Mathf.Min(W - 72f, 1720f); panel = UI.Node("Yours", strip.transform); UI.Place(panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w, PanelH));
             var you = UI.Text(panel, "You", 30, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Place(you.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(44, -26), new Vector2(80, 40));
             var at = UI.Node("Points", panel); UI.Place(at, new Vector2(0, 1), new Vector2(0, 1), new Vector2(110, -26), new Vector2(110, 40)); Pips(at, myPips, -52f);
             mine = UI.Node("Mine", panel); UI.Place(mine, Vector2.zero, Vector2.zero, new Vector2(40, 30), new Vector2(190, 76));
@@ -272,8 +276,8 @@ namespace Aetherweave
                 if (s == null)
                 {
                     Light(null); int least = last == null ? 1 : last.n + 1, more = last == null ? 0 : last.n - game.hand[0];
-                    if (last == null) Words("You go first.", "You hold " + game.hand[0] + ". Say how many are on the whole table.", "Say how many beans are on the whole table. You can\u2019t see the others\u2019, so guess.");
-                    else Words(seats[last.seat - 1].hero.ShortName + " says at least " + Count(last.n) + ".", more > 0 ? "It\u2019s true if the others hold " + more + " or more between them." : "Your own beans make it true.",
+                    if (last == null) Words("Your turn: you go first", "You hold " + game.hand[0] + ". Say how many are on the whole table.", "Say how many beans are on the whole table. You can\u2019t see the others\u2019, so guess.");
+                    else Words("Your turn", more > 0 ? "It\u2019s true if the others hold " + more + " or more between them." : "Your own beans make it true.",
                         "Go higher, or call Liar if you don\u2019t believe there are " + last.n + ".");
                     Choose(Mathf.Min(game.Top, last == null ? Mathf.Max(1, game.hand[0] + 2) : least));
                     yield return Ask(id); if (id != run) yield break; n = answer;
@@ -281,15 +285,15 @@ namespace Aetherweave
                 else
                 {
                     Light(s); s.bubble.gameObject.SetActive(false); s.shows = false; Look(s, Emotion.Neutral);
-                    Words(s.hero.ShortName + " is thinking...", "Watch his face.", "Watch his face. Everyone has a habit when there is little under his own cup.");
+                    Words(s.hero.ShortName + "\u2019s turn", "Watch his face.", "Watch his face. Everyone has a habit when there is little under his own cup.");
                     yield return Wait(0.7f, id); if (id != run) yield break;
                     n = game.Think();
                     if (n > 0) { shows = game.Shows(); if (shows) { s.shows = true; s.since = Time.unscaledTime; Look(s, s.habits.habit); } yield return Wait(1.1f * hold, id); if (id != run) yield break; }   // the same wait either way, or the wait would give him away
                 }
                 if (n <= 0) { yield return Reveal(id, s); yield break; }
                 game.Say(n, shows); Guess(); AudioManager.I.PlayClip(CourtSounds.Thud, 0.25f, 1.5f);
-                if (s != null) { Speak(s, string.Format(shows ? Any(s.habits.slip) : Any(s.habits.guess), n)); Words(s.hero.ShortName + " says at least " + Count(n) + ".", "", "That many places on the tray turn gold."); yield return Wait(1.1f, id); }
-                else { Words("You say at least " + Count(n) + ".", ""); yield return Wait(0.6f, id); }
+                if (s != null) { Speak(s, string.Format(shows ? Any(s.habits.slip) : Any(s.habits.guess), n)); if (teach) Words(msg.text, "", "That many places on the tray turn gold."); yield return Wait(1.1f, id); }
+                else { Words("", ""); yield return Wait(0.6f, id); }
             }
         }
         static string Any(string[] a) { return a[Random.Range(0, a.Length)]; }
@@ -404,7 +408,7 @@ namespace Aetherweave
                 }
                 s.body.anchoredPosition = new Vector2(s.x + x, TableH - 26f + y); s.body.localEulerAngles = new Vector3(0, 0, turn); s.body.localScale = new Vector3(size, size * (1f + breath), 1f);
                 s.cupUp = Mathf.MoveTowards(s.cupUp, s.cupTo, dt * 3.4f); float up = UI.EaseOut(s.cupUp);
-                s.cup.anchoredPosition = new Vector2(s.x - 128f * up, CupY + Mathf.Sin(up * Mathf.PI) * 46f); s.cup.localEulerAngles = new Vector3(0, 0, Mathf.Sin(up * Mathf.PI) * 24f);
+                s.cup.anchoredPosition = new Vector2(s.x - 128f * up, CupY + Mathf.Sin(up * Mathf.PI) * 46f); s.cup.localEulerAngles = new Vector3(0, 0, Mathf.Sin(up * Mathf.PI) * 24f); s.shadow.anchoredPosition = new Vector2(s.x - 26f - 128f * up, CupY - 54f);
                 if (s.eye.gameObject.activeSelf && !still) s.eye.rectTransform.localScale = Vector3.one * (1f + 0.07f * Mathf.Sin(now * 4f));
             }
             pop = Mathf.MoveTowards(pop, 0f, dt * 3f); big.rectTransform.localScale = Vector3.one * (1f + 0.07f * pop * (still ? 0f : 1f));

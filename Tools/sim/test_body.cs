@@ -2067,7 +2067,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
       var bnWas=S.beans; bool btWas=S.beansTaught; S.beans=new List<BeanNote>(); S.beansTaught=false; string bad=""; var bIds=new List<string>();
       foreach(var t in LiarsBeans.All){ bIds.Add(t.id); var hero=db.characters.Find(c=>c!=null&&c.id==t.id); if(hero==null) bad+=" nobody "+t.id; if(t.habit==Emotion.Neutral||t.guess.Length==0||t.slip.Length==0) bad+=" "+t.id;
         foreach(var em in new[]{"neutral",t.habit.ToString().ToLowerInvariant(),"happy","surprised"}) if(!System.IO.File.Exists("Assets/Aetherweave/Art/Expressions/"+t.id+"_"+em+".png")) bad+=" no "+t.id+"_"+em; foreach(var l in t.guess) if(!l.Contains("{0}")) bad+=" "+l; foreach(var l in t.slip) if(!l.Contains("{0}")) bad+=" "+l; }
-      foreach(var f in new[]{"cup.png","bean.png","table.jpg"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Hearth/Beans/"+f)) bad+=" "+f;
+      foreach(var f in new[]{"Beans/cup.png","Beans/bean.png","Beans/table.jpg","Fish/pier.jpg"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Hearth/"+f)) bad+=" "+f;
       Check(bad==""&&bIds.Count==3,"Liar's Beans: three players with a habit, its face and their lines, and the pictures"+bad);
       int long1=0,wrong=0; var bwon=new int[2]; var bothers=new int[3]; int rounds=0,says=0;
       for(int smart=0;smart<2;smart++) for(int g=0;g<4000;g++){ var bg=new BeanGame(bIds,g*7+smart+1); var hand=new System.Random(g+5); int turns=0;

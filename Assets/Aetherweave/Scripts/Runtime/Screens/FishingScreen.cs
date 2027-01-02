@@ -114,25 +114,29 @@ namespace Aetherweave
         void Pier()
         {
             var pier = UI.Node("Pier", root); pier.anchorMin = Vector2.zero; pier.anchorMax = new Vector2(1, 0); pier.pivot = new Vector2(0.5f, 0); pier.offsetMin = Vector2.zero; pier.offsetMax = new Vector2(0, PierH);
-            var back = UI.Image(pier, new Color32(58, 36, 20, 255), UI.White, "Gaps"); back.raycastTarget = false; UI.Fill(back.rectTransform);
-            var woods = new[] { new Color32(123, 82, 48, 255), new Color32(134, 89, 47, 255), new Color32(111, 72, 40, 255), new Color32(141, 97, 55, 255) };
-            for (int i = 0; i * 112f < W + 112f; i++) { var p = UI.Image(pier, (Color)woods[i % 4] * tone, UI.White, "Plank"); p.raycastTarget = false; UI.Place(p.rectTransform, Vector2.zero, Vector2.zero, new Vector2(i * 112f - 30f, 0), new Vector2(106, PierH - 10f)); }
-            var edge = UI.Image(pier, (Color)new Color32(168, 117, 66, 255) * tone, UI.White, "Edge"); edge.raycastTarget = false; UI.Place(edge.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(W, 11));
+            var wood = UI.Node("Wood", pier).gameObject.AddComponent<RawImage>(); wood.texture = Resources.Load<Texture2D>("Hearth/Fish/pier"); wood.color = tone; wood.raycastTarget = false; UI.Fill(wood.rectTransform);
         }
 
         // ---------- pole, line and float ----------
 
-        readonly List<Image> pole = new List<Image>(), line = new List<Image>(); Image floatTop, floatRim; RawImage caught; Text bangText;
+        readonly List<Image> pole = new List<Image>(), line = new List<Image>(); readonly List<Image> bands = new List<Image>(); Image floatTop, floatRim, gaugeBack, gauge; RawImage caught; Text bangText;
+        const int Poles = 18, Handle = 4;
         Image aimRing; readonly List<Image> glints = new List<Image>();
 
         void Tackle()
         {
-            pole.Clear(); line.Clear();
+            pole.Clear(); line.Clear(); bands.Clear();
             for (int i = 0; i < 16; i++) { var l = Dot(tackle, UI.White, new Color(1f, 0.98f, 0.91f, 0.85f)); line.Add(l); }
-            for (int i = 0; i < 12; i++) { var s = Dot(tackle, UI.White, (Color)new Color32(176, 127, 66, 255) * tone); pole.Add(s); }
+            for (int i = 0; i < Poles; i++)   // a cane, round in the light, with a cord-wrapped handle
+            {
+                var s = Dot(tackle, UI.White, Color.white); var g = s.gameObject.AddComponent<UIGradient>(); bool grip = i < Handle;
+                g.top = (Color)(grip ? new Color32(150, 58, 40, 255) : new Color32(236, 196, 122, 255)) * tone; g.bottom = (Color)(grip ? new Color32(62, 18, 14, 255) : new Color32(112, 70, 30, 255)) * tone; pole.Add(s);
+            }
+            for (int i = 0; i < 13; i++) bands.Add(Dot(tackle, UI.White, (Color)(i < 9 ? new Color32(222, 176, 96, 255) : new Color32(92, 54, 24, 255)) * tone));   // the cord's turns, then the cane's joints
             floatRim = Dot(tackle, UI.Circle, new Color(1f, 0.96f, 0.87f, 1f)); floatTop = Dot(floatRim.transform, UI.Circle, new Color32(217, 65, 44, 255));
             UI.Place(floatTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -2), new Vector2(19, 17));
             caught = UI.Node("Catch", tackle).gameObject.AddComponent<RawImage>(); caught.raycastTarget = false; caught.gameObject.SetActive(false);
+            gaugeBack = Dot(tackle, UI.Ring, new Color(0f, 0f, 0f, 0.55f)); gauge = Dot(tackle, UI.Ring, UI.JadeBright); gauge.type = Image.Type.Filled; gauge.fillMethod = Image.FillMethod.Radial360; gauge.fillOrigin = 2; gaugeBack.gameObject.SetActive(false); gauge.gameObject.SetActive(false);
             bangText = UI.Text(tackle, "!", 96, UI.GoldBright, TextAnchor.MiddleCenter, true, FontStyle.Bold); bangText.raycastTarget = false; bangText.verticalOverflow = VerticalWrapMode.Overflow;
         }
 
@@ -151,11 +155,13 @@ namespace Aetherweave
         // ---------- shadows and rings ----------
 
         /// <summary>nose: where it is held, 0 its middle, 1 its mouth (-1 its mouth, just turned round).</summary>
-        class Shape { public RectTransform rt; public RawImage art; public Image shine, mark; public float nose; public int way; }
+        class Shape { public RectTransform rt; public RawImage[] art; public Image halo, shine, mark; public float nose; public int way; }
         readonly Dictionary<FishingTrip.Shadow, Shape> shadows = new Dictionary<FishingTrip.Shadow, Shape>(); readonly List<FishingTrip.Shadow> left = new List<FishingTrip.Shadow>();
         class Ring { public Image i; public float x, y, t = 9f; }
         readonly List<Ring> rings = new List<Ring>();
 
+        /// <summary>A shadow is its fish drawn this often, each a little aside and faint, so its edge is soft as under water.</summary>
+        const int Copies = 9;
         static Texture2D Art(Fishing.Kind k) { return Resources.Load<Texture2D>("Hearth/Fish/" + k.id); }
         static float Shape01(Texture2D t) { return t != null && t.width > 0 ? t.height / (float)t.width : 0.4f; }
         float Length(float cm) { return 2400f * scale / 1.25f * 1.3f * (0.02f + 0.01f * Mathf.Sqrt(cm)); }
@@ -171,16 +177,17 @@ namespace Aetherweave
         {
             Shape s; if (shadows.TryGetValue(f, out s)) return s;
             s = new Shape { rt = UI.Node("Shadow_" + f.kind.id, water) };
+            if (time == HearthPlaces.Time.Night) s.halo = Dot(s.rt, UI.Soft, Color.clear);   // the moon on the water behind it
             if (f.kind.glows && time == HearthPlaces.Time.Night) { s.shine = Dot(s.rt, UI.Soft, Color.clear); }
-            s.art = UI.Node("Art", s.rt).gameObject.AddComponent<RawImage>(); s.art.texture = Art(f.kind); s.art.raycastTarget = false;
+            s.art = new RawImage[Copies]; for (int i = 0; i < Copies; i++) { s.art[i] = UI.Node("Art", s.rt).gameObject.AddComponent<RawImage>(); s.art[i].texture = Art(f.kind); s.art[i].raycastTarget = false; }
             if (f.kind.rarity >= 2 && pal != null && Game.Card(pal.id) == "pizo") s.mark = Dot(s.rt, UI.Ring, UI.GoldBright);
             shadows[f] = s; return s;
         }
 
         // ---------- the words and buttons ----------
 
-        Image say; Text sayText, subText, title; RectTransform bars, lineBar, fishBar; Image lineFill; Button ask;
-        const float SayW = 900f, SayH = 150f, SayY = 12f, BarW = 300f;   // the carved frame takes about 20 on every side
+        Image say; Text sayText, subText, title; RectTransform bars, fishBar; Button ask;
+        const float SayW = 900f, SayH = 150f, SayY = 12f, BarW = 690f;   // the carved frame takes about 20 on every side
 
         void Hud()
         {
@@ -196,8 +203,9 @@ namespace Aetherweave
             var book = UI.Button(hud, "Fish book", Book, BtnStyle.Dark, 28); UI.Place((RectTransform)book.transform, Vector2.one, Vector2.one, new Vector2(-282, -16), new Vector2(230, 100));
             if (Fishing.Pals().Count > 0)
             {
-                var with = UI.Button(hud, pal != null ? "With " + pal.ShortName : "On your own", Friends, BtnStyle.Dark, 28);
-                UI.Place((RectTransform)with.transform, Vector2.one, Vector2.one, new Vector2(-528, -16), new Vector2(250, 100));
+                var with = UI.Button(hud, pal != null ? "" : "+", Friends, BtnStyle.Dark, 46);   // who sits with you: his face, or a place for somebody
+                UI.Place((RectTransform)with.transform, Vector2.one, Vector2.one, new Vector2(-528, -16), new Vector2(112, 100));
+                if (pal != null) BallCourtScreen.Face(with.transform, pal, new Vector2(56, 0), 74);
             }
             if (TestMode.On)
             {
@@ -210,8 +218,7 @@ namespace Aetherweave
             subText = UI.Text(say.transform, "", 26, UI.Mute, TextAnchor.MiddleCenter); UI.Fill(subText.rectTransform, 40, 72, 40, 32);
             subText.resizeTextForBestFit = true; subText.resizeTextMinSize = 18; subText.resizeTextMaxSize = 26;
             bars = UI.Fill(UI.Node("Bars", say.transform), 40, 74, 40, 32);
-            lineBar = Bar("Line", 0f, UI.Jade); lineFill = lineBar.GetComponent<Image>();
-            fishBar = Bar("Fish", 420f, UI.Gold); bars.gameObject.SetActive(false);
+            fishBar = Bar("Fish", 20f, UI.Gold); bars.gameObject.SetActive(false);
             Count();
         }
 
@@ -219,7 +226,6 @@ namespace Aetherweave
         {
             var t = UI.Text(bars, name, 26, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, 0), new Vector2(84, 42));
             var track = UI.Image(bars, new Color(0, 0, 0, 0.7f), UI.White, "Track"); track.raycastTarget = false; UI.Place(track.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x + 88f, 0), new Vector2(BarW, 30));
-            if (name == "Line") { var risk = UI.Image(track.transform, new Color(0.85f, 0.31f, 0.23f, 0.45f), UI.White, "Risk"); risk.raycastTarget = false; UI.Place(risk.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(BarW * 0.22f, 30)); }
             var fill = UI.Image(track.transform, c, UI.White, "Fill"); fill.raycastTarget = false;
             return UI.Place(fill.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(0, 30));
         }
@@ -415,6 +421,13 @@ namespace Aetherweave
             if (trip != null) Draw(dt);
         }
 
+        /// <summary>The line and the ring round the float: grey when slack, jade, gold, then red as it is about to snap.</summary>
+        static Color StrainColor(float s)
+        {
+            if (s < 0.12f) return new Color(0.75f, 0.77f, 0.8f, 1f);
+            return s < 0.5f ? UI.JadeBright : s < 0.72f ? Color.Lerp(UI.JadeBright, UI.GoldBright, (s - 0.5f) / 0.22f) : Color.Lerp(UI.GoldBright, new Color(1f, 0.2f, 0.16f, 1f), (s - 0.72f) / 0.13f);
+        }
+
         void Draw(float dt)
         {
             var t = trip; float now = Time.unscaledTime; bool night = time == HearthPlaces.Time.Night, sea = spot == Fishing.Spot.Seaside, reel = t.state == FishingTrip.State.Reel;
@@ -430,13 +443,19 @@ namespace Aetherweave
             {
                 var s = Of(f); bool hooked = f == t.on && (reel || t.state == FishingTrip.State.Bite); bool up = hooked && reel && t.away < 0.5f;
                 s.rt.gameObject.SetActive(!up); if (up) continue;
-                float x = hooked ? t.hookX : f.x, y = hooked ? t.hookY : f.y, len = Length(f.cm) * Near(y), tall = len * Shape01(s.art.texture as Texture2D) * 0.72f;
+                float x = hooked ? t.hookX : f.x, y = hooked ? t.hookY : f.y, len = Length(f.cm) * Near(y), tall = len * Shape01(s.art[0].texture as Texture2D) * 0.72f;
                 // a fish that comes for the bait has its mouth at the float, not its back; turning round leaves it where it is
                 if (s.way != f.way) { if (s.way != 0) s.nose = -s.nose; s.way = f.way; }
                 s.nose = Mathf.MoveTowards(s.nose, f == t.on && f.busy ? 1f : 0f, dt * 1.4f);
                 Put(s.rt, At(x, y), len, tall); s.rt.pivot = new Vector2(0.5f + 0.5f * s.nose, 0.5f); s.rt.localEulerAngles = new Vector3(0, 0, hooked ? Mathf.Sin(f.beat * 0.5f) * 17f : Mathf.Sin(f.beat) * 2.2f); s.rt.localScale = new Vector3(f.way, 1f, 1f);
-                UI.Fill(s.art.rectTransform); bool glow = s.shine != null;
-                s.art.color = glow ? new Color(0.45f, 0.68f, 1f, f.shown * 0.75f) : night ? new Color(0.01f, 0.02f, 0.07f, f.shown * 0.72f) : new Color(0.03f, 0.13f, 0.16f, f.shown * 0.62f);
+                bool glow = s.shine != null;
+                var ink = glow ? new Color(0.45f, 0.68f, 1f, 0.16f) : night ? new Color(0f, 0.01f, 0.05f, 0.17f) : new Color(0.03f, 0.13f, 0.16f, 0.115f); ink.a *= f.shown; float aside = Mathf.Clamp(tall * 0.07f, 2.5f, 11f);
+                for (int i = 0; i < Copies; i++)
+                {
+                    float turn = i * Mathf.PI * 0.5f + (i > 4 ? Mathf.PI * 0.25f : 0f), off = i == 0 ? 0f : i > 4 ? aside * 0.55f : aside, ox = Mathf.Cos(turn) * off, oy = Mathf.Sin(turn) * off;
+                    UI.Fill(s.art[i].rectTransform, ox, -oy, -ox, oy); s.art[i].color = ink;
+                }
+                if (s.halo != null) { s.halo.color = new Color(0.6f, 0.78f, 1f, f.shown * 0.34f); UI.Place(s.halo.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(len * 1.7f, tall * 2.6f)); }
                 if (glow) { s.shine.color = new Color(0.55f, 0.82f, 1f, f.shown * 0.45f); UI.Place(s.shine.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(len * 1.5f, tall * 3.2f)); }
                 if (s.mark != null) { s.mark.color = new Color(1f, 0.84f, 0.43f, f.gone ? 0f : 0.55f + 0.35f * Mathf.Sin(now * 5f)); UI.Place(s.mark.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(len * 1.3f, len * 0.6f)); }
             }
@@ -448,18 +467,25 @@ namespace Aetherweave
             aimRing.gameObject.SetActive(aiming); if (aiming) { float s = 92f * scale * Near(aim.y); Put(aimRing.rectTransform, At(aim.x, aim.y), s, s * 0.44f); }
             // the pole, the line and the float
             float bend = reel ? t.strain * 120f : t.state == FishingTrip.State.Bite ? 56f : 0f;
-            var tip = new Vector2(W * 0.47f - bend * 0.3f, H * 0.55f + bend); var grip = new Vector2(W * 0.405f, H - SayY - SayH + 10f);   // it ends behind the top of the words' frame
-            Bend(pole, grip, new Vector2(W * 0.465f, H * 0.78f), tip, 18f, 6f);
+            var tip = new Vector2(W * 0.47f - bend * 0.3f, H * 0.55f + bend); var grip = new Vector2(W * 0.5f - 690f, H + 34f); var mid = new Vector2(W * 0.5f - 400f, H * 0.735f);
+            Bend(pole, grip, mid, tip, 30f, 5f); for (int i = 0; i < Handle; i++) pole[i].rectTransform.sizeDelta += new Vector2(0, 9f);
+            for (int i = 0; i < bands.Count; i++)
+            {
+                float at01 = i < 9 ? (i + 1) * (Handle / (float)Poles) / 9f : 0.34f + (i - 9) * 0.17f, u = 1f - at01; var d = 2f * u * (mid - grip) + 2f * at01 * (tip - mid);
+                Put(bands[i].rectTransform, u * u * grip + 2f * u * at01 * mid + at01 * at01 * tip, i < 9 ? 4f : 5f, Mathf.Lerp(30f, 5f, at01) + (i < 9 ? 11f : 3f)); bands[i].rectTransform.localEulerAngles = new Vector3(0, 0, Mathf.Atan2(-d.y, d.x) * Mathf.Rad2Deg);
+            }
             bool outThere = t.state != FishingTrip.State.Idle && t.state != FishingTrip.State.Landed;
-            foreach (var l in line) l.enabled = outThere || aiming;
-            floatRim.gameObject.SetActive(outThere); bangText.gameObject.SetActive(t.state == FishingTrip.State.Bite);
+            float risk = Mathf.InverseLerp(0.45f, 0.85f, t.strain); var cord = reel ? StrainColor(t.strain) : new Color(1f, 0.98f, 0.91f, 0.85f);
+            foreach (var l in line) { l.enabled = outThere || aiming; l.color = cord; }
+            floatRim.gameObject.SetActive(outThere); gauge.gameObject.SetActive(reel); gaugeBack.gameObject.SetActive(reel); bangText.gameObject.SetActive(t.state == FishingTrip.State.Bite);
             bool seen = reel && t.away < 0.5f; caught.gameObject.SetActive(seen);
             if (outThere)
             {
                 var at = At(t.hookX, t.hookY); float size = 30f * Near(Mathf.Clamp(t.hookY, 0.6f, 0.84f));
                 if (t.state == FishingTrip.State.Cast) { float k = Mathf.Clamp01(t.T / FishingTrip.Flight); at = Vector2.Lerp(tip, at, k); at.y -= Mathf.Sin(k * Mathf.PI) * 170f; }
                 float dip = t.state == FishingTrip.State.Wait ? Mathf.Sin(now * 2.4f) * (sea ? 11f : 3.5f) + (t.T - t.dipped < 0.25f ? size * 0.4f : 0f) : t.state == FishingTrip.State.Bite ? size * 0.9f : 0f;
-                Bend(line, tip, new Vector2((tip.x + at.x) * 0.5f, t.state == FishingTrip.State.Cast ? Mathf.Min(tip.y, at.y) - 30f : Mathf.Max(tip.y, at.y) + (reel ? (1f - t.strain) * 50f : 56f)), at, 2.6f, 2f);
+                Bend(line, tip, new Vector2((tip.x + at.x) * 0.5f, t.state == FishingTrip.State.Cast ? Mathf.Min(tip.y, at.y) - 30f : Mathf.Max(tip.y, at.y) + (reel ? (1f - t.strain) * 50f : 56f)), at + (reel && !Settings.ReduceMotion ? new Vector2(0, Mathf.Sin(now * 70f) * 4f * risk) : Vector2.zero), 2.6f + (reel ? 3.4f * risk : 0f), 2f + (reel ? 2.6f * risk : 0f));
+                if (reel) { Put(gaugeBack.rectTransform, at, 176, 176); Put(gauge.rectTransform, at, 176, 176); gauge.fillAmount = Mathf.Clamp01(t.strain); gauge.color = cord; gauge.rectTransform.localScale = gaugeBack.rectTransform.localScale = Vector3.one * (1f + (Settings.ReduceMotion ? 0f : 0.07f * risk * Mathf.Sin(now * 22f))); }
                 Put(floatRim.rectTransform, at + new Vector2(0, dip), size, size); floatTop.rectTransform.sizeDelta = new Vector2(size * 0.94f, size * 0.55f);
                 float under = t.state == FishingTrip.State.Bite ? 0.35f : 1f; floatRim.color = new Color(1f, 0.96f, 0.87f, seen ? 0f : under); floatTop.color = new Color(0.85f, 0.25f, 0.17f, seen ? 0f : under);
                 if (bangText.gameObject.activeSelf) Put(bangText.rectTransform, at - new Vector2(0, 92 + Mathf.Abs(Mathf.Sin(now * 9f)) * 12f), 80, 120);
@@ -475,7 +501,6 @@ namespace Aetherweave
             if (bars.gameObject.activeSelf != reel) { bars.gameObject.SetActive(reel); subText.gameObject.SetActive(!reel); }
             if (reel)
             {
-                lineBar.sizeDelta = new Vector2(BarW * Mathf.Clamp01(t.strain), 30); lineFill.color = t.strain > 0.78f ? UI.Red : t.strain < 0.12f ? new Color(0.55f, 0.56f, 0.58f, 1f) : UI.Jade;
                 fishBar.sizeDelta = new Vector2(BarW * Mathf.Clamp01(1f - t.away), 30); sayText.color = t.fighting ? UI.GoldBright : UI.Ink;
             }
             else sayText.color = UI.Ink;
