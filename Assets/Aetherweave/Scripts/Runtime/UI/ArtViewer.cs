@@ -439,8 +439,9 @@ namespace Aetherweave
             yield return new WaitForSecondsRealtime(0.5f); // let the tap ripple fade
             yield return new WaitForEndOfFrame();
             // read the finished frame (core API; avoids the optional ScreenCapture module)
-            var tex = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+            var all = ScreenFit.Area; int pw = Mathf.Max(1, Mathf.FloorToInt(all.width)), ph = Mathf.Max(1, Mathf.FloorToInt(all.height));   // the picture, not the wall beside it
+            var tex = new Texture2D(pw, ph, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(Mathf.CeilToInt(all.x), Mathf.CeilToInt(all.y), pw, ph), 0, 0);
             tex.Apply();
             TapFX.Enabled = tap;
             if (controls != null) controls.SetActive(true);

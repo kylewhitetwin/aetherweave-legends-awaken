@@ -1995,6 +1995,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     if(r.x<-0.5f||r.y<-0.5f||r.x*2+r.width>z.x+0.5f||r.y*2+r.height>z.y+0.5f||Mathf.Abs(r.width/r.height-20f/9f)>0.01f||(r.width<z.x-1&&r.height<z.y-1)) ok=false; }
   Check(ok,"Mobile layout on a computer: a 20:9 screen fits"+at);
 }
+{ // every phone and tablet shows the same 16:9 picture, whole and clear of the camera hole (Kyle, 2 Jan 2027). screen w, h, then what the hole or the home bar takes: left, bottom, right
+  bool ok=true; string at=""; foreach(var z in new[]{new[]{2400f,1080f,90f,0f,0f},new[]{2400f,1080f,0f,0f,90f},new[]{2556f,1179f,177f,63f,177f},new[]{2160f,1080f,80f,0f,0f},new[]{1920f,1080f,70f,0f,0f},new[]{1920f,1080f,0f,0f,0f},new[]{2732f,2048f,0f,40f,0f},new[]{2340f,1080f,0f,0f,0f},new[]{2208f,1840f,0f,0f,90f}}){
+    var all=new Rect(0,0,z[0],z[1]); var safe=new Rect(z[2],z[3],z[0]-z[2]-z[4],z[1]-z[3]); var r=ScreenFit.BoxIn(all,safe); at+=" "+z[0]+"x"+z[1]+":"+r.width.ToString("0")+"x"+r.height.ToString("0");
+    if(Mathf.Abs(r.width/r.height-16f/9f)>0.01f||r.x<safe.x-1f||r.x+r.width>safe.x+safe.width+1f||r.y<safe.y-1f||r.y+r.height>safe.y+safe.height+1f||(r.width<safe.width-1f&&r.height<safe.height-1f)) ok=false; }
+  Check(ok,"16:9 on every phone and tablet:"+at);
+}
 { // the Hearth on the city map, a beta (Kyle, 1 Jan 2027): every hour and every Act 1 favour has a place on the map, with a painting
   Check(cityDefault&&!HearthCity.On,"City map: on for everybody, and off when switched off");
   string lost="",art="",off="",near=""; var ids=new HashSet<string>(); bool twice=false;

@@ -11,7 +11,6 @@ namespace Aetherweave
     public class CoverScreen : MonoBehaviour
     {
         public float aspect;
-        readonly Vector3[] corners = new Vector3[4];
 
         void LateUpdate() { Apply(); }
 
@@ -19,11 +18,9 @@ namespace Aetherweave
         {
             var rt = transform as RectTransform;
             var parent = rt != null ? rt.parent as RectTransform : null;
-            var cv = GetComponentInParent<Canvas>();
-            if (parent == null || cv == null) return;
-            var root = cv.rootCanvas != null ? cv.rootCanvas : cv;
-            ((RectTransform)root.transform).GetWorldCorners(corners);
-            Vector2 a = parent.InverseTransformPoint(corners[0]), b = parent.InverseTransformPoint(corners[2]);
+            if (parent == null || GetComponentInParent<Canvas>() == null) return;
+            var all = ScreenFit.Area;   // the canvas lies on the screen, so its world is the screen's pixels
+            Vector2 a = parent.InverseTransformPoint(new Vector3(all.xMin, all.yMin, 0f)), b = parent.InverseTransformPoint(new Vector3(all.xMax, all.yMax, 0f));
             Vector2 size = b - a;
             if (aspect > 0 && size.y > 0)
             {
