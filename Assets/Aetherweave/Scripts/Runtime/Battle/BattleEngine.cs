@@ -142,6 +142,20 @@ namespace Aetherweave
         public BattleEffect effect;
     }
 
+    /// <summary>What a unit is under, as it shows on him in the battle (StageFx.Wear). Noted on every event, so a status appears when
+    /// its event is played and not when the turn was worked out.</summary>
+    public struct Signs
+    {
+        public bool shield, ward, seal, stun, poison, up, down, regrow; public int burn;
+        public static Signs Of(BattleUnit u)
+        {
+            var s = new Signs(); if (u == null || u.dead) return s;
+            s.shield = u.shield >= 1f; s.ward = u.wardTurns > 0; s.seal = u.sealLeft > 0 || u.ultSealed > 0; s.stun = u.paralyzed > 0; s.poison = u.poisonTurns > 0; s.burn = u.Burning ? u.burnStacks : 0; s.regrow = u.regrowth.Count > 0;
+            foreach (var b in u.buffs) { if (b.turns > 999) continue; if (b.value >= 0f) s.up = true; else s.down = true; }
+            return s;
+        }
+    }
+
     public class BattleEvent
     {
         public BattleEventType type;
@@ -149,7 +163,8 @@ namespace Aetherweave
         BattleUnit to;
         /// <summary>Whom it happened to. Setting it also notes his health, shield and whether he had fallen right then, so the bars
         /// can follow the hits as they are played instead of jumping to the turn's end (Kyle, 29 Dec).</summary>
-        public BattleUnit target { get { return to; } set { to = value; if (value != null) { hpNow = value.hp; shieldNow = value.shield; deadNow = value.dead; } } }
+        public BattleUnit target { get { return to; } set { to = value; if (value != null) { hpNow = value.hp; shieldNow = value.shield; deadNow = value.dead; signs = Signs.Of(value); } } }
+        public Signs signs;
         public float hpNow, shieldNow;
         public bool deadNow;
         public int amount;

@@ -105,6 +105,14 @@ namespace Aetherweave
         public string P(params string[] ids) { foreach (var i in ids) if (poses.ContainsKey(i)) return i; return "idle"; }
         public float Canvas { get { return data.canvas > 0 ? data.canvas : 1024f; } }
         /// <summary>Figure height in canvas pixels (feet to the top of the head in the idle pose).</summary>
+        /// <summary>How tall he really is, as a share of HeightPx (a small hero's art leaves room over his head).</summary>
+        public float Tall { get { SpritePoseJson p; if (data.facing == "left" && poses.Count == 1 || !poses.TryGetValue("idle", out p) || p.bbox == null || p.bbox.Length < 4 || p.anchor == null) return 1f; return Mathf.Clamp((p.anchor[1] - p.bbox[1]) / HeightPx, 0.72f, 1.1f); } }
+        /// <summary>The top of his head in this pose, in canvas pixels from his feet (x right, y up); zero when the art doesn't say.</summary>
+        public Vector2 Crown(string pose)
+        {
+            SpritePoseJson i, p; if (!poses.TryGetValue("idle", out i) || !poses.TryGetValue(pose, out p) || i.neck == null || p.neck == null || i.neck.Length < 2 || p.neck.Length < 2) return Vector2.zero;
+            float head = Mathf.Clamp(i.neck[1] - i.bbox[1], 0f, HeightPx * 0.45f); return new Vector2(p.neck[0] - p.anchor[0], p.anchor[1] - p.neck[1] + head);
+        }
         public float HeightPx { get { return data.heightPx > 0 ? data.heightPx : 900f; } }
         /// <summary>The hand-effect colour for this set (UIKit roles).</summary>
         public Color FxColor { get { return data.fx == "sparkle" ? UI.GoldBright : data.fx == "clover" ? UI.JadeBright : data.fx == "water" ? UI.Aether : data.fx == "arcane" ? UI.Amethyst : UI.Ember; } }
