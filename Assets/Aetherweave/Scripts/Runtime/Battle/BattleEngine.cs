@@ -1639,7 +1639,7 @@ namespace Aetherweave
         {
             if (t == null || t.dead || t.isHero) return;
             t.paralyzer = src; t.paralyzed = Mathf.Max(t.paralyzed, turns + (src.statusChance >= 0.15f ? 1 : 0));
-            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" });
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" }); if (t.raised) BreakTrick(t, ev);
         }
 
         void Slow(BattleUnit t, List<BattleEvent> ev)

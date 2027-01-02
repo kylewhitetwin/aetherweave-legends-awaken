@@ -5,10 +5,10 @@ namespace Aetherweave
     /// <summary>What a fighter is under right now, as it shows on him. Set every frame from what the player has seen land.</summary>
     public class Aura
     {
-        public bool shield, ward, seal, stun, poison, up, down, regrow, taunt, counter, kiss, mark, thorns, rage; public int burn;
+        public bool shield, ward, seal, stun, poison, up, down, regrow, taunt, counter, kiss, mark, thorns, rage, shelled, raised, scent; public int burn, glow;
         /// <summary>The top of his head from his feet, in metres, in the pose he holds now (the stars circle it). Zero: a guess from his height.</summary>
         public Vector2 head;
-        internal readonly float[] k = new float[12], next = new float[12]; internal float t; internal bool started, flick;
+        internal readonly float[] k = new float[17], next = new float[17]; internal float t; internal bool started, flick;
     }
 
     /// <summary>
@@ -114,7 +114,7 @@ namespace Aetherweave
         /// <summary>Call once a frame for each fighter, before Tick. side: +1 when his back is to the left (a hero), -1 for an enemy.</summary>
         public void Wear(Aura a, Vector3 feet, float h, float side, float dt)
         {
-            if (!(a.shield || a.ward || a.seal || a.stun || a.poison || a.up || a.down || a.regrow || a.taunt || a.counter || a.kiss || a.mark || a.thorns || a.rage || a.burn > 0)) { bool left = false; for (int i = 0; i < 12; i++) left |= a.k[i] > 0f; if (!left) return; }
+            if (!(a.shield || a.ward || a.seal || a.stun || a.poison || a.up || a.down || a.regrow || a.taunt || a.counter || a.kiss || a.mark || a.thorns || a.rage || a.shelled || a.raised || a.scent || a.glow > 0 || a.burn > 0)) { bool left = false; for (int i = 0; i < a.k.Length; i++) left |= a.k[i] > 0f; if (!left) return; }
             if (!a.started) { a.started = true; a.t = R(0f, 5f); } a.t += dt;
             Ease(a, 0, a.shield, dt); Ease(a, 1, a.ward, dt); Ease(a, 2, a.seal, dt); Ease(a, 3, a.stun, dt); Ease(a, 4, a.regrow, dt); Ease(a, 5, a.burn > 0, dt); Ease(a, 6, a.poison, dt);
             float s;
@@ -129,7 +129,7 @@ namespace Aetherweave
             }
             if ((s = a.k[0]) > 0f) { var p = Pic(Shell, feet + Up(0.52f * h), 1f, 1.14f * h, 1.14f * h); p.rot = Mathf.Sin(a.t * 0.5f) * 0.12f; p.bias = 0.9f; Keep(p, s * (0.80f + 0.12f * Mathf.Sin(a.t * 2f))); }
             if ((s = a.k[1]) > 0f) { var p = Pic(Feather, feet + new Vector3(-0.50f * side * h, (0.86f + 0.02f * Mathf.Sin(a.t * 2.1f)) * h, 0f), 1f, 0.50f * h, 0.50f * h); p.rot = (0.18f + 0.07f * Mathf.Sin(a.t * 1.6f)) * side; p.bias = 0.8f; Keep(p, s); }
-            var top = a.head.y > 0f ? a.head : new Vector2(0f, 0.90f * h); WearMore(a, feet, h, side, top, dt);
+            var top = a.head.y > 0f ? a.head : new Vector2(0f, 0.90f * h); WearMore(a, feet, h, side, top, dt); WearTricks(a, feet, h, side, top, dt);
             if ((s = a.k[3]) > 0f)
                 for (int i = 0; i < 4; i++)
                 {

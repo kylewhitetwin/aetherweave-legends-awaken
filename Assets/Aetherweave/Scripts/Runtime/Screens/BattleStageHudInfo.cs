@@ -43,6 +43,10 @@ namespace Aetherweave
             foreach (var b in u.buffs) { if (b.turns > 999) continue; if (b.value < 0f) { down += b.value; dt = Mathf.Min(dt, b.turns); ds.Add(b.stat + " -" + Pct(b.value)); } else { up += b.value; ut = Mathf.Min(ut, b.turns); us.Add(b.stat + " +" + Pct(b.value)); } }
             if (ds.Count > 0) l.Add(M(PicDown, dt, false, "Weakened", string.Join(", ", ds.ToArray())));
             if (u.enraged || u.furyStacks > 0) { float more = 0f; foreach (var b in u.buffs) if (b.turns > 999 && b.stat == StatKind.ATK) more += b.value; l.Add(M(PicRage, 0, true, "Enraged", "Attacks " + Pct(more) + " harder until the fight ends")); }
+            if (u.raised) l.Add(M(45, 0, true, "Sword raised", "Strikes very hard on his next turn. Guard, or stop him with a stun or a seal"));
+            if (u.sunGlow > 0) l.Add(M(12, u.sunGlow == 1 ? 2 : 1, true, u.sunGlow == 1 ? "Glowing" : "Glowing bright", "Burns your whole front row soon. An Arcane hit puts it out"));
+            if (u.shelled && u.sealLeft <= 0) l.Add(M(42, 0, true, "Shell shut", "Hits hardly hurt it until its next turn. Poison and burn still do"));
+            if (u.scentTurns > 0) l.Add(M(44, u.scentTurns, false, "Scented", "Every hound goes for him, and hits harder. Guard to lose them"));
             if (u.shield >= 1f) l.Add(M(16, 0, true, "Shield", "Takes the next " + Mathf.CeilToInt(u.shield).ToString("N0") + " damage for him"));
             if (u.wardTurns > 0) l.Add(M(27, u.wardTurns, true, "Ward", "Blocks the next bad effect"));
             if (u.taunt > 0) l.Add(M(32, u.taunt, true, "Taunt", "Enemies go for him first"));
