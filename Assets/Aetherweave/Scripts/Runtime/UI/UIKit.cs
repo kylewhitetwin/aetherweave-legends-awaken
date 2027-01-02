@@ -519,8 +519,9 @@ namespace Aetherweave
             t.font = f; t.fontStyle = style;
         }
 
-        public static Button Button(Transform parent, string label, Action onClick, BtnStyle style = BtnStyle.Gold, int fontSize = 26)
+        public static Button Button(Transform parent, string label, Action onClick, BtnStyle style = BtnStyle.Gold, int fontSize = 26, string sound = null)
         {
+            if (sound == null) sound = UiSound.Of(label);
             var img = Image(parent, Color.white, style == BtnStyle.Chip || style == BtnStyle.ChipOn ? Pill : RoundedSmall, "Button");
             img.raycastTarget = true;
             var g = img.gameObject.AddComponent<UIGradient>();
@@ -537,7 +538,7 @@ namespace Aetherweave
             cb.colorMultiplier = 1.2f;
             b.colors = cb;
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
-            if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); Haptics.Tick(); onClick(); });
+            if (onClick != null) b.onClick.AddListener(() => { UiSound.Play(sound); Haptics.Tick(); onClick(); });
             img.gameObject.AddComponent<PressScale>();
             img.gameObject.AddComponent<DisabledLabel>();
             if (Phone) TouchPad(img.transform, 6); // 6 keeps clear of neighbours in the tightest layouts (6 apart)

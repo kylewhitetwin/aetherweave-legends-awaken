@@ -1,6 +1,6 @@
-"""Button sounds for Kyle to choose (1 Jan 2027). Each set: tap, back, big, no. Very short and soft; nothing chimes or slides down.
+"""Button sounds (Kyle, 1 Jan 2027: he chose C). Each set: tap, back, big, no. Very short and soft; nothing chimes or slides down.
 A carved wood   B river stones   C gourd and seeds
-An outdir: every sound, to compare."""
+No argument: C into the game. An outdir: every sound, to compare."""
 import numpy as np, sys
 from scipy.io import wavfile
 from status_sounds import SR, T, put, band
@@ -37,5 +37,8 @@ LOUD = dict(tap=.16, back=.115, big=.26, no=.16)   # peak level: a tap is heard 
 SETS = dict(A=A, B=B, C=C)
 def make(s, k): m = SETS[s](k); m = m*np.clip((len(m)-np.arange(len(m)))/(.03*SR), 0, 1); q = np.sqrt((m[:int(.06*SR)]**2).mean()); m = np.tanh(m/q*LOUD[k]*.42*1.2)/1.2; return m*min(1, .75/np.abs(m).max())
 if __name__ == '__main__':
-    for s in SETS:
-        for k in LOUD: m = make(s, k); wavfile.write('%s/button_%s_%s.wav' % (sys.argv[1], s, k), SR, np.int16(m*32767)); F = np.abs(np.fft.rfft(m))**2; q = np.fft.rfftfreq(len(m), 1/SR); print(s, k, 'peak %.2f' % np.abs(m).max(), 'above 300 Hz %d%%' % (100*F[q > 300].sum()/F.sum()))
+    for s in SETS:   # always all of them, so a pick is the very sound he heard
+        for k in LOUD:
+            m = make(s, k); p = '%s/button_%s_%s.wav' % (sys.argv[1], s, k) if len(sys.argv) > 1 else 'Assets/Aetherweave/Resources/Audio/UI/button_%s.wav' % k if s == 'C' else None
+            if p is None: continue
+            wavfile.write(p, SR, np.int16(m*32767)); F = np.abs(np.fft.rfft(m))**2; q = np.fft.rfftfreq(len(m), 1/SR); print(s, k, 'peak %.2f' % np.abs(m).max(), 'above 300 Hz %d%%' % (100*F[q > 300].sum()/F.sum()))

@@ -285,6 +285,7 @@ namespace Aetherweave
 
         public void Sfx(string key, float pitch = 1f)
         {
+            if (key == "click") { UiSound.Play(pitch < 0.9f ? UiSound.No : UiSound.Tap); return; }   // the buttons' own set
             if (!SoundOn || Game.DB == null) return;
             float now = Time.unscaledTime, last;
             if (key != "blip" && lastPlayed.TryGetValue(key, out last) && now - last < 0.05f) return;
@@ -294,14 +295,15 @@ namespace Aetherweave
             PlayClip(e.clip, e.volume, pitch);
         }
 
-        public void PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)
+        public AudioSource PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)
         {
-            if (!SoundOn || clip == null) return;
+            if (!SoundOn || clip == null) return null;
             AudioSource free = null;
             foreach (var s in pool) if (!s.isPlaying) { free = s; break; }
             if (free == null) free = pool[0];
             free.pitch = pitch;
             free.PlayOneShot(clip, volume * SfxVolume);
+            return free;
         }
 
         public void PlayEffect(BattleEffect fx)

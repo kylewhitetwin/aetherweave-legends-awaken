@@ -158,3 +158,6 @@ Kyle picked all six. They replace the old shared traits (Weaken, Harden, Sunder,
 - Balance (300 fights a team and stage): campaign 96.4% won before and after; towers 68 to 71%, events 90 to 89%; no hero moved more than 3 points. Moth, crab, boar and hound had small cuts to attack or health.
 - The tower and Depths variants (Gravewing Moth, Tidebreaker, Duskhorn, Hollow Golem...) keep their old traits.
 - Not seen in Unity yet.
+
+## Button sounds (Kyle, 1 January 2027: C, gourd and seeds)
+`Core/UiSound.cs`, sounds in `Resources/Audio/UI` (`Tools/art/stage3d/button_sounds.py`). Four kinds, chosen from the words on the button: tap, back (Close, Cancel, "‹ City"), big (Summon, Start, Buy, yes to a question), no (not allowed). One sound a press: a refusal replaces the tap. Empty taps and the fight's own moves stay silent. `Sfx("click")` goes here; with a low pitch it is "no". Not heard in Unity yet.

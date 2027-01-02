@@ -698,8 +698,8 @@ namespace Aetherweave
             ModalTitle(m, title);
             ModalText(m, body);
             var row = ButtonRow(m);
-            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30), 260, 104);
-            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30), 260, 104);
+            UI.Size(UI.Button(row, yes, () => { CloseModal(); onYes(); }, BtnStyle.Gold, 30, UiSound.Big), 260, 104);
+            UI.Size(UI.Button(row, no, CloseModal, BtnStyle.Dark, 30, UiSound.Back), 260, 104);
         }
 
         public void Toast(string s)
