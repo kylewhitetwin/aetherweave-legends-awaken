@@ -22,6 +22,15 @@ def goldtext(txt,f,S):
     k=Image.new('L',(w,h));ImageDraw.Draw(k).text((int(30*S),h//2),txt,font=f,fill=255,anchor='lm',stroke_width=int(4*S));o.paste((58,26,8),(0,0),k)
     k=Image.new('L',(w,h));ImageDraw.Draw(k).text((int(30*S),h//2),txt,font=f,fill=255,anchor='lm',stroke_width=int(1.6*S));o.paste((168,96,28),(0,0),k)
     y=np.linspace(0,1,h);st=[(0,(255,252,226)),(.34,(255,246,200)),(.47,(255,222,120)),(.52,(224,150,48)),(.60,(246,190,84)),(.75,(255,232,150)),(1,(255,240,180))];g=np.array([[np.interp(v,[s[0] for s in st],[s[1][c] for s in st]) for c in range(3)] for v in y]);g=Image.fromarray(np.uint8(np.broadcast_to(g[:,None],(h,w,3))));o.paste(g,(0,0),m);return o
+def gems(im,col):
+    import colorsys
+    a=np.asarray(im,float)/255;r_,g_,b_=a[...,0],a[...,1],a[...,2];mx=a[...,:3].max(2);mn=a[...,:3].min(2);cool=np.clip((np.minimum(g_,b_)-r_)*5,0,1)[...,None]
+    c=np.array(col)/255;L=mx[...,None];shade=np.clip(c*L*1.15+np.clip(L-.72,0,1)*1.1,0,1);o=a.copy();o[...,:3]=a[...,:3]*(1-cool)+shade*cool;return Image.fromarray(np.uint8(o*255),'RGBA')
+def near_bit(e,s,rng,S):
+    """what passes close to the lens, out of focus"""
+    if e in('arcane','solar'):
+        w=int(s*1.7);h=int(s*.34);c=(214,170,255) if e=='arcane' else (255,214,120);xs_=np.sin(np.pi*np.linspace(0,1,w))[None]**1.6;ys_=np.exp(-(np.linspace(-1,1,h)[:,None]/.42)**2);v_=(xs_*ys_*235);p=Image.fromarray(np.dstack([np.broadcast_to(np.array(c,'uint8'),v_.shape+(3,)),v_.astype('uint8')]));o=Image.new('RGBA',(w,w));o.alpha_composite(p,(0,(w-h)//2));g=soft(w*.5,w*.5,c,.5);o.alpha_composite(g,((w-g.width)//2,(w-g.height)//2));return o.rotate(rng.uniform(-28,8),Image.BICUBIC,expand=True)
+    return None
 def banner_c(id,bg,S=1.):
     c=CH[id];W_,H_=int(W*S),int(H*S);col=cols[order.index(c['element'])];base=(226,132,30) if c['element']=='solar' else col;bright=mix(col,(255,255,255),.35);bh=int(H_*.45);bw=int(W_*1.35);pad=int(400*S);fr=FR.get(id,[0,0,1]);cy=bh/2+pad;hx=-W_*.20
     def on(dst,im,x,y):
@@ -37,7 +46,7 @@ def banner_c(id,bg,S=1.):
         for i in range(-int(bw/2/mw)-1,int(bw/2/mw)+2): on(body,fade(me,.10),i*mw,yy_*bh)
     on(body,rays(16,bw,bh,bw/2+hx,bh/2,mix(base,(255,255,255),.55),.42),0,0)
     # his emblem as a carved sun-stone: the game's own ring, the emblem glowing inside it
-    D_=int(bh*1.72);ring=op('BattleHud/hud_rim_ready.png').resize((D_,D_),Image.LANCZOS);disc=Image.new('RGBA',(D_,D_));ImageDraw.Draw(disc).ellipse((D_*.09,)*2+(D_*.91,)*2,fill=mix(base,(4,8,10),.86)+(250,));on(body,soft(D_*1.5,D_*1.5,bright,.55),hx,0);on(body,disc.filter(ImageFilter.GaussianBlur(2*S)),hx,0)
+    D_=int(bh*1.72);ring=gems(op('BattleHud/hud_rim_ready.png'),col).resize((D_,D_),Image.LANCZOS);disc=Image.new('RGBA',(D_,D_));ImageDraw.Draw(disc).ellipse((D_*.09,)*2+(D_*.91,)*2,fill=mix(base,(4,8,10),.86)+(250,));on(body,soft(D_*1.5,D_*1.5,bright,.55),hx,0);on(body,disc.filter(ImageFilter.GaussianBlur(2*S)),hx,0)
     e=int(D_*.80);em=uc(emblem(id)).resize((e,e),Image.LANCZOS).rotate(12,Image.BICUBIC);gl=Image.new('RGBA',em.size,bright+(0,));gl.putalpha(em.getchannel('A').filter(ImageFilter.GaussianBlur(20*S)).point(lambda q:int(q*.45)));on(body,gl,hx,0);eg=np.asarray(em.filter(ImageFilter.GaussianBlur(1.6*S)),float).copy();el=eg[...,:3].mean(2,keepdims=True)/255;yy0,xx0=np.mgrid[-1:1:eg.shape[0]*1j,-1:1:eg.shape[1]*1j];core=np.exp(-(np.hypot(xx0,yy0)/.62)**2)[...,None];eg[...,:3]=np.clip((eg[...,:3]*.62+np.array(mix(col,(255,240,200),.45))*el*.38)*(.42+.75*core),0,255);on(body,fade(Image.fromarray(eg.astype('uint8')),.92),hx,0);on(body,ring.rotate(8,Image.BICUBIC),hx,0)
     rng=np.random.default_rng(5)
     for i in range(20): L=int(W_*rng.uniform(.18,.62));on(body,streak(L,int(rng.choice([6,8,12,18])*S),mix(col,(255,255,255),.7),rng.uniform(.14,.42)),rng.uniform(-.6,.6)*bw,rng.uniform(-.42,.42)*bh)
@@ -65,17 +74,21 @@ def banner_c(id,bg,S=1.):
     d=ImageDraw.Draw(full);fx=F(42*S);nx=tx+4*S;d.text((nx+2*S,top+4*S),nm,font=fx,fill=(0,0,0,190),anchor='ls',stroke_width=int(4*S));d.text((nx,top),nm,font=fx,fill=(246,250,246),anchor='ls',stroke_width=max(1,int(2*S)),stroke_fill=mix(base,(4,8,10),.6));x1=nx+fx.getlength(nm)+22*S
     d.text((x1,top-3*S),c['name'].split(' ',1)[1] if False else c.get('title',''),font=F(25*S,'Cinzel-Bold'),fill=mix(col,(255,255,255),.55),anchor='ls',stroke_width=max(1,int(2*S)),stroke_fill=(10,14,14))
     yb=cy+sz*S*.62+34*S;ln=Image.new('RGBA',(int(W_*.40),int(6*S)));aa=np.zeros((ln.height,ln.width,4),'uint8');aa[...,:3]=(238,186,88);aa[...,3]=(np.clip(1.25-np.linspace(0,1.25,ln.width),0,1)*255).astype('uint8')[None];aa[:max(1,int(2*S)),:,:3]=(255,240,190);aa[-max(1,int(2*S)):,:,:3]=(140,84,26);full.alpha_composite(Image.fromarray(aa),(int(tx+18*S),int(yb+1*S)))
-    gem=op('Rail/currency_divider.png').crop((0,104,35,152));gem=gem.resize((int(44*S),int(60*S)),Image.LANCZOS);full.alpha_composite(gem,(int(tx-22*S),int(yb-26*S)))
+    gem=gems(op('Rail/currency_divider.png'),col).crop((0,104,35,152));gem=gem.resize((int(44*S),int(60*S)),Image.LANCZOS);full.alpha_composite(gem,(int(tx-22*S),int(yb-26*S)))
     # leaves, near ones large and out of focus
     rng=np.random.default_rng(21);bits=BITS[c['element']]
     for i in range(24):
         near=i>=19;s=(rng.uniform(190,300) if near else rng.uniform(34,104))*S;p=ec(int(bits[i%3])).resize((int(s),)*2,Image.LANCZOS).rotate(rng.uniform(0,360) if c['element'] not in('ember',) else 10,Image.BICUBIC,expand=True);xx=rng.uniform(-.56,.52)*W_;yy_=rng.uniform(-.62,.72)*bh
-        if near: xx=[-.50,-.02,.50,.30,-.40][i-19]*W_;yy_=[-.50,.62,-.55,.70,.66][i-19]*bh;p=fade(p.filter(ImageFilter.GaussianBlur(9*S)),.80)
+        if near: xx=[-.50,-.02,.50,.30,-.40][i-19]*W_;yy_=[-.50,.62,-.55,.70,.66][i-19]*bh;nb=near_bit(c['element'],s,rng,S);p=fade(nb.filter(ImageFilter.GaussianBlur(5*S)),.85) if nb else fade(p.filter(ImageFilter.GaussianBlur(9*S)),.80)
         else:
             if abs(xx-hx)<W_*.10 and yy_>-.15*bh or xx>W_*.02 and abs(yy_)<bh*.33: continue
             p=ImageEnhance.Brightness(p).enhance(rng.uniform(.75,1.1));shd=Image.new('RGBA',p.size);shd.putalpha(p.getchannel('A').filter(ImageFilter.GaussianBlur(5*S)).point(lambda q:int(q*.55)));on(full,shd,xx+8*S,yy_-10*S)
             if s<56*S: p=p.filter(ImageFilter.GaussianBlur(1.2*S))
         on(full,p,xx,yy_)
+    if c['rarity']>=5:
+        rng=np.random.default_rng(31)
+        for i in range(90):
+            z=rng.uniform(3,15)*S*(1 if rng.random()<.85 else 1.9);dx,dy=rng.normal(hx+W_*.05,W_*.24),rng.uniform(-.52,.95)*bh;on(full,soft(z*3,z*3,(255,196,90),rng.uniform(.4,.9)),dx,dy);on(full,soft(z,z,(255,250,220),rng.uniform(.6,1)),dx,dy)
     full=full.rotate(-8,Image.BICUBIC,expand=True);im=bg.copy().convert('RGBA');vg=np.zeros((H_,W_,4),'uint8');yy,xx=np.mgrid[-1:1:H_*1j,-1:1:W_*1j];vg[...,:3]=mix(base,(0,0,0),.90);vg[...,3]=np.uint8(np.clip(.35+.45*np.hypot(xx,yy)**1.6,0,.88)*255);im.alpha_composite(Image.fromarray(vg))
     ox,oy=(W_-full.width)//2,(H_-full.height)//2;im.alpha_composite(full.crop((-ox,max(0,-oy),-ox+W_,max(0,-oy)+min(H_,full.height))),(0,max(0,oy)));return im.convert('RGB')
 if __name__=='__main__':
