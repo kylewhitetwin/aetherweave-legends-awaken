@@ -157,13 +157,16 @@ namespace Aetherweave
             return new Flow { patch = patch, order = order, until = until };
         }
 
+        /// <summary>The same way once more, so many seconds later: how the wet paint dries (Kyle, 2 Jan 2027).</summary>
+        public Flow Again(Flow f, float later) { return new Flow { patch = f.patch, order = f.order, until = f.until, age = f.age - later }; }
+
         /// <summary>How far the paint has run after some seconds: slowly at first.</summary>
         public static float Reach(float age) { return 130f * age + 620f * age * age; }
 
         /// <summary>Lets it run on; each newly painted pixel goes to with. Returns true if there were any.</summary>
         public bool Run(Flow f, float dt, Action<int> with)
         {
-            f.age += dt; int r = Mathf.FloorToInt(Reach(f.age)), to = r >= f.until.Length ? f.order.Length : f.until[r]; if (to <= f.sent) return false;
+            f.age += dt; if (f.age < 0f) return false; int r = Mathf.FloorToInt(Reach(f.age)), to = r >= f.until.Length ? f.order.Length : f.until[r]; if (to <= f.sent) return false;
             for (int i = f.sent; i < to; i++) with(f.order[i]); f.sent = to; return true;
         }
     }

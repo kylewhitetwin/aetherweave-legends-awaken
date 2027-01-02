@@ -68,6 +68,8 @@ Cups stand **upside down**, seen from the front and slightly above, all the same
 
 ## 5. Nilo's Mural
 
+**Not urgent:** the six pictures, the pots, the brush and the scaffold already look good (2 Jan).
+
 Six wall paintings. **Attach my picture for each one.** Every shape must stay exactly where it is, because the game fills them in one by one.
 
 > Paint this picture as a real Maya wall painting on old plaster, like the murals of Bonampak. Keep every outline, shape and position exactly the same. Rich mineral colours, visible brushstrokes, fine dark red outlines, small painted details inside the shapes, gentle wear. 1280 x 800, edge to edge, no frame, no text.
@@ -96,6 +98,6 @@ Already has its own list: `muse-brief-fishing.md` (the seaside painting and seve
 2. drums_1, festival_crowd
 3. garden_1, garden_2, garden_3, garden_pond
 4. turkeys_3, garden_4
-5. mural_marigold first, as a test. If its shapes stay in place, the other five
-6. The seaside painting and fish_1 to fish_4
-7. Everything else (drums_2 and the bean sheets last: the game's own stones, cups and table already look good)
+5. The seaside painting and fish_1 to fish_4
+6. ball_1
+7. Everything else (drums_2, the bean sheets and the murals: the game's own already look good)
