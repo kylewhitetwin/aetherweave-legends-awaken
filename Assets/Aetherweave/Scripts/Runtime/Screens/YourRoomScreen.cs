@@ -44,6 +44,22 @@ namespace Aetherweave
             { "tavi", new Rect(0.031f, 0.008f, 0.938f, 0.836f) }, { "tezca", new Rect(0.344f, 0.008f, 0.312f, 0.859f) }, { "thane", new Rect(0.229f, 0.021f, 0.543f, 0.840f) },
             { "toma", new Rect(0.150f, 0.006f, 0.699f, 0.863f) }, { "tzayul", new Rect(0.031f, 0.008f, 0.938f, 0.254f) }, { "vesper", new Rect(0.236f, 0.008f, 0.525f, 0.859f) },
             { "xico", new Rect(0.150f, 0.008f, 0.699f, 0.859f) },
+            // from the town (TownGifts)
+            { "town_nets", new Rect(0.041f, 0.008f, 0.916f, 0.859f) },
+            { "town_baskets", new Rect(0.045f, 0.008f, 0.908f, 0.859f) },
+            { "town_water", new Rect(0.031f, 0.008f, 0.938f, 0.576f) },
+            { "town_garlands", new Rect(0.250f, 0.008f, 0.500f, 0.859f) },
+            { "town_supper", new Rect(0.031f, 0.008f, 0.938f, 0.646f) },
+            { "town_turkeys", new Rect(0.133f, 0.008f, 0.734f, 0.859f) },
+            { "town_traders", new Rect(0.152f, 0.008f, 0.693f, 0.859f) },
+            { "town_blankets", new Rect(0.031f, 0.008f, 0.938f, 0.623f) },
+            { "town_atole", new Rect(0.078f, 0.008f, 0.842f, 0.859f) },
+            { "town_gate", new Rect(0.074f, 0.008f, 0.852f, 0.859f) },
+            { "town_moss", new Rect(0.119f, 0.008f, 0.762f, 0.859f) },
+            { "town_bigwords", new Rect(0.031f, 0.008f, 0.938f, 0.857f) },
+            { "town_monster", new Rect(0.031f, 0.008f, 0.938f, 0.824f) },
+            { "town_kiln", new Rect(0.031f, 0.008f, 0.938f, 0.594f) },
+            { "town_dance", new Rect(0.031f, 0.008f, 0.938f, 0.602f) },
         };
 
         float W, H; RectTransform stage, card, guest, chip, bundle; HearthScene player; CharacterData visitor; bool away; int said; Color tone = Color.white; bool night;
@@ -78,10 +94,10 @@ namespace Aetherweave
 
         // ---------- what stands about ----------
 
-        /// <summary>His keepsake, without the empty edge of its picture, as large as fits.</summary>
-        public static void Keepsake(RectTransform holder, CharacterData c, Vector2 pivot, float w, float h, Color tint)
+        /// <summary>A keepsake, without the empty edge of its picture, as large as fits.</summary>
+        public static void Keepsake(RectTransform holder, string id, Vector2 pivot, float w, float h, Color tint)
         {
-            string id = Game.Card(c.id); var tex = Resources.Load<Texture2D>("Keepsakes/" + id);
+            var tex = Resources.Load<Texture2D>("Keepsakes/" + id);
             if (tex == null) { var d = UI.Image(holder, UI.Gold, UI.Diamond, "Picture"); d.raycastTarget = false; UI.Place(d.rectTransform, pivot, pivot, Vector2.zero, new Vector2(h * 0.6f, h * 0.6f)); return; }
             Rect r; if (!painted.TryGetValue(id, out r)) r = new Rect(0, 0, 1, 1);
             float shape = r.width * tex.width / Mathf.Max(1f, r.height * tex.height), high = Mathf.Min(h, w / Mathf.Max(0.01f, shape));
@@ -96,13 +112,13 @@ namespace Aetherweave
             {
                 var c = shelf[i]; if (c == null) continue;
                 int place = i; var s = spots[i]; var pivot = new Vector2(0.5f, s.hangs ? 1f : 0f);
-                var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "Keepsake_" + c.id);
+                var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "Keepsake_" + c.Key);
                 At(hit.rectTransform, s.x, s.y, pivot, 80, Tall + 4f);
                 if (s.hangs) { var cord = UI.Image(stage, new Color32(91, 67, 43, 255), UI.White, "Cord"); cord.raycastTarget = false; At(cord.rectTransform, s.x, 64, new Vector2(0.5f, 1), 2.4f, s.y - 60f); hit.transform.SetAsLastSibling(); }
                 else { var shade = UI.Image(hit.transform, new Color(0, 0, 0, 0.5f), UI.Soft, "Shade"); shade.raycastTarget = false; UI.Place(shade.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(84, 20)); }
-                bool lamp = night && Game.Card(c.id) == "toma";   // Ming's lantern is lit after dark
+                bool lamp = night && c.Key == "toma";   // Ming's lantern is lit after dark
                 if (lamp) { var glow = UI.Image(hit.transform, new Color(1f, 0.67f, 0.28f, 0.8f), UI.Soft, "Glow"); glow.raycastTarget = false; UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(190, 190)); }
-                Keepsake(hit.rectTransform, c, pivot, 78, Tall, lamp ? Color.white : tone);
+                Keepsake(hit.rectTransform, c.Key, pivot, 78, Tall, lamp ? Color.white : tone);
                 if (YourRoom.IsNew(c)) New(hit.transform, new Vector2(1, 1), new Vector2(-8, 2));
                 UI.Click(hit, () => Read(c, place));
             }
@@ -148,8 +164,9 @@ namespace Aetherweave
             if (RoomParty.Count == 0) return;
             var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "YearBundle"); bundle = hit.rectTransform; At(hit.rectTransform, 946, 548, new Vector2(0.5f, 0), 100, 150);
             var shade = UI.Image(hit.transform, new Color(0, 0, 0, 0.5f), UI.Soft, "Shade"); shade.raycastTarget = false; UI.Place(shade.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(112, 28));
-            Bundle(hit.transform, RoomParty.Count, new Vector2(0.5f, 0), new Vector2(0, 30), 116f, tone);   // in a clay jar on the floor by the window
-            var jar = Raw(hit.transform, "jar", tone); UI.Place(jar.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(74, 78));
+            var jar = Raw(hit.transform, "jar", tone); UI.Place(jar.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(78, 83));   // a clay jar on the floor by the window: its back, the reeds, then its front
+            Bundle(hit.transform, RoomParty.Count, new Vector2(0.5f, 0), new Vector2(0, 40), 112f, tone, 0.3f);
+            var front = Raw(hit.transform, "jar_front", tone); UI.Place(front.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(78, 83));
             UI.Click(hit, () => { if (player == null || !player.Playing) BundleCard("Close", null); });
         }
 
@@ -157,13 +174,14 @@ namespace Aetherweave
         void Shelf()
         {
             int have = 0, all = 0; foreach (var c in Game.OwnedCharacters()) if (Keepsakes.Of(c) != null) { all++; if (Keepsakes.Has(c)) have++; }
+            foreach (var f in TownGifts.All) { all++; if (TownGifts.Has(f)) have++; }
             var hit = UI.Image(stage, new Color(0, 0, 0, 0.001f), UI.White, "AllKeepsakes"); At(hit.rectTransform, 225, 204, new Vector2(0.5f, 1), 124, 212);
             var plate = UI.Image(hit.transform, new Color(0.07f, 0.045f, 0.03f, 0.9f), UI.Pill, "Plate"); plate.raycastTarget = false;
             UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(128, 44));
             var t = UI.Text(plate.transform, "All keepsakes\n" + have + " of " + all, 16, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(t.rectTransform, 4, 1, 4, 2);
-            bool more = false; var shown = YourRoom.Shelf(); foreach (var c in Game.OwnedCharacters()) if (YourRoom.IsNew(c) && !shown.Contains(c)) more = true;
+            bool more = false; var shown = YourRoom.Shelf(); foreach (var t2 in YourRoom.News()) if (!shown.Exists(x => x != null && x.Key == t2.Key)) more = true;
             if (more) New(hit.transform, new Vector2(1, 0), new Vector2(-6, 46));
-            UI.Click(hit, () => { foreach (var c in Game.OwnedCharacters()) YourRoom.Saw(c); CloseCard(); KeepsakesUI.Show(); });
+            UI.Click(hit, () => { foreach (var n in YourRoom.News()) YourRoom.Saw(n); CloseCard(); KeepsakesUI.Show(); });
         }
 
         // ---------- the small card at the foot ----------
@@ -189,12 +207,12 @@ namespace Aetherweave
             r.anchorMin = new Vector2(0, 1); r.anchorMax = new Vector2(1, 1); r.pivot = new Vector2(0.5f, 1); r.offsetMin = new Vector2(left, top - height); r.offsetMax = new Vector2(-right, top);
         }
 
-        void Read(CharacterData c, int place)
+        void Read(YourRoom.Thing c, int place)
         {
             if (player != null && player.Playing) return;
             YourRoom.Saw(c);
-            Card(r => { var h = UI.Node("Holder", r); UI.Place(h, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(190, 190)); Keepsake(h, c, new Vector2(0.5f, 0.5f), 190, 190, Color.white); },
-                Keepsakes.Of(c).name, "From " + c.ShortName, Keepsakes.Line(c), () => KeepsakesUI.Show(other => { YourRoom.Saw(other); YourRoom.Put(place, other); GameRoot.I.Navigate(ScreenId.YourRoom); }));
+            Card(r => { var h = UI.Node("Holder", r); UI.Place(h, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(190, 190)); Keepsake(h, c.Key, new Vector2(0.5f, 0.5f), 190, 190, Color.white); },
+                c.Name, c.From, c.Line, () => KeepsakesUI.Show(other => { YourRoom.Saw(other); YourRoom.Put(place, other); GameRoot.I.Navigate(ScreenId.YourRoom); }));
         }
 
         // ---------- somebody drops by ----------

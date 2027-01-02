@@ -358,7 +358,7 @@ namespace Aetherweave
                 foreach (var c in Game.OwnedCharacters()) if (Game.Card(c.id) == f.hero) { Game.AddBond(c.id, AskerBond); break; }
             s.gold += Beans;
             Game.Commit();
-            return "+" + bond + " bond with " + string.Join(" and ", names.ToArray()) + "  ·  +" + Beans + " beans";
+            return "+" + bond + " bond with " + string.Join(" and ", names.ToArray()) + "  ·  +" + Beans + " beans" + (HearthCity.On && all.Contains(f) ? "  ·  A gift for Your Room" : "");
         }
 
         /// <summary>The answer you gave: Tenoch's bag is the only one that pays.</summary>

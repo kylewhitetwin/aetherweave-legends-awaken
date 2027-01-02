@@ -21,49 +21,73 @@ namespace Aetherweave
 
         // ---------- the keepsakes that stand about ----------
 
-        static bool CanShow(string card, out CharacterData c)
+        /// <summary>Something that can stand about: a hero's keepsake, or what somebody in town gave you (TownGifts).</summary>
+        public class Thing
         {
-            c = null;
-            foreach (var o in Game.OwnedCharacters()) if (Game.Card(o.id) == card) { c = o; break; }
-            return c != null && Keepsakes.Has(c) && !Keepsakes.Returned(c);
+            public readonly CharacterData hero; public readonly Favours.Favour gift;
+            public Thing(CharacterData hero) { this.hero = hero; }
+            public Thing(Favours.Favour gift) { this.gift = gift; }
+            /// <summary>In the save, and its picture's name in Resources/Keepsakes.</summary>
+            public string Key { get { return gift != null ? Town + gift.id : Game.Card(hero.id); } }
+            public string Name { get { return gift != null ? TownGifts.Name(gift.id) : Keepsakes.Of(hero).name; } }
+            public string From { get { return "From " + (gift == null ? hero.ShortName : gift.asker != null && gift.asker.StartsWith("The ") ? "the " + gift.asker.Substring(4) : Favours.AskerName(gift)); } }
+            public string Line { get { return gift != null ? TownGifts.Line(gift.id) : Keepsakes.Line(hero); } }
+        }
+        const string Town = "town_";
+
+        /// <summary>Everything you could put out, the heroes' first.</summary>
+        static List<Thing> Mine()
+        {
+            var l = new List<Thing>(); var own = Game.OwnedCharacters();
+            foreach (var k in Keepsakes.All) { var c = own.Find(o => Game.Card(o.id) == k.hero); if (c != null && Keepsakes.Has(c) && !Keepsakes.Returned(c)) l.Add(new Thing(c)); }
+            foreach (var f in TownGifts.All) if (TownGifts.Has(f)) l.Add(new Thing(f));
+            return l;
         }
 
-        /// <summary>The eight places, each a hero or null. What you chose stays; an empty place takes the next keepsake you have.</summary>
-        public static List<CharacterData> Shelf()
+        /// <summary>The eight places, each a thing or null. What you chose stays; an empty place takes the next thing you have.</summary>
+        public static List<Thing> Shelf()
         {
             var s = Game.Save; if (s.roomShelf == null) s.roomShelf = new List<string>();
             while (s.roomShelf.Count < Places) s.roomShelf.Add("");
-            var l = new List<CharacterData>(); var used = new HashSet<string>();
-            for (int i = 0; i < Places; i++) { CharacterData c; if (s.roomShelf[i] == "" || !CanShow(s.roomShelf[i], out c) || !used.Add(s.roomShelf[i])) c = null; l.Add(c); }
-            foreach (var k in Keepsakes.All)
+            var mine = Mine(); var l = new List<Thing>(); var used = new HashSet<string>();
+            for (int i = 0; i < Places; i++) { var t = s.roomShelf[i] == "" ? null : mine.Find(m => m.Key == s.roomShelf[i]); l.Add(t != null && used.Add(t.Key) ? t : null); }
+            foreach (var t in mine)
             {
-                int free = l.IndexOf(null); CharacterData c;
-                if (free < 0) break;
-                if (used.Contains(k.hero) || !CanShow(k.hero, out c)) continue;
-                used.Add(k.hero); l[free] = c; s.roomShelf[free] = k.hero;
+                int free = l.IndexOf(null); if (free < 0) break;
+                if (!used.Add(t.Key)) continue;
+                l[free] = t; s.roomShelf[free] = t.Key;
             }
             return l;
         }
 
-        /// <summary>Puts his keepsake in a place. If it stood somewhere else, the two change places.</summary>
-        public static void Put(int place, CharacterData c)
+        /// <summary>Puts it in a place. If it stood somewhere else, the two change places.</summary>
+        public static void Put(int place, Thing t)
         {
-            Shelf(); var l = Game.Save.roomShelf; string card = Game.Card(c.id); int was = l.IndexOf(card);
+            Shelf(); var l = Game.Save.roomShelf; int was = l.IndexOf(t.Key);
             if (was >= 0) l[was] = l[place];
-            l[place] = card;
+            l[place] = t.Key;
             Game.Commit();
         }
 
-        /// <summary>You haven't looked at it since he gave it to you.</summary>
-        public static bool IsNew(CharacterData c)
+        /// <summary>You haven't looked at it since you got it.</summary>
+        public static bool IsNew(Thing t)
         {
             var s = Game.Save;
-            return s.roomReady && !TestMode.On && c != null && Keepsakes.Has(c) && !s.roomSeen.Contains(Game.Card(c.id));
+            return s.roomReady && !TestMode.On && t != null && (t.gift != null ? TownGifts.Has(t.gift) : Keepsakes.Has(t.hero)) && !s.roomSeen.Contains(t.Key);
         }
 
-        public static bool AnyNew { get { return Game.OwnedCharacters().Exists(IsNew); } }
+        /// <summary>Everything you haven't looked at.</summary>
+        public static List<Thing> News()
+        {
+            var l = new List<Thing>(); if (!Game.Save.roomReady || TestMode.On) return l;
+            foreach (var c in Game.OwnedCharacters()) { var t = new Thing(c); if (Keepsakes.Has(c) && IsNew(t)) l.Add(t); }
+            foreach (var f in TownGifts.All) { var t = new Thing(f); if (IsNew(t)) l.Add(t); }
+            return l;
+        }
 
-        public static void Saw(CharacterData c) { if (!IsNew(c)) return; Game.Save.roomSeen.Add(Game.Card(c.id)); Game.Commit(); }
+        public static bool AnyNew { get { return News().Count > 0; } }
+
+        public static void Saw(Thing t) { if (!IsNew(t)) return; Game.Save.roomSeen.Add(t.Key); Game.Commit(); }
 
         /// <summary>The first time: what you already have isn't news.</summary>
         public static void Enter()
@@ -71,6 +95,7 @@ namespace Aetherweave
             var s = Game.Save; if (s.roomReady || TestMode.On) return;   // Test mode shows every keepsake: none of that counts
             s.roomReady = true;
             foreach (var c in Game.OwnedCharacters()) if (Keepsakes.Has(c) && !s.roomSeen.Contains(Game.Card(c.id))) s.roomSeen.Add(Game.Card(c.id));
+            foreach (var f in TownGifts.All) if (TownGifts.Has(f) && !s.roomSeen.Contains(Town + f.id)) s.roomSeen.Add(Town + f.id);
             Game.Commit();
         }
 

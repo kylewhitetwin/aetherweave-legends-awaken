@@ -8,7 +8,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// Your birthday party in Your Room (RoomParty has the rules): the guests behind a laid table, a garland above, the wish, and the year
-    /// bundle. The garland, table, food and reeds are stand-ins in Resources/Hearth/Party (Tools/art/party/props.py) until Muse paints them.
+    /// bundle. Muse painted the garland, table, food and reeds (Resources/Hearth/Party, cut and laid out by Tools/art/party/from_muse.py).
     /// </summary>
     public partial class YourRoomScreen
     {
@@ -22,6 +22,8 @@ namespace Aetherweave
         {
             var r = UI.Node(name, parent).gameObject.AddComponent<RawImage>(); r.texture = Prop(name); r.color = tint; r.raycastTarget = false; return r;
         }
+
+        static float Shape(RawImage r) { return r.texture != null && r.texture.width > 0 ? r.texture.height / (float)r.texture.width : 0.15f; }
 
         // where they stand with 1 to 6 guests, tallest first, across 1280
         [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] static readonly float[][] seats =
@@ -38,7 +40,7 @@ namespace Aetherweave
             partyBox = UI.Fill(UI.Node("Party", root)); partyBox.SetSiblingIndex(1);   // over the room, under the way back and the title
             var veil = UI.Image(partyBox, new Color(0, 0, 0, 0.001f), UI.White, "Veil"); UI.Fill(veil.rectTransform); veil.raycastTarget = true;   // the room waits behind the table
             float f = H / 720f, wide = Mathf.Clamp(W / (1280f * f), 1f, 1.22f); var dim = night ? new Color(0.84f, 0.82f, 0.86f, 1f) : Color.white;
-            var garland = Raw(partyBox, "garland", dim); UI.Place(garland.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, W * 110f / 1280f));
+            var garland = Raw(partyBox, "garland", dim); UI.Place(garland.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, W * Shape(garland)));
             // the tall ones stand at the sides and behind, the small ones in front in the middle
             var guests = RoomParty.Guests();
             guests.Sort((a, b) => { int d = HearthScene.Tall(b).CompareTo(HearthScene.Tall(a)); return d != 0 ? d : string.CompareOrdinal(a.id, b.id); });
@@ -52,9 +54,9 @@ namespace Aetherweave
                 g.rt = Figure(partyBox, c, x, 126f * f, size, () => PartySpeak(g)); g.at = g.rt.anchoredPosition; g.tall = size;
                 party.Add(g);
             }
-            var table = Raw(partyBox, "table", dim); UI.Place(table.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(W, 160f * f));
-            var food = Raw(partyBox, "food", dim); UI.Place(food.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 80f * f), new Vector2(1140f * f, 112f * f));
-            if (RoomParty.Count > 0 && RoomParty.Wished) Bundle(partyBox, RoomParty.Count, new Vector2(0.5f, 0), new Vector2(408f * f, 84f * f), 118f * f, dim);
+            var table = Raw(partyBox, "table", dim); UI.Place(table.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, 172f * f), new Vector2(W, W * Shape(table)));   // its far edge stays put, the cloth runs off the screen
+            var food = Raw(partyBox, "food", dim); UI.Place(food.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 112f * f), new Vector2(1140f * f, 1140f * f * Shape(food)));
+            if (RoomParty.Count > 0 && RoomParty.Wished) Bundle(partyBox, RoomParty.Count, new Vector2(0.5f, 0), new Vector2(575f * f, 112f * f), 125f * f, dim);
             PartyButtons();
             if (party.Count > 0) PartySpeak(party[party.Count - 1]);
         }
@@ -109,7 +111,7 @@ namespace Aetherweave
             {
                 float k = (t - i * 0.21f) / 3.4f; if (k < 0f) continue; k %= 1f;
                 var p = puffs[i]; if (p == null) continue;
-                p.rectTransform.anchoredPosition = new Vector2((180f + Mathf.Sin(k * 5f + i) * 16f * k) * f, (142f + 430f * k) * f);
+                p.rectTransform.anchoredPosition = new Vector2((180f + Mathf.Sin(k * 5f + i) * 16f * k) * f, (222f + 400f * k) * f);
                 p.rectTransform.localScale = Vector3.one * f * (0.6f + 2.4f * k);
                 p.color = new Color(0.97f, 0.93f, 0.86f, 0.95f * Mathf.Min(1f, k * 9f) * Mathf.Pow(1f - k, 0.7f));
             }
@@ -132,10 +134,10 @@ namespace Aetherweave
         }
 
         /// <summary>The reeds, one for each year, fanned a little, with the red cord and its jade bead. bottom middle at the spot.</summary>
-        static RectTransform Bundle(Transform parent, int n, Vector2 corner, Vector2 at, float tall, Color tint)
+        static RectTransform Bundle(Transform parent, int n, Vector2 corner, Vector2 at, float tall, Color tint, float spread = 0.62f)
         {
             var b = UI.Node("Bundle", parent); UI.Place(b, corner, new Vector2(0.5f, 0), at, new Vector2(tall * 0.8f, tall));
-            int shown = Mathf.Clamp(n, 1, 13); float wide = tall * 0.095f, step = Mathf.Min(wide * 0.98f, tall * 0.62f / shown);
+            int shown = Mathf.Clamp(n, 1, 13); float wide = tall * 0.12f, step = Mathf.Min(wide * 0.9f, tall * spread / shown);
             for (int i = 0; i < shown; i++)
             {
                 float off = i - (shown - 1) * 0.5f;
@@ -145,7 +147,7 @@ namespace Aetherweave
             }
             var cord = UI.Image(b, new Color32(184, 52, 42, 255), UI.White, "Cord"); cord.raycastTarget = false; cord.color *= tint;
             UI.Place(cord.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, tall * 0.45f), new Vector2(step * shown + wide * 0.35f, tall * 0.07f));
-            var knot = Raw(b, "knot", tint); UI.Place(knot.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, tall * 0.5f), new Vector2(tall * 0.24f, tall * 0.3f));
+            var knot = Raw(b, "knot", tint); UI.Place(knot.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, tall * 0.52f), new Vector2(tall * 0.36f, tall * 0.36f * Shape(knot)));
             return b;
         }
 
