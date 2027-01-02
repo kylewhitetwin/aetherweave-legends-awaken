@@ -1033,14 +1033,14 @@ def battle():
 
 
 def boss():
-    """The boss: the conflict theme at a giant's walk. D minor, 4/4 at 84, steps are beats, 48 bars. Something huge comes closer; the world theme tries to
-    break through (12), is crushed (15), tries again with friends (24), is crushed (27), and the third time it holds (32). Meant as a draft for a full band."""
-    p = Piece(60 / 84, 4, 48, .8)
+    """The boss: the conflict theme at a giant's walk. D minor, 4/4 at 84, steps are beats, 54 bars. Something huge comes closer; the world theme tries to
+    break through (12), is crushed (15), tries again with friends (24), is crushed (27), then the danger theme itself turns into it (32, Kyle: bridge them; A-D backwards is the D-A of the world's answer) and it holds, in its own key (38). Meant as a draft for a full band."""
+    p = Piece(60 / 84, 4, 54, .8)
     G = lambda *a: Hits(*a)
     big = G(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); deep = G(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); hand = G(ETH + 'hand/*_f_*.wav', ETH + 'hand/*_mp_*.wav'); stick = G(ETH + 'sticks/*_f_*.wav', ETH + 'sticks/*_mf_*.wav')
     gran = G(MEM + 'Bass Drum 2/bassdrum_hit_f.wav', MEM + 'Bass Drum 2/bassdrum_hit_ff.wav'); log = G(PERC + 'varWood/log_drum/slitdrum1_*f_*.wav')
     crash = G(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav'); cresc = G(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav')
-    C = {'Dm': 'D2 A2 F3 A3 D4 F4', 'F': 'F2 C3 F3 A3 C4 F4', 'C': 'C2 G2 E3 G3 C4 E4', 'Bb': 'A#1 F2 D3 A#3 D4 F4', 'Gm': 'G1 G2 D3 A#3 D4 G4', 'A': 'A1 A2 E3 A3 C#4 E4', 'D5': 'D2 A2 D3 A3 D4 A4', 'Eb': 'D#2 A#2 G3 A#3 D#4 G4'}
+    C = {'Dm': 'D2 A2 F3 A3 D4 F4', 'F': 'F2 C3 F3 A3 C4 F4', 'C': 'C2 G2 E3 G3 C4 E4', 'Bb': 'A#1 F2 D3 A#3 D4 F4', 'Gm': 'G1 G2 D3 A#3 D4 G4', 'A': 'A1 A2 E3 A3 C#4 E4', 'D5': 'D2 A2 D3 A3 D4 A4', 'Eb': 'D#2 A#2 G3 A#3 D#4 G4', 'Em': 'E2 B2 G3 B3 E4 G4', 'G': 'G1 D3 G3 B3 D4 G4', 'Am': 'A1 A2 E3 A3 C4 E4', 'D': 'D2 A2 F#3 A3 D4 F#4'}
     T = {k: [n(x) for x in v.split()] for k, v in C.items()}
     HOOK = ((0, 1.), (.667, .6), (1, 1.), (2.667, .6), (3, .9))
 
@@ -1098,16 +1098,24 @@ def boss():
             for who, m, g in (('tbs', T[c][1] + (12 if T[c][1] < 40 else 0), 1.25), ('tbs', T[c][2], 1.05), ('hns', T[c][3], 1.4)): p.play(who, b, st, m, .55, .9 * (.7 + .3 * a), g)
         floor(b, c, .7)
     roll(31, 2, 1.1); p.drum(cresc, 30, 2.6, .9, .34, .1, .4)
-    # 7. the third time it holds: world theme on top, the boss still walking under it
-    p.drum(crash, 32, 0, .95, .34, -.1, .45)
-    for i, c in enumerate(('Dm', 'Bb', 'F', 'C', 'Bb', 'Gm', 'C', 'A')): step(32 + i, 1.); war(32 + i, .85); floor(32 + i, c, .62); low(32 + i, c, .46, .5); bed(32 + i, c, .54, .46, True)
-    W = 'A5:1 D5:3 | A#5:4 | F5:1 C5:3 | G5:4 | D6:2 C6:2 | A#5:2 G5:2 | G5:2 C6:2 | C#6:2 E6:2'
-    p.line('vln', 32, W, .88, 3., art=.98); p.line('fl', 32, W, .78, .8, art=.97); p.line('horn', 32, W, .78, 1.35, -12, art=.97)
-    p.line('tbn', 32, 'A3:1 D4:2 C4:1 | A#3:4 | F3:1 C4:2 A#3:1 | G3:4 | D3:1 F3:2 D3:1 | G3:2 D3:2 | E3:1 G3:3 | A3:4', .78, .9, art=.95); roll(39, 2)
+    # 7. the bridge: the danger theme, tiring; its first two notes turn round; the world's answer; the light
+    for i, c in enumerate(('Dm', 'F', 'Dm', 'Am', 'D', 'D')):
+        b = 32 + i; step(b, (1., .85, .6, .45, .5, .7)[i]); bed(b, c, .42 + .035 * i, .5 + .03 * i, i > 2)
+        if i < 2: war(b, .7 - .25 * i, False); low(b, c, .4, .4)
+        p.play('cb', b, 0, T[c][0] if T[c][0] >= 28 else T[c][0] + 12, 4.2, .45, .7, att=.12)
+    p.line('tbn', 32, 'A3:1 D4:2 C4:1 | A3:4', .74, 1.2, art=.96); p.line('horn', 32, 'A3:1 D4:2 C4:1 | A3:4 | A3:1 D4:2 A3:1 | E4:4', .7, 1.4, art=.97)
+    p.line('vln', 34, '-:1 D5:2 A4:1 | E5:4 | D5:1 A4:1 F#5:2 | F#5:2 G5:1 A5:1', .6, 1.9, to=.84, art=.98); p.line('fl', 34, '-:1 D5:2 A4:1 | E5:4 | D5:1 A4:1 F#5:2 | F#5:2 G5:1 A5:1', .6, .8, to=.76, art=.98)
+    p.line('horn', 36, 'D4:1 A3:1 F#4:2 | F#4:4', .7, 1.1, to=.82, art=.97); war(36, .4, False); war(37, .6, False); roll(37, 2); p.drum(cresc, 36, 2.6, .9, .34, .1, .4)
+    # it holds: the world theme in its own key, E minor to G, and the danger's own tune bent to go with it
+    p.drum(crash, 38, 0, .95, .34, -.1, .45)
+    for i, c in enumerate(('Em', 'C', 'G', 'G', 'Am', 'C', 'G', 'A')): step(38 + i, 1.); war(38 + i, .85); floor(38 + i, c, .62); low(38 + i, c, .46, .5); bed(38 + i, c, .54, .46, True)
+    W = 'F#5:1 B4:1 G5:2 | G5:4 | B4:1 F#5:1 E5:1 D5:1 | B4:4 | D5:1 A4:1 E5:2 | E5:4 | E5:1 B5:1 A5:1 G5:1 | E5:2 C#5:2'
+    p.line('vln', 38, W, .88, 3., art=.98); p.line('fl', 38, W, .78, .8, art=.97); p.line('horn', 38, W, .78, 1.35, -12, art=.97)
+    p.line('tbn', 38, 'B2:1 E3:2 D3:1 | C3:4 | B2:1 D3:2 C3:1 | B2:4 | A2:1 E3:2 D3:1 | C3:4 | D3:1 G3:2 D3:1 | A3:4', .78, .9, art=.95); roll(45, 2)
     # 8. everybody against it; the last note stays open, and it is still coming
-    p.drum(crash, 40, 0, .95, .34, .1, .45)
-    for i in range(8): c = ch[8 + i] if i < 7 else 'D5'; step(40 + i, 1.15); war(40 + i, 1.); floor(40 + i, c, .7); low(40 + i, c, .54, .6); bed(40 + i, c, .58, .44, True); horns(40 + i, c, .74, .34)
-    p.line('horn', 40, T2, .92, 1.5, art=.96); p.line('tpt', 40, T2, .88, 1.15, art=.95); p.line('vln', 40, T2, .82, 1.35, 12, art=.97); p.line('tbn', 40, T2, .84, .9, -12, art=.96)
+    p.drum(crash, 46, 0, .95, .34, .1, .45)
+    for i in range(8): c = ch[8 + i] if i < 7 else 'D5'; step(46 + i, 1.15); war(46 + i, 1.); floor(46 + i, c, .7); low(46 + i, c, .54, .6); bed(46 + i, c, .58, .44, True); horns(46 + i, c, .74, .34)
+    p.line('horn', 46, T2, .92, 1.5, art=.96); p.line('tpt', 46, T2, .88, 1.15, art=.95); p.line('vln', 46, T2, .82, 1.35, 12, art=.97); p.line('tbn', 46, T2, .84, .9, -12, art=.96)
     return p.mix.master(1.6, target=-15.5, drive=1.15, low=1., air=.4)
 
 
