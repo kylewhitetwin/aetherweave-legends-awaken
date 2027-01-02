@@ -6,7 +6,8 @@ namespace Aetherweave
     /// <summary>
     /// The Threadbound (Kyle, 1 Jan 2027: "battles against shadow versions of all the heroes"): Starlit Ascent's enemies. The tower weaves
     /// them from the threads that tie each hero to the Weaver; they are copies, never the heroes themselves. Each fights with the hero's
-    /// real attack, Skill, Ultimate, class and personality, and fills his energy the same way; Ascension passives are the heroes' own.
+    /// real attack, Skill, Ultimate, class and personality, and fills his energy the same way; the floor says how
+    /// high his moves are levelled, which of his Ascension boosts are open and which formation the team stands in (StageData.thread...).
     /// What is different on their side, so that it stays fair to the player:
     /// - poison and burns hurt a hero at the start of his turn but never finish him off; paralysis is a stun or nothing;
     /// - a Threadbound who taunts has to be hit first by moves that pick one target (a seal ends it, and moves that hit everybody don't care);
@@ -16,7 +17,7 @@ namespace Aetherweave
     {
         bool countering;   // a counterattack is being struck
 
-        BattleUnit ShadowUnit(EnemyData e, int i, int count, float pw, float pa)
+        BattleUnit ShadowUnit(EnemyData e, int i, float pw, float pa)
         {
             var c = e.bossHero; var st = Game.BaseStats(c, cfg, stage.level, 0, 0);
             float hp = Mathf.Round(st.hp * e.hpMultiplier * pw);
@@ -25,17 +26,17 @@ namespace Aetherweave
                 uid = uidCounter++, isHero = false, hero = c, enemy = e, name = e.displayName, element = c.element, level = stage.level,
                 maxHp = hp, hp = hp, atk = Mathf.Round(st.atk * e.atkMultiplier * pa), def = Mathf.Round(st.def * Mathf.Max(0.1f, e.defMultiplier)), spd = st.spd,
                 ultCost = cfg.UltimateCost(c.ultimate), energy = 0f, cls = c.Class, sub = c.personality, pure = ClassInfo.Of(c.personality) == c.Class,
-                slot = i, isBoss = e.isBoss, backRow = i >= ShadowFront(count), cameAt = round
+                slot = i, isBoss = e.isBoss, backRow = i >= BattleConfig.FrontCount(stage.ThreadFormation), cameAt = round,
+                atkMul = cfg.MoveMultiplier(MoveKind.Attack, stage.threadMoves), skillMul = cfg.MoveMultiplier(MoveKind.Skill, stage.threadMoves), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, stage.threadMoves),
+                milestones = Mathf.Clamp(e.isBoss ? Mathf.Max(stage.threadBoosts, stage.threadLeaderBoosts) : stage.threadBoosts, 0, 3)
             };
         }
-
-        /// <summary>How many of a Threadbound team stand in front: the first two of up to four, the first three of five.</summary>
-        public static int ShadowFront(int count) { return count <= 4 ? Mathf.Min(2, count) : 3; }
 
         void ShadowsArrive()
         {
             var team = enemies.FindAll(x => x.Shadow);
-            if (team.Count > 0) ClassPassives(team);
+            if (team.Count == 0) return;
+            FormationBonus(team, stage.ThreadFormation); StartWards(team); ClassPassives(team);
         }
 
         /// <summary>The Threadbound who hold this hero's single-target moves on themselves.</summary>

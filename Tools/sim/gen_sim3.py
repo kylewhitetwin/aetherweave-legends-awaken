@@ -19,7 +19,7 @@ for t in d['towers']:
     o.append(f'var {t["id"]}=new List<StageData>(); var {t["id"]}E=new List<string>();')
     for f in t['floors']:
         w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in f['waves'])
-        o.append(f'{{var x=new StageData(); x.level={f["level"]}; x.enemyPower={f.get("power",1)}f; x.enemyAttack={f.get("attack",1)}f; x.isBoss={str(len(t["floors"])>0 and (t["floors"].index(f)+1)%5==0).lower()}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
+        o.append(f'{{var x=new StageData(); x.level={f["level"]}; x.enemyPower={f.get("power",1)}f; x.enemyAttack={f.get("attack",1)}f; x.threadMoves={f.get("moves",1)}; x.threadBoosts={f.get("boosts",0)}; x.threadLeaderBoosts={f.get("leaderBoosts",0)}; x.threadArrowLine={str(f.get("formation")=="ArrowLine").lower()}; x.isBoss={str(len(t["floors"])>0 and (t["floors"].index(f)+1)%5==0).lower()}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
 o.append('var trials=new List<StageData>(); var trialN=new List<string>();')
 # every event's fights; the first event's go by their mission id (b01), the others' by event and id (weighing:b01)
 EVM=[(m['id'] if i==0 else e['id']+':'+m['id'],m) for i,e in enumerate(d['events']) for m in e['missions']]

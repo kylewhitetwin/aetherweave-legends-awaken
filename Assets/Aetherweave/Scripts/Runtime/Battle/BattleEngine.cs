@@ -311,8 +311,22 @@ namespace Aetherweave
                     backRow = (h.slot >= 0 ? h.slot : i) >= BattleConfig.FrontCount(formation)
                 });
             }
-            // formation bonuses: Shield Wall's front row takes less damage; Arrow Line's back row heals more
-            foreach (var u in heroes)
+            FormationBonus(heroes, formation);
+            // Ascension passives: every ally starts with a Ward
+            StartWards(heroes);
+            ClassPassives(heroes);
+        }
+
+        void StartWards(List<BattleUnit> side)
+        {
+            if (side.Exists(u => { var m = Milestone(u, 2); return m != null && m.startWard; }))
+                foreach (var a in side) a.wardTurns = cfg.wardTurns;
+        }
+
+        /// <summary>Shield Wall's front row takes less damage; Arrow Line's back row hits and heals harder. For both sides (the Threadbound).</summary>
+        void FormationBonus(List<BattleUnit> side, Formation formation)
+        {
+            foreach (var u in side)
             {
                 if (formation == Formation.ShieldWall && !u.backRow) u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.shieldWallFrontReduction);
                 if (formation == Formation.ArrowLine && u.backRow)
@@ -325,10 +339,6 @@ namespace Aetherweave
                     u.atk *= 1f + cfg.arrowLineBackAtk;
                 }
             }
-            // Ascension passives: every ally starts with a Ward
-            if (heroes.Exists(u => { var m = Milestone(u, 2); return m != null && m.startWard; }))
-                foreach (var a in heroes) a.wardTurns = cfg.wardTurns;
-            ClassPassives(heroes);
         }
 
         /// <summary>What a team's classes and personalities give it from the start: the player's own, and the Threadbound's.</summary>
@@ -363,8 +373,9 @@ namespace Aetherweave
         public readonly List<BattleEvent> turnStart = new List<BattleEvent>();
         /// <summary>The once-per-battle save (Ollin's third milestone) has been used.</summary>
         public bool regrowSaveUsed;
+        bool shadowSaveUsed;
 
-        static MilestoneData Milestone(BattleUnit u, int n) { return u != null && u.isHero && u.hero != null && u.milestones >= n ? u.hero.milestones : null; }
+        static MilestoneData Milestone(BattleUnit u, int n) { return u != null && u.hero != null && u.milestones >= n ? u.hero.milestones : null; }
 
         void GiveRegrowth(BattleUnit src, ActionKind move, float share, int turns, BattleEffect fx, List<BattleEvent> ev)
         {
@@ -407,10 +418,10 @@ namespace Aetherweave
         /// <summary>Ollin's third milestone: once a battle, a hero under his Regrowth who would fall holds on at 1 HP.</summary>
         bool RegrowSave(BattleUnit t, List<BattleEvent> ev)
         {
-            if (regrowSaveUsed || !t.isHero) return false;
+            if (!t.Kit || (t.isHero ? regrowSaveUsed : shadowSaveUsed)) return false;
             var r = t.regrowth.Find(x => { var m = Milestone(x.source, 3); return m != null && m.regrowSave; });
             if (r == null) return false;
-            regrowSaveUsed = true;
+            if (t.isHero) regrowSaveUsed = true; else shadowSaveUsed = true;
             t.hp = 1;
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = r.source, target = t, text = "Held on!" });
             return true;
@@ -497,6 +508,11 @@ namespace Aetherweave
             {
                 var held = Taunters(u);
                 if (held.Count > 0) return held;   // a Threadbound who taunts has to be dealt with first
+                if (u.isHero && enemies.Exists(x => x.Shadow && x.possum))
+                {
+                    // a shadow playing possum is left alone while anyone else stands, as the heroes' own is
+                    var up = (NeedsFront(u, k) ? FrontRow(enemies) : Alive(enemies)).FindAll(x => !Away(x)); if (up.Count == 0) up = Alive(enemies).FindAll(x => !Away(x)); if (up.Count > 0) return up;
+                }
                 if (NeedsFront(u, k)) { var f = FrontRow(Against(u)); if (u.Shadow) foreach (var h in heroes) if (!h.dead && h.taunt > 0 && !f.Contains(h)) f.Add(h); return f; }
             }
             return Alive(Against(u));
@@ -564,7 +580,7 @@ namespace Aetherweave
             {
                 var e = w.enemies[i];
                 if (e == null) continue;
-                if (e.threadbound && e.bossHero != null) { enemies.Add(ShadowUnit(e, i, w.enemies.Count, pw, pa)); continue; }
+                if (e.threadbound && e.bossHero != null) { enemies.Add(ShadowUnit(e, i, pw, pa)); continue; }
                 float hp = e.hpMultiplier * cfg.EnemyHp(lv) * pw;
                 enemies.Add(new BattleUnit
                 {
@@ -608,7 +624,7 @@ namespace Aetherweave
             stamp++;
             totalTurns++;
             if (current.cooldown > 0) current.cooldown--;
-            if (current.isHero && current.backRow && formation == Formation.ArrowLine && cfg.arrowLineBackEnergyPerTurn > 0) GainEnergy(current, cfg.arrowLineBackEnergyPerTurn);
+            if (current.Kit && current.backRow && (current.isHero ? formation : stage.ThreadFormation) == Formation.ArrowLine && cfg.arrowLineBackEnergyPerTurn > 0) GainEnergy(current, cfg.arrowLineBackEnergyPerTurn);
             current.defending = false; // a guard lasts until the defender's next turn
             current.counter = false; current.counterAll = false;
             if (current.regrowth.Count > 0) TickRegrowth(current, turnStart);
@@ -1503,7 +1519,7 @@ namespace Aetherweave
                     bool did = true;
                     if (a.ultSealed > 0) a.ultSealed = 0;
                     else if (a.sealLeft > 0) a.sealLeft = 0;
-                    else if (a.isHero && a.poisonTurns > 0) { a.poisonTurns = 0; a.poison = a.rot = 0f; }
+                    else if (a.Kit && a.poisonTurns > 0) { a.poisonTurns = 0; a.poison = a.rot = 0f; }
                     else
                     {
                         StatusEffect worst = null;
@@ -1595,7 +1611,7 @@ namespace Aetherweave
             a.damageDealt += dmg;
             if (t.Kit) t.energy = Mathf.Min(t.ultCost, t.energy + cfg.energyWhenHit);
             if (crit && a.Kit && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);
-            if (crit && a.isHero) MsCrit(a, ev);
+            if (crit && a.Kit) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (Yields(t)) return dmg;
             if (t.feathers > 0 && a.isHero && t.hp > 0) LoseFeather(t, ev);

@@ -141,7 +141,7 @@ namespace Aetherweave
             if (u == null || GameRoot.I == null || GameRoot.I.ModalOpen) return;
             if (OnCard != null && !OnCard()) return;
             var m = GameRoot.I.Modal(1180); GameRoot.ModalTitle(m, u.name);
-            var marks = Marks(u); int rows = Mathf.Max(1, marks.Count); bool big = u.isBoss && !u.Kit && Cfg != null && Cfg.bossSpecialEvery > 0 && u.enemy != null; const float Row = 76f; float lines = 128f + Mathf.Min(rows, 6) * Row + (big ? 92f : 0f) + (u.Kit ? 104f : 0f), high = Mathf.Max(430f, lines);
+            var marks = Marks(u); int rows = Mathf.Max(1, marks.Count); bool big = u.isBoss && !u.Kit && Cfg != null && Cfg.bossSpecialEvery > 0 && u.enemy != null; const float Row = 76f; float lines = 128f + Mathf.Min(rows, 6) * Row + (big ? 92f : 0f) + (u.Kit ? 104f : 0f) + (u.Shadow ? 42f : 0f), high = Mathf.Max(430f, lines);
             var body = UI.Node("Body", m); UI.Size(body, 1100, high);
             var art = UI.Image(body, u.Tint, u.Art, "Art"); art.preserveAspect = true; art.raycastTarget = false; UI.Place(art.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0), new Vector2(360, Mathf.Min(high, 560f)));
             const float X = 390f, Wide = 700f; float y = 0f;
@@ -165,6 +165,11 @@ namespace Aetherweave
             {
                 Rule(body, X, y, Wide); y += 10; var cfg = Cfg; Put(UI.Text(body, "Skill   <color=#ffd970>" + (u.hero.skill != null ? u.hero.skill.name : "") + "</color>" + (u.cooldown > 0 ? "   ready in " + u.cooldown + (u.cooldown == 1 ? " turn" : " turns") : "   ready"), 27, UI.Ink, TextAnchor.MiddleLeft), X, y, Wide, 38);
                 int pct = u.ultCost > 0 ? Mathf.Clamp(Mathf.FloorToInt(u.energy / u.ultCost * 100f), 0, 100) : 0; Put(UI.Text(body, "Ultimate   <color=#ffd970>" + (u.hero.ultimate != null ? u.hero.ultimate.name : "") + "</color>   " + (pct >= 100 ? "ready" : pct + "% charged"), 27, UI.Ink, TextAnchor.MiddleLeft), X, y + 42, Wide, 38);
+                if (u.Shadow && eng != null)   // what the tower gave him (Kyle, 1 Jan: the boosts must be there to see)
+                {
+                    var bk = MilestoneBook.Of(u.hero.id); string has = bk == null || u.milestones <= 0 ? "no Ascension boosts" : "Skill boost" + (u.milestones > 1 ? ", " + bk.passive : "") + (u.milestones > 2 ? ", Ultimate boost" : "");
+                    Put(UI.Text(body, "Boosts   <color=#c9a4ff>Moves level " + eng.stage.threadMoves + "</color>   " + has, 27, UI.Ink, TextAnchor.MiddleLeft), X, y + 84, Wide, 38);
+                }
             }
             UI.Size(UI.Button(m, "Back to the fight", GameRoot.I.CloseModal, BtnStyle.Gold, 32), 460, 100);
         }

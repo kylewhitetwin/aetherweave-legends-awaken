@@ -10,7 +10,7 @@ namespace Aetherweave
     /// on every floor he has cleared, curtains down above, steps from one ledge to the next, and his hero on the floor that comes next with
     /// its enemies waiting at the door. Starlit Ascent stands by night and its doors hold the Threadbound; Prism Spire by day, each door
     /// in its floor's colour. Right: the floor he looks at. Coming back after a win, the torches light and the hero climbs.
-    /// Laid out on a 1920x1080 frame from its top-left corner, like the Serpent Roots. The stone is Resources/BattleHud/tower_*.png
+    /// Starlit has 100 floors: only those in sight are built. Laid out on a 1920x1080 frame from its top-left corner, like the Serpent Roots. The stone is Resources/BattleHud/tower_*.png
     /// (Tools/art/tower/bake_tower.py).
     /// </summary>
     public partial class TowerScreen : GameScreen
@@ -40,8 +40,8 @@ namespace Aetherweave
 
         class Tier { public RectTransform rt, folk; public Image lit, mark; public Image[] flames; public Text no; public float top, high; public bool boss; public int side; }
         readonly List<Tier> tiers = new List<Tier>();
-        RectTransform frame, content, hero, panel; ScrollRect scroll; Material bound; Image[] beads; Image sel;
-        int cleared, folkFrom = -1, folkTo = -1;
+        RectTransform frame, content, stones, hero, panel; int litTo; bool boosts; ScrollRect scroll; Material bound; Image[] beads; Image sel;
+        int cleared, from = 0, to = -1;
         float climb = -1f; int climbTo; bool burned;
 
         static void At(RectTransform rt, float x, float y, float w, float h) { ResultsUI.At(rt, x, y, w, h); }
@@ -54,7 +54,7 @@ namespace Aetherweave
         public override void Build()
         {
             if (t == null || t.floors.Count == 0) { GameRoot.I.Navigate(ScreenId.Events); return; }
-            tiers.Clear(); folkFrom = folkTo = -1; climb = -1f; hero = null;
+            tiers.Clear(); from = 0; to = -1; climb = -1f; hero = null;
             cleared = TowerSys.Cleared(t);
             int stood; if (!stoodAt.TryGetValue(t.id, out stood)) stood = cleared;
             bool rises = cleared == stood + 1 && !Settings.ReduceMotion; stoodAt[t.id] = cleared;
@@ -86,28 +86,12 @@ namespace Aetherweave
             UI.Place(content, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(ViewW, y + Foot));
             scroll.content = content; scroll.viewport = view; scroll.horizontal = false; scroll.movementType = ScrollRect.MovementType.Elastic; scroll.scrollSensitivity = 60; scroll.decelerationRate = 0.12f;
 
-            string hour = Day ? "day_" : "night_"; for (int i = 0; i < n; i++) tiers.Add(null);
             var shade = Pic(content, UI.Soft, -120, Sky - 90, ViewW + 240, y - Sky + 260, "Shade"); shade.color = new Color(0, 0, 0, Day ? 0.35f : 0.6f);
             var foot = Pic(content, UI.White, 30, y, ViewW - 60, Foot + 400, "Foot"); foot.color = Day ? new Color(0.20f, 0.15f, 0.11f, 1f) : new Color(0.05f, 0.05f, 0.09f, 1f);
+            stones = UI.Node("Floors", content); At(stones, 0, 0, ViewW, y); litTo = lit;
+            for (int i = 0; i < n; i++) tiers.Add(null);
             float top = Sky;
-            for (int i = n - 1; i >= 0; i--)
-            {
-                int idx = i; var f = t.floors[i]; var r = new Tier { boss = Boss(i), top = top, side = i % 2 == 0 ? 1 : -1 }; r.high = r.boss ? BossH : FloorH; tiers[i] = r;
-                r.rt = UI.Node("Floor" + (i + 1), content); At(r.rt, 0, top, ViewW, r.high); top += r.high;
-                string kind = (r.boss ? "boss_" : "floor_") + hour;
-                var dark = Turned(Pic(r.rt, Stone(kind + "dark"), 0, 0, ViewW, r.high, "Dark"), r); UI.Click(dark, () => Pick(idx), true);
-                r.lit = Turned(Pic(r.rt, Stone(kind + "lit"), 0, 0, ViewW, r.high, "Lit"), r);
-                // the light that moves: one glow to each torch, and his element in the doorway of a one-element tower
-                float tx = r.boss ? 151f : 115f, ty = r.high - (r.boss ? 150f : 120f); r.flames = new Image[3];
-                for (int k = 0; k < 2; k++) { r.flames[k] = Pic(r.rt, UI.Soft, Mid + (k == 0 ? -tx : tx) - 110, ty - 110, 220, 220, "Glow"); r.flames[k].color = new Color(1f, 0.55f, 0.2f, 0f); }
-                if (Day)
-                {
-                    var c = ElementInfo.Color(f.requiredElement); var g = Pic(r.rt, UI.Soft, Mid - 130, r.high - (r.boss ? 250 : 190), 260, r.boss ? 290 : 220, "Element"); g.color = new Color(c.r, c.g, c.b, 0.62f); r.flames[2] = g;
-                }
-                r.folk = UI.Node("Folk", r.rt); UI.Fill(r.folk);
-                Number(r, i, idx < lit);
-                SetLit(r, i < lit ? 1f : 0f);
-            }
+            for (int i = n - 1; i >= 0; i--) { var r = new Tier { boss = Boss(i), top = top, side = i % 2 == 0 ? 1 : -1 }; r.high = r.boss ? BossH : FloorH; tiers[i] = r; top += r.high; }
             hero = UI.Node("Climber", content); UI.Place(hero, new Vector2(0, 1), new Vector2(0.5f, 0), Stand(Mathf.Min(lit, n - 1)), new Vector2(178, 178));
             var who = Climber();
             if (who != null && lit < n || who != null && cleared >= n) { var at = new ResultsUI.Hero { c = who, costume = Game.Owned(who.id) != null ? Game.Owned(who.id).costume : 0 }; var halo = Pic(hero, UI.Soft, -60, -40, 300, 260, "Halo"); halo.color = new Color(1f, 0.74f, 0.36f, 0.6f); ResultsUI.Figure(hero, at, "idle", 89, 178, 178, 0, false, Color.white); }
@@ -119,6 +103,26 @@ namespace Aetherweave
                 q.anchoredPosition = Vector2.zero; q.sizeDelta = lies ? new Vector2(0, 4) : new Vector2(4, 0);
             }
             MoveMark();
+        }
+
+        /// <summary>Builds one floor. Only the floors in sight stand (a hundred would be too many at once): see StepFloors.</summary>
+        void Raise(int i)
+        {
+            int idx = i; var f = t.floors[i]; var r = tiers[i]; string hour = Day ? "day_" : "night_", kind = (r.boss ? "boss_" : "floor_") + hour;
+            r.rt = UI.Node("Floor" + (i + 1), stones); At(r.rt, 0, r.top, ViewW, r.high);
+            if (i > 0 && tiers[i - 1].rt != null) r.rt.SetAsFirstSibling();   // a lower floor's steps reach over the ledge above it
+            var dark = Turned(Pic(r.rt, Stone(kind + "dark"), 0, 0, ViewW, r.high, "Dark"), r); UI.Click(dark, () => Pick(idx), true);
+            r.lit = Turned(Pic(r.rt, Stone(kind + "lit"), 0, 0, ViewW, r.high, "Lit"), r);
+            // the light that moves: one glow to each torch, and his element in the doorway of a one-element tower
+            float tx = r.boss ? 151f : 115f, ty = r.high - (r.boss ? 150f : 120f); r.flames = new Image[3];
+            for (int k = 0; k < 2; k++) { r.flames[k] = Pic(r.rt, UI.Soft, Mid + (k == 0 ? -tx : tx) - 110, ty - 110, 220, 220, "Glow"); r.flames[k].color = new Color(1f, 0.55f, 0.2f, 0f); }
+            if (Day)
+            {
+                var c = ElementInfo.Color(f.requiredElement); var g = Pic(r.rt, UI.Soft, Mid - 130, r.high - (r.boss ? 250 : 190), 260, r.boss ? 290 : 220, "Element"); g.color = new Color(c.r, c.g, c.b, 0.62f); r.flames[2] = g;
+            }
+            r.folk = UI.Node("Folk", r.rt); UI.Fill(r.folk);
+            Number(r, i, i < litTo); SetLit(r, i < litTo ? 1f : 0f);
+            if (i >= cleared || i >= litTo) Folk(i);
         }
 
         /// <summary>The stone is drawn with its steps on the right; every other floor is turned round.</summary>
@@ -151,19 +155,15 @@ namespace Aetherweave
 
         // ---------- who waits at the doors (only on the floors in sight)
 
-        void StepFolk()
+        void StepFloors()
         {
             if (content == null) return;
-            float y = content.anchoredPosition.y; int a = t.floors.Count, b = -1;
+            float y = content.anchoredPosition.y; int a = tiers.Count, b = -1;
             for (int i = 0; i < tiers.Count; i++) { var r = tiers[i]; if (r.top + r.high > y - 220f && r.top < y + ViewH + 220f) { a = Mathf.Min(a, i); b = Mathf.Max(b, i); } }
-            if (a == folkFrom && b == folkTo) return;
-            for (int i = 0; i < tiers.Count; i++)
-            {
-                bool on = i >= a && i <= b, was = i >= folkFrom && i <= folkTo;
-                if (on == was) continue;
-                UI.Clear(tiers[i].folk); if (on && i >= cleared) Folk(i);
-            }
-            folkFrom = a; folkTo = b;
+            if (a == from && b == to) return;
+            for (int i = from; i <= to; i++) if (i < a || i > b) { var r = tiers[i]; if (r.rt != null) Object.Destroy(r.rt.gameObject); r.rt = null; r.lit = null; r.folk = null; r.flames = null; }
+            from = a; to = b;
+            for (int i = a; i <= b; i++) if (tiers[i].rt == null) Raise(i);
         }
 
         void Folk(int i)
@@ -215,11 +215,12 @@ namespace Aetherweave
             beads = new Image[n];
             for (int i = 0; i < n; i++)
             {
-                int idx = i; float r = Boss(i) ? 13f : i == cleared ? 10f : 6.5f; bool done = i < cleared;
+                int idx = i; bool many = n > 30; if (many && !Boss(i) && i != cleared) continue;   // a hundred floors: a bead for each boss
+                float r = Boss(i) ? (many ? 9f : 13f) : i == cleared ? 10f : 6.5f; bool done = i < cleared;
                 var rim = Pic(frame, UI.Circle, X - r - 3, y(i) - r - 3, r * 2 + 6, r * 2 + 6, "Rim"); rim.color = new Color(0.07f, 0.045f, 0.04f, 1f);
                 beads[i] = Pic(frame, UI.Circle, X - r, y(i) - r, r * 2, r * 2, "Bead"); beads[i].color = done ? UI.Gold : i == cleared ? UI.GoldBright : Boss(i) ? (Color)new Color32(226, 70, 52, 255) : (Color)new Color32(122, 118, 136, 255);
-                if (Boss(i)) Line(frame, (i + 1).ToString(), 20, done ? UI.GoldLight : (Color)new Color32(226, 180, 168, 255), X + 15, y(i) - 15, 34, 30, true, TextAnchor.MiddleLeft);
-                var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); At(tap.rectTransform, 4, y(i) - (Bottom - Top) / n * 0.5f, 84, (Bottom - Top) / n); UI.Click(tap, () => { Pick(idx); glide = true; goal = Offset(idx); }, true);
+                if (Boss(i) && (!many || i % 10 == 9)) Line(frame, (i + 1).ToString(), many ? 22 : 20, done ? UI.GoldLight : (Color)new Color32(226, 180, 168, 255), X + 14, y(i) - 15, 42, 30, true, TextAnchor.MiddleLeft);
+                var tap = UI.Image(frame, new Color(0, 0, 0, 0), null, "Tap"); float tall = many ? (Boss(i) ? 40f : 30f) : (Bottom - Top) / n; At(tap.rectTransform, 4, y(i) - tall * 0.5f, 84, tall); UI.Click(tap, () => { Pick(idx); glide = true; goal = Offset(idx); }, true);
             }
         }
 
@@ -240,10 +241,12 @@ namespace Aetherweave
             const float X = 46f, Wide = 758f;
             var head = Line(panel, "Floor " + (i + 1) + (Boss(i) ? "  ·  Boss" : ""), 54, Boss(i) ? (Color)new Color32(255, 170, 130, 255) : UI.Gold, X, 26, 520, 66, true, TextAnchor.MiddleLeft); head.fontStyle = FontStyle.Bold;
             Line(panel, done ? "Cleared" : "No stamina needed", 27, new Color32(176, 226, 158, 255), X + Wide - 260, 40, 260, 42, false, TextAnchor.MiddleRight);
-            if (!string.IsNullOrEmpty(f.title)) Line(panel, f.title, 38, UI.GoldLight, X, 92, Wide, 50, true, TextAnchor.MiddleLeft);
+            if (!string.IsNullOrEmpty(f.title)) Line(panel, f.title, 38, UI.GoldLight, X, 92, Wide - 290, 50, true, TextAnchor.MiddleLeft);
             int waves = st != null ? st.waves.Count : 0; string what = shadows ? st.waves[0].enemies.Count + " Threadbound" : waves + (waves == 1 ? " wave" : " waves");
-            Line(panel, (st != null ? "Enemy level " + st.level + "   ·   " + what : "") + (Day ? "   ·   " + t.RuleText(f) : ""), 27, UI.Parchment, X, string.IsNullOrEmpty(f.title) ? 96 : 140, Wide, 40, false, TextAnchor.MiddleLeft);
+            Line(panel, (st != null ? "Enemy level " + st.level + "   ·   " + what : "") + (Day ? "   ·   " + t.RuleText(f) : ""), 27, UI.Parchment, X, string.IsNullOrEmpty(f.title) ? 96 : 140, Wide - 290, 40, false, TextAnchor.MiddleLeft);
             Rule(190);
+            var drop = UI.Button(panel, boosts ? "Close" : shadows ? "Stats and boosts" : "Stats", () => { boosts = !boosts; DrawPanel(); }, boosts ? BtnStyle.Gold : BtnStyle.Dark, 25); At((RectTransform)drop.transform, X + Wide - 270, 96, 270, 84);
+            if (boosts) { Boosts(f, st, shadows); Go(i, f, st, done, open, X, Wide); return; }
 
             // who waits
             var foes = new List<EnemyData>(); if (st != null) foreach (var w in st.waves) foreach (var e in w.enemies) if (e != null && !foes.Contains(e)) foes.Add(e);
@@ -274,7 +277,13 @@ namespace Aetherweave
             Widgets.MiniTeam(team, () => { DrawPanel(); }, c => t.Allows(c, f), null, null, false, true);
             string problem = TowerSys.TeamProblem(t, i);
             Line(panel, !open ? "Clear floor " + i + " first." : problem != null ? problem : done ? "You have been here: no prizes the second time." : "Your team is ready.", 25, !open ? UI.Mute : problem != null ? (Color)new Color32(255, 154, 138, 255) : (Color)new Color32(176, 226, 158, 255), X, 852, Wide, 38);
-            float left = X;
+            Go(i, f, st, done, open, X, Wide);
+        }
+
+        /// <summary>The bottom row: his team's two buttons and the door.</summary>
+        void Go(int i, TowerFloor f, StageData st, bool done, bool open, float X, float Wide)
+        {
+            string problem = TowerSys.TeamProblem(t, i); float left = X;
             if (Unlocks.Has(Feature.BuildTeam))
             {
                 var auto = UI.Button(panel, "Auto", () => { int got = Game.AutoTeam(c => t.Allows(c, f)); AudioManager.I.Sfx("buff"); GameRoot.I.Toast(got == 0 ? "None of your heroes may fight on this floor." : "Strongest allowed team set."); DrawPanel(); }, BtnStyle.Dark, 30); At((RectTransform)auto.transform, X, 898, 130, 96);
@@ -283,6 +292,55 @@ namespace Aetherweave
             var go = UI.Button(panel, done ? "Fight it again" : i == cleared ? "Climb to floor " + (i + 1) : "Fight floor " + (i + 1), () => TowerSys.Start(t, i), BtnStyle.Gold, 36); At((RectTransform)go.transform, left, 892, X + Wide - left, 108);
             go.interactable = open && problem == null && st != null;
         }
+        /// <summary>
+        /// The drop-down (Kyle, 1 Jan 2027: "look at the stats and boost in a mini drop down menu"): the team's formation and move level, then
+        /// each enemy with the health, attack, defense and speed he walks in with and the Ascension boosts he has. The numbers come from the
+        /// battle itself (a fight set up with nobody on the player's side).
+        /// </summary>
+        void Boosts(TowerFloor f, StageData st, bool shadows)
+        {
+            const float X = 46f, Wide = 758f, Top = 200f, High = 680f; if (st == null) return; var cfg = Game.DB.battle;
+            var view = UI.Node("Boosts", panel); At(view, X, Top, Wide, High); var grab = view.gameObject.AddComponent<Image>(); grab.color = new Color(0, 0, 0, 0); view.gameObject.AddComponent<RectMask2D>();
+            var list = UI.Node("List", view); var sc = view.gameObject.AddComponent<ScrollRect>(); sc.content = list; sc.viewport = view; sc.horizontal = false; sc.movementType = ScrollRect.MovementType.Clamped; sc.scrollSensitivity = 60;
+            float y = 4f;
+            if (shadows)
+            {
+                bool arrow = st.threadArrowLine;
+                Line(list, arrow ? "Arrow Line" : "Shield Wall", 30, UI.GoldLight, 0, y, 250, 42, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+                Line(list, arrow ? "Two in front. The back row: +" + Pc(cfg.arrowLineBackAtk) + " attack, +" + Pc(cfg.arrowLineBackHealing) + " healing" : "Three in front. The front row takes " + Pc(cfg.shieldWallFrontReduction) + " less damage", 24, UI.Parchment, 250, y, Wide - 250, 42, false, TextAnchor.MiddleLeft); y += 46f;
+                int m = st.threadMoves; Line(list, "Moves level " + m, 30, UI.GoldLight, 0, y, 250, 42, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+                Line(list, m <= 1 ? "The basic level, no bonus yet" : "Attacks +" + Pc(cfg.MoveMultiplier(MoveKind.Attack, m) - 1f) + ", Skills +" + Pc(cfg.MoveMultiplier(MoveKind.Skill, m) - 1f) + ", Ultimates +" + Pc(cfg.MoveMultiplier(MoveKind.Ultimate, m) - 1f), 24, UI.Parchment, 250, y, Wide - 250, 42, false, TextAnchor.MiddleLeft); y += 54f;
+            }
+            var seen = new List<EnemyData>(); var b = new BattleEngine(st, new List<HeroEntry>(), cfg, 1);
+            for (int w = 0; w < st.waves.Count; w++)
+            {
+                b.NextWave();
+                foreach (var u in b.enemies)
+                {
+                    if (u.enemy == null || seen.Contains(u.enemy)) continue; seen.Add(u.enemy); var e = u.enemy;
+                    var line = Pic(list, UI.White, 0, y, Wide, 2, "Rule"); line.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.3f); y += 10f;
+                    var face = DungeonScreen.Face(list, e, 0, y, 92, e.isBoss ? (Color)UI.Red : u.Shadow ? new Color(0.60f, 0.42f, 0.95f, 1f) : UI.GoldDeep); HeroInfoPopups.TapArea(face, () => HeroInfoPopups.ShowEnemy(e));
+                    var ei = UI.ElementIcon(list, e.element, 32); ei.raycastTarget = false; At(ei.rectTransform, 66, y - 4, 32, 32);
+                    string who = (u.Shadow ? u.hero.ShortName : e.displayName) + (e.isBoss ? "  ·  Boss" : ""); Line(list, who, 30, e.isBoss ? (Color)new Color32(255, 170, 130, 255) : UI.Gold, 112, y - 2, 380, 42, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold;
+                    Line(list, (u.Shadow ? ClassInfo.Name(u.cls) + "  ·  " : "") + (u.backRow ? "Back row" : "Front row"), 24, UI.Mute, Wide - 268, y - 2, 260, 42, false, TextAnchor.MiddleRight);
+                    string[] names = { "Health", "Attack", "Defense", "Speed" }; float[] vals = { u.maxHp, u.atk, u.def, u.spd };
+                    for (int k = 0; k < 4; k++) Line(list, names[k] + "  <color=#ffe6aa><b>" + Mathf.RoundToInt(vals[k]).ToString("N0") + "</b></color>", 25, UI.Parchment, 112 + k * 161, y + 42, 158, 40, false, TextAnchor.MiddleLeft);
+                    y += 96f;
+                    if (u.Shadow)
+                    {
+                        var book = MilestoneBook.Of(u.hero.id);
+                        if (u.milestones == 0 || book == null) y = Say(list, "No Ascension boosts on this floor.", UI.Mute, y, 1);
+                        else for (int k = 0; k < 3 && k < u.milestones; k++) y = Say(list, "<color=#c9a4ff><b>" + (k == 0 ? "Skill" : k == 1 ? book.passive : "Ultimate") + ":</b></color> " + book.text[k], UI.Parchment, y, book.text[k].Length + (k == 1 ? book.passive.Length : 8) > 64 ? 2 : 1);
+                    }
+                    else if (e.trait != MonsterTrait.None) y = Say(list, "<color=#e3b341><b>Trait:</b></color> " + EnemyData.TraitText(e.trait, e.traitChance, e.traitPower), UI.Parchment, y, 2);
+                    y += 8f;
+                }
+            }
+            UI.Place(list, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(Wide, Mathf.Max(High, y)));
+        }
+        static string Pc(float v) { return Mathf.RoundToInt(v * 100f) + "%"; }
+        static float Say(Transform p, string s, Color c, float y, int lines) { Line(p, s, 24, c, 112, y, 640, lines * 31, false, TextAnchor.UpperLeft); return y + lines * 31 + 4; }
+
         void Head(string s, float y) { Line(panel, s, 27, UI.GoldLight, 46, y, 500, 36, true, TextAnchor.MiddleLeft).fontStyle = FontStyle.Bold; }
         void Rule(float y) { var r = Pic(panel, UI.White, 46, y, 758, 2, "Rule"); r.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.45f); }
 
@@ -291,7 +349,7 @@ namespace Aetherweave
         bool glide; float goal;
         /// <summary>How far the stones are pulled up when this floor sits a little under the middle.</summary>
         float Offset(int i) { var r = tiers[i]; return Mathf.Clamp(r.top + r.high * 0.5f - ViewH * 0.60f, 0f, Mathf.Max(0f, content.sizeDelta.y - ViewH)); }
-        void ScrollTo(int i) { glide = false; content.anchoredPosition = new Vector2(0, Offset(i)); StepFolk(); }
+        void ScrollTo(int i) { glide = false; content.anchoredPosition = new Vector2(0, Offset(i)); StepFloors(); }
 
         static float Ease(float x) { x = Mathf.Clamp01(x); return x * x * (3f - 2f * x); }
 
@@ -304,10 +362,10 @@ namespace Aetherweave
                 if (Input.GetMouseButtonDown(0) && climb < 0f) glide = false;   // he takes hold of it himself
                 else { var p = content.anchoredPosition; p.y = Mathf.Lerp(p.y, goal, 1f - Mathf.Exp(-dt * 7f)); content.anchoredPosition = p; scroll.velocity = Vector2.zero; if (Mathf.Abs(p.y - goal) < 1f) glide = false; }
             }
-            StepFolk();
-            for (int i = Mathf.Max(0, folkFrom); i <= folkTo && i < tiers.Count; i++)
+            StepFloors();
+            for (int i = from; i <= to && i < tiers.Count; i++)
             {
-                var r = tiers[i]; float k = r.lit.enabled ? r.lit.color.a : 0f;
+                var r = tiers[i]; if (r.rt == null) continue; float k = r.lit.enabled ? r.lit.color.a : 0f;
                 for (int q = 0; q < 2; q++) { float w = Settings.ReduceMotion ? 0.5f : 0.5f + 0.28f * Mathf.Sin(time * 9f + i * 1.7f + q * 2.1f) + 0.22f * Mathf.Sin(time * 15.3f + i + q); var c = r.flames[q].color; c.a = k * (0.20f + 0.22f * w); r.flames[q].color = c; }
                 if (r.flames[2] != null) { var c = r.flames[2].color; c.a = (i < cleared ? 0.35f : 0.55f) + (Settings.ReduceMotion ? 0f : 0.09f * Mathf.Sin(time * 2f + i)); r.flames[2].color = c; }
             }
@@ -317,10 +375,10 @@ namespace Aetherweave
         /// <summary>After a win: the torches of the floor he cleared light, then he takes the steps to the next one.</summary>
         void StepClimb(float dt)
         {
-            climb += dt; int from = climbTo - 1; bool top = climbTo >= t.floors.Count; var a = tiers[from];
-            if (!burned && climb > 0.35f) { burned = true; AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/Elements/ember_hit"), 0.7f); UI.Clear(a.folk); }
-            SetLit(a, Ease((climb - 0.35f) / 0.5f));
-            var p0 = Stand(from); const float T0 = 1.0f;
+            climb += dt; int at = climbTo - 1; bool top = climbTo >= t.floors.Count; var a = tiers[at];
+            if (!burned && climb > 0.35f) { burned = true; AudioManager.I.PlayClip(Resources.Load<AudioClip>("Audio/Elements/ember_hit"), 0.7f); if (a.folk != null) UI.Clear(a.folk); litTo = climbTo; }
+            if (a.rt != null) SetLit(a, Ease((climb - 0.35f) / 0.5f));
+            var p0 = Stand(at); const float T0 = 1.0f;
             if (top) { if (climb > T0) climb = -1f; return; }
             var p3 = Stand(climbTo); float s = a.side, t1 = T0 + 0.35f, t2 = t1 + 0.95f, t3 = t2 + 0.45f; Vector2 p; bool walks = climb > T0 && climb < t3;
             if (a.boss) { float k = Ease((climb - T0) / (t3 - T0)); p = Vector2.Lerp(p0, p3, k); p.y += Mathf.Sin(k * Mathf.PI) * 40f; }   // no steps on a boss floor: one great leap

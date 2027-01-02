@@ -38,7 +38,7 @@ def face(b, eid, x, y, z, edge):
     g = Image.new('RGBA', (int(z) * k,) * 2); ImageDraw.Draw(g).ellipse((3, 3, z * k - 3, z * k - 3), outline=edge + (255,), width=12); c.alpha_composite(g.resize(q.size, Image.LANCZOS)); put(b, c, x, y)
 class Page:
     def __init__(s, tid, cleared):
-        s.t = next(x for x in D['towers'] if x['id'] == tid); s.day = tid == 'prism'; s.fl = s.t['floors']; s.n = len(s.fl); s.cl = cleared; s.top = {}; y = SKY
+        s.t = next(x for x in D['towers'] if x['id'] == tid); s.day = tid == 'prism'; s.fl = s.t['floors']; s.n = len(s.fl); s.cl = cleared; s.top = {}; s.drop = 0; y = SKY
         for i in range(s.n - 1, -1, -1): s.top[i] = y; y += s.h(i)
         s.total = y + FOOT; s.y1 = y
     boss = lambda s, i: (i + 1) % 5 == 0
@@ -91,16 +91,20 @@ class Page:
         put(im, nine(op('Rail/rail_tab.png'), 232, 104, 64, .62), 30, 22); text(im, '‹ Towers', 146, 73, 30, (255, 232, 180), 'mm'); text(im, s.t['name'], 288, 52, 54, GOLD, 'lm')
         text(im, ('One element per floor' if s.day else '3-star and 4-star heroes only') + '   ·   %d of %d floors cleared' % (cl, s.n), 290, 104, 26, PAR, 'lm', 'AlegreyaSans-Regular', 2)
         d = ImageDraw.Draw(im); T, B = 176, 1040; yb = lambda i: B - (B - T) * (i + .5) / s.n; d.rectangle((43, T, 49, B), fill=(20, 14, 12)); cl and d.rectangle((44, yb(min(cl, s.n - 1)), 48, B), fill=GOLD)
+        many = s.n > 30
         for i in range(s.n):
-            r = 13 if s.boss(i) else 10 if i == cl else 6.5; c = GOLD if i < cl else GB if i == cl else (226, 70, 52) if s.boss(i) else (122, 118, 136); y = yb(i); d.ellipse((46 - r - 3, y - r - 3, 46 + r + 3, y + r + 3), fill=(18, 11, 10)); d.ellipse((46 - r, y - r, 46 + r, y + r), fill=c)
-            if s.boss(i): text(im, str(i + 1), 64, y, 20, GL, 'lm', 'Cinzel-Bold', 2)
-        im.alpha_composite(s.panel(sel, cl), (1040 - 20, 30 - 20)); return im
+            if many and not s.boss(i) and i != cl: continue
+            r = (9 if many else 13) if s.boss(i) else 10 if i == cl else 6.5; c = GOLD if i < cl else GB if i == cl else (226, 70, 52) if s.boss(i) else (122, 118, 136); y = yb(i); d.ellipse((46 - r - 3, y - r - 3, 46 + r + 3, y + r + 3), fill=(18, 11, 10)); d.ellipse((46 - r, y - r, 46 + r, y + r), fill=c)
+            if s.boss(i) and (not many or i % 10 == 9): text(im, str(i + 1), 62, y, 22 if many else 20, GL, 'lm', 'Cinzel-Bold', 2)
+        im.alpha_composite(s.panel(sel, cl, s.drop), (1040 - 20, 30 - 20)); return im
     @functools.lru_cache(8)
-    def panel(s, i, cl):
+    def panel(s, i, cl, drop=0):
         b = Image.new('RGBA', (870 + 20, 1050 + 20)); o = 20; f = s.fl[i]; done = i < cl; sh = Image.new('RGBA', b.size); ImageDraw.Draw(sh).rounded_rectangle((o, o, o + 850, o + 1020), 24, fill=(18, 13, 9, 245)); b.alpha_composite(sh); ImageDraw.Draw(b).rounded_rectangle((o + 3, o + 3, o + 847, o + 1017), 22, outline=(190, 140, 66, 255), width=4); X = 46; Wd = 758
         t_ = lambda q, x, y, sz, c, a, w, ti=False: fitline(b, q, x + o, y + o, sz, c, a, 'Cinzel-Black' if ti else 'AlegreyaSans-Regular', w); rule = lambda y: ImageDraw.Draw(b).rectangle((X + o, y + o, X + Wd + o, y + o + 1), fill=(190, 145, 75, 200)); head = lambda q, y: text(b, q, X + o, y + 18 + o, 27, GL, 'lm', 'Cinzel-Bold', 2)
         t_('Floor %d' % (i + 1) + ('  ·  Boss' if s.boss(i) else ''), X, 59, 54, (255, 170, 130) if s.boss(i) else GOLD, 'lm', 520, 1); t_('Cleared' if done else 'No stamina needed', X + Wd, 61, 27, (176, 226, 158), 'rm', 260); ti = f.get('title'); ti and t_(ti, X, 117, 38, GL, 'lm', Wd, 1)
-        w = f['waves']; tb = EN[w[0]['enemies'][0]].get('threadbound'); t_('Enemy level %d   ·   ' % f['level'] + ('%d Threadbound' % len(w[0]['enemies']) if tb else '%d wave%s' % (len(w), 's' * (len(w) > 1))) + ('   ·   %s heroes only' % f['element'].capitalize() if s.day else ''), X, 160 if ti else 116, 27, PAR, 'lm', Wd); rule(190)
+        w = f['waves']; tb = EN[w[0]['enemies'][0]].get('threadbound'); t_('Enemy level %d   ·   ' % f['level'] + ('%d Threadbound' % len(w[0]['enemies']) if tb else '%d wave%s' % (len(w), 's' * (len(w) > 1))) + ('   ·   %s heroes only' % f['element'].capitalize() if s.day else ''), X, 160 if ti else 116, 27, PAR, 'lm', Wd - 290); rule(190)
+        put(b, nine(op('Rail/rail_tab_on.png' if drop else 'Rail/rail_tab.png'), 270, 84, 64, .55), X + Wd - 270 + o, 96 + o); text(b, 'Close' if drop else 'Stats and boosts' if tb else 'Stats', X + Wd - 135 + o, 138 + o, 23, (255, 232, 180), 'mm')
+        if drop: s.boosts(b, i, drop, o); return s.bottom(b, i, cl, o, t_)
         foes = []; [foes.append(e) for q in w for e in q['enemies'] if e not in foes]; foes.sort(key=lambda e: not EN[e]['boss']); foes = foes[:6]; n = len(foes); st = Wd / max(n, 5); z = min(118, st - 18); head('Waiting for you', 202)
         for k, e in enumerate(foes):
             x = X + Wd / 2 + (k - (n - 1) / 2) * st; E_ = EN[e]; face(b, e, x - z / 2 + o, 246 + o, z, (214, 64, 54) if E_['boss'] else (153, 107, 242) if E_.get('threadbound') else (170, 120, 50)); put(b, fit(Image.open(R + 'Art/Icons/el_%s.png' % E_['element']).convert('RGBA'), w=36), x + z / 2 - 32 + o, 242 + o); t_(short(CH[E_['hero']]['name']) if E_.get('threadbound') else E_['name'], x, 246 + z + 21, 23, PAR, 'mm', st - 6)
@@ -114,10 +118,42 @@ class Page:
             x = int(x0 + k * 132) + o; y = 662 + o; c = CH[id]; bad = s.day and c['element'] != f['element']; q = Image.open(R + 'Art/Portraits/%s.png' % id).convert('RGBA'); q = fit(q, h=172); q = q.crop(((q.width - 116) // 2, 0, (q.width + 116) // 2, 172)); put(b, q, x + 3, y + 3); dd = ImageDraw.Draw(b); dd.rectangle((x, y, x + 121, y + 177), outline=(200, 60, 60) if bad else (232, 176, 80) if c['rarity'] > 3 else (120, 150, 200), width=5); dd.rectangle((x + 11, y + 115, x + 110, y + 166), fill=(12, 8, 5, 235)); text(b, short(c['name']), x + 61, y + 130, 20, PAR, 'mm', 'AlegreyaSans-Bold', 1); text(b, 'Lv 30', x + 61, y + 152, 20, (255, 217, 112), 'mm', 'AlegreyaSans-Bold', 1); put(b, fit(Image.open(R + 'Art/Icons/el_%s.png' % c['element']).convert('RGBA'), w=30), x + 9, y + 9)
             if bad: l = Image.new('RGBA', (100, 76), (8, 5, 5, 128)); b.alpha_composite(l, (x + 11, y + 11)); dd = ImageDraw.Draw(b); dd.rectangle((x + 11, y + 88, x + 110, y + 118), fill=(178, 38, 44)); text(b, 'Not allowed', x + 61, y + 102, 18, (255, 255, 255), 'mm', 'AlegreyaSans-Bold', 1)
         no = s.day and any(CH[q]['element'] != f['element'] for q in TEAM); msg = 'Clear floor %d first.' % i if i > cl else 'Only %s heroes may fight on this floor.' % f['element'].capitalize() if no else 'You have been here: no prizes the second time.' if done else 'Your team is ready.'; t_(msg, X + Wd / 2, 871, 25, MUTE if i > cl else (255, 154, 138) if no else (176, 226, 158), 'mm', Wd)
+        return s.bottom(b, i, cl, o, t_)
+    def bottom(s, b, i, cl, o, t_):
+        X = 46; Wd = 758; f = s.fl[i]; done = i < cl; no = s.day and any(CH[q]['element'] != f['element'] for q in TEAM)
         for q, x, w_ in (('Auto', X, 130), ('Edit team', X + 142, 176)): put(b, nine(op('Rail/rail_tab.png'), w_, 96, 64, .62), x + o, 898 + o); text(b, q, x + w_ / 2 + o, 945 + o, 28, (255, 232, 180), 'mm')
         g = nine(op('Rail/rail_tab_summon_on.png'), Wd - 332, 108, 64, .66)
         if no or i > cl: a = np.asarray(g, float).copy(); a[..., :3] *= .45; g = Image.fromarray(a.astype('uint8'))
         put(b, g, X + 332 + o, 892 + o); q = 'Fight it again' if done else 'Climb to floor %d' % (i + 1) if i == cl else 'Fight floor %d' % (i + 1); text(b, q, X + 332 + (Wd - 332) / 2 + o, 945 + o, 36, (255, 240, 200), 'mm'); return b
+def boosts(s, b, i, scroll, o):
+    """The drop-down, from the numbers of Tools/art/tower/stats.json (the game's own battle code)."""
+    X = 46; Wd = 758; f = s.fl[i]; st = json.load(open('/tmp/stats.json'))[str(i + 1)]; bk = json.load(open('/tmp/book.json')); l = Image.new('RGBA', (Wd, 3000)); A = f['formation'] == 'ArrowLine'; m = f['moves']; fo = 'AlegreyaSans-Regular'; y = 4
+    def wrap(q, x, y, sz, c, w, mx):
+        for z in range(sz, 17, -1):
+            rows = [[]]
+            for a in q.split(' '):
+                if F(z, fo).getlength(' '.join(rows[-1] + [a]).replace('*', '')) > w: rows.append([])
+                rows[-1].append(a)
+            if len(rows) <= mx: break
+        bold = False; 
+        for k, rw in enumerate(rows):
+            xx = x
+            for a in rw:
+                if a.startswith('*'): bold = True
+                t = a.strip('*'); ft = 'AlegreyaSans-Bold' if bold else fo; text(l, t, xx, y + k * 30, z, (201, 164, 255) if bold else c, 'la', ft, 2); xx += F(z, ft).getlength(t + ' ')
+                if a.endswith('*'): bold = False
+    text(l, 'Arrow Line' if A else 'Shield Wall', 0, y + 21, 30, GL, 'lm'); fitline(l, 'Two in front. The back row: +6% attack, +8% healing' if A else 'Three in front. The front row takes 8% less damage', 250, y + 21, 24, PAR, 'lm', fo, Wd - 250); y += 46
+    text(l, 'Moves level %d' % m, 0, y + 21, 30, GL, 'lm'); fitline(l, 'The basic level, no bonus yet' if m < 2 else 'Attacks +%d%%, Skills +%d%%, Ultimates +%d%%' % ((m - 1) * 5, (m - 1) * 6, (m - 1) * 8), 250, y + 21, 24, PAR, 'lm', fo, Wd - 250); y += 54
+    for q, (eid, cls, back, hp, atk, df, sp) in zip(f['waves'][0]['enemies'], st):
+        e = EN[eid]; h = e['hero']; ImageDraw.Draw(l).rectangle((0, y, Wd, y + 1), fill=(190, 145, 75, 90)); y += 10; face(l, eid, 0, y, 92, (214, 64, 54) if e['boss'] else (153, 107, 242)); put(l, fit(Image.open(R + 'Art/Icons/el_%s.png' % e['element']).convert('RGBA'), w=32), 66, y - 4)
+        text(l, short(CH[h]['name']) + ('  ·  Boss' if e['boss'] else ''), 112, y + 19, 30, (255, 170, 130) if e['boss'] else GOLD, 'lm'); text(l, cls + '  ·  ' + ('Back row' if back else 'Front row'), Wd - 8, y + 19, 24, MUTE, 'rm', fo, 2)
+        for k, (nm, vl) in enumerate((('Health', hp), ('Attack', atk), ('Defense', df), ('Speed', sp))): text(l, nm, 112 + k * 161, y + 62, 25, PAR, 'lm', fo, 2); text(l, '{:,}'.format(round(vl)), 112 + k * 161 + F(25, fo).getlength(nm + '  '), y + 62, 25, (255, 230, 170), 'lm', 'AlegreyaSans-Bold', 2)
+        y += 96; n = max(f['boosts'], f['leaderBoosts'] if e['boss'] else 0)
+        if not n: text(l, 'No Ascension boosts on this floor.', 112, y, 24, MUTE, 'la', fo, 2); y += 35
+        for k in range(n): wrap('*' + ('Skill' if k == 0 else bk[h][0] if k == 1 else 'Ultimate') + ':* ' + bk[h][k + 1], 112, y, 24, PAR, 640, 2); y += 66 if len(bk[h][k + 1]) + (len(bk[h][0]) if k == 1 else 8) > 64 else 35
+        y += 8
+    put(b, l.crop((0, scroll - 1, Wd, scroll - 1 + 680)), X + o, 200 + o)
+Page.boosts = boosts
 EC = {'ember': (255, 110, 60), 'tide': (70, 160, 255), 'verdant': (110, 220, 90), 'solar': (255, 220, 110), 'arcane': (170, 90, 240)}; MISS = set()
 @functools.lru_cache(None)
 def bg_(day):
@@ -128,7 +164,7 @@ ease = lambda x: (lambda x: x * x * (3 - 2 * x))(min(max(x, 0), 1))
 OUT = '/mnt/user-data/outputs/'
 if __name__ == '__main__':
     if sys.argv[1] == 'stills':
-        for n, tid, cl, sel in (('Starlit', 'starlit', 6, 6), ('Starlit_Boss', 'starlit', 9, 9), ('Prism', 'prism', 7, 7)): Page(tid, cl).draw(sel).convert('RGB').save(OUT + 'Tower_Page_%s.jpg' % n, quality=92)
+        for n, tid, cl, sel, dr in (('Starlit', 'starlit', 6, 6, 0), ('Boosts_Low', 'starlit', 7, 7, 1), ('Boosts_High', 'starlit', 69, 69, 1)): P = Page(tid, cl); P.drop = dr; P.draw(sel).convert('RGB').save(OUT + 'Tower_Page_%s.jpg' % n, quality=92)
     else:
         P = Page('starlit', 7); fps = 30; tmp = '/tmp/pf'; os.makedirs(tmp, exist_ok=True); [os.remove(f) for f in glob.glob(tmp + '/*')]; fr = 1; a_ = 6; off = P.off(6); k = 0
         for q in range(int(fps * 8.2)):
