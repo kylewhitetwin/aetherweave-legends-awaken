@@ -125,3 +125,11 @@ Brief: `Tools/art/fishing/muse-brief.md` (one seaside painting, seven sheets of 
 ## Not part of this job
 
 The rest of the Hearth stays with its own chat: Town stories, Your Room, the birthday party, and Muse's party props and town gifts. Files shared with it: `HearthCity.cs`, `CityPlaceScreen.cs`, `SaveData.cs`, `GameRoot.cs`. Pull first and keep edits there small.
+
+## The look (from 2 Jan)
+
+Kyle found the minigames' pictures too simple. Muse paints the objects (`Tools/art/muse/muse-brief-minigames.md`, one list for all games; fishing has its own in `Tools/art/fishing/muse-brief.md`); the life around them is code.
+- `UI/Fx.cs`: small things that fly, drift and fade (dust, sparks, petals, straw, drops, rings), for every minigame. Pictures in `Resources/Hearth/Fx`, from `Tools/art/fx/make.py` (flame from `Tools/art/drums/extras.py`). One `Fx` to a layer, `Tick` every frame. Nothing with reduced motion, half with the battery saver.
+- Done: Turkey Roundup, Drum Circle, Thirsty Garden (channels, water, shore and fish from `Tools/art/garden/carved.py`; run it after `stand_ins.py`, whose grooves and water it replaces). Next, in Kyle's order: the two bean games, Nilo's Mural, Fishing, the Ball Court.
+- When Muse's `garden_pond.jpg` comes it has its own banks: leave out the bank and shore pictures in `GardenScreen.Cross` then.
+- Not yet seen in Unity: Drum Circle's full circle and winning petals, Turkey Roundup's win and Captain's gobble, a wet cactus.
