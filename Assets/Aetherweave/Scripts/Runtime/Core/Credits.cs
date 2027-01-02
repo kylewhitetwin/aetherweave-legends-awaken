@@ -13,6 +13,9 @@ namespace Aetherweave
         {
             new Group("Sunweaver: Threads of Dawn",
                 new Entry("Created by Kyle", "")),
+            new Group("Music",
+                new Entry("Title theme", "Built on the motif of the home theme by Kyle."),
+                new Entry("Instruments", "VSCO 2 Community Edition and the Versilian Community Sample Library, by Versilian Studios. Public domain (CC0).")),
             new Group("Fonts",
                 new Entry("Cinzel", "Copyright 2020 The Cinzel Project Authors. SIL Open Font License 1.1."),
                 new Entry("Alegreya", "Copyright 2011 The Alegreya Project Authors. SIL Open Font License 1.1."),
