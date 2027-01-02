@@ -1968,6 +1968,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     { var players=BallCourt.Players(); var bad="";
       foreach(var c in players){ var st=BallCourt.StyleOf(c); if(st.hard+st.bank+st.drive+st.lob>1.001f) bad+=" mix "+c.id; if(st.says.Length==0) bad+=" says "+c.id; if(SideArt.Get(c,false,true)==null&&c.FullBody(Emotion.Neutral)==null&&false) bad+=" art "+c.id; }
       Check(bad==""&&players.Count>1,"Ball court: everybody you have can play ("+players.Count+")"+bad);
+      { string mum=""; foreach(var ch in db.characters) if(ch!=null) for(int i=0;i<4;i++) if(BallCourt.Line(ch,i)==""){ mum+=" "+ch.id+i; } Check(mum=="","Ball court: every hero has his four match lines"+mum); }
       var dice=new System.Random(77); Func<double> bell=()=>Math.Sqrt(-2*Math.Log(1-dice.NextDouble()))*Math.Cos(6.2832*dice.NextDouble());
       int late=0,balls=0,stuck=0,odd=0; double longest=0;
       Func<CharacterData,CharacterData,CharacterData,double,bool,bool> game=(f,f2,mt,sd,smart)=>{ var m=new BallMatch(BallMatch.Mode.Match,f,f2,mt,dice.Next(1,99999)); bool won=false,done=false; m.Ended=(w,ti,li)=>{won=w;done=true;}; m.Start(); double aim=99,time=0; int n=0; var ph=m.phase;

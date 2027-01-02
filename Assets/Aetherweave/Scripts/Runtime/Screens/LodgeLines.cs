@@ -224,6 +224,14 @@ namespace Aetherweave
             { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
             { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
+            // approved by Kyle, 1 Jan 2027
+            { "ari", new[] { "Ha! Straight down the river!", "Good arm, little Weaver! You should row.", "The whole crew heard that one!", "Sunk! Ha! Well played." } },
+            { "kusi", new[] { "Delivered!", "Oh, that one got past me. Nice!", "I'm tying a knot for this one.", "Good game! Soup after?" } },
+            { "nilo", new[] { "Did you see the light on that one?", "Lovely curve. I forgot to move.", "I won? I was mostly watching the wall.", "Gravity took their side." } },
+            { "pizo", new[] { "Snatched it!", "Hey! I had that. Nearly.", "That's five! Or six. I win.", "I smelled that coming. Still missed." } },
+            { "tavi", new[] { "It went in? It went in!", "Eep! Too fast!", "I won! Who do I tell first?", "My legs did their best." } },
+            { "tzayul", new[] { "Hear ye! A point for me!", "Hear ye! A p-point for you.", "Hear ye! The winner is ME!", "Hear ye... I lost. That's all." } },
+            { "xico", new[] { "Guard your left.", "Good. Do it again.", "I've had harder mornings in the maize.", "Fair beating. I'll remember it." } },
         };
 
         // Mateo and Noct, approved by the owner 20 Dec ("Mateo and Noct: personal areas")
