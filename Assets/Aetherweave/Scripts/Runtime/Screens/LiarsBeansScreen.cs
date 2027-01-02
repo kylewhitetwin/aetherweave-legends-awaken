@@ -128,12 +128,12 @@ namespace Aetherweave
 
         void Bubble(Seat s)
         {
-            var b = UI.Image(root, UI.Parchment, UI.Pill, "Bubble"); b.raycastTarget = false; s.bubble = b.rectTransform; UI.Place(s.bubble, Vector2.zero, new Vector2(0.5f, 0), new Vector2(s.x, TableH + faceH - 8f), new Vector2(380, 66));
-            UI.Tail(b, UI.Parchment, false); s.says = UI.Text(b.transform, "", 29, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); s.says.raycastTarget = false; UI.Fill(s.says.rectTransform, 20, 2, 20, 4);
+            var b = UI.Image(root, UI.Parchment, UI.ParchmentTablet, "Bubble"); b.raycastTarget = false; UI.BubblePaper(b, 72); UI.Trim(b, UI.Sandstone, true); s.bubble = b.rectTransform; UI.Place(s.bubble, Vector2.zero, new Vector2(0.5f, 0), new Vector2(s.x, TableH + faceH - 8f), new Vector2(380, 72));
+            UI.Tail(b, new Color(0.91f, 0.85f, 0.74f, 1f), false); s.says = UI.Text(b.transform, "", 29, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold); s.says.raycastTarget = false; UI.Fill(s.says.rectTransform, 20, 2, 20, 4);
             s.says.resizeTextForBestFit = true; s.says.resizeTextMinSize = 22; s.says.resizeTextMaxSize = 29; b.gameObject.SetActive(false);
         }
 
-        void Speak(Seat s, string line) { s.says.text = line; s.bubble.sizeDelta = new Vector2(Mathf.Clamp(line.Length * 15f + 70f, 150f, 420f), 66); s.bubble.gameObject.SetActive(true); }
+        void Speak(Seat s, string line) { s.says.text = line; s.bubble.sizeDelta = new Vector2(Mathf.Clamp(line.Length * 15f + 70f, 160f, 430f), 72); s.bubble.gameObject.SetActive(true); }
 
         // ---------- the tray ----------
 
@@ -306,7 +306,7 @@ namespace Aetherweave
             {
                 if (id != run) yield break;
                 Thumb(s); s.cupTo = 1f; int has = game.hand[s.i]; AudioManager.I.PlayClip(CourtSounds.Thud, 0.3f, 1.1f);
-                Words(s.hero.ShortName + " had " + (has == 0 ? "none." : Count(has) + "."), goal, "Beside the cup is the face he made when he guessed. Remember it.");
+                Words(s.hero.ShortName + " had " + (has == 0 ? "none." : Count(has) + "."), goal, game.said.Exists(g => g.seat == s.i) ? "Beside the cup is the face he made when he guessed." : null);
                 yield return Wait(0.45f, id); if (id != run) yield break;
                 s.had.text = has == 0 ? "None" : has.ToString(); s.had.fontSize = has == 0 ? 38 : 62; s.had.gameObject.SetActive(true);
                 for (int k = 0; k < has; k++) { yield return Fly(new Vector2(s.x, CupY - 20f), sum, id); if (id != run) yield break; sum++; Fill(sum); count.text = sum + " so far"; AudioManager.I.PlayClip(CourtSounds.Thud, 0.4f, sum >= e.guess ? 2.4f : 1.9f); }
@@ -368,7 +368,7 @@ namespace Aetherweave
         {
             if (Busy) return; var n = LiarsBeans.Look(Game.Card(s.hero.id)); bool known = LiarsBeans.Noticed(Game.Card(s.hero.id));
             var box = Sheet("What you know about " + s.hero.ShortName, known ? 540 : 330);
-            if (!known) { var t = UI.Text(box, "Nothing yet. Watch his face when he guesses, then see what was under his cup.", 30, UI.Ink, TextAnchor.UpperLeft); UI.Fill(t.rectTransform, 48, 150, 48, 30); return; }
+            if (!known) { var t = UI.Text(box, "Nothing sure yet. Watch his face when he guesses, then see what was under his cup.", 30, UI.Ink, TextAnchor.UpperLeft); UI.Fill(t.rectTransform, 48, 150, 48, 30); return; }
             for (int k = 0; k < 2; k++)
             {
                 bool habit = k == 0; int low = habit ? n.habitLow : n.calmLow, high = habit ? n.habitHigh : n.calmHigh;
@@ -407,7 +407,7 @@ namespace Aetherweave
                 s.cup.anchoredPosition = new Vector2(s.x - 128f * up, CupY + Mathf.Sin(up * Mathf.PI) * 46f); s.cup.localEulerAngles = new Vector3(0, 0, Mathf.Sin(up * Mathf.PI) * 24f);
                 if (s.eye.gameObject.activeSelf && !still) s.eye.rectTransform.localScale = Vector3.one * (1f + 0.07f * Mathf.Sin(now * 4f));
             }
-            pop = Mathf.MoveTowards(pop, 0f, dt * 3f); big.rectTransform.localScale = Vector3.one * (1f + 0.28f * pop * (still ? 0f : 1f));
+            pop = Mathf.MoveTowards(pop, 0f, dt * 3f); big.rectTransform.localScale = Vector3.one * (1f + 0.07f * pop * (still ? 0f : 1f));
         }
     }
 }

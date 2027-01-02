@@ -19,7 +19,7 @@ CUP = '''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="460" viewBo
 <path d="M112 62Q220 22 328 62L388 404Q220 468 52 404Z" fill="url(#v)"/><path d="M128 110L92 372" stroke="#ffd9a6" stroke-width="16" stroke-linecap="round" opacity=".28"/></svg>'''
 BEAN = '''<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><defs><radialGradient id="b" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#e0603f"/><stop offset=".38" stop-color="#a8281a"/><stop offset=".8" stop-color="#64110c"/><stop offset="1" stop-color="#3a0705"/></radialGradient></defs>
 <path d="M14 92C10 48 52 24 100 26s90 26 86 70c-3 34-34 46-54 30-10-8-18-14-32-14s-22 8-32 16C48 144 17 128 14 92Z" fill="url(#b)"/>
-<path d="M36 84C38 58 66 44 102 46" fill="none" stroke="#ffc3a4" stroke-width="11" stroke-linecap="round" opacity=".75"/><path d="M84 103c10-4 22-4 32 0" fill="none" stroke="#f4dcc0" stroke-width="8" stroke-linecap="round" opacity=".9"/></svg>'''
+<path d="M36 84C38 58 66 44 102 46" fill="none" stroke="#ffc3a4" stroke-width="11" stroke-linecap="round" opacity=".75"/></svg>'''
 def table():
     import random; r = random.Random(3); y, s = 0, ''
     for i, h in enumerate((104, 128, 150, 178)):

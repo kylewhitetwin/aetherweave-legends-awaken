@@ -7,7 +7,7 @@ For the agent who takes over the minigames of *Sunweaver: Threads of Dawn* (Unit
 | | State |
 |---|---|
 | Ball Court | In `main`, played and liked |
-| Fishing | Built on branch **`hearth-fishing`**. Mockup liked ("good for a prototype, I'm digging it"). Canals seen by day in Unity 1 Jan: cast, bite, fight, snap. Four fixes after (words box, mouth at the float, pole end, "On your own" button) **not yet seen**; nor are a landed fish, the book, gifts, lake, seaside, night |
+| Fishing | Built on branch **`hearth-fishing`**. Mockup liked ("good for a prototype, I'm digging it"). Canals seen by day in Unity 1 Jan: cast, bite, fight, snap. Four fixes after (words box, mouth at the float, pole end, "On your own" button): box, pole and button seen; the mouth at the float **not yet seen**, nor are a landed fish, the book, gifts, lake, seaside |
 | Minigame lab | Same branch. Opens and plays fishing in Unity (1 Jan, no errors); dials and the other games not tried |
 | Event games (Feather Catch, Scales, Fast Water) | In `main`; in the lab they only have Play |
 
@@ -65,6 +65,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 **Liar's Beans (built 1 Jan, same branch).** Kyle on the mockup: needs clarity and a better UI, he noticed no habits, lines ok; then "put it in the game and tweak it in the lab". In the lab, and "Liar's Beans" at the Tavern (with two of Nsaku, Kanek, Mapach). `Core/LiarsBeans.cs` (players, habits, lines, notes; `BeanGame` has the rules, seeded), `Screens/LiarsBeansScreen.cs`. Save: `beans`, `beansTaught`.
 - Everybody hides 0 to 3; say how many at least, each higher, or Liar; whoever was right gets a point, first to 3. It pays nothing (bond not offered yet).
 - Habits show 90% of the time with 0 or 1 under his cup, 5% otherwise: Nsaku laughs and bounces, Kanek's smile goes and he leans back, Mapach blushes and turns away. Otherwise one calm face. The wait is the same either way, or it would give them away. After a habit is seen twice, a "!" by his name; tap the face for the notes. Nobody tells the player the habits beforehand: don't spoil them to Kyle.
+- Seen in Unity 1 Jan (lab, 16:9): hiding, guesses, a habit, the count, the sheets. Not yet seen: a whole game to the end, the notes once a habit is noticed, the Tavern button, a phone.
 - Dials: Habits, Time to look, Bluffing, Speed. Tests: 39% of games won knowing the habits, 22% not.
 - Cup, bean, table (`Resources/Hearth/Beans`) are stand-ins from `Tools/art/beans/stand_ins.py`. Hands over the cups would need Muse.
 - The old mockup: `Tools/art/beans/mockup.html`, https://claude.ai/artifact/SRrnMaAWQoYPPwAdRxjKya.
