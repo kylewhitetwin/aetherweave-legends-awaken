@@ -79,8 +79,6 @@ def frame(t):
     dk=max(np.interp(t,[T4,T4+.25,T4+1.9,T4+2.2],[0,1,1,0]),np.interp(t,[T5,T5+.25,fin+.6,fin+.9],[0,1,1,0]));im=Image.fromarray(np.uint8(np.asarray(BG)*(1-.5*dk)))
     zoom=1.
     pos=[a.at(t) for a in acts];od=sorted(range(10),key=lambda q:-proj(pos[q]*[1,0,1])[1]);lit=6 if t<10.8 else 1
-    for q in range(5,10):
-        a=acts[q];lg=a.at(t-.14);im=strings(im,a,pos[q],t,max(0,(t-DIE)*1.9) if a is lc else 0,lg*.5+a.home*.5)
     for q in od: p=pos[q];blob(im,np.array([p[0],0,p[2]]),1)if not(acts[q] is lc and t>DIE+.3) else 0
     for q in od:
         a=acts[q];hu=[t-h for h,j in hurts if j==q and t>=h];hu=min(hu) if hu else -1;po=a.now(t);po='hurt' if po=='idle' and 0<=hu<.4 else po

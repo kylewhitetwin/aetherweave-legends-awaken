@@ -70,7 +70,6 @@ namespace Aetherweave
             public bool flat;
             public bool mirror;   // a borrowed set drawn facing right, flipped to face the heroes
             public Color tint = Color.white;
-            public Strings strings;   // the threads that hold a Threadbound (BattleStageThreads.cs)
             public Transform shadow;
             // the shadow the sun casts of him on the floor (places with LightsFighters)
             public Mesh castMesh; public Material castMat; public Vector3[] castVerts; public GameObject cast;
@@ -339,7 +338,7 @@ namespace Aetherweave
         static void Drop(Fig f)
         {
             if (f.t != null) Object.Destroy(f.t.gameObject);
-            Free(f.shadow); Free(f.ring); if (f.strings != null) { f.strings.Free(); f.strings = null; }
+            Free(f.shadow); Free(f.ring);
             DropCast(f);
             if (f.mesh != null) Object.Destroy(f.mesh);
             if (f.mat != null) Object.Destroy(f.mat);
@@ -624,6 +623,9 @@ namespace Aetherweave
             return ChibiSet.OnePicture(art.name, t, t.width * ChibiH / EnemyH, t.width * f.puppet.feet / 10f);
         }
 
+        /// <summary>The Threadbound's violet edge and halo (Kyle, 1 Jan 2027; no threads from above: the fight reads better without).</summary>
+        static readonly Color BoundEdge = new Color(0.62f, 0.36f, 1f, 1f);
+
         void MakeChibi(Fig f, ChibiSet set)
         {
             if (chibiTris == null) { chibiTris = ChibiMesh.Triangles(); puppetTris = EnemyPuppet.Triangles(); }
@@ -642,7 +644,7 @@ namespace Aetherweave
             var mr = f.t.gameObject.AddComponent<MeshRenderer>();
             mr.sharedMaterial = f.mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            if (f.u.Shadow) { if (f.shader) f.mat.SetColor("_Bound", BoundEdge); else f.tint = ChibiSet.ThreadTint; f.strings = new Strings(world.transform, f.u.uid); }
+            if (f.u.Shadow) { if (f.shader) f.mat.SetColor("_Bound", BoundEdge); else f.tint = ChibiSet.ThreadTint; }
             f.renderer = mr;
             f.actor.ranged = Ranged(f.u);   // the game's rule, not the art's guess
             f.actor.Play("entrance");
@@ -736,7 +738,6 @@ namespace Aetherweave
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
             }
             if (f.castMat != null) StepCast(f, p, rot);
-            if (f.strings != null) f.strings.Step(p, ChibiH * f.scale, Right, time, dt, hud != null ? hud.Down(f.u) : f.u.dead, f.fade * (f == dimFocus ? 1f : 1f - 0.6f * dim));
             StepSigns(f, p, dt);
         }
 
