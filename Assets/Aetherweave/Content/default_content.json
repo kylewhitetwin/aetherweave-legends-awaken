@@ -3975,6 +3975,23 @@
    "desc": "Not Tavi, but a shape the tower wove from his thread. He fights as Tavi fights."
   },
   {
+   "id": "th_tezca",
+   "name": "Threadbound Tezca",
+   "element": "solar",
+   "hpMul": 1.0,
+   "atkMul": 1.0,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": false,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "tezca",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Tezca, but a shape the tower wove from his thread. He fights as Tezca fights."
+  },
+  {
    "id": "th_tezca_prince",
    "name": "Threadbound Tezca",
    "element": "solar",
@@ -4296,6 +4313,23 @@
    "traitChance": 0,
    "traitPower": 0,
    "desc": "Not Kemmet, but a shape the tower wove from his thread. He fights as Kemmet fights."
+  },
+  {
+   "id": "thl_lin",
+   "name": "Threadbound Lin",
+   "element": "verdant",
+   "hpMul": 1.8,
+   "atkMul": 1.15,
+   "defMul": 1.0,
+   "speed": 100,
+   "boss": true,
+   "threadbound": true,
+   "tier": 8,
+   "hero": "lin",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "Not Lin, but a shape the tower wove from his thread. He fights as Lin fights."
   },
   {
    "id": "thl_lucien",
@@ -59668,8 +59702,8 @@
   {
    "id": "prism",
    "name": "Prism Spire",
-   "subtitle": "One element per floor",
-   "desc": "Each floor allows heroes of a single element, and it changes every floor. Build a team for every element.",
+   "subtitle": "A team for every element",
+   "desc": "Each floor opens to heroes of one element, and the Threadbound behind its door are of that element too. Raise a team of every element to reach the top.",
    "background": "sky",
    "music": "music_prism",
    "accent": [
@@ -59681,20 +59715,146 @@
    "maxRarity": 5,
    "floors": [
     {
+     "title": "Shallow Water",
+     "formation": "ArrowLine",
+     "moves": 1,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 7,
+     "power": 2.03,
+     "attack": 2.637,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_hector",
+        "th_finn",
+        "th_ishan",
+        "th_marrek"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 116
+      }
+     ]
+    },
+    {
+     "title": "Green Shoots",
+     "formation": "ArrowLine",
+     "moves": 1,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 9,
+     "power": 1.7,
+     "attack": 3.257,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_pip",
+        "th_breno",
+        "th_reyn",
+        "th_rowan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 122
+      }
+     ]
+    },
+    {
+     "title": "Before Breakfast",
+     "formation": "ArrowLine",
+     "moves": 1,
+     "boosts": 0,
+     "leaderBoosts": 0,
      "level": 10,
-     "power": 10.29,
-     "attack": 2.93,
+     "power": 2.34,
+     "attack": 3.282,
+     "element": "solar",
      "waves": [
       {
        "enemies": [
-        "cinderbat",
-        "mossling"
+        "th_tezca_prince",
+        "th_tavi",
+        "th_toma",
+        "th_renzo"
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
       },
       {
+       "kind": "Gold",
+       "amount": 128
+      }
+     ]
+    },
+    {
+     "title": "Whispers",
+     "formation": "ArrowLine",
+     "moves": 1,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 12,
+     "power": 2.17,
+     "attack": 2.506,
+     "element": "arcane",
+     "waves": [
+      {
        "enemies": [
-        "mossling",
-        "cinderbat"
+        "th_ollin",
+        "th_jasper",
+        "th_ozric",
+        "th_lumen"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 134
+      }
+     ]
+    },
+    {
+     "title": "Dealer's Fire",
+     "formation": "ArrowLine",
+     "moves": 1,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 14,
+     "power": 2.35,
+     "attack": 1.188,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_bram",
+        "thl_hildergrant",
+        "th_griff",
+        "th_cuica"
        ]
       }
      ],
@@ -59705,129 +59865,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 225
-      }
-     ],
-     "element": "ember"
-    },
-    {
-     "level": 13,
-     "power": 8.41,
-     "attack": 4.248,
-     "waves": [
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
-       ]
-      },
-      {
-       "enemies": [
-        "mossling",
-        "mossling"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 2
-      },
-      {
-       "kind": "Gold",
-       "amount": 250
-      }
-     ],
-     "element": "verdant"
-    },
-    {
-     "level": 17,
-     "power": 6.56,
-     "attack": 2.477,
-     "waves": [
-      {
-       "enemies": [
-        "cinderbat",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "cinderbat"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 2
-      },
-      {
-       "kind": "Gold",
-       "amount": 275
-      }
-     ],
-     "element": "tide"
-    },
-    {
-     "level": 20,
-     "power": 6.91,
-     "attack": 3.853,
-     "waves": [
-      {
-       "enemies": [
-        "mossling",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "mossling",
-        "mossling"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 3
-      },
-      {
-       "kind": "Gold",
-       "amount": 300
-      }
-     ],
-     "element": "solar"
-    },
-    {
-     "level": 23,
-     "power": 3.1,
-     "attack": 1.77,
-     "waves": [
-      {
-       "enemies": [
-        "mossling",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "boss_durgan",
-        "mossling"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 3
-      },
-      {
-       "kind": "Gold",
-       "amount": 325
+       "amount": 140
       },
       {
        "kind": "ElderTome",
@@ -59835,37 +59873,485 @@
       },
       {
        "kind": "Gems",
-       "amount": 80
+       "amount": 32
+      }
+     ]
+    },
+    {
+     "title": "Sunday on the Wall",
+     "formation": "ArrowLine",
+     "moves": 2,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 15,
+     "power": 2.1,
+     "attack": 3.48,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_xico",
+        "th_pip",
+        "th_tzayul",
+        "th_rowan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 146
+      }
+     ]
+    },
+    {
+     "title": "Noon Guard",
+     "formation": "ArrowLine",
+     "moves": 2,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 17,
+     "power": 2.69,
+     "attack": 1.974,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_lucien",
+        "th_tavi",
+        "th_kesh",
+        "th_toma"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 152
+      }
+     ]
+    },
+    {
+     "title": "Moth Hour",
+     "formation": "ArrowLine",
+     "moves": 2,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 19,
+     "power": 1.7,
+     "attack": 4.452,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "th_ollin",
+        "th_noct",
+        "th_lanu",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 158
+      }
+     ]
+    },
+    {
+     "title": "Warm Hands",
+     "formation": "ArrowLine",
+     "moves": 2,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 21,
+     "power": 1.92,
+     "attack": 3.577,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_garrick",
+        "th_bram",
+        "th_corin",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 164
+      }
+     ]
+    },
+    {
+     "title": "The River Captain",
+     "formation": "ShieldWall",
+     "moves": 2,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 22,
+     "power": 1.85,
+     "attack": 1.461,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "thl_ari",
+        "th_hector",
+        "th_pizo",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 170
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 2
+      },
+      {
+       "kind": "Gems",
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
        "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 1
       }
-     ],
-     "element": "arcane"
+     ]
     },
     {
-     "level": 27,
-     "power": 3.11,
-     "attack": 4.166,
+     "title": "Hot Sand",
+     "formation": "ArrowLine",
+     "moves": 3,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 24,
+     "power": 1.52,
+     "attack": 5.267,
+     "element": "solar",
      "waves": [
       {
        "enemies": [
-        "thornboar",
-        "reefjaw"
+        "th_lucien",
+        "th_tezca_prince",
+        "th_kesh",
+        "th_renzo"
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
       },
       {
-       "enemies": [
-        "reefjaw",
-        "mossling"
-       ]
-      },
+       "kind": "Gold",
+       "amount": 176
+      }
+     ]
+    },
+    {
+     "title": "Sleight of Hand",
+     "formation": "ArrowLine",
+     "moves": 3,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 26,
+     "power": 3.17,
+     "attack": 1.798,
+     "element": "arcane",
+     "waves": [
       {
        "enemies": [
-        "reefjaw",
-        "reefjaw",
-        "mossling"
+        "th_ollin",
+        "th_lanu",
+        "th_jasper",
+        "th_lumen"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 182
+      }
+     ]
+    },
+    {
+     "title": "Sparks Fly",
+     "formation": "ArrowLine",
+     "moves": 3,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 27,
+     "power": 1.14,
+     "attack": 5.831,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_kael",
+        "th_griff",
+        "th_corin",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 188
+      }
+     ]
+    },
+    {
+     "title": "Reef and Rope",
+     "formation": "ShieldWall",
+     "moves": 3,
+     "boosts": 0,
+     "leaderBoosts": 0,
+     "level": 29,
+     "power": 2.35,
+     "attack": 2.336,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_brannoc",
+        "th_finn",
+        "th_marrek",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 194
+      }
+     ]
+    },
+    {
+     "title": "The Cloud Sword",
+     "formation": "ArrowLine",
+     "moves": 3,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 31,
+     "power": 2.4,
+     "attack": 1.351,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "thl_lin",
+        "th_pip",
+        "th_nilo",
+        "th_tzayul"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 200
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 2
+      },
+      {
+       "kind": "Gems",
+       "amount": 32
+      }
+     ]
+    },
+    {
+     "title": "Swamp Lullaby",
+     "formation": "ArrowLine",
+     "moves": 4,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 33,
+     "power": 2.23,
+     "attack": 4.852,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "th_noct",
+        "th_ollin",
+        "th_ozric",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 206
+      }
+     ]
+    },
+    {
+     "title": "Hammer and Blade",
+     "formation": "ShieldWall",
+     "moves": 4,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 34,
+     "power": 2.05,
+     "attack": 3.36,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_garrick",
+        "th_kael",
+        "th_bram",
+        "th_corin"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 1
+      },
+      {
+       "kind": "Gold",
+       "amount": 212
+      }
+     ]
+    },
+    {
+     "title": "The Catch",
+     "formation": "ShieldWall",
+     "moves": 4,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 36,
+     "power": 3.32,
+     "attack": 2.506,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_hector",
+        "th_pizo",
+        "th_finn",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 218
+      }
+     ]
+    },
+    {
+     "title": "Roots and Ropes",
+     "formation": "ArrowLine",
+     "moves": 4,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 38,
+     "power": 2.44,
+     "attack": 3.535,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_thane",
+        "th_xico",
+        "th_breno",
+        "th_reyn"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 224
+      }
+     ]
+    },
+    {
+     "title": "The Briar Oath",
+     "formation": "ArrowLine",
+     "moves": 4,
+     "boosts": 0,
+     "leaderBoosts": 1,
+     "level": 39,
+     "power": 1.82,
+     "attack": 3.929,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "thl_bartholomew",
+        "th_tavi",
+        "th_kesh",
+        "th_toma"
        ]
       }
      ],
@@ -59873,162 +60359,698 @@
       {
        "kind": "SkillScroll",
        "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 230
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 2
+      },
+      {
+       "kind": "Gems",
+       "amount": 60
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "title": "Burning the Candle",
+     "formation": "ShieldWall",
+     "moves": 5,
+     "boosts": 1,
+     "leaderBoosts": 1,
+     "level": 41,
+     "power": 1.92,
+     "attack": 2.93,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_bram",
+        "th_kael",
+        "th_griff",
+        "th_corin",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 236
+      }
+     ]
+    },
+    {
+     "title": "Harbor Watch",
+     "formation": "ShieldWall",
+     "moves": 5,
+     "boosts": 1,
+     "leaderBoosts": 1,
+     "level": 43,
+     "power": 2.4,
+     "attack": 1.496,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_brannoc",
+        "th_hector",
+        "th_pizo",
+        "th_marrek",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 242
+      }
+     ]
+    },
+    {
+     "title": "Glade Song",
+     "formation": "ArrowLine",
+     "moves": 5,
+     "boosts": 1,
+     "leaderBoosts": 1,
+     "level": 45,
+     "power": 2.06,
+     "attack": 2.942,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_thane",
+        "th_pip",
+        "th_nilo",
+        "th_tzayul",
+        "th_rowan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 248
+      }
+     ]
+    },
+    {
+     "title": "Long Shadows",
+     "formation": "ArrowLine",
+     "moves": 5,
+     "boosts": 1,
+     "leaderBoosts": 1,
+     "level": 46,
+     "power": 2.2,
+     "attack": 2.785,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_lucien",
+        "th_tavi",
+        "th_kesh",
+        "th_toma",
+        "th_renzo"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 254
+      }
+     ]
+    },
+    {
+     "title": "A Smile First",
+     "formation": "ArrowLine",
+     "moves": 5,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 48,
+     "power": 2.5,
+     "attack": 2.021,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "thl_caelum",
+        "th_ollin",
+        "th_jasper",
+        "th_lumen",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 260
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 3
+      },
+      {
+       "kind": "Gems",
+       "amount": 32
+      }
+     ]
+    },
+    {
+     "title": "Full Sail",
+     "formation": "ShieldWall",
+     "moves": 6,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 50,
+     "power": 3.0,
+     "attack": 1.427,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_finn",
+        "th_pizo",
+        "th_marrek",
+        "th_ari",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 266
+      }
+     ]
+    },
+    {
+     "title": "Briar Patch",
+     "formation": "ShieldWall",
+     "moves": 6,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 51,
+     "power": 2.03,
+     "attack": 3.494,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_xico",
+        "th_thane",
+        "th_pip",
+        "th_breno",
+        "th_rowan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 272
+      }
+     ]
+    },
+    {
+     "title": "Festival Morning",
+     "formation": "ShieldWall",
+     "moves": 6,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 53,
+     "power": 2.1,
+     "attack": 4.232,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_bartholomew",
+        "th_tezca_prince",
+        "th_tavi",
+        "th_kesh",
+        "th_renzo"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 278
+      }
+     ]
+    },
+    {
+     "title": "Without a Moon",
+     "formation": "ArrowLine",
+     "moves": 6,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 55,
+     "power": 3.96,
+     "attack": 1.549,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "th_ollin",
+        "th_vesper",
+        "th_noct",
+        "th_lumen",
+        "th_ozric"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 284
+      }
+     ]
+    },
+    {
+     "title": "The Berserker",
+     "formation": "ShieldWall",
+     "moves": 6,
+     "boosts": 1,
+     "leaderBoosts": 2,
+     "level": 57,
+     "power": 1.5,
+     "attack": 2.516,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "thl_durgan",
+        "th_garrick",
+        "th_griff",
+        "th_corin",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 290
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 3
+      },
+      {
+       "kind": "Gems",
+       "amount": 60
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "title": "High Canopy",
+     "formation": "ArrowLine",
+     "moves": 7,
+     "boosts": 2,
+     "leaderBoosts": 2,
+     "level": 58,
+     "power": 2.48,
+     "attack": 2.429,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_lin",
+        "th_xico",
+        "th_nilo",
+        "th_reyn",
+        "th_tzayul"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 296
+      }
+     ]
+    },
+    {
+     "title": "Shields in the Sun",
+     "formation": "ShieldWall",
+     "moves": 7,
+     "boosts": 2,
+     "leaderBoosts": 2,
+     "level": 60,
+     "power": 2.57,
+     "attack": 3.535,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_bartholomew",
+        "th_lucien",
+        "th_tavi",
+        "th_toma",
+        "th_kesh"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 302
+      }
+     ]
+    },
+    {
+     "title": "Encore",
+     "formation": "ArrowLine",
+     "moves": 7,
+     "boosts": 2,
+     "leaderBoosts": 2,
+     "level": 62,
+     "power": 2.89,
+     "attack": 3.591,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "th_caelum",
+        "th_ollin",
+        "th_noct",
+        "th_jasper",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 308
+      }
+     ]
+    },
+    {
+     "title": "Smoke in the Yard",
+     "formation": "ShieldWall",
+     "moves": 7,
+     "boosts": 2,
+     "leaderBoosts": 2,
+     "level": 65,
+     "power": 1.39,
+     "attack": 4.871,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_garrick",
+        "th_kael",
+        "th_griff",
+        "th_hildergrant",
+        "th_corin"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 314
+      }
+     ]
+    },
+    {
+     "title": "The Fallen Court",
+     "formation": "ShieldWall",
+     "moves": 7,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 68,
+     "power": 1.9,
+     "attack": 2.753,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "thl_aurelian",
+        "th_brannoc",
+        "th_finn",
+        "th_pizo",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 320
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 3
+      },
+      {
+       "kind": "Gems",
+       "amount": 32
+      }
+     ]
+    },
+    {
+     "title": "Golden Feathers",
+     "formation": "ShieldWall",
+     "moves": 8,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 71,
+     "power": 2.21,
+     "attack": 3.36,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_lucien",
+        "th_tavi",
+        "th_tezca",
+        "th_kesh",
+        "th_renzo"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 326
+      }
+     ]
+    },
+    {
+     "title": "Cut from the Dark",
+     "formation": "ArrowLine",
+     "moves": 8,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 74,
+     "power": 3.16,
+     "attack": 2.851,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "th_vesper",
+        "th_caelum",
+        "th_lanu",
+        "th_lumen",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 332
+      }
+     ]
+    },
+    {
+     "title": "No Water Left",
+     "formation": "ShieldWall",
+     "moves": 8,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 77,
+     "power": 3.09,
+     "attack": 3.691,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_durgan",
+        "th_bram",
+        "th_kael",
+        "th_hildergrant",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 338
+      }
+     ]
+    },
+    {
+     "title": "Against the Current",
+     "formation": "ShieldWall",
+     "moves": 8,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 80,
+     "power": 2.32,
+     "attack": 5.247,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_hector",
+        "th_finn",
+        "th_marrek",
+        "th_ari",
+        "th_aurelian"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 344
+      }
+     ]
+    },
+    {
+     "title": "The Old Owl's Lesson",
+     "formation": "ShieldWall",
+     "moves": 8,
+     "boosts": 2,
+     "leaderBoosts": 3,
+     "level": 83,
+     "power": 1.55,
+     "attack": 4.684,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "thl_elden",
+        "th_thane",
+        "th_lin",
+        "th_pip",
+        "th_reyn"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
       },
       {
        "kind": "Gold",
        "amount": 350
-      }
-     ],
-     "element": "verdant"
-    },
-    {
-     "level": 30,
-     "power": 3.16,
-     "attack": 2.345,
-     "waves": [
-      {
-       "enemies": [
-        "cinderbat",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "cinderbat",
-        "reefjaw"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 3
-      },
-      {
-       "kind": "Gold",
-       "amount": 375
-      }
-     ],
-     "element": "tide"
-    },
-    {
-     "level": 33,
-     "power": 4.46,
-     "attack": 3.071,
-     "waves": [
-      {
-       "enemies": [
-        "cinderbat",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "cinderbat",
-        "reefjaw"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 4
-      },
-      {
-       "kind": "Gold",
-       "amount": 400
-      }
-     ],
-     "element": "solar"
-    },
-    {
-     "level": 37,
-     "power": 3.41,
-     "attack": 1.833,
-     "waves": [
-      {
-       "enemies": [
-        "reefjaw",
-        "cinderbat",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "cinderbat",
-        "gloommoth",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "thornboar",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 4
-      },
-      {
-       "kind": "Gold",
-       "amount": 425
-      }
-     ],
-     "element": "arcane"
-    },
-    {
-     "level": 40,
-     "power": 2.56,
-     "attack": 2.006,
-     "waves": [
-      {
-       "enemies": [
-        "thornboar",
-        "thornboar",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "gloommoth",
-        "cinderbat"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "ev_golem",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 4
-      },
-      {
-       "kind": "Gold",
-       "amount": 450
       },
       {
        "kind": "ElderTome",
@@ -60036,7 +61058,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 80
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
@@ -60046,623 +61068,351 @@
        "kind": "SummonTicket",
        "amount": 1
       }
-     ],
-     "element": "ember"
+     ]
     },
     {
-     "level": 43,
-     "power": 3.64,
-     "attack": 1.899,
-     "waves": [
-      {
-       "enemies": [
-        "gloommoth",
-        "cinderbat",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "cinderbat",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "cinderbat",
-        "gloommoth"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 4
-      },
-      {
-       "kind": "Gold",
-       "amount": 475
-      }
-     ],
-     "element": "tide"
-    },
-    {
-     "level": 47,
-     "power": 1.94,
-     "attack": 3.206,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
-        "reefjaw",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "thornboar",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "sungolem",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 5
-      },
-      {
-       "kind": "Gold",
-       "amount": 500
-      }
-     ],
-     "element": "solar"
-    },
-    {
-     "level": 50,
-     "power": 2.47,
-     "attack": 2.41,
-     "waves": [
-      {
-       "enemies": [
-        "thornboar",
-        "reefjaw",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "gloommoth",
-        "reefjaw"
-       ]
-      },
-      {
-       "enemies": [
-        "reefjaw",
-        "gloommoth",
-        "reefjaw"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 5
-      },
-      {
-       "kind": "Gold",
-       "amount": 525
-      }
-     ],
-     "element": "arcane"
-    },
-    {
-     "level": 53,
-     "power": 1.78,
-     "attack": 2.238,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
-        "thornboar",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "thornboar",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 5
-      },
-      {
-       "kind": "Gold",
-       "amount": 550
-      }
-     ],
-     "element": "ember"
-    },
-    {
-     "level": 57,
-     "power": 1.77,
-     "attack": 1.777,
-     "waves": [
-      {
-       "enemies": [
-        "gloommoth",
-        "gloommoth",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "gloommoth",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "boss_vesper",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 5
-      },
-      {
-       "kind": "Gold",
-       "amount": 575
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 4
-      },
-      {
-       "kind": "Gems",
-       "amount": 80
-      },
-      {
-       "kind": "FangCrystal",
-       "amount": 1
-      },
-      {
-       "kind": "SummonTicket",
-       "amount": 1
-      }
-     ],
-     "element": "verdant"
-    },
-    {
-     "level": 60,
-     "power": 2.07,
-     "attack": 2.11,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "direwolf",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "direwolf",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "thornboar",
-        "sungolem"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 6
-      },
-      {
-       "kind": "Gold",
-       "amount": 600
-      }
-     ],
-     "element": "solar"
-    },
-    {
-     "level": 64,
-     "power": 3.08,
-     "attack": 2.429,
-     "waves": [
-      {
-       "enemies": [
-        "thornboar",
-        "gloommoth",
-        "thornboar"
-       ]
-      },
-      {
-       "enemies": [
-        "thornboar",
-        "gloommoth",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "gloommoth",
-        "thornboar"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 6
-      },
-      {
-       "kind": "Gold",
-       "amount": 625
-      }
-     ],
-     "element": "arcane"
-    },
-    {
-     "level": 68,
-     "power": 1.97,
-     "attack": 1.777,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "direwolf",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "direwolf",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "direwolf",
-        "gloommoth",
-        "direwolf"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 6
-      },
-      {
-       "kind": "Gold",
-       "amount": 650
-      }
-     ],
-     "element": "ember"
-    },
-    {
-     "level": 73,
-     "power": 1.74,
-     "attack": 3.883,
-     "waves": [
-      {
-       "enemies": [
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "stormdrake",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "gloommoth",
-        "sungolem"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 6
-      },
-      {
-       "kind": "Gold",
-       "amount": 675
-      }
-     ],
-     "element": "verdant"
-    },
-    {
-     "level": 78,
-     "power": 2.34,
-     "attack": 2.152,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "direwolf",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "stormdrake",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "ev_quetzal",
-        "direwolf"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 7
-      },
-      {
-       "kind": "Gold",
-       "amount": 700
-      },
-      {
-       "kind": "ElderTome",
-       "amount": 5
-      },
-      {
-       "kind": "Gems",
-       "amount": 120
-      },
-      {
-       "kind": "FangCrystal",
-       "amount": 1
-      },
-      {
-       "kind": "SummonTicket",
-       "amount": 2
-      }
-     ],
-     "element": "tide"
-    },
-    {
-     "level": 82,
-     "power": 3.15,
-     "attack": 3.823,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "gloommoth"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "direwolf"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 7
-      },
-      {
-       "kind": "Gold",
-       "amount": 725
-      }
-     ],
-     "element": "arcane"
-    },
-    {
+     "title": "The Quiet Verdict",
+     "formation": "ArrowLine",
+     "moves": 9,
+     "boosts": 3,
+     "leaderBoosts": 3,
      "level": 86,
-     "power": 2.73,
-     "attack": 3.734,
+     "power": 5.69,
+     "attack": 1.605,
+     "element": "arcane",
      "waves": [
       {
        "enemies": [
-        "direwolf",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "sungolem",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "direwolf"
+        "th_caelum",
+        "th_ollin",
+        "th_kemmet",
+        "th_noct",
+        "th_lumen"
        ]
       }
      ],
      "rewards": [
       {
        "kind": "SkillScroll",
-       "amount": 7
+       "amount": 3
       },
       {
        "kind": "Gold",
-       "amount": 750
+       "amount": 356
       }
-     ],
-     "element": "ember"
+     ]
     },
     {
+     "title": "White Heat",
+     "formation": "ShieldWall",
+     "moves": 9,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 88,
+     "power": 2.98,
+     "attack": 3.808,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_garrick",
+        "th_durgan",
+        "th_kael",
+        "th_corin",
+        "th_cuica"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 362
+      }
+     ]
+    },
+    {
+     "title": "Spring Flood",
+     "formation": "ShieldWall",
+     "moves": 9,
+     "boosts": 3,
+     "leaderBoosts": 3,
      "level": 91,
-     "power": 3.11,
+     "power": 2.45,
+     "attack": 2.211,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_brannoc",
+        "th_pizo",
+        "th_marrek",
+        "th_ari",
+        "th_ishan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 368
+      }
+     ]
+    },
+    {
+     "title": "Overgrown",
+     "formation": "ShieldWall",
+     "moves": 9,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 94,
+     "power": 2.89,
+     "attack": 3.413,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_thane",
+        "th_xico",
+        "th_lin",
+        "th_nilo",
+        "th_rowan"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 374
+      }
+     ]
+    },
+    {
+     "title": "The Risen Sun",
+     "formation": "ShieldWall",
+     "moves": 9,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 97,
+     "power": 1.6,
      "attack": 4.684,
+     "element": "solar",
      "waves": [
       {
        "enemies": [
-        "gloommoth",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "sungolem",
-        "gloommoth"
+        "thl_tezca",
+        "th_bartholomew",
+        "th_tavi",
+        "th_toma",
+        "th_renzo"
        ]
       }
      ],
      "rewards": [
       {
        "kind": "SkillScroll",
-       "amount": 7
+       "amount": 4
       },
       {
        "kind": "Gold",
-       "amount": 775
-      }
-     ],
-     "element": "verdant"
-    },
-    {
-     "level": 96,
-     "power": 2.58,
-     "attack": 2.616,
-     "waves": [
-      {
-       "enemies": [
-        "direwolf",
-        "sungolem",
-        "direwolf"
-       ]
-      },
-      {
-       "enemies": [
-        "stormdrake",
-        "stormdrake",
-        "stormdrake"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "stormdrake",
-        "stormdrake"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 8
-      },
-      {
-       "kind": "Gold",
-       "amount": 800
-      }
-     ],
-     "element": "tide"
-    },
-    {
-     "level": 100,
-     "power": 3.62,
-     "attack": 3.257,
-     "waves": [
-      {
-       "enemies": [
-        "stormdrake",
-        "sungolem"
-       ]
-      },
-      {
-       "enemies": [
-        "gloommoth",
-        "ev_shadowtezca"
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "SkillScroll",
-       "amount": 8
-      },
-      {
-       "kind": "Gold",
-       "amount": 825
+       "amount": 380
       },
       {
        "kind": "ElderTome",
-       "amount": 10
+       "amount": 3
       },
       {
        "kind": "Gems",
-       "amount": 140
+       "amount": 32
+      }
+     ]
+    },
+    {
+     "title": "Everything to Ash",
+     "formation": "ShieldWall",
+     "moves": 10,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 100,
+     "power": 3.19,
+     "attack": 6.0,
+     "element": "ember",
+     "waves": [
+      {
+       "enemies": [
+        "th_garrick",
+        "th_durgan",
+        "th_griff",
+        "th_hildergrant",
+        "th_corin"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
       },
       {
-       "kind": "SummonTicket",
+       "kind": "Gold",
+       "amount": 386
+      }
+     ]
+    },
+    {
+     "title": "The Deep End",
+     "formation": "ShieldWall",
+     "moves": 10,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 100,
+     "power": 2.74,
+     "attack": 3.282,
+     "element": "tide",
+     "waves": [
+      {
+       "enemies": [
+        "th_brannoc",
+        "th_pizo",
+        "th_finn",
+        "th_ari",
+        "th_aurelian"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
        "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 392
+      }
+     ]
+    },
+    {
+     "title": "Heart of the Forest",
+     "formation": "ShieldWall",
+     "moves": 10,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 100,
+     "power": 4.23,
+     "attack": 2.345,
+     "element": "verdant",
+     "waves": [
+      {
+       "enemies": [
+        "th_thane",
+        "th_lin",
+        "th_xico",
+        "th_nilo",
+        "th_elden"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 398
+      }
+     ]
+    },
+    {
+     "title": "High Noon",
+     "formation": "ShieldWall",
+     "moves": 10,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 100,
+     "power": 2.96,
+     "attack": 5.226,
+     "element": "solar",
+     "waves": [
+      {
+       "enemies": [
+        "th_bartholomew",
+        "th_lucien",
+        "th_tavi",
+        "th_tezca",
+        "th_kesh"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 404
+      }
+     ]
+    },
+    {
+     "title": "The Last Judgment",
+     "formation": "ShieldWall",
+     "moves": 10,
+     "boosts": 3,
+     "leaderBoosts": 3,
+     "level": 100,
+     "power": 5.92,
+     "attack": 2.013,
+     "element": "arcane",
+     "waves": [
+      {
+       "enemies": [
+        "thl_kemmet",
+        "th_caelum",
+        "th_vesper",
+        "th_noct",
+        "th_kusi"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 410
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 6
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
       },
       {
        "kind": "FangCrystal",
        "amount": 1
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 3
       }
-     ],
-     "element": "verdant"
+     ]
     }
    ]
   }

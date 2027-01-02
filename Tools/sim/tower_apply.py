@@ -19,7 +19,6 @@ def ramp(n, a, b, split, c, top=100):
     return out
 
 LEVELS = {
-    'prism':   ramp(25, 10, 60, 16, 64),   # opens at 3-3 (level 9)
     'depths':  ramp(10, 12, 60, 6, 70),    # opens at 3-6 (level 10)
 }
 
@@ -38,7 +37,7 @@ d = json.load(open(P, encoding='utf8'))
 what = sys.argv[1] if len(sys.argv) > 1 else ''
 if what == 'levels':
     for t in d['towers']:
-        if t['id'] not in LEVELS: continue   # starlit: threadbound.py
+        if t['id'] not in LEVELS: continue   # both towers: threadbound.py
         for f, lv in zip(t['floors'], LEVELS[t['id']]): f['level'] = lv
     for f, lv in zip(d['dungeon']['floors'], LEVELS['depths']): f['level'] = lv
     save(d); print({k: v for k, v in LEVELS.items()})

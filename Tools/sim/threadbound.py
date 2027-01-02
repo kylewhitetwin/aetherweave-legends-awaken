@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Starlit Ascent's Threadbound teams (Kyle, 1 Jan 2027). Writes the shadows (th_<hero>, leaders thl_<hero>) and the 25 floors' one wave
+"""The Threadbound teams of both towers (Kyle, 1 Jan 2027): Starlit Ascent's 100 floors and Prism Spire's 50. Writes the shadows (th_<hero>, leaders thl_<hero>) and the floors' one wave
 each into the content. Up to four: the first two stand in front; five: the first three. * marks the leader (every fifth floor)."""
 import json, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); P = 'Assets/Aetherweave/Content/default_content.json'
@@ -134,6 +134,85 @@ for f in floors:
 print(tot)
 t['subtitle'] = 'Your rising stars against the Threadbound'
 t['desc'] = "The tower remembers every hero whose thread the Weaver has touched, and weaves their shadows to guard its floors. Only 3-star and 4-star heroes may climb."
+# ---------------- Prism Spire (Kyle, 1 Jan: "each tower is the same, just the teams are different"; it is there to spread out the levelling):
+# 50 floors, each open to one element only, and its Threadbound are of that element too. Every five floors use all five once; the leader's
+# element turns as well. Floor n has the level, moves, boosts and win chance of Starlit's floor 2n, so how far he gets in each can be compared. Ten teams for each element, lowest first.
+CYC = ['ember', 'tide', 'verdant', 'solar', 'arcane']
+PRISM = {k: [l.split(' | ') for l in v.strip().split('\n')] for k, v in {
+'ember': """
+Dealer's Fire | bram hildergrant* griff cuica | A
+Warm Hands | garrick bram corin cuica | A
+Sparks Fly | kael griff corin cuica | A
+Hammer and Blade | garrick kael bram corin | S
+Burning the Candle | bram kael griff corin cuica | S
+The Berserker | durgan* garrick griff corin cuica | S
+Smoke in the Yard | garrick kael griff hildergrant corin | S
+No Water Left | durgan bram kael hildergrant cuica | S
+White Heat | garrick durgan kael corin cuica | S
+Everything to Ash | garrick durgan griff hildergrant corin | S""",
+'tide': """
+Shallow Water | hector finn ishan marrek | A
+The River Captain | ari* hector pizo ishan | S
+Reef and Rope | brannoc finn marrek ishan | S
+The Catch | hector pizo finn ishan | S
+Harbor Watch | brannoc hector pizo marrek ishan | S
+Full Sail | finn pizo marrek ari ishan | S
+The Fallen Court | aurelian* brannoc finn pizo ishan | S
+Against the Current | hector finn marrek ari aurelian | S
+Spring Flood | brannoc pizo marrek ari ishan | S
+The Deep End | brannoc pizo finn ari aurelian | S""",
+'verdant': """
+Green Shoots | pip breno reyn rowan | A
+Sunday on the Wall | xico pip tzayul rowan | A
+The Cloud Sword | lin* pip nilo tzayul | A
+Roots and Ropes | thane xico breno reyn | A
+Glade Song | thane pip nilo tzayul rowan | A
+Briar Patch | xico thane pip breno rowan | S
+High Canopy | lin xico nilo reyn tzayul | A
+The Old Owl's Lesson | elden* thane lin pip reyn | S
+Overgrown | thane xico lin nilo rowan | S
+Heart of the Forest | thane lin xico nilo elden | S""",
+'solar': """
+Before Breakfast | tezca_prince tavi toma renzo | A
+Noon Guard | lucien tavi kesh toma | A
+Hot Sand | lucien tezca_prince kesh renzo | A
+The Briar Oath | bartholomew* tavi kesh toma | A
+Long Shadows | lucien tavi kesh toma renzo | A
+Festival Morning | bartholomew tezca_prince tavi kesh renzo | S
+Shields in the Sun | bartholomew lucien tavi toma kesh | S
+Golden Feathers | lucien tavi tezca kesh renzo | S
+The Risen Sun | tezca* bartholomew tavi toma renzo | S
+High Noon | bartholomew lucien tavi tezca kesh | S""",
+'arcane': """
+Whispers | ollin jasper ozric lumen | A
+Moth Hour | ollin noct lanu kusi | A
+Sleight of Hand | ollin lanu jasper lumen | A
+Swamp Lullaby | noct ollin ozric kusi | A
+A Smile First | caelum* ollin jasper lumen kusi | A
+Without a Moon | ollin vesper noct lumen ozric | A
+Encore | caelum ollin noct jasper kusi | A
+Cut from the Dark | vesper caelum lanu lumen kusi | A
+The Quiet Verdict | caelum ollin kemmet noct lumen | A
+The Last Judgment | kemmet* caelum vesper noct kusi | S"""}.items()}
+def prism_prizes(n):
+    """The same as before in all (about 500 gems, 7 tickets, 5 Fang Crystals, 120 Painted and 24 Old Codices, 13,000 beans), over 50 floors."""
+    boss, big = n % 5 == 0, n % 10 == 0; r = [('SkillScroll', 1 + n // 18 + boss), ('Gold', 110 + 6 * n)]
+    if boss: r += [('ElderTome', 2 + n // 25 + (2 if n == 50 else 0)), ('Gems', 100 if n == 50 else 60 if big else 32)]
+    if big: r += [('FangCrystal', 1), ('SummonTicket', 3 if n == 50 else 1)]
+    return [{'kind': k, 'amount': a} for k, a in r]
+assert len({x[0] for v in PRISM.values() for x in v} | {x[0] for x in TEAMS}) == 150
+pt = next(x for x in d['towers'] if x['id'] == 'prism'); old = {f.get('title'): f for f in pt['floors']}; floors = []
+for i in range(50):
+    n, k = i + 1, i // 5; el = CYC[(k + i % 5 + 1) % 5]; title, team, form = PRISM[el][k]; boss = n % 5 == 0; assert boss == ('*' in team), (n, title); o = old.get(title, {}); twin = t['floors'][2 * n - 1]
+    for h in team.replace('*', '').split(): assert CH[h]['element'] == el, (title, h)
+    floors.append({'title': title, 'formation': 'ShieldWall' if form == 'S' else 'ArrowLine', 'moves': twin['moves'], 'boosts': twin['boosts'], 'leaderBoosts': twin['leaderBoosts'],
+        'level': twin['level'], 'power': o.get('power', 2.0), 'attack': o.get('attack', 2.0), 'element': el, 'waves': [{'enemies': [shadow(h.rstrip('*'), h.endswith('*')) for h in team.split()]}], 'rewards': prism_prizes(n)})
+pt['floors'] = floors; tot = {}
+for f in floors:
+    for r in f['rewards']: tot[r['kind']] = tot.get(r['kind'], 0) + r['amount']
+print('prism', tot)
+pt['subtitle'] = 'A team for every element'
+pt['desc'] = "Each floor opens to heroes of one element, and the Threadbound behind its door are of that element too. Raise a team of every element to reach the top."
 d['enemies'] += [made[k] for k in sorted(made)]
 missing = set(CH) - {h.rstrip('*') for _, x, _f in TEAMS for h in x.split()}
 open(P, 'w', encoding='utf8').write(json.dumps(d, indent=1, ensure_ascii=False)); print(len(made), 'shadows; not in any team:', missing)
