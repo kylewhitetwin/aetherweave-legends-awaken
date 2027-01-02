@@ -44,7 +44,7 @@ namespace Aetherweave
             Color light; Rect uv; var art = HearthScene.Backdrop(place, "", HearthCity.Time, out light, out uv); tone = Color.Lerp(Color.white, light, 0.3f);
             if (art != null)
             {
-                float k = Mathf.Max(W / 1920f, H / 1080f); var raw = UI.Node("Painting", stage).gameObject.AddComponent<RawImage>(); raw.texture = art; raw.uvRect = uv; raw.color = light; raw.raycastTarget = false; UI.Place(raw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 40), new Vector2(1920f * k, 1080f * k));
+                float k = Mathf.Max(W / 1920f, H / 1080f); var raw = UI.Node("Painting", stage).gameObject.AddComponent<RawImage>(); raw.texture = art; raw.uvRect = uv; raw.color = light; raw.raycastTarget = false; UI.Place(raw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 40), new Vector2(1920f * k * 1.05f, 1080f * k * 1.05f));
             }
             var dark = UI.Image(stage, Color.white, UI.White, "Shade"); UI.Fill(dark.rectTransform); var g = dark.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.05f, 0.03f, 0.02f, 0.25f); g.bottom = new Color(0.05f, 0.03f, 0.02f, 0.6f);
         }
@@ -80,7 +80,9 @@ namespace Aetherweave
         void Sit(FollowTheBean.Dealer d)
         {
             Clean(); dealer = d; hero = FollowTheBean.Hero(d); Backdrop(d.id == "hildergrant" ? "Hildergrant's Parlour" : "The Tavern"); game = new CupsGame(d, Random.Range(1, 1000000));
-            float fh = Mathf.Min(H - TableH + 6f, 620f); hero_ = UI.Node("Hero", stage); UI.Place(hero_, Vector2.zero, new Vector2(0.5f, 0), new Vector2(W * 0.5f, TableH - 26f), new Vector2(fh, fh)); face = UI.Image(hero_, tone, null, "Face"); face.preserveAspect = true; face.raycastTarget = false; UI.Fill(face.rectTransform); Look(Emotion.Neutral);
+            float fh = Mathf.Min(H - TableH + 6f, 620f); hero_ = UI.Node("Hero", stage); UI.Place(hero_, Vector2.zero, new Vector2(0.5f, 0), new Vector2(W * 0.5f, TableH - 26f), new Vector2(fh, fh)); face = UI.Image(hero_, tone, null, "Face"); face.preserveAspect = true; face.raycastTarget = false; Look(Emotion.Neutral);
+            var pic = face.sprite; float fw = pic != null ? fh * pic.rect.width / Mathf.Max(1f, pic.rect.height) : fh; bool cut = d.id == "breno"; hero_.sizeDelta = new Vector2(cut ? fw * 0.84f : fw, fh); hero_.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(cut ? 72 : 30, 0);   // his busts are cut straight, a little inside the picture
+            UI.Place(face.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(fw * 1.06f, fh));
             var table = UI.Node("Table", stage); UI.Place(table, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(W, TableH)); var shade = UI.Image(table, new Color(0f, 0f, 0f, 0.5f), UI.Soft, "Shadow"); UI.Place(shade.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(W * 1.3f, 90));
             var wood = Pic(table, "table", "Wood"); UI.Fill(wood.rectTransform); var edge = UI.Image(table, new Color(0.84f, 0.58f, 0.33f, 1f), UI.White, "Edge"); UI.Place(edge.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(W, 7));
             field = UI.Fill(UI.Node("Cups", stage));
@@ -209,8 +211,8 @@ namespace Aetherweave
             {
                 Put(c.rt, c.x, c.y + c.lift * 128f, CupW * c.scale, CupH * c.scale); c.rt.localEulerAngles = new Vector3(0, 0, c.tilt - c.lift * 12f); Put(c.shadow, c.x - 34f - c.lift * 20f, c.y - 84f, 300f * c.scale, 88f * c.scale); c.shadow.localScale = Vector3.one * (1f - 0.25f * c.lift);
             }
-            bool under = beanAt == -2 && game.bean >= 0 && game.bean < cups.Count, seen = under || beanAt == 1; if (bean.gameObject.activeSelf != seen) { bean.gameObject.SetActive(seen); beanShadow.gameObject.SetActive(seen); } if (!seen) return;
-            if (under) { var c = cups[game.bean]; if (c.lift < 0.02f) { bean.gameObject.SetActive(false); return; } beanPos = new Vector2(c.x, c.y - 72f); beanSize = 1f; }
+            bool under = beanAt == -2 && game.bean >= 0 && game.bean < cups.Count && cups[game.bean].lift > 0.02f, seen = under || beanAt == 1; bean.gameObject.SetActive(seen); beanShadow.gameObject.SetActive(seen); if (!seen) return;
+            if (under) { var c = cups[game.bean]; beanPos = new Vector2(c.x, c.y - 72f); beanSize = 1f; }
             Put(bean, beanPos.x, beanPos.y, 74f * beanSize, 54f * beanSize); Put(beanShadow, beanPos.x - 8f, beanPos.y - 20f, 120f * beanSize, 40f * beanSize); if (beanAt == 1) bean.SetAsLastSibling();
         }
     }
