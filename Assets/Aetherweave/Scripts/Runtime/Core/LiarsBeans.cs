@@ -12,6 +12,7 @@ namespace Aetherweave
     /// </summary>
     public static class LiarsBeans
     {
+        public enum Mood { None, Cheer, Laugh, Smirk, Nod, Droop, Wince, Gasp }
         public class Table
         {
             /// <summary>His card id.</summary>
@@ -21,19 +22,21 @@ namespace Aetherweave
             /// <summary>The face he makes with little under his cup, and that habit in words ("When ...").</summary>
             public Emotion habit; public string when;
             /// <summary>What he says with a guess ({0}), with a guess when the habit shows, when he calls a liar, and when he gets or loses the point.</summary>
+            /// <summary>How he takes it when a friend at the table wins, and when one loses (Kyle, 2 Jan 2027). Not his habit: this is after the cups are up.</summary>
+            public Mood friendWins, friendLoses;
             public string[] guess, slip; public string call, win, lose;
         }
 
         // the lines are the mockup's (Kyle, 1 Jan: "its ok")
         [NoAutoStaticsCleanup] static readonly Table[] tables =
         {
-            new Table { id = "griff", bold = 0.15f, habit = Emotion.Happy, when = "When he laughs first",
+            new Table { id = "griff", friendWins = Mood.Droop, friendLoses = Mood.Laugh, bold = 0.15f, habit = Emotion.Happy, when = "When he laughs first",
                 guess = new[] { "{0}. I can smell them.", "I'll say {0}.", "{0}, or I'm a turkey." }, slip = new[] { "Ha ha! {0}!", "Heh-heh. {0}, easy." },
                 call = "Liar! Lift them up!", win = "Pay up, friends!", lose = "Ow, my pride!" },
-            new Table { id = "marrek", bold = 0.1f, habit = Emotion.Serious, when = "When his smile goes",
+            new Table { id = "marrek", friendWins = Mood.Nod, friendLoses = Mood.Smirk, bold = 0.1f, habit = Emotion.Serious, when = "When his smile goes",
                 guess = new[] { "{0}. Mark it down.", "Call it {0}.", "{0}. Fair trade." }, slip = new[] { "{0}.", "{0}. Next." },
                 call = "Liar. I know the trade.", win = "Profit.", lose = "A loss. For now." },
-            new Table { id = "jasper", bold = 0.1f, habit = Emotion.Embarrassed, when = "When he blushes and turns away",
+            new Table { id = "jasper", friendWins = Mood.Cheer, friendLoses = Mood.Wince, bold = 0.1f, habit = Emotion.Embarrassed, when = "When he blushes and turns away",
                 guess = new[] { "{0}! Special delivery.", "I count {0}.", "{0}. Trust your courier." }, slip = new[] { "Um. {0}.", "{0}? Yes. {0}." },
                 call = "Liar! I read you like a letter.", win = "Saw it coming.", lose = "Didn't read that one." },
         };

@@ -23,11 +23,14 @@ namespace Aetherweave
         // heights from the bottom of the screen
         const float PanelH = 176f, TrayY = 250f, TrayH = 108f, CupY = 388f, TableH = 486f, PlateY = 480f;
 
+        /// <summary>A reaction to come: when, which, and to which side he leans (-1, 0, 1).</summary>
+        struct Turn { public float at, way; public LiarsBeans.Mood mood; }
+
         class Seat
         {
             public CharacterData hero; public LiarsBeans.Table habits; public int i; public float x, shade = 1f;
             public RectTransform body, bubble, cup, shadow, thumb; public Image face, eye; public Text says, had; public readonly Image[] pips = new Image[BeanGame.Goal];
-            public Emotion look; public bool shows; public float since; public float cupUp, cupTo; public RawImage pot; public Image contact, veil; public bool down = true; public readonly List<RawImage> under = new List<RawImage>(); public float bare;
+            public Emotion look; public bool shows; public float since; public float cupUp, cupTo; public RawImage pot; public Image contact, veil; public bool down = true; public readonly List<RawImage> under = new List<RawImage>(); public float bare, moodAt, moodWay; public LiarsBeans.Mood mood; public readonly List<Turn> turns = new List<Turn>();
         }
 
         int run; BeanGame game; readonly List<Seat> seats = new List<Seat>(); readonly Image[] myPips = new Image[BeanGame.Goal];
@@ -92,6 +95,23 @@ namespace Aetherweave
         void Look(Seat s, Emotion e)
         {
             s.look = e; s.face.sprite = s.hero.Expression(e) ?? s.hero.GetPortrait(0);
+        }
+
+        /// <summary>He will react in so many seconds, leaning to that friend (null: nobody).</summary>
+        void React(Seat s, LiarsBeans.Mood mood, float after, Seat to) { s.turns.Add(new Turn { at = Time.unscaledTime + after, mood = mood, way = to == null ? 0f : Mathf.Sign(to.x - s.x) }); }
+        static Emotion Face(LiarsBeans.Mood m) { return m == LiarsBeans.Mood.Droop || m == LiarsBeans.Mood.Wince ? Emotion.Sad : m == LiarsBeans.Mood.Gasp ? Emotion.Surprised : Emotion.Happy; }
+
+        /// <summary>How a reaction moves him, t seconds in.</summary>
+        static void Motion(LiarsBeans.Mood m, float t, float way, ref float x, ref float y, ref float turn, ref float size)
+        {
+            float into = Mathf.Clamp01(t * 4f), fade = Mathf.Clamp01(1.9f - t); x = 26f * way * into; turn = -3f * way * into;
+            if (m == LiarsBeans.Mood.Cheer) y = Mathf.Abs(Mathf.Sin(t * 8f)) * 34f * fade;
+            else if (m == LiarsBeans.Mood.Laugh) { y = Mathf.Abs(Mathf.Sin(t * 13f)) * 18f * fade; turn += Mathf.Sin(t * 13f) * 2.4f * fade; }
+            else if (m == LiarsBeans.Mood.Nod) y = -14f * Mathf.Abs(Mathf.Sin(t * 5f)) * Mathf.Clamp01(1.3f - t);
+            else if (m == LiarsBeans.Mood.Smirk) { size = 1f + 0.02f * into; turn *= 1.7f; }
+            else if (m == LiarsBeans.Mood.Droop) { y = -18f * into; size = 1f - 0.02f * into; }
+            else if (m == LiarsBeans.Mood.Wince) { x = -16f * way * into; turn = 4f * way * into; y = -8f * into; }
+            else if (m == LiarsBeans.Mood.Gasp) { y = 30f * Mathf.Sin(Mathf.Clamp01(t * 3f) * Mathf.PI); size = 1f - 0.04f * into; }
         }
 
         void Place(Seat s)
@@ -242,7 +262,7 @@ namespace Aetherweave
                 game = new BeanGame(who, Random.Range(1, 1000000)); Score();
                 while (id == run && !game.Over) yield return Round(id);
                 if (id != run) yield break;
-                int w = game.Winner; var won = w > 0 ? seats[w - 1] : null; Fresh(); if (won != null) Look(won, Emotion.Happy);
+                int w = game.Winner; var won = w > 0 ? seats[w - 1] : null; Fresh(); foreach (var s in seats) if (s == won) React(s, LiarsBeans.Mood.Cheer, 0f, null); else if (won != null) React(s, s.habits.friendWins, 0.3f + 0.2f * s.i, won); else { React(s, LiarsBeans.Mood.Gasp, 0.1f * s.i, null); React(s, s.habits.friendWins, 1.5f + 0.2f * s.i, null); }
                 AudioManager.I.PlayClip(CourtSounds.Ring, 0.4f); if (won == null) for (int i = 0; i < 5; i++) air.Burst("petal", new Vector2(W * (0.14f + 0.18f * i), TableH), 8, 640f, 2.3f, new Vector2(32, 20), new Color(1f, 0.62f, 0.2f), new Color(1f, 0.84f, 0.35f), new Color(0.9f, 0.34f, 0.28f)); else air.Burst("spark", new Vector2(won.x, CupY + 60f), 22, 560f, 1.1f, new Vector2(24, 24), Fx.Gold, Color.white); string bond = LiarsBeans.Finish(seats.ConvertAll(s => s.hero));
                 Words(won != null ? won.hero.ShortName + " wins the game." : "You win the game!", bond != "" ? bond : won != null ? "Tap a face to see what you know about him." : "The table owes you a drink.");
                 UI.Clear(acts); float half = (acts.sizeDelta.x - 16f) * 0.5f;
@@ -257,7 +277,7 @@ namespace Aetherweave
         {
             foreach (var s in seats)
             {
-                foreach (var b in s.under) if (b != null) Object.Destroy(b.gameObject); s.under.Clear(); s.shows = false; s.shade = 1f; s.cupTo = 0f; Look(s, Emotion.Neutral); s.bubble.gameObject.SetActive(false); s.had.gameObject.SetActive(false); s.cup.gameObject.SetActive(true);
+                foreach (var b in s.under) if (b != null) Object.Destroy(b.gameObject); s.under.Clear(); s.turns.Clear(); s.mood = LiarsBeans.Mood.None; s.shows = false; s.shade = 1f; s.cupTo = 0f; Look(s, Emotion.Neutral); s.bubble.gameObject.SetActive(false); s.had.gameObject.SetActive(false); s.cup.gameObject.SetActive(true);
                 if (s.thumb != null) Object.Destroy(s.thumb.gameObject); s.thumb = null;
             }
             UI.Clear(flying); count.text = ""; Fill(0);
@@ -322,8 +342,10 @@ namespace Aetherweave
             foreach (var g in game.said) if (g.seat > 0 && LiarsBeans.Note(game.who[g.seat], g.habit, game.hand[g.seat])) { var s = seats[g.seat - 1]; s.eye.gameObject.SetActive(true); noticed = "You noticed something about " + s.hero.ShortName + ". Tap his face."; }
             LiarsBeans.Taught = true; LiarsBeans.Keep();
             count.text = Count(e.total); Score(); AudioManager.I.PlayClip(e.winner == 0 ? CourtSounds.Chime : CourtSounds.Thud, 0.5f); foreach (var s in seats) s.bubble.gameObject.SetActive(false);
-            if (e.winner > 0) { var s = seats[e.winner - 1]; s.shows = false; Look(s, Emotion.Happy); Speak(s, s.habits.win); }
-            if (e.loser > 0) { var s = seats[e.loser - 1]; s.shows = false; Look(s, Emotion.Surprised); Speak(s, s.habits.lose); }
+            if (e.winner > 0) { var s = seats[e.winner - 1]; s.shows = false; React(s, LiarsBeans.Mood.Cheer, 0f, null); Speak(s, s.habits.win); }
+            if (e.loser > 0) { var s = seats[e.loser - 1]; s.shows = false; React(s, LiarsBeans.Mood.Gasp, 0f, null); Speak(s, s.habits.lose); }
+            // the others turn to their friends: first to the one who lost, then to the one who won
+            foreach (var s in seats) if (s.i != e.winner && s.i != e.loser) { s.shows = false; float when = 0.35f + 0.15f * s.i; if (e.loser > 0) { React(s, s.habits.friendLoses, when, seats[e.loser - 1]); when += 1.9f; } if (e.winner > 0) React(s, s.habits.friendWins, when, seats[e.winner - 1]); }
             Words(Count(e.total) + (e.real ? ". The guess was true!" : ". It was a lie!"), noticed ?? (e.winner == 0 ? "You get a point." : seats[e.winner - 1].hero.ShortName + " gets a point."), noticed);
             var mark = e.winner > 0 ? new Vector2(seats[e.winner - 1].x + 80f, PlateY) : new Vector2((W - panel.sizeDelta.x) * 0.5f + 150f, PanelH - 46f); air.Ring(mark, 110f, 1f, Fx.Gold, 0.7f); air.Burst("spark", mark, 12, 380f, 0.8f, new Vector2(18, 18), Fx.Gold, Color.white); if (e.loser > 0) air.Puff(new Vector2(seats[e.loser - 1].x, CupY - 30f), 110f);
             UI.Clear(acts); var next = UI.Button(acts, game.Over ? "See who won" : "Next round", () => answer = 1, BtnStyle.Gold, 32); UI.Place((RectTransform)next.transform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(420, 110));
@@ -410,7 +432,9 @@ namespace Aetherweave
             {
                 var c = s.face.color; float k = Mathf.MoveTowards(c.r / Mathf.Max(0.01f, tone.r), s.shade, dt * 3f); s.face.color = new Color(tone.r * k, tone.g * k, tone.b * k, 1f);
                 float t = now - s.since, x = 0f, y = 0f, turn = 0f, size = 1f, breath = still ? 0f : 0.006f * Mathf.Sin(now * 1.7f + s.i);
-                if (s.shows && !still)
+                if (s.turns.Count > 0 && now >= s.turns[0].at) { var r = s.turns[0]; s.turns.RemoveAt(0); s.mood = r.mood; s.moodAt = now; s.moodWay = r.way; Look(s, Face(r.mood)); }
+                if (s.mood != LiarsBeans.Mood.None && !still) Motion(s.mood, now - s.moodAt, s.moodWay, ref x, ref y, ref turn, ref size);
+                else if (s.shows && !still)
                 {
                     float into = Mathf.Clamp01(t * 3.5f);
                     if (s.habits.habit == Emotion.Happy) { float shake = Mathf.Clamp01(2.2f - t); y = Mathf.Abs(Mathf.Sin(t * 13f)) * 20f * shake; turn = Mathf.Sin(t * 13f) * 2.4f * shake; }   // he laughs
