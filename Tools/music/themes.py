@@ -235,7 +235,7 @@ def shop(lead='duo', bars=None):
 
 
 def campaign():
-    """Kyle's motif on the road: 4/4 at 95, E minor, deep and wide. Horns carry it, violins open the view, the drums walk. Steps are eighths."""
+    """Kyle's motif on the road: 4/4 at 95, E minor, deep and wide. An ocarina sets out, violins open the view, the horns join the march, the drums walk. Steps are eighths."""
     p = Piece(60 / 95 / 2, 8, 48, .9)
     deep = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_f_*.wav'); big = Hits(ETH + 'mallet/*_ff_*.wav')
     frame = Hits(MEM + 'Frame Drum/HDrumL_Hit_v2*.wav'); hand = Hits(ETH + 'hand/*_mp_*.wav'); log = Hits(PERC + 'varWood/log_drum/slitdrum[12]_mp_*.wav')
@@ -271,9 +271,9 @@ def campaign():
     HB = [C, G, Am, D, Em, C, D, Em]
     # the road itself: footsteps, soft drums, low strings; no tune yet (Kyle: the horn was too strong as an opening)
     for i, c in enumerate(HA): bed(i, c, .36, .42); walk(i, c, .45); drums(i, .42 if i < 4 else .5)
-    # one horn sets out, with violas beside it
+    # an ocarina sets out, with violas quietly beside it
     for i, c in enumerate(HA2): bed(8 + i, c, .42, .45, True); walk(8 + i, c, .5); drums(8 + i, .62); harp(8 + i, c) if i % 2 == 0 else None
-    p.line('horn', 8, A2, .6, .75); p.line('vla', 8, A2, .6, .85, art=.96); p.line('oca', 11, '-:2 F#5:1 B4:1 G5:4', .5, .42)
+    p.line('oca', 8, A2, .68, .72, 12); p.line('vla', 8, A2, .5, .5, art=.96)   # Kyle: ocarina here, not horn
     # the view opens
     for i, c in enumerate(HB): bed(16 + i, c, .5, .5, True); harp(16 + i, c, .5); drums(16 + i, .75, i > 3); walk(16 + i, c, .45)
     p.line('vln', 16, B, .6, 1.15, to=.75); p.line('horn', 20, 'B3:8 | C4:4 E4:4 | D4:8 | B3:7 -:1', .5, .5)
