@@ -48,11 +48,13 @@ namespace Aetherweave
     /// live elsewhere. Everything is drawn at the old size and scaled by <see cref="TargetScale"/> (the Battle Stage
     /// Layout's HUD slider, 2 by default), each row only as far as it fits the screen. Muse's art for it goes in
     /// Resources/BattleHud (hud_*.png); any picture that isn't there yet falls back to the drawn version.</summary>
-    public class StageHud
+    public partial class StageHud
     {
         // ------------------------------------------------------------------ public API
         public Action<ActionKind> OnCommand;
         public Action<BattleUnit> OnUltimateTap;
+        /// <summary>A command is held down: the aim shows that move until it is let go.</summary>
+        public Action<ActionKind> OnPeek;
         public Action OnSpeed, OnAuto, OnPause;
 
         // ---------- what the bars show ----------
@@ -131,16 +133,18 @@ namespace Aetherweave
         static readonly Color InkPanel = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f);
 
         readonly RectTransform root;
-        RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, popup, descPanel, bossBar;
-        Text popupText, descText, speedLabel, bossName, bossHpText;
-        Image bossFill, bossShield, bossMark;
+        RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, descPanel, bossBar;
+        Text descText, speedLabel, bossName, bossHpText;
+        Image bossFill, bossShield, bossMark, bossGhost;
         RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
         string bossDotKey = "";
         float bossScale = 3f;
         Button speedBtn, autoBtn, pauseBtn;
-        bool autoOn;
-        float popupLeft, descLeft;
-        BattleUnit popupUnit, acting, cmdUnit, bossUnit;
+        int autoMode; RectTransform autoKeep;
+        /// <summary>Whose Ultimate the player asked for while Auto is saving them.</summary>
+        public BattleUnit asked;
+        float descLeft;
+        BattleUnit acting, cmdUnit, bossUnit;
         BattleEngine eng;
         ActionKind? lit;
 
@@ -154,7 +158,7 @@ namespace Aetherweave
             public string dotKey = "";
             public float raise;
             // owner, 23 Dec (party bar "B"): the hit trail, flash and shake, the window's rim, the KO mark
-            public Image trailFill, flash, rim, ko;
+            public Image trailFill, flash, rim, ko, star;
             public Text hpText;
             public int hpShown = -1;
             public float trail = 1f, lastHp = -1f, hit, shake;
@@ -168,20 +172,21 @@ namespace Aetherweave
         {
             public BattleUnit u;
             public RectTransform rt;
-            public Image fill, shield;
+            public Image fill, shield, ghost, arrow;
             public RectTransform dots;
             public string dotKey = "";
             public Text name;
             public CanvasGroup group;
             public Vector2 at;      // under his feet, this frame
             public float drop;      // pushed down this far to clear another bar
+            public float tall = 20f; // how far down it reaches now: its name and his statuses
         }
 
         class Cmd
         {
             public ActionKind kind;
             public Button btn;
-            public Text label, sub;
+            public Text label, sub, moveName;
             public Image lockIcon, glow, disc, rim, icon, charge;
             public RectTransform discRt;
             public float size;
@@ -241,26 +246,31 @@ namespace Aetherweave
                 var bar = UI.Image(pauseBtn.transform, UI.Parchment, UI.White, "Bar"); bar.raycastTarget = false;
                 UI.Place(bar.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i * 8f, 0), new Vector2(8, 28));
             }
-            SetAuto(autoOn);
+            autoKeep = UI.Node("Keep", autoBtn.transform); UI.Place(autoKeep, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 21), new Vector2(50, 26));
+            var ks = UI.Image(autoKeep, Color.white, Art("hud_icon_ultimate") ?? UI.Star, "Sun"); ks.raycastTarget = false; ks.preserveAspect = true; UI.Place(ks.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(28, 28));
+            for (int i = 0; i < 2; i++) { var kb = UI.Image(autoKeep, new Color32(120, 30, 20, 255), UI.White, "Wait"); kb.raycastTarget = false; UI.Place(kb.rectTransform, new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-13 + i * 7, 0), new Vector2(4, 15)); }
+            SetAuto(autoMode);
 
             // ---- top right, under the buttons: boss bar (hidden until a boss is on the field)
             bossBar = UI.Node("BossBar", hud);
-            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtn - 6), new Vector2(BossBarW, 74));
+            UI.Place(bossBar, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Margin, -10 - TopBtn - 6), new Vector2(BossBarW, 64));
             var bTab = UI.Image(bossBar, InkPanel, UI.RoundedSmall, "Tablet");
             UI.Fill(bTab.rectTransform);
             UI.Trim(bTab, new Color32(150, 46, 40, 255));
             bossName = UI.Text(bossBar, "", 22, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -4), new Vector2(BossBarW - 160, 32));
+            UI.Place(bossName.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -2), new Vector2(BossBarW - 290, 32)); bossName.resizeTextForBestFit = true; bossName.resizeTextMinSize = 14; bossName.resizeTextMaxSize = bossName.fontSize; bossName.verticalOverflow = VerticalWrapMode.Truncate;
             bossHpText = UI.Text(bossBar, "", 18, UI.Ink, TextAnchor.MiddleRight);
-            UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -4), new Vector2(150, 32));
+            UI.Place(bossHpText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-16, -2), new Vector2(150, 32));
             var bBack = UI.Image(bossBar, HpBack, UI.Pill, "Back");
-            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 32, 22));
+            UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(BossBarW - 32, 18));
             bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
+            bossGhost = UI.Image(bBack.transform, Color.white, UI.White, "Ghost"); bossGhost.raycastTarget = false; bossGhost.enabled = false;
             bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
             bossMark = UI.Image(bBack.transform, UI.GoldBright, UI.White, "WinMark");
             bossMark.gameObject.SetActive(false);
             bossDots = UI.Node("Effects", bossBar);
-            UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -6), new Vector2(BossBarW - 32, 18));
+            UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -5), new Vector2(BossBarW - 32, 28));
+            BuildFlames();
             bossBar.gameObject.SetActive(false);
 
             // ---- bottom left: party cards
@@ -287,17 +297,6 @@ namespace Aetherweave
             descText.resizeTextForBestFit = true; descText.resizeTextMinSize = 15; descText.resizeTextMaxSize = descText.fontSize;
             descText.verticalOverflow = VerticalWrapMode.Truncate;
             descPanel.gameObject.SetActive(false);
-
-            // ---- the unit popup (turn order / party card tap), under the strip
-            popup = UI.Node("UnitPopup", hud);
-            UI.Place(popup, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -14 - NowSize - 40), new Vector2(460, 140));
-            var pTab = UI.Image(popup, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.95f), UI.RoundedSmall, "Tablet");
-            UI.Fill(pTab.rectTransform);
-            UI.Trim(pTab, UI.Gold);
-            popupText = UI.Text(popup, "", 20, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(popupText.rectTransform, 18, 10, 18, 10);
-            popupText.verticalOverflow = VerticalWrapMode.Overflow;
-            popup.gameObject.SetActive(false);
         }
 
         Button TopButton(string label, int i, Action a)
@@ -421,14 +420,20 @@ namespace Aetherweave
             TutorialCoach.Mark("battle_" + (k == ActionKind.Attack ? "attack" : k == ActionKind.Skill ? "skill" : k == ActionKind.Ultimate ? "ult" : "defend"), c.btn);
             c.disc.gameObject.AddComponent<PressScale>();
             var hold = c.disc.gameObject.AddComponent<StageHudHold>();
-            hold.onHold = () => ShowDesc(Describe(k));
-            hold.onRelease = () => descLeft = Mathf.Min(descLeft, 0.6f);
+            hold.onHold = () => { ShowDesc(Describe(k)); if (OnPeek != null) OnPeek(k); };   // and what it would do to them
+            hold.onRelease = () => { descLeft = Mathf.Min(descLeft, 0.6f); if (OnPeek != null) OnPeek(ActionKind.Attack); };
 
             // the name stands under the disc on its own, with a dark edge (no plate: Kyle's pick, 29 Dec)
             c.label = UI.Text(cell, label, 34, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(c.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(Mathf.Max(whole, 230f), 42));
             c.label.raycastTarget = false;
             var lo = c.label.gameObject.AddComponent<Outline>(); lo.effectColor = new Color(0.06f, 0.035f, 0.02f, 0.95f); lo.effectDistance = new Vector2(2.5f, -2.5f);
+            if (k == ActionKind.Skill || k == ActionKind.Ultimate)
+            {
+                c.moveName = UI.Text(cell, "", 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); c.moveName.raycastTarget = false; c.moveName.resizeTextForBestFit = true; c.moveName.resizeTextMinSize = 20; c.moveName.resizeTextMaxSize = 30; c.moveName.verticalOverflow = VerticalWrapMode.Truncate;
+                UI.Place(c.moveName.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, 4), new Vector2(k == ActionKind.Ultimate ? 300f : 222f, 36));
+                var mo = c.moveName.gameObject.AddComponent<Outline>(); mo.effectColor = new Color(0.06f, 0.035f, 0.02f, 0.95f); mo.effectDistance = new Vector2(2.5f, -2.5f);
+            }
             cmds.Add(c);
         }
 
@@ -465,13 +470,11 @@ namespace Aetherweave
             float sBoss = Mathf.Min(1.3f, Mathf.Min(st, bossScale));   // 1.3: it ends above the scenery's set pieces
             bossBar.localScale = new Vector3(sBoss, sBoss, 1f);
             bossBar.anchoredPosition = new Vector2(-Margin, -10 - TopBtn * sc - 6);
-            popup.localScale = vt;
-            popup.anchoredPosition = new Vector2(0, -14 - (NowSize + 40) * st);
 
             partyRow.localScale = vb;
             var cb = cmdBlock.localScale.x;
             float cs = sb * CmdBase;
-            if (Mathf.Abs(cb - cs) > 0.0001f) cmdBlock.localScale = new Vector3(cs, cs, 1f);
+            if (Mathf.Abs(cb - cs) > 0.0001f) { cmdBlock.localScale = new Vector3(cs, cs, 1f); cmdBlock.anchoredPosition = new Vector2(-Margin, Margin + 24f * cs); }   // room for the moves' names under it
             float ds = Mathf.Min(sb, 1.6f);
             descPanel.localScale = new Vector3(ds, ds, 1f);
             descPanel.anchoredPosition = new Vector2(-Margin, Margin + cmdH * cs + 12);
@@ -488,11 +491,15 @@ namespace Aetherweave
             if (speedBtn != null) UI.SetStyle(speedBtn, s > 1.01f ? BtnStyle.ChipOn : BtnStyle.Dark);
         }
 
-        public void SetAuto(bool on)
+        /// <summary>0: you play. 1: Auto. 2: Auto that saves Ultimates (a tap on a glowing portrait uses his).</summary>
+        public void SetAuto(int mode)
         {
-            autoOn = on;
+            autoMode = mode; if (mode != 2) asked = null;
             Build();
-            if (autoBtn != null) UI.SetStyle(autoBtn, on ? BtnStyle.Gold : BtnStyle.Dark);
+            if (autoBtn == null) return;
+            UI.SetStyle(autoBtn, mode > 0 ? BtnStyle.Gold : BtnStyle.Dark);
+            autoKeep.gameObject.SetActive(mode == 2);
+            var t = autoBtn.GetComponentInChildren<Text>(true); if (t != null) UI.Fill(t.rectTransform, 9, 6, 9, mode == 2 ? 28 : 6);
         }
 
         // ================================================================== party
@@ -595,7 +602,11 @@ namespace Aetherweave
             UI.Place(el.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -1), new Vector2(26, 26));
 
             c.dots = UI.Node("Effects", c.rt);
-            UI.Place(c.dots, Vector2.zero, Vector2.zero, new Vector2(5, Tuck + 2), new Vector2(w - 10, 18));   // on his chest, clear of his face
+            UI.Place(c.dots, Vector2.zero, Vector2.zero, new Vector2(-2, Tuck + 1), new Vector2(w, 25));   // on his chest, clear of his face
+
+            c.star = UI.Image(c.rt, Color.white, Pic(PicStar), "Ready"); c.star.raycastTarget = false;
+            UI.Place(c.star.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-9, -9), new Vector2(42, 42));
+            c.star.gameObject.SetActive(false);
 
             // on the ledge: health (a trail of what the last hit took, draining, under the colour), its number, and energy
             var hpBack = FlatBack(partyFrame, "HpBack");
@@ -626,8 +637,8 @@ namespace Aetherweave
             if (u == null) return;
             bool canUlt = UltReady(u) && u == acting && cmdUnit == u && cmdBlock != null && cmdBlock.gameObject.activeSelf
                           && (eng == null || eng.CanUse(u, ActionKind.Ultimate));
-            if (canUlt) { if (OnUltimateTap != null) OnUltimateTap(u); return; }
-            ShowPopup(u);
+            if (canUlt || autoMode == 2 && UltReady(u)) { if (OnUltimateTap != null) OnUltimateTap(u); return; }
+            OpenCard(u);
         }
 
         public void SetActing(BattleUnit u)
@@ -678,6 +689,8 @@ namespace Aetherweave
             // a full ultimate: the gauge pulses gold, a soft glow behind the window
             bool ready = UltReady(u);
             if (c.glow.gameObject.activeSelf != ready) c.glow.gameObject.SetActive(ready);
+            if (c.star.gameObject.activeSelf != ready) c.star.gameObject.SetActive(ready);
+            if (ready) { float tw = (u == asked ? 1.3f : 1f) + 0.12f * Mathf.Sin(time * 4f); c.star.rectTransform.localScale = new Vector3(tw, tw, 1f); c.star.rectTransform.localRotation = Quaternion.Euler(0, 0, u == asked ? time * 90f : 8f * Mathf.Sin(time * 1.5f)); }
             var bronze = new Color(0.72f, 0.62f, 0.52f, 1f);
             if (ready)
             {
@@ -692,7 +705,7 @@ namespace Aetherweave
                 if (c.rim.sprite != null) c.rim.color = now ? Color.white : bronze;
             }
 
-            if (!hold || v.seen) UpdateDots(u, c.dots, ref c.dotKey, 16f);
+            if (!hold || v.seen) UpdateMarks(u, c.dots, ref c.dotKey, 24f, 2);
         }
 
         // ================================================================== enemies
@@ -735,12 +748,16 @@ namespace Aetherweave
             UI.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, EnemyBarH));
             UI.Outline(back, new Color(0.45f, 0.12f, 0.1f, 0.9f), 1.5f);
             b.fill = BarFill(back.rectTransform, EnemyRed, "Hp");
+            b.ghost = UI.Image(back.transform, Color.white, UI.White, "Ghost"); b.ghost.raycastTarget = false; b.ghost.enabled = false;
             b.shield = BarFill(back.rectTransform, ShieldBlue, "Shield");
             var el = UI.ElementIcon(b.rt, u.element, 22);
             el.raycastTarget = false;
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(-4, -EnemyBarH / 2), new Vector2(22, 22));
+            b.arrow = UI.Image(b.rt, Color.white, Pic(PicWeak), "Edge"); b.arrow.raycastTarget = false; b.arrow.preserveAspect = true;
+            UI.Place(b.arrow.rectTransform, new Vector2(1, 1), new Vector2(0, 0.5f), new Vector2(3, -EnemyBarH / 2), new Vector2(26, 26));
+            b.arrow.gameObject.SetActive(false);
             b.dots = UI.Node("Effects", b.rt);
-            UI.Place(b.dots, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 4), new Vector2(w, 16));
+            UI.Place(b.dots, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 3), new Vector2(w, 25));
             b.name = UI.Text(b.rt, u.name, 30, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);   // drawn at half size, so it is sharp
             b.name.raycastTarget = false;
             b.name.resizeTextForBestFit = true; b.name.resizeTextMinSize = 20; b.name.resizeTextMaxSize = 30; b.name.verticalOverflow = VerticalWrapMode.Truncate;
@@ -800,6 +817,7 @@ namespace Aetherweave
                 orderItems.Add(gem.rectTransform);
             }
 
+            bool warned = false;   // a boss's big attack is on his next turn
             for (int i = 0; i < n; i++)
             {
                 var u = order[i];
@@ -844,10 +862,17 @@ namespace Aetherweave
                 ei.raycastTarget = false;
                 UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(s * 0.15f, -s * 0.15f), new Vector2(i == 0 ? 28 : 22, i == 0 ? 28 : 22));
 
+                if (!warned && BigNext(u))
+                {
+                    warned = true; if (rim != null) rim.color = new Color32(255, 110, 70, 255);
+                    var fl = UI.Image(item, Color.white, Pic(PicRage), "BigAttack"); fl.raycastTarget = false; fl.preserveAspect = true;
+                    UI.Place(fl.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-6, 16), new Vector2(s * 0.72f, s * 0.72f));
+                }
+
                 var hit = UI.Image(item, new Color(0, 0, 0, 0), null, "Hit");
                 UI.Fill(hit.rectTransform, -4, -4, -4, -4);
                 var uu = u;
-                UI.Click(hit, () => ShowPopup(uu));
+                UI.Click(hit, () => OpenCard(uu));
             }
         }
 
@@ -860,6 +885,7 @@ namespace Aetherweave
             cmdUnit = u;
             if (u == null) { HideCommands(); return; }
             cmdBlock.gameObject.SetActive(true);
+            foreach (var c in cmds) if (c.moveName != null) c.moveName.text = u.hero == null ? "" : c.kind == ActionKind.Skill ? (u.hero.skill != null ? u.hero.skill.name : "") : u.hero.ultimate != null ? u.hero.ultimate.name : "";
             RefreshCommands(0);
         }
 
@@ -980,105 +1006,7 @@ namespace Aetherweave
             if (descPanel != null) descPanel.gameObject.SetActive(false);
         }
 
-        // ================================================================== popup
-
-        void ShowPopup(BattleUnit u)
-        {
-            if (u == null || popup == null) return;
-            popupUnit = u;
-            popupLeft = 2.2f;
-            popup.gameObject.SetActive(true);
-            popup.SetAsLastSibling();
-            FillPopup();
-        }
-
-        void FillPopup()
-        {
-            var u = popupUnit;
-            if (u == null) return;
-            string nm = u.isHero && u.hero != null ? u.hero.displayName : u.name;
-            string col = u.isHero ? "#ffd970" : "#ff8a78";
-            var sb = new System.Text.StringBuilder();
-            sb.Append("<b><color=").Append(col).Append(">").Append(nm).Append("</color></b>");
-            if (u.isBoss) sb.Append("  <color=#ff8a78>Boss</color>");
-            sb.Append("\nHP ").Append(Mathf.CeilToInt(Mathf.Max(0, u.hp))).Append(" / ").Append(Mathf.CeilToInt(u.maxHp));
-            if (u.shield > 0) sb.Append("    <color=#bfe4ff>Shield ").Append(Mathf.CeilToInt(u.shield)).Append("</color>");
-            if (u.isHero) sb.Append("    <color=#ffc840>Energy ").Append(Mathf.FloorToInt(u.energy)).Append("/").Append(Mathf.RoundToInt(u.ultCost)).Append("</color>");
-            if (u.dead) sb.Append("    <color=#cbb99e>Fallen</color>");
-            var st = StatusLines(u);
-            sb.Append("\n").Append(st.Count > 0 ? string.Join("  ·  ", st.ToArray()) : "<color=#cbb99e>No effects</color>");
-            popupText.text = sb.ToString();
-            int lines = 2 + Mathf.Max(1, Mathf.CeilToInt(popupText.text.Length / 150f));
-            popup.sizeDelta = new Vector2(460, 22 + lines * 30);
-        }
-
         static string Hex(Color c) { return "#" + ColorUtility.ToHtmlStringRGB(c); }
-
-        static List<string> StatusLines(BattleUnit u)
-        {
-            var l = new List<string>();
-            foreach (var b in u.buffs)
-            {
-                if (b.turns > 999) continue;
-                string pct = Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%";
-                l.Add((b.value >= 0 ? "<color=#7be0a0>" + b.stat + " +" : "<color=#ff8c78>" + b.stat + " −") + pct + "</color> (" + b.turns + "t)");
-            }
-            if (u.enraged) l.Add("<color=#ff6a4c>Enraged</color>");
-            if (u.poisonTurns > 0) l.Add("<color=#8ee07a>Poisoned</color>" + (u.rot > 0f ? "" : " (" + u.poisonTurns + "t)"));
-            if (u.Burning) l.Add("<color=" + Hex(UI.Ember) + ">Burning x" + u.burnStacks + "</color> (" + u.burnTurns + "t)");
-            if (u.paralyzed > 0) l.Add("<color=#ffe066>Stunned</color>");
-            if (u.sealLeft > 0) l.Add("<color=" + Hex(UI.Amethyst) + ">Sealed</color> (" + u.sealLeft + "t)");
-            if (u.ultSealed > 0) l.Add("<color=" + Hex(UI.Amethyst) + ">Ultimate sealed</color> (" + u.ultSealed + "t)");
-            if (u.wardTurns > 0) l.Add("<color=" + Hex(UI.GoldBright) + ">Ward</color> (" + u.wardTurns + "t)");
-            if (u.fireKissTurns > 0) l.Add("<color=" + Hex(UI.Ember) + ">Fire-kissed</color> (" + u.fireKissTurns + "t)");
-            if (u.regrowth.Count > 0) l.Add("<color=#7be0a0>Regrowth</color> (" + u.RegrowTurns + "t)");
-            if (u.taunt > 0) l.Add("<color=#ffe08a>Taunting</color> (" + u.taunt + "t)");
-            if (u.defending) l.Add("<color=#bfe4ff>Guarding</color>");
-            if (u.counter) l.Add("<color=#ffd060>Counter stance</color>");
-            return l;
-        }
-
-        // ================================================================== effect dots
-
-        struct Dot { public Color c; public string t; public Dot(Color c, string t) { this.c = c; this.t = t; } }
-
-        static List<Dot> Dots(BattleUnit u)
-        {
-            var l = new List<Dot>();
-            if (u.dead) return l;
-            bool up = false, down = false;
-            foreach (var b in u.buffs) { if (b.turns > 999) continue; if (b.value >= 0) up = true; else down = true; }
-            if (up) l.Add(new Dot(new Color32(74, 200, 120, 255), "+"));
-            if (down) l.Add(new Dot(new Color32(214, 74, 60, 255), "−"));
-            if (u.shield > 0) l.Add(new Dot(new Color32(150, 200, 240, 255), "S"));
-            if (u.poisonTurns > 0) l.Add(new Dot(new Color32(110, 170, 60, 255), "P"));
-            if (u.Burning) l.Add(new Dot(UI.Ember, "B"));
-            if (u.sealLeft > 0 || u.ultSealed > 0) l.Add(new Dot(UI.Amethyst, "L"));
-            if (u.paralyzed > 0) l.Add(new Dot(new Color32(230, 200, 60, 255), "Z"));
-            if (u.enraged) l.Add(new Dot(new Color32(200, 40, 30, 255), "!"));
-            return l;
-        }
-
-        static void UpdateDots(BattleUnit u, RectTransform holder, ref string key, float size)
-        {
-            if (holder == null) return;
-            var dots = Dots(u);
-            var sb = new System.Text.StringBuilder();
-            foreach (var d in dots) sb.Append(d.t);
-            string k = sb.ToString();
-            if (k == key) return;
-            key = k;
-            for (int i = holder.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(holder.GetChild(i).gameObject);
-            for (int i = 0; i < dots.Count && i < 6; i++)
-            {
-                var img = UI.Image(holder, dots[i].c, UI.Circle, "Dot");
-                UI.Place(img.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(i * (size + 2), 0), new Vector2(size, size));
-                UI.Outline(img, new Color(0, 0, 0, 0.8f), 1.2f);
-                var t = UI.Text(img.transform, dots[i].t, 12, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                t.fontSize = Mathf.RoundToInt(size * 0.72f);
-                UI.Fill(t.rectTransform);
-            }
-        }
 
         // ================================================================== per frame
 
@@ -1116,13 +1044,20 @@ namespace Aetherweave
                 var v = Of(u);
                 SetBar(b.fill, v.hp / max);
                 SetBar(b.shield, v.shield / max);
-                if (!hold || v.seen) UpdateDots(u, b.dots, ref b.dotKey, 15f);
-                // his name under the bar, to the right of any effects
-                float wide = b.rt.sizeDelta.x, from = Mathf.Min(6, b.dotKey.Length) * 17f;
-                UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(from, -EnemyBarH - 1), new Vector2(Mathf.Max(60f, wide - from) * 2f, 40));
+                if (!hold || v.seen) UpdateMarks(u, b.dots, ref b.dotKey, 24f, 3);
+                SetGhost(b.ghost, v.hp / max, Loses(u), time);
+                // your turn: an arrow on everyone who is weak to you or resists you, a name only on the one you aim at
+                bool yours = aimBy != null && !hold, picked = yours && u == aimShown; int edge = !yours ? 0 : ElementInfo.Beats(aimBy.element, u.element) ? 1 : ElementInfo.Resists(aimBy.element, u.element) ? -1 : 0;
+                if (b.arrow.gameObject.activeSelf != (edge != 0)) b.arrow.gameObject.SetActive(edge != 0);
+                if (edge != 0) { b.arrow.sprite = Pic(edge > 0 ? PicWeak : PicResist); float bob = edge > 0 ? 1f + 0.08f * Mathf.Sin(time * 5f) : 1f; b.arrow.rectTransform.localScale = new Vector3(bob, bob, 1f); }
+                if (b.name.gameObject.activeSelf != picked) b.name.gameObject.SetActive(picked);
+                b.tall = EnemyBarH + 6f + (picked ? 20f : 0f) + (b.dotKey != "" ? 27f : 0f);
+                UI.Place(b.name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -EnemyBarH - 1), new Vector2(b.rt.sizeDelta.x * 2f, 40));
+                b.dots.anchoredPosition = new Vector2(0, -EnemyBarH - 3 - (picked ? 20f : 0f));
             }
 
             SeparateBars(udt);
+            TickAim(cam, time);
 
             // the boss's long bar
             if (bossUnit != null && bossBar.gameObject.activeSelf)
@@ -1131,18 +1066,12 @@ namespace Aetherweave
                 float max = Mathf.Max(1f, bossUnit.maxHp);
                 SetBar(bossFill, v.dead ? 0 : v.hp / max);
                 SetBar(bossShield, v.dead ? 0 : v.shield / max);
-                if (!hold || v.seen) UpdateDots(bossUnit, bossDots, ref bossDotKey, 18f);
-                bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, v.hp)) + " / " + Mathf.CeilToInt(bossUnit.maxHp);
+                if (!hold || v.seen) UpdateMarks(bossUnit, bossDots, ref bossDotKey, 27f, 5, true);
+                SetGhost(bossGhost, v.hp / max, Loses(bossUnit), time); TickFlames(time);
+                bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, v.hp)).ToString("N0") + " / " + Mathf.CeilToInt(bossUnit.maxHp).ToString("N0");
                 if (v.dead) bossBar.gameObject.SetActive(false);
             }
 
-            // timed popups
-            if (popup.gameObject.activeSelf)
-            {
-                popupLeft -= udt;
-                if (popupLeft <= 0) { popup.gameObject.SetActive(false); popupUnit = null; }
-                else FillPopup();
-            }
             if (descPanel.gameObject.activeSelf)
             {
                 descLeft -= udt;
@@ -1157,7 +1086,7 @@ namespace Aetherweave
             barOrder.Clear();
             foreach (var b in bars) if (b.rt.gameObject.activeSelf) barOrder.Add(b);
             barOrder.Sort(HigherBarFirst);
-            float wide = (EnemyBarW + 26f) * BottomScale, tall = (EnemyBarH + 24f) * BottomScale;
+            float wide = (EnemyBarW + 52f) * BottomScale;
             for (int i = 0; i < barOrder.Count; i++)
             {
                 var b = barOrder[i];
@@ -1166,7 +1095,8 @@ namespace Aetherweave
                 {
                     var o = barOrder[j];
                     float oy = o.at.y - o.drop;
-                    if (Mathf.Abs(o.at.x - b.at.x) < wide && y > oy - tall && y < oy + tall) y = oy - tall;
+                    float tall = o.tall * BottomScale, mine = b.tall * BottomScale;
+                    if (Mathf.Abs(o.at.x - b.at.x) < wide && y > oy - tall && y < oy + mine) y = oy - tall;
                 }
                 b.drop = Mathf.MoveTowards(b.drop, b.at.y - y, 600f * udt);
                 b.rt.anchoredPosition = b.at + new Vector2(0, -b.drop);
@@ -1182,7 +1112,7 @@ namespace Aetherweave
         {
             if (hud == null) return false;
             if (Over(orderStrip, screenPos) || Over(topRight, screenPos) || Over(bossBar, screenPos)) return true;
-            if (Over(descPanel, screenPos) || Over(popup, screenPos)) return true;
+            if (Over(descPanel, screenPos)) return true;
             if (Over(partyFrame, screenPos)) return true;
             foreach (var c in cards) if (Over(c.rt, screenPos)) return true;
             foreach (var c in cmds) if (Over(c.discRt, screenPos)) return true;   // each disc: an enemy may stand between them
@@ -1201,11 +1131,11 @@ namespace Aetherweave
         {
             if (hud != null) UnityEngine.Object.Destroy(hud.gameObject);
             hud = null;
-            orderStrip = partyRow = partyFrame = partySun = cmdBlock = topRight = enemyLayer = popup = descPanel = bossBar = null;
+            orderStrip = partyRow = partyFrame = partySun = cmdBlock = topRight = enemyLayer = descPanel = bossBar = tag = null; flames = null; aim = null; aimBy = aimAt = aimShown = null;
             speedBtn = autoBtn = pauseBtn = null;
             speedLabel = null;
             cards.Clear(); bars.Clear(); cmds.Clear(); orderItems.Clear();
-            acting = cmdUnit = popupUnit = bossUnit = null;
+            acting = cmdUnit = bossUnit = null;
             eng = null;
             lit = null;
         }

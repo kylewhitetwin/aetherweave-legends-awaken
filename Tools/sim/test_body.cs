@@ -195,6 +195,18 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
       while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave(); foreach(var x in b.All) bar[x]=x.hp; continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; Run(b.turnStart); var u=b.current; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); Run(b.HeroAct(u,k,t));} else Run(b.EnemyAct(u)); b.EndTurn(u); foreach(var x in b.All) bar[x]=x.dead?0:x.hp; } } }
   Console.WriteLine("health bars: "+acts+" turns played, "+off+" bars needed catching up at the end, "+rises+" hits raised a bar "+first);
   Check(acts>500&&off*100<=acts&&rises==0,"health bars follow each hit and end at the real health"); }
+{ // the battle screen's promises (1 Jan): Auto that saves Ultimates never uses one; what the aim shows is what lands (no crit); DEFEATS is right
+  int auU=0, auT=0, pvN=0, pvOff=0, dfN=0, dfWrong=0;
+  var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); for(int w=0;w<3;w++){var wave=new EnemyWave(); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);}
+  foreach(var ids in new[]{ new[]{"vesper","griff","reyn","durgan","toma"}, new[]{"kael","finn","nilo","tezca","elden"} }) { var team=new List<HeroEntry>(); foreach(var id in ids) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,30,0,0)});
+    for(int seed=1;seed<10;seed++){ var b=new BattleEngine(st,team,cfg,seed); b.NextWave(); b.keepUlts=seed%2==0;
+      while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave(); continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current;
+        if(step==BattleStep.HeroTurn){ BattleUnit t; var k=b.AutoAction(u,out t); if(b.keepUlts){ auT++; if(k==ActionKind.Ultimate) auU++; }
+          if(k==ActionKind.Attack&&t!=null&&!t.isHero){ var pv=b.Preview(u,k,t); int d; if(pv.damage.TryGetValue(t,out d)){ float low=d*(1f-cfg.damageVariance), left=t.hp+t.shield; var ev=b.HeroAct(u,k,t); var h=ev.Find(x=>x.type==BattleEventType.Damage&&x.source==u&&x.target==t); if(h!=null){ if(!h.crit){ pvN++; if(h.amount<d*(1f-cfg.damageVariance)-1f||h.amount>d*(1f+cfg.damageVariance)+1f) pvOff++; } if(low>=left){ dfN++; if(h.hpNow>0f) dfWrong++; } } } else b.HeroAct(u,k,t); }
+          else b.HeroAct(u,k,t); }
+        else b.EnemyAct(u); b.EndTurn(u); } } }
+  Console.WriteLine("battle screen: "+auT+" turns saving Ultimates, "+auU+" used one; "+pvN+" hits foretold, "+pvOff+" off; "+dfN+" said DEFEATS, "+dfWrong+" stood");
+  Check(auT>100&&auU==0&&pvN>100&&pvOff*50<=pvN&&dfN>5&&dfWrong==0,"the battle screen foretells hits truly, and Auto can save Ultimates"); }
 { // the looks on a fighter follow the events (1 Jan): a status is on him when its event lands, and what was last seen is what he has at the end
   int sgSeen=0, sgWrong=0, sgTurns=0, sgOff=0; var sgKinds=new SortedDictionary<string,int>(); string sgFirst="";
   foreach(var ids in new[]{ new[]{"vesper","griff","noct","caelum","hildergrant"}, new[]{"hector","durgan","tezca","elden","rowan"}, new[]{"bartholomew","ollin","aurelian","kael","kemmet"}, new[]{"lanu","bram","corin","thane","cuica"}, new[]{"nilo","finn","ozric","toma","garrick"} })

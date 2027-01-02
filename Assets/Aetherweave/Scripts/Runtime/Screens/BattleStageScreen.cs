@@ -101,13 +101,14 @@ namespace Aetherweave
         ScriptableObject post;
         Light sceneLight; float sceneLightIntensity;
         Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg; bool camOrtho;
-        Text camText, waveText, turnText, bannerText;
+        Text camText, waveText, turnText, bannerText; Image bannerPlate; CanvasGroup bannerGroup;
         float time;
         // the fight (step 2)
         StageFx fx;
         Coroutine loop;
         bool ended;
-        [AutoStaticsCleanup] static int speedIdx;   // 1x, 2x, 3x (kept from fight to fight)
+        [AutoStaticsCleanup] static int speedKept;   // 0: not read yet, else the index + 1
+        static int speedIdx { get { if (speedKept == 0) speedKept = Mathf.Clamp(PlayerPrefs.GetInt("aw.stage.speed", 0), 0, Speeds.Length - 1) + 1; return speedKept - 1; } set { speedKept = value + 1; PlayerPrefs.SetInt("aw.stage.speed", value); } }   // 1x, 2x, 3x (kept, also after the game closes)
         static readonly float[] Speeds = { 1f, 2f, 3f };
         float hitStop;                      // a short freeze on impact
         // step 3: the cinematic camera, the Ultimate sequence
@@ -123,6 +124,7 @@ namespace Aetherweave
         bool ultLanding;                    // the next hit is the Ultimate's landing (a bigger shake and flash)
         BattleUnit ultBy;                   // whose finisher is on the stage: its hits land together, nobody hops from foe to foe
         readonly HashSet<Fig> ultHit = new HashSet<Fig>();
+        ActionKind peek;                    // the move whose effect the aim shows (a command held down)
         BattleUnit ultLunge;                // his finisher is his first strike, so the leap the engine sends for it is skipped
         BattleUnit skillBy, specialBy;      // whose Skill is landing; which boss has warned and not struck yet
         readonly HashSet<Fig> skillHit = new HashSet<Fig>();
@@ -131,7 +133,9 @@ namespace Aetherweave
         Text motionText;
         // step 4: the battle screen (StageHud) and your own turns
         StageHud hud;
-        static bool Auto { get { return PlayerPrefs.GetInt("aw.stage.auto", 0) == 1; } set { PlayerPrefs.SetInt("aw.stage.auto", value ? 1 : 0); } }
+        /// <summary>0: you play, 1: Auto, 2: Auto that saves Ultimates.</summary>
+        static int AutoMode { get { return PlayerPrefs.GetInt("aw.stage.auto", 0); } set { PlayerPrefs.SetInt("aw.stage.auto", value); } }
+        static bool Auto { get { return AutoMode > 0; } }
         bool paused;
         BattleUnit acting;                  // the hero whose command we're waiting for (null otherwise)
         bool targeting, committed;
@@ -876,8 +880,9 @@ namespace Aetherweave
                 if (bannerText != null)
                 {
                     float bs = Mathf.Min(hud.BottomScale, 1.6f);
-                    bannerText.rectTransform.localScale = new Vector3(bs, bs, 1f);
-                    bannerText.rectTransform.anchoredPosition = new Vector2(0, Mathf.Max(150f, hud.BottomHeight + 12f));
+                    bs = Mathf.Clamp(hud.TopScale, 0.9f, 1.25f);
+                    bannerPlate.rectTransform.localScale = new Vector3(bs, bs, 1f);
+                    bannerPlate.rectTransform.anchoredPosition = new Vector2(0, -hud.TopInset + 14f);   // under the turn order, off the fighters (Kyle, 1 Jan)
                 }
             }
             PulseTargets();
@@ -885,7 +890,7 @@ namespace Aetherweave
             if (bannerText != null)
             {
                 bannerT -= dt;
-                var c = bannerText.color; c.a = Mathf.Clamp01(bannerT / 0.3f); bannerText.color = c;
+                var c = bannerText.color; c.a = Mathf.Clamp01(bannerT / 0.3f); bannerText.color = c; bannerPlate.gameObject.SetActive(c.a > 0.01f); bannerGroup.alpha = c.a;
             }
         }
 
@@ -913,7 +918,7 @@ namespace Aetherweave
             if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
             ults.Prepare(eng.heroes, Real ? outcome.StageLabel : "battle-stage-beta");
             if (cutIn == null) cutIn = new StageCutIn(root);
-            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); hud.SetAuto(AutoNow); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
+            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetWinMark(stageData.winAt); hud.SetAuto(AutoNow ? AutoMode : 0); hud.asked = null; hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
             acting = null; targeting = false; committed = false; ShowTargets(false); paused = false;
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
@@ -1029,7 +1034,9 @@ namespace Aetherweave
                         ShowTargets(true);
                         TeachTurn(u);   // after the targets are known: the aim step points at one
                         hud.ShowCommands(u, eng);   // and after the lent energy
-                        while (!committed && !AutoNow && !ended) yield return null;
+                        peek = ActionKind.Attack;
+                        while (!committed && !AutoNow && !ended) { hud.SetAim(u, selected, peek); yield return null; }
+                        hud.SetAim(null, null, ActionKind.Attack);
                         acting = null; targeting = false;
                         hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
                         TeachDone();
@@ -1038,7 +1045,9 @@ namespace Aetherweave
                     if (!committed)
                     {
                         yield return Wait(0.3f);
+                        eng.keepUlts = AutoMode == 2 && (hud == null || hud.asked != u);
                         kind = eng.AutoAction(u, out target);
+                        eng.keepUlts = false; if (hud != null && hud.asked == u) { if (eng.CanUse(u, ActionKind.Ultimate)) { kind = ActionKind.Ultimate; target = eng.DefaultTarget(u, kind); } hud.asked = null; }
                     }
                     if (target == null || target.dead) target = eng.DefaultTarget(u, kind);
                     if (target != null && !target.isHero) selected = target;
@@ -1771,17 +1780,24 @@ namespace Aetherweave
             hud.TopLeft = topLeft;
             hud.TargetScale = BattleStageLayout.Current.hudScale;
             hud.OnCommand = OnCommand;
-            hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
+            hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); else if (AutoNow && AutoMode == 2) { hud.asked = hud.asked == b ? null : b; Haptics.Tick(); AudioManager.I.Sfx("click"); } };
+            hud.OnPeek = k => peek = k;
+            hud.OnCard = () => { if (finished || ended || teaching || paused) return false; paused = true; return true; };   // it goes on when the card closes (Update)
+            hud.HeadOf = b => { var hf = FigOf(b); if (hf == null || hf.fade <= 0.5f) return null; return hf.pose.pos + Vector3.up * (Tall(hf) + hf.hover + 0.25f); };
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
             hud.OnAuto = () =>
             {
                 if (teaching && !review && (practice || Tutorial.Active) && !(stepOn && step == Teach.Auto)) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
-                if (teaching) { EndLesson(); Auto = true; } else Auto = !Auto;
-                hud.SetAuto(AutoNow);
+                if (teaching) { EndLesson(); AutoMode = 1; } else AutoMode = (AutoMode + 1) % 3;
+                hud.SetAuto(AutoNow ? AutoMode : 0);
+                if (AutoNow && AutoMode == 2) GameRoot.I.Toast("Auto saves Ultimates. Tap a glowing portrait to use one.");
             };
             hud.OnPause = PauseMenu;
-            bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
-            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
+            bannerPlate = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.RoundedSmall, "MoveName"); bannerPlate.raycastTarget = false; UI.Trim(bannerPlate, UI.Gold);
+            UI.Place(bannerPlate.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(400, 62)); bannerGroup = bannerPlate.gameObject.AddComponent<CanvasGroup>(); bannerGroup.blocksRaycasts = false;
+            bannerText = UI.Text(bannerPlate.transform, "", 38, UI.GoldLight, TextAnchor.MiddleCenter, true);
+            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 60)); bannerText.raycastTarget = false; bannerText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            bannerPlate.gameObject.SetActive(false);
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
             bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();
@@ -1793,7 +1809,8 @@ namespace Aetherweave
         void Banner(string s, Color c)
         {
             if (bannerText == null || string.IsNullOrEmpty(s)) return;
-            bannerText.text = s; c.a = 1f; bannerText.color = c; bannerT = 1.4f;
+            bannerText.text = s; c.a = 1f; bannerText.color = c; bannerT = 1.4f; bannerPlate.gameObject.SetActive(true); bannerGroup.alpha = 1f;
+            bannerPlate.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(bannerText.preferredWidth + 90f, 240f, 1100f), 62);
         }
 
         void Row(Transform parent, int i, string label, System.Action minus, System.Action plus)
