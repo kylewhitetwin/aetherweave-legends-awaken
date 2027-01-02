@@ -1,10 +1,11 @@
-"""Paints Resources/Textures/Lodge3D/tex_fx_elements.png: the shapes the element hits are made of (4 x 8, StageFx.Elements and StageFx.Status).
+"""Paints Resources/Textures/Lodge3D/tex_fx_elements.png: the shapes the element hits are made of (8 x 8: cells 0-31 fill the left half, four across; 32 on the right half).
 0-2 flame, full to dying  3 smoke | 4 water crown  5 drop  6 water slash  7 foam | 8 claw of leaves' green  9-10 leaves  11 plain swing | 12 sun rays  13 lance of light  14 threads pulled tight  15 needle
-16 woven shield  17 its broken thread  18 carved arrow up, gold  19 carved arrow down, wine | 20 jade flower  21 petal  22 twinkle  23 poison bubble | 24 dizzy star  25 seal knot  26 binding thread  27 ward feather | 28 ring of leaves  29 ring of rays, gold  30 ring of rays, wine  31 crackle"""
+16 woven shield  17 its broken thread  18 carved arrow up, gold  19 carved arrow down, wine | 20 jade flower  21 petal  22 twinkle  23 poison bubble | 24 dizzy star  25 seal knot  26 binding thread  27 ward feather | 28 ring of leaves  29 ring of rays, gold  30 ring of rays, wine  31 crackle
+32 feathered shield (taunt)  33 crossed obsidian swords (counter)  34 hunter's mark  35 ring of thorns | 36 warning ring  37 dark flame  38 crack of light  39 rose flame"""
 import numpy as np, sys
 from PIL import Image
 from scipy.ndimage import gaussian_filter as G, map_coordinates
-N = 512; out = np.zeros((N*8, N*4, 4), 'f4'); Y, X = np.mgrid[0:N, 0:N].astype('f4'); X = (X+.5)/N*2-1; Y = 1-(Y+.5)/N*2   # x right, y up, -1..1
+N = 512; out = np.zeros((N*8, N*8, 4), 'f4'); Y, X = np.mgrid[0:N, 0:N].astype('f4'); X = (X+.5)/N*2-1; Y = 1-(Y+.5)/N*2   # x right, y up, -1..1
 R = np.hypot(X, Y); A = np.arctan2(Y, X); ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
 def noise(f, seed, oct=4, sx=1, sy=1):
     r = np.random.default_rng(seed); o = 0; a = 1; t = 0
@@ -15,7 +16,7 @@ def layers(d, cols):
     rgb = np.ones((N, N, 3), 'f4')*cols[0][1]; 
     for at, c in cols[1:]: rgb = rgb+(np.array(c)-rgb)*ss(at-.07, at+.07, d)[..., None]
     return np.dstack([rgb, ss(0, .07, d)])
-def put(i, im): out[i//4*N:(i//4+1)*N, i % 4*N:(i % 4+1)*N] = im
+def put(i, im): r, c = i % 32//4, i % 4+i//32*4; out[r*N:(r+1)*N, c*N:(c+1)*N] = im
 def over(a, b): al = b[..., 3:]; o = al+a[..., 3:]*(1-al); return np.dstack([(b[..., :3]*al+a[..., :3]*a[..., 3:]*(1-al))/np.maximum(o, 1e-4), o])
 def seg(x0, y0, x1, y1): dx, dy = x1-x0, y1-y0; t = np.clip(((X-x0)*dx+(Y-y0)*dy)/(dx*dx+dy*dy), 0, 1); return np.hypot(X-x0-t*dx, Y-y0-t*dy), t
 
@@ -117,6 +118,43 @@ def rays(cols):   # the edge of a carved sun: pointed rays and a dot between eac
 put(29, rays([(0, (.45, .22, .02)), (.3, (.98, .66, .14)), (.8, (1, .92, .50))])); put(30, rays([(0, (.16, .02, .12)), (.3, (.60, .08, .28)), (.8, (.95, .32, .42))]))
 zz = np.array([.0, .30, -.16, .24, -.34, .18, -.22, .10, 0]); yy_ = np.interp(X, np.linspace(-.95, .95, 9), zz); d = (.085*ss(.97, .5, np.abs(X))-np.abs(Y-yy_)*.72)/.07; put(31, layers(np.where(np.abs(X) < .96, d, -1), [(0, (.62, .34, .02)), (.2, (1, .76, .16)), (.6, (1, .98, .76))]))
 
+# ---- the right half: the last statuses, and a boss's moments
+gold_ = [(0, (.40, .19, .02)), (.18, (.92, .58, .10)), (.5, (1, .83, .32)), (.85, (1, .97, .74))]; red_ = [(0, (.26, .03, .04)), (.2, (.70, .10, .10)), (.55, (.95, .30, .20)), (.9, (1, .72, .52))]
+# 32 a round war shield with a fringe of feathers
+im = np.zeros((N, N, 4), 'f4'); im[..., :3] = .5
+for k in range(9):
+    a = -.95+k*.2375; x0, y0 = np.sin(a)*.42, .16-np.cos(a)*.42; x1, y1 = np.sin(a)*.72, .16-np.cos(a)*1.02; e, t = seg(x0, y0, x1, y1); im = over(im, layers((.105*np.sin(np.pi*np.clip(t*.85+.12, 0, 1))**.6-e)/.07, [(0, (.03, .26, .22)), (.2, (.10, .60, .46)), (.6, (.45, .92, .68))] if k % 2 else [(0, (.34, .05, .05)), (.2, (.82, .16, .12)), (.6, (1, .48, .32))]))
+Y0 = Y-.24; R0 = np.hypot(X, Y0); im = over(im, layers((.66-R0)/.10, gold_)); im = over(im, layers((.54-R0)/.06, red_)); im = over(im, layers((.045-np.abs(R0-.36))/.035, gold_))
+for k in range(4): a = k*np.pi/2; u, v = X*np.cos(a)+Y0*np.sin(a), -X*np.sin(a)+Y0*np.cos(a); im = over(im, layers(np.minimum.reduce([u-.02, .27-u, .035+.05*(np.floor((.27-u)/.085) % 2)-np.abs(v)])/.03, gold_))
+put(32, im)
+# 33 two crossed wooden swords edged with obsidian
+im = np.zeros((N, N, 4), 'f4'); im[..., :3] = .3
+for sd in (-1, 1):
+    a = np.pi/2-sd*.72; u = X*np.cos(a)+Y*np.sin(a); v = -X*np.sin(a)+Y*np.cos(a)
+    for k in range(6):
+        for q in (-1, 1): uc = -.22+k*.19; im = over(im, layers((.135-np.abs(u-uc)*1.15-np.abs(v-q*.115)*.95)/.06, [(0, (.03, .03, .07)), (.3, (.16, .17, .28)), (.6, (.52, .60, .80)), (.9, (.94, .98, 1))]))
+    im = over(im, layers(np.minimum(np.where(u > -.34, .115-np.abs(v), .055-np.abs(v)), np.minimum(u+.93, .92-u))/.06, [(0, (.24, .11, .03)), (.25, (.62, .34, .12)), (.7, (.90, .62, .30))])); im = over(im, layers(np.minimum(.075-np.abs(v), .05-np.abs(u+.40))/.03, gold_))
+put(33, im)
+# 34 the hunter's mark: an eye in a broken ring
+d = (.075-np.abs(R-.74))/.06; d = np.where(np.abs(np.abs(((A/(np.pi/2)) % 1)-.5)) > .40, -1, d); im = layers(d, red_)
+for k in range(4): a = k*np.pi/2+np.pi/2; u, v = X*np.cos(a)+Y*np.sin(a), -X*np.sin(a)+Y*np.cos(a); im = over(im, layers(np.where((u > .46) & (u < .98), (.15*(u-.46)/.52-np.abs(v))/.07, -1), red_))
+im = over(im, layers((.50-np.hypot(np.abs(X)*.0+X, np.abs(Y)+.26))/.06, [(0, (.26, .03, .04)), (.3, (.98, .86, .74)), (.8, (1, .97, .90))])); im = over(im, layers((.19-R)/.06, red_)); put(34, over(im, layers((.085-R)/.05, [(0, (.10, .01, .02)), (1, (.20, .02, .03))])))
+# 35 a ring of thorns on the floor
+im = layers((.050-np.abs(R-.70-.03*np.sin(A*9)))/.045, [(0, (.10, .14, .03)), (.25, (.26, .44, .10)), (.7, (.56, .76, .24))])
+for k in range(22):
+    a = k*np.pi/11; q = 1 if k % 2 else -1; x0, y0 = np.cos(a)*.70, np.sin(a)*.70; r1 = .70+q*.22; x1, y1 = np.cos(a+.10)*r1, np.sin(a+.10)*r1; e, t = seg(x0, y0, x1, y1); im = over(im, layers((.060*(1-t)+.003-e)/.035, [(0, (.12, .16, .03)), (.25, (.42, .58, .14)), (.7, (.95, .98, .60))]))
+put(35, im)
+# 36 the warning on the floor: teeth pointing in
+c_ = np.abs(((A/(2*np.pi)*14) % 1)-.5)*2; d = np.minimum(.94-R, R-(.86-.34*np.clip(1-c_/.62, 0, 1)**1.1))/.06; im = flat((.80, .05, .05), .50*ss(.15, .9, R)*ss(.95, .90, R)); im = over(im, layers(d, red_)); put(36, over(im, layers((.022-np.abs(R-.42))/.02, red_)))
+# 37 a dark flame: the ember flame's shape in blood and black
+up = (Y+.9)/1.8; wob = (noise(1.6, 141, 4, 1, .8)-.5)*.55*1.5*up; body = .58*np.sqrt(np.clip(up*2.6, 0, 1))*np.clip(1-up, 0, 1)**.72*1.35; d = (body-np.abs(X+wob+.10*np.sin(up*5+2)))/.50-.30*ss(.40, .78, noise(3.4, 142, 4, 1, .5))*(.4+up); d = np.where((up > 0) & (up < 1), d, -1)*ss(0, .06, up)
+im = layers(np.clip(d, -1, 1), [(0, (.10, .01, .04)), (.14, (.34, .02, .08)), (.34, (.76, .06, .12)), (.58, (1, .30, .16)), (.80, (1, .78, .50))]); im[..., 3] *= ss(-.90, -.28, Y+(noise(3, 143)-.5)*.5); put(37, im)
+# 38 a crack of light, thin at the left and opening to the right
+u = (X+1)/2; h = .02+.34*u**1.3; e = np.abs(Y)/h; a = (np.exp(-(e/.55)**2)*.8+np.exp(-(e/.16)**2)*.9)*ss(1, .55, u)*ss(0, .03, u); put(38, flat((1, 1, 1), a))
+# 39 a rose flame, for fire that is a gift
+up = (Y+.9)/1.8; wob = (noise(1.6, 151, 4, 1, .8)-.5)*.35*1.5*up; body = .50*np.sqrt(np.clip(up*2.6, 0, 1))*np.clip(1-up, 0, 1)**.75*1.35; d = (body-np.abs(X+wob+.08*np.sin(up*5)))/.44; d = np.where((up > 0) & (up < 1), d, -1)*ss(0, .06, up)
+im = layers(np.clip(d, -1, 1), [(0, (.50, .04, .22)), (.12, (.96, .22, .44)), (.34, (1, .54, .44)), (.58, (1, .84, .50)), (.8, (1, .99, .88))]); im[..., 3] *= ss(-.90, -.40, Y); put(39, im)
+
 im = out.copy(); m = G(im[..., 3:], (3, 3, 0)) if 0 else None
 rgb = im[..., :3]; a = im[..., 3:]; blur = G(rgb*a, (6, 6, 0))/np.maximum(G(a, (6, 6, 0)), 1e-3); rgb = np.where(a > .02, rgb, blur)   # colour under the clear parts, so edges don't go dark
-q = Image.fromarray(np.uint8(np.clip(np.dstack([rgb, a]), 0, 1)*255+.5)).resize((1024, 2048), Image.LANCZOS); q.save(sys.argv[1] if len(sys.argv) > 1 else 'Assets/Aetherweave/Resources/Textures/Lodge3D/tex_fx_elements.png')
+q = Image.fromarray(np.uint8(np.clip(np.dstack([rgb, a]), 0, 1)*255+.5)).resize((2048, 2048), Image.LANCZOS); q.save(sys.argv[1] if len(sys.argv) > 1 else 'Assets/Aetherweave/Resources/Textures/Lodge3D/tex_fx_elements.png')
