@@ -1,0 +1,73 @@
+pot Stone #c9a777
+pot Earth #8f5a33
+pot Red #b4381f
+pot Blue #4a9fc4
+pot Cream #f3e3bd
+pot Yellow #f2bd3a
+pot Night_blue #245683
+pot Green #54803a
+patch 4 29 29 30
+patch 5 52 156 53
+patch 1 331 135 32
+patch 5 662 156 53
+patch 1 852 156 53
+patch 5 1102 156 53
+patch 1 69 279 70
+patch 5 232 252 43
+patch 1 671 228 19
+patch 5 716 236 26
+patch 1 1070 279 70
+patch 5 1234 254 45
+patch 5 69 419 70
+patch 1 311 478 11
+patch 5 660 463 27
+patch 1 1029 468 21
+patch 5 1119 419 70
+patch 1 50 540 51
+patch 5 343 541 41
+patch 1 618 544 55
+patch 5 727 562 37
+patch 1 1019 544 55
+patch 5 1234 534 45
+patch 3 21 81 22
+patch 8 46 714 46
+patch 8 195 713 33
+patch 8 327 713 33
+patch 8 509 733 66
+patch 2 26 641 26
+patch 2 507 633 34
+patch 7 819 265 50
+patch 5 849 387 76
+patch 1 467 170 47
+patch 3 563 201 47
+patch 1 621 281 47
+patch 3 620 381 47
+patch 1 564 457 47
+patch 3 467 488 47
+patch 1 375 457 47
+patch 3 317 376 47
+patch 1 318 279 47
+patch 3 377 200 47
+patch 6 499 236 14
+patch 6 388 274 14
+patch 4 469 329 84
+patch 6 1119 689 62
+patch 3 69 623 20
+patch 3 173 649 17
+patch 8 109 613 20
+patch 8 148 616 19
+patch 4 112 764 36
+patch 2 129 693 36
+patch 3 200 623 21
+patch 3 344 601 11
+patch 3 306 647 17
+patch 8 239 609 20
+patch 8 285 606 20
+patch 3 244 764 36
+patch 2 261 693 36
+patch 3 345 645 19
+patch 3 445 636 18
+patch 8 374 615 19
+patch 8 412 614 19
+patch 4 376 764 36
+patch 2 393 693 36

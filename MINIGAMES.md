@@ -87,6 +87,13 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 - Dials: Speed, Easy timing, Length, Band loudness. Lines are drafts for Kyle.
 - Drums (`Resources/Hearth/Drums`) are stand-ins from `Tools/art/drums/stand_ins.py`. Seen in Unity 1 Jan (lab, 16:9): the ladder and a whole song with Ming, with a miss and the ending. Not yet seen: the other four, both drums at once, the Festival Steps button, a phone. Nobody has listened to the sounds yet.
 
+**Nilo's Mural (built 1 Jan, same branch).** The calm one, approved by Kyle with these six pictures: a marigold, the blue dragonfly, a proud turkey, the ball court ring and its shadow, his teacher's market gate, the sunrise with eleven yellows. At the Dawn Mural (place `mural`, when you have Nilo) and in the lab. `Core/NilosMural.cs` (pictures, lines, what is painted; `MuralPaint` has the patches and the running paint), `Core/MuralSounds.cs`, `Screens/MuralScreen.cs`. Save: `murals`, `muralDay`, `muralShown`.
+- Colour by Maya numbers: pick a pot, tap or brush across its patches, which glow faintly. No clock, no score, a wrong patch just doesn't take. It stays as you left it. Finishing one opens the next; +30 bond with Nilo for the day's first finished picture. PC keys 1 to 9 pick a pot.
+- **Each picture hides one small thing. Nobody in the game says so, and don't tell Kyle where unless he asks** (`# hidden` in the drawing script).
+- A finished picture leans on the wall under the window in Your Room (the walls already have hangings); tap it there to change it.
+- Dials: Paint speed, Your reach, Number size. (Patch size was promised as a dial, but the patches are part of the drawings.) Lines are drafts for Kyle.
+- Pictures are stand-ins from `Tools/art/mural/stand_ins.py`, pots and numbers from `pots.py`. Muse can paint over `<id>_art` as long as the outlines stay; `<id>_map` says which pixel belongs to which patch. They are `.bytes` files so the game can read their pixels.
+
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.
 
 ## Art from Muse

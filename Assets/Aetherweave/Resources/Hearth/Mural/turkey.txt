@@ -1,0 +1,61 @@
+pot Red #b4381f
+pot Earth #8f5a33
+pot Orange #e07a28
+pot Jade #2d9a86
+pot Blue #4a9fc4
+pot Yellow #f2bd3a
+pot Black #3a2620
+pot Cream #f3e3bd
+patch 8 1113 383 130
+patch 8 459 599 29
+patch 3 980 689 74
+patch 3 321 691 72
+patch 3 619 690 51
+patch 6 1089 169 84
+patch 1 381 548 48
+patch 4 259 529 13
+patch 6 287 547 20
+patch 2 367 452 47
+patch 4 258 436 13
+patch 6 282 413 20
+patch 1 394 360 47
+patch 4 356 266 13
+patch 6 332 289 20
+patch 2 457 287 47
+patch 4 406 172 13
+patch 6 429 196 20
+patch 1 543 243 47
+patch 4 531 127 13
+patch 6 554 150 20
+patch 2 640 240 48
+patch 4 665 136 13
+patch 6 688 160 20
+patch 1 694 298 29
+patch 2 946 304 16
+patch 4 859 343 13
+patch 6 889 328 20
+patch 1 834 487 45
+patch 4 945 435 13
+patch 6 921 458 20
+patch 6 557 679 12
+patch 6 557 743 20
+patch 6 682 697 12
+patch 6 685 743 20
+patch 7 649 368 48
+patch 4 556 437 22
+patch 1 557 482 22
+patch 4 590 518 22
+patch 2 592 570 29
+patch 5 760 389 63
+patch 5 795 167 52
+patch 3 874 173 17
+patch 1 850 243 26
+patch 1 870 120 20
+patch 4 75 17 18
+patch 4 75 781 18
+patch 4 17 75 18
+patch 4 1261 75 18
+patch 1 28 28 29
+patch 1 28 770 29
+patch 1 1250 28 29
+patch 1 1250 770 29

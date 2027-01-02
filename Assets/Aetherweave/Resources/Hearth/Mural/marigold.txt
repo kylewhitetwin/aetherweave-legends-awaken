@@ -1,0 +1,30 @@
+pot Red #b4381f
+pot Yellow #f2bd3a
+pot Orange #e07a28
+pot Green #54803a
+pot Blue #4a9fc4
+pot Earth #8f5a33
+patch 5 214 318 175
+patch 6 1082 697 63
+patch 4 633 586 22
+patch 4 482 609 62
+patch 4 841 565 62
+patch 2 728 124 54
+patch 2 845 244 49
+patch 2 846 391 49
+patch 2 739 507 55
+patch 2 549 514 54
+patch 2 432 389 49
+patch 2 432 249 49
+patch 2 540 131 55
+patch 3 639 195 46
+patch 3 730 248 53
+patch 3 747 361 53
+patch 3 655 434 54
+patch 3 549 391 53
+patch 3 533 272 54
+patch 1 639 319 62
+patch 1 19 19 20
+patch 1 19 779 20
+patch 1 19 59 20
+patch 1 1259 59 20

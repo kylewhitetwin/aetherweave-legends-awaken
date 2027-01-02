@@ -62,7 +62,7 @@ namespace Aetherweave
             Color light; Rect uv; var art = HearthScene.Backdrop("Your Room", "", time, out light, out uv);
             if (art != null) { var raw = UI.Node("Art", stage).gameObject.AddComponent<RawImage>(); raw.texture = art; raw.uvRect = uv; raw.color = light; raw.raycastTarget = false; UI.Fill(raw.rectTransform); }
             tone = night ? new Color(0.76f, 0.76f, 0.84f, 1f) : Color.Lerp(Color.white, light, 0.5f);
-            Frames(); Things(); YearBundle(); Shelf();
+            Frames(); Mural(); Things(); YearBundle(); Shelf();
             var back = UI.Button(root, "‹ City", () => { if (player == null || !player.Playing) GameRoot.I.Navigate(ScreenId.HearthMap); }, BtnStyle.Dark, 30);
             UI.Place((RectTransform)back.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(36, -16), new Vector2(210, 100));
             var plate = UI.Image(root, new Color(0.07f, 0.045f, 0.03f, 0.84f), UI.Pill, "Title"); plate.raycastTarget = false;
@@ -107,6 +107,18 @@ namespace Aetherweave
                 UI.Click(hit, () => Read(c, place));
             }
         }
+
+        /// <summary>The picture you painted with Nilo leans on the wall under the window (Kyle, 1 Jan).</summary>
+        void Mural()
+        {
+            if (mural != null) Object.Destroy(mural); mural = null; var p = NilosMural.Shown; if (p == null) return; mural = MuralScreen.Load(p.id + "_art", true); if (mural == null) return;
+            var hit = UI.Image(stage, new Color32(66, 38, 20, 255), UI.White, "Mural"); At(hit.rectTransform, 690, 560, new Vector2(0.5f, 0), 190, 121); var shade = UI.Image(stage, new Color(0, 0, 0, 0.55f), UI.Soft, "Shade"); shade.raycastTarget = false; At(shade.rectTransform, 690, 561, new Vector2(0.5f, 0.5f), 240, 26); hit.transform.SetAsLastSibling();
+            var edge = UI.Image(hit.transform, new Color32(139, 88, 46, 255), UI.White, "Edge"); edge.raycastTarget = false; UI.Fill(edge.rectTransform, 2, 2, 2, 2); var art = UI.Node("Art", hit.transform).gameObject.AddComponent<RawImage>(); art.texture = mural; art.color = tone; art.raycastTarget = false; UI.Fill(art.rectTransform, 6, 6, 6, 6);
+            UI.Click(hit, () => { if (player != null && player.Playing) return; var next = NilosMural.After(p.id); Card(r => { var f = UI.Node("Picture", r).gameObject.AddComponent<RawImage>(); f.texture = mural; f.raycastTarget = false; UI.Place(f.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(206, 129)); },
+                p.title, "You painted it with Nilo", "It stands where the morning light finds it.", next == null || next == p ? (Action)null : () => { NilosMural.Show(next.id); GameRoot.I.Navigate(ScreenId.YourRoom); }); });
+        }
+        Texture2D mural;
+        public override void OnClose() { if (mural != null) Object.Destroy(mural); mural = null; }
 
         static void New(Transform p, Vector2 corner, Vector2 at)
         {

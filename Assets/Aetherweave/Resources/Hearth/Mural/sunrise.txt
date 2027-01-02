@@ -1,0 +1,94 @@
+pot Yellow_1 #fff3c4
+pot Yellow_2 #fde79a
+pot Yellow_3 #fbd968
+pot Yellow_4 #f7c93c
+pot Yellow_5 #f2b726
+pot Yellow_6 #e9a21e
+pot Yellow_7 #f0a848
+pot Yellow_8 #dd8d1c
+pot Yellow_9 #c98a2e
+pot Yellow_10 #e8c77c
+pot Yellow_11 #b87418
+pot Red #b4381f
+pot Night_blue #245683
+pot Jade #2d9a86
+patch 10 23 389 24
+patch 10 246 402 14
+patch 7 47 287 48
+patch 12 66 174 66
+patch 8 136 64 65
+patch 10 299 52 53
+patch 7 418 47 46
+patch 12 513 42 42
+patch 8 598 40 41
+patch 10 680 40 41
+patch 7 765 42 42
+patch 12 860 47 46
+patch 8 979 52 53
+patch 10 1142 64 65
+patch 7 1214 173 66
+patch 12 1232 287 48
+patch 8 1256 388 24
+patch 8 1033 402 14
+patch 5 402 462 28
+patch 9 393 392 37
+patch 5 418 317 35
+patch 9 464 254 36
+patch 5 527 208 35
+patch 9 600 184 36
+patch 5 678 185 36
+patch 9 752 208 36
+patch 5 814 255 35
+patch 9 860 317 36
+patch 5 885 391 37
+patch 9 877 460 28
+patch 6 700 247 20
+patch 4 539 315 21
+patch 3 671 322 20
+patch 2 685 375 21
+patch 1 639 429 50
+patch 11 119 449 20
+patch 9 69 408 22
+patch 11 92 365 21
+patch 9 116 322 23
+patch 11 310 457 15
+patch 9 273 425 16
+patch 14 26 463 26
+patch 11 1126 449 20
+patch 9 1069 408 22
+patch 11 1092 365 21
+patch 9 1116 322 23
+patch 11 969 457 15
+patch 9 931 425 16
+patch 14 1253 463 26
+patch 13 25 515 26
+patch 13 327 622 76
+patch 13 1254 515 26
+patch 1 505 512 20
+patch 4 496 554 20
+patch 2 520 596 20
+patch 6 511 638 20
+patch 3 536 680 20
+patch 8 527 722 20
+patch 7 203 559 17
+patch 10 133 639 17
+patch 7 257 699 16
+patch 14 66 783 16
+patch 14 27 754 16
+patch 5 105 769 24
+patch 5 117 721 24
+patch 5 159 696 24
+patch 5 208 707 24
+patch 5 229 759 33
+patch 12 169 759 27
+patch 7 1063 559 17
+patch 10 1133 639 17
+patch 7 1021 699 16
+patch 14 1213 782 16
+patch 14 1252 760 16
+patch 5 1045 769 24
+patch 5 1057 721 24
+patch 5 1099 696 24
+patch 5 1148 707 24
+patch 5 1169 759 33
+patch 12 1109 759 27
