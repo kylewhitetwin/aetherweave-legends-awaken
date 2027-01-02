@@ -150,7 +150,8 @@ namespace Aetherweave
 
         // ---------- shadows and rings ----------
 
-        class Shape { public RectTransform rt; public RawImage art; public Image shine, mark; }
+        /// <summary>nose: where it is held, 0 its middle, 1 its mouth (-1 its mouth, just turned round).</summary>
+        class Shape { public RectTransform rt; public RawImage art; public Image shine, mark; public float nose; public int way; }
         readonly Dictionary<FishingTrip.Shadow, Shape> shadows = new Dictionary<FishingTrip.Shadow, Shape>(); readonly List<FishingTrip.Shadow> left = new List<FishingTrip.Shadow>();
         class Ring { public Image i; public float x, y, t = 9f; }
         readonly List<Ring> rings = new List<Ring>();
@@ -179,7 +180,7 @@ namespace Aetherweave
         // ---------- the words and buttons ----------
 
         Image say; Text sayText, subText, title; RectTransform bars, lineBar, fishBar; Image lineFill; Button ask;
-        const float SayW = 900f, BarW = 320f;
+        const float SayW = 900f, SayH = 150f, SayY = 12f, BarW = 300f;   // the carved frame takes about 20 on every side
 
         void Hud()
         {
@@ -204,13 +205,13 @@ namespace Aetherweave
                 if (Fishing.At(spot).Exists(k => k.rarity == 4)) { var big = UI.Button(hud, "Test: legend", Legend, BtnStyle.Dark, 24); UI.Place((RectTransform)big.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(262, -128), new Vector2(230, 100)); }
             }
             say = UI.Image(hud, new Color(0.07f, 0.045f, 0.03f, 0.9f), UI.Rounded, "Say"); say.raycastTarget = false; UI.Trim(say, UI.SandstoneDark);
-            UI.Place(say.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(SayW, 118));
-            sayText = UI.Text(say.transform, "", 33, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(sayText.rectTransform, 24, 10, 24, 56);
-            subText = UI.Text(say.transform, "", 26, UI.Mute, TextAnchor.MiddleCenter); UI.Fill(subText.rectTransform, 24, 60, 24, 12);
+            UI.Place(say.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, SayY), new Vector2(SayW, SayH));
+            sayText = UI.Text(say.transform, "", 33, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(sayText.rectTransform, 40, 26, 40, 80);
+            subText = UI.Text(say.transform, "", 26, UI.Mute, TextAnchor.MiddleCenter); UI.Fill(subText.rectTransform, 40, 72, 40, 32);
             subText.resizeTextForBestFit = true; subText.resizeTextMinSize = 18; subText.resizeTextMaxSize = 26;
-            bars = UI.Fill(UI.Node("Bars", say.transform), 24, 62, 24, 14);
+            bars = UI.Fill(UI.Node("Bars", say.transform), 40, 74, 40, 32);
             lineBar = Bar("Line", 0f, UI.Jade); lineFill = lineBar.GetComponent<Image>();
-            fishBar = Bar("Fish", 432f, UI.Gold); bars.gameObject.SetActive(false);
+            fishBar = Bar("Fish", 420f, UI.Gold); bars.gameObject.SetActive(false);
             Count();
         }
 
@@ -430,7 +431,10 @@ namespace Aetherweave
                 var s = Of(f); bool hooked = f == t.on && (reel || t.state == FishingTrip.State.Bite); bool up = hooked && reel && t.away < 0.5f;
                 s.rt.gameObject.SetActive(!up); if (up) continue;
                 float x = hooked ? t.hookX : f.x, y = hooked ? t.hookY : f.y, len = Length(f.cm) * Near(y), tall = len * Shape01(s.art.texture as Texture2D) * 0.72f;
-                Put(s.rt, At(x, y), len, tall); s.rt.localEulerAngles = new Vector3(0, 0, hooked ? Mathf.Sin(f.beat * 0.5f) * 17f : Mathf.Sin(f.beat) * 2.2f); s.rt.localScale = new Vector3(f.way, 1f, 1f);
+                // a fish that comes for the bait has its mouth at the float, not its back; turning round leaves it where it is
+                if (s.way != f.way) { if (s.way != 0) s.nose = -s.nose; s.way = f.way; }
+                s.nose = Mathf.MoveTowards(s.nose, f == t.on && f.busy ? 1f : 0f, dt * 1.4f);
+                Put(s.rt, At(x, y), len, tall); s.rt.pivot = new Vector2(0.5f + 0.5f * s.nose, 0.5f); s.rt.localEulerAngles = new Vector3(0, 0, hooked ? Mathf.Sin(f.beat * 0.5f) * 17f : Mathf.Sin(f.beat) * 2.2f); s.rt.localScale = new Vector3(f.way, 1f, 1f);
                 UI.Fill(s.art.rectTransform); bool glow = s.shine != null;
                 s.art.color = glow ? new Color(0.45f, 0.68f, 1f, f.shown * 0.75f) : night ? new Color(0.01f, 0.02f, 0.07f, f.shown * 0.72f) : new Color(0.03f, 0.13f, 0.16f, f.shown * 0.62f);
                 if (glow) { s.shine.color = new Color(0.55f, 0.82f, 1f, f.shown * 0.45f); UI.Place(s.shine.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(len * 1.5f, tall * 3.2f)); }
@@ -444,7 +448,7 @@ namespace Aetherweave
             aimRing.gameObject.SetActive(aiming); if (aiming) { float s = 92f * scale * Near(aim.y); Put(aimRing.rectTransform, At(aim.x, aim.y), s, s * 0.44f); }
             // the pole, the line and the float
             float bend = reel ? t.strain * 120f : t.state == FishingTrip.State.Bite ? 56f : 0f;
-            var tip = new Vector2(W * 0.47f - bend * 0.3f, H * 0.55f + bend); var grip = new Vector2(W * 0.4f, H + 30f);
+            var tip = new Vector2(W * 0.47f - bend * 0.3f, H * 0.55f + bend); var grip = new Vector2(W * 0.405f, H - SayY - SayH + 10f);   // it ends behind the top of the words' frame
             Bend(pole, grip, new Vector2(W * 0.465f, H * 0.78f), tip, 18f, 6f);
             bool outThere = t.state != FishingTrip.State.Idle && t.state != FishingTrip.State.Landed;
             foreach (var l in line) l.enabled = outThere || aiming;
@@ -462,7 +466,8 @@ namespace Aetherweave
                 if (seen)
                 {
                     var tex = Art(t.on.kind); caught.texture = tex; float len = Mathf.Min(Length(t.on.cm) * 1.05f, 640f);
-                    Put(caught.rectTransform, at, len, len * Shape01(tex)); caught.color = new Color(tone.r, tone.g, tone.b, Mathf.Clamp01((0.5f - t.away) * 4f)); caught.rectTransform.localEulerAngles = new Vector3(0, 0, 26f + Mathf.Sin(t.on.beat * 0.5f) * 18f);
+                    Put(caught.rectTransform, at, len, len * Shape01(tex)); caught.rectTransform.pivot = new Vector2(0.96f, 0.5f);   // held by the mouth
+                    caught.color = new Color(tone.r, tone.g, tone.b, Mathf.Clamp01((0.5f - t.away) * 4f)); caught.rectTransform.localEulerAngles = new Vector3(0, 0, 26f + Mathf.Sin(t.on.beat * 0.5f) * 18f);
                 }
             }
             else if (aiming) { var at = At(aim.x, aim.y); Bend(line, tip, new Vector2((tip.x + at.x) * 0.5f, Mathf.Min(tip.y, at.y) - 110f), at, 2.6f, 2f); }

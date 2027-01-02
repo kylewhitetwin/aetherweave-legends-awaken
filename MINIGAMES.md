@@ -7,8 +7,8 @@ For the agent who takes over the minigames of *Sunweaver: Threads of Dawn* (Unit
 | | State |
 |---|---|
 | Ball Court | In `main`, played and liked |
-| Fishing | Built on branch **`hearth-fishing`**. Mockup liked ("good for a prototype, I'm digging it"). **Not yet seen in Unity** |
-| Minigame lab | Same branch. **Not yet seen in Unity** |
+| Fishing | Built on branch **`hearth-fishing`**. Mockup liked ("good for a prototype, I'm digging it"). Canals seen by day in Unity 1 Jan: cast, bite, fight, snap. Four fixes after (words box, mouth at the float, pole end, "On your own" button) **not yet seen**; nor are a landed fish, the book, gifts, lake, seaside, night |
+| Minigame lab | Same branch. Opens and plays fishing in Unity (1 Jan, no errors); dials and the other games not tried |
 | Event games (Feather Catch, Scales, Fast Water) | In `main`; in the lab they only have Play |
 
 Compile check and all sim tests pass on the branch, which includes `main` as of `cd9bd1c` (another session's battle screen work). Kyle's PC already has the fishing and lab files. Nothing has been tried on a phone, and nobody has judged the sounds.

@@ -67,7 +67,7 @@ namespace Aetherweave
         void Choices(RectTransform list, string[] names, int on, Action<int> pick)
         {
             var row = UI.Node("Choices", list); UI.HLayout(row, 12, 0, TextAnchor.MiddleLeft); UI.Size(row, -1, 102, 1);
-            for (int i = 0; i < names.Length; i++) { int k = i; UI.Size(UI.Button(row, names[i], () => { pick(k); Again(); }, i == on ? BtnStyle.Gold : BtnStyle.Dark, 26), 230, 100); }
+            for (int i = 0; i < names.Length; i++) { int k = i; UI.Size(UI.Button(row, names[i], () => { pick(k); Again(); }, i == on ? BtnStyle.Gold : BtnStyle.Dark, 26), names[i].Length > 10 ? 266 : 230, 100); }
         }
 
         void FishSetup(RectTransform list)
