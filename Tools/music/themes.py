@@ -430,42 +430,79 @@ def lodge():
 
 
 def city_day():
-    """A stroll through Tonatitlan in the morning: the motif at 96, G major, a flute over light plucked strings and hand drums.
-    Between the shop (busier) and the lodge (slower). At night the city plays the lodge theme. Steps are eighths."""
-    p = Piece(60 / 96 / 2, 8, 34, .7)
-    C = {'G': 'G2 D3 B3 D4 G4', 'Em': 'E2 B2 G3 B3 E4', 'C': 'C3 G3 C4 E4 G4', 'GB': 'B2 G3 D4 G4 B4', 'Am': 'A2 E3 A3 C4 E4', 'D': 'D3 A3 D4 F#4 A4'}
+    """Tonatitlan by day: the capital of the world, bustling (Kyle: drums, higher energy). 4/4 at 122, G major, drums first, in a
+    three-three-two drive; flutes, then horns, then the whole city on the motif. (A gentler first draft is in git.) Steps are eighths."""
+    p = Piece(60 / 122 / 2, 8, 46, .6)
+    C = {'G': 'G2 D3 B3 D4 G4 B4', 'Em': 'E2 B2 G3 B3 E4 G4', 'C': 'C3 G3 C4 E4 G4 C5', 'D': 'D3 A3 D4 F#4 A4 D5', 'Am': 'A2 E3 A3 C4 E4 A4', 'GB': 'B2 G3 B3 D4 G4 B4'}
     T = {k: [n(x) for x in v.split()] for k, v in C.items()}
-    hand = Hits(ETH + 'hand/*_mp_*.wav'); bl = Hits(MEM + 'Bongos/BongoL_Hit1_v1*.wav', MEM + 'Bongos/BongoL_Hit1_v2*.wav'); bh = Hits(MEM + 'Bongos/BongoH_Hit1_v1*.wav')
-    shk = Hits(SI + 'Shaker, Small/Mid_ShakerLowFaster*.wav')
+    big = Hits(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); mid = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'sticks/*_mf_*.wav'); stick = Hits(ETH + 'sticks/*_f_*.wav')
+    con = Hits(MEM + 'Conga/Conga_HitN_v2*.wav'); qui = Hits(MEM + 'Conga/Quinto_HitN_v2*.wav'); tum = Hits(MEM + 'Conga/Tumba_HitN_v3*.wav')
+    log1 = Hits(PERC + 'varWood/log_drum/slitdrum1_*f_*.wav'); log2 = Hits(PERC + 'varWood/log_drum/slitdrum2_*f_*.wav')
+    clap = Hits(SI + 'Claps/Clap_rr*.wav'); shk = Hits(SI + 'Shaker, Small/Mid_ShakerHighFaster*.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav'); cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_2s.wav')
 
-    def walk(b, c, v=.45):
+    def drums(b, lv=1., full=True):
+        odd = b % 2
+        p.drum(big if full else mid, b, 0, .85, 1.25 * lv, 0, .3); p.drum(mid, b, 3, .7, .85 * lv, .08, .3, 2); p.drum(mid, b, 6, .75, .9 * lv, .08, .3, 2)
+        if odd: p.drum(mid, b, 7, .6, .6 * lv, .08, .3, 3)
+        for st, h, v in ((1, qui, .5), (1.5, qui, .4), (2, con, .65), (4, tum, .7), (4.5, con, .4), (5, qui, .6), (5.5, qui, .45), (7, con, .6), (7.5, con, .5)): p.drum(h, b, st, v, .42 * lv, .35 if h is qui else .2, .18)
+        for st, h in ((0, log1), (1.5, log2), (3, log1), (5, log2)) if odd else ((0, log1), (3, log2), (4, log1), (6.5, log2)): p.drum(h, b, st, .6, .24 * lv, -.45, .25)
+        for i in range(16): p.drum(shk, b, i / 2, .7 if i % 4 == 2 else .4, .15 * lv, .5, .12)
+        if full: p.drum(clap, b, 2, .7, .34 * lv, -.2, .35); p.drum(clap, b, 6, .8, .42 * lv, -.2, .35); p.drum(stick, b, 4, .5, .3 * lv, .1, .3)
+    def fill(b, lv=1.):
+        for i, (h, v, t) in enumerate(((qui, .6, 0), (con, .6, 0), (con, .65, 0), (tum, .7, 0), (stick, .6, 2), (stick, .7, 0), (mid, .8, 2), (big, .9, 0))): p.drum(h, b, 4 + i / 2, v, .75 * lv, .3 - .07 * i, .3, t)
+    def bass(b, c, v=.6):
+        t = T[c]; r = t[0]; fifth = t[1] if t[1] - r < 9 else t[1] - 12
+        for st, m, a in ((0, r, 1.1), (3, r, .85), (4, fifth, .8), (6, r, .95), (7, fifth, .7)): p.play('cpz', b, st, m, 2, v * a, .62); p.play('bpz', b, st, r - 12 if r - 12 >= 28 else r, 2, v * a, .5) if st in (0, 3, 6) else None
+    def drive(b, c, v=.45):   # short bowed strings, accents on 0 3 6
         t = T[c]
-        for st, m, a in ((0, t[0], 1.), (4, t[1] if t[1] - t[0] < 9 else t[1] - 12, .8)) + (((7, t[1], .5),) if b % 2 else ()): p.play('cpz', b, st, m, 3, v * a, .78)
-        for st in (2, 6): p.play('apz', b, st, t[2], 2, v * .75, .6); p.play('vpz', b, st, max(t[3], 55), 2, v * .7, .5)
-        for st, k, a in ((1, 2, .6), (3, 3, .7), (5, 4, .7), (7, 3, .55)): p.play('mar', b, st, t[k], 2, v * a, .58)
-    def drums(b, lv=1.):
-        p.drum(hand, b, 0, .5, .55 * lv, 0, .3); p.drum(bl, b, 3, .4, .26 * lv, .2, .25); p.drum(hand, b, 4, .4, .36 * lv, .1, .3); p.drum(bh, b, 6, .4, .22 * lv, .3, .25)
-        if b % 2: p.drum(bl, b, 7, .4, .22 * lv, .2, .25)
-        for i in range(8): p.drum(shk, b, i, .55 if i % 4 == 2 else .35, .13 * lv, -.4, .15)
-    def warm(b, c, v=.36, g=.36):
+        for i in range(8):
+            a = 1.15 if i in (0, 3, 6) else .62
+            p.play('cspic', b, i, t[1] if i in (0, 3, 6) else t[2], 1, v * a, .6); p.play('aspic', b, i, t[(3, 2, 3, 4, 3, 2, 4, 3)[i]], 1, v * a, .5)
+    def strum(b, c, v=.5):
         t = T[c]
-        for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.5, v, g, att=.4, swell=.15, bright=1700)
+        for st, a in ((0, .9), (1.5, .6), (3, .9), (5, .6), (6, .9), (7, .55)):
+            for j, k in enumerate((2, 3, 4)): p.play('strum', b, st + j * .07 + .001, t[k], 1.5, v * a, .26)
+    def brass(b, c, v=.55, g=.34):
+        t = T[c]
+        for st, d in ((0, 2.6), (3, 2.6), (6, 1.9)): p.play('tbn', b, st, t[1] if t[1] < 62 else t[1] - 12, d, v, g); p.play('tbn', b, st, t[2] if t[2] < 64 else t[2] - 12, d, v, g); p.play('horn', b, st, t[3], d, v, g * 1.1)
+    def warm(b, c, v=.42, g=.4):
+        t = T[c]
+        for who, m in (('vc', t[0]), ('vla', t[2]), ('vla', t[3])): p.play(who, b, 0, m, 8.3, v, g, att=.2, swell=.1)
 
-    A = '-:1 F#5:1 B4:2 G5:4 | G5:1 A5:1 B5:2 G5:2 E5:2 | B4:1 F#5:1 E5:2 D5:2 E5:2 | D5:1 C5:1 B4:5 -:1 | -:1 D5:1 A4:2 E5:4 | E5:1 F#5:1 G5:2 E5:2 C5:2 | B5:2 A5:1 G5:1 F#5:2 D5:2 | G5:6 -:2'
-    HA = ['G', 'Em', 'C', 'GB', 'Am', 'C', 'D', 'G']
-    B = 'E5:3 D5:1 E5:2 G5:2 | D5:6 B4:2 | C5:3 B4:1 C5:2 E5:2 | B4:7 -:1 | E5:3 F#5:1 G5:2 A5:2 | B5:4 G5:2 D5:2 | F#5:2 E5:2 A4:2 D5:2 | B4:2 A4:1 G4:4 -:1'
-    HB = ['C', 'GB', 'Am', 'Em', 'C', 'G', 'D', 'G']
-    for i, c in enumerate(('G', 'C')): walk(i, c, .42); drums(i, .7)
-    for i, c in enumerate(HA): walk(2 + i, c); drums(2 + i, .85); warm(2 + i, c, .32, .26)
-    p.line('fl', 2, A, .62, .5)
-    for i, c in enumerate(HA): walk(10 + i, c); drums(10 + i, .9); warm(10 + i, c, .36, .36)
-    p.line('cl', 10, A, .55, .56, -12, bright=3000)
-    p.line('fl', 11, '-:4 D5:1 E5:1 G5:2 | -:16 | -:4 A5:1 G5:1 E5:2 | -:8 | -:8 | -:2 D5:1 E5:1 G5:3 -:1', .5, .32)
-    for i, c in enumerate(HB): walk(18 + i, c, .46); drums(18 + i, .9); warm(18 + i, c, .4, .42)
-    p.line('vln', 18, B, .55, .85, bright=5200); p.line('ob', 22, 'G4:4 E4:4 | D4:6 B4:2 | A4:4 F#4:4 | D4:7 -:1', .4, .26, bright=3000)
-    for i, c in enumerate(HA): walk(26 + i, c, .5); drums(26 + i, 1.); warm(26 + i, c, .4, .42)
-    p.line('fl', 26, A, .66, .52); p.line('vln', 26, A, .48, .62, 0, bright=4200)
-    return p.mix.master(1.6, low=.9, air=.6)
+    A = 'F#5:1 B4:1 G5:3 F#5:1 G5:1 A5:1 | B5:3 A5:1 G5:2 E5:2 | B4:1 F#5:1 E5:2 D5:1 E5:1 G5:2 | F#5:6 -:2 | D5:1 A4:1 E5:3 D5:1 E5:1 F#5:1 | G5:3 F#5:1 E5:2 C5:2 | B5:2 A5:1 G5:1 F#5:1 E5:1 D5:2 | G5:6 -:2'
+    HA = ['G', 'Em', 'C', 'D', 'Am', 'C', 'D', 'G']
+    B = 'G5:4 E5:2 G5:2 | A5:4 F#5:2 A5:2 | B5:3 A5:1 G5:4 | D5:6 -:2 | E5:2 G5:2 C6:4 | B5:3 A5:1 G5:4 | A5:3 G5:1 E5:2 G5:2 | A5:6 -:2'
+    HB = ['C', 'D', 'Em', 'GB', 'C', 'G', 'Am', 'D']
+    # the drums wake the city
+    for i in range(4): drums(i, .8 + .05 * i, i > 1); bass(i, 'G' if i < 2 else 'C' if i == 2 else 'D', .5) if i else None
+    fill(3, .8)
+    # the markets open
+    for i, c in enumerate(HA): b = 4 + i; drums(b, .88); bass(b, c); strum(b, c)
+    p.line('sop', 4, A, .78, .52, art=.9); p.line('fl', 4, A, .7, .34, art=.94)
+    fill(11, .9)
+    # the horns of the great temple
+    for i, c in enumerate(HA): b = 12 + i; drums(b, .95); bass(b, c, .65); drive(b, c, .46); warm(b, c, .38, .3)
+    p.line('horn', 12, A, .85, 1.4, -12, art=.95); p.line('tbn', 12, A, .5, .3, -12, art=.95)
+    p.line('sop', 15, '-:4 D5:1 E5:1 F#5:1 A5:1 | -:24 | -:2 D5:1 G5:1 B5:3 -:1', .65, .34, art=.85)
+    fill(19)
+    # the whole lake seen from the causeway
+    p.drum(crash, 20, 0, .8, .26, .1, .4)
+    for i, c in enumerate(HB): b = 20 + i; drums(b, 1.); bass(b, c, .68); drive(b, c, .48); brass(b, c); warm(b, c, .5, .42)
+    p.line('vln', 20, B, .78, 1.5, art=.97); p.line('vln', 20, B, .6, .5, -12, art=.97)
+    # the drummers' turn
+    for i in range(4): drums(28 + i, 1.1, i % 2 == 1); bass(28 + i, ('Em', 'Em', 'C', 'D')[i], .55)
+    for b in (28, 30): p.line('horn', b, 'F#4:1 B3:1 G4:4 -:2', .75, .8, art=.95)
+    for b in (29, 31): p.line('sop', b, '-:1 F#5:1 B4:1 G5:4 -:1', .75, .42, art=.9)
+    fill(31, 1.2); p.drum(cresc, 31, 0, .8, .26, .1, .4)
+    # everybody
+    p.drum(crash, 32, 0, .9, .3, -.1, .4)
+    for i, c in enumerate(HA): b = 32 + i; drums(b, 1.1); bass(b, c, .7); drive(b, c, .5); warm(b, c, .5, .4); p.play('tuba', b, 0, T[c][0], 3, .6, .35); p.play('tuba', b, 4, T[c][0], 3, .55, .3)
+    p.line('horn', 32, A, .88, 1.1, -12, art=.95); p.line('tpt', 32, A, .75, .55, -12, art=.93); p.line('vln', 32, A, .75, .95, art=.95); p.line('sop', 32, A, .75, .26, art=.9)
+    fill(39)
+    for i, c in enumerate(('Em', 'C', 'Am', 'D', 'C', 'D')): b = 40 + i; drums(b, 1.05 - .05 * i, i < 4); bass(b, c, .62); strum(b, c, .5) if i > 1 else drive(b, c, .46)
+    p.line('vln', 40, 'B5:3 A5:1 G5:4 | E5:3 F#5:1 G5:4 | E5:3 D5:1 C5:4 | D5:6 -:2', .62, .8, to=.5, art=.97)
+    fill(45, .9)
+    return p.mix.master(1.35, low=1.2, air=.5)
 
 
 def summon_layers(out='/tmp'):
