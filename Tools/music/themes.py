@@ -82,10 +82,10 @@ MOTIF_B = '-:1 D5:1 A4:2 | E5:3 E5:.5 E5:4.5 | E5:1 B5:1 A5:1 G5:2 D5:1 D5:1.5 C
 
 
 def title(low_voice='cello'):
-    """Kyle's motif, with room around it. E minor before dawn, G major at sunrise. 4 steps a bar.
-    The title screen is often open only a few seconds, so the track starts at bar 12 (bars 0-11 and 56-59, the long
-    dark opening, are kept for a longer version: first=0, bars=60) and the end leads straight back to its start."""
-    p = Piece(.47, 4, 56, first=12)
+    """Kyle's motif, with room around it. E minor to begin, G major at sunrise. 4 steps a bar.
+    The title screen is often open only a few seconds, so the motif starts at once (the long dark opening of
+    draft 2 is in git) and the end leads straight back to the start."""
+    p = Piece(.47, 4, 56, first=4)
     big = Hits(ETH + 'mallet/*_ff_*.wav', ETH + 'mallet/*_f_*.wav'); soft = Hits(ETH + 'mallet/*_mf_*.wav', ETH + 'mallet/*_pp_*.wav')
     cresc = Hits(SI + 'Suspended Cymbal 1/susCymb1_cresc_4s.wav'); crash = Hits(SI + 'Suspended Cymbal 1/susCymb1_hit_f1.wav')
 
@@ -96,13 +96,11 @@ def title(low_voice='cello'):
             if m != '-': p.play('harp', bar, i * step, n(m), 7, vel * (1 if i == 0 else .85), gain)
     low = lambda *m: list(zip(('cb', 'vc', 'vc', 'vla', 'vla'), m))
 
-    # before dawn: one low note, one voice
-    dark = [('cb', 'E2'), ('vc', 'E3'), ('vla', 'G3'), ('vla', 'B3')]
-    hold(0, 4, dark, .34, .6, bright=500); hold(4, 4, dark, .36, .6, bright=600); hold(8, 4, low('G1', 'G2', 'D3', 'B3'), .36)
-    p.play('chime', 1, 0, n('B4'), 12, .4, .3)
-    p.line('oca', 3, '-:1 F#5:1 B4:2 | G5:11', .62, .74)
-    p.line('oca', 7, 'B4:1 F#5:1 E5:1 D5:2 B4:8', .6, .7)
-    # the thread is picked up: a few harp notes, warm low strings
+    # the call, with harp and low strings from the first second
+    hold(4, 2, low('E2', 'E3', 'B3', 'G3'), .36); hold(6, 2, low('C2', 'C3', 'G3', 'E4'), .36); hold(8, 4, low('G1', 'G2', 'D3', 'B3'), .36)
+    for b, h in ((4, 'E2 B2 G3 -'), (6, 'C3 G3 E4 -'), (8, 'G2 D3 B3 -'), (10, 'D4 - G4 -')): harp(b, h)
+    p.line('oca', 4, '-:1 F#5:1 B4:2 | G5:8 | B4:1 F#5:1 E5:1 D5:2 B4:8', .62, .62)
+    # the answer, a step lower
     hold(12, 2, low('A1', 'A2', 'E3', 'C4'), .36); hold(14, 2, low('C2', 'C3', 'G3', 'C4'), .36); hold(16, 4, low('G1', 'G2', 'D3', 'B3'), .36)
     for b, h in ((12, 'A2 E3 C4 -'), (14, 'C3 G3 C4 -'), (16, 'G2 D3 B3 -'), (18, 'D4 - G4 -')): harp(b, h)
     p.line('oca', 12, '-:1 D5:1 A4:2 | E5:8 | E5:1 B5:1 A5:1 G5:3 D5:2 | B4:8', .62, .6)
@@ -137,11 +135,10 @@ def title(low_voice='cello'):
         p.line('vln', 36 + off, t, .6, .4, 12, to=.7 if off == 0 else .45)
     p.line('tpt', 42, '-:1 F#4:1 B3:2 | G4:4', .55, .5)    # the motif answers itself in the rest
     # home
-    hold(49, 3, low('G1', 'G2', 'D3', 'B3', 'D4'), .45); hold(52, 4, low('G1', 'G2', 'D3'), .34); hold(56, 4, dark, .33, .6, bright=500)
+    hold(49, 3, low('G1', 'G2', 'D3', 'B3', 'D4'), .45); hold(52, 4, low('G1', 'G2', 'D3'), .34)
     for b, h in ((49, 'G2 D3 B3 D4'), (50, 'G4 - - -'), (52, 'G2 D3 B3 -')): harp(b, h, .42)
     p.line('oca', 52, '-:1 F#5:1 B4:2 | G5:10', .52, .58)
-    harp(55, '- - B3 G3', .4)   # steps down to the A the song starts on
-    p.play('chime', 56, 0, n('B4'), 12, .38, .28)
+    harp(55, '- - G3 F#3', .4)   # steps down to the E the song starts on
     return p.mix.master(3.4, low=.35)
 
 
