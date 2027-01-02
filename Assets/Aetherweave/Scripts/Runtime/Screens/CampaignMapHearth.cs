@@ -355,7 +355,7 @@ namespace Aetherweave
 
         // ---------- somebody to greet you ----------
 
-        RectTransform welcome; HearthScene welcomePlayer;
+        RectTransform welcome;
         [AutoStaticsCleanup] static string greeted;   // he speaks on the first look of an hour, not every time you come back from a place
 
         /// <summary>Who comes to meet you: the pinned favourite, wherever he is, else the first by the fire (somebody with news comes first there).</summary>
@@ -405,28 +405,13 @@ namespace Aetherweave
 
         void GreeterMenu(CharacterData c)
         {
-            if (welcomePlayer != null && welcomePlayer.Playing) return;
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, c.displayName);
-            var news = HearthDay.For(c);
-            UI.Size(UI.Button(m, "Spend time" + (news == HearthDay.News.Scene || news == HearthDay.News.Final ? "  (new)" : ""), () =>
-            {
-                GameRoot.I.CloseModal(); HearthDay.Looked(c);
-                HearthScene.ShowInvites(c, () => LodgeCityScreen.InviteOptions(c.id), o => GameRoot.I.StartCoroutine(GreeterScene(c, o)), p => GameRoot.I.StartCoroutine(GreeterScene(c, p)));
-            }, BtnStyle.Gold, 30), -1, 104);
-            UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 30), -1, 104);
+            // one way in to him (Kyle, 2 Jan): his room has Spend time, gifts and stories
+            UI.Size(UI.Button(m, "Talk" + (HearthDay.SceneNow(c) ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Gold, 30), -1, 104);
             bool pinned = HearthDay.Pinned(c);
             UI.Size(UI.Button(m, pinned ? "Let somebody else greet me" : "Always greet me", () => { GameRoot.I.CloseModal(); HearthDay.Pin(c, !pinned); BuildPins(); Welcome(); }, BtnStyle.Dark, 30), -1, 104);
             UI.Size(UI.Button(GameRoot.ButtonRow(m), "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 260, 100);
-        }
-
-        System.Collections.IEnumerator GreeterScene(CharacterData c, LodgeCityScreen.InviteOption o)
-        {
-            if (welcomePlayer != null && welcomePlayer.Playing) yield break;
-            var p = welcomePlayer = new HearthScene();
-            var pair = o as LodgeCityScreen.PairOption;
-            yield return pair != null ? p.PlayPair(c, pair) : p.Play(c, o);
-            if (p.Finished && world != null && GameRoot.I.CurrentId == ScreenId.HearthMap) { BuildPins(); Welcome(); TodayPanel(); }
         }
 
         // ---------- the small card of a place with nobody in ----------

@@ -432,8 +432,9 @@ namespace Aetherweave
             UI.Hearts(hearts, Mathf.Min(h.bond, cap), cap, 34);
             GameRoot.ModalText(m, Game.BondStage(Mathf.Min(h.bond, cap)), 24, UI.GoldLight);
             var news = HearthDay.For(c);
-            UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 30), -1, 104);
-            UI.Size(UI.Button(m, "Talk", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, BtnStyle.Dark, 30), -1, 104);
+            bool city = HearthCity.On;   // on the city map his room is the one way in, and has Spend time (Kyle, 2 Jan)
+            if (!city) UI.Size(UI.Button(m, "Spend time" + (news != HearthDay.News.None ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); SpendTime(c); }, BtnStyle.Gold, 30), -1, 104);
+            UI.Size(UI.Button(m, "Talk" + (city && HearthDay.SceneNow(c) ? "  (new)" : ""), () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.InteractRoom, c); }, city ? BtnStyle.Gold : BtnStyle.Dark, 30), -1, 104);
             bool pinned = HearthDay.Pinned(c);
             UI.Size(UI.Button(m, HearthCity.On ? (pinned ? "Let somebody else greet me" : "Always greet me") : pinned ? "Unpin" : "Pin by the fire", () => { HearthDay.Pin(c, !pinned); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 30), -1, 104);
             var row = GameRoot.ButtonRow(m);
