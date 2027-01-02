@@ -73,7 +73,7 @@ Kyle asked for ideas, picked fishing, and said "return to the minigames list aft
 **Turkey Roundup (built 1 Jan, same branch; Kyle: "lets try turkey roundup").** In the lab, and "Turkey Roundup" at the Palace when you have Tochin. `Core/TurkeyRoundup.cs` (rounds, best times; `RoundupGame` has the rules, in metres, seeded), `Core/TurkeySounds.cs`, `Screens/TurkeyRoundupScreen.cs`. Save: `turkeys`. **Not yet seen in Unity.**
 - Hold and drag: the turkeys run from your finger. Five rounds (5, 7, 9, 12, 15 turkeys and Captain; 60 to 75 s), each opens the next. Captain calls them about, lets two out if left alone at the gate, and goes in last. Tochin chases the nearest, and now and then trips and scatters them.
 - Dials: Turkey speed, Your reach, Captain's mischief, Time. Tests play it: an ordinary hand clears round 1 95% of the time in about 35 s, round 5 83% in about 55 s; Tochin alone never.
-- No bond yet (Kyle hasn't been asked). His lines and the panels are drafts for Kyle.
+- +30 bond with Tochin for the day's first cleared round, and his lines: both approved by Kyle, 1 Jan. The panels' words he was not asked about one by one.
 - Art (`Resources/Hearth/Turkeys`: turkey, captain, leg, feather, post) are stand-ins from `Tools/art/turkeys/stand_ins.py`; Muse's should face right, legs apart from the body. Tochin is his battle chibi.
 
 Meant for all of them: played because they're fun, with at most a small bond bonus for the day's first game. The game already has canoe racing and patolli. The old 3D city's dice at the Tavern aren't in the new Hearth.

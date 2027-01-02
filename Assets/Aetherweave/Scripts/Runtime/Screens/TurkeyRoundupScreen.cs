@@ -152,8 +152,8 @@ namespace Aetherweave
         {
             if (game.won)
             {
-                float secs = game.time; bool had = TurkeyRoundup.Best(round) > 0f, best = TurkeyRoundup.Record(round, secs), more = round + 1 < TurkeyRoundup.Rounds;
-                Box("All in!", "Every turkey is home, and Captain too, in " + Secs(secs) + "." + (best && had ? " That's your best yet." : !best ? " Your best is " + Secs(TurkeyRoundup.Best(round)) + "." : ""), 400);
+                float secs = game.time; bool had = TurkeyRoundup.Best(round) > 0f, best = TurkeyRoundup.Record(round, secs), more = round + 1 < TurkeyRoundup.Rounds; string bond = TurkeyRoundup.Reward();
+                Box("All in!", "Every turkey is home, and Captain too, in " + Secs(secs) + "." + (best && had ? " That's your best yet." : !best ? " Your best is " + Secs(TurkeyRoundup.Best(round)) + "." : "") + (bond != "" ? "\n" + bond : ""), 400);
                 if (more) Choice("Next round", -215, 400, BtnStyle.Gold, () => { round++; Fresh(); Begin(); });
                 Choice("Again", more ? 215 : 0, 400, more ? BtnStyle.Dark : BtnStyle.Gold, () => { Fresh(); Begin(); }); return;
             }

@@ -7,7 +7,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// Turkey Roundup in the Palace Courtyard (Kyle, 1 Jan 2027: "lets try turkey roundup"): the rounds and your best times. RoundupGame below
-    /// has the rules; TurkeyRoundupScreen draws them. Never a chore: nothing of it is on the Today panel, and it pays nothing yet.
+    /// has the rules; TurkeyRoundupScreen draws them. Never a chore: nothing of it is on the Today panel, and only the day's first cleared round gives bond (Kyle, 1 Jan: yes).
     /// </summary>
     public static class TurkeyRoundup
     {
@@ -19,6 +19,16 @@ namespace Aetherweave
 
         /// <summary>It's Tochin who left the gate open.</summary>
         public static CharacterData Tochin { get { return Game.OwnedCharacters().Find(c => Game.Card(c.id) == "pip"); } }
+
+        /// <summary>The bond with Tochin for the day's first cleared round, as a ball match gives.</summary>
+        public const int RoundBond = 30;
+        /// <summary>A round was cleared: returns what to say about the bond, or "".</summary>
+        public static string Reward()
+        {
+            var c = Tochin; if (GameLab.On || c == null || Game.Save.turkeyDay == Game.Today) return "";
+            Game.Save.turkeyDay = Game.Today; var own = Game.Owned(c.id); bool room = own != null && own.bond < Game.BondCap(own.id), up = room && Game.AddBond(c.id, RoundBond); Game.Commit();
+            return room ? "+" + RoundBond + " bond with " + c.ShortName + (up ? ". It rose to " + own.bond + "!" : ".") : "";
+        }
 
         static List<float> Times
         {
