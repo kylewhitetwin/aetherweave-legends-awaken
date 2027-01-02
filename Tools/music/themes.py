@@ -265,15 +265,13 @@ def campaign():
         _, t = V(c)
         for st, k in ((0, 0), (1, 1), (2, 2), (3, 3), (4, 4)): p.play('harp', b, st, t[k], 7, v * (1 if st == 0 else .85), .75)
 
-    A1 = 'F#4:2 B3:2 G4:4 | G4:3 A4:1 G4:2 F#4:2 | B3:2 F#4:2 E4:2 D4:2 | B3:7 -:1 | D4:2 A3:2 E4:4 | E4:3 F#4:1 G4:2 A4:2 | B4:3 A4:1 G4:2 D4:2 | E4:7 -:1'
     A2 = 'F#4:2 B3:2 G4:4 | G4:3 A4:1 G4:2 F#4:2 | B3:2 F#4:2 E4:2 D4:2 | B3:7 -:1 | D4:2 A3:2 E4:4 | E4:3 F#4:1 G4:2 A4:2 | B4:3 A4:1 G4:2 F#4:2 | G4:7 -:1'
     HA, HA2 = [Em, Em, C, G, Am, Am, C, Em], [Em, Em, C, G, Am, C, D, G]
     B = 'E5:3 F#5:1 G5:4 | D5:6 B4:2 | E5:3 F#5:1 G5:2 B5:2 | A5:7 -:1 | F#5:2 B4:2 G5:4 | B5:3 A5:1 G5:2 E5:2 | F#5:3 E5:1 D5:2 A4:2 | B4:7 -:1'
     HB = [C, G, Am, D, Em, C, D, Em]
-    # one horn sets out
+    # the road itself: footsteps, soft drums, low strings; no tune yet (Kyle: the horn was too strong as an opening)
     for i, c in enumerate(HA): bed(i, c, .36, .42); walk(i, c, .45); drums(i, .42 if i < 4 else .5)
-    p.line('horn', 0, 'F#4:2', .7, 1.0); p.play('horn', 0, 2, n('B3'), 2, .8, 1.5, legato=True); p.line('horn', 0, '-:4 G4:4 |' + A1.split('|', 1)[1], .62, .95)   # the dip has to be heard over the strings
-    # company on the road
+    # one horn sets out, with violas beside it
     for i, c in enumerate(HA2): bed(8 + i, c, .42, .45, True); walk(8 + i, c, .5); drums(8 + i, .62); harp(8 + i, c) if i % 2 == 0 else None
     p.line('horn', 8, A2, .6, .75); p.line('vla', 8, A2, .6, .85, art=.96); p.line('oca', 11, '-:2 F#5:1 B4:1 G5:4', .5, .42)
     # the view opens
