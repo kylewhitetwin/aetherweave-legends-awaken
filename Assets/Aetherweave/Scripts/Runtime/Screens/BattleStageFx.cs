@@ -15,9 +15,9 @@ namespace Aetherweave
     public partial class StageFx
     {
         // ------------------------------------------------------------------ batches
-        const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 4;
-        static readonly int[] Capacity = { 320, 24, 24, 120 };   // glow: room for a dissolving enemy's motes
-        static readonly int[] Queue = { 3100, 3101, 3102, 3103 };
+        const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 5;   // and ElemB, the element shapes (BattleStageFxElements)
+        static readonly int[] Capacity = { 320, 24, 40, 150, 160 };   // glow: room for a dissolving enemy's motes
+        static readonly int[] Queue = { 3100, 3101, 3102, 3104, 3103 };
 
         struct P
         {
@@ -32,6 +32,10 @@ namespace Aetherweave
             public float bias;              // drawn this far toward the camera so it reads over the fighter it is on
             public bool oneFrame;           // drawn once then dropped (the bolt's head and streak, rebuilt every Tick)
             public Color col;
+            public int cell, frames;        // ElemB: its picture on the sheet, and how many it runs through over its life
+            public float aspect, wide;      // height over width (0 = square); a fixed width in metres (0 = its size)
+            public float delay;             // waits this long before it appears
+            public bool along, flip;        // turned along its velocity; mirrored
         }
 
         class Batch
@@ -40,6 +44,7 @@ namespace Aetherweave
             public GameObject go;
             public Vector3[] verts;
             public Color[] cols;
+            public Vector2[] uvs;
             public int used, prevUsed;
             public bool visible;
         }
@@ -49,6 +54,7 @@ namespace Aetherweave
             public Vector3 from, to;
             public Color col;
             public float age, seconds, emit;
+            public int element = -1;
         }
 
         class Num
@@ -82,8 +88,9 @@ namespace Aetherweave
             if (soft == null) soft = FallbackSoft();
             Texture ring = UI.Ring != null && UI.Ring.texture != null ? (Texture)UI.Ring.texture : soft;
             Texture star = UI.Star != null && UI.Star.texture != null ? (Texture)UI.Star.texture : soft;
-            Texture[] tex = { soft, ring, star, soft };
-            string[] names = { "FxSoft", "FxRing", "FxStar", "FxGlow" };
+            var shapes = CityTex.Load("fx_elements"); if (shapes != null) shapes.wrapMode = TextureWrapMode.Clamp;
+            Texture[] tex = { soft, ring, star, soft, shapes != null ? shapes : soft };
+            string[] names = { "FxSoft", "FxRing", "FxStar", "FxGlow", "FxElements" };
             for (int b = 0; b < BatchCount; b++) batches[b] = MakeBatch(names[b], Capacity[b], RenderKit.Unlit(tex[b], Color.white, Queue[b]));
         }
 
@@ -107,7 +114,7 @@ namespace Aetherweave
             bt.mesh.MarkDynamic();
             bt.mesh.vertices = bt.verts;
             bt.mesh.normals = nrm;
-            bt.mesh.uv = uvs;
+            bt.mesh.uv = uvs; bt.uvs = uvs;
             bt.mesh.colors = bt.cols;
             bt.mesh.triangles = tris;
             bt.mesh.RecalculateBounds();
@@ -328,6 +335,7 @@ namespace Aetherweave
             {
                 var p = parts[i];
                 if (p.oneFrame) { Draw(ref p, eye); parts[i] = parts[parts.Count - 1]; parts.RemoveAt(parts.Count - 1); continue; }
+                if (p.delay > 0f) { p.delay -= dt; parts[i] = p; continue; }
                 p.age += dt;
                 if (p.age >= p.life) { parts[i] = parts[parts.Count - 1]; parts.RemoveAt(parts.Count - 1); continue; }
                 p.vel.y -= p.gravity * dt;
@@ -349,6 +357,7 @@ namespace Aetherweave
                 var b = bolts[i];
                 b.age += dt;
                 float k = Mathf.Clamp01(b.age / b.seconds);
+                if (Fly(b, k, dt)) { if (k >= 1f) bolts.RemoveAt(i); continue; }
                 var head = Vector3.Lerp(b.from, b.to, k);
                 var light = Color.Lerp(b.col, Color.white, 0.5f);
                 // trail motes, about one every 0.35 m travelled
@@ -407,12 +416,21 @@ namespace Aetherweave
                 float len = p.stretch > 0f ? Mathf.Sqrt(vx * vx + vy * vy) * p.stretch : -p.stretch;
                 hw = (len + size) * 0.5f;
             }
+            else if (p.along) rot += Mathf.Atan2(Vector3.Dot(p.vel, up), Vector3.Dot(p.vel, right));
+            if (p.aspect > 0f) hh *= p.aspect;
+            if (p.wide > 0f) hw = p.wide * 0.5f;
             float cs = Mathf.Cos(rot), sn = Mathf.Sin(rot);
             var ax = (right * cs + up * sn) * hw;
             var ay = (right * -sn + up * cs) * hh;
             int v = bt.used * 4;
             bt.verts[v] = centre - ax - ay; bt.verts[v + 1] = centre - ax + ay; bt.verts[v + 2] = centre + ax + ay; bt.verts[v + 3] = centre + ax - ay;
             bt.cols[v] = c; bt.cols[v + 1] = c; bt.cols[v + 2] = c; bt.cols[v + 3] = c;
+            if (p.batch == ElemB)
+            {
+                int cell = p.cell + (p.frames > 1 ? Mathf.Min(p.frames - 1, (int)(t * p.frames)) : 0); const float pad = 0.004f;
+                float u0 = (cell % 4) * 0.25f + pad, u1 = u0 + 0.25f - 2f * pad, v0 = 0.75f - (cell / 4) * 0.25f + pad, v1 = v0 + 0.25f - 2f * pad; if (p.flip) { float q = u0; u0 = u1; u1 = q; }
+                bt.uvs[v] = new Vector2(u0, v0); bt.uvs[v + 1] = new Vector2(u0, v1); bt.uvs[v + 2] = new Vector2(u1, v1); bt.uvs[v + 3] = new Vector2(u1, v0);
+            }
             bt.used++;
         }
 
@@ -437,6 +455,7 @@ namespace Aetherweave
             bt.prevUsed = bt.used;
             bt.mesh.vertices = bt.verts;
             bt.mesh.colors = bt.cols;
+            if (bt == batches[ElemB]) bt.mesh.uv = bt.uvs;
             bt.mesh.RecalculateBounds();
             bool show = bt.used > 0;
             if (show != bt.visible) { bt.go.SetActive(show); bt.visible = show; }
