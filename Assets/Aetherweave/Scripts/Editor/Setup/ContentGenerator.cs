@@ -56,6 +56,7 @@ namespace Aetherweave.EditorTools
         {
             var notes = new SortedDictionary<int, string>
             {
+                { 394, "Six enemies have a trick of their own: the Gloomwing Moth, Reefjaw Crab, Thornback Boar, Sunforged Golem, Ironshod War-Hound and Ironshod Soldier." },
                 { 393, "Bartholomew, Bram, Hildergrant and Reyn greet you in their own words." },
                 { 392, "In Chapter XI the lake is low in the story pictures too, as it is on the map and in the battles." },
                 { 390, "Daily missions now pay beans too, more with each chapter you reach, so there is no need to repeat campaign battles: repeats give bond, and hero EXP for the first ten a day. Event trials now drop seeds for the farm. Stamina keeps refilling past full, at half speed, for up to 14 days, so a gem refill is now once a day, for 100 gems. The shop sells Totems a few a day, the event stores stock twenty Sacks of Cacao Beans each, and the weekly chests and the Regatta pay more." },
