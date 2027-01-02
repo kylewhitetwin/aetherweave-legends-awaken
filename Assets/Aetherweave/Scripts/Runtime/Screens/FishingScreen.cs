@@ -414,7 +414,7 @@ namespace Aetherweave
                 var h = UI.Text(list, Fishing.Name((Fishing.Spot)s) + "   " + Fishing.Caught((Fishing.Spot)s) + " of " + spotKinds.Count, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 56, 1);
                 for (int i = 0; i < spotKinds.Count; i += 4)
                 {
-                    var row = UI.Node("Row", list); UI.Size(row, -1, 306, 1);
+                    var row = UI.Node("Row", list); UI.Size(row, -1, 326, 1);
                     for (int j = i; j < i + 4 && j < spotKinds.Count; j++) Card(row, spotKinds[j], (j - i) * (cw + 14f), cw);
                 }
             }
@@ -423,7 +423,7 @@ namespace Aetherweave
         void Card(RectTransform row, Fishing.Kind k, float x, float w)
         {
             var log = Fishing.Look(k.id); bool known = log.total > 0;
-            var c = UI.Image(row, new Color(0.13f, 0.09f, 0.065f, 1f), UI.Rounded, "Card_" + k.id); UI.Trim(c, known ? UI.Sandstone : UI.SandstoneDark, true); UI.Place(c.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(w, 304));
+            var c = UI.Image(row, new Color(0.13f, 0.09f, 0.065f, 1f), UI.Rounded, "Card_" + k.id); UI.Trim(c, known ? UI.Sandstone : UI.SandstoneDark, true); UI.Place(c.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(w, 324));
             // its own water behind it, so a fish you haven't met is a shadow in the sea and not black on black; no carved frame inside the book's own
             var sea = UI.Image(c.transform, Color.white, UI.White, "Water"); sea.raycastTarget = false; UI.Place(sea.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(w - 16f, 122)); var g = sea.gameObject.AddComponent<UIGradient>(); float lit = known ? 1f : 0.62f;
             g.top = Color.Lerp(Color.black, new Color(0.24f, 0.56f, 0.6f), lit); g.bottom = Color.Lerp(Color.black, new Color(0.05f, 0.24f, 0.3f), lit);
